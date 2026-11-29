@@ -1,0 +1,575 @@
+{
+ "engine": "cast",
+ "id": 148,
+ "slug": "so-cute",
+ "title": "Because I Am So Cute",
+ "trend": "TikTok 'Teacher don't be angry because I am so cute' (lip-sync to a child's excuse audio to justify a missed homework or bad grade; Virlo TikTok trends, Fresh, 240-277 creators in the last 7 days, new this week, top 1.9M, updated Nov 28 2026, US) + the Monday back to school after Thanksgiving break (Nov 30 2026) — avoids Black Friday/Thanksgiving dinner topics of 136-147",
+ "target_seconds": 180,
+ "length_reason": "The excuse lip-sync clips run well under a minute, so this stays at the shortest film length, 3:00, which also fits Instagram's 3-minute limit.",
+ "scene": "classroom",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "don't be angry",
+  "because i am so cute",
+  "monday after the break"
+ ],
+ "youtube_title": "No Homework After Thanksgiving Break, But I Am So Cute | Funny Cartoon",
+ "description": "First day back after Thanksgiving break and Benny has no essay, only excuses and one very cute face. Ms. Greer says cute never works on her. Then the principal walks in asking about her report cards.\n\n#cartoon #animation #funny #comedy #school",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny cartoon",
+  "comedy",
+  "cartoons",
+  "school",
+  "teacher",
+  "homework",
+  "classroom",
+  "guinea pig"
+ ],
+ "tiktok_caption": "no homework after the break but i am so cute 🐹 #cartoon #animation #funny #comedy #school",
+ "cast": [
+  {
+   "id": "greer",
+   "name": "Ms. Greer",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "bun",
+    "color": "#6d4c41"
+   },
+   "top": {
+    "color": "#16a085",
+    "pattern": "plain"
+   },
+   "bottom": "#34495e",
+   "shoes": "#7f8c8d",
+   "accessories": [
+    "glasses",
+    "scarf:#f39c12"
+   ],
+   "eye": "sleepy",
+   "brows": "raised",
+   "mouth": "flat",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "benny",
+   "name": "Benny",
+   "kind": "human",
+   "color": "#8d5524",
+   "scale": 0.86,
+   "hair": {
+    "style": "curly",
+    "color": "#1b1b1b"
+   },
+   "top": {
+    "color": "#3498db",
+    "pattern": "stripes",
+    "pattern_color": "#f1c40f"
+   },
+   "bottom": "#2c3e50",
+   "shoes": "#e74c3c",
+   "accessories": [
+    "cap:#e74c3c"
+   ],
+   "eye": "big",
+   "brows": "worried",
+   "mouth": "smile",
+   "blush": true,
+   "voice": {
+    "id": "am_puck",
+    "pitch": 2,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "nibbles",
+   "name": "Professor Nibbles",
+   "kind": "animal",
+   "ears": "mouse",
+   "color": "#d2a679",
+   "belly": "#fff3e0",
+   "inner": "#f8bbd0",
+   "scale": 0.85,
+   "top": {
+    "color": "#5d4037",
+    "pattern": "suit",
+    "pattern_color": "#3e2723"
+   },
+   "accessories": [
+    "glasses",
+    "tie:#c0392b"
+   ],
+   "eye": "happy",
+   "brows": "raised",
+   "mouth": "smile",
+   "voice": {
+    "id": "bm_fable",
+    "pitch": 0,
+    "tempo": 0.98
+   }
+  },
+  {
+   "id": "dobbs",
+   "name": "Principal Dobbs",
+   "kind": "human",
+   "color": "#c68642",
+   "scale": 1.1,
+   "hair": {
+    "style": "bald",
+    "color": "#333333"
+   },
+   "top": {
+    "color": "#2c3e50",
+    "pattern": "suit",
+    "pattern_color": "#1b2631"
+   },
+   "bottom": "#1b2631",
+   "shoes": "#111111",
+   "accessories": [
+    "mustache",
+    "tie:#8e44ad"
+   ],
+   "eye": "round",
+   "brows": "angry",
+   "mouth": "frown",
+   "voice": {
+    "id": "am_onyx",
+    "pitch": -1,
+    "tempo": 0.97
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "greer",
+   "text": "Good morning, class. Welcome back from Thanksgiving break. Homework on my desk, please.",
+   "shot": "W",
+   "gesture": "wave"
+  },
+  {
+   "spk": "benny",
+   "text": "Ms. Greer. Do not be angry. Because I am so cute.",
+   "shot": "CU",
+   "gesture": "shrug",
+   "jump": true,
+   "after": "sting"
+  },
+  {
+   "spk": "greer",
+   "text": "Benny. Where is your essay?",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "nibbles",
+   "text": "Good morning. I am Professor Nibbles, the class guinea pig. This happens every Monday.",
+   "shot": "CU",
+   "gesture": "wave"
+  },
+  {
+   "spk": "nibbles",
+   "text": "I have seen eleven excuses this year. I rate them from my wheel.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "greer",
+   "text": "The essay was one page. What I am thankful for. You had five days.",
+   "shot": "TWO",
+   "gesture": "cross"
+  },
+  {
+   "spk": "benny",
+   "text": "Five days is not a lot when you are this small.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "greer",
+   "text": "What happened to it?",
+   "shot": "greer",
+   "gesture": "think"
+  },
+  {
+   "spk": "benny",
+   "text": "The dog ate it.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "greer",
+   "text": "Benny, you do not have a dog.",
+   "shot": "TWO",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "benny",
+   "text": "He was visiting. He came for Thanksgiving with my aunt. He was very hungry.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "benny",
+   "text": "He ate the essay, one sock, and most of a dinner roll.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "nibbles",
+   "text": "Classic. Low effort. Two out of ten. The sock was a nice detail.",
+   "shot": "nibbles",
+   "gesture": "cross",
+   "after": "boing"
+  },
+  {
+   "spk": "greer",
+   "text": "I would like to speak to this dog.",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "benny",
+   "text": "He went home to Ohio. He does not have a phone. Because he is a dog.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "greer",
+   "text": "Try again.",
+   "shot": "greer",
+   "gesture": "cross",
+   "pre": 0.6
+  },
+  {
+   "spk": "benny",
+   "text": "Okay. The truth. I wrote it on a napkin at the big dinner.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "benny",
+   "text": "A really nice napkin. With a little turkey on it.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "benny",
+   "text": "And then my Uncle Ray used it to wipe gravy off his beard.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "greer",
+   "text": "So the essay is on your uncle.",
+   "shot": "TWO",
+   "gesture": "think"
+  },
+  {
+   "spk": "benny",
+   "text": "Part of it is in his beard, yes. He drove it back to Texas.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "nibbles",
+   "text": "Better. Real family drama. The gravy makes it believable. Five out of ten.",
+   "shot": "nibbles",
+   "gesture": "think",
+   "after": "rimshot"
+  },
+  {
+   "spk": "greer",
+   "text": "Benny. I have taught fourth grade for nineteen years.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "greer",
+   "text": "I have seen cute. Cute does not work on me.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "benny",
+   "text": "Do not be angry. Because I am so cute.",
+   "shot": "CU",
+   "gesture": "shrug",
+   "jump": true
+  },
+  {
+   "spk": "greer",
+   "text": "I said it does not work.",
+   "shot": "greer",
+   "gesture": "hips"
+  },
+  {
+   "spk": "benny",
+   "text": "Look at my eyes. They are very big for my head.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "greer",
+   "text": "Your eyes are a normal size.",
+   "shot": "TWO",
+   "gesture": "cross"
+  },
+  {
+   "spk": "benny",
+   "text": "Not today. Today they are big. I practiced in the car.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "nibbles",
+   "text": "Amateur. I have been cute professionally for three years. Watch.",
+   "shot": "nibbles",
+   "gesture": "hips"
+  },
+  {
+   "spk": "nibbles",
+   "text": "Little nose wiggle. Tiny hands. That is how you get a whole carrot.",
+   "shot": "CU",
+   "gesture": "wave"
+  },
+  {
+   "spk": "greer",
+   "text": "Nibbles, you are not helping.",
+   "shot": "TWO",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "nibbles",
+   "text": "I am the only one here who is honest. And fluffy.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "greer",
+   "text": "Last chance, Benny. Where is the essay?",
+   "shot": "greer",
+   "gesture": "hips"
+  },
+  {
+   "spk": "benny",
+   "text": "I wrote it in my head. It is really good. Do you want to hear it?",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "greer",
+   "text": "Yes. Read it.",
+   "shot": "TWO",
+   "gesture": "cross"
+  },
+  {
+   "spk": "benny",
+   "text": "I cannot. My head does not have a print button.",
+   "shot": "CU",
+   "gesture": "shrug",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "nibbles",
+   "text": "Bold. Zero out of ten. But I respect it.",
+   "shot": "nibbles",
+   "gesture": "cross"
+  },
+  {
+   "spk": "greer",
+   "text": "Okay. You are staying in at recess and writing it right here.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "benny",
+   "text": "Recess? But it is pizza Monday. There is a sauce rumor.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "greer",
+   "text": "There is no sauce rumor.",
+   "shot": "TWO",
+   "gesture": "cross"
+  },
+  {
+   "spk": "nibbles",
+   "text": "There is a sauce rumor. I heard it from the lunch lady. She talks to me.",
+   "shot": "nibbles",
+   "gesture": "think"
+  },
+  {
+   "spk": "dobbs",
+   "text": "Ms. Greer. A word, please.",
+   "shot": "W",
+   "gesture": "wave",
+   "pre": 0.8
+  },
+  {
+   "spk": "greer",
+   "text": "Principal Dobbs. Good morning. What a nice tie.",
+   "shot": "TWO",
+   "gesture": "wave"
+  },
+  {
+   "spk": "dobbs",
+   "text": "Your report cards were due Friday. Before the break.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "dobbs",
+   "text": "Every other teacher handed them in. Where are yours?",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "greer",
+   "text": "Mister Dobbs.",
+   "shot": "greer",
+   "gesture": "shrug",
+   "pre": 0.9
+  },
+  {
+   "spk": "greer",
+   "text": "Do not be angry. Because I am so cute.",
+   "shot": "CU",
+   "gesture": "shrug",
+   "jump": true
+  },
+  {
+   "spk": "benny",
+   "text": "That is my move. You cannot use my move.",
+   "shot": "benny",
+   "gesture": "point"
+  },
+  {
+   "spk": "dobbs",
+   "text": "Greer, that has not worked on me since nineteen ninety eight.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "nibbles",
+   "text": "Oh, this is the best Monday of my life.",
+   "shot": "nibbles",
+   "gesture": "arms_up",
+   "after": "sting"
+  },
+  {
+   "spk": "benny",
+   "text": "Wait. Principal Dobbs. I have something.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "benny",
+   "text": "I did write the essay. I was just too embarrassed to hand it in.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "greer",
+   "text": "Benny. You told me a dog ate it.",
+   "shot": "TWO",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "benny",
+   "text": "The dog ate a different essay. This one I kept.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "dobbs",
+   "text": "Read it.",
+   "shot": "dobbs",
+   "gesture": "cross"
+  },
+  {
+   "spk": "benny",
+   "text": "What I am thankful for. By Benny. I am thankful for my teacher, Ms. Greer.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "benny",
+   "text": "She stays late. She lets the guinea pig sit with kids who are sad.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "benny",
+   "text": "And she says cute does not work on her. But she always gives you one more chance.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "greer",
+   "text": "Benny.",
+   "shot": "greer",
+   "gesture": "think",
+   "pre": 0.6
+  },
+  {
+   "spk": "dobbs",
+   "text": "That is very sweet. I am not crying. My eyes are very big for my head.",
+   "shot": "CU",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "dobbs",
+   "text": "Fine. Greer. You have until Wednesday for the report cards.",
+   "shot": "CU",
+   "gesture": "point",
+   "after": "ding"
+  },
+  {
+   "spk": "greer",
+   "text": "Thank you. Benny, that was a lovely essay. You still owe me recess.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "benny",
+   "text": "Worth it. Mostly.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "greer",
+   "text": "Now. Has anyone seen the report cards? They were in the blue folder by the cage.",
+   "shot": "W",
+   "gesture": "think"
+  },
+  {
+   "spk": "nibbles",
+   "text": "Do not be angry.",
+   "shot": "nibbles",
+   "gesture": "shrug",
+   "pre": 0.9
+  },
+  {
+   "spk": "nibbles",
+   "text": "Because I am so cute.",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "all",
+   "text": "Nibbles!",
+   "shot": "W",
+   "gesture": "arms_up",
+   "after": "boing"
+  }
+ ]
+}
