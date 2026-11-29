@@ -29,7 +29,7 @@ WINDOW = 7  # rolling no-repeat window, days (per channel, per product)
 
 # ---------------------------------------------------------------- listing text -> facts
 AMERICAN = [(r'\bmoisturis(e|er|ers|ing|ed|es)\b', r'moisturiz\1'), (r'\bcolour', 'color'), (r'\bageing\b', 'aging'),
-            (r'\b(minim|optim|revital|util|neutral|stabil|normal|energ|sensit|real|organ|recogn|maxim|harmon|emphas|special|personal|prior|standard|visual|mobil|oxid|immobil|synchron|categor|replen)is(e|ed|es|ing|er|ers|ation|ations)\b', r'\1iz\2'),
+            (r'\b(magnet|minim|optim|revital|util|neutral|stabil|normal|energ|sensit|real|organ|recogn|maxim|harmon|emphas|special|personal|prior|standard|visual|mobil|oxid|immobil|synchron|categor|replen)is(e|ed|es|ing|er|ers|ation|ations)\b', r'\1iz\2'),
             (r'\bprogramme', 'program'), (r'\bcentre', 'center'), (r'\bfibre', 'fiber'), (r'\bfavour', 'favor'), (r'\bflavour', 'flavor'),
             (r'\bodour', 'odor'), (r'\bbehaviour', 'behavior'), (r'\blicence', 'license'), (r'millilitre', 'milliliter'), (r'\bgrey\b', 'gray'),
             (r'\btravelling', 'traveling'), (r'\bdefence', 'defense'), (r'\bpractise', 'practice'), (r'\bfulfil\b', 'fulfill'), (r'\bdiscolouration', 'discoloration')]

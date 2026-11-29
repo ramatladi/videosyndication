@@ -50,4 +50,4 @@ out.length+' products'
   rendered first. Heal-day thumbnails kept failing the 14-day check at 37-39 (limit 40), so `thumbs()` now also tries the SKU's other
   reviewed listing images (not in skip.json, not NOPE) and three vertical crops of each photo (`thumb.centering`, read by
   `feature.thumbnail`); `stage` lists a thumbnail photo among the item's listing images; the dHash scratch file is per process
-  (two renders run in parallel).
+  (two renders run in parallel). `american()` now also covers "magnetise" (store copy on magnetic[+] afterglow cleanser).
