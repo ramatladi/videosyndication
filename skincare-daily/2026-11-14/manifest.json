@@ -7,10 +7,10 @@
  "channels": {
   "@DermatologistJoburgMidrand": {
    "domain": "dermatologist.joburg",
-   "shorts": 3,
+   "shorts": 4,
    "videos": 2,
    "all_pass": true,
-   "status": "partial: staged items ready"
+   "status": "ready"
   },
   "@DermatologyCapeTown": {
    "domain": "dermatology.capetown",
@@ -48,21 +48,8 @@
    "status": "ready"
   }
  },
- "not_staged": [
-  [
-   "dermatologist.joburg",
-   "20:00",
-   "midrand-age-reversal-eye-complex-15ml-short",
-   "too similar to an earlier thumbnail"
-  ]
- ],
+ "not_staged": [],
  "unfilled_slots": [
-  {
-   "handle": "@DermatologistJoburgMidrand",
-   "slot_sast": "2026-11-14 20:00",
-   "format": "short",
-   "reason": "not staged: too similar to an earlier thumbnail"
-  },
   {
    "handle": "@DermatologyCapeTown",
    "slot_sast": "2026-11-14 12:00",
@@ -403,6 +390,70 @@
     "pass": true
    },
    "crossday_min_thumb_dist": 49,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatologist.joburg",
+   "handle": "@DermatologistJoburgMidrand",
+   "slot_sast": "2026-11-14 20:00",
+   "format": "short",
+   "slug": "midrand-age-reversal-eye-complex-15ml-short",
+   "sku": "111236",
+   "variant": "15ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "age reversal eye complex",
+    "listing_url": "https://dermalogica.co.za/products/age-reversal-eye-complex-15ml-111236?variant=46583491428666",
+    "checked": "2026-11-14",
+    "packshot": "skincare-daily/2026-11-14/images/d1114-111236-00.png",
+    "packshot_sha256": "c72d4fa85db54107a2b646b2dfbefced3e8b279f13478ad9d5276307b94760c7",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Smaller_90b808aa-613e-4e8e-9fba-77f0532c1ea4.png?v=1698666066"
+   },
+   "title": "How to Use Dermalogica Age Reversal Eye Complex 15 mL #shorts",
+   "description": "Dermalogica age reversal eye complex: smooths away signs of skin aging, from the Midrand routine desk.\n\nWe earn a commission if you buy through our link at https://dermatologist.joburg/.\n\n• Smooths away signs of skin aging\n• Microspheres target the signs of skin aging\n• Reverses multiple signs of skin aging around the delicate eye area\n• Delivers potent age-fighting actives deep into the skin\n• How to use: Start using alternate nights, for the first two weeks. As skin responds, build up to using nightly. After cleansing, smooth and pat around the eye area working from the outer corner, inward.\n\ndermatologist.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/age-reversal-eye-complex-15ml-111236?variant=46583491428666, checked 2026-11-14); check the current listing before you buy.\n\nShop: https://dermatologist.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #AgeReversalEyeComplex #RoutineBuilder #shorts",
+   "tags": [
+    "age reversal eye complex",
+    "dermalogica age reversal eye complex",
+    "routine",
+    "midrand skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 31.33,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-11-14/renders/dermatologist.joburg/midrand-age-reversal-eye-complex-15ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-14/renders/dermatologist.joburg/midrand-age-reversal-eye-complex-15ml-short.mp4",
+   "sha256": "21aeaba623fdedb5266e017dc2a71761c7e877df23d550c832ae86ead3a4c78c",
+   "thumbnail_path": "skincare-daily/2026-11-14/renders/dermatologist.joburg/midrand-age-reversal-eye-complex-15ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-14/renders/dermatologist.joburg/midrand-age-reversal-eye-complex-15ml-short.jpg",
+   "thumbnail_sha256": "e579c97a55ba3122dd3001805e75d7fbf60ef5c12f5a0b59583bbeff3843d024",
+   "captions_path": "skincare-daily/2026-11-14/renders/dermatologist.joburg/midrand-age-reversal-eye-complex-15ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-14/renders/dermatologist.joburg/midrand-age-reversal-eye-complex-15ml-short.en.srt",
+   "captions_sha256": "2f697e350b0800d2ecebbb0150abe01226cab8ce9ed7bbe76c81fe5524824db4",
+   "listing_images": [
+    "skincare-daily/2026-11-14/images/d1114-111236-00.png",
+    "skincare-daily/2026-11-14/images/d1114-111236-01.jpg",
+    "skincare-daily/2026-11-14/images/d1114-111236-02.jpg",
+    "skincare-daily/2026-11-14/images/d1114-111236-03.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_jessica (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.48,
+    "true_peak": -1.69,
+    "packshot_match": 0.972,
+    "srt_cues": 9,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 42,
    "status": "ready"
   },
   {
