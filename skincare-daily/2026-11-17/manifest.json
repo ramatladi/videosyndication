@@ -7,10 +7,10 @@
  "channels": {
   "@DermatologistJoburgMidrand": {
    "domain": "dermatologist.joburg",
-   "shorts": 3,
+   "shorts": 4,
    "videos": 2,
    "all_pass": true,
-   "status": "partial: staged items ready"
+   "status": "ready"
   },
   "@DermatologyCapeTown": {
    "domain": "dermatology.capetown",
@@ -22,9 +22,9 @@
   "@DermatologyDurbanUmhlanga": {
    "domain": "dermatology.durban",
    "shorts": 4,
-   "videos": 1,
+   "videos": 2,
    "all_pass": true,
-   "status": "partial: staged items ready"
+   "status": "ready"
   },
   "@DermatologyJoburgBedfordview": {
    "domain": "dermatology.joburg",
@@ -35,7 +35,7 @@
   },
   "@SkincareDurbanWestville": {
    "domain": "skincare.durban",
-   "shorts": 2,
+   "shorts": 3,
    "videos": 2,
    "all_pass": true,
    "status": "partial: staged items ready"
@@ -48,50 +48,13 @@
    "status": "ready"
   }
  },
- "not_staged": [
-  [
-   "skincare.durban",
-   "08:00",
-   "westville-ultracalming-mist-177ml-short",
-   "too similar to an earlier thumbnail"
-  ],
-  [
-   "dermatologist.joburg",
-   "12:00",
-   "midrand-multivitamin-thermafoliant-75ml-short",
-   "too similar to an earlier thumbnail"
-  ],
-  [
-   "dermatology.durban",
-   "18:00",
-   "umhlanga-multivitamin-power-recovery-cream-50ml",
-   "too similar to an earlier thumbnail"
-  ]
- ],
+ "not_staged": [],
  "unfilled_slots": [
-  {
-   "handle": "@SkincareDurbanWestville",
-   "slot_sast": "2026-11-17 08:00",
-   "format": "short",
-   "reason": "not staged: too similar to an earlier thumbnail"
-  },
   {
    "handle": "@SkincareDurbanWestville",
    "slot_sast": "2026-11-17 20:00",
    "format": "short",
    "reason": "catalog exhausted: after the replans no eligible product was left for this slot within the 7-day window and the 0.85 script-overlap guard"
-  },
-  {
-   "handle": "@DermatologistJoburgMidrand",
-   "slot_sast": "2026-11-17 12:00",
-   "format": "short",
-   "reason": "not staged: too similar to an earlier thumbnail"
-  },
-  {
-   "handle": "@DermatologyDurbanUmhlanga",
-   "slot_sast": "2026-11-17 18:00",
-   "format": "regular",
-   "reason": "not staged: too similar to an earlier thumbnail"
   }
  ],
  "items": [
@@ -220,6 +183,68 @@
     "pass": true
    },
    "crossday_min_thumb_dist": 54,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatologist.joburg",
+   "handle": "@DermatologistJoburgMidrand",
+   "slot_sast": "2026-11-17 12:00",
+   "format": "short",
+   "slug": "midrand-multivitamin-thermafoliant-75ml-short",
+   "sku": "102321",
+   "variant": "75ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "multivitamin thermafoliant",
+    "listing_url": "https://dermalogica.co.za/products/multivitamin-thermafoliant-75ml-102321?variant=46591203574074",
+    "checked": "2026-11-17",
+    "packshot": "skincare-daily/2026-11-17/images/d1117-102321-00.jpg",
+    "packshot_sha256": "89dd033f8c1e95adc953a23478fefdd2596c19f909e50d4d5650b5fc533370bd",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Canvaeditmultivitaminthermafoliant.png?v=1763628529"
+   },
+   "title": "Routine Builder: Dermalogica MultiVitamin Thermafoliant 75 mL #shorts",
+   "description": "Dermalogica multivitamin thermafoliant: polishes off dulling skin cells, from the Midrand routine desk.\n\nWe earn a commission if you buy through our link at https://dermatologist.joburg/.\n\n• Polishes off dulling skin cells\n• Polishes away dulling skin to reveal smoother, fresher skin Thermal technology drives benefits further into skin\n• How to use: After cleansing, apply to damp skin in circular motions for 1 to 2 minutes, avoiding the eye area. A more intense result can be achieved by using directly on dry skin. Rinse thoroughly with warm water. Use two to three times per week.\n\ndermatologist.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/multivitamin-thermafoliant-75ml-102321?variant=46591203574074, checked 2026-11-17); check the current listing before you buy.\n\nShop: https://dermatologist.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #MultiVitaminThermafoliant #RoutineBuilder #shorts",
+   "tags": [
+    "multivitamin thermafoliant",
+    "dermalogica multivitamin thermafoliant",
+    "routine",
+    "midrand skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 35.83,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-11-17/renders/dermatologist.joburg/midrand-multivitamin-thermafoliant-75ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-17/renders/dermatologist.joburg/midrand-multivitamin-thermafoliant-75ml-short.mp4",
+   "sha256": "5a569a420518cf532969ba86da8f2b1f968639f92a3bc199eefebbbd6622a61c",
+   "thumbnail_path": "skincare-daily/2026-11-17/renders/dermatologist.joburg/midrand-multivitamin-thermafoliant-75ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-17/renders/dermatologist.joburg/midrand-multivitamin-thermafoliant-75ml-short.jpg",
+   "thumbnail_sha256": "4903f8faa7c0d381c320f27197ae3a379ea2c581176714ce10956eeb1db4cec1",
+   "captions_path": "skincare-daily/2026-11-17/renders/dermatologist.joburg/midrand-multivitamin-thermafoliant-75ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-17/renders/dermatologist.joburg/midrand-multivitamin-thermafoliant-75ml-short.en.srt",
+   "captions_sha256": "04ce66e93de26b81e58e4db2c5cb39e32833a31765aeefd1edc48f2b0af66b5c",
+   "listing_images": [
+    "skincare-daily/2026-11-17/images/d1117-102321-00.jpg",
+    "skincare-daily/2026-11-17/images/d1117-102321-01.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_jessica (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.43,
+    "true_peak": -1.85,
+    "packshot_match": 0.976,
+    "srt_cues": 10,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 44,
    "status": "ready"
   },
   {
@@ -1045,6 +1070,70 @@
   {
    "domain": "dermatology.durban",
    "handle": "@DermatologyDurbanUmhlanga",
+   "slot_sast": "2026-11-17 18:00",
+   "format": "video",
+   "slug": "umhlanga-multivitamin-power-recovery-cream-50ml",
+   "sku": "111507",
+   "variant": "50ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "multivitamin power recovery cream",
+    "listing_url": "https://dermalogica.co.za/products/multivitamin-pwr-recovery-cream-50ml?variant=50525434446138",
+    "checked": "2026-11-17",
+    "packshot": "skincare-daily/2026-11-17/images/d1117-111507-00.jpg",
+    "packshot_sha256": "2973886223bb885de7dc0daae524f74ffae4edeeb066b2e2ae055e84d418cde8",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/MultiVitaminPowerRecoveryCream_Bottle_9d8dc1d0-287e-4bde-b7eb-742973e1d55a.jpg?v=1779450596"
+   },
+   "title": "Dermalogica MultiVitamin Power Recovery Cream 50 mL: Benefits, Directions and Who It Suits",
+   "description": "Dermalogica multivitamin power recovery cream: treats + helps prevent stressed skin, from the uMhlanga hydration and layering desk.\n\nWe earn a commission if you buy through our link at https://dermatology.durban/.\n\n• Treats + helps prevent stressed skin\n• Fights environmental stressors with powerful multivitamins\n• Boosts skin resilience to prevent premature signs of skin aging\n• Provides immediate nourishment to hydrate + de-stress skin\n• How to use: After cleansing and toning, apply over face and neck with light, upward strokes. Use twice daily, morning and night.\n\nChapters:\n0:00 Overview\n0:17 Treats + helps prevent stressed skin\n0:49 Directions from the listing\n\ndermatology.durban is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/multivitamin-pwr-recovery-cream-50ml?variant=50525434446138, checked 2026-11-17); check the current listing before you buy.\n\nShop: https://dermatology.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #MultiVitaminPowerRecoveryCream #LayeringGuide",
+   "tags": [
+    "multivitamin power recovery cream",
+    "dermalogica multivitamin power recovery cream",
+    "hydration and layering",
+    "umhlanga skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 71.54,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-11-17/renders/dermatology.durban/umhlanga-multivitamin-power-recovery-cream-50ml.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-17/renders/dermatology.durban/umhlanga-multivitamin-power-recovery-cream-50ml.mp4",
+   "sha256": "c66d6b92b2c479cde576293de9db221bb0c259ec2d7abe66285c1fd714611799",
+   "thumbnail_path": "skincare-daily/2026-11-17/renders/dermatology.durban/umhlanga-multivitamin-power-recovery-cream-50ml.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-17/renders/dermatology.durban/umhlanga-multivitamin-power-recovery-cream-50ml.jpg",
+   "thumbnail_sha256": "85576a4333fa549229c4284911dda56e9fbc8d1018dcb728370c093e80bfb426",
+   "captions_path": "skincare-daily/2026-11-17/renders/dermatology.durban/umhlanga-multivitamin-power-recovery-cream-50ml.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-17/renders/dermatology.durban/umhlanga-multivitamin-power-recovery-cream-50ml.en.srt",
+   "captions_sha256": "1747934ad3b109d5dd50281d0be4857d289c85f5133ff954453e1f2a405fdd46",
+   "listing_images": [
+    "skincare-daily/2026-11-17/images/d1117-111507-00.jpg",
+    "skincare-daily/2026-11-17/images/d1117-111507-01.jpg",
+    "skincare-daily/2026-11-17/images/d1117-111507-03.jpg",
+    "skincare-daily/2026-11-17/images/d1117-111507-08.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_sarah (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.41,
+    "true_peak": -1.89,
+    "packshot_match": 0.97,
+    "srt_cues": 18,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 62,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.durban",
+   "handle": "@DermatologyDurbanUmhlanga",
    "slot_sast": "2026-11-17 20:00",
    "format": "short",
    "slug": "umhlanga-phyto-nature-oxygen-cream-50ml-short",
@@ -1487,6 +1576,69 @@
     "pass": true
    },
    "crossday_min_thumb_dist": 47,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.durban",
+   "handle": "@SkincareDurbanWestville",
+   "slot_sast": "2026-11-17 08:00",
+   "format": "short",
+   "slug": "westville-ultracalming-mist-177ml-short",
+   "sku": "110545",
+   "variant": "177ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "ultracalming mist",
+    "listing_url": "https://dermalogica.co.za/products/ultracalming-mist-177ml-110545?variant=46592473956666",
+    "checked": "2026-11-17",
+    "packshot": "skincare-daily/2026-11-17/images/d1117-110545-00.jpg",
+    "packshot_sha256": "cb5abe4025198e5615fd79eae9bc41b62b61305e29b2a6382e136503f9a89d12",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/UltraCalming-Mist_6oz.jpg?v=1696578733"
+   },
+   "title": "What Dermalogica UltraCalming Mist 177 mL Does: Soothes and Relieves Inflammation #shorts",
+   "description": "Dermalogica ultracalming mist: soothes and relieves inflammation, from the Westville body care desk.\n\nWe earn a commission if you buy through our link at https://skincare.durban/.\n\n• Soothes and relieves inflammation\n• Quickly relieves inflammation and discomfort\n• Helps condition skin Can be used after waxing or exfoliation for soothing benefits\n• How to use: After cleansing, spray over face, neck and chest with eyes closed. For added benefits, press into skin. May also be sprayed onto fingertips or dampened cotton pad and applied to the skin with light, upward strokes. Follow with UltraCalming Serum Concentrate.\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/ultracalming-mist-177ml-110545?variant=46592473956666, checked 2026-11-17); check the current listing before you buy.\n\nShop: https://skincare.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #UltraCalmingMist #BodyCare #shorts",
+   "tags": [
+    "ultracalming mist",
+    "dermalogica ultracalming mist",
+    "body care",
+    "westville skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 40.13,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-11-17/renders/skincare.durban/westville-ultracalming-mist-177ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-17/renders/skincare.durban/westville-ultracalming-mist-177ml-short.mp4",
+   "sha256": "8382b688be22da95161efc74209df55afa0af0b3571330b25e064328dff19c20",
+   "thumbnail_path": "skincare-daily/2026-11-17/renders/skincare.durban/westville-ultracalming-mist-177ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-17/renders/skincare.durban/westville-ultracalming-mist-177ml-short.jpg",
+   "thumbnail_sha256": "7c301e80c4aae47d87a40e2be9f8b32b3355c5d520eea0552f47f7d3ae6badaa",
+   "captions_path": "skincare-daily/2026-11-17/renders/skincare.durban/westville-ultracalming-mist-177ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-17/renders/skincare.durban/westville-ultracalming-mist-177ml-short.en.srt",
+   "captions_sha256": "901bba05f8b9f79e2702e087df07cbaed693012285ed2b7d435dabd95670fe24",
+   "listing_images": [
+    "skincare-daily/2026-11-17/images/d1117-110545-00.jpg",
+    "skincare-daily/2026-11-17/images/d1117-110545-01.jpg",
+    "skincare-daily/2026-11-17/images/d1117-110545-02.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_bella (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.17,
+    "true_peak": -1.47,
+    "packshot_match": 0.976,
+    "srt_cues": 10,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 51,
    "status": "ready"
   },
   {

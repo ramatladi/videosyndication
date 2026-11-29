@@ -30,6 +30,18 @@
     },
     {
       "channel": "@DermatologistJoburgMidrand",
+      "time": "12:00",
+      "format": "short",
+      "status": "staged_awaiting_youtube_receipt",
+      "youtube_id": null,
+      "sku": "102321",
+      "title": "Routine Builder: Dermalogica MultiVitamin Thermafoliant 75 mL #shorts",
+      "manifest_slug": "midrand-multivitamin-thermafoliant-75ml-short",
+      "media_sha256": "5a569a420518cf532969ba86da8f2b1f968639f92a3bc199eefebbbd6622a61c",
+      "asset_checksums_verified": true
+    },
+    {
+      "channel": "@DermatologistJoburgMidrand",
       "time": "16:00",
       "format": "short",
       "status": "youtube_published",
@@ -199,6 +211,18 @@
     },
     {
       "channel": "@DermatologyDurbanUmhlanga",
+      "time": "18:00",
+      "format": "regular",
+      "status": "staged_awaiting_youtube_receipt",
+      "youtube_id": null,
+      "sku": "111507",
+      "title": "Dermalogica MultiVitamin Power Recovery Cream 50 mL: Benefits, Directions and Who It Suits",
+      "manifest_slug": "umhlanga-multivitamin-power-recovery-cream-50ml",
+      "media_sha256": "c66d6b92b2c479cde576293de9db221bb0c259ec2d7abe66285c1fd714611799",
+      "asset_checksums_verified": true
+    },
+    {
+      "channel": "@DermatologyDurbanUmhlanga",
       "time": "20:00",
       "format": "short",
       "status": "youtube_scheduled",
@@ -287,6 +311,18 @@
       "media_sha256": "2de5a3a4c747ca0bfd3dc3d7a48a0af087df89c33d2db59917ccd0b25bf87af4",
       "asset_checksums_verified": true,
       "publish_at": "2026-11-28T02:55:43Z"
+    },
+    {
+      "channel": "@SkincareDurbanWestville",
+      "time": "08:00",
+      "format": "short",
+      "status": "staged_awaiting_youtube_receipt",
+      "youtube_id": null,
+      "sku": "110545",
+      "title": "What Dermalogica UltraCalming Mist 177 mL Does: Soothes and Relieves Inflammation #shorts",
+      "manifest_slug": "westville-ultracalming-mist-177ml-short",
+      "media_sha256": "8382b688be22da95161efc74209df55afa0af0b3571330b25e064328dff19c20",
+      "asset_checksums_verified": true
     },
     {
       "channel": "@SkincareDurbanWestville",
@@ -420,10 +456,10 @@
     }
   ],
   "reconciliation": {
-    "staged_files_verified": 32,
+    "staged_files_verified": 35,
     "missing_renders": 0,
     "youtube_ids_recorded": 32,
-    "producer_refreshed": "2026-11-29T19:45+02:00"
+    "producer_refreshed": "2026-11-29T20:08+02:00"
   },
   "youtube_ids_recorded": 32
 }
