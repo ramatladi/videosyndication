@@ -748,13 +748,18 @@ def thumbs(date, only=()):
             continue
         vv = dict(v); vv['channel'] = spec['channels'][v['domain']]; vv.update({x: vv['channel'][x] for x in ('locality', 'desk', 'credential_line', 'voice')})
         photos = list(dict.fromkeys(x['image'] for x in v['scenes'] if x.get('image') and x['image'] != v['packshot']))
+        # more candidates (29 Nov): the SKU's other listing images that passed the image review (skip.json) and the NOPE filter
+        skip_ = json.load(open(f'{w}/skip.json')) if os.path.exists(f'{w}/skip.json') else []
+        allimg = json.load(open(f'{w}/images.json')) if os.path.exists(f'{w}/images.json') else {}
+        photos += [x['file'] for x in allimg.get(v['sku'], [])[1:] if x['file'] not in skip_ and not NOPE.search(x['url'])
+                   and x['file'] not in photos and os.path.exists(f"{STORE}/{x['file']}")]
         best = None
         texts = list(dict.fromkeys([v['thumb']['text'], THUMB_FALLBACK[CH[v['domain']][1]], 'How to use it'] + [t for L in ANGLE_THUMB.values() for t in L]))
-        for lay, txt in [(l, t) for t in texts for l in ['right', 'left', 'center', 'split'] + [('photo', p) for p in photos]]:
+        for lay, txt in [(l, t) for t in texts for l in ['right', 'left', 'center', 'split'] + [('photo', p, c) for p in photos for c in ((0.5, 0.4), (0.5, 0.1), (0.5, 0.9))]]:
             if best and best[0] >= 48: break
             th = {'text': txt, 'kicker': v['thumb']['kicker']}
-            th.update(layout='photo', photo=lay[1]) if isinstance(lay, tuple) else th.update(layout=lay)
-            vv['thumb'] = th; Fe.thumbnail(vv, '/tmp/sk-t.jpg'); h = Q.dhash(Image.open('/tmp/sk-t.jpg'))
+            th.update(layout='photo', photo=lay[1], centering=list(lay[2])) if isinstance(lay, tuple) else th.update(layout=lay)
+            vv['thumb'] = th; tj = f'/tmp/sk-t-{os.getpid()}.jpg'; Fe.thumbnail(vv, tj); h = Q.dhash(Image.open(tj))
             d = min([Q.ham(h, o) for o in prev + list(done.values())] or [256])
             if best is None or d > best[0]: best = (d, dict(th), h)
         v['thumb'] = best[1]; vv['thumb'] = best[1]; done[v['slug']] = best[2]
@@ -793,7 +798,7 @@ def stage(date, media):
         for ext, nm in (('.mp4', '.mp4'), ('.jpg', '.jpg'), ('.srt', '.en.srt')):
             shutil.copy2(f"{out}/{v['slug']}{ext}", f"{d}/{v['slug']}{nm}"); files[nm] = f"{base}/renders/{v['domain']}/{v['slug']}{nm}"
         assert sha(f"{d}/{v['slug']}.mp4") == r['mp4_sha256']
-        ims = sorted({v['packshot']} | {s['image'] for s in v['scenes'] if s.get('image')})
+        ims = sorted({v['packshot']} | {s['image'] for s in v['scenes'] if s.get('image')} | ({v['thumb']['photo']} if v.get('thumb', {}).get('photo') else set()))
         for i in ims: shutil.copy2(f'{STORE}/{i}', f'{dst}/images/{i}')
         meta = json.load(open(f"{out}/{v['slug']}.json"))
         items[v['slug']] = {'domain': v['domain'], 'handle': CH[v['domain']][0], 'slot_sast': f"{date} {v['slot_sast']}", 'format': v['format'],

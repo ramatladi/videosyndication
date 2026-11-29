@@ -272,7 +272,7 @@ def thumbnail(v, path):
         cw = 430; card, m = product_card(pack, cw, cw, 34); im.paste(card, ((W - cw) // 2 - m, 230 - m), card)
         tx, width = None, W - 120
     else:  # photo: store lifestyle photo behind, product card bottom-right
-        bg = ImageOps.fit(img(v['thumb']['photo']), (W, H), Image.LANCZOS, centering=(0.5, 0.4))
+        bg = ImageOps.fit(img(v['thumb']['photo']), (W, H), Image.LANCZOS, centering=tuple(v['thumb'].get('centering') or (0.5, 0.4)))
         im.paste(bg); xs = np.clip((0.78 - np.arange(W) / W) / 0.33, 0, 1) ** 0.9 * 215
         a = Image.fromarray(np.tile(xs.astype(np.uint8), (H, 1)), 'L')
         im.paste(Image.new('RGB', (W, H), (10, 10, 12)), (0, 0), a)

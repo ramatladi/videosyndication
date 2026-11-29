@@ -46,3 +46,8 @@ out.length+' products'
   creams with no SPF); `fit100()` cuts over-long titles at a word, never mid-word, and angle titles prefer templates that fit in 100
   characters. Renders run two at a time (the container has 2 CPUs): about 0.8 items a minute in total, so ~100 items per run.
   Heal days 14-17 Nov planned first (heal-first rule), then 27 Nov.
+- 29 Nov 2026 run (for 30 Nov): heal backlog 14-29 Nov (20, 22, 25, 27, 28, 29 never staged). Heal-first: 14-21 Nov planned and
+  rendered first. Heal-day thumbnails kept failing the 14-day check at 37-39 (limit 40), so `thumbs()` now also tries the SKU's other
+  reviewed listing images (not in skip.json, not NOPE) and three vertical crops of each photo (`thumb.centering`, read by
+  `feature.thumbnail`); `stage` lists a thumbnail photo among the item's listing images; the dHash scratch file is per process
+  (two renders run in parallel).
