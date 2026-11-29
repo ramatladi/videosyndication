@@ -105,15 +105,61 @@ tooling (loopkit, craft rules above) stays in the repo for reference but is not 
    short singable lines, a clear hook in the chorus title line; nothing borrowed from existing songs, no brand names, no
    mention of AI). Voice from the act: female act → female lead, male → male lead, mixed duo → duet, group → lead + backing.
    Title: original 2-4 words, usually from the hook; WebSearch it as for any title.
+   From mtr057 every song follows "Love songs only, written to be hits" below (it overrides this step where they differ).
 3. Prompt (the GUIDE palette for the style): "<Genre> song, about 3.5 minutes, <bpm> BPM, <key>. <mood>. <voice and
    harmonies>. <3-6 instruments from the palette>. <drum pattern of the style>. Structure: instrumental intro (16 bars),
    verse, pre-chorus, chorus, short instrumental break, verse 2, chorus, stripped bridge, final chorus, instrumental outro
-   that fades. Clean, wide mix with a tight mono low end." Vary key and tempo from `recent`.
+   that fades." From mtr057 use the hit structure below instead (short intro, chorus early). Clean, wide mix with a tight mono low end." Vary key and tempo from `recent`.
 4. `generate_music` (model music/mureka-v9.5, prompt, lyrics); poll `check_job` (~2-3 min) for the cdn.creativeclaw.co URL.
 5. Spec `songs/mtrNNN.json`: id, title, artist, style, `vocals: true`, `source` {generator "creative-claw", model, job_id,
    audio_url, prompt, lyrics}. `check`, then `build` (it measures key/BPM into the spec), then the usual video checks,
    `describe.py ... --vocals` (key/BPM from the spec after the build) and scheduling. A track under 179 s is refused:
    generate once more (another 30 credits); if that also fails, leave the slot empty and notify Sello.
+
+### Love songs only, written to be hits (Sello, 29 Nov 2026)
+Every Mirage song from mtr057 is about something that happens in a romantic relationship, and every song is written to
+become a hit. `song_release.py next` prints the `theme` for the slot, rotating through the whole story of a relationship
+(first spark, crush, first date, falling in love, devotion, missing you, jealousy, the argument, break-up, heartbreak,
+making up, moving on, commitment, making it together, the one that got away, rekindled love). Put it in the spec as
+`"theme"` (check refuses a song without it) and build the title, the lyrics and the prompt around it.
+
+Hit-writing rules (binding):
+1. **One feeling, one situation.** The whole song is one clear moment in that theme, told to "you", in everyday words
+   anyone could say out loud. No abstract poetry, no beach-and-sunset filler; the place is only the backdrop.
+2. **Title = the hook.** 2-4 words a listener would type into a search box after hearing it ("Don't Call Me Back",
+   "Stay One More Night"). It is the first or last line of the chorus and is sung at least three times in each chorus.
+3. **Chorus early.** Vocals start by 0:10; the first chorus lands by about 0:40, so a Short's viewers hear the hook before
+   they scroll. Structure for the prompt: 4-bar intro, verse 1 (short), pre-chorus, chorus, post-chorus (a wordless or
+   one-word vocal hook over the drop), verse 2, pre-chorus, chorus, bridge (the emotional turn), final chorus raised
+   (key change or extra harmonies), short outro.
+4. **The first line hooks.** Open verse 1 on a specific, vivid moment ("Your jacket's still on my chair"), not scenery.
+5. **Contrast and lift.** Verses low and conversational, pre-chorus building, chorus higher, wider and repeated; the
+   post-chorus hook is short enough to hum after one listen.
+6. **Fresh, specific detail** in the verses (a text left on read, a key on the counter, a song in the car) and no stock
+   rhymes (fire/desire, heart/apart) unless the line turns them.
+7. **Before generating,** read the chorus out loud: if the title is not obvious, the hook is not singable in one breath,
+   or the feeling is unclear, rewrite it.
+Prompt additions: "<theme> love song, radio-ready pop topline over <genre>, chorus by 0:40, big catchy hook, emotional
+lead vocal, short intro" + the style palette as before.
+
+### Lyrics in the description (Sello, 29 Nov 2026)
+`describe.py` puts the theme and the full lyrics of a sung song into the YouTube description (found in the spec by title,
+or `--spec`), adds love-song search tags ("<title> lyrics", "love song", "breakup song" … by theme), and credits every
+photo. It refuses a description over 5,000 characters: shorten the mood line, never cut the lyrics.
+
+### Photo rotation (Sello, 29 Nov 2026)
+Every video and Short rotates through **4 photos** (about 45 s each, soft cross-fades, a different slow camera move on
+each) instead of one still. `build --photo <lead> --extra-photo <2> --extra-photo <3> --extra-photo <4>`.
+- Photo 1 (the lead, the opening frame): chosen by the existing tiers (bikini, then fashion, then nature). It stays an
+  attractive adult woman: every top release so far had one, and the two scenery-only uploads got 18 and 57 views.
+- Photos 2-4 fit the song's theme: at least one tasteful **adult couple** shot that tells the theme (laughing together,
+  dancing, a hug at sunset, walking apart on a beach for a break-up; no kissing close-ups, nothing sexual), plus another
+  woman / fashion shot and at most one scenery shot. Same rules for every photo: clearly adults, tasteful, no logos, text,
+  watermarks or alcohol branding, never a photo already in the ledger (check page URL and id), crop and look at each
+  with Read. Use `--photo-kind couple` only when the lead itself is a couple.
+- Record them in the spec as `"photo": {..., "extra": [{"url", "page", "photographer", "kind", "source"}, ...]}` so the
+  description credits them all. If a run cannot find three extra qualifying photos within its API budget, build with
+  the ones it has (one photo is still allowed) and say so in the report.
 
 ### Pending songs, missed slots and the backup check (Sello, 10 Nov 2026)
 On 9 Nov the 09:37 run built mtr035 and then its session was paused for ~20 hours; the 19:55 slot passed with nothing

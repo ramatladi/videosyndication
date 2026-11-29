@@ -4,7 +4,7 @@
                                                                 plus `pending`: generated songs not yet scheduled (resume those first)
     python3 mirage/song_release.py check  --spec mirage/songs/mtrNNN.json
     python3 mirage/song_release.py build  --spec mirage/songs/mtrNNN.json --format video|short --photo out/mtrNNN.jpg \
-            --photographer "Name" --photo-page URL [--photo-kind bikini|fashion|nature]
+            --photographer "Name" --photo-page URL [--photo-kind bikini|fashion|couple|nature] [--extra-photo out/mtrNNN_2.jpg ...]
     python3 mirage/song_release.py record --spec mirage/songs/mtrNNN.json --date YYYY-MM-DD --slot YYYY-MM-DDTHH:MM \
             --format video|short --uuid UUID --media URL [--photo-kind ...] [--replaces mtrXXX]
 
@@ -86,7 +86,9 @@ def nxt(slot=None):
     style = CYCLE[len(hand) % len(CYCLE)]
     if hand and hand[-1]['style'] == style: style = CYCLE[(len(hand) + 1) % len(CYCLE)]
     act = pick_act(style, L)
-    print(json.dumps({'release': f'mtr{n:03d}', 'style': style, 'artist': act['name'], 'artist_line': act['line'],
+    themed = [x for x in L if x.get('theme')]
+    theme = THEMES[len(themed) % len(THEMES)]
+    print(json.dumps({'release': f'mtr{n:03d}', 'style': style, 'theme': theme, 'artist': act['name'], 'artist_line': act['line'],
                       'artist_kind': act['kind'], 'artist_gender': act['gender'], 'artist_heritage': act['heritage'],
                       'slot': slot, 'make': slot_source(slot),
                       'pending': pend,   # non-empty: RESUME pending[0] (no new generation); release/style/artist above are for a new song only
@@ -95,6 +97,15 @@ def nxt(slot=None):
 
 
 GEN_FIELDS = ['id', 'title', 'artist', 'style', 'source']
+# Every song is about one moment in a romantic relationship and is written to be a hit (Sello, 29 Nov 2026). `next`
+# rotates through these so the catalogue covers the whole story of a relationship; each spec records it in "theme".
+THEMES = ['first spark (meeting someone, instant attraction)', 'crush (falling for someone, not saying it yet)',
+          'first date and new romance', 'falling in love', 'deep romance and devotion', 'missing you (long distance, apart)',
+          'jealousy and doubt', 'the argument (fighting, saying things you regret)', 'break-up (walking away)',
+          'heartbreak (the pain after)', 'making up (forgiveness, second chance)', 'moving on and loving again',
+          'commitment (moving in, the proposal, forever)', 'making it together (chasing success side by side)',
+          'the one that got away', 'rekindled love (an old flame comes back)']
+FIRST_THEMED = 57   # specs from mtr057 on must carry a theme (earlier songs predate the rule)
 
 
 def lint(spec):
@@ -105,6 +116,8 @@ def lint(spec):
             if not src.get(k): err.append(f'source.{k} missing')
         if not str(src.get('audio_url', '')).startswith('https://cdn.creativeclaw.co/'): err.append('source.audio_url must be the completed Creative Claw CDN URL')
         if spec.get('vocals') and not src.get('lyrics'): err.append('a vocal song needs the lyrics it was sung from in source.lyrics')
+        if int(spec['id'][3:]) >= FIRST_THEMED and spec.get('theme') not in THEMES:
+            err.append('"theme" missing or not one of THEMES: set it to the theme `next` printed and write the lyrics, title and prompt about it (GUIDE "Love songs only")')
         if re.search(r'\bA\.?I\.?\b|artificial intelligence', spec['title'] + ' ' + str(src.get('lyrics', '')), re.I): err.append('title/lyrics mention AI')
     else:
         import song as G
@@ -150,11 +163,13 @@ def build(a):
     vs = 'video_short.py' if a.format == 'short' else 'video.py'
     subprocess.run([sys.executable, os.path.join(HERE, vs), '--image', a.photo, '--audio', base + '.delivery.wav', '--aac', base + '.m4a',
                     '--title', spec['title'], '--style', spec['style'], '--credit', '-', '--artist', spec['artist'], '--out', base + '.mp4']
-                   + (['--vocals'] if spec.get('vocals') else []), check=True)
+                   + (['--vocals'] if spec.get('vocals') else [])
+                   + sum((['--extra-image', x] for x in (a.extra_photo or [])), []), check=True)
     p = {'release': rid, 'title': spec['title'], 'artist': spec['artist'], 'style': spec['style'], 'key': spec['key'], 'bpm': spec['bpm'],
          'photographer': a.photographer, 'photo_page': a.photo_page, 'photo_kind': a.photo_kind, 'format': a.format, 'qc': q['status'],
          'lufs': q['files']['wav']['integrated_lufs'], 'reference': spec.get('reference'),
-         'source': spec.get('source'), 'vocals': bool(spec.get('vocals'))}
+         'source': spec.get('source'), 'vocals': bool(spec.get('vocals')), 'photos': 1 + len(a.extra_photo or []),
+         'extra_photos': (spec.get('photo') or {}).get('extra', [])}
     try:
         sys.path.insert(0, V2); import ears; ears.ensure_deps()
         r = subprocess.run([sys.executable, os.path.join(V2, 'ears.py'), base + '.mp3'], capture_output=True, text=True, timeout=600)
@@ -176,7 +191,8 @@ def record(a):
                           'vocals': bool(spec.get('vocals')),
                           'spec': f'mirage/songs/{rid}.json', 'photographer': p['photographer'], 'photo_page': p['photo_page'],
                           'photo_kind': a.photo_kind or p.get('photo_kind') or 'bikini', 'metricool_uuid': a.uuid, 'media_url': a.media,
-                          'reference': spec.get('reference'), 'ears': p.get('ears')})
+                          'reference': spec.get('reference'), 'ears': p.get('ears'), 'theme': spec.get('theme'),
+                          'photos': p.get('photos', 1), 'extra_photos': p.get('extra_photos', [])})
     if a.replaces:
         for r in L['releases']:
             if r['release'] == a.replaces: r['replaced_by'] = rid; r['status'] = 'replaced before publishing (old engine)'
@@ -190,7 +206,8 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['next', 'check', 'build', 'record', 'drop'])
     for k in ('spec', 'reason', 'photo', 'photographer', 'photo-page', 'date', 'slot', 'uuid', 'media', 'replaces'): ap.add_argument('--' + k)
     ap.add_argument('--format', choices=['video', 'short'], default='video')
-    ap.add_argument('--photo-kind', choices=['bikini', 'fashion', 'nature'], default=None)
+    ap.add_argument('--photo-kind', choices=['bikini', 'fashion', 'couple', 'nature'], default=None)
+    ap.add_argument('--extra-photo', action='append', help='build: a further photo for the rotating background (repeat; GUIDE "Photo rotation")')
     a = ap.parse_args()
     if a.cmd == 'next': nxt(a.slot)
     elif a.cmd == 'check':

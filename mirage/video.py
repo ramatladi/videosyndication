@@ -144,6 +144,7 @@ def main():
     ap.add_argument('--artist', default='DJ Velvet Purple')
     ap.add_argument('--vocals', action='store_true', help='a sung song: the style line drops "Instrumental"')
     ap.add_argument('--aac', help='final AAC (.m4a) to copy into the MP4 unchanged (the stream QC measures)')
+    ap.add_argument('--extra-image', action='append', default=[], help='more photos: the background rotates through all of them (slideshow.py)')
     a = ap.parse_args()
     global ARTIST, VOCALS; ARTIST = a.artist; VOCALS = a.vocals
     sr, x = wavfile.read(a.audio)
@@ -175,12 +176,16 @@ def main():
     else:
         xs = f"(iw-iw/zoom)/2+{dx:.3f}*(iw-iw/zoom)/2*on/{nframes}"
         ys = f"(ih-ih/zoom)/2+{dy:.3f}*(ih-ih/zoom)/2*on/{nframes}"
-    fc = (f"[0:v]zoompan=z='{z}':x='{xs}':y='{ys}':d=1:s={W}x{H}:fps={FPS},format=rgba[bg];"
+    rotate = bool(a.extra_image)
+    if rotate:
+        _sys.path.insert(0, HERE); from slideshow import make_bg
+        make_bg([a.image] + a.extra_image, W, H, FPS, dur, os.path.join(work, 'bg.mp4'), seed=a.title)
+    fc = (("[0:v]format=rgba[bg];" if rotate else f"[0:v]zoompan=z='{z}':x='{xs}':y='{ys}':d=1:s={W}x{H}:fps={FPS},format=rgba[bg];") +
           f"[bg][1:v]overlay=0:0:format=auto[a];"
           f"[a][2:v]overlay=x={(W - BWt) // 2}:y={title_top - 40 - BHt}:format=auto[b];"
           f"[b]fade=t=in:st=0:d=1,fade=t=out:st={dur - 2:.3f}:d=2,format=yuv420p[v]")
     cmd = ['ffmpeg', '-y', '-v', 'error',
-           '-loop', '1', '-framerate', str(FPS), '-t', f'{dur:.3f}', '-i', os.path.join(work, 'bg.png'),
+           ] + (['-i', os.path.join(work, 'bg.mp4')] if rotate else ['-loop', '1', '-framerate', str(FPS), '-t', f'{dur:.3f}', '-i', os.path.join(work, 'bg.png')]) + [
            '-loop', '1', '-framerate', str(FPS), '-t', f'{dur:.3f}', '-i', os.path.join(work, 'ov.png'),
            '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{BWt}x{BHt}', '-r', str(FPS), '-i', 'pipe:0',
            '-i', a.audio] + (['-i', a.aac] if a.aac else []) + ['-filter_complex', fc, '-map', '[v]', '-map', ('4:a' if a.aac else '3:a'),
