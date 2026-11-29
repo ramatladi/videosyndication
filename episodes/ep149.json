@@ -1,0 +1,466 @@
+{
+ "engine": "cast",
+ "id": 149,
+ "slug": "who-is-that",
+ "title": "Who Is That",
+ "trend": "TikTok 'Wait hold on, who's that?' soft launch (lip-sync used to reveal a new partner or friend in the corner of a photo; Virlo TikTok trends, Fresh, 177-277 creators in the last 7 days, new this week, top 2M, updated Nov 28 2026, US) + Christmas-decorating weekend after Thanksgiving ('The tree goes up', Postdom) — make-up for the missed 08:00 slot of Nov 29",
+ "target_seconds": 180,
+ "length_reason": "Soft-launch reveal clips are quick one-clip videos well under a minute, so this stays at the shortest film length, 3:00, which also fits Instagram's 3-minute limit.",
+ "scene": "living_room",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "wait, hold on",
+  "who is that?",
+  "maya's weekend photos"
+ ],
+ "youtube_title": "Dad Investigates The Mystery Guest In My Photos | Funny Cartoon",
+ "description": "Maya posted three photos this weekend and every one has a mystery guest: two hot chocolates, a mitten with no thumb, a short round shadow. Dad is investigating, and the family group chat has four hundred unread messages.\n\n#cartoon #animation #funny #comedy #family",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny cartoon",
+  "comedy",
+  "cartoons",
+  "dad",
+  "family",
+  "group chat",
+  "pig",
+  "christmas"
+ ],
+ "tiktok_caption": "dad found a mystery guest in all my weekend photos 🐷 #cartoon #animation #funny #comedy #family",
+ "cast": [
+  {
+   "id": "ron",
+   "name": "Dad Ron",
+   "kind": "human",
+   "color": "#f1c27d",
+   "scale": 1.05,
+   "hair": {
+    "style": "short",
+    "color": "#5d4037"
+   },
+   "top": {
+    "color": "#c0392b",
+    "pattern": "stripes",
+    "pattern_color": "#ecf0f1"
+   },
+   "bottom": "#2c3e50",
+   "shoes": "#6d4c41",
+   "accessories": [
+    "glasses",
+    "mustache"
+   ],
+   "eye": "round",
+   "brows": "angry",
+   "mouth": "frown",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "maya",
+   "name": "Maya",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "long",
+    "color": "#2b1b17"
+   },
+   "top": {
+    "color": "#9b59b6",
+    "pattern": "hoodie"
+   },
+   "bottom": "#34495e",
+   "shoes": "#ecf0f1",
+   "accessories": [
+    "beanie:#27ae60"
+   ],
+   "eye": "sleepy",
+   "brows": "neutral",
+   "mouth": "smile",
+   "voice": {
+    "id": "af_nova",
+    "pitch": 1,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "chat",
+   "name": "The Group Chat",
+   "kind": "mascot",
+   "shape": "phone",
+   "color": "#2c3e50",
+   "case": "#f39c12",
+   "accessories": [
+    "headphones"
+   ],
+   "eye": "big",
+   "brows": "raised",
+   "mouth": "smile",
+   "voice": {
+    "id": "bf_alice",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "pickles",
+   "name": "Pickles",
+   "kind": "animal",
+   "ears": "bear",
+   "color": "#f5a3b5",
+   "belly": "#fbd3dc",
+   "inner": "#e57390",
+   "scale": 0.85,
+   "top": {
+    "color": "#2980b9",
+    "pattern": "plain"
+   },
+   "accessories": [
+    "scarf:#c0392b"
+   ],
+   "eye": "happy",
+   "brows": "neutral",
+   "mouth": "smile",
+   "voice": {
+    "id": "am_fenrir",
+    "pitch": -1,
+    "tempo": 0.95
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "ron",
+   "text": "Maya. Wait. Hold on. Who is that?",
+   "shot": "CU",
+   "gesture": "point",
+   "jump": true,
+   "after": "record_scratch"
+  },
+  {
+   "spk": "maya",
+   "text": "Dad, it is a picture of hot chocolate.",
+   "shot": "TWO",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "ron",
+   "text": "Two hot chocolates. You only have one mouth.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "chat",
+   "text": "Hi. I am the family group chat. I have four hundred unread messages and they are all about this.",
+   "shot": "chat",
+   "gesture": "wave"
+  },
+  {
+   "spk": "chat",
+   "text": "Maya posted three photos this weekend. Every single one has a mystery guest.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "maya",
+   "text": "It is a soft launch. You are not supposed to investigate a soft launch.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "ron",
+   "text": "I am your father. Investigating is my only hobby.",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "ron",
+   "text": "Photo one. Two hot chocolates. One with extra whipped cream.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "ron",
+   "text": "Who needs that much whipped cream? A criminal? A drummer?",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "maya",
+   "text": "Somebody who likes whipped cream, Dad.",
+   "shot": "TWO",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "chat",
+   "text": "Aunt Lorraine replied with a magnifying glass and the word, interesting.",
+   "shot": "chat",
+   "gesture": "talk",
+   "after": "ding"
+  },
+  {
+   "spk": "ron",
+   "text": "Photo two. The ice rink. And in the corner, a mitten.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "ron",
+   "text": "A pink mitten. A very small, very round mitten.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "ron",
+   "text": "This mitten has no thumb. What kind of person has no thumb?",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "chat",
+   "text": "Grandpa replied, maybe he is a mitten guy. Then he sent a picture of his own thumb.",
+   "shot": "chat",
+   "gesture": "shrug",
+   "after": "boing"
+  },
+  {
+   "spk": "ron",
+   "text": "Because last time you soft launched, it was a boy named Tanner who called me bro.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "ron",
+   "text": "Photo three. Your selfie by the Christmas lights. And a shadow.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "ron",
+   "text": "The shadow is short. And round. And it is very hairy.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "ron",
+   "text": "Is he short and round and hairy? Is he a wrestler? Is he older than me?",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "maya",
+   "text": "He is younger than you. Much younger.",
+   "shot": "TWO",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "ron",
+   "text": "How much younger?",
+   "shot": "ron",
+   "gesture": "think",
+   "pre": 0.6
+  },
+  {
+   "spk": "maya",
+   "text": "Like, one.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "ron",
+   "text": "One year? Maya, he is a baby!",
+   "shot": "CU",
+   "gesture": "facepalm",
+   "jump": true,
+   "after": "sting"
+  },
+  {
+   "spk": "ron",
+   "text": "I want to meet him. Today. Bring him to dinner.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "maya",
+   "text": "Okay. But you have to promise not to freak out.",
+   "shot": "TWO",
+   "gesture": "think"
+  },
+  {
+   "spk": "chat",
+   "text": "He has put up the Christmas lights three times this weekend because they were not even.",
+   "shot": "chat",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "ron",
+   "text": "They were not even, Maya.",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "maya",
+   "text": "Dad. Every weekend I have been going to the farm on Miller Road.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "maya",
+   "text": "They have rescue animals. I have been volunteering. And I met someone.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "ron",
+   "text": "A farmer? He is one and he is a farmer?",
+   "shot": "ron",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "maya",
+   "text": "No, Dad. He is a pig.",
+   "shot": "CU",
+   "gesture": "shrug",
+   "pre": 0.8
+  },
+  {
+   "spk": "chat",
+   "text": "Every single person in the group chat just typed the word pig.",
+   "shot": "chat",
+   "gesture": "arms_up",
+   "after": "whoosh"
+  },
+  {
+   "spk": "ron",
+   "text": "A pig. The hot chocolate.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "maya",
+   "text": "Whipped cream only. No chocolate. Chocolate is bad for pigs.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "ron",
+   "text": "The round mitten with no thumb.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "maya",
+   "text": "It is a hoof warmer. I knitted it. It took me nine days.",
+   "shot": "TWO",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "ron",
+   "text": "And the short, round, hairy shadow.",
+   "shot": "CU",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "maya",
+   "text": "That one is Pickles. And also kind of Grandpa. They were standing very close.",
+   "shot": "TWO",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "chat",
+   "text": "Grandpa replied, it was me. I am honored.",
+   "shot": "chat",
+   "gesture": "wave"
+  },
+  {
+   "spk": "ron",
+   "text": "So where is this Pickles now?",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "maya",
+   "text": "Okay, do not freak out.",
+   "shot": "TWO",
+   "gesture": "think",
+   "pre": 0.6
+  },
+  {
+   "spk": "maya",
+   "text": "He is behind the couch. Eating the popcorn off the Christmas tree.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "pickles",
+   "text": "Hello. I am Pickles. Your tree is delicious.",
+   "shot": "pickles",
+   "gesture": "wave",
+   "after": "boing"
+  },
+  {
+   "spk": "ron",
+   "text": "The pig talks.",
+   "shot": "ron",
+   "gesture": "facepalm",
+   "pre": 0.8
+  },
+  {
+   "spk": "pickles",
+   "text": "Only on weekends. Also, your lights are not even.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "ron",
+   "text": "Thank you. Finally. Someone in this family with eyes.",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "chat",
+   "text": "Breaking news. Dad has a new best friend. Maya is crying in the kitchen.",
+   "shot": "chat",
+   "gesture": "talk"
+  },
+  {
+   "spk": "ron",
+   "text": "Pickles, you can stay for dinner. Do you like ham?",
+   "shot": "CU",
+   "gesture": "wave"
+  },
+  {
+   "spk": "pickles",
+   "text": "Absolutely not.",
+   "shot": "pickles",
+   "gesture": "cross",
+   "pre": 0.9,
+   "after": "rimshot"
+  },
+  {
+   "spk": "chat",
+   "text": "Aunt Lorraine just posted a photo with a mystery hand in it.",
+   "shot": "chat",
+   "gesture": "point"
+  },
+  {
+   "spk": "maya",
+   "text": "Wait. Hold on.",
+   "shot": "TWO",
+   "gesture": "think"
+  },
+  {
+   "spk": "all",
+   "text": "Who is that?",
+   "shot": "W",
+   "gesture": "arms_up",
+   "jump": true,
+   "after": "sting"
+  }
+ ]
+}
