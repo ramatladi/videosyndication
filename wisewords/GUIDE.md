@@ -10,8 +10,8 @@ The studio art lives in `wisewords/scene.py`; `render.py` handles the camera (al
 shots), captions, headline band and the quote card.
 
 ## Where episodes go (from ww030, 23 Oct 2026)
-- YouTube channel "Marco Reyes - Mr. Wise Words" (@MrWiseWords, Metricool brand 7614792): six uploads a day, every one a different episode: 4 Shorts (the 1080×1920 file, YouTube type "short") at 08:00, 12:00, 18:00 and 22:00 America/New_York, and 2 regular videos (the 1920×1080 file, YouTube type "video") at 15:00 and 20:00.
-- TikTok + Instagram Reels (Metricool brand everythingyouwant_tv, 7321327): only the two video-slot episodes, as their 1080×1920 version, at the same time as the YouTube video.
+- YouTube channel "Marco Reyes - Mr. Wise Words" (@MrWiseWords, Metricool brand 7614792): from 30 Nov 2026 THREE uploads a day (Sello, 29 Nov 2026; it was six), every one a different episode: 2 Shorts (the 1080×1920 file, YouTube type "short") at 08:00 and 18:00 America/New_York, and 1 regular video (the 1920×1080 file, YouTube type "video") at 20:00. The 12:00 Short, 15:00 video and 22:00 Short are retired: never fill them. Why: at six a day the channel averaged about 20 views an upload, and after 15 Nov most uploads got 1–6 views; fewer, stronger episodes get more of YouTube's test audience each.
+- TikTok + Instagram Reels (Metricool brand everythingyouwant_tv, 7321327): only the video-slot episode, as their 1080×1920 version, at the same time as the YouTube video.
 - Nothing goes to the everythingyouwant_tv YouTube channel any more (episodes up to ww029 stay there).
 - Titles and descriptions never carry #shorts.
 
@@ -57,8 +57,12 @@ American (a name, a town, a job, one problem) across six chapters. In each chapt
 happens, the character remembers or hears the quote at that moment, and what they do next
 shows the lesson. The quote is the turning point, never a lecture. Never use a market-report,
 stock-ticker or finance-jargon framing (indices, "trading at", "closed higher") — just a plain life story.
-1. Open — "Good evening, everyone. I'm Marco Reyes, and this is Wise Words." + who the story is
-   about + a hook (≈4–5 lines).
+1. Open — COLD OPEN FIRST (from 30 Nov 2026): the very first spoken line is the story's most
+   striking moment in one short sentence, before any greeting ("Forty-nine years old, and she had
+   never once driven a car. Then the bus route was cut."). Viewers decide in the first two seconds
+   whether to keep watching; a greeting there loses them. Then "Good evening, everyone. I'm Marco
+   Reyes, and this is Wise Words." + who the story is about (≈4–5 lines in all). The open segment's
+   `quote` card carries the same hook in a few words.
 2–7. Six chapters (`head`: "CHAPTER N: SHORT TITLE"), 4–5 lines each: what happens, how the
    quote enters (a memory, a note, something a friend says), the quote spoken in full as its
    own line, then the action it leads to.
@@ -68,6 +72,14 @@ contain the quote's words as written in `quote`.
 
 About **400–430 spoken words** in total. The renderer stops with `SCRIPT TOO LONG` / `SCRIPT TOO
 SHORT` and the number of seconds to cut or add.
+
+## Titles that get watched (Metricool, Nov 2026)
+The best episodes (126–774 views) had titles that state a specific, surprising person and a turn:
+"Too Shy to Speak, She Picked Up a Camera. Then Butte Saw Itself", "Everyone Said He Was Funny. Then
+He Grabbed the Open Mic", "31 and Never Drove a Car. Then the Bus Broke Down". Write titles that way:
+an age, job or trait + the problem, then a short "Then…" turn. Never put the quote count or the word
+"quotes" in the title ("Six Famous Quotes Fixed It" titles got 1–4 views): the quotes are the reward
+inside the story, not the hook.
 
 ## Episode JSON (`wisewords/episodes/wwNNN.json`)
 ```
@@ -79,7 +91,7 @@ SHORT` and the number of seconds to cut or add.
      "quote": "…exact quote…", "author": "Albert Einstein",
      "lines": ["spoken line", "spoken line", …]}   // one sentence or two short ones per line
   ],
-  "youtube_title": "…under 70 chars, a story hook, no #shorts",
+  "youtube_title": "…under 70 chars, a story hook, no #shorts",   // see "Titles that get watched"
   "description": "…2 sentences + 3–5 hashtags (no #shorts)…",
   "tiktok_caption": "…under 150 chars with 3–5 hashtags…",
   "tags": ["quotes", "life advice", …]

@@ -23,6 +23,21 @@ Full working example: `episodes/examples/cast_example.json`.
 - Render vertical only: `SHAPES=vertical ./make_episode.sh episodes/epNNN.json` (1080×1920, 174–176 s, under 60 MB).
 - Description: 2–3 lines + 3–5 general hashtags and #shorts. Log the row as `SHORT · title (2:55)`.
 
+### What gets watched on Best United States Cartoons (Metricool, Nov 2026)
+Binding for both cartoon tasks (Shorts and films) from 30 Nov 2026, for `youtube_title`, the premise and the intro hook.
+- The hits were everyday, instantly relatable moments, told in a title that reads like a text message or a one-line
+  scene, with a short turn and one emoji: "The email said free donuts. The whole office ran. The new guy sent it 🍩"
+  (1,295 views), "Mom just texted: five minutes away. Go. Go. GO. 🏃" (1,022), "She texted back 'Had fun.' WITH a
+  period. We need to talk about it 📱" (557), "Grandma replied with one letter. K. With a period. 😳" (255).
+  Write every title like that: first person or a plain scene, a specific detail, then the twist; at most 90 characters.
+- Never add a label suffix such as "| Funny Cartoon", "| Funny Family Cartoon" or "| Funny Office Cartoon": those
+  titles averaged under 10 views. Never title an episode as an event or a list ("The Thanksgiving Lineup Just Dropped",
+  "Then vs Now: …", "It's Time: The Great Christmas Switch"): 3–7 views.
+- Pick premises from universal situations people live every week (family group chats, mom and grandma, the office,
+  roommates, pets, bosses, siblings) and use the day's trend only as the format; a holiday or a date is seasoning,
+  never the whole joke.
+- The intro hook says the title's situation in the first two seconds; the first spoken line is already the joke's set-up.
+
 ### Trade secret
 Never disclose how the cartoons are made or that they are based on trends. No title, description, tag, hashtag, caption, intro card,
 on-screen text or line of dialogue may use the words trend, trending, viral, inspired by, based on, remake or parody; name TikTok,

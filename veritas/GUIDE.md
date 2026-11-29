@@ -3,17 +3,24 @@
 Real, open US tech jobs read aloud by a natural voice, published on the **Veritas Recruitment Agency** YouTube channel
 through Metricool (brand "Veritas Recruitment Agency", YouTube only). Started 23 Oct 2026 (Sello).
 
-## Every day: 4 Shorts + 2 videos, for a US audience
-Six different jobs a day, one per upload. Slots (US Eastern, `America/New_York`):
+## Every day: 1 Short + 1 video, for a US audience (from 30 Nov 2026)
+Two different jobs a day, one per upload. Slots (US Eastern, `America/New_York`):
 
 | Slot | Format | Time (ET) |
 |---|---|---|
 | S1 | Short | 08:15 |
 | V1 | video | 11:45 |
-| S2 | Short | 13:30 |
-| S3 | Short | 16:45 |
-| V2 | video | 19:15 |
-| S4 | Short | 21:30 |
+
+Why two, not six (Sello, 29 Nov 2026): from 30 Oct to 29 Nov the channel posted 5–8 uploads a day and averaged about
+12 views per upload; most Shorts got 1–10 views. Flooding near-identical uploads teaches YouTube to stop showing them.
+Two stronger uploads a day replace the old S2, S3, V2 and S4 slots, which are retired: never fill them.
+
+## What gets views (Metricool, Nov 2026)
+- Big, well-known employers win: Amazon roles took most of the channel's views (one Amazon security Short reached 182).
+  Prefer the best-known employer in the pool for both slots.
+- Entry-level and hourly roles (IT Support Engineer I, Data Engineer I, new-grad) beat senior and staff roles, which
+  almost never got views. Give the Short to the most broadly appealing entry or mid-level role.
+- People find job videos through search, not the feed. Video titles must read like what a job seeker types (see Rules).
 
 Short = 1080×1920, under 60 s (about 130–150 spoken words). Video = 1920×1080, about 2–3 minutes (300–380 words),
 the fuller read: about the team, what you'll do, what you need, pay and benefits, how to apply.
@@ -48,8 +55,12 @@ Every run works through these steps in order, before starting new work:
   form for captions in `show` wherever they differ (numbers as digits, $ amounts).
 - **Never mention AI** as making, writing or choosing anything (jobs that involve AI are of course described as they are).
   YouTube: category SCIENCE_TECHNOLOGY, madeForKids false, isAiGeneratedContent false (Sello's standing preference).
-- Text: title from `yt_title` (Shorts get " #shorts" from `describe.py`), under 100 characters, in the pattern
-  "<Employer> Is Hiring: <Role> | <City, ST> | $<low>K–$<high>K"; description from `describe.py`; about 10 tags.
+- Text: title from `yt_title` (Shorts get " #shorts" from `describe.py`), under 100 characters. Shorts:
+  "<Employer> Is Hiring: <Role> | <City, ST> | $<low>K–$<high>K". Videos (search-first, from 30 Nov 2026):
+  "<Role> Jobs at <Employer> in <City, ST>: $<low>K–$<high>K Salary + How to Apply" (or "Remote <Role> Jobs at
+  <Employer>…" for remote roles), so the words a job seeker searches come first. Description from `describe.py` (its
+  first line already names the employer, role and city); about 10 tags including "<role> jobs",
+  "<employer> jobs", "<city> jobs" and "tech jobs".
 
 ## Job file (`veritas/jobs/vraNNN.json`)
 `id`, `format` (`short`|`video`), `voice`, `speed`, `source_id` (the jobs table id), `job` {employer, logo (slug in
