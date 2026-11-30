@@ -1,0 +1,518 @@
+{
+ "engine": "cast",
+ "format": "short",
+ "id": 153,
+ "slug": "guess-my-grade",
+ "title": "Guess My Grade",
+ "trend": "TikTok 'Guessing My Exam Grade' (a student makes family guess a test score, higher or lower, before the reveal; listed on Virlo TikTok trends of November 2026, updated Nov 30 2026, US) + back to school after Thanksgiving break — Jayden makes Mom and Dad guess his math test grade like a game show while the family dog keeps score",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "scene": "bedroom",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "i told my parents",
+  "guess my grade",
+  "higher or lower"
+ ],
+ "youtube_title": "I told my parents to guess my test grade. Then Mom saw whose test it was 📝",
+ "description": "Jayden makes Mom and Dad guess his math test grade, higher or lower, like a game show. The dog keeps score. Then Mom takes a closer look at the name on the paper.\n\n#cartoon #animation #funny #family #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "school",
+  "test",
+  "parents",
+  "dog"
+ ],
+ "tiktok_caption": "guess my grade. higher or lower 📝 #cartoon #animation #funny #family",
+ "cast": [
+  {
+   "id": "jayden",
+   "name": "Jayden",
+   "kind": "human",
+   "color": "#8d5524",
+   "scale": 0.9,
+   "hair": {
+    "style": "short",
+    "color": "#1b1b1b"
+   },
+   "top": {
+    "color": "#d63031",
+    "pattern": "jersey",
+    "pattern_color": "#ffffff",
+    "number": "8"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#ffffff",
+   "accessories": [
+    "cap:#0984e3"
+   ],
+   "eye": "happy",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#ff7675",
+   "voice": {
+    "id": "am_puck",
+    "pitch": 1,
+    "tempo": 1.07
+   }
+  },
+  {
+   "id": "tamara",
+   "name": "Mom",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "afro",
+    "color": "#2d1b0e"
+   },
+   "top": {
+    "color": "#00cec9",
+    "pattern": "plain"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#fdcb6e",
+   "accessories": [
+    "glasses:#6c5ce7",
+    "scarf:#fdcb6e"
+   ],
+   "eye": "round",
+   "brows": "raised",
+   "label_color": "#81ecec",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "luis",
+   "name": "Dad",
+   "kind": "human",
+   "color": "#c68642",
+   "scale": 1.08,
+   "hair": {
+    "style": "short",
+    "color": "#2d1b0e"
+   },
+   "top": {
+    "color": "#e17055",
+    "pattern": "stripes",
+    "pattern_color": "#ffeaa7"
+   },
+   "bottom": "#3b4a6b",
+   "shoes": "#2d3436",
+   "accessories": [
+    "beard:#2d1b0e",
+    "whistle"
+   ],
+   "eye": "big",
+   "brows": "worried",
+   "label_color": "#fab1a0",
+   "voice": {
+    "id": "am_michael",
+    "pitch": -1,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "waffles",
+   "name": "Waffles",
+   "kind": "animal",
+   "ears": "dog",
+   "color": "#c49a6c",
+   "belly": "#f5e6ca",
+   "top": {
+    "color": "#6c5ce7",
+    "pattern": "plain"
+   },
+   "accessories": [
+    "tie:#fdcb6e",
+    "glasses"
+   ],
+   "eye": "sleepy",
+   "brows": "raised",
+   "label_color": "#ffeaa7",
+   "voice": {
+    "id": "bm_lewis",
+    "pitch": -1,
+    "tempo": 0.94
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "jayden",
+   "text": "Mom. Dad. I got my math test back. Guess my grade.",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "waffles",
+   "text": "I am the dog. I keep score. I have also eaten a test before.",
+   "shot": "waffles",
+   "gesture": "shrug",
+   "after": "sting"
+  },
+  {
+   "spk": "luis",
+   "text": "Ninety!",
+   "shot": "luis",
+   "gesture": "point"
+  },
+  {
+   "spk": "jayden",
+   "text": "Lower.",
+   "shot": "jayden",
+   "gesture": "talk"
+  },
+  {
+   "spk": "tamara",
+   "text": "Eighty five.",
+   "shot": "tamara",
+   "gesture": "think"
+  },
+  {
+   "spk": "jayden",
+   "text": "Lower.",
+   "shot": "jayden",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "luis",
+   "text": "Seventy. Final answer. I am blowing the whistle.",
+   "shot": "luis",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "waffles",
+   "text": "He bought that whistle for this moment. He has been waiting for years.",
+   "shot": "waffles",
+   "gesture": "think"
+  },
+  {
+   "spk": "jayden",
+   "text": "Lower.",
+   "shot": "jayden",
+   "gesture": "talk",
+   "after": "boing"
+  },
+  {
+   "spk": "tamara",
+   "text": "Jayden. How much lower?",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "jayden",
+   "text": "You have to guess. That is the game.",
+   "shot": "jayden",
+   "gesture": "wave"
+  },
+  {
+   "spk": "luis",
+   "text": "This is not a game. This is a hostage situation.",
+   "shot": "luis",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "tamara",
+   "text": "Sixty. And if it is sixty, no phone until spring.",
+   "shot": "tamara",
+   "gesture": "point"
+  },
+  {
+   "spk": "jayden",
+   "text": "Lower.",
+   "shot": "jayden",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "tamara",
+   "text": "Then no phone until the next spring.",
+   "shot": "tamara",
+   "gesture": "cross"
+  },
+  {
+   "spk": "waffles",
+   "text": "Score so far. Parents zero. Child very confident. Dog hungry.",
+   "shot": "waffles",
+   "gesture": "talk"
+  },
+  {
+   "spk": "luis",
+   "text": "Fifty?",
+   "shot": "luis",
+   "gesture": "think"
+  },
+  {
+   "spk": "jayden",
+   "text": "Lower.",
+   "shot": "jayden",
+   "gesture": "talk"
+  },
+  {
+   "spk": "luis",
+   "text": "Why are you smiling? Why is he smiling?",
+   "shot": "TWO",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "waffles",
+   "text": "He smiled like that the day he hid my squeaky duck in the freezer. I found it in March.",
+   "shot": "waffles",
+   "gesture": "shrug",
+   "after": "rimshot"
+  },
+  {
+   "spk": "tamara",
+   "text": "When I was your age, I got straight As. Every single test.",
+   "shot": "tamara",
+   "gesture": "hips"
+  },
+  {
+   "spk": "luis",
+   "text": "Your mother was a genius. Tell him, honey.",
+   "shot": "luis",
+   "gesture": "point"
+  },
+  {
+   "spk": "tamara",
+   "text": "I was a genius. I did math for fun on weekends.",
+   "shot": "tamara",
+   "gesture": "wave"
+  },
+  {
+   "spk": "jayden",
+   "text": "Interesting. Very interesting.",
+   "shot": "jayden",
+   "gesture": "think"
+  },
+  {
+   "spk": "waffles",
+   "text": "Oh. He said interesting twice. Something is coming.",
+   "shot": "waffles",
+   "gesture": "think"
+  },
+  {
+   "spk": "luis",
+   "text": "Forty.",
+   "shot": "luis",
+   "gesture": "talk"
+  },
+  {
+   "spk": "jayden",
+   "text": "Higher.",
+   "shot": "jayden",
+   "gesture": "point",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "luis",
+   "text": "Higher? Between forty and fifty?",
+   "shot": "luis",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "tamara",
+   "text": "Forty five.",
+   "shot": "tamara",
+   "gesture": "think"
+  },
+  {
+   "spk": "jayden",
+   "text": "Higher. Getting close.",
+   "shot": "jayden",
+   "gesture": "talk"
+  },
+  {
+   "spk": "luis",
+   "text": "Forty eight. I cannot breathe. Somebody blow my whistle for me.",
+   "shot": "luis",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "jayden",
+   "text": "Mom, you try. You are a genius.",
+   "shot": "jayden",
+   "gesture": "wave"
+  },
+  {
+   "spk": "tamara",
+   "text": "Forty nine.",
+   "shot": "tamara",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "jayden",
+   "text": "Correct. Forty nine. Here is the test.",
+   "shot": "W",
+   "gesture": "arms_up",
+   "jump": true,
+   "after": "ding"
+  },
+  {
+   "spk": "tamara",
+   "text": "Jayden. This is a disaster. This is.",
+   "shot": "tamara",
+   "gesture": "think",
+   "pre": 0.8
+  },
+  {
+   "spk": "tamara",
+   "text": "Wait. Why is this paper yellow?",
+   "shot": "tamara",
+   "gesture": "point"
+  },
+  {
+   "spk": "waffles",
+   "text": "Read the name at the top. Slowly. I want to enjoy this.",
+   "shot": "waffles",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "luis",
+   "text": "Tamara Brooks. Seventh grade. Nineteen ninety six.",
+   "shot": "luis",
+   "gesture": "arms_up",
+   "after": "sting"
+  },
+  {
+   "spk": "jayden",
+   "text": "I found it in the attic. In a box labeled do not open ever.",
+   "shot": "jayden",
+   "gesture": "point"
+  },
+  {
+   "spk": "tamara",
+   "text": "That box was taped. Twice.",
+   "shot": "tamara",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "jayden",
+   "text": "Waffles opened it. He thought it was cheese.",
+   "shot": "jayden",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "waffles",
+   "text": "It was not cheese. It was so much better.",
+   "shot": "waffles",
+   "gesture": "wave"
+  },
+  {
+   "spk": "luis",
+   "text": "Straight As? Math for fun on weekends?",
+   "shot": "TWO",
+   "gesture": "cross"
+  },
+  {
+   "spk": "tamara",
+   "text": "I did math for fun. I was not good at it. Those are different things.",
+   "shot": "tamara",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "jayden",
+   "text": "There is a note on the back. Please see me. From your teacher.",
+   "shot": "jayden",
+   "gesture": "point"
+  },
+  {
+   "spk": "tamara",
+   "text": "I never went. I am still hiding from Mister Pell.",
+   "shot": "tamara",
+   "gesture": "think"
+  },
+  {
+   "spk": "luis",
+   "text": "So what did you really get, Jayden?",
+   "shot": "luis",
+   "gesture": "talk"
+  },
+  {
+   "spk": "jayden",
+   "text": "Ninety eight. But this was more fun.",
+   "shot": "jayden",
+   "gesture": "arms_up",
+   "jump": true,
+   "after": "applause"
+  },
+  {
+   "spk": "luis",
+   "text": "Ninety eight! Finally! My whistle!",
+   "shot": "luis",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "tamara",
+   "text": "He gets the brains from your side then.",
+   "shot": "tamara",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "jayden",
+   "text": "Actually, Dad. There was another box up there.",
+   "shot": "jayden",
+   "gesture": "think"
+  },
+  {
+   "spk": "luis",
+   "text": "Do not open that box.",
+   "shot": "luis",
+   "gesture": "cross"
+  },
+  {
+   "spk": "waffles",
+   "text": "Too late. Guess his grade.",
+   "shot": "waffles",
+   "gesture": "point",
+   "pre": 0.5
+  },
+  {
+   "spk": "tamara",
+   "text": "Oh, I am going to enjoy this. Sixty.",
+   "shot": "tamara",
+   "gesture": "hips"
+  },
+  {
+   "spk": "jayden",
+   "text": "Lower.",
+   "shot": "jayden",
+   "gesture": "talk"
+  },
+  {
+   "spk": "tamara",
+   "text": "Fifty.",
+   "shot": "tamara",
+   "gesture": "think"
+  },
+  {
+   "spk": "waffles",
+   "text": "Lower. I ate half of it. So technically, lower.",
+   "shot": "waffles",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "luis",
+   "text": "Everybody out of my room.",
+   "shot": "luis",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "jayden",
+   "text": "Dad. This is my room.",
+   "shot": "W",
+   "gesture": "point",
+   "jump": true
+  }
+ ]
+}
