@@ -51,3 +51,9 @@ out.length+' products'
   reviewed listing images (not in skip.json, not NOPE) and three vertical crops of each photo (`thumb.centering`, read by
   `feature.thumbnail`); `stage` lists a thumbnail photo among the item's listing images; the dHash scratch file is per process
   (two renders run in parallel). `american()` now also covers "magnetise" (store copy on magnetic[+] afterglow cleanser).
+- 30 Nov 2026 run (for 1 Dec): heal backlog at the start: 13-21 Nov partial (64 slot gaps) plus 22, 25, 27-30 Nov never staged.
+  Placeholder dry-run of `write`: 13-15, 17, 18 Nov had no eligible product left (both-way 7-day window), 16 Nov 1, 19 Nov 3,
+  20 Nov 1, 21 Nov 27, 22 Nov 19 (sandwiched between full 21 and 23 Nov), 25 and 27 Nov 36 each. Award-badge packshots banned by
+  product name (all sizes): special cleansing gel, liquid peelfoliant, daily milkfoliant, daily microfoliant (19 Nov's 3 picks were
+  all of these, so 19 Nov stays unfilled). 16 Nov's one gap (biolumin-c gel moisturiser 50 mL) again rendered at 40 s and failed
+  the 45 s QA: its listing is too thin for a regular video. Renders ran ~0.6-0.7 items a minute; 1 Dec not produced (heal-first).
