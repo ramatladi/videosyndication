@@ -148,6 +148,18 @@
     },
     {
       "channel": "@DermatologyJoburgBedfordview",
+      "time": "10:00",
+      "format": "regular",
+      "status": "staged_awaiting_youtube_receipt",
+      "youtube_id": null,
+      "sku": "301349INT",
+      "title": "What Goes Into Dermalogica The Expert Lift Set (3 Full-Size): Ingredients and Directions",
+      "manifest_slug": "bedfordview-the-expert-lift-set-3-full-size",
+      "media_sha256": "0abefa80ef9ae87504c729300f71fb67247dd43e5968489c87161f738e6977c9",
+      "asset_checksums_verified": true
+    },
+    {
+      "channel": "@DermatologyJoburgBedfordview",
       "time": "12:00",
       "format": "short",
       "status": "staged_awaiting_youtube_receipt",
@@ -328,9 +340,9 @@
     }
   ],
   "reconciliation": {
-    "staged_files_verified": 27,
+    "staged_files_verified": 28,
     "missing_renders": 0,
     "youtube_ids_recorded": 0,
-    "producer_refreshed": "2026-11-30T21:13+02:00"
+    "producer_refreshed": "2026-11-30T22:14+02:00"
   }
 }

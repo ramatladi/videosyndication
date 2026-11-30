@@ -29,9 +29,9 @@
   "@DermatologyJoburgBedfordview": {
    "domain": "dermatology.joburg",
    "shorts": 4,
-   "videos": 1,
+   "videos": 2,
    "all_pass": true,
-   "status": "partial: staged items ready"
+   "status": "ready"
   },
   "@SkincareDurbanWestville": {
    "domain": "skincare.durban",
@@ -55,12 +55,6 @@
    "slot_sast": "2026-11-20 20:00",
    "format": "short",
    "reason": "catalog exhausted: after the replans no eligible product was left for this slot within the 7-day window (overlap limit: same channel, 7 days)"
-  },
-  {
-   "handle": "@DermatologyJoburgBedfordview",
-   "slot_sast": "2026-11-20 10:00",
-   "format": "regular",
-   "reason": "held back: store copy \"magnetise\" (British spelling) in on-screen text and description; sk.py american() fixed for the next run"
   },
   {
    "handle": "@DermatologyDurbanUmhlanga",
@@ -868,6 +862,69 @@
     "pass": true
    },
    "crossday_min_thumb_dist": 48,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.joburg",
+   "handle": "@DermatologyJoburgBedfordview",
+   "slot_sast": "2026-11-20 10:00",
+   "format": "video",
+   "slug": "bedfordview-the-expert-lift-set-3-full-size",
+   "sku": "301349INT",
+   "variant": "Default Title",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "the expert lift set (3 full-size)",
+    "listing_url": "https://dermalogica.co.za/products/expert-lift?variant=67649851294010",
+    "checked": "2026-11-20",
+    "packshot": "skincare-daily/2026-11-20/images/d1120-301349INT-00.jpg",
+    "packshot_sha256": "a0ff41d2a7c5d6069b961c78003e7d52e2931380fbbdf5b8d0c79acd094549a9",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/1A_StylizedRenderwithPacks.jpg?v=1792570211"
+   },
+   "title": "What Goes Into Dermalogica The Expert Lift Set (3 Full-Size): Ingredients and Directions",
+   "description": "Dermalogica the expert lift set (3 full-size): firm + lift trio, from the Bedfordview labels and ingredients desk.\n\nWe earn a commission if you buy through our link at https://dermatology.joburg/.\n\n• Firm + lift trio\n• What's inside: Phyto Nature E² (100ml); Phyto Nature Oxygen Cream (50ml); Phyto Nature Lifting Eye Cream (15ml)\n• Plumps and hydrates for ultra-smooth skin\n• Regenerative exosome blend helps diminish the appearance of fine lines + wrinkles\n• Accelerates skin's natural cellular renewal\n• Resurfaces to reveal brighter, smoother skin every day\n• How to use: Phyto Nature E²: Apply to clean skin. Allow to absorb, then follow with the rest of your skin care routine. Use twice daily. Phyto Nature Oxygen Cream: After cleansing and toning, apply over face and neck in light, upward strokes. Use twice daily, morning and night.\n\nChapters:\n0:00 Overview\n0:10 3 products in one kit\n0:28 Directions from the listing\n1:05 Signs of skin aging fine lines + wrinkles loss\n1:22 Overview\n\ndermatology.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/expert-lift?variant=67649851294010, checked 2026-11-20); check the current listing before you buy.\n\nShop: https://dermatology.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #TheExpertLiftSet3FullSize #LabelRead",
+   "tags": [
+    "the expert lift set (3 full-size)",
+    "dermalogica the expert lift set (3 full-size)",
+    "labels and ingredients",
+    "bedfordview skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 104.3,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-11-20/renders/dermatology.joburg/bedfordview-the-expert-lift-set-3-full-size.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-20/renders/dermatology.joburg/bedfordview-the-expert-lift-set-3-full-size.mp4",
+   "sha256": "0abefa80ef9ae87504c729300f71fb67247dd43e5968489c87161f738e6977c9",
+   "thumbnail_path": "skincare-daily/2026-11-20/renders/dermatology.joburg/bedfordview-the-expert-lift-set-3-full-size.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-20/renders/dermatology.joburg/bedfordview-the-expert-lift-set-3-full-size.jpg",
+   "thumbnail_sha256": "ee581dd9d988c03d6fb1baefb8565694a9d1a4aeac8c88ec4053d37df650d405",
+   "captions_path": "skincare-daily/2026-11-20/renders/dermatology.joburg/bedfordview-the-expert-lift-set-3-full-size.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-20/renders/dermatology.joburg/bedfordview-the-expert-lift-set-3-full-size.en.srt",
+   "captions_sha256": "add622836c021c3208a19466caed161ca286ac2b5cd6677423c5d666a552a225",
+   "listing_images": [
+    "skincare-daily/2026-11-20/images/d1120-301349INT-00.jpg",
+    "skincare-daily/2026-11-20/images/d1120-301349INT-01.jpg",
+    "skincare-daily/2026-11-20/images/d1120-301349INT-08.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_nicole (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.34,
+    "true_peak": -1.93,
+    "packshot_match": 0.956,
+    "srt_cues": 18,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 49,
    "status": "ready"
   },
   {
