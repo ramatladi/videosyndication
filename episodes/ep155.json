@@ -9,93 +9,457 @@
  "scene": "office",
  "desk": false,
  "music": "dramatic",
- "intro": ["in this office", "everybody got a secret santa", "except me"],
+ "intro": [
+  "in this office",
+  "everybody got a secret santa",
+  "except me"
+ ],
  "youtube_title": "Everybody at work got a Secret Santa name. Except me. I got the empty hat 🎅",
  "description": "Everybody in the office drew a Secret Santa name. Dennis drew the hat. Then he found out about the group chat, and the party invite in the shredder.\n\n#cartoon #animation #funny #comedy #office",
- "tags": ["cartoon", "animation", "funny cartoon", "comedy", "cartoons", "office", "secret santa", "coworkers", "christmas", "work humor"],
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny cartoon",
+  "comedy",
+  "cartoons",
+  "office",
+  "secret santa",
+  "coworkers",
+  "christmas",
+  "work humor"
+ ],
  "tiktok_caption": "everybody at work got a secret santa name except me 🎅 #cartoon #animation #funny #comedy #office",
  "cast": [
-  {"id": "dennis", "name": "Dennis", "kind": "human", "color": "#f1c27d", "scale": 1.0,
-   "hair": {"style": "bald", "color": "#6d4c41"},
-   "top": {"color": "#7f8c8d", "pattern": "plain"}, "bottom": "#34495e", "shoes": "#4e342e",
-   "accessories": ["glasses", "tie:#16a085"], "eye": "sleepy", "brows": "worried", "mouth": "frown",
+  {
+   "id": "dennis",
+   "name": "Dennis",
+   "kind": "human",
+   "color": "#f1c27d",
+   "scale": 1.0,
+   "hair": {
+    "style": "bald",
+    "color": "#6d4c41"
+   },
+   "top": {
+    "color": "#7f8c8d",
+    "pattern": "plain"
+   },
+   "bottom": "#34495e",
+   "shoes": "#4e342e",
+   "accessories": [
+    "glasses",
+    "tie:#16a085"
+   ],
+   "eye": "sleepy",
+   "brows": "worried",
+   "mouth": "frown",
    "label_color": "#81ecec",
-   "voice": {"id": "am_eric", "pitch": -1, "tempo": 0.96}},
-  {"id": "carol", "name": "Carol", "kind": "human", "color": "#8d5524", "scale": 1.05,
-   "hair": {"style": "bun", "color": "#2d1b0e"},
-   "top": {"color": "#c0392b", "pattern": "suit", "pattern_color": "#ecf0f1"}, "bottom": "#2c3e50", "shoes": "#2d3436",
-   "accessories": ["mic_headset", "scarf:#27ae60"], "eye": "round", "brows": "raised", "mouth": "smile",
+   "voice": {
+    "id": "am_eric",
+    "pitch": -1,
+    "tempo": 0.96
+   }
+  },
+  {
+   "id": "carol",
+   "name": "Carol",
+   "kind": "human",
+   "color": "#8d5524",
+   "scale": 1.05,
+   "hair": {
+    "style": "bun",
+    "color": "#2d1b0e"
+   },
+   "top": {
+    "color": "#c0392b",
+    "pattern": "suit",
+    "pattern_color": "#ecf0f1"
+   },
+   "bottom": "#2c3e50",
+   "shoes": "#2d3436",
+   "accessories": [
+    "mic_headset",
+    "scarf:#27ae60"
+   ],
+   "eye": "round",
+   "brows": "raised",
+   "mouth": "smile",
    "label_color": "#ff7675",
-   "voice": {"id": "af_sarah", "pitch": 0, "tempo": 1.02}},
-  {"id": "tasha", "name": "Tasha", "kind": "human", "color": "#ffdbac", "scale": 0.95,
-   "hair": {"style": "curly", "color": "#e17055"},
-   "top": {"color": "#fdcb6e", "pattern": "dots", "pattern_color": "#d63031"}, "bottom": "#2d3436", "shoes": "#ffffff",
-   "accessories": ["party_hat:#00b894"], "eye": "big", "brows": "neutral", "mouth": "smile",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "tasha",
+   "name": "Tasha",
+   "kind": "human",
+   "color": "#ffdbac",
+   "scale": 0.95,
+   "hair": {
+    "style": "curly",
+    "color": "#e17055"
+   },
+   "top": {
+    "color": "#fdcb6e",
+    "pattern": "dots",
+    "pattern_color": "#d63031"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#ffffff",
+   "accessories": [
+    "party_hat:#00b894"
+   ],
+   "eye": "big",
+   "brows": "neutral",
+   "mouth": "smile",
    "label_color": "#ffeaa7",
-   "voice": {"id": "af_nova", "pitch": 1, "tempo": 1.06}},
-  {"id": "dish", "name": "The Candy Dish", "kind": "mascot", "shape": "gumdrop", "color": "#e84393", "scale": 0.9,
-   "accessories": ["tophat:#2d3436", "mustache"], "eye": "happy", "brows": "raised", "mouth": "smile",
+   "voice": {
+    "id": "af_nova",
+    "pitch": 1,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "dish",
+   "name": "The Candy Dish",
+   "kind": "mascot",
+   "shape": "gumdrop",
+   "color": "#e84393",
+   "scale": 0.9,
+   "accessories": [
+    "tophat:#2d3436",
+    "mustache"
+   ],
+   "eye": "happy",
+   "brows": "raised",
+   "mouth": "smile",
    "label_color": "#fd79a8",
-   "voice": {"id": "bm_lewis", "pitch": -1, "tempo": 0.95}}
+   "voice": {
+    "id": "bm_lewis",
+    "pitch": -1,
+    "tempo": 0.95
+   }
+  }
  ],
  "lines": [
-  {"spk": "dennis", "text": "In this office, everybody got a Secret Santa name. Except me.", "shot": "CU", "gesture": "shrug", "after": "sting"},
-  {"spk": "tasha", "text": "Dennis, you drew from the hat.", "shot": "TWO", "gesture": "point"},
-  {"spk": "dennis", "text": "I drew the hat. There was nothing left in it. I got the hat.", "shot": "CU", "gesture": "arms_up"},
-  {"spk": "dish", "text": "He is wearing the hat right now. Very sad. Very festive.", "shot": "dish"},
-  {"spk": "carol", "text": "That is the empty hat, Dennis. You were supposed to put it back.", "shot": "TWO", "gesture": "hips"},
-  {"spk": "dennis", "text": "Nobody tells me what to do with the hat.", "shot": "CU", "gesture": "cross", "after": "boing"},
-  {"spk": "dish", "text": "I am the candy dish at the front desk. I have heard everything since two thousand twelve.", "shot": "CU"},
-  {"spk": "dish", "text": "People tell me secrets while they take three mints.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "dennis", "text": "In this office, everybody is in the group chat. Except me.", "shot": "CU", "gesture": "think"},
-  {"spk": "tasha", "text": "What group chat?", "shot": "tasha", "pre": 0.8},
-  {"spk": "dennis", "text": "Elf Business. Eleven people. Four hundred messages.", "shot": "CU", "gesture": "point"},
-  {"spk": "carol", "text": "How do you know the name of the group chat?", "shot": "TWO", "gesture": "think"},
-  {"spk": "dennis", "text": "Gary set his phone on the candy dish and walked away.", "shot": "CU"},
-  {"spk": "dish", "text": "I read all of it. Gary sends a lot of thumbs.", "shot": "dish", "after": "rimshot"},
-  {"spk": "tasha", "text": "Okay, that group chat is about the printer.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "dennis", "text": "Then why is the picture a man with my face and a question mark?", "shot": "CU", "gesture": "arms_up", "jump": true},
-  {"spk": "tasha", "text": "The printer has a face like you.", "shot": "TWO", "pre": 0.8},
-  {"spk": "dish", "text": "She is a terrible liar. I love her.", "shot": "dish"},
-  {"spk": "dennis", "text": "In this office, everybody goes to the holiday party on Friday. Except me.", "shot": "CU", "gesture": "think", "after": "sting"},
-  {"spk": "carol", "text": "Dennis, everybody is invited to the party.", "shot": "TWO", "gesture": "wave"},
-  {"spk": "dennis", "text": "Then why did I find my invitation in the shredder?", "shot": "CU", "gesture": "point"},
-  {"spk": "dish", "text": "In twelve strips. He taped it back together at lunch.", "shot": "dish"},
-  {"spk": "dennis", "text": "It says Friday at seven, bring a dish, do not tell Dennis.", "shot": "CU", "gesture": "facepalm", "after": "record_scratch"},
-  {"spk": "carol", "text": "That could be a different Dennis.", "shot": "carol"},
-  {"spk": "dennis", "text": "Carol. I am the only Dennis. I have been the only Dennis for nineteen years.", "shot": "CU", "gesture": "cross"},
-  {"spk": "tasha", "text": "There is a Denise in accounting.", "shot": "TWO", "gesture": "shrug"},
-  {"spk": "dennis", "text": "Denise is in the group chat. I checked.", "shot": "CU"},
-  {"spk": "dish", "text": "Denise takes five mints. Five. I do not judge. I count.", "shot": "dish", "after": "ding"},
-  {"spk": "dennis", "text": "In this office, everybody gets cake on their birthday. Except me.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "carol", "text": "Your birthday is in July. We got you a cake.", "shot": "TWO", "gesture": "hips"},
-  {"spk": "dennis", "text": "You got me half a cake. It said Happy Retirement Linda.", "shot": "CU", "gesture": "point"},
-  {"spk": "tasha", "text": "Linda did not want the other half.", "shot": "tasha"},
-  {"spk": "dish", "text": "Linda is on a boat now. She is very happy.", "shot": "dish"},
-  {"spk": "dennis", "text": "I am going home. I will drink cocoa alone in my car like a lighthouse keeper.", "shot": "W", "gesture": "wave"},
-  {"spk": "carol", "text": "Dennis, wait. Sit down. Tasha, show him.", "shot": "W", "gesture": "arms_up"},
-  {"spk": "tasha", "text": "Okay. Everybody in this office drew a name from the hat.", "shot": "CU"},
-  {"spk": "tasha", "text": "And every single name in the hat was Dennis.", "shot": "CU", "gesture": "arms_up", "jump": true, "after": "sting"},
-  {"spk": "dennis", "text": "Every name?", "shot": "dennis", "pre": 1.0},
-  {"spk": "carol", "text": "Eleven slips of paper. I wrote Dennis eleven times. My hand still hurts.", "shot": "TWO", "gesture": "talk"},
-  {"spk": "carol", "text": "Last year your Secret Santa quit in November and you got nothing.", "shot": "CU"},
-  {"spk": "dennis", "text": "I got a pen. From myself. I wrapped it in the bathroom.", "shot": "CU", "gesture": "facepalm"},
-  {"spk": "tasha", "text": "So this year you get eleven presents. That is what Elf Business is.", "shot": "TWO", "gesture": "point"},
-  {"spk": "dish", "text": "I knew the whole time. I am a dish. I keep things in.", "shot": "dish", "after": "applause"},
-  {"spk": "dennis", "text": "And the invitation in the shredder?", "shot": "CU", "gesture": "think"},
-  {"spk": "carol", "text": "That was a decoy. Gary shredded the real one by accident.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "tasha", "text": "The party is a surprise party for you. Friday at seven.", "shot": "TWO", "gesture": "wave"},
-  {"spk": "dennis", "text": "So in this office, everybody knew about my surprise party.", "shot": "CU"},
-  {"spk": "all", "text": "Except you.", "shot": "W", "gesture": "point"},
-  {"spk": "dennis", "text": "I have never been so happy to be left out.", "shot": "CU", "gesture": "arms_up", "jump": true},
-  {"spk": "carol", "text": "Now you have to act surprised on Friday.", "shot": "TWO", "gesture": "hips"},
-  {"spk": "dennis", "text": "I have been surprised once. It was the shredder. I am ready.", "shot": "CU", "gesture": "cross"},
-  {"spk": "tasha", "text": "One more thing. Who did you buy a present for?", "shot": "tasha"},
-  {"spk": "dennis", "text": "I drew the hat. So I bought the hat a present.", "shot": "CU", "gesture": "shrug", "pre": 0.8},
-  {"spk": "dennis", "text": "Actually, I bought eleven. One for everybody. They are in my trunk.", "shot": "CU", "gesture": "talk"},
-  {"spk": "carol", "text": "Dennis. That is the nicest thing anyone has done in this office.", "shot": "TWO", "gesture": "talk"},
-  {"spk": "tasha", "text": "Wait. What did you get the candy dish?", "shot": "W", "gesture": "think"},
-  {"spk": "dennis", "text": "Nothing. He told Gary about the pen.", "shot": "CU", "gesture": "cross", "after": "rimshot"},
-  {"spk": "dish", "text": "In this office, everybody got a present. Except me.", "shot": "dish", "gesture": "shrug", "after": "sting"}
+  {
+   "spk": "dennis",
+   "text": "In this office, everybody got a Secret Santa name. Except me.",
+   "shot": "CU",
+   "gesture": "shrug",
+   "after": "sting"
+  },
+  {
+   "spk": "tasha",
+   "text": "Dennis, you drew from the hat.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "dennis",
+   "text": "I drew the hat. There was nothing left in it. I got the hat.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "dish",
+   "text": "He is wearing the hat right now. Very sad. Very festive.",
+   "shot": "dish"
+  },
+  {
+   "spk": "carol",
+   "text": "That is the empty hat, Dennis. You were supposed to put it back.",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "dennis",
+   "text": "Nobody tells me what to do with the hat.",
+   "shot": "CU",
+   "gesture": "cross",
+   "after": "boing"
+  },
+  {
+   "spk": "dish",
+   "text": "I am the candy dish at the front desk. I hear everything.",
+   "shot": "CU"
+  },
+  {
+   "spk": "dennis",
+   "text": "In this office, everybody is in the group chat. Except me.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "tasha",
+   "text": "What group chat?",
+   "shot": "tasha",
+   "pre": 0.8
+  },
+  {
+   "spk": "dennis",
+   "text": "Elf Business. Eleven people. Four hundred messages.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "carol",
+   "text": "How do you know the name of the group chat?",
+   "shot": "TWO",
+   "gesture": "think"
+  },
+  {
+   "spk": "dennis",
+   "text": "Gary set his phone on the candy dish and walked away.",
+   "shot": "CU"
+  },
+  {
+   "spk": "dish",
+   "text": "I read all of it. Gary sends a lot of thumbs.",
+   "shot": "dish",
+   "after": "rimshot"
+  },
+  {
+   "spk": "tasha",
+   "text": "Okay, that group chat is about the printer.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "dennis",
+   "text": "Then why is the picture a man with my face and a question mark?",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "tasha",
+   "text": "The printer has a face like you.",
+   "shot": "TWO",
+   "pre": 0.8
+  },
+  {
+   "spk": "dish",
+   "text": "She is a terrible liar. I love her.",
+   "shot": "dish"
+  },
+  {
+   "spk": "dennis",
+   "text": "In this office, everybody goes to the holiday party on Friday. Except me.",
+   "shot": "CU",
+   "gesture": "think",
+   "after": "sting"
+  },
+  {
+   "spk": "carol",
+   "text": "Dennis, everybody is invited to the party.",
+   "shot": "TWO",
+   "gesture": "wave"
+  },
+  {
+   "spk": "dennis",
+   "text": "Then why did I find my invitation in the shredder?",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "dish",
+   "text": "In twelve strips. He taped it back together at lunch.",
+   "shot": "dish"
+  },
+  {
+   "spk": "dennis",
+   "text": "It says Friday at seven, bring a dish, do not tell Dennis.",
+   "shot": "CU",
+   "gesture": "facepalm",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "carol",
+   "text": "That could be a different Dennis.",
+   "shot": "carol"
+  },
+  {
+   "spk": "dennis",
+   "text": "Carol. I am the only Dennis. I have been the only Dennis for nineteen years.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "tasha",
+   "text": "There is a Denise in accounting.",
+   "shot": "TWO",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "dennis",
+   "text": "Denise is in the group chat. I checked.",
+   "shot": "CU"
+  },
+  {
+   "spk": "dish",
+   "text": "Denise takes five mints. Five. I do not judge. I count.",
+   "shot": "dish",
+   "after": "ding"
+  },
+  {
+   "spk": "dennis",
+   "text": "In this office, everybody gets cake on their birthday. Except me.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "carol",
+   "text": "Your birthday is in July. We got you a cake.",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "dennis",
+   "text": "You got me half a cake. It said Happy Retirement Linda.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "tasha",
+   "text": "Linda did not want the other half.",
+   "shot": "tasha"
+  },
+  {
+   "spk": "dennis",
+   "text": "I am going home. I will drink cocoa alone in my car like a lighthouse keeper.",
+   "shot": "W",
+   "gesture": "wave"
+  },
+  {
+   "spk": "carol",
+   "text": "Dennis, wait. Sit down. Tasha, show him.",
+   "shot": "W",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "tasha",
+   "text": "Okay. Everybody in this office drew a name from the hat.",
+   "shot": "CU"
+  },
+  {
+   "spk": "tasha",
+   "text": "And every single name in the hat was Dennis.",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "jump": true,
+   "after": "sting"
+  },
+  {
+   "spk": "dennis",
+   "text": "Every name?",
+   "shot": "dennis",
+   "pre": 1.0
+  },
+  {
+   "spk": "carol",
+   "text": "Eleven slips of paper. I wrote Dennis eleven times.",
+   "shot": "TWO",
+   "gesture": "talk"
+  },
+  {
+   "spk": "carol",
+   "text": "Last year your Secret Santa quit in November and you got nothing.",
+   "shot": "CU"
+  },
+  {
+   "spk": "dennis",
+   "text": "I got a pen. From myself. I wrapped it in the bathroom.",
+   "shot": "CU",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "tasha",
+   "text": "So this year you get eleven presents. That is what Elf Business is.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "dish",
+   "text": "I knew the whole time. I am a dish. I keep things in.",
+   "shot": "dish",
+   "after": "applause"
+  },
+  {
+   "spk": "dennis",
+   "text": "And the invitation in the shredder?",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "carol",
+   "text": "That was a decoy. Gary shredded the real one by accident.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "tasha",
+   "text": "The party is a surprise party for you. Friday at seven.",
+   "shot": "TWO",
+   "gesture": "wave"
+  },
+  {
+   "spk": "dennis",
+   "text": "So in this office, everybody knew about my surprise party.",
+   "shot": "CU"
+  },
+  {
+   "spk": "all",
+   "text": "Except you.",
+   "shot": "W",
+   "gesture": "point"
+  },
+  {
+   "spk": "dennis",
+   "text": "I have never been so happy to be left out.",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "tasha",
+   "text": "One more thing. Who did you buy a present for?",
+   "shot": "tasha"
+  },
+  {
+   "spk": "dennis",
+   "text": "I drew the hat. So I bought the hat a present.",
+   "shot": "CU",
+   "gesture": "shrug",
+   "pre": 0.8
+  },
+  {
+   "spk": "dennis",
+   "text": "Actually, I bought eleven. One for everybody. They are in my trunk.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "tasha",
+   "text": "Wait. What did you get the candy dish?",
+   "shot": "W",
+   "gesture": "think"
+  },
+  {
+   "spk": "dennis",
+   "text": "Nothing. He told Gary about the pen.",
+   "shot": "CU",
+   "gesture": "cross",
+   "after": "rimshot"
+  },
+  {
+   "spk": "dish",
+   "text": "In this office, everybody got a present. Except me.",
+   "shot": "dish",
+   "gesture": "shrug",
+   "after": "sting"
+  }
  ]
 }
