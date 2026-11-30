@@ -4861,6 +4861,25 @@
     "17:00"
    ],
    "note": "photos: 41 Pixabay (6 API searches) + 3 Unsplash in video2 (4 API searches + 3 download pings = 7 Unsplash requests), incl. 10 Pixabay for the 29 Nov make-ups. 197 candidates on contact sheets, 35 rejected outright (rear-focused, close-ups, suggestive poses, logo, a child, AI-tagged); 2 Unsplash added to reserve (now 12). New tracks synced: mtr055 Brighter Than Gravity, mtr056 Kindle The Shore. video2 rebuilt once to fix a caption (log, not rocks). Media branch: removed 27 Nov files (posted)."
+  },
+  {
+   "date": "2026-12-01",
+   "files": [
+    "blo-20261201-short1.mp4",
+    "blo-20261201-short2.mp4",
+    "blo-20261201-video1.mp4"
+   ],
+   "metricool_ids": [
+    448271407,
+    448271443,
+    448271516
+   ],
+   "times": [
+    "10:00",
+    "13:00",
+    "14:00"
+   ],
+   "note": "Partial day (2 Shorts + 1 video). The photo API search step (Unsplash/Pixabay via curl) was denied by the session's permission check, so per run rules it was skipped, not retried; built from the 12 reserve photos (all Unsplash, reviewed earlier and re-checked on a contact sheet; reserve now empty). Unsplash download_location pings not sent (needs the API key). Slots 16:00, 19:00 Shorts and 17:00 video left empty. New track synced: mtr057 Who Lit The Room. Media branch: removed 29 Nov make-ups (posted)."
   }
  ],
  "reserve": []
