@@ -9,8 +9,7 @@ Each run builds and schedules the **next day's** batch: **5 Shorts and 1 video**
 ## What gets views (Metricool, Nov 2026; Sello asked on 1 Dec 2026 for every upload to aim at the most views)
 - Shorts are the channel: they averaged about 450 views, and the best reached 1,000–1,830. The 3-minute videos averaged
   about 65, so the channel now makes 5 Shorts and 1 video a day instead of 4 and 2.
-- Shorts are now **15 seconds** (6 photos x 2.5 s, the strongest photo first). Viewers watched the 30-second Shorts for
-  only 2–7 seconds on average; a short, fast Short is watched to the end and replays, which is what YouTube rewards.
+- Shorts stay **30 seconds** (Sello, 1 Dec 2026): 6 photos x 5 s, the strongest photo first.
 - Titles: the best ones named one concrete look or place and carried one emoji: "Pool Days & Ocean Swims 🌊",
   "Beach Day Calm 👒 Summer Dresses & Swimwear", "Turquoise & Sunshine 🌊 Beach & Summer Style" (1,600–1,830 views).
   Write every title that way: a colour, a garment or a setting, one emoji, under 60 characters before " #shorts". Never
@@ -44,7 +43,7 @@ Every run works through these steps in order, before starting new work:
 - YouTube: `madeForKids: false`, `isAiGeneratedContent: false`, category `TRAVEL_EVENTS`, privacy public. Shorts use `type: "short"` with "#shorts" in the title.
 
 ## Formats
-- Short: 1080x1920, 6 photos × 2.5 s = 15 s ("secs": 2.5); music starts at the track's chorus, 40–60 s in.
+- Short: 1080x1920, 6 photos × 5 s = 30 s ("secs": 5); music starts at the track's chorus, 40–60 s in.
 - Video: 1920x1080, 12 photos × 15 s = 3:00; music starts at 0. A video may reuse photos from that day's Shorts.
 
 ## Daily slots (SAST, best YouTube hours from Metricool)
