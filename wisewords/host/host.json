@@ -1,10 +1,33 @@
 {
-  "character": {"name": "Marco Reyes", "creative_claw_id": "6d7d8434-ef54-4653-8fa5-7485a55dfd93",
-                "sheet": "https://cdn.creativeclaw.co/u/8ca3b8ef/images/413e7e21-e6e9-4ce6-8be0-c2f1923cdc08.jpg"},
+  "character": {
+    "name": "Marco Reyes",
+    "creative_claw_id": "6d7d8434-ef54-4653-8fa5-7485a55dfd93",
+    "sheet": "https://cdn.creativeclaw.co/u/8ca3b8ef/images/413e7e21-e6e9-4ce6-8be0-c2f1923cdc08.jpg"
+  },
   "keyframe": {
     "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/images/2a767878-9eeb-404f-9468-1631e0548784.png",
     "tall": "https://cdn.creativeclaw.co/u/8ca3b8ef/images/6aab6cc0-68a7-4079-bf4b-a41cf3c92357.png"
   },
-  "face": {"wide": [0.32, 0.33], "tall": [0.5, 0.28]},
-  "clips": {"wide": {}, "tall": {}}
+  "face": {
+    "wide": [
+      0.32,
+      0.33
+    ],
+    "tall": [
+      0.5,
+      0.28
+    ]
+  },
+  "clips": {
+    "wide": {
+      "talk": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/e2579947-437d-4cfb-a920-e3d27733254b.mp4",
+      "gesture": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/86abe19c-8f1e-409e-8978-0accff5a5948.mp4",
+      "emphasis": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/dffc1618-a7ee-44be-8169-01ace4741a48.mp4"
+    },
+    "tall": {
+      "talk": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/90fa718b-df1f-4de6-a908-339ec7901637.mp4",
+      "gesture": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/27b52f20-605f-4b67-bdd5-5626b21cd711.mp4",
+      "emphasis": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/1f4a80d1-70fe-4982-a73f-ae4198d41d7d.mp4"
+    }
+  }
 }
