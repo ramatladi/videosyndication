@@ -147,6 +147,16 @@ lead vocal, short intro" + the style palette as before.
 or `--spec`), adds love-song search tags ("<title> lyrics", "love song", "breakup song" … by theme), and credits every
 photo. It refuses a description over 5,000 characters: shorten the mood line, never cut the lyrics.
 
+### Lyrics on screen in Shorts (Sello, 1 Dec 2026)
+
+Every sung Short shows the lyrics karaoke-style: the current line sits above the equalizer and each word lights up gold as it is sung. From mtr058 on, `song_release.py build --format short` refuses a sung song without timed lyrics. Before building:
+
+1. Creative Claw `transcribe` on `source.audio_url` (ElevenLabs Scribe, about 4 credits). Then `check_job` on that job and take the "Word timestamps JSON" URL.
+2. `python3 mirage/lyrics_align.py --spec mirage/songs/<id>.json --words <that URL>`. It matches the sung words to our written lines (shows the WRITTEN line, timed by the singing; repeated choruses match each time) and writes `lyric_timing` into the spec. Ad-libs that match no written line are shown as heard.
+3. If it warns that under 60% of the sung lines match, the transcript is of the wrong audio: check `audio_url`, do not publish without lyrics.
+
+The build shifts the timings by the master's cut, so nothing else is needed. Long videos keep the clean look (lyrics in the description only).
+
 ### Photo rotation (Sello, 29 Nov 2026)
 Every video and Short rotates through **4 photos** (about 45 s each, soft cross-fades, a different slow camera move on
 each) instead of one still. `build --photo <lead> --extra-photo <2> --extra-photo <3> --extra-photo <4>`.

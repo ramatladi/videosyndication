@@ -106,6 +106,7 @@ THEMES = ['first spark (meeting someone, instant attraction)', 'crush (falling f
           'commitment (moving in, the proposal, forever)', 'making it together (chasing success side by side)',
           'the one that got away', 'rekindled love (an old flame comes back)']
 FIRST_THEMED = 57   # specs from mtr057 on must carry a theme (earlier songs predate the rule)
+FIRST_KARAOKE = 58  # sung Shorts from mtr058 on carry on-screen karaoke lyrics
 
 
 def lint(spec):
@@ -161,9 +162,20 @@ def build(a):
     q = json.load(open(base + '.qc.json'))
     if rc != 0: raise SystemExit(f"QC failed: {[f['check'] for f in q.get('failures', [])]}")
     vs = 'video_short.py' if a.format == 'short' else 'video.py'
+    lyr = []
+    if a.format == 'short' and spec.get('vocals'):
+        if not spec.get('lyric_timing'):
+            if int(rid[3:]) >= FIRST_KARAOKE: raise SystemExit('REFUSED: a sung Short needs on-screen lyrics: transcribe source.audio_url with Creative Claw, '
+                                                               'then run lyrics_align.py (GUIDE "Lyrics on screen")')
+        else:
+            c = float(meta.get('cut_start_s') or 0); L = float(meta.get('length_s') or 1e9)
+            tl = [{'s': x['s'] - c, 'e': x['e'] - c, 'words': [[t, s0 - c, e0 - c] for t, s0, e0 in x['words']]}
+                  for x in spec['lyric_timing'] if x['e'] - c > 0 and x['s'] - c < L - 1]
+            json.dump(tl, open(base + '.lyrics.json', 'w')); lyr = ['--lyrics', base + '.lyrics.json']
     subprocess.run([sys.executable, os.path.join(HERE, vs), '--image', a.photo, '--audio', base + '.delivery.wav', '--aac', base + '.m4a',
                     '--title', spec['title'], '--style', spec['style'], '--credit', '-', '--artist', spec['artist'], '--out', base + '.mp4']
                    + (['--vocals'] if spec.get('vocals') else [])
+                   + lyr
                    + sum((['--extra-image', x] for x in (a.extra_photo or [])), []), check=True)
     p = {'release': rid, 'title': spec['title'], 'artist': spec['artist'], 'style': spec['style'], 'key': spec['key'], 'bpm': spec['bpm'],
          'photographer': a.photographer, 'photo_page': a.photo_page, 'photo_kind': a.photo_kind, 'format': a.format, 'qc': q['status'],

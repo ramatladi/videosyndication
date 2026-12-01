@@ -5,7 +5,7 @@
 
 1080x1920 (9:16) at 24 fps, same length as the audio, sized to stay under ~27 MB.
 """
-import argparse, subprocess, os, shutil, numpy as np
+import argparse, json, subprocess, os, shutil, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from scipy.io import wavfile
 
@@ -24,6 +24,7 @@ STYLE_LABEL.setdefault('chill', 'Melodic House')
 
 
 FONT_URLS = {'IBMPlexSans-SemiBold.ttf': 'https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans/fonts/complete/ttf/IBMPlexSans-SemiBold.ttf',
+             'IBMPlexSans-Bold.ttf': 'https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans/fonts/complete/ttf/IBMPlexSans-Bold.ttf',
              'SourceSerif4-Bold.ttf': 'https://raw.githubusercontent.com/adobe-fonts/source-serif/release/TTF/SourceSerif4-Bold.ttf'}
 
 
@@ -140,6 +141,69 @@ def bands(audio_path, nframes, nb=40):
     return out
 
 
+class Karaoke:
+    """On-screen lyrics (GUIDE "Lyrics on screen"): the current line, words lighting up gold as they are sung."""
+    FS, MAXW, PAD = 64, W - 150, 26
+    SUNG, TODO = (255, 214, 122), (255, 255, 255)
+
+    def __init__(self, path):
+        self.lines = [x for x in json.load(open(path)) if x['words']]
+        self.f = font('IBMPlexSans-Bold.ttf', self.FS); self.lh = int(self.FS * 1.22)
+        self.h = self.lh * 2 + 2 * self.PAD; self.cache = {}
+        for k, x in enumerate(self.lines):     # on screen from just before the line until the next one (or 1.2 s after it ends)
+            nxt = self.lines[k + 1]['s'] if k + 1 < len(self.lines) else 1e9
+            x['on'] = x['s'] - 0.3; x['off'] = min(nxt - 0.12, x['e'] + 1.2)
+
+    def layout(self, x):
+        d = ImageDraw.Draw(Image.new('L', (1, 1))); sp = d.textlength(' ', font=self.f)
+        rows, cur, cw = [], [], 0
+        for j, (t, _, _) in enumerate(x['words']):
+            w = d.textlength(t, font=self.f)
+            if cur and cw + sp + w > self.MAXW: rows.append((cur, cw)); cur, cw = [], 0
+            cur.append((j, t, w)); cw += (sp if len(cur) > 1 else 0) + w
+        if cur: rows.append((cur, cw))
+        if len(rows) == 2:                     # balance the two rows (no lone word on the second)
+            items = rows[0][0] + rows[1][0]; ww = lambda r: sum(w for _, _, w in r) + sp * (len(r) - 1)
+            cut = min(range(1, len(items)), key=lambda c: max(ww(items[:c]), ww(items[c:])))
+            if max(ww(items[:cut]), ww(items[cut:])) <= self.MAXW: rows = [(items[:cut], ww(items[:cut])), (items[cut:], ww(items[cut:]))]
+        if len(rows) > 2:                      # never more than two rows: shrink this line
+            return None
+        return rows, sp
+
+    def image(self, k, nsung):
+        key = (k, nsung)
+        if key in self.cache: return self.cache[key]
+        x = self.lines[k]; lay = self.layout(x); f = self.f
+        if lay is None:
+            f = font('IBMPlexSans-Bold.ttf', int(self.FS * 0.8)); old = self.f; self.f = f; lay = self.layout(x); self.f = old
+            if lay is None: lay = ([( [(j, t, 0) for j, (t, _, _) in enumerate(x['words'])], 0)], 0)
+        rows, sp = lay
+        im = Image.new('RGBA', (W, self.h), (0, 0, 0, 0)); sh = Image.new('RGBA', (W, self.h), (0, 0, 0, 0))
+        d, ds = ImageDraw.Draw(im), ImageDraw.Draw(sh)
+        y0 = self.PAD + (self.lh * (2 - len(rows))) // 2
+        for r, (row, rw) in enumerate(rows):
+            xx = (W - rw) / 2; y = y0 + r * self.lh + self.lh / 2
+            for j, t, w in row:
+                ds.text((xx, y + 3), t, font=f, fill=(0, 0, 0, 230), anchor='lm')
+                d.text((xx, y), t, font=f, fill=(self.SUNG + (255,)) if j < nsung else (self.TODO + (235,)), anchor='lm',
+                       stroke_width=2, stroke_fill=(0, 0, 0, 120))
+                xx += w + sp
+        out = np.asarray(Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7)), im)).copy()
+        if len(self.cache) > 400: self.cache.clear()
+        self.cache[key] = out
+        return out
+
+    def frame(self, t):
+        for k, x in enumerate(self.lines):
+            if x['on'] <= t < x['off']:
+                nsung = sum(1 for _, s, _ in x['words'] if s <= t)
+                a = min(1.0, (t - x['on']) / 0.2, (x['off'] - t) / 0.2)
+                im = self.image(k, nsung)
+                if a >= 0.999: return im
+                im = im.copy(); im[..., 3] = (im[..., 3] * a).astype(np.uint8); return im
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     for k in ('image', 'audio', 'title', 'style', 'credit', 'out'): ap.add_argument('--' + k, required=True)
@@ -147,6 +211,7 @@ def main():
     ap.add_argument('--vocals', action='store_true', help='a sung song: the style line drops "Instrumental"')
     ap.add_argument('--aac', help='final AAC (.m4a) to copy into the MP4 unchanged (the stream QC measures)')
     ap.add_argument('--extra-image', action='append', default=[], help='more photos: the background rotates through all of them (slideshow.py)')
+    ap.add_argument('--lyrics', help='timed lyric lines JSON on this audio\'s timeline: shows karaoke lyrics (lyrics_align.py)')
     a = ap.parse_args()
     global ARTIST, VOCALS; ARTIST = a.artist; VOCALS = a.vocals
     sr, x = wavfile.read(a.audio)
@@ -162,6 +227,11 @@ def main():
     bd = bands(a.audio, nframes)
     nb = bd.shape[1]; bar_w, gap, BHt = 14, 8, 110
     BWt = nb * bar_w + (nb - 1) * gap
+    kar = Karaoke(a.lyrics) if a.lyrics else None
+    bars_y = title_top - 40 - BHt
+    # the piped layer: just the equalizer, or (with lyrics) a full-width strip with the lyric block above the equalizer
+    if kar: PW, PH, PX, PY = W, kar.h + 24 + BHt, 0, bars_y - 24 - kar.h
+    else: PW, PH, PX, PY = BWt, BHt, (W - BWt) // 2, bars_y
     dx, dy = np.random.default_rng(len(a.title)).uniform(-1, 1, 2)
     # camera move varies per release (seeded by the title): slow zoom in, slow zoom out, or a sideways drift
     mode = ['zoom_in', 'zoom_out', 'drift'][sum(map(ord, a.title)) % 3]
@@ -184,12 +254,12 @@ def main():
         make_bg([a.image] + a.extra_image, W, H, FPS, dur, os.path.join(work, 'bg.mp4'), seed=a.title)
     fc = (("[0:v]format=rgba[bg];" if rotate else f"[0:v]zoompan=z='{z}':x='{xs}':y='{ys}':d=1:s={W}x{H}:fps={FPS},format=rgba[bg];") +
           f"[bg][1:v]overlay=0:0:format=auto[a];"
-          f"[a][2:v]overlay=x={(W - BWt) // 2}:y={title_top - 40 - BHt}:format=auto[b];"
+          f"[a][2:v]overlay=x={PX}:y={PY}:format=auto[b];"
           f"[b]fade=t=in:st=0:d=1,fade=t=out:st={dur - 2:.3f}:d=2,format=yuv420p[v]")
     cmd = ['ffmpeg', '-y', '-v', 'error',
            ] + (['-i', os.path.join(work, 'bg.mp4')] if rotate else ['-loop', '1', '-framerate', str(FPS), '-t', f'{dur:.3f}', '-i', os.path.join(work, 'bg.png')]) + [
            '-loop', '1', '-framerate', str(FPS), '-t', f'{dur:.3f}', '-i', os.path.join(work, 'ov.png'),
-           '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{BWt}x{BHt}', '-r', str(FPS), '-i', 'pipe:0',
+           '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{PW}x{PH}', '-r', str(FPS), '-i', 'pipe:0',
            '-i', a.audio] + (['-i', a.aac] if a.aac else []) + ['-filter_complex', fc, '-map', '[v]', '-map', ('4:a' if a.aac else '3:a'),
            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-maxrate', '1000k', '-bufsize', '2000k',
            ] + (['-c:a', 'copy'] if a.aac else ['-c:a', 'aac', '-b:a', '192k']) + ['-t', f'{dur:.3f}', '-movflags', '+faststart', a.out]
@@ -200,7 +270,13 @@ def main():
             h = 6 + bd[f, i] * (BHt - 14)
             xx = i * (bar_w + gap)
             d.rounded_rectangle([xx, BHt / 2 - h / 2, xx + bar_w - 1, BHt / 2 + h / 2], radius=7, fill=(255, 255, 255, 205))
-        try: enc.stdin.write(im.tobytes())
+        if kar:
+            st = np.zeros((PH, PW, 4), np.uint8); st[PH - BHt:, (W - BWt) // 2:(W - BWt) // 2 + BWt] = np.asarray(im)
+            ly = kar.frame(f / FPS)
+            if ly is not None: st[:kar.h] = ly
+            buf = st.tobytes()
+        else: buf = im.tobytes()
+        try: enc.stdin.write(buf)
         except BrokenPipeError: break
     enc.stdin.close()
     if enc.wait() != 0: raise SystemExit('ffmpeg failed')
