@@ -1,0 +1,468 @@
+{
+ "engine": "cast",
+ "format": "short",
+ "id": 159,
+ "slug": "there-was-a-time",
+ "title": "There Was A Time",
+ "trend": "TikTok 'Tries to act nonchalant but there was a time' throwback (on-screen 'when my brother tries to act nonchalant but there was a time', cool present shot then cut to old all-in footage; NewEngen TikTok trends updated Dec 1 2026, US) + December first, the day families put up the tree — Tyler, seventeen, says Christmas is for kids while sister Ivy, Mom and a 2011 ornament list the times he was all in; twist: his bedroom has been a full winter workshop since November second",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "scene": "living_room",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "my brother says",
+  "he's too cool for christmas",
+  "but there was a time"
+ ],
+ "youtube_title": "My brother says he's too cool for Christmas. Then Mom opened his bedroom door 🎄",
+ "description": "Tyler is seventeen and says Christmas is for kids. His little sister Ivy and an old ornament remember the fourteen page letter, the reindeer antlers and the cookie inspection. Then Mom opens his bedroom door.\n\n#cartoon #animation #funny #siblings #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "siblings",
+  "brother",
+  "christmas",
+  "family",
+  "christmas tree"
+ ],
+ "tiktok_caption": "my brother acts too cool for christmas. but there was a time 🎄 #cartoon #animation #funny #siblings",
+ "cast": [
+  {
+   "id": "tyler",
+   "name": "Tyler",
+   "kind": "human",
+   "color": "#ffdbac",
+   "scale": 1.05,
+   "hair": {
+    "style": "short",
+    "color": "#f6e58d"
+   },
+   "top": {
+    "color": "#2d3436",
+    "pattern": "hoodie"
+   },
+   "bottom": "#636e72",
+   "shoes": "#ffffff",
+   "accessories": [
+    "sunglasses",
+    "beanie:#2d3436"
+   ],
+   "eye": "sleepy",
+   "brows": "neutral",
+   "mouth": "flat",
+   "label_color": "#b2bec3",
+   "voice": {
+    "id": "am_eric",
+    "pitch": -1,
+    "tempo": 0.96
+   }
+  },
+  {
+   "id": "ivy",
+   "name": "Ivy",
+   "kind": "human",
+   "color": "#ffdbac",
+   "scale": 0.9,
+   "hair": {
+    "style": "bun",
+    "color": "#f6e58d"
+   },
+   "top": {
+    "color": "#d63031",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#27ae60",
+   "shoes": "#d63031",
+   "accessories": [
+    "party_hat:#27ae60"
+   ],
+   "eye": "big",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#ff7675",
+   "voice": {
+    "id": "af_aoede",
+    "pitch": 1,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "carla",
+   "name": "Mom Carla",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "curly",
+    "color": "#a0522d"
+   },
+   "top": {
+    "color": "#0984e3",
+    "pattern": "apron",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#2d3436",
+   "accessories": [
+    "glasses"
+   ],
+   "eye": "happy",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#74b9ff",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 0.98
+   }
+  },
+  {
+   "id": "orn",
+   "name": "The Ornament",
+   "kind": "mascot",
+   "shape": "ball",
+   "color": "#c0392b",
+   "accessories": [
+    "tophat:#f1c40f",
+    "mustache:#ffffff"
+   ],
+   "eye": "sleepy",
+   "brows": "raised",
+   "label_color": "#fab1a0",
+   "voice": {
+    "id": "bm_lewis",
+    "pitch": -1,
+    "tempo": 0.94
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "ivy",
+   "text": "Tyler! It is December first. Help me with the tree!",
+   "shot": "ivy",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "tyler",
+   "text": "I am seventeen, Ivy. Christmas is for kids.",
+   "shot": "tyler",
+   "gesture": "cross"
+  },
+  {
+   "spk": "orn",
+   "text": "Good evening. I am the ornament. Since two thousand eleven. And there was a time.",
+   "shot": "orn",
+   "gesture": "wave",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "ivy",
+   "text": "My brother acts nonchalant. But there was a time.",
+   "shot": "ivy",
+   "gesture": "point"
+  },
+  {
+   "spk": "tyler",
+   "text": "There was no time.",
+   "shot": "tyler",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "orn",
+   "text": "Two thousand fifteen. A letter to the North Pole.",
+   "shot": "orn",
+   "gesture": "think"
+  },
+  {
+   "spk": "ivy",
+   "text": "Fourteen pages. With a table of contents.",
+   "shot": "ivy",
+   "gesture": "talk"
+  },
+  {
+   "spk": "orn",
+   "text": "Chapter three was called, Reasons I Am Nice. Chapter four was longer. Reasons Ivy Is Not.",
+   "shot": "orn",
+   "gesture": "talk"
+  },
+  {
+   "spk": "tyler",
+   "text": "That was research.",
+   "shot": "tyler",
+   "gesture": "cross",
+   "after": "rimshot"
+  },
+  {
+   "spk": "carla",
+   "text": "He also asked for a pony. And a smaller pony for the first pony.",
+   "shot": "carla",
+   "gesture": "talk"
+  },
+  {
+   "spk": "tyler",
+   "text": "Mom. You are not helping.",
+   "shot": "tyler",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "carla",
+   "text": "I am helping. Just not you.",
+   "shot": "carla",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "orn",
+   "text": "Two thousand seventeen. Christmas Eve. Under this very tree.",
+   "shot": "orn",
+   "gesture": "think"
+  },
+  {
+   "spk": "ivy",
+   "text": "He slept here in reindeer antlers to catch Santa.",
+   "shot": "ivy",
+   "gesture": "point"
+  },
+  {
+   "spk": "tyler",
+   "text": "I was doing a sleep study.",
+   "shot": "tyler",
+   "gesture": "talk"
+  },
+  {
+   "spk": "carla",
+   "text": "He set up a trap. With a cookie and a jump rope.",
+   "shot": "carla",
+   "gesture": "talk"
+  },
+  {
+   "spk": "orn",
+   "text": "He caught your father. By the ankle.",
+   "shot": "orn",
+   "gesture": "talk",
+   "after": "boing"
+  },
+  {
+   "spk": "ivy",
+   "text": "Dad still walks funny when it snows.",
+   "shot": "ivy",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "tyler",
+   "text": "That was a long time ago. I have grown as a person.",
+   "shot": "tyler",
+   "gesture": "talk"
+  },
+  {
+   "spk": "orn",
+   "text": "Two thousand nineteen. The cookie inspection.",
+   "shot": "orn",
+   "gesture": "think"
+  },
+  {
+   "spk": "ivy",
+   "text": "He made everyone fill out a form before they could eat a cookie.",
+   "shot": "ivy",
+   "gesture": "talk"
+  },
+  {
+   "spk": "carla",
+   "text": "Grandma got rejected. Twice.",
+   "shot": "carla",
+   "gesture": "talk"
+  },
+  {
+   "spk": "tyler",
+   "text": "Grandma did not wash her hands.",
+   "shot": "tyler",
+   "gesture": "point"
+  },
+  {
+   "spk": "orn",
+   "text": "He wore a little badge. It said Head Elf. He made it out of a juice lid.",
+   "shot": "orn",
+   "gesture": "talk"
+  },
+  {
+   "spk": "tyler",
+   "text": "Okay. Fine. There was a time. But that time is over.",
+   "shot": "tyler",
+   "gesture": "cross"
+  },
+  {
+   "spk": "tyler",
+   "text": "Now I am cool. I wear sunglasses inside. I say things like, eh.",
+   "shot": "tyler",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "ivy",
+   "text": "Say it.",
+   "shot": "ivy",
+   "gesture": "talk"
+  },
+  {
+   "spk": "tyler",
+   "text": "Eh.",
+   "shot": "tyler",
+   "gesture": "talk",
+   "pre": 0.6
+  },
+  {
+   "spk": "orn",
+   "text": "Incredible. Very cold. I almost believed him.",
+   "shot": "orn",
+   "gesture": "talk"
+  },
+  {
+   "spk": "carla",
+   "text": "Tyler, honey. Can you get the extra lights from your room?",
+   "shot": "carla",
+   "gesture": "talk"
+  },
+  {
+   "spk": "tyler",
+   "text": "No. I will get them. Nobody go in my room.",
+   "shot": "tyler",
+   "gesture": "arms_up",
+   "pre": 0.6
+  },
+  {
+   "spk": "carla",
+   "text": "Too late. I already opened the door.",
+   "shot": "carla",
+   "gesture": "talk",
+   "after": "sting"
+  },
+  {
+   "spk": "ivy",
+   "text": "Oh. My. Goodness.",
+   "shot": "ivy",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "orn",
+   "text": "Snow. Real snow. On the carpet.",
+   "shot": "orn",
+   "gesture": "talk"
+  },
+  {
+   "spk": "ivy",
+   "text": "There is a train going around his bed. It whistles.",
+   "shot": "ivy",
+   "gesture": "point"
+  },
+  {
+   "spk": "carla",
+   "text": "Three trees. And a light-up sign that says Tyler's Workshop.",
+   "shot": "carla",
+   "gesture": "talk"
+  },
+  {
+   "spk": "tyler",
+   "text": "That is a study environment.",
+   "shot": "tyler",
+   "gesture": "talk"
+  },
+  {
+   "spk": "orn",
+   "text": "There is a cookie inspection booth. It is open. There is a line.",
+   "shot": "orn",
+   "gesture": "talk"
+  },
+  {
+   "spk": "ivy",
+   "text": "How long has this been here?",
+   "shot": "ivy",
+   "gesture": "talk"
+  },
+  {
+   "spk": "tyler",
+   "text": "Since November second. The day after Halloween is too early. I have rules.",
+   "shot": "tyler",
+   "gesture": "cross"
+  },
+  {
+   "spk": "carla",
+   "text": "The snow machine is why the hallway is wet.",
+   "shot": "carla",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "tyler",
+   "text": "It is a humidifier. With confidence.",
+   "shot": "tyler",
+   "gesture": "shrug",
+   "after": "rimshot"
+  },
+  {
+   "spk": "ivy",
+   "text": "So you were never too cool for Christmas.",
+   "shot": "ivy",
+   "gesture": "talk"
+  },
+  {
+   "spk": "tyler",
+   "text": "I just did not want you to see me happy. It is bad for my image.",
+   "shot": "tyler",
+   "gesture": "talk"
+  },
+  {
+   "spk": "orn",
+   "text": "He hung my cousin over his bed. She says it is the best room in the house.",
+   "shot": "orn",
+   "gesture": "talk"
+  },
+  {
+   "spk": "ivy",
+   "text": "Can I come in your workshop?",
+   "shot": "ivy",
+   "gesture": "talk"
+  },
+  {
+   "spk": "tyler",
+   "text": "You have to fill out a form.",
+   "shot": "tyler",
+   "gesture": "point"
+  },
+  {
+   "spk": "ivy",
+   "text": "I knew it.",
+   "shot": "ivy",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "carla",
+   "text": "And Grandma?",
+   "shot": "carla",
+   "gesture": "talk"
+  },
+  {
+   "spk": "tyler",
+   "text": "Grandma is still rejected.",
+   "shot": "tyler",
+   "gesture": "cross"
+  },
+  {
+   "spk": "orn",
+   "text": "There was a time. It is right now.",
+   "shot": "W",
+   "gesture": "arms_up",
+   "after": "applause"
+  },
+  {
+   "spk": "tyler",
+   "text": "Eh.",
+   "shot": "tyler",
+   "gesture": "shrug",
+   "jump": true
+  }
+ ]
+}
