@@ -13,7 +13,7 @@ import glob, json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 POOL = os.path.join(HERE, "tracks.json")
 MIRAGE = os.path.join(HERE, "..", "mirage", "ledger.json")
-SLOTS = ["short1", "short2", "short3", "short4", "video1", "video2"]
+SLOTS = ["short1", "short2", "short3", "short4", "short5", "video1"]
 STYLE = {"deep": "Deep house", "futurebass": "Future bass", "melodic": "Melodic organic house", "tech": "Tech house",
          "house": "House", "vocal": "Vocal house", "afro": "Afro house", "disco": "Disco", "nudisco": "Nu-disco",
          "tropical": "Tropical house", "soulful": "Soulful house", "progressive": "Progressive house",
