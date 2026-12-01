@@ -1,0 +1,487 @@
+{
+ "engine": "cast",
+ "format": "short",
+ "id": 156,
+ "slug": "the-family-sweater",
+ "title": "The Family Sweater",
+ "trend": "Instagram/TikTok 'Dear Santa, I'm a size...' (on-screen 'Dear Santa, I'm a size...' then a wish that does not come in sizes; Chatfuel Reels trends spotted Nov 20 2026, NewEngen Instagram trends updated Dec 1 2026, US) + matching family Christmas outfits season (TikTok holiday trends: #christmassweater up over 230%, matching pajamas searches up 150%) — Grandma June asks everyone for their sizes; everyone answers with a wish; twist: she already knit one family sweater with four necks and seven arms, measured everyone by hugs, and only needed the dog's size",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "scene": "living_room",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "grandma asked for",
+  "everyone's size",
+  "we all said a nap"
+ ],
+ "youtube_title": "Grandma asked for everyone's size. We all said 'a nap.' Then she showed us the sweater 🧶",
+ "description": "Grandma June needs everybody's size for Christmas. Dad says he is a medium, emotionally extra large. Zoe says she is a size twenty minutes of quiet. Then Grandma shows them what she already made.\n\n#cartoon #animation #funny #grandma #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "grandma",
+  "family",
+  "christmas sweater",
+  "knitting",
+  "christmas"
+ ],
+ "tiktok_caption": "dear santa, i'm a size... a nap 🧶 #cartoon #animation #funny #grandma",
+ "cast": [
+  {
+   "id": "june",
+   "name": "Grandma June",
+   "kind": "human",
+   "color": "#f1c27d",
+   "scale": 0.92,
+   "hair": {
+    "style": "curly",
+    "color": "#ecf0f1"
+   },
+   "top": {
+    "color": "#c0392b",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#6d4c41",
+   "accessories": [
+    "glasses",
+    "scarf:#27ae60"
+   ],
+   "eye": "happy",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#ff7675",
+   "voice": {
+    "id": "af_kore",
+    "pitch": -1,
+    "tempo": 0.95
+   }
+  },
+  {
+   "id": "gus",
+   "name": "Dad Gus",
+   "kind": "human",
+   "color": "#c68642",
+   "scale": 1.1,
+   "hair": {
+    "style": "short",
+    "color": "#2d1b0e"
+   },
+   "top": {
+    "color": "#0984e3",
+    "pattern": "plain"
+   },
+   "bottom": "#636e72",
+   "shoes": "#2d3436",
+   "accessories": [
+    "mustache:#2d1b0e",
+    "cap:#e17055"
+   ],
+   "eye": "round",
+   "brows": "worried",
+   "mouth": "flat",
+   "label_color": "#74b9ff",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "zoe",
+   "name": "Zoe",
+   "kind": "human",
+   "color": "#8d5524",
+   "scale": 0.95,
+   "hair": {
+    "style": "afro",
+    "color": "#1b1b1b"
+   },
+   "top": {
+    "color": "#00b894",
+    "pattern": "hoodie"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#ffffff",
+   "accessories": [
+    "headphones:#fdcb6e"
+   ],
+   "eye": "sleepy",
+   "brows": "neutral",
+   "mouth": "flat",
+   "label_color": "#55efc4",
+   "voice": {
+    "id": "af_nova",
+    "pitch": 0,
+    "tempo": 1.03
+   }
+  },
+  {
+   "id": "yarn",
+   "name": "The Yarn Ball",
+   "kind": "mascot",
+   "shape": "ball",
+   "color": "#e84393",
+   "accessories": [
+    "tophat:#2d3436",
+    "glasses"
+   ],
+   "eye": "sleepy",
+   "brows": "worried",
+   "label_color": "#fd79a8",
+   "voice": {
+    "id": "bm_daniel",
+    "pitch": -1,
+    "tempo": 0.93
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "june",
+   "text": "Everybody. I need your sizes. For Christmas.",
+   "shot": "W",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "zoe",
+   "text": "Dear Santa. I'm a size. Twenty minutes with no one talking to me.",
+   "shot": "zoe",
+   "gesture": "shrug",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "june",
+   "text": "That is not a size, sweetheart.",
+   "shot": "june",
+   "gesture": "talk"
+  },
+  {
+   "spk": "zoe",
+   "text": "It is in this house.",
+   "shot": "zoe",
+   "gesture": "cross"
+  },
+  {
+   "spk": "yarn",
+   "text": "Good evening. I am the yarn. I have been in her bag since October.",
+   "shot": "yarn",
+   "gesture": "wave"
+  },
+  {
+   "spk": "june",
+   "text": "Gus. Your size. Shirts.",
+   "shot": "june",
+   "gesture": "point"
+  },
+  {
+   "spk": "gus",
+   "text": "I'm a size. A nap. A long one. In a dark room.",
+   "shot": "gus",
+   "gesture": "think"
+  },
+  {
+   "spk": "june",
+   "text": "I raised you. Why are you like this?",
+   "shot": "june",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "gus",
+   "text": "Medium. I'm a medium. Emotionally, extra large.",
+   "shot": "gus",
+   "gesture": "shrug",
+   "after": "rimshot"
+  },
+  {
+   "spk": "zoe",
+   "text": "Since when is Dad a medium?",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "yarn",
+   "text": "He is not a medium. I have been around him. He is a hug and a half.",
+   "shot": "yarn",
+   "gesture": "talk"
+  },
+  {
+   "spk": "gus",
+   "text": "Who asked the yarn?",
+   "shot": "gus",
+   "gesture": "point"
+  },
+  {
+   "spk": "yarn",
+   "text": "Nobody ever asks the yarn. We just get pulled.",
+   "shot": "yarn",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "june",
+   "text": "Zoe. Pants size. Quickly.",
+   "shot": "june",
+   "gesture": "talk"
+  },
+  {
+   "spk": "zoe",
+   "text": "I'm a size. My own room.",
+   "shot": "zoe",
+   "gesture": "talk"
+  },
+  {
+   "spk": "gus",
+   "text": "You have your own room.",
+   "shot": "gus",
+   "gesture": "talk"
+  },
+  {
+   "spk": "zoe",
+   "text": "My own room without your treadmill in it.",
+   "shot": "zoe",
+   "gesture": "point"
+  },
+  {
+   "spk": "gus",
+   "text": "The treadmill lives there now. It has a blanket on it.",
+   "shot": "gus",
+   "gesture": "shrug",
+   "after": "boing"
+  },
+  {
+   "spk": "june",
+   "text": "Arms. How long are your arms?",
+   "shot": "june",
+   "gesture": "think"
+  },
+  {
+   "spk": "zoe",
+   "text": "Long enough to reach the snacks you hide in the dryer.",
+   "shot": "zoe",
+   "gesture": "hips"
+  },
+  {
+   "spk": "june",
+   "text": "How do you know about the dryer?",
+   "shot": "june",
+   "gesture": "talk",
+   "pre": 0.8
+  },
+  {
+   "spk": "yarn",
+   "text": "Everybody knows about the dryer. The dryer is a vending machine.",
+   "shot": "yarn",
+   "gesture": "talk"
+  },
+  {
+   "spk": "gus",
+   "text": "Mom, why do you need all this?",
+   "shot": "gus",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "june",
+   "text": "Your neck. How big is your neck?",
+   "shot": "june",
+   "gesture": "talk"
+  },
+  {
+   "spk": "gus",
+   "text": "Nobody has ever asked me that.",
+   "shot": "gus",
+   "gesture": "think"
+  },
+  {
+   "spk": "zoe",
+   "text": "I'm a size. Neck of a man who yells at the grill.",
+   "shot": "zoe",
+   "gesture": "point"
+  },
+  {
+   "spk": "gus",
+   "text": "The grill started it.",
+   "shot": "gus",
+   "gesture": "cross",
+   "after": "rimshot"
+  },
+  {
+   "spk": "june",
+   "text": "Fine. Keep your secrets. I will just guess.",
+   "shot": "june",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "zoe",
+   "text": "Grandma, you guessed last year. My sweater had one sleeve.",
+   "shot": "zoe",
+   "gesture": "talk"
+  },
+  {
+   "spk": "june",
+   "text": "It had one sleeve because you only wave with one arm.",
+   "shot": "june",
+   "gesture": "wave"
+  },
+  {
+   "spk": "zoe",
+   "text": "That is somehow fair.",
+   "shot": "zoe",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "gus",
+   "text": "Okay. Real answer. Why do you need everybody's size?",
+   "shot": "gus",
+   "gesture": "talk"
+  },
+  {
+   "spk": "june",
+   "text": "Because I already made them.",
+   "shot": "june",
+   "gesture": "hips",
+   "pre": 0.9,
+   "after": "sting"
+  },
+  {
+   "spk": "zoe",
+   "text": "Made what?",
+   "shot": "zoe",
+   "gesture": "talk"
+  },
+  {
+   "spk": "yarn",
+   "text": "Oh no. She is going to show you. Prepare yourselves.",
+   "shot": "yarn",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "june",
+   "text": "The family sweater. One sweater. Everybody.",
+   "shot": "W",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "gus",
+   "text": "One sweater for four people?",
+   "shot": "gus",
+   "gesture": "talk"
+  },
+  {
+   "spk": "june",
+   "text": "Four necks. Seven arms. One very big middle.",
+   "shot": "june",
+   "gesture": "point"
+  },
+  {
+   "spk": "zoe",
+   "text": "Seven arms. Why seven?",
+   "shot": "zoe",
+   "gesture": "think"
+  },
+  {
+   "spk": "june",
+   "text": "Your father wanted an extra one for the remote.",
+   "shot": "june",
+   "gesture": "talk"
+  },
+  {
+   "spk": "gus",
+   "text": "I did say that. In July. As a joke.",
+   "shot": "gus",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "yarn",
+   "text": "I was eleven balls. Now it is just me. I am the last one.",
+   "shot": "yarn",
+   "gesture": "talk"
+  },
+  {
+   "spk": "zoe",
+   "text": "So why did you need our sizes?",
+   "shot": "zoe",
+   "gesture": "talk"
+  },
+  {
+   "spk": "june",
+   "text": "I measured all of you with hugs at Thanksgiving.",
+   "shot": "june",
+   "gesture": "talk"
+  },
+  {
+   "spk": "gus",
+   "text": "That is why you hugged me for forty seconds.",
+   "shot": "gus",
+   "gesture": "think"
+  },
+  {
+   "spk": "june",
+   "text": "You are not a medium, Gus.",
+   "shot": "june",
+   "gesture": "point",
+   "after": "rimshot"
+  },
+  {
+   "spk": "june",
+   "text": "I needed sizes for the dog. He would not hold still.",
+   "shot": "june",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "zoe",
+   "text": "The dog is in the sweater too?",
+   "shot": "zoe",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "june",
+   "text": "He is the middle. That is why it is so big.",
+   "shot": "june",
+   "gesture": "talk"
+  },
+  {
+   "spk": "yarn",
+   "text": "For the record, the dog is a size large and very wiggly.",
+   "shot": "yarn",
+   "gesture": "talk"
+  },
+  {
+   "spk": "gus",
+   "text": "Fine. We will wear it. For one picture.",
+   "shot": "gus",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "june",
+   "text": "Wonderful. Christmas card, Christmas morning, and the church play.",
+   "shot": "june",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "zoe",
+   "text": "Dear Santa. I'm a size. Gone.",
+   "shot": "zoe",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "yarn",
+   "text": "Dear Santa. I'm a size. Smaller every day.",
+   "shot": "yarn",
+   "gesture": "shrug",
+   "after": "applause"
+  },
+  {
+   "spk": "june",
+   "text": "Next year I am knitting one for the house.",
+   "shot": "W",
+   "gesture": "hips"
+  }
+ ]
+}
