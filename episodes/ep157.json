@@ -1,0 +1,475 @@
+{
+ "engine": "cast",
+ "format": "short",
+ "id": 157,
+ "slug": "five-stages-of-reply-all",
+ "title": "Five Stages Of Reply All",
+ "trend": "Instagram Reels '5 Stages of Being...' (five numbered clips going from confident to chaotic; original sound passed 561 Reels, NewEngen Instagram trends updated Dec 1 2026, US) + holiday office party invites in the first week of December — Theo hits reply all with a joke about the party theme; the mug announces the five stages; twist: the boss picked the theme so nobody would come, and now puts Theo in charge of the party",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "scene": "office",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "i hit reply all",
+  "to the whole company",
+  "four hundred and twelve people"
+ ],
+ "youtube_title": "I hit reply all to the whole company. Then my boss replied all too 😬",
+ "description": "Theo meant to send one joke about the holiday party to Bernadette. He sent it to four hundred and twelve people and the printer. Then the boss replies all.\n\n#cartoon #animation #funny #office #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "office",
+  "reply all",
+  "email",
+  "coworkers",
+  "holiday party"
+ ],
+ "tiktok_caption": "the five stages of hitting reply all 😬 #cartoon #animation #funny #office",
+ "cast": [
+  {
+   "id": "theo",
+   "name": "Theo",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "spiky",
+    "color": "#6d4c41"
+   },
+   "top": {
+    "color": "#dfe6e9",
+    "pattern": "plain"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#6d4c41",
+   "accessories": [
+    "tie:#d63031",
+    "glasses"
+   ],
+   "eye": "big",
+   "brows": "worried",
+   "mouth": "frown",
+   "label_color": "#fab1a0",
+   "voice": {
+    "id": "am_liam",
+    "pitch": 0,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "bern",
+   "name": "Bernadette",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "long",
+    "color": "#2d1b0e"
+   },
+   "top": {
+    "color": "#6c5ce7",
+    "pattern": "suit",
+    "pattern_color": "#fdcb6e"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#2d3436",
+   "accessories": [
+    "sunglasses"
+   ],
+   "eye": "round",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#a29bfe",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "mug",
+   "name": "The Mug",
+   "kind": "mascot",
+   "shape": "cup",
+   "color": "#ffffff",
+   "sleeve": "#00cec9",
+   "accessories": [
+    "mic_headset",
+    "bow:#e17055"
+   ],
+   "eye": "happy",
+   "brows": "raised",
+   "label_color": "#81ecec",
+   "voice": {
+    "id": "bm_george",
+    "pitch": -1,
+    "tempo": 0.95
+   }
+  },
+  {
+   "id": "margaret",
+   "name": "Margaret",
+   "kind": "human",
+   "color": "#f1c27d",
+   "scale": 1.05,
+   "hair": {
+    "style": "bun",
+    "color": "#b2bec3"
+   },
+   "top": {
+    "color": "#2d3436",
+    "pattern": "suit",
+    "pattern_color": "#00b894"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#2d3436",
+   "accessories": [
+    "glasses",
+    "scarf:#e84393"
+   ],
+   "eye": "sleepy",
+   "brows": "neutral",
+   "mouth": "flat",
+   "label_color": "#55efc4",
+   "voice": {
+    "id": "bf_isabella",
+    "pitch": -1,
+    "tempo": 0.94
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "theo",
+   "text": "I just hit reply all. To the whole company.",
+   "shot": "theo",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "bern",
+   "text": "How many people is the whole company?",
+   "shot": "bern",
+   "gesture": "talk"
+  },
+  {
+   "spk": "theo",
+   "text": "Four hundred and twelve. And the printer.",
+   "shot": "theo",
+   "gesture": "talk",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "mug",
+   "text": "Good morning. I am the mug. Welcome to the five stages of reply all.",
+   "shot": "mug",
+   "gesture": "wave"
+  },
+  {
+   "spk": "bern",
+   "text": "What did the email say, Theo?",
+   "shot": "bern",
+   "gesture": "cross"
+  },
+  {
+   "spk": "theo",
+   "text": "It was for you. It said the party theme sounds like a dentist waiting room.",
+   "shot": "theo",
+   "gesture": "talk"
+  },
+  {
+   "spk": "bern",
+   "text": "Oh. It does, though.",
+   "shot": "bern",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "mug",
+   "text": "Stage one. I'm that guy. Nobody reads email.",
+   "shot": "mug",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "theo",
+   "text": "Okay. Okay. Nobody reads email. I do not read email.",
+   "shot": "theo",
+   "gesture": "think"
+  },
+  {
+   "spk": "bern",
+   "text": "You read every email. You print them. You have a folder for them.",
+   "shot": "bern",
+   "gesture": "point"
+  },
+  {
+   "spk": "theo",
+   "text": "That folder is private.",
+   "shot": "theo",
+   "gesture": "cross"
+  },
+  {
+   "spk": "bern",
+   "text": "Four people already replied with a thumbs up.",
+   "shot": "bern",
+   "gesture": "talk"
+  },
+  {
+   "spk": "theo",
+   "text": "Which four people?",
+   "shot": "theo",
+   "gesture": "talk"
+  },
+  {
+   "spk": "bern",
+   "text": "Accounting. All of accounting.",
+   "shot": "bern",
+   "gesture": "shrug",
+   "after": "boing"
+  },
+  {
+   "spk": "mug",
+   "text": "Stage two. Maybe I can fix this.",
+   "shot": "mug",
+   "gesture": "talk"
+  },
+  {
+   "spk": "theo",
+   "text": "Can you unsend an email?",
+   "shot": "theo",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "bern",
+   "text": "Rick from the help desk says email is forever. Like glitter.",
+   "shot": "bern",
+   "gesture": "talk"
+  },
+  {
+   "spk": "theo",
+   "text": "I will go to every desk and delete it myself.",
+   "shot": "theo",
+   "gesture": "point"
+  },
+  {
+   "spk": "bern",
+   "text": "Theo, the Denver office got it.",
+   "shot": "bern",
+   "gesture": "talk"
+  },
+  {
+   "spk": "theo",
+   "text": "I will drive to Denver.",
+   "shot": "theo",
+   "gesture": "hips",
+   "after": "rimshot"
+  },
+  {
+   "spk": "mug",
+   "text": "Stage three. Everybody else joins in.",
+   "shot": "mug",
+   "gesture": "talk"
+  },
+  {
+   "spk": "bern",
+   "text": "Somebody replied all, please remove me from this list.",
+   "shot": "bern",
+   "gesture": "talk"
+  },
+  {
+   "spk": "theo",
+   "text": "No. No. Do not reply all to the reply all.",
+   "shot": "theo",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "bern",
+   "text": "Then twelve people replied all, me too.",
+   "shot": "bern",
+   "gesture": "talk"
+  },
+  {
+   "spk": "mug",
+   "text": "It is beautiful. Like geese. Flying south. Into a window.",
+   "shot": "mug",
+   "gesture": "think"
+  },
+  {
+   "spk": "theo",
+   "text": "My phone has buzzed two hundred times. It is warm.",
+   "shot": "theo",
+   "gesture": "talk"
+  },
+  {
+   "spk": "bern",
+   "text": "Gary replied with a picture of his dentist.",
+   "shot": "bern",
+   "gesture": "point"
+  },
+  {
+   "spk": "theo",
+   "text": "Why does Gary have a picture of his dentist?",
+   "shot": "theo",
+   "gesture": "talk",
+   "after": "boing"
+  },
+  {
+   "spk": "mug",
+   "text": "Stage four. This is fine. I live here now.",
+   "shot": "mug",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "theo",
+   "text": "I am writing my goodbye letter.",
+   "shot": "theo",
+   "gesture": "think"
+  },
+  {
+   "spk": "bern",
+   "text": "On a napkin?",
+   "shot": "bern",
+   "gesture": "talk"
+  },
+  {
+   "spk": "theo",
+   "text": "All the paper is in my email folder.",
+   "shot": "theo",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "bern",
+   "text": "Theo. You have worked here eight years. It is one email.",
+   "shot": "bern",
+   "gesture": "talk"
+  },
+  {
+   "spk": "theo",
+   "text": "It is one email to four hundred and twelve people and the printer.",
+   "shot": "theo",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "mug",
+   "text": "The printer printed it. Twice. It is on the wall in the break room.",
+   "shot": "mug",
+   "gesture": "talk"
+  },
+  {
+   "spk": "theo",
+   "text": "Who put it on the wall?",
+   "shot": "theo",
+   "gesture": "talk"
+  },
+  {
+   "spk": "mug",
+   "text": "Somebody with tape and a dream.",
+   "shot": "mug",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "bern",
+   "text": "Oh no. Theo. Margaret just replied all.",
+   "shot": "bern",
+   "gesture": "arms_up",
+   "pre": 0.8,
+   "after": "sting"
+  },
+  {
+   "spk": "theo",
+   "text": "The boss. The boss replied all.",
+   "shot": "theo",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "margaret",
+   "text": "Theo. A word. Here. In front of everyone.",
+   "shot": "margaret",
+   "gesture": "point"
+  },
+  {
+   "spk": "theo",
+   "text": "Margaret, I can explain. The dentist part was a compliment.",
+   "shot": "theo",
+   "gesture": "talk"
+  },
+  {
+   "spk": "margaret",
+   "text": "I picked that theme.",
+   "shot": "margaret",
+   "gesture": "cross"
+  },
+  {
+   "spk": "theo",
+   "text": "It is a lovely dentist.",
+   "shot": "theo",
+   "gesture": "talk",
+   "pre": 0.6
+  },
+  {
+   "spk": "margaret",
+   "text": "I picked it because nobody would come. And I could go home early.",
+   "shot": "margaret",
+   "gesture": "talk"
+  },
+  {
+   "spk": "bern",
+   "text": "That is the most powerful thing I have ever heard.",
+   "shot": "bern",
+   "gesture": "talk"
+  },
+  {
+   "spk": "margaret",
+   "text": "But now four hundred people want a better party. Because of you.",
+   "shot": "margaret",
+   "gesture": "point"
+  },
+  {
+   "spk": "margaret",
+   "text": "So you are in charge of the party. Congratulations.",
+   "shot": "margaret",
+   "gesture": "arms_up",
+   "after": "applause"
+  },
+  {
+   "spk": "mug",
+   "text": "Stage five. Famous. In the bad way, and then the good way.",
+   "shot": "mug",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "theo",
+   "text": "Me? I have never planned a party.",
+   "shot": "theo",
+   "gesture": "talk"
+  },
+  {
+   "spk": "bern",
+   "text": "You have a folder for everything. Make a party folder.",
+   "shot": "bern",
+   "gesture": "point"
+  },
+  {
+   "spk": "theo",
+   "text": "Okay. First email. To Bernadette only.",
+   "shot": "theo",
+   "gesture": "think"
+  },
+  {
+   "spk": "mug",
+   "text": "He clicked reply all.",
+   "shot": "mug",
+   "gesture": "talk",
+   "pre": 0.6
+  },
+  {
+   "spk": "theo",
+   "text": "Stage one.",
+   "shot": "theo",
+   "gesture": "facepalm"
+  }
+ ]
+}
