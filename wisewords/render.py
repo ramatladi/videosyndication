@@ -88,13 +88,24 @@ import host as hostmod
 HOST = hostmod.config() if os.environ.get("HOST", "1") != "0" else None
 if HOST:
     qwin = [(q[0] - 0.4, q[0] + q[1] / 0.9 + 0.6) for si, q in qtime.items() if q and 0 < si < len(SEGMENTS) - 1]
-    bg_path, BGW, BGH, FACE = hostmod.build_bg(FMT, W, H, FPS, TOTAL, qwin, WORK)
-    bgcap = cv2.VideoCapture(bg_path)
+    if HOST.get("lips") and os.environ.get("LIPS", "1") != "0":
+        # lip-synced Marco: keyframe + mouth shapes driven by the voice (host.Lips); the loops' mouths ignored the voice
+        BGW, BGH = int(round(W * hostmod.OVERSIZE / 2) * 2), int(round(H * hostmod.OVERSIZE / 2) * 2)
+        FACE = HOST["face"][FMT]
+        LIPS = hostmod.Lips(FMT, BGW, BGH, voice, SR, FPS, NFR, WORK); bgcap = None
+        json.dump(LIPS.track, open(os.path.join(WORK, f"lips_{FMT}.json"), "w"))   # for qc_lips.py
+    else:
+        LIPS = None
+        bg_path, BGW, BGH, FACE = hostmod.build_bg(FMT, W, H, FPS, TOTAL, qwin, WORK)
+        bgcap = cv2.VideoCapture(bg_path)
 
 def host_frame(fi, si, tt):
     """Background frame fi with the camera: wide shots drift slowly, odd chapters push in on Marco's face."""
-    if PREV: bgcap.set(cv2.CAP_PROP_POS_FRAMES, fi)
-    ok, f = bgcap.read()
+    if LIPS is not None:
+        f, ok = LIPS.frame(fi), True
+    else:
+        if PREV: bgcap.set(cv2.CAP_PROP_POS_FRAMES, fi)
+        ok, f = bgcap.read()
     if not ok: f = host_frame.last
     host_frame.last = f
     p = (tt - seg_starts[si]) / max(1.0, seg_ends[si] - seg_starts[si])

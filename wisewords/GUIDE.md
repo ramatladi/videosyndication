@@ -74,12 +74,20 @@ About **400–430 spoken words** in total. The renderer stops with `SCRIPT TOO L
 SHORT` and the number of seconds to cut or add.
 
 ## The 3D Marco host (Sello, 1 Dec 2026)
-Marco is now a 3D-animated host (saved in Creative Claw as the Character "Marco Reyes"). `render.py` uses
-`wisewords/host/host.json` through `host.py`: the studio keyframe for each format and three seamless 8-second loops
-(talk, gesture, and emphasis, which plays while he says each chapter's quote), strung along the episode's timeline,
-with the same headline, captions and quote card on top. The loops are downloaded at render time and never committed.
-While the loops are missing it uses the keyframe still. `HOST=0` renders the old drawn Marco. Never make new host
-loops or keyframes in a daily run: they were made once, and Creative Claw credits belong to Mirage.
+Marco is a 3D-animated host (saved in Creative Claw as the Character "Marco Reyes"), and his mouth is LIP-SYNCED to
+his voice. Sello's rule (1 Dec 2026, after the first 3D episode went out with a mouth that ignored the voice): never
+publish an episode whose mouth doesn't match the speech.
+- How: `host.py` `Lips` takes the studio keyframe for the format and the same picture re-drawn once with the mouth
+  slightly open, "ah", "oh", "ee" and the eyes shut (URLs in `wisewords/host/host.json` "lips"). For every frame it
+  swaps in the mouth the voice calls for (loudness picks how open, brightness picks ee/ah/oh), closes it in every
+  pause, blinks every few seconds and adds gentle breathing; `render.py` moves the camera. The three 8-second
+  "talk/gesture/emphasis" loops are NOT used any more: their mouths moved on their own cycle (`LIPS=0` brings them back
+  for tests only).
+- Check: `make.sh` ends with `qc_lips.py`, which compares the mouth track with the finished video's soundtrack (mouth
+  open in at least 75% of spoken frames, closed in at least 90% of pauses, offset within 2 frames). If it prints
+  `LIP SYNC FAILED`, do not publish: fix and render again. Also look at one close frame mid-word and one in a pause.
+- Never make new host images or clips in a daily run: they were made once, and Creative Claw credits belong to Mirage.
+  Paid per-episode lip sync (about 15 credits a second, ~2,000 an episode) is not used for the same reason.
 
 ## Titles that get watched (Metricool, Nov 2026)
 The best episodes (126–774 views) had titles that state a specific, surprising person and a turn:
