@@ -83,6 +83,31 @@ rms = np.array([np.sqrt(np.mean(voice[i * hop:(i + 1) * hop] ** 2)) for i in ran
 ref = np.percentile(rms[rms > 0.005], 90) if (rms > 0.005).any() else 1
 lvl = rms / ref
 
+# ---------- 3D host (host.py) or the drawn studio ----------
+import host as hostmod
+HOST = hostmod.config() if os.environ.get("HOST", "1") != "0" else None
+if HOST:
+    qwin = [(q[0] - 0.4, q[0] + q[1] / 0.9 + 0.6) for si, q in qtime.items() if q and 0 < si < len(SEGMENTS) - 1]
+    bg_path, BGW, BGH, FACE = hostmod.build_bg(FMT, W, H, FPS, TOTAL, qwin, WORK)
+    bgcap = cv2.VideoCapture(bg_path)
+
+def host_frame(fi, si, tt):
+    """Background frame fi with the camera: wide shots drift slowly, odd chapters push in on Marco's face."""
+    if PREV: bgcap.set(cv2.CAP_PROP_POS_FRAMES, fi)
+    ok, f = bgcap.read()
+    if not ok: f = host_frame.last
+    host_frame.last = f
+    p = (tt - seg_starts[si]) / max(1.0, seg_ends[si] - seg_starts[si])
+    close = si % 2 == 1 and si < len(SEGMENTS) - 1
+    z = min(hostmod.OVERSIZE, (1.15 + 0.05 * p) if close else (1.0 + 0.045 * p))
+    cw, ch = BGW / z, BGH / z
+    if close: cx, cy = FACE[0] * BGW, FACE[1] * BGH + ch * 0.12
+    else: cx, cy = BGW / 2 + 0.01 * BGW * math.sin(tt / 7), BGH / 2
+    cx = min(max(cx, cw / 2), BGW - cw / 2); cy = min(max(cy, ch / 2), BGH - ch / 2)
+    x0, y0 = int(cx - cw / 2), int(cy - ch / 2)
+    crop = f[y0:y0 + int(ch), x0:x0 + int(cw)]
+    return Image.fromarray(cv2.cvtColor(cv2.resize(crop, (W, H), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB))
+
 # ---------- studio layers ----------
 VW, VH = scene.VB
 RS = W / VW if FMT == "wide" else H / VH          # px per scene unit at zoom 1
@@ -244,17 +269,20 @@ for fi in (sorted(int(x * FPS) for x in PREV) if PREV else range(NFR)):
     mouth_prev = m
     qt = qtime.get(si)
     pointing = qt is not None and 0 < si < len(SEGMENTS) - 1 and qt[0] - 0.2 <= tt <= qt[0] + qt[1] / 0.9 + 0.6
-    # studio crop for this camera position, with Marco's head and hands
-    left, top_, vw, vh = view(si, tt)
-    box = (round(left * SC), round(top_ * SC), round((left + vw) * SC), round((top_ + vh) * SC))
-    fr = Image.fromarray(static[box[1]:box[3], box[0]:box[2]])
-    ang = round((1.4 * math.sin(tt * 2 * math.pi / 6.0) + (0.9 * math.sin(tt * 5.1) if lv > 0.18 else 0)) * 4) / 4
-    hi = head_img(m, 1 if fi in blinks else 0, ang)
-    bob = round(2.5 * SC * math.sin(tt * 2 * math.pi / 4.2))
-    fr.paste(hi, (hbox[0] - box[0], hbox[1] - box[1] + bob), hi)
-    him, hxy = hands[1 if pointing else 0]
-    fr.paste(him, (hxy[0] - box[0], hxy[1] - box[1]), him)
-    fr = Image.fromarray(cv2.resize(np.asarray(fr), (W, H), interpolation=cv2.INTER_LINEAR))
+    if HOST:
+        fr = host_frame(fi, si, tt)
+    else:
+      # studio crop for this camera position, with Marco's head and hands
+      left, top_, vw, vh = view(si, tt)
+      box = (round(left * SC), round(top_ * SC), round((left + vw) * SC), round((top_ + vh) * SC))
+      fr = Image.fromarray(static[box[1]:box[3], box[0]:box[2]])
+      ang = round((1.4 * math.sin(tt * 2 * math.pi / 6.0) + (0.9 * math.sin(tt * 5.1) if lv > 0.18 else 0)) * 4) / 4
+      hi = head_img(m, 1 if fi in blinks else 0, ang)
+      bob = round(2.5 * SC * math.sin(tt * 2 * math.pi / 4.2))
+      fr.paste(hi, (hbox[0] - box[0], hbox[1] - box[1] + bob), hi)
+      him, hxy = hands[1 if pointing else 0]
+      fr.paste(him, (hxy[0] - box[0], hxy[1] - box[1]), him)
+      fr = Image.fromarray(cv2.resize(np.asarray(fr), (W, H), interpolation=cv2.INTER_LINEAR))
     fr.paste(overlay, (0, 0), overlay)
     # headline slides in
     slide = min(1.0, local / 0.45); hb = head_bands[si]

@@ -73,6 +73,14 @@ contain the quote's words as written in `quote`.
 About **400–430 spoken words** in total. The renderer stops with `SCRIPT TOO LONG` / `SCRIPT TOO
 SHORT` and the number of seconds to cut or add.
 
+## The 3D Marco host (Sello, 1 Dec 2026)
+Marco is now a 3D-animated host (saved in Creative Claw as the Character "Marco Reyes"). `render.py` uses
+`wisewords/host/host.json` through `host.py`: the studio keyframe for each format and three seamless 8-second loops
+(talk, gesture, and emphasis, which plays while he says each chapter's quote), strung along the episode's timeline,
+with the same headline, captions and quote card on top. The loops are downloaded at render time and never committed.
+While the loops are missing it uses the keyframe still. `HOST=0` renders the old drawn Marco. Never make new host
+loops or keyframes in a daily run: they were made once, and Creative Claw credits belong to Mirage.
+
 ## Titles that get watched (Metricool, Nov 2026)
 The best episodes (126–774 views) had titles that state a specific, surprising person and a turn:
 "Too Shy to Speak, She Picked Up a Camera. Then Butte Saw Itself", "Everyone Said He Was Funny. Then

@@ -4,7 +4,18 @@ Channel: YouTube **Beautiful Ladies Only** (@BeautifulLadiesOnly, channel ID `UC
 In Metricool it sits under the brand **"everythingyouwant_tv"** (blogId `7321327`, timezone Africa/Johannesburg).
 Post to **YouTube only**. Never add that brand's Facebook, Instagram or TikTok accounts.
 
-Each run builds and schedules the **next day's** batch: **4 Shorts and 2 videos**.
+Each run builds and schedules the **next day's** batch: **5 Shorts and 1 video** (from 2 Dec 2026).
+
+## What gets views (Metricool, Nov 2026; Sello asked on 1 Dec 2026 for every upload to aim at the most views)
+- Shorts are the channel: they averaged about 450 views, and the best reached 1,000–1,830. The 3-minute videos averaged
+  about 65, so the channel now makes 5 Shorts and 1 video a day instead of 4 and 2.
+- Shorts are now **15 seconds** (6 photos x 2.5 s, the strongest photo first). Viewers watched the 30-second Shorts for
+  only 2–7 seconds on average; a short, fast Short is watched to the end and replays, which is what YouTube rewards.
+- Titles: the best ones named one concrete look or place and carried one emoji: "Pool Days & Ocean Swims 🌊",
+  "Beach Day Calm 👒 Summer Dresses & Swimwear", "Turquoise & Sunshine 🌊 Beach & Summer Style" (1,600–1,830 views).
+  Write every title that way: a colour, a garment or a setting, one emoji, under 60 characters before " #shorts". Never
+  "Relaxing Slideshow", "Lookbook" or "3 Minutes of …" (those averaged under 60 views).
+- Photo 1 of every Short is the day's strongest bikini or swimwear shot: it is the frame people decide on.
 
 ## Continuity rules (Sello, 10 Nov 2026)
 
@@ -33,20 +44,20 @@ Every run works through these steps in order, before starting new work:
 - YouTube: `madeForKids: false`, `isAiGeneratedContent: false`, category `TRAVEL_EVENTS`, privacy public. Shorts use `type: "short"` with "#shorts" in the title.
 
 ## Formats
-- Short: 1080x1920, 5 photos × 6 s = 30 s; music starts 40–60 s into the track.
+- Short: 1080x1920, 6 photos × 2.5 s = 15 s ("secs": 2.5); music starts at the track's chorus, 40–60 s in.
 - Video: 1920x1080, 12 photos × 15 s = 3:00; music starts at 0. A video may reuse photos from that day's Shorts.
 
 ## Daily slots (SAST, best YouTube hours from Metricool)
-Shorts at 10:00, 13:00, 16:00 and 19:00. Videos at 14:00 and 17:00.
+Shorts at 10:00, 12:00, 14:00, 16:00 and 19:00. The video at 17:00.
 
 ## Steps
 1. `cd beautifulladies`. Read `ledger.json`. Never reuse a slug from `photos` used in the last 60 days, and never use a slug listed in `rejected`.
-2. Find fresh photos. WebFetch Unsplash search pages, `https://unsplash.com/s/photos/<query>?license=free`, and ask for the image URL, the photo page URL (its slug is the last part), the photographer and the alt text. Rotate queries such as bikini-beach, swimwear-fashion, woman-beach, summer-dress-beach, woman-pool, woman-travel, resort-fashion, tropical-woman and beach-hat. You need at least 20 new usable photos plus 4 spare. The shell can reach images.unsplash.com but not unsplash.com.
+2. Find fresh photos. WebFetch Unsplash search pages, `https://unsplash.com/s/photos/<query>?license=free`, and ask for the image URL, the photo page URL (its slug is the last part), the photographer and the alt text. Rotate queries such as bikini-beach, swimwear-fashion, woman-beach, summer-dress-beach, woman-pool, woman-travel, resort-fashion, tropical-woman and beach-hat. You need at least 30 new usable photos plus 4 spare (6 per Short; the video may reuse them). The shell can reach images.unsplash.com but not unsplash.com.
 3. Download candidates with `https://images.unsplash.com/<photo-id>?w=1440&q=85&fm=jpg`, build a labelled contact sheet with Pillow, look at it, and apply the content rules. Add every rejected slug to `rejected`, and add each accepted slug to `photos` as `{image, photographer, date}`.
 4. Music: run `python3 tracks.py sync` (adds any new release in `../mirage/ledger.json` that has a Creative Claw `audio_url` and is at least 3:05 long), then `python3 tracks.py pick YYYY-MM-DD`. Use its `track_url` and `start` for each slot. Mention any newly added track in the report to Sello.
 5. Write `days_YYYY-MM-DD.json` in the same shape as `days_2026-11-04.json`. Give each photo a short, non-suggestive mood caption, such as "Golden hour glow" or "Island time". Don't invent locations.
 6. Pixabay photos (ledger `source: "pixabay"`, slug `pixabay-<id>`): download `largeImageURL` to `work/img/pixabay-<id>.jpg` as soon as you find it (the link expires); build.py then uses that file and credits "/ Pixabay" on screen. Credit lines in descriptions name the right site.
 7. Run `python3 build.py days_YYYY-MM-DD.json`. Shorts take about 1.5 min each and videos about 4 min. Run long builds in the background and poll. Check one frame from each output.
-8. Host the files: `git clone --depth 1 -b media https://github.com/ramatladi/videosyndication /tmp/mediahost`, copy them in as `blo-YYYYMMDD-short1..4.mp4` and `blo-YYYYMMDD-video1..2.mp4`, then commit and push. If the push is rejected, run `pull --rebase` and retry. Confirm that each `https://raw.githubusercontent.com/ramatladi/videosyndication/media/<file>` returns 200.
+8. Host the files: `git clone --depth 1 -b media https://github.com/ramatladi/videosyndication /tmp/mediahost`, copy them in as `blo-YYYYMMDD-short1..5.mp4` and `blo-YYYYMMDD-video1.mp4`, then commit and push. If the push is rejected, run `pull --rebase` and retry. Confirm that each `https://raw.githubusercontent.com/ramatladi/videosyndication/media/<file>` returns 200.
 9. Schedule each file with Metricool `createScheduledPost`. The description is a one-line hook, then "Photos from Unsplash (Unsplash License), credited to:" with a bullet per photo (name – link), then "Music: “<title>” by <artist> (<style>) from Mirage Tropical Records." (or "Music: <style> from Mirage Tropical Records." when the track has no title), then 3–4 hashtags. If a call times out, check `getScheduledPosts` before retrying, and retry once at most.
 10. Add the day to `ledger.posts` with its files and Metricool IDs. Commit `ledger.json`, `tracks.json` and the day file to `main` (fetch and rebase first), then push.

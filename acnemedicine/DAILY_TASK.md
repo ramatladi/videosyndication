@@ -31,9 +31,13 @@ Repo: `ramatladi/videosyndication` (clone `--depth 20`). Rules: `acnemedicine/GU
    that fits the product. Titles under 100 characters; Shorts end with "#shorts".
    **American English** (Sello, 7 Nov 2026) for scripts, captions, titles, descriptions, tags and thumbnail text:
    moisturizer, moisturizing, color, license. Keep exact official product names as the store lists them.
-   **Make every post searchable** (Sello, 6 Nov 2026): the title starts with what people type: "How to Use Dermalogica
-   <Product> (<key ingredient>)", "Dermalogica <Product>: <what it does, from the product page>" or, for videos,
-   "Dermalogica <Product> Review: <key ingredient>, How to Use It"; put the key fact (e.g. "0.5% Salicylic Acid") in
+   **Make every post searchable** (Sello, 6 Nov 2026): the title starts with what people type: "Dermalogica
+   <Product>: <what it does or the skin problem it is for, from the product page>" or "Dermalogica <Product> Review:
+   <key benefit>" (Shorts and videos), or for videos "Dermalogica <Product> Review: <key ingredient>, How to Use It".
+   Never start a Short's title with "How to Use" (Sello, 1 Dec 2026: in Nov those Shorts got 0-6 views, while titles
+   that led with the product and its job, such as "Oil To Foam Total Cleanser: Makeup Remover and Cleanser in One",
+   got the most). Lead with cleansers, SPF and products for breakouts or oily skin when the plan allows: they were
+   the most watched; put the key fact (e.g. "0.5% Salicylic Acid") in
    the title when the product page states it. Add `"lead"`: one sentence starting "Dermalogica <Product>: …" saying
    what it is and who it's for, in the product page's words; it becomes the first line of the description. `tags`:
    3-5 specific phrases (the concern, the product type, the key ingredient); `day.py` adds the product-name,

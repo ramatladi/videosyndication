@@ -386,8 +386,10 @@ TIER_C_LINE = {'body': 'Body care reaches the neck, and the directions for this 
                'sun': 'Sun care runs all day, so today it is a product that sits next to your SPF.',
                'moist': 'Today, a product that sits next to your moisturizer.', 'routine': 'Today, where this one sits in a routine.',
                'labels': 'Today, a close read of this listing.', 'hydra': 'Today, how this one layers.'}
-SHORT_TITLES = ['Dermalogica {N}: {T} #shorts', 'How to Use Dermalogica {N} #shorts', 'Dermalogica {N} in Under a Minute: {T} #shorts',
-                '{A}: Dermalogica {N} #shorts', 'Dermalogica {N}, Explained Fast #shorts', 'What Dermalogica {N} Does: {T} #shorts']
+# Every Short title carries what the product does ({T}); "How to Use …" and label-only titles got 0-6 views in Nov 2026
+# across the skincare channels, product + job titles got the most (Sello, 1 Dec 2026: every upload aims at most views).
+SHORT_TITLES = ['Dermalogica {N}: {T} #shorts', 'Dermalogica {N} Review: {T} #shorts', 'Dermalogica {N} in Under a Minute: {T} #shorts',
+                'What Dermalogica {N} Does: {T} #shorts', '{T}: Dermalogica {N} #shorts', 'Dermalogica {N}, Explained Fast: {T} #shorts']
 VIDEO_TITLES = ['Dermalogica {N}: {T}, and How to Use It', 'Dermalogica {N}: What It Does and How to Use It', 'Dermalogica {N}, Explained', 'Dermalogica {N}: How to Use It',
                 'Dermalogica {N} Explained: {T}', '{A}: Dermalogica {N}, Step by Step', 'Dermalogica {N}: Benefits, Directions and Who It Suits']
 DESK_TITLE = {'moist': 'Moisturizer Desk', 'body': 'Body Care', 'routine': 'Routine Builder', 'labels': 'Label Read', 'hydra': 'Layering Guide', 'sun': 'Daytime Routine'}  # 'Daily SPF' mislabeled non-SPF products (26 Nov)

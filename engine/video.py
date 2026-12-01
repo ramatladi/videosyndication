@@ -132,11 +132,81 @@ def draw_captions(ctx, t):
             text_box(ctx, [name] + body, H - 70 - 34 * len(body) if LANDSCAPE else 1360, [34 if LANDSCAPE else 36] + [fs_] * len(body), [label_color(l['spk'][0])] + [(1, 1, 1)] * len(body))
             return
 
+# ---- look (Sello, 1 Dec 2026: better-looking cartoons) --------------------------------------------------------------
+# Each frame is drawn in three layers: the set (slightly out of focus, like a real lens), the cast (with a soft shadow
+# that grounds them on the set), then the furniture in front, followed by a gentle colour grade and fine grain.
+# LOOK=0 renders the old flat look.
+import cv2
+LOOK = os.environ.get('LOOK', '1') != '0'
+_layers = {k: cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H) for k in ('set', 'cast', 'front')}
+_rng = np.random.default_rng(7)
+_grain = [cv2.merge([np.clip(_rng.standard_normal((H, W)) * 2.2 + 128, 0, 255).astype(np.uint8)] * 3) for _ in range(4)]
+_gneg = [cv2.subtract(np.full_like(g, 128), g) for g in _grain]; _gpos = [cv2.subtract(g, np.full_like(g, 128)) for g in _grain]
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+_light = (1.0 + 0.06 * np.exp(-(((_xx - W * 0.45) / (W * 0.55)) ** 2 + ((_yy - H * 0.38) / (H * 0.45)) ** 2)))
+_light = np.dstack([_light] * 3).astype(np.float32)
+_lut = np.clip((np.arange(256) / 255.0 - 0.5) * 1.08 + 0.52, 0, 1) * 255                      # a touch more contrast
+_lut3 = [_lut.astype(np.uint8), _lut.astype(np.uint8), np.clip(_lut * 1.03, 0, 255).astype(np.uint8)]  # B, G, R: a little warmer
+del _yy, _xx
+
+def _view(surf):
+    surf.flush(); return np.ndarray((H, W, 4), np.uint8, surf.get_data())
+
+def _blur(img, sigma, f=4):
+    small = cv2.resize(img, (W // f, H // f), interpolation=cv2.INTER_AREA)
+    small = cv2.GaussianBlur(small, (0, 0), max(0.6, sigma / f))
+    return cv2.resize(small, (W, H), interpolation=cv2.INTER_LINEAR)
+
+def _over(dst, src_):
+    """Premultiplied 'over' for uint8 BGRA: src + dst * (1 - src_alpha)."""
+    inv = cv2.merge([255 - src_[..., 3]] * 4)
+    return cv2.add(src_, cv2.multiply(dst, inv, scale=1 / 255.0))
+
+def compose(t, z):
+    bg = _view(_layers['set']); cast_ = _view(_layers['cast']); front = _view(_layers['front'])
+    bg = _blur(bg, 2.0 + 2.5 * min(1.0, max(0.0, z - 0.9)))                 # closer shots, softer background
+    sa = _blur(cast_[..., 3], 14)
+    M = np.float32([[1, 0, 6 * z], [0, 1, 10 * z]])
+    sa = cv2.warpAffine(sa, M, (W, H))
+    sa = cv2.convertScaleAbs(sa, alpha=0.42)
+    shadow = cv2.merge([np.zeros_like(sa)] * 3 + [sa])
+    out = _over(_over(_over(bg, shadow), cast_), front)
+    bgr = out[..., :3]
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    bgr = cv2.addWeighted(bgr, 1.18, cv2.merge([gray] * 3), -0.18, 0)       # richer colour
+    bgr = cv2.merge([cv2.LUT(c, l) for c, l in zip(cv2.split(bgr), _lut3)])
+    bgr = cv2.multiply(bgr, _light, dtype=cv2.CV_8U)                          # soft key light
+    gi = int(t * FPS) % len(_grain)
+    bgr = cv2.add(cv2.subtract(bgr, _gneg[gi]), _gpos[gi])                    # fine film grain
+    return cv2.merge([*cv2.split(bgr), np.full((H, W), 255, np.uint8)])
+
 def draw_frame(ctx, t):
+    if LOOK:
+        z = camera(t)[0]
+        for name, surf in _layers.items():
+            c = cairo.Context(surf); c.set_operator(cairo.OPERATOR_CLEAR); c.paint(); c.set_operator(cairo.OPERATOR_OVER)
+        _draw_layers(t)
+        img = compose(t, z)
+        surf = ctx.get_target(); surf.flush()
+        np.ndarray((H, W, 4), np.uint8, surf.get_data())[:] = img; surf.mark_dirty()
+        _finish(ctx, t); return
     ctx.set_operator(cairo.OPERATOR_SOURCE); ctx.set_source_rgb(0, 0, 0); ctx.paint(); ctx.set_operator(cairo.OPERATOR_OVER)
+    _draw_world(ctx, ctx, ctx, t)
+    _finish(ctx, t)
+
+def _cam(c, t):
     z, cx, cy = camera(t)
-    ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-cx, -cy)
-    draw_scene(ctx, SCENE, t)
+    c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-cx, -cy)
+
+def _draw_layers(t):
+    cs = {k: cairo.Context(v) for k, v in _layers.items()}
+    cs['set'].set_source_rgb(0, 0, 0); cs['set'].paint()
+    _draw_world(cs['set'], cs['cast'], cs['front'], t)
+
+def _draw_world(cset, ccast, cfront, t):
+    for c in {id(x): x for x in (cset, ccast, cfront)}.values(): _cam(c, t)
+    ctx = ccast
+    draw_scene(cset, SCENE, t)
     k = current_line(t); l = LINES[k] if k is not None else None
     speaking = l['spk'] if l and l['start'] <= t < l['end'] else []
     focus = (l['spk'][0] if l else IDS[0])
@@ -159,8 +229,10 @@ def draw_frame(ctx, t):
         ctx.save(); ctx.translate(x, fy); ctx.scale(s, s)
         ch.draw(ctx, dict(t=t, talk=talk, gesture=gest, look=look, bob=bob, jump=jump))
         ctx.restore()
-    draw_front(ctx, SCENE, t, DESK)
-    ctx.restore()
+    draw_front(cfront, SCENE, t, DESK)
+    for c in {id(x): x for x in (cset, ccast, cfront)}.values(): c.restore()
+
+def _finish(ctx, t):
     g = cairo.RadialGradient(W / 2, H * 0.5, 450, W / 2, H * 0.5, 1300 if not LANDSCAPE else 1150)
     g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.5); ctx.set_source(g); ctx.paint()
     if t < 0.4: ctx.set_source_rgba(0, 0, 0, 1 - t / 0.4); ctx.paint()
