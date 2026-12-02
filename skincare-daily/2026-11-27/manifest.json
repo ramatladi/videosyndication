@@ -35,10 +35,10 @@
   },
   "@SkincareDurbanWestville": {
    "domain": "skincare.durban",
-   "shorts": 3,
+   "shorts": 4,
    "videos": 2,
    "all_pass": true,
-   "status": "partial: staged items ready"
+   "status": "ready"
   },
   "@SkincareJoburgRosebank": {
    "domain": "skincare.joburg",
@@ -48,22 +48,8 @@
    "status": "ready"
   }
  },
- "not_staged": [
-  [
-   "skincare.durban",
-   "08:00",
-   "westville-biolumin-c-night-restore-serum-25ml-short",
-   "qa"
-  ]
- ],
- "unfilled_slots": [
-  {
-   "handle": "@SkincareDurbanWestville",
-   "slot_sast": "2026-11-27 08:00",
-   "format": "short",
-   "reason": "not staged: qa"
-  }
- ],
+ "not_staged": [],
+ "unfilled_slots": [],
  "items": [
   {
    "domain": "dermatologist.joburg",
@@ -1595,6 +1581,70 @@
     "pass": true
    },
    "crossday_min_thumb_dist": 58,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.durban",
+   "handle": "@SkincareDurbanWestville",
+   "slot_sast": "2026-11-27 08:00",
+   "format": "short",
+   "slug": "westville-biolumin-c-night-restore-serum-25ml-short",
+   "sku": "111504",
+   "variant": "25ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "biolumin-c night restore serum",
+    "listing_url": "https://dermalogica.co.za/products/biolumen-c-night-restore-25ml?variant=49347448865082",
+    "checked": "2026-11-27",
+    "packshot": "skincare-daily/2026-11-27/images/d1127-111504-00.png",
+    "packshot_sha256": "ffcb3009373b36ada9a2b825b78c2340949dd189ecd53f95927aeed338b98e99",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/BioluminCNightRestore_01_28db6f1b-e0a6-46d4-9905-1800e427421a.png?v=1725353719"
+   },
+   "title": "Dermalogica BioLumin-C Night Restore Serum: Body Care 11-27 #shorts",
+   "description": "Dermalogica biolumin-c night restore serum: restore skin's radiance, hydration + tone, from the Westville body care desk.\n\nWe earn a commission if you buy through our link at https://skincare.durban/.\n\n• Restore skin's radiance, hydration + tone\n• Helps repair + restore skin’s moisture barrier\n• Helps reverse daytime damage\n• Provides long-lasting brightness + immediate hydration\n• How to use: After cleansing and toning, dispense 3-4 drops and apply evenly over face and neck before bed. Keep out of eyes.\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/biolumen-c-night-restore-25ml?variant=49347448865082, checked 2026-11-27); check the current listing before you buy.\n\nShop: https://skincare.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #BioLuminCNightRestoreSerum #BodyCare #shorts",
+   "tags": [
+    "biolumin-c night restore serum",
+    "dermalogica biolumin-c night restore serum",
+    "body care",
+    "westville skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 33.95,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-11-27/renders/skincare.durban/westville-biolumin-c-night-restore-serum-25ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-27/renders/skincare.durban/westville-biolumin-c-night-restore-serum-25ml-short.mp4",
+   "sha256": "d93eb420e3d71caa34c61f8597edd8eae6c367b8afa3b2df79532cc1bc3e58de",
+   "thumbnail_path": "skincare-daily/2026-11-27/renders/skincare.durban/westville-biolumin-c-night-restore-serum-25ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-27/renders/skincare.durban/westville-biolumin-c-night-restore-serum-25ml-short.jpg",
+   "thumbnail_sha256": "347f9eb471e0fc9bc222d41d84a76b1ea6d04291863372dba0cb889c1a9d0d7e",
+   "captions_path": "skincare-daily/2026-11-27/renders/skincare.durban/westville-biolumin-c-night-restore-serum-25ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-27/renders/skincare.durban/westville-biolumin-c-night-restore-serum-25ml-short.en.srt",
+   "captions_sha256": "8cbe62c41678f7310dca05cf50665e8d901ea6d03aa2c3ba5ebdc51eeff59a2a",
+   "listing_images": [
+    "skincare-daily/2026-11-27/images/d1127-111504-00.png",
+    "skincare-daily/2026-11-27/images/d1127-111504-01.png",
+    "skincare-daily/2026-11-27/images/d1127-111504-02.png",
+    "skincare-daily/2026-11-27/images/d1127-111504-05.png"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_bella (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.63,
+    "true_peak": -2.99,
+    "packshot_match": 0.975,
+    "srt_cues": 10,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 48,
    "status": "ready"
   },
   {

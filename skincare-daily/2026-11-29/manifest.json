@@ -15,9 +15,9 @@
   "@DermatologyDurbanUmhlanga": {
    "domain": "dermatology.durban",
    "shorts": 4,
-   "videos": 1,
+   "videos": 2,
    "all_pass": true,
-   "status": "partial: staged items ready"
+   "status": "ready"
   },
   "@DermatologyJoburgBedfordview": {
    "domain": "dermatology.joburg",
@@ -41,14 +41,7 @@
    "status": "ready"
   }
  },
- "not_staged": [
-  [
-   "dermatology.durban",
-   "10:00",
-   "umhlanga-super-rich-repair-100ml",
-   "qa"
-  ]
- ],
+ "not_staged": [],
  "unfilled_slots": [
   {
    "handle": "@SkincareDurbanWestville",
@@ -61,12 +54,6 @@
    "slot_sast": "2026-11-29 18:00",
    "format": "regular",
    "reason": "catalog exhausted: after the replans no eligible product was left for this slot within the 7-day window (overlap limit: same channel, 7 days)"
-  },
-  {
-   "handle": "@DermatologyDurbanUmhlanga",
-   "slot_sast": "2026-11-29 10:00",
-   "format": "regular",
-   "reason": "not staged: qa"
   },
   {
    "handle": "@DermatologyCapeTown",
@@ -552,6 +539,71 @@
     "pass": true
    },
    "crossday_min_thumb_dist": 49,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.durban",
+   "handle": "@DermatologyDurbanUmhlanga",
+   "slot_sast": "2026-11-29 10:00",
+   "format": "video",
+   "slug": "umhlanga-biolumin-c-gel-moisturiser-50ml",
+   "sku": "111441",
+   "variant": "50ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "biolumin-c gel moisturiser",
+    "listing_url": "https://dermalogica.co.za/products/biolumin-c-gel-moisturiser-50ml-111441?variant=46583563682106",
+    "checked": "2026-11-29",
+    "packshot": "skincare-daily/2026-11-29/images/d1129-111441-00.png",
+    "packshot_sha256": "40fe253acfb7a23cc53847c366511ec2b2ff5669985e18d3be84450cf410e7fb",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Medium_22e7a022-3798-44f7-8b96-c13b6c720f77.png?v=1698666835"
+   },
+   "title": "Dermalogica BioLumin-C Gel Moisturiser 50 mL: Benefits, Directions and Who It Suits",
+   "description": "Dermalogica biolumin-c gel moisturiser: brightens and boosts radiance, from the uMhlanga hydration and layering desk.\n\nWe earn a commission if you buy through our link at https://dermatology.durban/.\n\n• Brightens and boosts radiance\n• Provides weightless hydration\n• Gives skin a radiance boost\n• Brightens the appearance of skin immediately and over time\n• How to use: After cleansing and toning, apply over face and neck in light, upward strokes. Use twice daily, morning and night.\n\nChapters:\n0:00 Overview\n0:17 Brightens and boosts radiance\n0:27 Directions from the listing\n\ndermatology.durban is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/biolumin-c-gel-moisturiser-50ml-111441?variant=46583563682106, checked 2026-11-29); check the current listing before you buy.\n\nShop: https://dermatology.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #BioLuminCGelmoisturizer #LayeringGuide",
+   "tags": [
+    "biolumin-c gel moisturiser",
+    "dermalogica biolumin-c gel moisturiser",
+    "hydration and layering",
+    "umhlanga skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 48.44,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-11-29/renders/dermatology.durban/umhlanga-biolumin-c-gel-moisturiser-50ml.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-29/renders/dermatology.durban/umhlanga-biolumin-c-gel-moisturiser-50ml.mp4",
+   "sha256": "3b428d8bce815ddac5d2721aa4b91f956510031169c6c82818d7c57b7c162dc0",
+   "thumbnail_path": "skincare-daily/2026-11-29/renders/dermatology.durban/umhlanga-biolumin-c-gel-moisturiser-50ml.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-29/renders/dermatology.durban/umhlanga-biolumin-c-gel-moisturiser-50ml.jpg",
+   "thumbnail_sha256": "6053a4fe7e68e4d3e7f7d8262d74ea50e3f6b5cf40e91435f3ee9cad5d47cb4b",
+   "captions_path": "skincare-daily/2026-11-29/renders/dermatology.durban/umhlanga-biolumin-c-gel-moisturiser-50ml.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-29/renders/dermatology.durban/umhlanga-biolumin-c-gel-moisturiser-50ml.en.srt",
+   "captions_sha256": "bb04f8797cebcf6306de3fe0403297c326260eaa32df4d6b91647edca461a889",
+   "listing_images": [
+    "skincare-daily/2026-11-29/images/d1129-111441-00.png",
+    "skincare-daily/2026-11-29/images/d1129-111441-01.jpg",
+    "skincare-daily/2026-11-29/images/d1129-111441-03.jpg",
+    "skincare-daily/2026-11-29/images/d1129-111441-04.jpg",
+    "skincare-daily/2026-11-29/images/d1129-111441-05.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_sarah (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.45,
+    "true_peak": -1.41,
+    "packshot_match": 0.968,
+    "srt_cues": 14,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 48,
    "status": "ready"
   },
   {
