@@ -1,0 +1,545 @@
+{
+ "engine": "cast",
+ "format": "short",
+ "id": 164,
+ "slug": "born-to-nap",
+ "title": "Born To Nap",
+ "trend": "Instagram 'Born to… forced to…' (contrast what you were born to do with what you are forced to do; the bigger the contrast the funnier; SocialBee latest Instagram trends, added Nov 19 2026, page updated Nov 26 2026, US) + family Christmas card photo season, first week of December — Noodle the dog narrates the family photo shoot (antlers, matching pajamas with a pom pom, Owen holding candy cane number three, ham in Dad's pocket, the ten second timer disaster); twist: for nine years Noodle has saved every outtake Mom deletes and mails them to every dog on the block with the mailman's help, and they are on every fridge",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "scene": "living_room",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "born to nap",
+  "forced to be in",
+  "the family christmas card"
+ ],
+ "youtube_title": "Mom took 312 pictures for the Christmas card. The dog kept every bad one 🐶",
+ "description": "Mom wants one perfect Christmas card: matching pajamas, everybody smiling, nobody looking at the ham. Noodle the dog has other plans. And a secret folder.\n\n#cartoon #animation #funny #dog #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "dog",
+  "christmas card",
+  "family photo",
+  "pets",
+  "christmas"
+ ],
+ "tiktok_caption": "born to nap. forced to be in the family christmas card 🐶 #cartoon #animation #funny #dog",
+ "cast": [
+  {
+   "id": "noodle",
+   "name": "Noodle",
+   "kind": "animal",
+   "ears": "dog",
+   "color": "#c8a165",
+   "belly": "#f5e6ca",
+   "scale": 0.9,
+   "top": {
+    "color": "#c0392b",
+    "pattern": "plain"
+   },
+   "accessories": [
+    "horns:#8d6e63"
+   ],
+   "eye": "sleepy",
+   "brows": "neutral",
+   "mouth": "flat",
+   "label_color": "#e1b382",
+   "voice": {
+    "id": "am_adam",
+    "pitch": -1,
+    "tempo": 0.95
+   }
+  },
+  {
+   "id": "helen",
+   "name": "Mom Helen",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "long",
+    "color": "#b33939"
+   },
+   "top": {
+    "color": "#27ae60",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#c0392b",
+   "shoes": "#2d3436",
+   "accessories": [
+    "glasses"
+   ],
+   "eye": "round",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#55efc4",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "hector",
+   "name": "Dad Hector",
+   "kind": "human",
+   "color": "#c68642",
+   "scale": 1.08,
+   "hair": {
+    "style": "curly",
+    "color": "#1e1e1e"
+   },
+   "top": {
+    "color": "#27ae60",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#c0392b",
+   "shoes": "#2d3436",
+   "accessories": [
+    "mustache:#1e1e1e",
+    "party_hat:#c0392b"
+   ],
+   "eye": "happy",
+   "brows": "worried",
+   "mouth": "smile",
+   "label_color": "#ffeaa7",
+   "voice": {
+    "id": "am_echo",
+    "pitch": 0,
+    "tempo": 0.98
+   }
+  },
+  {
+   "id": "owen",
+   "name": "Owen",
+   "kind": "human",
+   "color": "#e0ac69",
+   "scale": 0.8,
+   "hair": {
+    "style": "spiky",
+    "color": "#1e1e1e"
+   },
+   "top": {
+    "color": "#27ae60",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#c0392b",
+   "shoes": "#2d3436",
+   "accessories": [
+    "beanie:#c0392b"
+   ],
+   "eye": "big",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#ff7675",
+   "voice": {
+    "id": "am_puck",
+    "pitch": 2,
+    "tempo": 1.06
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "noodle",
+   "text": "Born to nap. Forced to be in the family Christmas card.",
+   "shot": "noodle",
+   "gesture": "cross",
+   "after": "ding"
+  },
+  {
+   "spk": "helen",
+   "text": "Everybody in front of the tree! We have one hour of good light!",
+   "shot": "helen",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "noodle",
+   "text": "I was born to lie in the one square of sun. Forced to wear antlers.",
+   "shot": "noodle",
+   "gesture": "talk"
+  },
+  {
+   "spk": "hector",
+   "text": "The antlers are cute, buddy.",
+   "shot": "hector",
+   "gesture": "talk"
+  },
+  {
+   "spk": "noodle",
+   "text": "Born to be a wolf. Forced to be a reindeer.",
+   "shot": "noodle",
+   "gesture": "talk"
+  },
+  {
+   "spk": "owen",
+   "text": "Mom! Noodle is talking again!",
+   "shot": "owen",
+   "gesture": "point"
+  },
+  {
+   "spk": "helen",
+   "text": "Noodle does not talk, honey. Noodle is a dog. Smile!",
+   "shot": "helen",
+   "gesture": "talk"
+  },
+  {
+   "spk": "noodle",
+   "text": "She says that every year. I have said four hundred things.",
+   "shot": "noodle",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "helen",
+   "text": "Okay. Matching pajamas. Everybody.",
+   "shot": "helen",
+   "gesture": "talk"
+  },
+  {
+   "spk": "hector",
+   "text": "Helen. They have feet.",
+   "shot": "hector",
+   "gesture": "think"
+  },
+  {
+   "spk": "helen",
+   "text": "They have feet because we are a family.",
+   "shot": "helen",
+   "gesture": "hips"
+  },
+  {
+   "spk": "hector",
+   "text": "Born to wear jeans. Forced to wear a onesie with a pom pom on the back.",
+   "shot": "hector",
+   "gesture": "facepalm",
+   "after": "rimshot"
+  },
+  {
+   "spk": "noodle",
+   "text": "Welcome to my life, Hector.",
+   "shot": "noodle",
+   "gesture": "talk"
+  },
+  {
+   "spk": "owen",
+   "text": "Mine has ears!",
+   "shot": "owen",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "helen",
+   "text": "Smile on three. One. Two.",
+   "shot": "helen",
+   "gesture": "talk"
+  },
+  {
+   "spk": "noodle",
+   "text": "I sneeze on two. Every time. It is my one power.",
+   "shot": "noodle",
+   "gesture": "talk"
+  },
+  {
+   "spk": "helen",
+   "text": "Noodle!",
+   "shot": "helen",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "owen",
+   "text": "Mom. Born to eat the candy cane. Forced to hold the candy cane.",
+   "shot": "owen",
+   "gesture": "talk"
+  },
+  {
+   "spk": "helen",
+   "text": "Just hold it for one picture, baby.",
+   "shot": "helen",
+   "gesture": "talk"
+  },
+  {
+   "spk": "owen",
+   "text": "It has been forty pictures.",
+   "shot": "owen",
+   "gesture": "cross"
+  },
+  {
+   "spk": "noodle",
+   "text": "He ate the first one. And the second one. He is holding number three.",
+   "shot": "noodle",
+   "gesture": "talk"
+  },
+  {
+   "spk": "hector",
+   "text": "The phone says we have taken three hundred and twelve pictures.",
+   "shot": "hector",
+   "gesture": "talk"
+  },
+  {
+   "spk": "helen",
+   "text": "Then we will take three hundred and thirteen.",
+   "shot": "helen",
+   "gesture": "point"
+  },
+  {
+   "spk": "helen",
+   "text": "Grandma Joan wants one picture where everybody looks at the camera.",
+   "shot": "helen",
+   "gesture": "talk"
+  },
+  {
+   "spk": "hector",
+   "text": "In nine years, that has never happened.",
+   "shot": "hector",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "noodle",
+   "text": "Because I look at the ham. Every year. I am a professional.",
+   "shot": "noodle",
+   "gesture": "talk"
+  },
+  {
+   "spk": "helen",
+   "text": "Who brought ham into the picture?",
+   "shot": "helen",
+   "gesture": "think"
+  },
+  {
+   "spk": "hector",
+   "text": "It is in my pocket. It was the only way he would sit.",
+   "shot": "hector",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "noodle",
+   "text": "Born to love. Forced to love Hector. Because he has ham.",
+   "shot": "noodle",
+   "gesture": "talk",
+   "after": "boing"
+  },
+  {
+   "spk": "helen",
+   "text": "Okay. The timer. Ten seconds. Everybody run.",
+   "shot": "helen",
+   "gesture": "talk"
+  },
+  {
+   "spk": "noodle",
+   "text": "Running is not in my contract.",
+   "shot": "noodle",
+   "gesture": "cross"
+  },
+  {
+   "spk": "hector",
+   "text": "I tripped on my pom pom!",
+   "shot": "hector",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "owen",
+   "text": "I dropped the candy cane on Noodle!",
+   "shot": "owen",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "noodle",
+   "text": "Born to be clean. Forced to be sticky.",
+   "shot": "noodle",
+   "gesture": "facepalm",
+   "after": "whoosh"
+  },
+  {
+   "spk": "helen",
+   "text": "That is it. It is ruined. The card is ruined.",
+   "shot": "helen",
+   "gesture": "facepalm",
+   "pre": 0.9
+  },
+  {
+   "spk": "hector",
+   "text": "Helen. It is fine. There is always next year.",
+   "shot": "hector",
+   "gesture": "talk"
+  },
+  {
+   "spk": "helen",
+   "text": "Every family on this street sends a perfect card. The Parkers sent one with a horse.",
+   "shot": "helen",
+   "gesture": "talk"
+  },
+  {
+   "spk": "owen",
+   "text": "We could get a horse!",
+   "shot": "owen",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "noodle",
+   "text": "Absolutely not.",
+   "shot": "noodle",
+   "gesture": "cross"
+  },
+  {
+   "spk": "noodle",
+   "text": "Helen. Sit down. I have to show you something.",
+   "shot": "noodle",
+   "gesture": "talk",
+   "pre": 0.8
+  },
+  {
+   "spk": "helen",
+   "text": "Noodle does not talk.",
+   "shot": "helen",
+   "gesture": "think"
+  },
+  {
+   "spk": "noodle",
+   "text": "Noodle has talked for nine years. Nobody listens. Look at the phone.",
+   "shot": "noodle",
+   "gesture": "point"
+  },
+  {
+   "spk": "hector",
+   "text": "Wait. What is this folder? It says Noodle Cards.",
+   "shot": "hector",
+   "gesture": "think"
+  },
+  {
+   "spk": "noodle",
+   "text": "Every year you delete the bad pictures. Every year I keep them.",
+   "shot": "noodle",
+   "gesture": "talk",
+   "after": "sting"
+  },
+  {
+   "spk": "noodle",
+   "text": "Nine years. Hector in a pom pom. Owen with a mouth full of candy cane.",
+   "shot": "noodle",
+   "gesture": "talk"
+  },
+  {
+   "spk": "noodle",
+   "text": "And I mail them. To every dog on the block.",
+   "shot": "noodle",
+   "gesture": "talk"
+  },
+  {
+   "spk": "helen",
+   "text": "You mail them? You do not have thumbs!",
+   "shot": "helen",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "noodle",
+   "text": "The mailman and I have an arrangement. It involves ham.",
+   "shot": "noodle",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "owen",
+   "text": "Noodle is famous!",
+   "shot": "owen",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "noodle",
+   "text": "Your perfect card goes in a drawer. My card goes on the fridge. Every fridge.",
+   "shot": "noodle",
+   "gesture": "talk"
+  },
+  {
+   "spk": "hector",
+   "text": "Every fridge?",
+   "shot": "hector",
+   "gesture": "think"
+  },
+  {
+   "spk": "noodle",
+   "text": "Mrs. Parker laughed so hard she sent you a fruit basket last year.",
+   "shot": "noodle",
+   "gesture": "talk"
+  },
+  {
+   "spk": "helen",
+   "text": "That fruit basket was from the Parkers? I thought it was a mistake.",
+   "shot": "helen",
+   "gesture": "think"
+  },
+  {
+   "spk": "noodle",
+   "text": "It was a thank you. For the year Hector fell into the tree.",
+   "shot": "noodle",
+   "gesture": "talk"
+  },
+  {
+   "spk": "hector",
+   "text": "I did not fall. The tree hugged me.",
+   "shot": "hector",
+   "gesture": "cross"
+  },
+  {
+   "spk": "helen",
+   "text": "So the bad pictures are the good pictures.",
+   "shot": "helen",
+   "gesture": "talk",
+   "pre": 0.6
+  },
+  {
+   "spk": "noodle",
+   "text": "Born to be a mess, Helen. Forced to be perfect. Not anymore.",
+   "shot": "noodle",
+   "gesture": "talk"
+  },
+  {
+   "spk": "helen",
+   "text": "Okay. This year we send the real one. Pom pom and all.",
+   "shot": "helen",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "owen",
+   "text": "With the candy cane on Noodle!",
+   "shot": "owen",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "hector",
+   "text": "One more! Timer! Ten seconds!",
+   "shot": "hector",
+   "gesture": "point"
+  },
+  {
+   "spk": "noodle",
+   "text": "Born to nap. Forced to run. Worth it.",
+   "shot": "W",
+   "gesture": "arms_up",
+   "after": "applause"
+  },
+  {
+   "spk": "hector",
+   "text": "Wait. Who is mailing ours?",
+   "shot": "hector",
+   "gesture": "think"
+  },
+  {
+   "spk": "noodle",
+   "text": "Same arrangement. Hector. Bring the ham.",
+   "shot": "noodle",
+   "gesture": "point",
+   "after": "ding"
+  }
+ ]
+}
