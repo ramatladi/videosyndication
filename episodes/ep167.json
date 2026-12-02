@@ -9,88 +9,458 @@
  "scene": "living_room",
  "desk": false,
  "music": "upbeat",
- "intro": ["my husband will not", "give me the remote", "it is december."],
+ "intro": [
+  "my husband will not",
+  "give me the remote",
+  "it is december."
+ ],
  "youtube_title": "My husband won't give me the remote. Then our son checked his watch history 📺",
  "description": "It's December, and Curtis is holding the TV remote over his head. Dana has tried trading, climbing and lying about an ice cream truck. Then their son Eli opens the watch history.\n\n#cartoon #animation #funny #comedy #couples",
- "tags": ["cartoon", "animation", "funny cartoon", "comedy", "cartoons", "couples", "husband and wife", "tv remote", "christmas movies", "family"],
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny cartoon",
+  "comedy",
+  "cartoons",
+  "couples",
+  "husband and wife",
+  "tv remote",
+  "christmas movies",
+  "family"
+ ],
  "tiktok_caption": "my husband will not give me the remote. it is december. then our son checked his watch history 📺 #cartoon #animation #funny #comedy #couples",
  "cast": [
-  {"id": "dana", "name": "Dana", "kind": "human", "color": "#c68642", "hair": {"style": "ponytail", "color": "#3b2416"},
-   "top": {"color": "#e84393", "pattern": "hoodie"}, "bottom": "#2d3436", "shoes": "#ffffff",
-   "accessories": ["bow:#ffffff"], "eye": "big", "brows": "angry", "mouth": "flat", "label_color": "#fd79a8",
-   "voice": {"id": "af_jessica", "pitch": 0, "tempo": 1.03}},
-  {"id": "curtis", "name": "Curtis", "kind": "human", "color": "#8d5524", "scale": 1.12, "hair": {"style": "short", "color": "#1b1b1b"},
-   "top": {"color": "#c0392b", "pattern": "stripes", "pattern_color": "#ffffff"}, "bottom": "#34495e", "shoes": "#5d4037",
-   "accessories": ["beard:#1b1b1b", "beanie:#27ae60"], "eye": "happy", "brows": "raised", "mouth": "smile", "label_color": "#ff7675",
-   "voice": {"id": "am_michael", "pitch": -1, "tempo": 0.97}},
-  {"id": "eli", "name": "Eli", "kind": "human", "color": "#a0673e", "scale": 0.86, "hair": {"style": "afro", "color": "#2d1b0e"},
-   "top": {"color": "#0984e3", "pattern": "jersey", "pattern_color": "#ffffff", "number": "9"}, "bottom": "#636e72", "shoes": "#e17055",
-   "accessories": ["glasses", "headphones:#fdcb6e"], "eye": "round", "brows": "neutral", "mouth": "smile", "label_color": "#74b9ff",
-   "voice": {"id": "am_puck", "pitch": 2, "tempo": 1.06}},
-  {"id": "remote", "name": "The Remote", "kind": "mascot", "shape": "phone", "color": "#2d3436", "case": "#636e72",
-   "accessories": ["sunglasses", "mustache:#b2bec3"], "eye": "sleepy", "brows": "worried", "mouth": "flat", "label_color": "#b2bec3",
-   "voice": {"id": "am_onyx", "pitch": -1, "tempo": 0.94}}
+  {
+   "id": "dana",
+   "name": "Dana",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "ponytail",
+    "color": "#3b2416"
+   },
+   "top": {
+    "color": "#e84393",
+    "pattern": "hoodie"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#ffffff",
+   "accessories": [
+    "bow:#ffffff"
+   ],
+   "eye": "big",
+   "brows": "angry",
+   "mouth": "flat",
+   "label_color": "#fd79a8",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 0,
+    "tempo": 1.03
+   }
+  },
+  {
+   "id": "curtis",
+   "name": "Curtis",
+   "kind": "human",
+   "color": "#8d5524",
+   "scale": 1.12,
+   "hair": {
+    "style": "short",
+    "color": "#1b1b1b"
+   },
+   "top": {
+    "color": "#c0392b",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#34495e",
+   "shoes": "#5d4037",
+   "accessories": [
+    "beard:#1b1b1b",
+    "beanie:#27ae60"
+   ],
+   "eye": "happy",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#ff7675",
+   "voice": {
+    "id": "am_michael",
+    "pitch": -1,
+    "tempo": 0.97
+   }
+  },
+  {
+   "id": "eli",
+   "name": "Eli",
+   "kind": "human",
+   "color": "#a0673e",
+   "scale": 0.86,
+   "hair": {
+    "style": "afro",
+    "color": "#2d1b0e"
+   },
+   "top": {
+    "color": "#0984e3",
+    "pattern": "jersey",
+    "pattern_color": "#ffffff",
+    "number": "9"
+   },
+   "bottom": "#636e72",
+   "shoes": "#e17055",
+   "accessories": [
+    "glasses",
+    "headphones:#fdcb6e"
+   ],
+   "eye": "round",
+   "brows": "neutral",
+   "mouth": "smile",
+   "label_color": "#74b9ff",
+   "voice": {
+    "id": "am_puck",
+    "pitch": 2,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "remote",
+   "name": "The Remote",
+   "kind": "mascot",
+   "shape": "phone",
+   "color": "#2d3436",
+   "case": "#636e72",
+   "accessories": [
+    "sunglasses",
+    "mustache:#b2bec3"
+   ],
+   "eye": "sleepy",
+   "brows": "worried",
+   "mouth": "flat",
+   "label_color": "#b2bec3",
+   "voice": {
+    "id": "am_onyx",
+    "pitch": -1,
+    "tempo": 0.94
+   }
+  }
  ],
  "lines": [
-  {"spk": "dana", "text": "Curtis. Give me the remote.", "shot": "TWO", "gesture": "hips"},
-  {"spk": "curtis", "text": "No.", "shot": "CU", "gesture": "arms_up", "after": "boing"},
-  {"spk": "remote", "text": "Hello. I am the remote. I am currently very high up.", "shot": "CU"},
-  {"spk": "dana", "text": "It is December. The Christmas movies started. I have a list.", "shot": "CU", "gesture": "point"},
-  {"spk": "curtis", "text": "And I have long arms. Nature chose me.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "eli", "text": "Dad is six foot four. Mom is five foot two. This is not a fair fight.", "shot": "W"},
-  {"spk": "dana", "text": "Eli. Whose side are you on?", "shot": "eli", "gesture": "cross"},
-  {"spk": "eli", "text": "The side with snacks.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "dana", "text": "Fine. I will climb you.", "shot": "TWO", "gesture": "arms_up", "jump": true},
-  {"spk": "curtis", "text": "You climbed me last year. I still have a knee thing.", "shot": "CU", "gesture": "facepalm"},
-  {"spk": "remote", "text": "I can see the ceiling fan from here. It is so dusty.", "shot": "CU"},
-  {"spk": "dana", "text": "Okay. Let us negotiate like adults.", "shot": "CU", "gesture": "think"},
-  {"spk": "dana", "text": "I do the dishes for a week.", "shot": "CU"},
-  {"spk": "curtis", "text": "Two weeks. And I get the warm side of the bed.", "shot": "CU", "gesture": "point"},
-  {"spk": "dana", "text": "There is no warm side. You are the warm side.", "shot": "TWO", "gesture": "hips"},
-  {"spk": "curtis", "text": "Exactly. I want to be on the warm side of me.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "eli", "text": "He does not know what he is saying. Keep going.", "shot": "eli"},
-  {"spk": "dana", "text": "Final offer. Dishes. Laundry. And I stop asking about the grill.", "shot": "CU", "gesture": "cross"},
-  {"spk": "curtis", "text": "Do not bring the grill into this.", "shot": "CU", "gesture": "arms_up"},
-  {"spk": "remote", "text": "The grill is still on fire. Since July. Emotionally.", "shot": "CU"},
-  {"spk": "dana", "text": "Why do you even want the remote? You fall asleep at eight.", "shot": "TWO", "gesture": "point"},
-  {"spk": "curtis", "text": "I do not sleep. I rest my eyes during the commercials.", "shot": "CU", "gesture": "think"},
-  {"spk": "eli", "text": "You snored through a whole football game. You missed the overtime.", "shot": "W"},
-  {"spk": "curtis", "text": "That was strategic snoring.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "remote", "text": "I have lived in that couch since March. I have seen things.", "shot": "CU"},
-  {"spk": "remote", "text": "Eleven french fries. Two dollars. A whole taco. Still warm somehow.", "shot": "CU", "after": "rimshot"},
-  {"spk": "dana", "text": "New plan. Eli, is that the ice cream truck outside?", "shot": "TWO", "gesture": "point", "jump": true},
-  {"spk": "curtis", "text": "It is twenty one degrees outside.", "shot": "CU", "gesture": "cross"},
-  {"spk": "eli", "text": "The ice cream man is in Florida. He sent us a postcard.", "shot": "eli"},
-  {"spk": "dana", "text": "Fine. Then I took the batteries.", "shot": "CU", "gesture": "hips"},
-  {"spk": "curtis", "text": "I have a battery drawer. It has forty batteries. It has a label.", "shot": "CU", "gesture": "point"},
-  {"spk": "remote", "text": "He loves that drawer more than me. I am fine.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "dana", "text": "Curtis. What is going on? You never care about the TV.", "shot": "TWO", "gesture": "think"},
-  {"spk": "curtis", "text": "Nothing is going on. I am just a man. Holding a remote. In his house.", "shot": "CU", "pre": 0.8},
-  {"spk": "eli", "text": "His left eye is twitching. That is his lying eye.", "shot": "eli", "gesture": "point"},
-  {"spk": "curtis", "text": "Both of my eyes are honest eyes.", "shot": "CU", "gesture": "facepalm"},
-  {"spk": "eli", "text": "Mom. I can check the watch history from my tablet.", "shot": "W"},
-  {"spk": "curtis", "text": "Eli. Buddy. Pal. Do not check the watch history.", "shot": "CU", "gesture": "arms_up", "after": "record_scratch"},
-  {"spk": "eli", "text": "Checking.", "shot": "eli", "pre": 0.6},
-  {"spk": "eli", "text": "Okay. Last night. Three in the morning. A Christmas Wish On Maple Street.", "shot": "CU"},
-  {"spk": "dana", "text": "That is the one with the baker who moves back to her small town.", "shot": "dana", "gesture": "think"},
-  {"spk": "eli", "text": "Then A Tree Farm For Two. Then Snowed In With The Mayor. Then Snowed In With The Mayor Again.", "shot": "CU"},
-  {"spk": "remote", "text": "Forty one movies. Since November first. I counted every button.", "shot": "CU", "after": "sting"},
-  {"spk": "dana", "text": "Curtis. You have been watching my movies without me?", "shot": "TWO", "gesture": "hips"},
-  {"spk": "curtis", "text": "They are not your movies. They are everyone's movies. They are good.", "shot": "CU", "gesture": "arms_up"},
-  {"spk": "eli", "text": "He gave them all a thumbs up. One of them he gave a thumbs up twice.", "shot": "eli"},
-  {"spk": "remote", "text": "He cried at the one with the lost dog. I felt the tears. I am not waterproof.", "shot": "CU"},
-  {"spk": "curtis", "text": "The dog came home for Christmas, Dana. He came home.", "shot": "CU", "gesture": "facepalm", "pre": 0.6},
-  {"spk": "dana", "text": "So why hide the remote?", "shot": "TWO", "gesture": "think"},
-  {"spk": "curtis", "text": "Because if you turned it on, it says continue watching. Snowed In With The Mayor. Part three.", "shot": "CU"},
-  {"spk": "curtis", "text": "I have a reputation. I own a leaf blower.", "shot": "CU", "gesture": "cross"},
-  {"spk": "eli", "text": "Dad. Everyone knows. You cried at the bank commercial with the grandpa.", "shot": "W"},
-  {"spk": "dana", "text": "Give me the remote. Sit down. Part three.", "shot": "TWO", "gesture": "point"},
-  {"spk": "curtis", "text": "Really? You are not going to tell the guys from the grill?", "shot": "CU", "gesture": "shrug"},
-  {"spk": "dana", "text": "I am going to tell everyone. But after the movie.", "shot": "CU", "gesture": "hips", "after": "applause"},
-  {"spk": "remote", "text": "Finally. Down from the ceiling. Tell the taco I said hi.", "shot": "CU", "after": "whoosh"},
-  {"spk": "eli", "text": "Wait. Who is holding the remote now?", "shot": "W"},
-  {"spk": "dana", "text": "Me.", "shot": "CU", "gesture": "arms_up", "jump": true},
-  {"spk": "curtis", "text": "She is so short. Why can I not reach it?", "shot": "TWO", "gesture": "facepalm"},
-  {"spk": "dana", "text": "Because I am standing on the couch, Curtis. Nature chose me.", "shot": "CU", "gesture": "point", "after": "boing"}
+  {
+   "spk": "dana",
+   "text": "Curtis. Give me the remote.",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "curtis",
+   "text": "No.",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "after": "boing"
+  },
+  {
+   "spk": "remote",
+   "text": "Hello. I am the remote. I am currently very high up.",
+   "shot": "CU"
+  },
+  {
+   "spk": "dana",
+   "text": "It is December. The Christmas movies started. I have a list.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "curtis",
+   "text": "And I have long arms. Nature chose me.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "eli",
+   "text": "Dad is six foot four. Mom is five foot two. This is not a fair fight.",
+   "shot": "W"
+  },
+  {
+   "spk": "dana",
+   "text": "Eli. Whose side are you on?",
+   "shot": "eli",
+   "gesture": "cross"
+  },
+  {
+   "spk": "eli",
+   "text": "The side with snacks.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "dana",
+   "text": "Fine. I will climb you.",
+   "shot": "TWO",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "curtis",
+   "text": "You climbed me last year. I still have a knee thing.",
+   "shot": "CU",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "dana",
+   "text": "Okay. Let us negotiate like adults.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "dana",
+   "text": "I do the dishes for a week.",
+   "shot": "CU"
+  },
+  {
+   "spk": "curtis",
+   "text": "Two weeks. And I get the warm side of the bed.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "dana",
+   "text": "There is no warm side. You are the warm side.",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "curtis",
+   "text": "Exactly. I want to be on the warm side of me.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "dana",
+   "text": "Final offer. Dishes. Laundry. And I stop asking about the grill.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "curtis",
+   "text": "Do not bring the grill into this.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "remote",
+   "text": "The grill is still on fire. Since July. Emotionally.",
+   "shot": "CU"
+  },
+  {
+   "spk": "dana",
+   "text": "Why do you even want the remote? You fall asleep at eight.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "curtis",
+   "text": "I do not sleep. I rest my eyes during the commercials.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "remote",
+   "text": "I have lived in that couch since March. I have seen things.",
+   "shot": "CU"
+  },
+  {
+   "spk": "remote",
+   "text": "Eleven french fries. Two dollars. A whole taco. Still warm somehow.",
+   "shot": "CU",
+   "after": "rimshot"
+  },
+  {
+   "spk": "dana",
+   "text": "New plan. Eli, is that the ice cream truck outside?",
+   "shot": "TWO",
+   "gesture": "point",
+   "jump": true
+  },
+  {
+   "spk": "curtis",
+   "text": "It is twenty one degrees outside.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "eli",
+   "text": "The ice cream man is in Florida. He sent us a postcard.",
+   "shot": "eli"
+  },
+  {
+   "spk": "dana",
+   "text": "Fine. Then I took the batteries.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "curtis",
+   "text": "I have a battery drawer. It has forty batteries. It has a label.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "dana",
+   "text": "Curtis. What is going on? You never care about the TV.",
+   "shot": "TWO",
+   "gesture": "think"
+  },
+  {
+   "spk": "curtis",
+   "text": "Nothing is going on. I am just a man. Holding a remote. In his house.",
+   "shot": "CU",
+   "pre": 0.8
+  },
+  {
+   "spk": "eli",
+   "text": "His left eye is twitching. That is his lying eye.",
+   "shot": "eli",
+   "gesture": "point"
+  },
+  {
+   "spk": "eli",
+   "text": "Mom. I can check the watch history from my tablet.",
+   "shot": "W"
+  },
+  {
+   "spk": "curtis",
+   "text": "Eli. Buddy. Pal. Do not check the watch history.",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "eli",
+   "text": "Checking.",
+   "shot": "eli",
+   "pre": 0.6
+  },
+  {
+   "spk": "eli",
+   "text": "Okay. Last night. Three in the morning. A Christmas Wish On Maple Street.",
+   "shot": "CU"
+  },
+  {
+   "spk": "dana",
+   "text": "That is the one with the baker who moves back to her small town.",
+   "shot": "dana",
+   "gesture": "think"
+  },
+  {
+   "spk": "eli",
+   "text": "Then A Tree Farm For Two. Then Snowed In With The Mayor. Then Snowed In With The Mayor Again.",
+   "shot": "CU"
+  },
+  {
+   "spk": "remote",
+   "text": "Forty one movies. Since November first. I counted every button.",
+   "shot": "CU",
+   "after": "sting"
+  },
+  {
+   "spk": "dana",
+   "text": "Curtis. You have been watching my movies without me?",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "curtis",
+   "text": "They are not your movies. They are everyone's movies. They are good.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "eli",
+   "text": "He gave them all a thumbs up. One of them he gave a thumbs up twice.",
+   "shot": "eli"
+  },
+  {
+   "spk": "remote",
+   "text": "He cried at the one with the lost dog. I felt the tears. I am not waterproof.",
+   "shot": "CU"
+  },
+  {
+   "spk": "curtis",
+   "text": "The dog came home for Christmas, Dana. He came home.",
+   "shot": "CU",
+   "gesture": "facepalm",
+   "pre": 0.6
+  },
+  {
+   "spk": "dana",
+   "text": "So why hide the remote?",
+   "shot": "TWO",
+   "gesture": "think"
+  },
+  {
+   "spk": "curtis",
+   "text": "Because if you turned it on, it says continue watching. Snowed In With The Mayor. Part three.",
+   "shot": "CU"
+  },
+  {
+   "spk": "curtis",
+   "text": "I have a reputation. I own a leaf blower.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "eli",
+   "text": "Dad. Everyone knows. You cried at the bank commercial with the grandpa.",
+   "shot": "W"
+  },
+  {
+   "spk": "dana",
+   "text": "Give me the remote. Sit down. Part three.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "curtis",
+   "text": "Really? You are not going to tell the guys from the grill?",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "dana",
+   "text": "I am going to tell everyone. But after the movie.",
+   "shot": "CU",
+   "gesture": "hips",
+   "after": "applause"
+  },
+  {
+   "spk": "remote",
+   "text": "Finally. Down from the ceiling. Tell the taco I said hi.",
+   "shot": "CU",
+   "after": "whoosh"
+  },
+  {
+   "spk": "eli",
+   "text": "Wait. Who is holding the remote now?",
+   "shot": "W"
+  },
+  {
+   "spk": "dana",
+   "text": "Me.",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "curtis",
+   "text": "She is so short. Why can I not reach it?",
+   "shot": "TWO",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "dana",
+   "text": "Because I am standing on the couch, Curtis. Nature chose me.",
+   "shot": "CU",
+   "gesture": "point",
+   "after": "boing"
+  }
  ]
 }
