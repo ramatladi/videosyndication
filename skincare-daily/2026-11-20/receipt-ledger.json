@@ -6,13 +6,14 @@
       "channel": "@DermatologistJoburgMidrand",
       "time": "08:00",
       "format": "short",
-      "status": "staged_awaiting_youtube_receipt",
-      "youtube_id": null,
+      "status": "youtube_scheduled",
+      "youtube_id": "4edGyiiOtuU",
       "sku": "111064",
       "title": "Dermalogica Active Moist 50 mL in Your Routine #shorts",
       "manifest_slug": "midrand-active-moist-50ml-short",
       "media_sha256": "9472f5b866c4ffb7f3cec7c9acfa5b5512a0cf5c0acd224a91ef56b2d993a28d",
-      "asset_checksums_verified": true
+      "asset_checksums_verified": true,
+      "publish_at": "2026-12-02T01:20:54Z"
     },
     {
       "channel": "@DermatologistJoburgMidrand",
@@ -21,7 +22,7 @@
       "status": "staged_awaiting_youtube_receipt",
       "youtube_id": null,
       "sku": "111518",
-      "title": "Dermalogica Phyto Nature E² Regenerating Daily Exosome Leave-On Treatment: Routine Builder 11-20",
+      "title": "Dermalogica Phyto Nature E\u00b2 Regenerating Daily Exosome Leave-On Treatment: Routine Builder 11-20",
       "manifest_slug": "midrand-phyto-nature-e-regenerating-daily-exosome-leave-on-treatment",
       "media_sha256": "12fea45f4e18a83a641d9b65931875feac5cc9cca8b52f3e43bad0408d8df582",
       "asset_checksums_verified": true
@@ -344,5 +345,6 @@
     "missing_renders": 0,
     "youtube_ids_recorded": 0,
     "producer_refreshed": "2026-12-01T19:44+02:00"
-  }
+  },
+  "youtube_ids_recorded": 1
 }
