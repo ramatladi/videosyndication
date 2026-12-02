@@ -57,3 +57,13 @@ out.length+' products'
   product name (all sizes): special cleansing gel, liquid peelfoliant, daily milkfoliant, daily microfoliant (19 Nov's 3 picks were
   all of these, so 19 Nov stays unfilled). 16 Nov's one gap (biolumin-c gel moisturiser 50 mL) again rendered at 40 s and failed
   the 45 s QA: its listing is too thin for a regular video. Renders ran ~0.6-0.7 items a minute; 1 Dec not produced (heal-first).
+- 2 Dec 2026 run (for 3 Dec): store reachable again (28 Nov-2 Dec runs had no store access, so 28 and 30 Nov, 1 and 2 Dec were
+  never staged). Heal backlog at the start: 207 slot gaps. Placeholder dry-run with the award-badge bans: 13-22 Nov have no
+  eligible product left (16 Nov's biolumin-c gel moisturiser also banned: too thin for 45 s), 27 Nov 1, 28 Nov 34, 29 Nov 1,
+  30 Nov / 1 Dec / 2 Dec / 3 Dec 36 each. Heal-first, oldest first. Banned by name for its packshot: skin transformation duo
+  ("#1 best selling" + clinical claims printed on the box). Fixes: `parse()` uses the listing's own FAQ sentence "Recommended
+  for a, b, and c." when the "recommended for:" bullet list arrives space-joined (golden hour stick read "all skin types anyone
+  looking for a glow dryness ..."); a kit Short at 59.65 s re-rendered with `speed: 1.04`; one Short's AAC true peak came out
+  at -0.07 dBTP (limit -0.5) and got a lower-ceiling limiter pass (same filter chain as `feature.master`, limit 0.70).
+  Renders ~0.8-1.0 items a minute with two workers; `thumbs()` for a 33-36 item day takes ~8-12 min on one core, so start the next
+  day's renders while the previous day finalizes.

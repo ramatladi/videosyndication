@@ -108,6 +108,10 @@ def parse(p):
             if len(label) >= 6: break
     keyw = re.compile(r'(?i)\b(acid|vitamin|extract|oil|peptide|ceramide|niacinamide|retin|zinc|complex|enzyme|clay|charcoal|butter|squalane|tea|botanical|probiotic|hyaluronic|glycolic|lactic|salicylic|ferment|algae|oat|aloe|licorice|kojic|exosome|silica)')
     keysent = [x for x in sentences(body) + bl if keyw.search(x) and not claim.search(x) and not re.match(r'(?i)\s*recommended', x)][:4]
+    # 2 Dec 2026: the listing's "recommended for:" bullet list arrives space-joined ("all skin types anyone looking for a glow
+    # dryness ..."); when the same listing's FAQ has the sentence "Recommended for a, b, and c." use that wording instead.
+    faq = re.search(r'\? Recommended for ([^?:]{5,220}?)\.', p.get('text') or '')
+    if rec and faq: rec = faq
     return {'label': label, 'key_sentences': keysent,
             'tagline': tagline, 'description': [x for x in sentences(desc) if not claim.search(x)][:4], 'benefits': bl[:6],
             'how': sentences(how)[:5], 'inside': inside, 'recommended': clean(rec.group(1)) if rec else '',
