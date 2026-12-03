@@ -1,0 +1,1011 @@
+{
+ "date": "2026-12-02",
+ "ledger": "skincare-daily/2026-12-02/receipt-ledger.json",
+ "publishing": "skincare-upload.yml (GitHub Action) publishes; this batch uploads and schedules nothing.",
+ "commission_disclosure": "description only",
+ "language": "American English",
+ "channels": {
+  "@DermatologyCapeTown": {
+   "domain": "dermatology.capetown",
+   "shorts": 4,
+   "videos": 2,
+   "all_pass": true,
+   "status": "ready"
+  },
+  "@DermatologyDurbanUmhlanga": {
+   "domain": "dermatology.durban",
+   "shorts": 1,
+   "videos": 0,
+   "all_pass": true,
+   "status": "partial: staged items ready"
+  },
+  "@DermatologyJoburgBedfordview": {
+   "domain": "dermatology.joburg",
+   "shorts": 1,
+   "videos": 0,
+   "all_pass": true,
+   "status": "partial: staged items ready"
+  },
+  "@SkincareDurbanWestville": {
+   "domain": "skincare.durban",
+   "shorts": 2,
+   "videos": 2,
+   "all_pass": true,
+   "status": "partial: staged items ready"
+  },
+  "@SkincareJoburgRosebank": {
+   "domain": "skincare.joburg",
+   "shorts": 1,
+   "videos": 0,
+   "all_pass": true,
+   "status": "partial: staged items ready"
+  }
+ },
+ "not_staged": [],
+ "unfilled_slots": [
+  {
+   "handle": "@SkincareJoburgRosebank",
+   "slot_sast": "2026-12-02 12:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@SkincareJoburgRosebank",
+   "slot_sast": "2026-12-02 16:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@SkincareJoburgRosebank",
+   "slot_sast": "2026-12-02 20:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@SkincareJoburgRosebank",
+   "slot_sast": "2026-12-02 10:00",
+   "format": "regular",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@SkincareJoburgRosebank",
+   "slot_sast": "2026-12-02 18:00",
+   "format": "regular",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@SkincareDurbanWestville",
+   "slot_sast": "2026-12-02 16:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@SkincareDurbanWestville",
+   "slot_sast": "2026-12-02 20:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologistJoburgMidrand",
+   "slot_sast": "2026-12-02 08:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologistJoburgMidrand",
+   "slot_sast": "2026-12-02 12:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologistJoburgMidrand",
+   "slot_sast": "2026-12-02 16:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologistJoburgMidrand",
+   "slot_sast": "2026-12-02 20:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologistJoburgMidrand",
+   "slot_sast": "2026-12-02 10:00",
+   "format": "regular",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologistJoburgMidrand",
+   "slot_sast": "2026-12-02 18:00",
+   "format": "regular",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologyJoburgBedfordview",
+   "slot_sast": "2026-12-02 12:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologyJoburgBedfordview",
+   "slot_sast": "2026-12-02 16:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologyJoburgBedfordview",
+   "slot_sast": "2026-12-02 20:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologyJoburgBedfordview",
+   "slot_sast": "2026-12-02 10:00",
+   "format": "regular",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologyJoburgBedfordview",
+   "slot_sast": "2026-12-02 18:00",
+   "format": "regular",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologyDurbanUmhlanga",
+   "slot_sast": "2026-12-02 12:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologyDurbanUmhlanga",
+   "slot_sast": "2026-12-02 16:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologyDurbanUmhlanga",
+   "slot_sast": "2026-12-02 20:00",
+   "format": "short",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologyDurbanUmhlanga",
+   "slot_sast": "2026-12-02 10:00",
+   "format": "regular",
+   "reason": "not produced in this run"
+  },
+  {
+   "handle": "@DermatologyDurbanUmhlanga",
+   "slot_sast": "2026-12-02 18:00",
+   "format": "regular",
+   "reason": "not produced in this run"
+  }
+ ],
+ "items": [
+  {
+   "domain": "dermatology.capetown",
+   "handle": "@DermatologyCapeTown",
+   "slot_sast": "2026-12-02 08:00",
+   "format": "short",
+   "slug": "capetown-get-keep-your-glow-kit-2-full-size-short",
+   "sku": "301339INT",
+   "variant": "Default Title",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "get + keep your glow kit (2 full-size)",
+    "listing_url": "https://dermalogica.co.za/products/get-keep-your-glow-set-2026?variant=53577187655994",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-301339INT-00.jpg",
+    "packshot_sha256": "f96a4bdd6cb56a1e85a76222808d5f361cf4af155319fd9b8a979541186ad1d9",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/ChatGPTImageJun12_2026_11_33_18AM.png?v=1781256823"
+   },
+   "title": "Dermalogica Get + Keep Your Glow Kit (2 Full-Size): Daytime Routine 12-02 #shorts",
+   "description": "Dermalogica get + keep your glow kit (2 full-size): brightens and combats skin aging, from the Cape Town daily sun care desk.\n\nWe earn a commission if you buy through our link at https://dermatology.capetown/.\n\n• Brightens and combats skin aging\n• What's inside: BioLumin-C Serum (30ml); Dynamic Skin Recovery SPF 50 (50ml)\n• Exfoliates and reduces unbalanced pigmentation\n• Reduces the appearance of fine lines and wrinkles\n• Prevents and corrects free radical damage\n• Provides long-lasting hydration and critical protection against UV light\n• How to use: Dispense a full dropper of BioLumin-C Serum and smooth over cleansed face and neck, after toning and before moisturizing. Follow with Dynamic Skin Recovery SPF50 and apply a generous amount to face and neck, preferably 30 minutes prior to sun exposure.\n\ndermatology.capetown is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/get-keep-your-glow-set-2026?variant=53577187655994, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.capetown/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #GetKeepYourGlowKit2FullSize #DaytimeRoutine #shorts",
+   "tags": [
+    "get + keep your glow kit (2 full-size)",
+    "dermalogica get + keep your glow kit (2 full-size)",
+    "daily sun care",
+    "cape town skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 33.51,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-get-keep-your-glow-kit-2-full-size-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-get-keep-your-glow-kit-2-full-size-short.mp4",
+   "sha256": "30a685d314c8e15fc595cbeb06a726f51a4c1202ce6a346399afe0893fea207a",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-get-keep-your-glow-kit-2-full-size-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-get-keep-your-glow-kit-2-full-size-short.jpg",
+   "thumbnail_sha256": "d470d1258f5d9eb49733e08b6a49fcf97231ced7f94c000f8df3cb3f068e361f",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-get-keep-your-glow-kit-2-full-size-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-get-keep-your-glow-kit-2-full-size-short.en.srt",
+   "captions_sha256": "269c154438e6e316cf877d4e893d7e0dc4621415153042d1ed3e62d9a3fad9d0",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-301339INT-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-301339INT-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-301339INT-02.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_aoede (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.3,
+    "true_peak": -1.25,
+    "packshot_match": 0.845,
+    "srt_cues": 9,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 50,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.capetown",
+   "handle": "@DermatologyCapeTown",
+   "slot_sast": "2026-12-02 10:00",
+   "format": "video",
+   "slug": "capetown-biolumin-c-serum-30ml",
+   "sku": "111289",
+   "variant": "30ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "biolumin-c serum",
+    "listing_url": "https://dermalogica.co.za/products/biolumin-c-serum-biolumin-c-serum?variant=45975459955002",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111289-00.png",
+    "packshot_sha256": "ebf7d0038455a46ff6cb333a962c7b39a0727493c3397564318936857984b6e0",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/BioluminCSerum30mlResize.png?v=1730900993"
+   },
+   "title": "Daytime Routine: Dermalogica BioLumin-C Serum 30 mL, Step by Step",
+   "description": "Dermalogica biolumin-c serum: exfoliates, brightens, and firms, from the Cape Town daily sun care desk.\n\nWe earn a commission if you buy through our link at https://dermatology.capetown/.\n\n• Exfoliates, brightens, and firms\n• Exfoliates and reduces unbalanced pigmentation\n• Reduces the appearance of fine lines and wrinkles\n• Prevents and corrects free radical damage\n• How to use: Smooth over cleansed face and neck morning and night after toning and before moisturizing.\n\nChapters:\n0:00 Overview\n0:15 Exfoliates, brightens, and firms\n0:47 Smooth over cleansed face\n\ndermatology.capetown is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/biolumin-c-serum-biolumin-c-serum?variant=45975459955002, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.capetown/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #BioLuminCSerum #DaytimeRoutine",
+   "tags": [
+    "biolumin-c serum",
+    "dermalogica biolumin-c serum",
+    "daily sun care",
+    "cape town skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 64.73,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-biolumin-c-serum-30ml.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-biolumin-c-serum-30ml.mp4",
+   "sha256": "c4ec75a8384e6037f750ed683e9c7d84ff37c2624a6b89034a4922587ca6c7c1",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-biolumin-c-serum-30ml.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-biolumin-c-serum-30ml.jpg",
+   "thumbnail_sha256": "680618c2a41502404df60e57be5bfd2dfed9ee41aee6fc23898e71a5956cc6dc",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-biolumin-c-serum-30ml.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-biolumin-c-serum-30ml.en.srt",
+   "captions_sha256": "6ffd66ef24f85b13b2410f1ab0f1850e9f88efb5721bcca1cb7e9fb2b76ddfc6",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111289-00.png",
+    "skincare-daily/2026-12-02/images/d1202-111289-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111289-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111289-03.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_aoede (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.33,
+    "true_peak": -1.37,
+    "packshot_match": 0.976,
+    "srt_cues": 17,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 48,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.capetown",
+   "handle": "@DermatologyCapeTown",
+   "slot_sast": "2026-12-02 12:00",
+   "format": "short",
+   "slug": "capetown-biolumin-c-night-restore-serum-25ml-short",
+   "sku": "111504",
+   "variant": "25ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "biolumin-c night restore serum",
+    "listing_url": "https://dermalogica.co.za/products/biolumen-c-night-restore-25ml?variant=49347448865082",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111504-00.png",
+    "packshot_sha256": "ffcb3009373b36ada9a2b825b78c2340949dd189ecd53f95927aeed338b98e99",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/BioluminCNightRestore_01_28db6f1b-e0a6-46d4-9905-1800e427421a.png?v=1725353719"
+   },
+   "title": "Dermalogica BioLumin-C Night Restore Serum: Daytime Routine 12-02 #shorts",
+   "description": "Dermalogica biolumin-c night restore serum: restore skin's radiance, hydration + tone, from the Cape Town daily sun care desk.\n\nWe earn a commission if you buy through our link at https://dermatology.capetown/.\n\n• Restore skin's radiance, hydration + tone\n• Helps reverse daytime damage\n• Provides long-lasting brightness + immediate hydration\n• Helps repair + restore skin’s moisture barrier\n• How to use: After cleansing and toning, dispense 3-4 drops and apply evenly over face and neck before bed. Keep out of eyes.\n\ndermatology.capetown is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/biolumen-c-night-restore-25ml?variant=49347448865082, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.capetown/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #BioLuminCNightRestoreSerum #DaytimeRoutine #shorts",
+   "tags": [
+    "biolumin-c night restore serum",
+    "dermalogica biolumin-c night restore serum",
+    "daily sun care",
+    "cape town skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 33.35,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-biolumin-c-night-restore-serum-25ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-biolumin-c-night-restore-serum-25ml-short.mp4",
+   "sha256": "c62baa41f9738c8915ad419c3b13f49ed801b3a9022ac97fd94d5275c9d11a50",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-biolumin-c-night-restore-serum-25ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-biolumin-c-night-restore-serum-25ml-short.jpg",
+   "thumbnail_sha256": "cbc79b7918fb8232766c577e4c6598931f63d81318937ca6e0b2bfb3b7545174",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-biolumin-c-night-restore-serum-25ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-biolumin-c-night-restore-serum-25ml-short.en.srt",
+   "captions_sha256": "8158a0d5d6556c172f2d3285ffebf938590ee27f7537218d169a05f876247c0c",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111504-00.png",
+    "skincare-daily/2026-12-02/images/d1202-111504-01.png",
+    "skincare-daily/2026-12-02/images/d1202-111504-02.png",
+    "skincare-daily/2026-12-02/images/d1202-111504-03.png"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_aoede (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.37,
+    "true_peak": -1.41,
+    "packshot_match": 0.975,
+    "srt_cues": 10,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 52,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.capetown",
+   "handle": "@DermatologyCapeTown",
+   "slot_sast": "2026-12-02 16:00",
+   "format": "short",
+   "slug": "capetown-calm-water-gel-50ml-short",
+   "sku": "111268",
+   "variant": "50ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "calm water gel",
+    "listing_url": "https://dermalogica.co.za/products/calm-water-gel-50ml-111268?variant=46583617126714",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111268-00.png",
+    "packshot_sha256": "a9a9127c23237cb7db38d9d4e84d2d12a6efe70b703804d18211bcdbfb1e8af6",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Medium_024357fe-bbd2-4453-95b6-3d6459de8279.png?v=1698668507"
+   },
+   "title": "Dermalogica Calm Water Gel 50 mL in Under a Minute: Calms and Hydrates Sensitive Skin #shorts",
+   "description": "Dermalogica calm water gel: calms and hydrates sensitive skin, from the Cape Town daily sun care desk.\n\nWe earn a commission if you buy through our link at https://dermatology.capetown/.\n\n• Calms and hydrates sensitive skin\n• Locks in moisture and defends skin against dryness\n• Provides immediate hydration to dry, irritated skin\n• Softens, soothes and calms\n• How to use: Squeeze a small amount into palm and rub hands together to activate. Pat gently onto face and neck. Use twice a day for continuous relief.\n\ndermatology.capetown is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/calm-water-gel-50ml-111268?variant=46583617126714, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.capetown/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #CalmWaterGel #DaytimeRoutine #shorts",
+   "tags": [
+    "calm water gel",
+    "dermalogica calm water gel",
+    "daily sun care",
+    "cape town skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 27.43,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-calm-water-gel-50ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-calm-water-gel-50ml-short.mp4",
+   "sha256": "b63b11b0e8acce49987714add345777b819fc93a5eb7c81ff280ecca97c116fe",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-calm-water-gel-50ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-calm-water-gel-50ml-short.jpg",
+   "thumbnail_sha256": "092ac31d4476b291c15255a748bfc8361b76cc761c7508bd7dd027e56629a3d4",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-calm-water-gel-50ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-calm-water-gel-50ml-short.en.srt",
+   "captions_sha256": "6db73ebc162e765d2b0dc66734c77dcd568b19fe4a8f754c1e443fa331c2443d",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111268-00.png",
+    "skincare-daily/2026-12-02/images/d1202-111268-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111268-04.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111268-05.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_aoede (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.33,
+    "true_peak": -1.43,
+    "packshot_match": 0.972,
+    "srt_cues": 8,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 54,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.capetown",
+   "handle": "@DermatologyCapeTown",
+   "slot_sast": "2026-12-02 18:00",
+   "format": "video",
+   "slug": "capetown-expert-protect-renew-set-2-full-size-1-travel",
+   "sku": "301347INT",
+   "variant": "Default Title",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "expert protect + renew set (2 full-size + 1 travel)",
+    "listing_url": "https://dermalogica.co.za/products/expert-protect-renew?variant=67649842807098",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-301347INT-00.jpg",
+    "packshot_sha256": "ed19a129aa7f1e2a969366f545e37d85b7f68903ccc9c46f23679a38f1575f01",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/1A_Kit-Render-with-Primaries_74efd688-f1b0-4737-a4ef-f5952b15c8f3.jpg?v=1792569154"
+   },
+   "title": "Dermalogica Expert Protect + Renew Set (2 Full-Size + 1 Travel): How to Use It",
+   "description": "Dermalogica expert protect + renew set (2 full-size + 1 travel): smooth + radiant skin trio, from the Cape Town daily sun care desk.\n\nWe earn a commission if you buy through our link at https://dermatology.capetown/.\n\n• Smooth + radiant skin trio\n• What's inside: Dynamic Skin Recovery SPF50 (50ml); Dynamic Skin Retinol Serum (30ml); Antioxidant Hydramist (30ml)\n• Reduces the appearance of pores\n• Provides long-lasting hydration and critical protection against UV light\n• Helps control the triggers that lead to skin aging\n• Blends smoothly into skin for a perfected finish\n• How to use: Dynamic Skin Recovery SPF50: After cleansing and toning, apply a generous amount to face and neck, preferably 30 minutes prior to sun exposure. Dynamic Skin Retinol Serum: Once your face is clean and dry, apply a small amount evenly over your entire face, avoiding the eyes. Use nightly, \n\nChapters:\n0:00 Overview\n0:14 3 products in one kit\n0:25 Smooth + radiant skin trio\n0:49 Directions from the listing\n\ndermatology.capetown is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/expert-protect-renew?variant=67649842807098, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.capetown/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #ExpertProtectRenewSet2FullSize1Travel #DaytimeRoutine",
+   "tags": [
+    "expert protect + renew set (2 full-size + 1 travel)",
+    "dermalogica expert protect + renew set (2 full-size + 1 travel)",
+    "daily sun care",
+    "cape town skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 87.23,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-expert-protect-renew-set-2-full-size-1-travel.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-expert-protect-renew-set-2-full-size-1-travel.mp4",
+   "sha256": "694039fb17c6ebea750f0cc9c05bc6f8ec359f2c96431ea73a4d7d149173a88c",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-expert-protect-renew-set-2-full-size-1-travel.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-expert-protect-renew-set-2-full-size-1-travel.jpg",
+   "thumbnail_sha256": "f2f9c84d990bb13525341d957090e823888bb4ee72409891b095abf07183dd77",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-expert-protect-renew-set-2-full-size-1-travel.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-expert-protect-renew-set-2-full-size-1-travel.en.srt",
+   "captions_sha256": "19bd7109b5d2723c7278f366d3ec4497fc0d0d421562de636c26fee1e735a95e",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-301347INT-00.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_aoede (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.35,
+    "true_peak": -1.4,
+    "packshot_match": 0.981,
+    "srt_cues": 21,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 53,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.capetown",
+   "handle": "@DermatologyCapeTown",
+   "slot_sast": "2026-12-02 20:00",
+   "format": "short",
+   "slug": "capetown-multivitamin-power-firm-30ml-short",
+   "sku": "811033",
+   "variant": "30ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "multivitamin power firm",
+    "listing_url": "https://dermalogica.co.za/products/multivitamin-power-firm-15ml-106053?variant=47072642662714",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-811033-00.jpg",
+    "packshot_sha256": "20d2da15eef933611c69f662e7143c660312eb8ca0c8645f90b8d4cf4d1537fb",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Canva_edit_MVPF_smaller_3808adc9-14ff-4167-9727-cde1fb7215b5.png?v=1763553970"
+   },
+   "title": "Reading the Label: Dermalogica MultiVitamin Power Firm 30 mL #shorts",
+   "description": "Dermalogica multivitamin power firm: firms and improves resilience, from the Cape Town daily sun care desk.\n\nWe earn a commission if you buy through our link at https://dermatology.capetown/.\n\n• Firms and improves resilience\n• Increases skin resilience and firmness\n• Protects against moisture loss to help minimize fine dryness lines\n• Shields against free radicals to help prevent environmental stress\n• How to use: Smooth around eyes, concentrating on areas of visible aging.\n\ndermatology.capetown is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/multivitamin-power-firm-15ml-106053?variant=47072642662714, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.capetown/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #MultiVitaminPowerFirm #DaytimeRoutine #shorts",
+   "tags": [
+    "multivitamin power firm",
+    "dermalogica multivitamin power firm",
+    "daily sun care",
+    "cape town skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 28.64,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-multivitamin-power-firm-30ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-multivitamin-power-firm-30ml-short.mp4",
+   "sha256": "60eb5cb5876a9765e043b4765e9c21873b922763a9d9a03e63663defbe4bf482",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-multivitamin-power-firm-30ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-multivitamin-power-firm-30ml-short.jpg",
+   "thumbnail_sha256": "b589d5e5eb1086cbbc7a6c91a9bea045b816e34c9e1c95c9b58132655026a4d2",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-multivitamin-power-firm-30ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.capetown/capetown-multivitamin-power-firm-30ml-short.en.srt",
+   "captions_sha256": "aacd7a4e65d407b31ae65f658897e43585f29c91cdc3d961b884ab9400eaa699",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-811033-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-811033-01.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_aoede (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.44,
+    "true_peak": -1.43,
+    "packshot_match": 0.982,
+    "srt_cues": 8,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 43,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.durban",
+   "handle": "@DermatologyDurbanUmhlanga",
+   "slot_sast": "2026-12-02 08:00",
+   "format": "short",
+   "slug": "umhlanga-futurecode-booster-damage-correcting-longevity-serum-short",
+   "sku": "111524",
+   "variant": "Default Title",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "futurecode booster damage-correcting longevity serum",
+    "listing_url": "https://dermalogica.co.za/products/futurecode-booster-damage-correcting-longevity-serum?variant=53552025567546",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111524-00.jpg",
+    "packshot_sha256": "94bbe633c84674fa1cef3198a1d1c4b7694731d5557401f7d02cd93375acdded",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Futurecode_Booster_Retail_1.0_oz_FRONT_2.jpg?v=1780663956"
+   },
+   "title": "Dermalogica Futurecode Booster Damage-Correcting Longevity Serum: Layering Guide 12-02 #shorts",
+   "description": "Dermalogica futurecode booster damage-correcting longevity serum: Supports skin’s natural repair functions for firmer-looking, more even-toned skin, from the uMhlanga hydration and layering desk.\n\nWe earn a commission if you buy through our link at https://dermatology.durban/.\n\n• Supports skin’s natural repair functions for firmer-looking, more even-toned skin\n• Replaces visible DNA-related damage with a revitalized, healthy-looking glow\n• Rebuilds the skin barrier to defend against environmental aggressors\n• Supports skin’s natural repair functions for firmer-looking, more even-toned skin\n• How to use: How to use the auto-dropper: 1. Unscrew dropper top slowly, allowing 5 seconds for product to fill the auto-dropper 2. Press button to dispense 3. Replace top without pressing button again 4. Any unused product will be returned to the bottle Smooth 1 dose over clean face and neck morning\n\ndermatology.durban is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/futurecode-booster-damage-correcting-longevity-serum?variant=53552025567546, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #FuturecodeBoosterDamageCorrectingLongevitySerum #LayeringGuide #shorts",
+   "tags": [
+    "futurecode booster damage-correcting longevity serum",
+    "dermalogica futurecode booster damage-correcting longevity serum",
+    "hydration and layering",
+    "umhlanga skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 35.87,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-futurecode-booster-damage-correcting-longevity-serum-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-futurecode-booster-damage-correcting-longevity-serum-short.mp4",
+   "sha256": "87562cc5f582abb268a5549dba6d55f7b727b6fd3453d3666944d2d62e934f73",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-futurecode-booster-damage-correcting-longevity-serum-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-futurecode-booster-damage-correcting-longevity-serum-short.jpg",
+   "thumbnail_sha256": "162d1edbd395f505cecee273319e0d57ae15b621b904aaa3d129059551a00d91",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-futurecode-booster-damage-correcting-longevity-serum-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-futurecode-booster-damage-correcting-longevity-serum-short.en.srt",
+   "captions_sha256": "948bec9d4a71db2e4d4e18cc1eaaea031254905aecab924e630b4f40c714c43f",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111524-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111524-03.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111524-07.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_sarah (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.47,
+    "true_peak": -1.38,
+    "packshot_match": 0.926,
+    "srt_cues": 10,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 48,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.joburg",
+   "handle": "@DermatologyJoburgBedfordview",
+   "slot_sast": "2026-12-02 08:00",
+   "format": "short",
+   "slug": "bedfordview-pro-collagen-banking-serum-30ml-short",
+   "sku": "111483",
+   "variant": "30ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "pro-collagen banking serum",
+    "listing_url": "https://dermalogica.co.za/products/pro-collagen-banking-serum-30ml?variant=47679201837370",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111483-00.png",
+    "packshot_sha256": "8600e4055cc0e83ebbe9374f6b1ef440d0d416dda019fb66c851334c7a3c5499",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Smaller_3.png?v=1708070513"
+   },
+   "title": "Dermalogica Pro-Collagen Banking Serum Sizes at a Glance (Label Read) #shorts",
+   "description": "Dermalogica pro-collagen banking serum: plump skin + preserve collagen, from the Bedfordview labels and ingredients desk.\n\nWe earn a commission if you buy through our link at https://dermatology.joburg/.\n\n• Plump skin + preserve collagen\n• Helps preserve collagen\n• Plumps and hydrates for a firmer appearance\n• Helps minimize the look of fine lines and wrinkles\n• How to use: Apply 2-3 pumps to clean, dry skin. Use once or twice daily, followed by moisturizer. Keep out of eyes.\n\ndermatology.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/pro-collagen-banking-serum-30ml?variant=47679201837370, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #ProCollagenBankingSerum #LabelRead #shorts",
+   "tags": [
+    "pro-collagen banking serum",
+    "dermalogica pro-collagen banking serum",
+    "labels and ingredients",
+    "bedfordview skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 47.3,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-pro-collagen-banking-serum-30ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-pro-collagen-banking-serum-30ml-short.mp4",
+   "sha256": "00f84cc8fd379c249fb72628651c4809faf1e5c2d6085b3fe6f06878a7c244eb",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-pro-collagen-banking-serum-30ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-pro-collagen-banking-serum-30ml-short.jpg",
+   "thumbnail_sha256": "3e898a4adeec4bffab5f78615412fd5afab5d2ebcc5ee41662a9687ca05499ec",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-pro-collagen-banking-serum-30ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-pro-collagen-banking-serum-30ml-short.en.srt",
+   "captions_sha256": "2b56a8a2568882acea0e5b0483ae473aed41fe60809e0f25893f48d81234caed",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111483-00.png",
+    "skincare-daily/2026-12-02/images/d1202-111483-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111483-02.png",
+    "skincare-daily/2026-12-02/images/d1202-111483-07.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_nicole (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.29,
+    "true_peak": -1.83,
+    "packshot_match": 0.964,
+    "srt_cues": 9,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 51,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.durban",
+   "handle": "@SkincareDurbanWestville",
+   "slot_sast": "2026-12-02 08:00",
+   "format": "short",
+   "slug": "westville-ultracalming-mist-177ml-short",
+   "sku": "110545",
+   "variant": "177ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "ultracalming mist",
+    "listing_url": "https://dermalogica.co.za/products/ultracalming-mist-177ml-110545?variant=46592473956666",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-110545-00.jpg",
+    "packshot_sha256": "cb5abe4025198e5615fd79eae9bc41b62b61305e29b2a6382e136503f9a89d12",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/UltraCalming-Mist_6oz.jpg?v=1696578733"
+   },
+   "title": "Soothes and Relieves Inflammation: Dermalogica UltraCalming Mist 177 mL #shorts",
+   "description": "Dermalogica ultracalming mist: soothes and relieves inflammation, from the Westville body care desk.\n\nWe earn a commission if you buy through our link at https://skincare.durban/.\n\n• Soothes and relieves inflammation\n• Quickly relieves inflammation and discomfort\n• Helps condition skin Can be used after waxing or exfoliation for soothing benefits\n• How to use: After cleansing, spray over face, neck and chest with eyes closed. For added benefits, press into skin. May also be sprayed onto fingertips or dampened cotton pad and applied to the skin with light, upward strokes. Follow with UltraCalming Serum Concentrate.\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/ultracalming-mist-177ml-110545?variant=46592473956666, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://skincare.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #UltraCalmingMist #BodyCare #shorts",
+   "tags": [
+    "ultracalming mist",
+    "dermalogica ultracalming mist",
+    "body care",
+    "westville skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 35.7,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-ultracalming-mist-177ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-ultracalming-mist-177ml-short.mp4",
+   "sha256": "17245c4c992900800952b8d9ab41c367babb8c7ff0f8d530ddd206292fa71f2d",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-ultracalming-mist-177ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-ultracalming-mist-177ml-short.jpg",
+   "thumbnail_sha256": "a8bb587391c522f9deffc1e95b476399114655250466d5f966ed8084bd74d89d",
+   "captions_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-ultracalming-mist-177ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-ultracalming-mist-177ml-short.en.srt",
+   "captions_sha256": "6a58aeaf3d95c77022930dc05cde0fe7b22ebcfaf64a6ff126f91d9d7e1ce66d",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-110545-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-110545-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-110545-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-110545-03.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_bella (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.14,
+    "true_peak": -1.47,
+    "packshot_match": 0.976,
+    "srt_cues": 9,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 53,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.durban",
+   "handle": "@SkincareDurbanWestville",
+   "slot_sast": "2026-12-02 10:00",
+   "format": "video",
+   "slug": "westville-the-expert-lift-set-3-full-size",
+   "sku": "301349INT",
+   "variant": "Default Title",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "the expert lift set (3 full-size)",
+    "listing_url": "https://dermalogica.co.za/products/expert-lift?variant=67649851294010",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-301349INT-00.jpg",
+    "packshot_sha256": "a0ff41d2a7c5d6069b961c78003e7d52e2931380fbbdf5b8d0c79acd094549a9",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/1A_StylizedRenderwithPacks.jpg?v=1792570211"
+   },
+   "title": "Dermalogica The Expert Lift Set (3 Full-Size) Explained: Firm + Lift Trio",
+   "description": "Dermalogica the expert lift set (3 full-size): firm + lift trio, from the Westville body care desk.\n\nWe earn a commission if you buy through our link at https://skincare.durban/.\n\n• Firm + lift trio\n• What's inside: Phyto Nature E² (100ml); Phyto Nature Oxygen Cream (50ml); Phyto Nature Lifting Eye Cream (15ml)\n• Firms and lifts to reduce the appearance of skin aging\n• Revitalizes with oxygen-optimizing phytoactives for brighter, more radiant skin\n• Plumps and hydrates for ultra-smooth skin\n• Regenerative exosome blend helps diminish the appearance of fine lines + wrinkles\n• How to use: Phyto Nature E²: Apply to clean skin. Allow to absorb, then follow with the rest of your skin care routine. Use twice daily. Phyto Nature Oxygen Cream: After cleansing and toning, apply over face and neck in light, upward strokes. Use twice daily, morning and night.\n\nChapters:\n0:00 Overview\n0:16 Firm + lift trio\n0:27 Revitalizes with oxygen-optimizing phytoactives\n0:37 Directions from the listing\n0:57 Regenerative exosome blend helps diminish\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/expert-lift?variant=67649851294010, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://skincare.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #TheExpertLiftSet3FullSize #BodyCare",
+   "tags": [
+    "the expert lift set (3 full-size)",
+    "dermalogica the expert lift set (3 full-size)",
+    "body care",
+    "westville skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 68.45,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-the-expert-lift-set-3-full-size.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-the-expert-lift-set-3-full-size.mp4",
+   "sha256": "1fc04ebec5289139cb37251993b676d94c59e3945d585512e5b50ce62b795358",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-the-expert-lift-set-3-full-size.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-the-expert-lift-set-3-full-size.jpg",
+   "thumbnail_sha256": "861fa57ed39a340b5739c3536f683e18b7f12539ea87d955262488a31dec2843",
+   "captions_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-the-expert-lift-set-3-full-size.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-the-expert-lift-set-3-full-size.en.srt",
+   "captions_sha256": "60702bb73fe82111d5c4079f5a82f4ab648800aa4a6002669bbe8276ccf99ea6",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-301349INT-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-301349INT-01.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_bella (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.19,
+    "true_peak": -1.49,
+    "packshot_match": 0.956,
+    "srt_cues": 16,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 53,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.durban",
+   "handle": "@SkincareDurbanWestville",
+   "slot_sast": "2026-12-02 12:00",
+   "format": "short",
+   "slug": "westville-hyaluronic-ceramide-mist-150ml-short",
+   "sku": "111452",
+   "variant": "150ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "hyaluronic ceramide mist",
+    "listing_url": "https://dermalogica.co.za/products/hyaluronic-ceramide-mist-150ml-111452?variant=46589414637882",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111452-00.png",
+    "packshot_sha256": "f893279c3768a15b0d0ec4ddc9e6ef17913a1740e03ab3561d909e624c0f1ef2",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Medium_2c02cce2-3a5e-4086-8b5b-c4cd608e8b05.png?v=1698671487"
+   },
+   "title": "Dermalogica Hyaluronic Ceramide Mist 150 mL, Explained Fast: Hydrates and Locks in Moisture #shorts",
+   "description": "Dermalogica hyaluronic ceramide mist: hydrates and locks in moisture, from the Westville body care desk.\n\nWe earn a commission if you buy through our link at https://skincare.durban/.\n\n• Hydrates and locks in moisture\n• Smooths the appearance of fine lines and wrinkles\n• Hydrates to help skin bounce back\n• Strengthens skin's barrier\n• How to use: After cleansing, spray directly onto face and neck, avoiding the eyes. Also ideal as a refreshing spritz throughout the day.\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/hyaluronic-ceramide-mist-150ml-111452?variant=46589414637882, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://skincare.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #HyaluronicCeramideMist #BodyCare #shorts",
+   "tags": [
+    "hyaluronic ceramide mist",
+    "dermalogica hyaluronic ceramide mist",
+    "body care",
+    "westville skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 40.33,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-hyaluronic-ceramide-mist-150ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-hyaluronic-ceramide-mist-150ml-short.mp4",
+   "sha256": "add70a1c26d1ac2d6aed92301aa72d9c1b57b90c412825c2739c39a35d1356c2",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-hyaluronic-ceramide-mist-150ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-hyaluronic-ceramide-mist-150ml-short.jpg",
+   "thumbnail_sha256": "c458f69b85ae9a6856598016ed0af3797489d48bb541af57f88e987026e7d6f2",
+   "captions_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-hyaluronic-ceramide-mist-150ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-hyaluronic-ceramide-mist-150ml-short.en.srt",
+   "captions_sha256": "ceb6c8ffaaa2e8cb467d11e961afecca7f66bc18a3571922cb1415fa4ce103e0",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111452-00.png",
+    "skincare-daily/2026-12-02/images/d1202-111452-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111452-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111452-03.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_bella (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.11,
+    "true_peak": -1.46,
+    "packshot_match": 0.932,
+    "srt_cues": 10,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 45,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.durban",
+   "handle": "@SkincareDurbanWestville",
+   "slot_sast": "2026-12-02 18:00",
+   "format": "video",
+   "slug": "westville-daily-brightness-boosters-kit",
+   "sku": "111450INT",
+   "variant": "Skin Kits",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "daily brightness boosters kit",
+    "listing_url": "https://dermalogica.co.za/products/daily-brightness-boosters-kit-111450int?variant=46588824224058",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111450INT-00.jpg",
+    "packshot_sha256": "191e60a21b4c13db1ef0e54ae36f0044747826e33ebb69c85320109bfaeb4845",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/daily-brightness-boosters-pdp.jpg?v=1721216149"
+   },
+   "title": "Dermalogica Daily Brightness Boosters Kit: Benefits, Directions and Who It Suits",
+   "description": "Dermalogica daily brightness boosters kit: brightens, conditions, hydrates, from the Westville body care desk.\n\nWe earn a commission if you buy through our link at https://skincare.durban/.\n\n• Brightens, conditions, hydrates\n• What's inside: Daily Glycolic Cleanser (30ml); BioLumin-C Serum (9ml); BioLumin-C Gel Moisturizer (15ml)\n• Gives skin a radiance boost\n• Brightens the appearance of skin immediately and over time\n• Cleanses and removes buildup\n• Brightens and evens skin tone\n• How to use: Massage Daily Glycolic Cleanser onto dampened face and neck. Rinse with warm water. Dispense a full dropper of Biolumin-C Serum and smooth over cleansed face and neck. Follow with BioLumin-C Gel Moisturizer and apply over face and neck in light, upward strokes.\n\nChapters:\n0:00 Overview\n0:16 Brightens, conditions, hydrates\n0:27 Firms and helps reduce the appearance of fine…\n0:43 Directions from the listing\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/daily-brightness-boosters-kit-111450int?variant=46588824224058, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://skincare.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #DailyBrightnessBoostersKit #BodyCare",
+   "tags": [
+    "daily brightness boosters kit",
+    "dermalogica daily brightness boosters kit",
+    "body care",
+    "westville skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 68.12,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-daily-brightness-boosters-kit.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-daily-brightness-boosters-kit.mp4",
+   "sha256": "3d50fb442715ab5e3e42ede5e6d4cc756bfbc82954e8aa28a1527b88c0c0c79d",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-daily-brightness-boosters-kit.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-daily-brightness-boosters-kit.jpg",
+   "thumbnail_sha256": "0db7c851b734a1899d4ee25d6f6810ea9f3699a4842ced4958d6a7a023478b68",
+   "captions_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-daily-brightness-boosters-kit.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-daily-brightness-boosters-kit.en.srt",
+   "captions_sha256": "c77e90ebd25e8edd2f12b21d4e3172719e42dcac5432ff5719c37c1afc2a5132",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111450INT-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111450INT-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111450INT-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111450INT-03.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111450INT-04.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111450INT-05.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_bella (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.12,
+    "true_peak": -1.46,
+    "packshot_match": 0.949,
+    "srt_cues": 17,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 48,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.joburg",
+   "handle": "@SkincareJoburgRosebank",
+   "slot_sast": "2026-12-02 08:00",
+   "format": "short",
+   "slug": "rosebank-powerbright-overnight-cream-50ml-short",
+   "sku": "111012-01",
+   "variant": "50ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "powerbright overnight cream",
+    "listing_url": "https://dermalogica.co.za/products/powerbright-overnight-cream-50ml-111012-01?variant=46591325700410",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111012-01-00.png",
+    "packshot_sha256": "7e13c58bd7d619c7afe7c36ef2b73db035769e931404bf29ec273ebf292093b9",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Smaller_552f51f6-e5a9-4eb2-a49c-ea3b4a9cd7d8.png?v=1698675201"
+   },
+   "title": "What Dermalogica PowerBright Overnight Cream 50 mL Does: Nourishes and Fades Dark Spots #shorts",
+   "description": "Dermalogica powerbright overnight cream: nourishes and fades dark spots, from the Rosebank moisturizer and texture desk.\n\nWe earn a commission if you buy through our link at https://skincare.joburg/.\n\n• Nourishes and fades dark spots\n• Smoothes and evens skin texture\n• Restores skin’s luminosity\n• Fades the appearance of dark spots\n• How to use: Smooth over face and neck as the last step of your nighttime regimen. For best results, use PowerBright Dark Spot Serum each morning.\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/powerbright-overnight-cream-50ml-111012-01?variant=46591325700410, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://skincare.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #PowerBrightOvernightCream #MoisturizerDesk #shorts",
+   "tags": [
+    "powerbright overnight cream",
+    "dermalogica powerbright overnight cream",
+    "moisturizer and texture",
+    "rosebank skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 26.12,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-powerbright-overnight-cream-50ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-powerbright-overnight-cream-50ml-short.mp4",
+   "sha256": "f0cf0e6bc7b7c537268160d44860706304ba11707e690eee81d147fe7e847967",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-powerbright-overnight-cream-50ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-powerbright-overnight-cream-50ml-short.jpg",
+   "thumbnail_sha256": "7858931fe0c7f89a29f8fe19e26186af55d4d29476f52ab5911f50f844b5ddff",
+   "captions_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-powerbright-overnight-cream-50ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-powerbright-overnight-cream-50ml-short.en.srt",
+   "captions_sha256": "28586e8b86388300bfafa02a675b138719f77662f7daea36d77611fbb5c9999e",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111012-01-00.png",
+    "skincare-daily/2026-12-02/images/d1202-111012-01-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111012-01-04.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_heart (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.2,
+    "true_peak": -1.46,
+    "packshot_match": 0.98,
+    "srt_cues": 7,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 49,
+   "status": "ready"
+  }
+ ]
+}
