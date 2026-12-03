@@ -10,88 +10,425 @@
  "scene": "living_room",
  "desk": false,
  "music": "dramatic",
- "intro": ["day one", "you are snowed in", "with your roommate"],
+ "intro": [
+  "day one",
+  "you are snowed in",
+  "with your roommate"
+ ],
  "youtube_title": "We got snowed in. Day one, my roommate made rules. Day four, I found out why ❄️",
  "description": "Kendra and Ollie are snowed in, and Kendra is running it like a survival show: rules, rations and a tunnel to the mailbox. The fridge is counting. Then on day four Ollie looks out the window.\n\n#cartoon #animation #funny #roommates #shorts",
- "tags": ["cartoon", "animation", "funny", "comedy", "cartoons", "roommates", "snow day", "snowed in", "winter", "apartment"],
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "roommates",
+  "snow day",
+  "snowed in",
+  "winter",
+  "apartment"
+ ],
  "tiktok_caption": "day one: snowed in with my roommate. day four: i found out why ❄️ #cartoon #animation #funny #roommates",
  "cast": [
-  {"id": "kendra", "name": "Kendra", "kind": "human", "color": "#8d5524",
-   "hair": {"style": "afro", "color": "#2d3436"},
-   "top": {"color": "#e17055", "pattern": "hoodie"}, "bottom": "#2d3436", "shoes": "#fdcb6e",
-   "accessories": ["beanie:#00b894"], "eye": "round", "brows": "angry", "mouth": "flat",
-   "label_color": "#fab1a0", "voice": {"id": "af_kore", "pitch": 0, "tempo": 1.0}},
-  {"id": "ollie", "name": "Ollie", "kind": "human", "color": "#ffdbac", "scale": 1.04,
-   "hair": {"style": "curly", "color": "#f6b93b"},
-   "top": {"color": "#6c5ce7", "pattern": "stripes", "pattern_color": "#a29bfe"}, "bottom": "#636e72", "shoes": "#b2bec3",
-   "accessories": ["glasses"], "eye": "happy", "brows": "raised", "mouth": "smile",
-   "label_color": "#a29bfe", "voice": {"id": "am_puck", "pitch": 0, "tempo": 1.04}},
-  {"id": "fridge", "name": "The Fridge", "kind": "mascot", "shape": "box", "color": "#dfe6e9",
-   "accessories": ["glasses:#2d3436", "scarf:#0984e3"], "eye": "sleepy", "brows": "neutral", "mouth": "flat",
-   "label_color": "#81ecec", "voice": {"id": "bf_emma", "pitch": -1, "tempo": 0.95}}
+  {
+   "id": "kendra",
+   "name": "Kendra",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "afro",
+    "color": "#2d3436"
+   },
+   "top": {
+    "color": "#e17055",
+    "pattern": "hoodie"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#fdcb6e",
+   "accessories": [
+    "beanie:#00b894"
+   ],
+   "eye": "round",
+   "brows": "angry",
+   "mouth": "flat",
+   "label_color": "#fab1a0",
+   "voice": {
+    "id": "af_kore",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "ollie",
+   "name": "Ollie",
+   "kind": "human",
+   "color": "#ffdbac",
+   "scale": 1.04,
+   "hair": {
+    "style": "curly",
+    "color": "#f6b93b"
+   },
+   "top": {
+    "color": "#6c5ce7",
+    "pattern": "stripes",
+    "pattern_color": "#a29bfe"
+   },
+   "bottom": "#636e72",
+   "shoes": "#b2bec3",
+   "accessories": [
+    "glasses"
+   ],
+   "eye": "happy",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#a29bfe",
+   "voice": {
+    "id": "am_puck",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "fridge",
+   "name": "The Fridge",
+   "kind": "mascot",
+   "shape": "box",
+   "color": "#dfe6e9",
+   "accessories": [
+    "glasses:#2d3436",
+    "scarf:#0984e3"
+   ],
+   "eye": "sleepy",
+   "brows": "neutral",
+   "mouth": "flat",
+   "label_color": "#81ecec",
+   "voice": {
+    "id": "bf_emma",
+    "pitch": -1,
+    "tempo": 0.95
+   }
+  }
  ],
  "lines": [
-  {"spk": "kendra", "text": "Day one. You are snowed in. Two feet of snow. One apartment. One roommate.", "shot": "kendra", "gesture": "talk"},
-  {"spk": "ollie", "text": "Hi. I am the roommate.", "shot": "ollie", "gesture": "wave"},
-  {"spk": "kendra", "text": "We do not know how long this will last. We need rules.", "shot": "kendra", "gesture": "point"},
-  {"spk": "ollie", "text": "Kendra, it is a snow day. The rule is pajamas.", "shot": "ollie", "gesture": "shrug"},
-  {"spk": "fridge", "text": "Good morning. I am the fridge. I would like to report the snacks.", "shot": "fridge", "gesture": "talk"},
-  {"spk": "fridge", "text": "Yesterday there were emergency snacks. It is nine a.m. There are no emergency snacks.", "shot": "fridge", "gesture": "shrug", "after": "sting"},
-  {"spk": "kendra", "text": "Ollie. Those were for the emergency.", "shot": "kendra", "gesture": "hips"},
-  {"spk": "ollie", "text": "I woke up and it was snowing. That felt like an emergency.", "shot": "ollie", "gesture": "shrug"},
-  {"spk": "kendra", "text": "Day one ends. Ollie has eaten the emergency. We have three eggs and a dream.", "shot": "kendra", "gesture": "facepalm"},
-  {"spk": "kendra", "text": "Day two. The rules are on the wall.", "shot": "kendra", "gesture": "point", "pre": 0.6},
-  {"spk": "ollie", "text": "Rule one. No eating after eight. Rule two. No eating before eight.", "shot": "ollie", "gesture": "think"},
-  {"spk": "ollie", "text": "Kendra, when do we eat?", "shot": "ollie", "gesture": "shrug"},
-  {"spk": "kendra", "text": "At eight. Exactly eight. We share one egg.", "shot": "kendra", "gesture": "cross"},
-  {"spk": "fridge", "text": "Two eggs left. I have never been this empty. I feel like a closet.", "shot": "fridge", "gesture": "talk"},
-  {"spk": "kendra", "text": "We need supplies. What do you have to trade?", "shot": "kendra", "gesture": "think"},
-  {"spk": "ollie", "text": "I have Gary.", "shot": "ollie", "gesture": "talk"},
-  {"spk": "kendra", "text": "Gary is a jar of sourdough starter.", "shot": "kendra", "gesture": "facepalm"},
-  {"spk": "ollie", "text": "Gary is alive. Gary is family. Gary is not for trade.", "shot": "ollie", "gesture": "cross"},
-  {"spk": "fridge", "text": "Gary lives on my second shelf. He bubbles at night. We do not talk.", "shot": "fridge", "gesture": "shrug", "after": "rimshot"},
-  {"spk": "kendra", "text": "Day two ends. The phone is at four percent. Ollie is talking to bread.", "shot": "kendra", "gesture": "talk"},
-  {"spk": "kendra", "text": "Day three. The door will not open. The snow is up to the doorknob.", "shot": "kendra", "gesture": "arms_up", "pre": 0.6},
-  {"spk": "ollie", "text": "That is weird. Yesterday it was up to my knee. It did not snow last night.", "shot": "ollie", "gesture": "think"},
-  {"spk": "kendra", "text": "Wind. Very strong, very specific wind.", "shot": "kendra", "gesture": "wave"},
-  {"spk": "kendra", "text": "We dig a tunnel. To the mailbox. We must reach the outside world.", "shot": "kendra", "gesture": "point"},
-  {"spk": "ollie", "text": "There is a magazine in here about boats. I do not own a boat.", "shot": "ollie", "gesture": "shrug"},
-  {"spk": "kendra", "text": "Then we will read about boats. That is survival.", "shot": "kendra", "gesture": "hips"},
-  {"spk": "ollie", "text": "I made a snowman by the tunnel. His name is Dennis. He listens.", "shot": "ollie", "gesture": "talk", "after": "boing"},
-  {"spk": "fridge", "text": "One egg left. Somebody keeps opening me just to look. I know it is Ollie.", "shot": "fridge", "gesture": "point"},
-  {"spk": "ollie", "text": "It is cozy in there. The light comes on. It feels like a welcome.", "shot": "ollie", "gesture": "shrug"},
-  {"spk": "kendra", "text": "Day three ends. We have one egg, a jar named Gary, and a snowman named Dennis.", "shot": "kendra", "gesture": "talk"},
-  {"spk": "kendra", "text": "Day four.", "shot": "kendra", "gesture": "talk", "pre": 0.8},
-  {"spk": "ollie", "text": "Kendra. Mister Delgado from upstairs just left for work.", "shot": "ollie", "gesture": "point"},
-  {"spk": "kendra", "text": "That is impossible. He is snowed in. We are all snowed in.", "shot": "kendra", "gesture": "arms_up"},
-  {"spk": "ollie", "text": "He is in his car. He is drinking a coffee. The street is dry.", "shot": "ollie", "gesture": "point"},
-  {"spk": "fridge", "text": "If I may. The plow came on day one. At ten fifteen. It was very loud.", "shot": "fridge", "gesture": "talk", "after": "record_scratch"},
-  {"spk": "ollie", "text": "Then why is there snow up to our doorknob?", "shot": "ollie", "gesture": "think"},
-  {"spk": "fridge", "text": "Every night at two a.m. somebody takes the shovel and puts the snow back. Against our door.", "shot": "fridge", "gesture": "shrug"},
-  {"spk": "ollie", "text": "Kendra.", "shot": "ollie", "gesture": "cross", "pre": 0.6},
-  {"spk": "kendra", "text": "Very strong. Very specific. Wind.", "shot": "kendra", "gesture": "wave"},
-  {"spk": "ollie", "text": "Kendra, why are you burying us?", "shot": "TWO", "gesture": "arms_up"},
-  {"spk": "kendra", "text": "Because Friday is the office holiday party. And I drew my boss for the gift swap.", "shot": "kendra", "gesture": "facepalm"},
-  {"spk": "ollie", "text": "So buy her a candle.", "shot": "ollie", "gesture": "shrug"},
-  {"spk": "kendra", "text": "She told everyone she hates candles. She said it in the meeting. She looked at me.", "shot": "kendra", "gesture": "point"},
-  {"spk": "kendra", "text": "I already bought her a candle. A big one. It smells like cabin.", "shot": "kendra", "gesture": "talk"},
-  {"spk": "fridge", "text": "It is in my crisper drawer. Under the lettuce. I have been hiding a candle for a week.", "shot": "fridge", "gesture": "talk", "after": "ding"},
-  {"spk": "ollie", "text": "So you snowed us in for four days to skip one party.", "shot": "ollie", "gesture": "hips"},
-  {"spk": "kendra", "text": "I did the math. A blizzard is cheaper than a second gift.", "shot": "kendra", "gesture": "think"},
-  {"spk": "ollie", "text": "I ate twelve granola bars for your lie.", "shot": "ollie", "gesture": "arms_up"},
-  {"spk": "kendra", "text": "You ate them before there was a lie. You ate them because of the weather.", "shot": "kendra", "gesture": "point"},
-  {"spk": "ollie", "text": "Okay. I have an idea. Give her Gary.", "shot": "ollie", "gesture": "talk", "pre": 0.5},
-  {"spk": "kendra", "text": "You said Gary is family.", "shot": "kendra", "gesture": "think"},
-  {"spk": "ollie", "text": "Gary is family. Family helps. Gary would want this.", "shot": "ollie", "gesture": "talk"},
-  {"spk": "fridge", "text": "Gary has bubbled twice. I believe that is a yes.", "shot": "fridge", "gesture": "shrug"},
-  {"spk": "kendra", "text": "A jar of bread for my boss. With a bow on it.", "shot": "kendra", "gesture": "think"},
-  {"spk": "ollie", "text": "Nobody hates bread. Bread is the opposite of a candle.", "shot": "ollie", "gesture": "point"},
-  {"spk": "kendra", "text": "Okay. We go to the store. We dig out.", "shot": "kendra", "gesture": "arms_up", "jump": true},
-  {"spk": "ollie", "text": "Kendra. The snow you put on the door is frozen now. It is solid ice.", "shot": "ollie", "gesture": "facepalm"},
-  {"spk": "kendra", "text": "Day five. You are snowed in. By your roommate. Who is me.", "shot": "kendra", "gesture": "shrug", "pre": 0.6},
-  {"spk": "ollie", "text": "And Dennis is guarding the door. I built him too well.", "shot": "ollie", "gesture": "talk"},
-  {"spk": "fridge", "text": "Day five. One egg. One candle. One pickle I did not know I had.", "shot": "fridge", "gesture": "talk"},
-  {"spk": "ollie", "text": "Kendra. Do we split the pickle?", "shot": "ollie", "gesture": "think"},
-  {"spk": "kendra", "text": "At eight. Exactly eight.", "shot": "W", "gesture": "cross", "after": "applause"}
+  {
+   "spk": "kendra",
+   "text": "Day one. You are snowed in. One apartment. One roommate.",
+   "shot": "kendra",
+   "gesture": "talk"
+  },
+  {
+   "spk": "ollie",
+   "text": "Hi. I am the roommate.",
+   "shot": "ollie",
+   "gesture": "wave"
+  },
+  {
+   "spk": "kendra",
+   "text": "Nobody knows how long this will last. We need rules.",
+   "shot": "kendra",
+   "gesture": "point"
+  },
+  {
+   "spk": "fridge",
+   "text": "Good morning. I am the fridge.",
+   "shot": "fridge",
+   "gesture": "talk"
+  },
+  {
+   "spk": "fridge",
+   "text": "It is nine a.m. The emergency snacks are gone.",
+   "shot": "fridge",
+   "gesture": "shrug",
+   "after": "sting"
+  },
+  {
+   "spk": "kendra",
+   "text": "Ollie. Those were for the emergency.",
+   "shot": "kendra",
+   "gesture": "hips"
+  },
+  {
+   "spk": "ollie",
+   "text": "I woke up and it was snowing. That felt like an emergency.",
+   "shot": "ollie",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "kendra",
+   "text": "Day one ends. We have three eggs and a dream.",
+   "shot": "kendra",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "kendra",
+   "text": "Day two. The rules are on the wall.",
+   "shot": "kendra",
+   "gesture": "point",
+   "pre": 0.6
+  },
+  {
+   "spk": "ollie",
+   "text": "Rule one. No eating after eight. Rule two. No eating before eight.",
+   "shot": "ollie",
+   "gesture": "think"
+  },
+  {
+   "spk": "ollie",
+   "text": "Kendra, when do we eat?",
+   "shot": "ollie",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "kendra",
+   "text": "At eight. Exactly eight. We share one egg.",
+   "shot": "kendra",
+   "gesture": "cross"
+  },
+  {
+   "spk": "kendra",
+   "text": "We need supplies. What can you trade?",
+   "shot": "kendra",
+   "gesture": "think"
+  },
+  {
+   "spk": "ollie",
+   "text": "I have Gary.",
+   "shot": "ollie",
+   "gesture": "talk"
+  },
+  {
+   "spk": "kendra",
+   "text": "Gary is a jar of sourdough starter.",
+   "shot": "kendra",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "ollie",
+   "text": "Gary is family. Gary is not for trade.",
+   "shot": "ollie",
+   "gesture": "cross"
+  },
+  {
+   "spk": "fridge",
+   "text": "Gary lives on my second shelf. He bubbles at night. We do not talk.",
+   "shot": "fridge",
+   "gesture": "shrug",
+   "after": "rimshot"
+  },
+  {
+   "spk": "kendra",
+   "text": "Day two ends. The phone is at four percent. Ollie is talking to bread.",
+   "shot": "kendra",
+   "gesture": "talk"
+  },
+  {
+   "spk": "kendra",
+   "text": "Day three. The snow is up to the doorknob.",
+   "shot": "kendra",
+   "gesture": "arms_up",
+   "pre": 0.6
+  },
+  {
+   "spk": "ollie",
+   "text": "Weird. It did not snow last night.",
+   "shot": "ollie",
+   "gesture": "think"
+  },
+  {
+   "spk": "kendra",
+   "text": "Wind. Very strong, very specific wind.",
+   "shot": "kendra",
+   "gesture": "wave"
+  },
+  {
+   "spk": "kendra",
+   "text": "We dig a tunnel to the mailbox. We must reach the outside world.",
+   "shot": "kendra",
+   "gesture": "point"
+  },
+  {
+   "spk": "ollie",
+   "text": "I made a snowman. His name is Dennis. He listens.",
+   "shot": "ollie",
+   "gesture": "talk",
+   "after": "boing"
+  },
+  {
+   "spk": "fridge",
+   "text": "One egg left. Ollie keeps opening me just to look.",
+   "shot": "fridge",
+   "gesture": "point"
+  },
+  {
+   "spk": "ollie",
+   "text": "It is cozy in there. The light comes on. It feels like a welcome.",
+   "shot": "ollie",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "kendra",
+   "text": "Day four.",
+   "shot": "kendra",
+   "gesture": "talk",
+   "pre": 0.8
+  },
+  {
+   "spk": "ollie",
+   "text": "Kendra. Mister Delgado upstairs just drove to work. The street is dry.",
+   "shot": "ollie",
+   "gesture": "point"
+  },
+  {
+   "spk": "kendra",
+   "text": "Impossible. We are all snowed in.",
+   "shot": "kendra",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "fridge",
+   "text": "If I may. The plow came on day one. At ten fifteen.",
+   "shot": "fridge",
+   "gesture": "talk",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "fridge",
+   "text": "And every night at two a.m. somebody shovels the snow back against our door.",
+   "shot": "fridge",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "ollie",
+   "text": "Kendra.",
+   "shot": "ollie",
+   "gesture": "cross",
+   "pre": 0.6
+  },
+  {
+   "spk": "kendra",
+   "text": "Very strong. Very specific. Wind.",
+   "shot": "kendra",
+   "gesture": "wave"
+  },
+  {
+   "spk": "ollie",
+   "text": "Kendra, why are you burying us?",
+   "shot": "TWO",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "kendra",
+   "text": "Friday is the office party. I drew my boss for the gift swap.",
+   "shot": "kendra",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "ollie",
+   "text": "So buy her a candle.",
+   "shot": "ollie",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "kendra",
+   "text": "She hates candles. She said it in a meeting. Looking at me.",
+   "shot": "kendra",
+   "gesture": "point"
+  },
+  {
+   "spk": "kendra",
+   "text": "And I already bought her a big candle. It smells like cabin.",
+   "shot": "kendra",
+   "gesture": "talk"
+  },
+  {
+   "spk": "fridge",
+   "text": "It is in my crisper drawer. Under the lettuce.",
+   "shot": "fridge",
+   "gesture": "talk",
+   "after": "ding"
+  },
+  {
+   "spk": "ollie",
+   "text": "You snowed us in for four days to skip one party?",
+   "shot": "ollie",
+   "gesture": "hips"
+  },
+  {
+   "spk": "kendra",
+   "text": "A blizzard is cheaper than a second gift.",
+   "shot": "kendra",
+   "gesture": "think"
+  },
+  {
+   "spk": "ollie",
+   "text": "Okay. Give her Gary.",
+   "shot": "ollie",
+   "gesture": "talk",
+   "pre": 0.5
+  },
+  {
+   "spk": "kendra",
+   "text": "You said Gary is family.",
+   "shot": "kendra",
+   "gesture": "think"
+  },
+  {
+   "spk": "ollie",
+   "text": "Family helps. Gary would want this.",
+   "shot": "ollie",
+   "gesture": "talk"
+  },
+  {
+   "spk": "fridge",
+   "text": "Gary has bubbled twice. That is a yes.",
+   "shot": "fridge",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "ollie",
+   "text": "Nobody hates bread. Bread is the opposite of a candle.",
+   "shot": "ollie",
+   "gesture": "point"
+  },
+  {
+   "spk": "kendra",
+   "text": "Okay. We dig out. We go to the store.",
+   "shot": "kendra",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "ollie",
+   "text": "Kendra. Your snow froze. The door is solid ice.",
+   "shot": "ollie",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "kendra",
+   "text": "Day five. You are snowed in. By your roommate. Who is me.",
+   "shot": "kendra",
+   "gesture": "shrug",
+   "pre": 0.6
+  },
+  {
+   "spk": "fridge",
+   "text": "Day five. One egg. One candle. One pickle I did not know I had.",
+   "shot": "fridge",
+   "gesture": "talk"
+  },
+  {
+   "spk": "ollie",
+   "text": "Kendra. Do we split the pickle?",
+   "shot": "ollie",
+   "gesture": "think"
+  },
+  {
+   "spk": "kendra",
+   "text": "At eight. Exactly eight.",
+   "shot": "W",
+   "gesture": "cross",
+   "after": "applause"
+  }
  ]
 }
