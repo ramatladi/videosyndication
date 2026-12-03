@@ -1,0 +1,491 @@
+{
+ "engine": "cast",
+ "id": 173,
+ "slug": "my-coffee-sounds-weird",
+ "title": "My Coffee Sounds Weird",
+ "trend": "Instagram Reels and TikTok 'My coffee sounded weird this morning' (stir the coffee and music plays, pull the spoon out and it stops; original audio, Later Instagram Reels trends updated Nov 27 2026, US) + office break room on a December Thursday",
+ "target_seconds": 180,
+ "length_reason": "The 'my coffee sounded weird' clips are single ten to thirty second stir-and-stop gags, a quick one-clip format, so this stays at the shortest film length, 3:00, which also fits Instagram's 3-minute limit.",
+ "scene": "office",
+ "desk": false,
+ "music": "lofi",
+ "intro": [
+  "my coffee plays music",
+  "when i stir it",
+  "nobody believed me."
+ ],
+ "youtube_title": "My coffee plays music when I stir it. Then the whole office wanted a turn ☕",
+ "description": "Marisol's coffee plays music every time she stirs it. Gary says it's the fridge, the mug has opinions, and the whole office signs up for a turn until somebody finally looks under the next desk.\n\n#cartoon #animation #funny #comedy #office",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny cartoon",
+  "comedy",
+  "cartoons",
+  "office",
+  "coffee",
+  "coworkers",
+  "break room",
+  "office humor"
+ ],
+ "tiktok_caption": "my coffee plays music when i stir it. nobody believed me ☕ #cartoon #animation #funny #comedy #office",
+ "cast": [
+  {
+   "id": "marisol",
+   "name": "Marisol",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "ponytail",
+    "color": "#2b1a10"
+   },
+   "top": {
+    "color": "#8e44ad",
+    "pattern": "plain"
+   },
+   "bottom": "#2c3e50",
+   "shoes": "#1b1b1b",
+   "accessories": [
+    "scarf:#f1c40f"
+   ],
+   "eye": "big",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#a569bd",
+   "voice": {
+    "id": "af_nova",
+    "pitch": 0,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "gary",
+   "name": "Gary",
+   "kind": "human",
+   "color": "#f1c27d",
+   "scale": 1.08,
+   "hair": {
+    "style": "short",
+    "color": "#8b5a2b"
+   },
+   "top": {
+    "color": "#ecf0f1",
+    "pattern": "suit",
+    "pattern_color": "#7f8c8d"
+   },
+   "bottom": "#34495e",
+   "shoes": "#5d4037",
+   "accessories": [
+    "tie:#2980b9",
+    "glasses"
+   ],
+   "eye": "round",
+   "brows": "angry",
+   "mouth": "flat",
+   "label_color": "#3498db",
+   "voice": {
+    "id": "am_adam",
+    "pitch": -1,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "mug",
+   "name": "The Coffee Mug",
+   "kind": "mascot",
+   "shape": "cup",
+   "color": "#e67e22",
+   "sleeve": "#6e4b2a",
+   "lid": "#ffffff",
+   "accessories": [
+    "bow:#c0392b"
+   ],
+   "eye": "sleepy",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#f39c12",
+   "voice": {
+    "id": "bm_daniel",
+    "pitch": 0,
+    "tempo": 0.97
+   }
+  },
+  {
+   "id": "kevin",
+   "name": "Kevin",
+   "kind": "human",
+   "color": "#8d5524",
+   "scale": 0.95,
+   "hair": {
+    "style": "afro",
+    "color": "#1b1b1b"
+   },
+   "top": {
+    "color": "#27ae60",
+    "pattern": "hoodie"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#ffffff",
+   "accessories": [
+    "headphones:#2c3e50"
+   ],
+   "eye": "happy",
+   "brows": "worried",
+   "mouth": "smile",
+   "label_color": "#2ecc71",
+   "voice": {
+    "id": "am_puck",
+    "pitch": 1,
+    "tempo": 1.04
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "marisol",
+   "text": "Gary. Come here. My coffee sounds weird this morning.",
+   "shot": "TWO",
+   "gesture": "wave"
+  },
+  {
+   "spk": "gary",
+   "text": "Coffee does not have a sound, Marisol. It has a temperature.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "marisol",
+   "text": "Watch. I stir. Music. I take the spoon out. Silence.",
+   "shot": "CU",
+   "gesture": "point",
+   "after": "ding"
+  },
+  {
+   "spk": "gary",
+   "text": "That was not music. That was the fridge.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "mug",
+   "text": "Excuse me. I am right here. And that was a waltz.",
+   "shot": "mug",
+   "gesture": "hips"
+  },
+  {
+   "spk": "gary",
+   "text": "The mug talks?",
+   "shot": "gary",
+   "gesture": "think",
+   "pre": 0.8
+  },
+  {
+   "spk": "mug",
+   "text": "I have talked for nine years. Nobody in this office listens.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "marisol",
+   "text": "Okay. Stirring again. Everybody quiet.",
+   "shot": "W",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "mug",
+   "text": "Ooh. A little jazz today. Somebody had a good weekend.",
+   "shot": "CU",
+   "gesture": "talk",
+   "after": "whoosh"
+  },
+  {
+   "spk": "gary",
+   "text": "Fine. Give me the spoon. I will prove it is the fridge.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "marisol",
+   "text": "You have to stir clockwise. With feeling.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "gary",
+   "text": "Clockwise. With feeling. I am a grown man.",
+   "shot": "CU",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "mug",
+   "text": "Nothing. Absolutely nothing. That is the fridge, Gary.",
+   "shot": "mug",
+   "gesture": "shrug",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "gary",
+   "text": "Why does it play for her and not for me?",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "marisol",
+   "text": "Because I say good morning to my coffee.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "gary",
+   "text": "Good morning, coffee.",
+   "shot": "CU",
+   "gesture": "wave",
+   "pre": 0.6
+  },
+  {
+   "spk": "mug",
+   "text": "Too late. I heard about the fridge.",
+   "shot": "mug",
+   "gesture": "cross"
+  },
+  {
+   "spk": "marisol",
+   "text": "Word is getting around. Accounting wants a turn at ten fifteen.",
+   "shot": "W",
+   "gesture": "point"
+  },
+  {
+   "spk": "gary",
+   "text": "There is a sign up sheet on the break room door.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "marisol",
+   "text": "Linda stirred and got a slow song. She cried a little.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "mug",
+   "text": "She has been through a lot. It was the right song.",
+   "shot": "mug",
+   "gesture": "talk"
+  },
+  {
+   "spk": "gary",
+   "text": "The boss stirred and got the elevator music.",
+   "shot": "TWO",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "mug",
+   "text": "He is the elevator music.",
+   "shot": "mug",
+   "gesture": "hips",
+   "after": "rimshot"
+  },
+  {
+   "spk": "marisol",
+   "text": "Somebody asked if it takes requests.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "mug",
+   "text": "I take requests for people who rinse me out.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "gary",
+   "text": "I rinsed you out once.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "mug",
+   "text": "You rinsed me with orange juice, Gary.",
+   "shot": "mug",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "gary",
+   "text": "Okay. Science. I will stir tea in the same mug.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "marisol",
+   "text": "Tea in my mug? Gary. We do not do that here.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "gary",
+   "text": "Stirring tea. Clockwise. With feeling.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "mug",
+   "text": "Bagpipes. That is what tea gets. Bagpipes.",
+   "shot": "mug",
+   "gesture": "arms_up",
+   "after": "boing"
+  },
+  {
+   "spk": "marisol",
+   "text": "That is fair. Tea is a different department.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "gary",
+   "text": "Then I will stir an empty mug. Just air.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "mug",
+   "text": "Air gets a drum roll that never ends.",
+   "shot": "mug",
+   "gesture": "talk"
+  },
+  {
+   "spk": "gary",
+   "text": "It is still going.",
+   "shot": "CU",
+   "gesture": "facepalm",
+   "pre": 0.7
+  },
+  {
+   "spk": "marisol",
+   "text": "Take the spoon out. Take the spoon out!",
+   "shot": "W",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "mug",
+   "text": "Thank you. That was a long drum roll.",
+   "shot": "mug",
+   "gesture": "talk"
+  },
+  {
+   "spk": "gary",
+   "text": "There has to be a speaker. Nothing plays music for free.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "marisol",
+   "text": "Except that guy in the next cubicle who hums all day.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "gary",
+   "text": "Wait. Listen. Kevin. Are you awake over there?",
+   "shot": "TWO",
+   "gesture": "point",
+   "pre": 0.6
+  },
+  {
+   "spk": "kevin",
+   "text": "Hi. Yes. I have a keyboard under my desk.",
+   "shot": "kevin",
+   "gesture": "wave",
+   "after": "sting"
+  },
+  {
+   "spk": "marisol",
+   "text": "Kevin from the help desk? You play the music?",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "kevin",
+   "text": "Every time I hear a spoon clink, I play. Three years now.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "gary",
+   "text": "Three years? Why?",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "kevin",
+   "text": "I wanted someone to notice me. You noticed the coffee first.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "mug",
+   "text": "I took the credit. I am not proud. I am a little proud.",
+   "shot": "mug",
+   "gesture": "hips"
+  },
+  {
+   "spk": "marisol",
+   "text": "So the waltz, the jazz, the bagpipes. All you.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "kevin",
+   "text": "The bagpipes were a personal choice. Tea in that mug is wrong.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "marisol",
+   "text": "Kevin, you are the best part of my morning.",
+   "shot": "TWO",
+   "gesture": "wave"
+  },
+  {
+   "spk": "kevin",
+   "text": "That is the nicest thing anyone has said to me in this building.",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "after": "applause",
+   "jump": true
+  },
+  {
+   "spk": "gary",
+   "text": "Okay, Kevin. Play one for me. I am stirring.",
+   "shot": "TWO",
+   "gesture": "think"
+  },
+  {
+   "spk": "kevin",
+   "text": "You never said good morning.",
+   "shot": "kevin",
+   "gesture": "cross",
+   "pre": 0.6
+  },
+  {
+   "spk": "gary",
+   "text": "Good morning, Kevin.",
+   "shot": "CU",
+   "gesture": "wave"
+  },
+  {
+   "spk": "kevin",
+   "text": "Too late. I heard about the fridge.",
+   "shot": "kevin",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "mug",
+   "text": "Fridge. Hum it, Kevin. One note. That is all he gets.",
+   "shot": "mug",
+   "gesture": "talk",
+   "after": "ding"
+  }
+ ]
+}
