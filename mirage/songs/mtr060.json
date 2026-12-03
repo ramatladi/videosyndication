@@ -5,7 +5,7 @@
  "style": "melodic",
  "theme": "falling in love",
  "vocals": true,
- "status": "pending",
+ "status": "dropped",
  "source": {
   "generator": "creative-claw",
   "model": "music/mureka-v9.5",
@@ -53,5 +53,11 @@
     "id": "Z0GSEVA9eNo"
    }
   ]
+ },
+ "bpm": 125,
+ "key": "A",
+ "dropped": {
+  "on": "2026-12-03",
+  "reason": "QC click check failed on both takes (take 1: click at 33.3 s; take 2: click at 156.6 s)"
  }
 }
