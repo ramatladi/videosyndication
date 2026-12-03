@@ -4291,8 +4291,7 @@
    "source": "unsplash",
    "page": "https://unsplash.com/photos/woman-in-neon-bikini-on-beach-3vycQprvUgg",
    "id": "3vycQprvUgg",
-   "download_pinged": false,
-   "download_location": "https://api.unsplash.com/photos/3vycQprvUgg/download?ixid=M3wxMTMzODIyfDB8MXxzZWFyY2h8NTZ8fHN3aW13ZWFyJTIwbW9kZWwlMjBiZWFjaHxlbnwxfDF8fHwxNzk2MzIzNTgzfDA"
+   "download_pinged": true
   },
   "bgPNXjDqfSE": {
    "image": "photo-1795082672952-5e92d6015a27",
@@ -4351,8 +4350,7 @@
    "source": "unsplash",
    "page": "https://unsplash.com/photos/a-woman-in-a-bikini-splashes-water-in-the-ocean-ZX76_yX73Aw",
    "id": "ZX76_yX73Aw",
-   "download_pinged": false,
-   "download_location": "https://api.unsplash.com/photos/ZX76_yX73Aw/download?ixid=M3wxMTMzODIyfDB8MXxzZWFyY2h8NDV8fHN3aW13ZWFyJTIwbW9kZWwlMjBiZWFjaHxlbnwxfDF8fHwxNzk2MzIzNTgzfDA"
+   "download_pinged": true
   },
   "6jeCbU5XQ8g": {
    "image": "photo-1795073641020-608c17bbfc69",
@@ -4401,8 +4399,7 @@
    "source": "unsplash",
    "page": "https://unsplash.com/photos/woman-in-red-swimsuit-and-cowboy-hat-uZ4LQWtDdqk",
    "id": "uZ4LQWtDdqk",
-   "download_pinged": false,
-   "download_location": "https://api.unsplash.com/photos/uZ4LQWtDdqk/download?ixid=M3wxMTMzODIyfDB8MXxzZWFyY2h8OHx8b25lJTIwcGllY2UlMjBzd2ltc3VpdHxlbnwxfDF8fHwxNzk2MzIzNTc4fDA"
+   "download_pinged": true
   },
   "SPnsphKSJgY": {
    "image": "photo-1783916809678-0c00444aa66d",
@@ -4461,8 +4458,7 @@
    "source": "unsplash",
    "page": "https://unsplash.com/photos/smiling-woman-in-black-bikini-and-white-shirt-on-beach-dfDoQKcleCw",
    "id": "dfDoQKcleCw",
-   "download_pinged": false,
-   "download_location": "https://api.unsplash.com/photos/dfDoQKcleCw/download?ixid=M3wxMTMzODIyfDB8MXxzZWFyY2h8OTV8fGJpa2luaSUyMGJlYWNoJTIwd29tYW58ZW58MXwxfHx8MTc5NjMyMzU4M3ww"
+   "download_pinged": true
   },
   "mAa4pzzLYQ0": {
    "image": "photo-1779323539370-aafa99523e2d",
@@ -4641,8 +4637,7 @@
    "source": "unsplash",
    "page": "https://unsplash.com/photos/woman-in-black-bikini-standing-near-ocean-pYpQzn3vZ9Q",
    "id": "pYpQzn3vZ9Q",
-   "download_pinged": false,
-   "download_location": "https://api.unsplash.com/photos/pYpQzn3vZ9Q/download?ixid=M3wxMTMzODIyfDB8MXxzZWFyY2h8MXx8YmlraW5pJTIwd29tYW4lMjBvY2VhbnxlbnwxfDF8fHwxNzk2MzIzOTk5fDA"
+   "download_pinged": true
   },
   "ImoSs8AQpcI": {
    "image": "photo-1650951650965-9d0ecbc852f9",
@@ -6208,6 +6203,34 @@
     "17:00"
    ],
    "note": "Full day. Photos: 34 Unsplash via API (10 searches), 0 Pixabay. 100 candidates reviewed on contact sheets; 38 accepted (34 used, 3 to reserve), rest added to rejected (rear-focused, reclining/suggestive poses, close-ups, a child, logos, low-interest). One accepted photo (-OOHlHfoOuQ) was pulled after the render check showed a brand logo on the bikini; video rebuilt. Unsplash download pings sent for 5 of 34 photos (the 15-request cap; pings count toward the hourly limit); the other 29 are marked download_pinged false with their download_location so a later run can send them. New track synced: mtr059 Say Goodnight Slower. Media branch: removed 1 Dec files (posted)."
+  },
+  {
+   "date": "2026-12-04",
+   "files": [
+    "blo-20261204-short1.mp4",
+    "blo-20261204-short2.mp4",
+    "blo-20261204-short3.mp4",
+    "blo-20261204-short4.mp4",
+    "blo-20261204-short5.mp4",
+    "blo-20261204-video1.mp4"
+   ],
+   "metricool_ids": [
+    453053938,
+    453054701,
+    453054739,
+    453054791,
+    453054821,
+    453054877
+   ],
+   "times": [
+    "10:00",
+    "12:00",
+    "14:00",
+    "16:00",
+    "19:00",
+    "17:00"
+   ],
+   "note": "Full day. Photos: 34 Unsplash via API (10 searches), 0 Pixabay. 147 candidates reviewed on contact sheets. 7 photos from one shoot (Max Bvp) were pulled after the render check showed a surf-brand logo on the bikini; Short 1 and Short 3 were rebuilt with photos from 2 extra searches and the reserve. Unsplash download pings sent for the 5 Short lead photos (15-request cap); the rest keep download_pinged false with their download_location. New track synced: mtr061 Second Cup Of You. Media branch: removed 2 Dec files (posted)."
   }
  ],
  "reserve": [
