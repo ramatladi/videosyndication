@@ -10,25 +10,30 @@
  "scene": "living_room",
  "desk": false,
  "music": "upbeat",
- "intro": ["mom wants a tour", "of my first apartment", "wait, let me wipe the lens"],
+ "intro": [
+  "mom wants a tour",
+  "of my first apartment",
+  "wait, let me wipe the lens"
+ ],
  "youtube_title": "Mom wanted a video tour of my first apartment. Wait, let me wipe the lens 🧽",
  "description": "Owen gives Mom a video tour of his first apartment. Everything looks a little blurry, so he keeps wiping the lens. That does not help him. Then Mom wipes hers.\n\n#cartoon #animation #funny #mom #shorts",
- "tags": ["cartoon", "animation", "funny", "comedy", "cartoons", "mom", "first apartment", "video call", "son", "christmas"],
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "mom",
+  "first apartment",
+  "video call",
+  "son",
+  "christmas"
+ ],
  "tiktok_caption": "mom wanted a tour of my first apartment. wait, let me wipe the lens 🧽 #cartoon #animation #funny #mom",
  "cast": [
-  {"id": "owen", "name": "Owen", "kind": "human", "color": "#e0ac69", "scale": 1.02,
-   "hair": {"style": "curly", "color": "#3b2412"},
-   "top": {"color": "#c0392b", "pattern": "hoodie"}, "bottom": "#34495e", "shoes": "#ecf0f1",
-   "accessories": ["beanie:#2c3e50"], "eye": "big", "brows": "worried", "mouth": "smile",
-   "label_color": "#ff7675", "voice": {"id": "am_liam", "pitch": 0, "tempo": 1.05}},
-  {"id": "deb", "name": "Mom Deb", "kind": "human", "color": "#f1c27d", "scale": 0.96,
-   "hair": {"style": "bun", "color": "#b5651d"},
-   "top": {"color": "#6c5ce7", "pattern": "plain"}, "bottom": "#2d3436", "shoes": "#636e72",
-   "accessories": ["glasses:#2d3436", "scarf:#e17055"], "eye": "round", "brows": "raised", "mouth": "smile",
-   "label_color": "#a29bfe", "voice": {"id": "af_jessica", "pitch": 0, "tempo": 1.0}},
-  {"id": "phone", "name": "The Phone", "kind": "mascot", "shape": "phone", "color": "#2d3436", "case": "#00b894",
-   "accessories": ["glasses:#dfe6e9"], "eye": "sleepy", "brows": "neutral", "mouth": "flat",
-   "label_color": "#55efc4", "voice": {"id": "bm_lewis", "pitch": -1, "tempo": 0.95}}
+  {"id": "owen", "name": "Owen", "kind": "human", "color": "#e0ac69", "scale": 1.02, "hair": {"style": "curly", "color": "#3b2412"}, "top": {"color": "#c0392b", "pattern": "hoodie"}, "bottom": "#34495e", "shoes": "#ecf0f1", "accessories": ["beanie:#2c3e50"], "eye": "big", "brows": "worried", "mouth": "smile", "label_color": "#ff7675", "voice": {"id": "am_liam", "pitch": 0, "tempo": 1.05}},
+  {"id": "deb", "name": "Mom Deb", "kind": "human", "color": "#f1c27d", "scale": 0.96, "hair": {"style": "bun", "color": "#b5651d"}, "top": {"color": "#6c5ce7", "pattern": "plain"}, "bottom": "#2d3436", "shoes": "#636e72", "accessories": ["glasses:#2d3436", "scarf:#e17055"], "eye": "round", "brows": "raised", "mouth": "smile", "label_color": "#a29bfe", "voice": {"id": "af_jessica", "pitch": 0, "tempo": 1.0}},
+  {"id": "phone", "name": "The Phone", "kind": "mascot", "shape": "phone", "color": "#2d3436", "case": "#00b894", "accessories": ["glasses:#dfe6e9"], "eye": "sleepy", "brows": "neutral", "mouth": "flat", "label_color": "#55efc4", "voice": {"id": "bm_lewis", "pitch": -1, "tempo": 0.95}}
  ],
  "lines": [
   {"spk": "deb", "text": "Okay, sweetheart. Give me the tour. Your very first apartment.", "shot": "deb", "gesture": "wave"},
@@ -44,7 +49,7 @@
   {"spk": "deb", "text": "Show me the kitchen. Did you use the pans I gave you?", "shot": "deb", "gesture": "talk"},
   {"spk": "owen", "text": "Every day, Mom. Here is the kitchen.", "shot": "owen", "gesture": "arms_up"},
   {"spk": "deb", "text": "Blurry again. Why is it always blurry?", "shot": "deb", "gesture": "shrug"},
-  {"spk": "owen", "text": "Wait. Let me wipe the lens.", "shot": "owen", "after": "whoosh"},
+  {"spk": "owen", "text": "Wait. Let me wipe the lens.", "shot": "owen"},
   {"spk": "phone", "text": "Sweatshirt again. Now I smell like chili and regret.", "shot": "phone", "gesture": "facepalm"},
   {"spk": "deb", "text": "Owen. Why are there socks in the frying pan?", "shot": "deb", "gesture": "point", "jump": true},
   {"spk": "owen", "text": "That is where they dry fastest. Near the stove.", "shot": "owen", "gesture": "shrug"},
@@ -58,7 +63,7 @@
   {"spk": "deb", "text": "Fine. Show me the living room. Where do you sit?", "shot": "deb", "gesture": "talk"},
   {"spk": "owen", "text": "On the couch. A real couch. I am an adult.", "shot": "owen", "gesture": "arms_up", "jump": true},
   {"spk": "deb", "text": "It is blurry, Owen.", "shot": "deb", "pre": 0.5},
-  {"spk": "owen", "text": "Wait. Let me wipe the lens.", "shot": "owen", "after": "whoosh"},
+  {"spk": "owen", "text": "Wait. Let me wipe the lens.", "shot": "owen"},
   {"spk": "phone", "text": "Please. Not the sweatshirt. He has a towel. He has one towel.", "shot": "phone", "gesture": "shrug"},
   {"spk": "deb", "text": "That is a lawn chair next to a beanbag.", "shot": "deb", "gesture": "point"},
   {"spk": "owen", "text": "Together they are a couch. It is called a sectional.", "shot": "owen", "gesture": "think"},
@@ -93,6 +98,6 @@
   {"spk": "deb", "text": "Why one minute?", "shot": "deb", "gesture": "think"},
   {"spk": "owen", "text": "Wait. Let me wipe the apartment.", "shot": "owen", "gesture": "talk"},
   {"spk": "deb", "text": "Owen. I can hear the pizza boxes moving.", "shot": "deb", "gesture": "facepalm"},
-  {"spk": "phone", "text": "Not the bottom ones. Nobody touch the bottom ones.", "shot": "W", "gesture": "shrug", "after": "boing"}
+  {"spk": "phone", "text": "Not the bottom ones. Nobody touch the bottom ones.", "shot": "W", "gesture": "shrug"}
  ]
 }
