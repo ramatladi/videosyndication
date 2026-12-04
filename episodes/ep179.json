@@ -1,0 +1,533 @@
+{
+ "engine": "cast",
+ "id": 179,
+ "slug": "except-june",
+ "title": "Except June",
+ "trend": "TikTok 'In this town everybody goes out partying except me' deadpan-story format ('In this town, everybody does X. Except me.' over an eerie sound; Virlo TikTok trends Dec 4 2026: 1,517 videos from 1,379 creators, top example 6.4M views; SocialPilot TikTok trends Dec 1-10 2026: the eerie 'Numbers' sound behind the 'In This Town' stories is Rising at 435K videos, US) + December Friday nights out",
+ "target_seconds": 180,
+ "length_reason": "The 'In this town' deadpan stories are single clips of about twenty to sixty seconds, a quick one-clip format, so this stays at the shortest film length, 3:00, which also fits Instagram's 3-minute limit.",
+ "scene": "living_room",
+ "desk": false,
+ "music": "dramatic",
+ "intro": [
+  "in this apartment,",
+  "everybody goes out friday night.",
+  "except june."
+ ],
+ "youtube_title": "Every Friday my roommates go out. Except June. So the new guy stayed home too 🛋️",
+ "description": "Every Friday night the whole apartment goes out. Except June, and her locked cabinet. This week the new roommate, Theo, stays home to find out why.\n\n#cartoon #animation #funny #comedy #roommates",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny cartoon",
+  "comedy",
+  "cartoons",
+  "roommates",
+  "apartment",
+  "friday night",
+  "new roommate",
+  "staying in"
+ ],
+ "tiktok_caption": "every friday my roommates go out. except june. so the new guy stayed home too 🛋️ #cartoon #animation #funny #comedy #roommates",
+ "cast": [
+  {
+   "id": "june",
+   "name": "June",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "bun",
+    "color": "#7f8c8d"
+   },
+   "top": {
+    "color": "#8e44ad",
+    "pattern": "suit",
+    "pattern_color": "#f5f6fa"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#6d4c41",
+   "accessories": [
+    "glasses:#2d3436",
+    "scarf:#16a085"
+   ],
+   "eye": "sleepy",
+   "brows": "neutral",
+   "mouth": "flat",
+   "label_color": "#a29bfe",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": -1,
+    "tempo": 0.97
+   }
+  },
+  {
+   "id": "theo",
+   "name": "Theo",
+   "kind": "human",
+   "color": "#c68642",
+   "scale": 0.95,
+   "hair": {
+    "style": "spiky",
+    "color": "#2c1a0e"
+   },
+   "top": {
+    "color": "#74b9ff",
+    "pattern": "plain"
+   },
+   "bottom": "#636e72",
+   "shoes": "#2d3436",
+   "accessories": [
+    "tie:#d63031"
+   ],
+   "eye": "big",
+   "brows": "raised",
+   "mouth": "smile",
+   "blush": true,
+   "label_color": "#74b9ff",
+   "voice": {
+    "id": "am_puck",
+    "pitch": 1,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "nadia",
+   "name": "Nadia",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "curly",
+    "color": "#1b1b1b"
+   },
+   "top": {
+    "color": "#fdcb6e",
+    "pattern": "dots",
+    "pattern_color": "#e17055"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#d63031",
+   "accessories": [
+    "headphones:#e17055"
+   ],
+   "eye": "happy",
+   "brows": "worried",
+   "mouth": "smile",
+   "label_color": "#fdcb6e",
+   "voice": {
+    "id": "af_kore",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "fridge",
+   "name": "The Mini Fridge",
+   "kind": "mascot",
+   "shape": "box",
+   "color": "#dfe6e9",
+   "accessories": [
+    "mustache:#636e72",
+    "tophat:#2d3436"
+   ],
+   "eye": "sleepy",
+   "brows": "worried",
+   "mouth": "flat",
+   "label_color": "#b2bec3",
+   "voice": {
+    "id": "bm_george",
+    "pitch": -1,
+    "tempo": 0.94
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "fridge",
+   "text": "In this apartment, everybody goes out on Friday night.",
+   "shot": "CU",
+   "pre": 0.3
+  },
+  {
+   "spk": "fridge",
+   "text": "Except June.",
+   "shot": "W",
+   "post": 0.9,
+   "after": "sting"
+  },
+  {
+   "spk": "theo",
+   "text": "Hi. I am Theo. I just moved in. June, are you coming out tonight?",
+   "shot": "TWO",
+   "gesture": "wave"
+  },
+  {
+   "spk": "june",
+   "text": "No.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "theo",
+   "text": "Everybody is going. It is Sal's. They have karaoke.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "june",
+   "text": "I have a sandwich.",
+   "shot": "CU"
+  },
+  {
+   "spk": "theo",
+   "text": "Why is your cabinet locked?",
+   "shot": "TWO",
+   "gesture": "think"
+  },
+  {
+   "spk": "june",
+   "text": "Because I have a sandwich.",
+   "shot": "CU",
+   "gesture": "hips",
+   "after": "boing"
+  },
+  {
+   "spk": "fridge",
+   "text": "I am the mini fridge. June has lived here for eleven years.",
+   "shot": "CU"
+  },
+  {
+   "spk": "fridge",
+   "text": "She has never once put anything in me. Not even ketchup.",
+   "shot": "CU"
+  },
+  {
+   "spk": "fridge",
+   "text": "I have feelings. I keep them next to the ice tray.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "nadia",
+   "text": "Theo. Come on. Do not bother June on a Friday.",
+   "shot": "TWO",
+   "gesture": "wave"
+  },
+  {
+   "spk": "theo",
+   "text": "Nadia, what does she do in here alone?",
+   "shot": "TWO",
+   "gesture": "think"
+  },
+  {
+   "spk": "nadia",
+   "text": "Nobody knows. Nobody asks. That is the deal.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "nadia",
+   "text": "Eight o'clock. Coats on. Let's go, people.",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "jump": true,
+   "after": "whoosh"
+  },
+  {
+   "spk": "fridge",
+   "text": "At eight, the apartment empties like a fire drill with glitter.",
+   "shot": "W"
+  },
+  {
+   "spk": "theo",
+   "text": "Actually, I am going to stay. I am a little tired.",
+   "shot": "TWO",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "june",
+   "text": "You are new. You do not know the rules.",
+   "shot": "CU",
+   "gesture": "point",
+   "pre": 0.8
+  },
+  {
+   "spk": "theo",
+   "text": "There are rules?",
+   "shot": "TWO"
+  },
+  {
+   "spk": "june",
+   "text": "Rule one. Nobody stays on Friday.",
+   "shot": "CU"
+  },
+  {
+   "spk": "june",
+   "text": "Rule two. See rule one.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "theo",
+   "text": "I will be very quiet. Like a plant.",
+   "shot": "TWO"
+  },
+  {
+   "spk": "june",
+   "text": "Plants do not chew that loud.",
+   "shot": "CU",
+   "gesture": "cross",
+   "after": "rimshot"
+  },
+  {
+   "spk": "fridge",
+   "text": "Theo was eating crackers. Out of me. Crackers do not go in a fridge, Theo.",
+   "shot": "CU"
+  },
+  {
+   "spk": "theo",
+   "text": "Okay, so what happens now?",
+   "shot": "TWO",
+   "gesture": "think"
+  },
+  {
+   "spk": "june",
+   "text": "Fine. You want to see Friday? Watch.",
+   "shot": "CU"
+  },
+  {
+   "spk": "june",
+   "text": "First, the thermostat. Seventy four degrees.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "theo",
+   "text": "Brenda keeps it at sixty one!",
+   "shot": "TWO",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "june",
+   "text": "Brenda is at Sal's. Brenda is not my problem.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "fridge",
+   "text": "It got so warm, my sodas started sweating.",
+   "shot": "CU"
+  },
+  {
+   "spk": "june",
+   "text": "Then, the good couch. Brenda's couch. It leans back.",
+   "shot": "CU"
+  },
+  {
+   "spk": "theo",
+   "text": "Is that allowed?",
+   "shot": "TWO",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "june",
+   "text": "On Friday, I am Brenda.",
+   "shot": "CU",
+   "gesture": "hips",
+   "jump": true
+  },
+  {
+   "spk": "june",
+   "text": "Then I take off my socks. Then I put my feet on the dryer.",
+   "shot": "CU"
+  },
+  {
+   "spk": "theo",
+   "text": "Why the dryer?",
+   "shot": "TWO"
+  },
+  {
+   "spk": "june",
+   "text": "It is warm. It hums. It is a spa.",
+   "shot": "CU",
+   "gesture": "shrug",
+   "after": "ding"
+  },
+  {
+   "spk": "fridge",
+   "text": "Every Friday night, this apartment is a spa.",
+   "shot": "W"
+  },
+  {
+   "spk": "fridge",
+   "text": "I am the gift shop.",
+   "shot": "CU"
+  },
+  {
+   "spk": "theo",
+   "text": "June. This is the best thing I have ever seen.",
+   "shot": "TWO",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "june",
+   "text": "I know. And I do not share it.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "theo",
+   "text": "So what is in the locked cabinet?",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "june",
+   "text": "A sandwich. And the remote for the big TV in Brenda's room.",
+   "shot": "CU"
+  },
+  {
+   "spk": "theo",
+   "text": "Brenda has a TV?",
+   "shot": "TWO",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "june",
+   "text": "Behind her bookshelf. I put it there in twenty sixteen.",
+   "shot": "CU",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "fridge",
+   "text": "Then, at eight forty, someone came back early.",
+   "shot": "W",
+   "pre": 0.6
+  },
+  {
+   "spk": "nadia",
+   "text": "Oh. June. Theo. Hi.",
+   "shot": "CU",
+   "gesture": "wave"
+  },
+  {
+   "spk": "june",
+   "text": "Nadia. Why are you back?",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "nadia",
+   "text": "I forgot my scarf. And my,",
+   "shot": "CU"
+  },
+  {
+   "spk": "nadia",
+   "text": "Okay. Fine. I did not go to Sal's.",
+   "shot": "CU",
+   "gesture": "facepalm",
+   "pre": 0.8
+  },
+  {
+   "spk": "theo",
+   "text": "What? Where did you go?",
+   "shot": "TWO"
+  },
+  {
+   "spk": "nadia",
+   "text": "The laundry room downstairs. There is a beanbag. It is my Tuesday.",
+   "shot": "CU"
+  },
+  {
+   "spk": "june",
+   "text": "Your Tuesday?",
+   "shot": "CU"
+  },
+  {
+   "spk": "nadia",
+   "text": "Tuesday is my night here alone. Brenda has Wednesday. The cat has Thursday.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "nadia",
+   "text": "Everybody fakes a night out. Everybody gets the apartment alone.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "theo",
+   "text": "So who actually goes to Sal's?",
+   "shot": "TWO",
+   "gesture": "think"
+  },
+  {
+   "spk": "nadia",
+   "text": "Nobody. Sal's closed in twenty nineteen.",
+   "shot": "CU",
+   "after": "sting"
+  },
+  {
+   "spk": "fridge",
+   "text": "I knew. They all stamp their own hands with a marker,",
+   "shot": "CU"
+  },
+  {
+   "spk": "fridge",
+   "text": "so it looks like they went in.",
+   "shot": "CU"
+  },
+  {
+   "spk": "june",
+   "text": "Eleven years. I thought I was the only one.",
+   "shot": "CU",
+   "pre": 0.6
+  },
+  {
+   "spk": "nadia",
+   "text": "June, you have Friday. Everybody wants Friday.",
+   "shot": "CU"
+  },
+  {
+   "spk": "nadia",
+   "text": "Brenda has been on the Friday waiting list since March.",
+   "shot": "CU"
+  },
+  {
+   "spk": "theo",
+   "text": "Wait. Is there a day left for me?",
+   "shot": "TWO",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "june",
+   "text": "Monday.",
+   "shot": "CU",
+   "pre": 0.6
+  },
+  {
+   "spk": "theo",
+   "text": "Nobody wants Monday?",
+   "shot": "TWO",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "nadia",
+   "text": "Nobody. You can have the whole apartment. And Brenda's yogurt.",
+   "shot": "CU"
+  },
+  {
+   "spk": "fridge",
+   "text": "In this apartment, everybody hates Monday.",
+   "shot": "CU",
+   "pre": 0.4
+  },
+  {
+   "spk": "fridge",
+   "text": "Except Theo.",
+   "shot": "W",
+   "after": "applause"
+  }
+ ]
+}
