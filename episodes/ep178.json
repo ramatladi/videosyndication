@@ -9,96 +9,470 @@
  "scene": "living_room",
  "desk": false,
  "music": "upbeat",
- "intro": ["dad's music recap", "top song: two thousand plays", "it's the hold music."],
+ "intro": [
+  "dad's music recap",
+  "top song: two thousand plays",
+  "it's the hold music."
+ ],
  "youtube_title": "Dad's year-end music recap: top song, 2,000 plays. It's the hold music ☎️",
  "description": "Dad's year-end music recap is out, and his top song has two thousand plays. It's the cable company hold music. Then the family checks their own recaps, and the cable company finally calls back.\n\n#cartoon #animation #funny #comedy #family",
- "tags": ["cartoon", "animation", "funny cartoon", "comedy", "cartoons", "family", "dad humor", "hold music", "music recap", "family humor"],
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny cartoon",
+  "comedy",
+  "cartoons",
+  "family",
+  "dad humor",
+  "hold music",
+  "music recap",
+  "family humor"
+ ],
  "tiktok_caption": "dad's music recap: top song, 2,000 plays. it's the hold music ☎️ #cartoon #animation #funny #comedy #family",
  "cast": [
-  {"id": "walt", "name": "Walt", "kind": "human", "color": "#e0ac69", "scale": 1.08,
-   "hair": {"style": "bald", "color": "#6b4a2b"},
-   "top": {"color": "#a04000", "pattern": "plain"}, "bottom": "#5d6d7e", "shoes": "#3e2723",
-   "accessories": ["mustache:#6b4a2b", "glasses"], "eye": "round", "brows": "raised", "mouth": "smile",
-   "label_color": "#e67e22", "voice": {"id": "am_michael", "pitch": -1, "tempo": 1.0}},
-  {"id": "maya", "name": "Maya", "kind": "human", "color": "#8d5524", "scale": 0.92,
-   "hair": {"style": "curly", "color": "#1b1210"},
-   "top": {"color": "#16a085", "pattern": "hoodie"}, "bottom": "#2c3e50", "shoes": "#ecf0f1",
-   "accessories": ["headphones:#ecf0f1"], "eye": "big", "brows": "neutral", "mouth": "smile",
-   "label_color": "#1abc9c", "voice": {"id": "af_jessica", "pitch": 1, "tempo": 1.05}},
-  {"id": "gina", "name": "Gina", "kind": "human", "color": "#f1c27d",
-   "hair": {"style": "long", "color": "#4a2c1a"},
-   "top": {"color": "#7d3c98", "pattern": "stripes", "pattern_color": "#d2b4de"}, "bottom": "#34495e", "shoes": "#1b1b1b",
-   "eye": "sleepy", "brows": "raised", "mouth": "flat", "blush": true,
-   "label_color": "#af7ac5", "voice": {"id": "af_sarah", "pitch": 0, "tempo": 0.97}},
-  {"id": "phone", "name": "Dad's Phone", "kind": "mascot", "shape": "phone", "color": "#2c3e50", "case": "#27ae60", "scale": 0.9,
-   "accessories": ["tie:#c0392b"], "eye": "happy", "brows": "neutral", "mouth": "smile",
-   "label_color": "#2ecc71", "voice": {"id": "bm_george", "pitch": 0, "tempo": 0.98}}
+  {
+   "id": "walt",
+   "name": "Walt",
+   "kind": "human",
+   "color": "#e0ac69",
+   "scale": 1.08,
+   "hair": {
+    "style": "bald",
+    "color": "#6b4a2b"
+   },
+   "top": {
+    "color": "#a04000",
+    "pattern": "plain"
+   },
+   "bottom": "#5d6d7e",
+   "shoes": "#3e2723",
+   "accessories": [
+    "mustache:#6b4a2b",
+    "glasses"
+   ],
+   "eye": "round",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#e67e22",
+   "voice": {
+    "id": "am_michael",
+    "pitch": -1,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "maya",
+   "name": "Maya",
+   "kind": "human",
+   "color": "#8d5524",
+   "scale": 0.92,
+   "hair": {
+    "style": "curly",
+    "color": "#1b1210"
+   },
+   "top": {
+    "color": "#16a085",
+    "pattern": "hoodie"
+   },
+   "bottom": "#2c3e50",
+   "shoes": "#ecf0f1",
+   "accessories": [
+    "headphones:#ecf0f1"
+   ],
+   "eye": "big",
+   "brows": "neutral",
+   "mouth": "smile",
+   "label_color": "#1abc9c",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 1,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "gina",
+   "name": "Gina",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "long",
+    "color": "#4a2c1a"
+   },
+   "top": {
+    "color": "#7d3c98",
+    "pattern": "stripes",
+    "pattern_color": "#d2b4de"
+   },
+   "bottom": "#34495e",
+   "shoes": "#1b1b1b",
+   "eye": "sleepy",
+   "brows": "raised",
+   "mouth": "flat",
+   "blush": true,
+   "label_color": "#af7ac5",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 0.97
+   }
+  },
+  {
+   "id": "phone",
+   "name": "Dad's Phone",
+   "kind": "mascot",
+   "shape": "phone",
+   "color": "#2c3e50",
+   "case": "#27ae60",
+   "scale": 0.9,
+   "accessories": [
+    "tie:#c0392b"
+   ],
+   "eye": "happy",
+   "brows": "neutral",
+   "mouth": "smile",
+   "label_color": "#2ecc71",
+   "voice": {
+    "id": "bm_george",
+    "pitch": 0,
+    "tempo": 0.98
+   }
+  }
  ],
  "lines": [
-  {"spk": "maya", "text": "Dad! Your year-end music recap is out. Everybody is posting theirs.", "shot": "W", "gesture": "wave", "jump": true},
-  {"spk": "walt", "text": "I don't listen to music. I listen to the news and the garage door.", "shot": "CU", "gesture": "cross"},
-  {"spk": "phone", "text": "Good evening, Walter. Here is your year in music.", "shot": "CU"},
-  {"spk": "walt", "text": "Why is my phone British?", "shot": "TWO", "gesture": "point"},
-  {"spk": "maya", "text": "You changed it in March and never changed it back.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "phone", "text": "This year, you listened for four hundred and twelve hours.", "shot": "CU"},
-  {"spk": "walt", "text": "That is not possible. I don't even own headphones.", "shot": "CU", "gesture": "arms_up"},
-  {"spk": "gina", "text": "You own one ear bud. You found it in the couch.", "shot": "CU", "gesture": "hips"},
-  {"spk": "phone", "text": "Your top genre this year. Smooth waiting.", "shot": "CU", "after": "record_scratch"},
-  {"spk": "maya", "text": "Smooth waiting is not a genre.", "shot": "CU"},
-  {"spk": "phone", "text": "It is now. You invented it.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "maya", "text": "Okay, okay. Top song. Mom, drumroll.", "shot": "TWO", "gesture": "point"},
-  {"spk": "gina", "text": "Ba dum dum dum dum dum.", "shot": "CU", "gesture": "talk"},
-  {"spk": "phone", "text": "Your number one song, played two thousand times.", "shot": "CU", "pre": 0.6},
-  {"spk": "phone", "text": "Please stay on the line. Your call is important to us.", "shot": "W"},
-  {"spk": "walt", "text": "That is the cable company.", "shot": "CU", "pre": 0.8},
-  {"spk": "phone", "text": "A cable company classic. Very catchy.", "shot": "CU"},
-  {"spk": "gina", "text": "Two thousand times, Walt?", "shot": "TWO", "gesture": "hips"},
-  {"spk": "walt", "text": "They said my call was important! Every single time!", "shot": "CU", "gesture": "arms_up"},
-  {"spk": "maya", "text": "Dad, it says you are in the top one percent of listeners.", "shot": "CU", "gesture": "point"},
-  {"spk": "walt", "text": "Of what?", "shot": "CU"},
-  {"spk": "phone", "text": "Of people on hold. In the whole country.", "shot": "CU", "after": "applause"},
-  {"spk": "walt", "text": "Honestly? I will take it.", "shot": "CU", "gesture": "hips", "jump": true},
-  {"spk": "maya", "text": "Next slide. Your listening age.", "shot": "CU"},
-  {"spk": "phone", "text": "Based on your habits, your listening age is ninety four.", "shot": "CU"},
-  {"spk": "walt", "text": "I am fifty one!", "shot": "CU", "gesture": "arms_up"},
-  {"spk": "gina", "text": "You hum along in the elevator, Walt.", "shot": "TWO", "gesture": "shrug"},
-  {"spk": "walt", "text": "Because the elevator has great taste, Gina!", "shot": "CU", "gesture": "point"},
-  {"spk": "phone", "text": "And your top artist of the year is. Representative.", "shot": "CU"},
-  {"spk": "maya", "text": "Like a customer service representative?", "shot": "CU", "gesture": "think"},
-  {"spk": "phone", "text": "You said the word representative out loud eight hundred times.", "shot": "CU"},
-  {"spk": "walt", "text": "Representative. Representative. Agent. Human. Anybody. Please.", "shot": "CU", "gesture": "arms_up", "after": "boing"},
-  {"spk": "phone", "text": "That was also your most replayed moment.", "shot": "CU"},
-  {"spk": "maya", "text": "Okay, mine is way cooler. Show mine. A real song.", "shot": "CU", "gesture": "hips"},
-  {"spk": "phone", "text": "Maya, your top song is also the hold music.", "shot": "CU"},
-  {"spk": "maya", "text": "What? No. I have headphones!", "shot": "CU", "gesture": "arms_up"},
-  {"spk": "phone", "text": "You heard it through the kitchen wall. Every evening. For eleven months.", "shot": "CU"},
-  {"spk": "gina", "text": "Mine too, isn't it.", "shot": "CU", "pre": 0.8},
-  {"spk": "phone", "text": "Gina, it is your top song and your top sleep sound.", "shot": "CU"},
-  {"spk": "gina", "text": "It is very soothing. I am not going to lie.", "shot": "CU", "gesture": "think"},
-  {"spk": "maya", "text": "Our whole family has the same top song and it is the cable company.", "shot": "W", "gesture": "facepalm", "after": "sting"},
-  {"spk": "walt", "text": "That is called togetherness.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "phone", "text": "You also hummed it at your cousin's wedding.", "shot": "CU"},
-  {"spk": "gina", "text": "During the vows.", "shot": "CU", "gesture": "cross"},
-  {"spk": "walt", "text": "The vows were taking a while!", "shot": "CU", "gesture": "arms_up"},
-  {"spk": "phone", "text": "Incoming call. It is the cable company.", "shot": "W", "pre": 0.5, "after": "ding"},
-  {"spk": "all", "text": "Oh no.", "shot": "W"},
-  {"spk": "walt", "text": "They are calling me? Me? After eleven months?", "shot": "CU", "jump": true},
-  {"spk": "gina", "text": "Pick up! Pick up, Walt!", "shot": "CU", "gesture": "wave"},
-  {"spk": "walt", "text": "Hello? Yes, this is Walter. Yes, my internet has been out since January.", "shot": "CU"},
-  {"spk": "walt", "text": "Mostly I just watch the little light blink.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "phone", "text": "The representative says your problem is fixed.", "shot": "CU"},
-  {"spk": "maya", "text": "Dad! It is over! You are free!", "shot": "CU", "jump": true, "gesture": "arms_up"},
-  {"spk": "walt", "text": "Wait. Does that mean no more hold music?", "shot": "CU", "pre": 0.9},
-  {"spk": "phone", "text": "Correct. You will never hear it again.", "shot": "CU"},
-  {"spk": "walt", "text": "Then I have one question.", "shot": "CU", "gesture": "think"},
-  {"spk": "walt", "text": "Can you put me back on hold?", "shot": "CU", "after": "record_scratch"},
-  {"spk": "gina", "text": "Walt.", "shot": "CU", "gesture": "facepalm"},
-  {"spk": "walt", "text": "Just ten minutes. For old times' sake.", "shot": "TWO"},
-  {"spk": "maya", "text": "You are getting emotional over hold music.", "shot": "CU", "gesture": "point"},
-  {"spk": "walt", "text": "It was there for me, Maya. Every single day.", "shot": "CU"},
-  {"spk": "phone", "text": "Final slide. Thank you for being one of our top fans.", "shot": "CU"},
-  {"spk": "phone", "text": "Signed, the cable company.", "shot": "CU", "pre": 0.5},
-  {"spk": "gina", "text": "Wait. This whole recap was from them?", "shot": "W", "gesture": "arms_up"},
-  {"spk": "phone", "text": "Your call is important to us.", "shot": "CU", "pre": 0.6, "after": "rimshot"}
+  {
+   "spk": "maya",
+   "text": "Dad! Your year-end music recap is out. Everybody is posting theirs.",
+   "shot": "W",
+   "gesture": "wave",
+   "jump": true
+  },
+  {
+   "spk": "walt",
+   "text": "I don't listen to music. I listen to the news and the garage door.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "phone",
+   "text": "Good evening, Walter. Here is your year in music.",
+   "shot": "CU"
+  },
+  {
+   "spk": "walt",
+   "text": "Why is my phone British?",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "maya",
+   "text": "You changed it in March and never changed it back.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "phone",
+   "text": "This year, you listened for four hundred and twelve hours.",
+   "shot": "CU"
+  },
+  {
+   "spk": "walt",
+   "text": "That is not possible. I don't even own headphones.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "gina",
+   "text": "You own one ear bud. You found it in the couch.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "phone",
+   "text": "Your top genre this year. Smooth waiting.",
+   "shot": "CU",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "maya",
+   "text": "Smooth waiting is not a genre.",
+   "shot": "CU"
+  },
+  {
+   "spk": "maya",
+   "text": "Okay, okay. Top song. Mom, drumroll.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "gina",
+   "text": "Ba dum dum dum dum dum.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "phone",
+   "text": "Your number one song, played two thousand times.",
+   "shot": "CU",
+   "pre": 0.6
+  },
+  {
+   "spk": "phone",
+   "text": "Please stay on the line. Your call is important to us.",
+   "shot": "W"
+  },
+  {
+   "spk": "walt",
+   "text": "That is the cable company.",
+   "shot": "CU",
+   "pre": 0.6
+  },
+  {
+   "spk": "gina",
+   "text": "Two thousand times, Walt?",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "walt",
+   "text": "They said my call was important! Every single time!",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "maya",
+   "text": "Dad, it says you are in the top one percent of listeners.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "walt",
+   "text": "Of what?",
+   "shot": "CU"
+  },
+  {
+   "spk": "phone",
+   "text": "Of people on hold. In the whole country.",
+   "shot": "CU",
+   "after": "applause"
+  },
+  {
+   "spk": "walt",
+   "text": "Honestly? I will take it.",
+   "shot": "CU",
+   "gesture": "hips",
+   "jump": true
+  },
+  {
+   "spk": "maya",
+   "text": "Next slide. Your listening age.",
+   "shot": "CU"
+  },
+  {
+   "spk": "phone",
+   "text": "Judging by your habits, your listening age is ninety four.",
+   "shot": "CU"
+  },
+  {
+   "spk": "walt",
+   "text": "I am fifty one!",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "gina",
+   "text": "You hum along in the elevator, Walt.",
+   "shot": "TWO",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "walt",
+   "text": "Because the elevator has great taste, Gina!",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "phone",
+   "text": "And your top artist of the year is. Representative.",
+   "shot": "CU"
+  },
+  {
+   "spk": "maya",
+   "text": "Like a customer service representative?",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "phone",
+   "text": "You said the word representative out loud eight hundred times.",
+   "shot": "CU"
+  },
+  {
+   "spk": "walt",
+   "text": "Representative. Representative. Agent. Human. Anybody. Please.",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "after": "boing"
+  },
+  {
+   "spk": "phone",
+   "text": "That was also your most replayed moment.",
+   "shot": "CU"
+  },
+  {
+   "spk": "maya",
+   "text": "Okay, mine is way cooler. Show mine. A real song.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "phone",
+   "text": "Maya, your top song is also the hold music.",
+   "shot": "CU"
+  },
+  {
+   "spk": "maya",
+   "text": "What? No. I have headphones!",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "phone",
+   "text": "You heard it through the kitchen wall. Every evening. For eleven months.",
+   "shot": "CU"
+  },
+  {
+   "spk": "phone",
+   "text": "Gina, it is your top song too. And your top sleep sound.",
+   "shot": "CU"
+  },
+  {
+   "spk": "gina",
+   "text": "It is very soothing. I am not going to lie.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "maya",
+   "text": "Our whole family has the same top song and it is the cable company.",
+   "shot": "W",
+   "gesture": "facepalm",
+   "after": "sting"
+  },
+  {
+   "spk": "phone",
+   "text": "You also hummed it at your cousin's wedding.",
+   "shot": "CU"
+  },
+  {
+   "spk": "gina",
+   "text": "During the vows.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "walt",
+   "text": "The vows were taking a while!",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "phone",
+   "text": "Incoming call. It is the cable company.",
+   "shot": "W",
+   "pre": 0.5,
+   "after": "ding"
+  },
+  {
+   "spk": "all",
+   "text": "Oh no.",
+   "shot": "W"
+  },
+  {
+   "spk": "walt",
+   "text": "They are calling me? Me? After eleven months?",
+   "shot": "CU",
+   "jump": true
+  },
+  {
+   "spk": "gina",
+   "text": "Pick up! Pick up, Walt!",
+   "shot": "CU",
+   "gesture": "wave"
+  },
+  {
+   "spk": "walt",
+   "text": "Hello? Yes, this is Walter. Yes, my internet has been out since January.",
+   "shot": "CU"
+  },
+  {
+   "spk": "phone",
+   "text": "The representative says your problem is fixed.",
+   "shot": "CU"
+  },
+  {
+   "spk": "maya",
+   "text": "Dad! It is over! You are free!",
+   "shot": "CU",
+   "jump": true,
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "walt",
+   "text": "Wait. Does that mean no more hold music?",
+   "shot": "CU",
+   "pre": 0.6
+  },
+  {
+   "spk": "phone",
+   "text": "Correct. You will never hear it again.",
+   "shot": "CU"
+  },
+  {
+   "spk": "walt",
+   "text": "Can you put me back on hold?",
+   "shot": "CU",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "gina",
+   "text": "Walt.",
+   "shot": "CU",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "maya",
+   "text": "You are getting emotional over hold music.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "walt",
+   "text": "It was there for me, Maya. Every single day.",
+   "shot": "CU"
+  },
+  {
+   "spk": "phone",
+   "text": "Final slide. Thank you for being one of our top fans.",
+   "shot": "CU"
+  },
+  {
+   "spk": "phone",
+   "text": "Signed, the cable company.",
+   "shot": "CU",
+   "pre": 0.5
+  },
+  {
+   "spk": "gina",
+   "text": "Wait. This whole recap was from them?",
+   "shot": "W",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "phone",
+   "text": "Your call is important to us.",
+   "shot": "CU",
+   "pre": 0.6,
+   "after": "rimshot"
+  }
  ]
 }
