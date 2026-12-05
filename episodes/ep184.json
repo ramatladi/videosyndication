@@ -1,0 +1,537 @@
+{
+ "engine": "cast",
+ "id": 184,
+ "slug": "dad-is-loading",
+ "title": "Dad Is Loading",
+ "trend": "TikTok '0 to 100 percent loading transformation' (a progress-bar overlay counts up from zero to one hundred percent while someone gets ready or transforms; Virlo TikTok trends December 2026, updated Dec 5 2026: rank 7, Peaking, 895 videos from 871 creators, first seen Sep 22 2026, US) + holiday card photo season",
+ "target_seconds": 180,
+ "length_reason": "The loading-percentage clips are single quick videos of fifteen to forty seconds, a quick one-clip format, so this stays at the short film length, 3:00, which also fits Instagram's three-minute limit.",
+ "scene": "living_room",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "mom said ten minutes.",
+  "dad started loading.",
+  "zero percent..."
+ ],
+ "youtube_title": "Mom said we leave in ten minutes. Dad started loading. 0% 🔄",
+ "description": "Holiday card photo day. Mom says we leave in ten minutes, and Dad starts loading: one shoe, three weather apps, the garage. Then Dad finally hits one hundred percent, and Mom says one thing.\n\n#cartoon #animation #funny #comedy #family",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny cartoon",
+  "comedy",
+  "cartoons",
+  "family",
+  "dad",
+  "mom",
+  "getting ready",
+  "holiday photo"
+ ],
+ "tiktok_caption": "mom said we leave in ten minutes. dad started loading. 0% 🔄 #cartoon #animation #funny #comedy #family",
+ "cast": [
+  {
+   "id": "mom",
+   "name": "Mom Denise",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "curly",
+    "color": "#4a2c1a"
+   },
+   "top": {
+    "color": "#f8a5c2",
+    "pattern": "plain"
+   },
+   "bottom": "#636e72",
+   "shoes": "#fdcb6e",
+   "accessories": [
+    "glasses:#6c5ce7"
+   ],
+   "eye": "happy",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#f8a5c2",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "dad",
+   "name": "Dad Russ",
+   "kind": "human",
+   "color": "#f1c27d",
+   "scale": 1.12,
+   "hair": {
+    "style": "short",
+    "color": "#6d4c41"
+   },
+   "top": {
+    "color": "#c0392b",
+    "pattern": "stripes",
+    "pattern_color": "#27ae60"
+   },
+   "bottom": "#f39c12",
+   "shoes": "#2d3436",
+   "accessories": [
+    "beard:#6d4c41",
+    "sunglasses:#2d3436"
+   ],
+   "eye": "sleepy",
+   "brows": "neutral",
+   "mouth": "smile",
+   "label_color": "#e17055",
+   "voice": {
+    "id": "am_michael",
+    "pitch": -1,
+    "tempo": 0.98
+   }
+  },
+  {
+   "id": "jalen",
+   "name": "Jalen",
+   "kind": "human",
+   "color": "#8d5524",
+   "scale": 0.92,
+   "hair": {
+    "style": "spiky",
+    "color": "#1b1b1b"
+   },
+   "top": {
+    "color": "#0984e3",
+    "pattern": "hoodie",
+    "pattern_color": "#74b9ff"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#dfe6e9",
+   "accessories": [
+    "headphones:#00cec9"
+   ],
+   "eye": "round",
+   "brows": "neutral",
+   "mouth": "flat",
+   "label_color": "#74b9ff",
+   "voice": {
+    "id": "am_liam",
+    "pitch": 1,
+    "tempo": 1.03
+   }
+  },
+  {
+   "id": "cat",
+   "name": "Pancake the Cat",
+   "kind": "animal",
+   "ears": "cat",
+   "color": "#e67e22",
+   "belly": "#fdebd0",
+   "inner": "#f5b7b1",
+   "top": {
+    "color": "#27ae60",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#e67e22",
+   "shoes": "#e67e22",
+   "accessories": [
+    "scarf:#c0392b"
+   ],
+   "eye": "sleepy",
+   "brows": "raised",
+   "mouth": "flat",
+   "label_color": "#f0932b",
+   "voice": {
+    "id": "bm_daniel",
+    "pitch": -1,
+    "tempo": 0.95
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "mom",
+   "text": "Okay, family. Holiday card photo today. We leave in ten minutes.",
+   "shot": "W",
+   "gesture": "point",
+   "pre": 0.3
+  },
+  {
+   "spk": "jalen",
+   "text": "Dad is loading. Zero percent.",
+   "shot": "CU",
+   "post": 0.8,
+   "after": "ding"
+  },
+  {
+   "spk": "dad",
+   "text": "I am ready. I am just resting my eyes before I get ready.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "cat",
+   "text": "He has been resting them since Thursday.",
+   "shot": "cat"
+  },
+  {
+   "spk": "mom",
+   "text": "Russ. Ten minutes. The photographer charges by the minute.",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "dad",
+   "text": "Denise, I am a machine. Watch me go.",
+   "shot": "CU",
+   "jump": true,
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "jalen",
+   "text": "Four percent. He sat up.",
+   "shot": "CU"
+  },
+  {
+   "spk": "dad",
+   "text": "Okay. Where is my other shoe?",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "jalen",
+   "text": "He is wearing one shoe. The search begins.",
+   "shot": "jalen"
+  },
+  {
+   "spk": "cat",
+   "text": "I am sitting on it. I will not be moving.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "dad",
+   "text": "Pancake. Buddy. Pal. Give me the shoe.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "cat",
+   "text": "Rent is due, Russell.",
+   "shot": "CU",
+   "pre": 0.5
+  },
+  {
+   "spk": "dad",
+   "text": "Fine. A little piece of turkey later. Deal?",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "jalen",
+   "text": "Twelve percent. Shoe acquired. Bribe paid.",
+   "shot": "CU"
+  },
+  {
+   "spk": "mom",
+   "text": "Eight minutes!",
+   "shot": "mom",
+   "gesture": "point"
+  },
+  {
+   "spk": "dad",
+   "text": "Before we go, I have to check the weather.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "jalen",
+   "text": "He has three weather apps. They never agree.",
+   "shot": "jalen"
+  },
+  {
+   "spk": "dad",
+   "text": "This one says snow. This one says sun. This one says a cow.",
+   "shot": "CU"
+  },
+  {
+   "spk": "mom",
+   "text": "It does not say a cow.",
+   "shot": "mom",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "dad",
+   "text": "It is a cloud shaped like a cow. I trust that one the most.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "jalen",
+   "text": "Twenty seven percent. Scarf, shorts and sunglasses.",
+   "shot": "W",
+   "after": "rimshot"
+  },
+  {
+   "spk": "cat",
+   "text": "He is dressed for every weather at once. Like a suitcase.",
+   "shot": "cat"
+  },
+  {
+   "spk": "mom",
+   "text": "Pants, Russell. It is a family photo.",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "dad",
+   "text": "The photo is from the waist up. My legs are on vacation.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "mom",
+   "text": "Pants.",
+   "shot": "CU",
+   "pre": 0.4
+  },
+  {
+   "spk": "dad",
+   "text": "Pants.",
+   "shot": "CU",
+   "gesture": "facepalm",
+   "post": 0.7
+  },
+  {
+   "spk": "jalen",
+   "text": "Thirty eight percent. Pants. On backwards.",
+   "shot": "jalen"
+  },
+  {
+   "spk": "dad",
+   "text": "They feel faster this way.",
+   "shot": "CU",
+   "jump": true
+  },
+  {
+   "spk": "jalen",
+   "text": "Next, he has to shave.",
+   "shot": "CU"
+  },
+  {
+   "spk": "dad",
+   "text": "I am not shaving all of it. Just making it look on purpose.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "cat",
+   "text": "He has been making it look on purpose for nineteen years.",
+   "shot": "cat"
+  },
+  {
+   "spk": "mom",
+   "text": "Five minutes!",
+   "shot": "mom",
+   "gesture": "point"
+  },
+  {
+   "spk": "dad",
+   "text": "I will go warm up the car.",
+   "shot": "CU",
+   "gesture": "wave"
+  },
+  {
+   "spk": "jalen",
+   "text": "This is the most dangerous percent. The garage.",
+   "shot": "CU"
+  },
+  {
+   "spk": "cat",
+   "text": "Nobody who goes into the garage comes out on time.",
+   "shot": "cat",
+   "post": 0.8
+  },
+  {
+   "spk": "dad",
+   "text": "Denise! I found the good screwdriver! I have been looking for it since July!",
+   "shot": "W",
+   "jump": true,
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "jalen",
+   "text": "Fifty eight percent. He is sorting screws by their feelings.",
+   "shot": "CU",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "dad",
+   "text": "These are the big brave screws. These little guys are shy.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "mom",
+   "text": "Two minutes, Russ!",
+   "shot": "mom",
+   "gesture": "hips"
+  },
+  {
+   "spk": "dad",
+   "text": "The car is warm! Most of it. The left side.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "jalen",
+   "text": "Seventy percent. Back inside for one quick thing.",
+   "shot": "jalen"
+  },
+  {
+   "spk": "dad",
+   "text": "Where are my keys? Who took my keys?",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "cat",
+   "text": "They are in his hand. They are always in his hand.",
+   "shot": "cat"
+  },
+  {
+   "spk": "dad",
+   "text": "Found them. In my hand. A very good hiding spot.",
+   "shot": "CU",
+   "gesture": "wave"
+  },
+  {
+   "spk": "jalen",
+   "text": "Ninety nine percent.",
+   "shot": "CU"
+  },
+  {
+   "spk": "jalen",
+   "text": "Still ninety nine percent.",
+   "shot": "CU",
+   "pre": 0.9
+  },
+  {
+   "spk": "dad",
+   "text": "Hold on. Bathroom. Just in case.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "cat",
+   "text": "Ninety nine is where dads live. Ninety nine forever.",
+   "shot": "cat",
+   "after": "sting"
+  },
+  {
+   "spk": "dad",
+   "text": "One hundred percent! Denise, let us go! I am in the car!",
+   "shot": "W",
+   "jump": true,
+   "gesture": "arms_up",
+   "after": "applause"
+  },
+  {
+   "spk": "mom",
+   "text": "Great, honey. Give me one hour.",
+   "shot": "mom",
+   "pre": 0.9
+  },
+  {
+   "spk": "dad",
+   "text": "One hour? You said ten minutes!",
+   "shot": "TWO",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "mom",
+   "text": "The photo is at noon. I said ten minutes at nine.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "jalen",
+   "text": "Plot twist. Mom is at three percent. Robe. Curlers. One eyebrow.",
+   "shot": "W",
+   "after": "whoosh"
+  },
+  {
+   "spk": "mom",
+   "text": "Twenty two years, Russ. You need one hour to load ten minutes.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "cat",
+   "text": "She is not a mother. She is a project manager.",
+   "shot": "cat"
+  },
+  {
+   "spk": "dad",
+   "text": "So the shoe. The cow cloud. The screws.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "mom",
+   "text": "All in the plan. I budgeted fifteen minutes for the garage.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "dad",
+   "text": "Denise, that is the most beautiful thing anyone has ever said to me.",
+   "shot": "TWO",
+   "gesture": "wave"
+  },
+  {
+   "spk": "jalen",
+   "text": "So what do we do for an hour?",
+   "shot": "jalen"
+  },
+  {
+   "spk": "mom",
+   "text": "You two stay exactly where you are. Do not touch anything.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "dad",
+   "text": "In the car?",
+   "shot": "CU"
+  },
+  {
+   "spk": "mom",
+   "text": "In the car. It is warm. On the left side.",
+   "shot": "mom"
+  },
+  {
+   "spk": "jalen",
+   "text": "Dad is loading again. Zero percent.",
+   "shot": "CU",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "dad",
+   "text": "Shutting down. Wake me at ninety nine.",
+   "shot": "CU",
+   "post": 0.8
+  },
+  {
+   "spk": "cat",
+   "text": "Nobody told me I am in the photo too.",
+   "shot": "cat"
+  },
+  {
+   "spk": "cat",
+   "text": "I need two hours. I am a cat. Loading.",
+   "shot": "W",
+   "after": "boing"
+  }
+ ]
+}
