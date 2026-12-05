@@ -1,0 +1,481 @@
+{
+ "engine": "cast",
+ "format": "short",
+ "id": 182,
+ "slug": "give-me-a-sign",
+ "title": "Give Me A Sign",
+ "trend": "Instagram Reels 'Give Me a Sign' (ask the universe for a sign, then the answer appears on screen; original audio, SocialPilot Instagram Reels trends Dec 2–10 2026, 89K Reels, Peak, US) — on the sidewalk at night Bea asks the universe whether to text the coffee shop guy who wrote her name as Bee; signs: a streetlight blinks twice, a dog in a sweater with a bee on it (a snowflake), a billboard reading text HIM for a free pillow at a mattress store, a phone buzz (her dentist), while friend Tasha freezes; twist: Danny the coffee guy lives on the third floor above, heard everything through his open window, blinked his lamp and sent his dog Pickles down — the billboard and the dentist really were the universe; he came down because she never texted and he had asked the universe for a sign too; button: coffee at a place that spells names wrong — 'Oh no. There are two of them now.'",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "scene": "street_night",
+ "desk": false,
+ "music": "lofi",
+ "intro": [
+  "should i text him?",
+  "universe,",
+  "give me a sign"
+ ],
+ "youtube_title": "I asked the universe for a sign: should I text the coffee shop guy? It got weird ✨",
+ "description": "Bea wants to text the guy from the coffee shop, so she asks the universe for a sign. A blinking light, a dog in a sweater, a billboard. Tasha is freezing. Then somebody upstairs opens a window.\n\n#cartoon #animation #funny #dating #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "dating",
+  "crush",
+  "best friends",
+  "texting",
+  "coffee shop"
+ ],
+ "tiktok_caption": "asked the universe if i should text him. the universe got weird ✨ #cartoon #animation #funny #dating",
+ "cast": [
+  {
+   "id": "bea",
+   "name": "Bea",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "curly",
+    "color": "#c0392b"
+   },
+   "top": {
+    "color": "#fdcb6e",
+    "pattern": "hoodie"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#e17055",
+   "accessories": [
+    "beanie:#6c5ce7"
+   ],
+   "eye": "big",
+   "blush": true,
+   "label_color": "#fdcb6e",
+   "voice": {
+    "id": "af_bella",
+    "pitch": 1,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "tasha",
+   "name": "Tasha",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "long",
+    "color": "#1b1b1b"
+   },
+   "top": {
+    "color": "#0984e3",
+    "pattern": "plain"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#dfe6e9",
+   "accessories": [
+    "scarf:#d63031",
+    "sunglasses"
+   ],
+   "eye": "sleepy",
+   "mouth": "flat",
+   "label_color": "#74b9ff",
+   "voice": {
+    "id": "af_aoede",
+    "pitch": -1,
+    "tempo": 0.97
+   }
+  },
+  {
+   "id": "danny",
+   "name": "Danny",
+   "kind": "human",
+   "color": "#e0ac69",
+   "scale": 1.05,
+   "hair": {
+    "style": "spiky",
+    "color": "#6d4c41"
+   },
+   "top": {
+    "color": "#00b894",
+    "pattern": "apron",
+    "pattern_color": "#55efc4"
+   },
+   "bottom": "#636e72",
+   "shoes": "#2d3436",
+   "accessories": [
+    "glasses"
+   ],
+   "eye": "happy",
+   "brows": "worried",
+   "label_color": "#55efc4",
+   "voice": {
+    "id": "am_eric",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "bea",
+   "text": "Universe. Should I text the guy from the coffee shop? Give me a sign.",
+   "shot": "bea",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "tasha",
+   "text": "We are on a sidewalk, Bea. The universe is busy.",
+   "shot": "tasha",
+   "gesture": "cross"
+  },
+  {
+   "spk": "bea",
+   "text": "He wrote his number on my cup. Next to my name. Spelled wrong.",
+   "shot": "bea"
+  },
+  {
+   "spk": "tasha",
+   "text": "He wrote Bee. With two e's. Like the bug.",
+   "shot": "tasha",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "bea",
+   "text": "That is cute. That is a sign.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "tasha",
+   "text": "That is spelling.",
+   "shot": "tasha"
+  },
+  {
+   "spk": "bea",
+   "text": "Universe! A real sign. Please.",
+   "shot": "bea",
+   "gesture": "arms_up",
+   "pre": 0.4
+  },
+  {
+   "spk": "tasha",
+   "text": "Did that streetlight just blink?",
+   "shot": "tasha",
+   "gesture": "point",
+   "after": "ding"
+  },
+  {
+   "spk": "bea",
+   "text": "It blinked twice. Twice means text him.",
+   "shot": "bea",
+   "jump": true
+  },
+  {
+   "spk": "tasha",
+   "text": "Twice means it is a very old streetlight.",
+   "shot": "tasha"
+  },
+  {
+   "spk": "bea",
+   "text": "Okay. One more sign. If a dog walks by, I text him.",
+   "shot": "bea",
+   "gesture": "think"
+  },
+  {
+   "spk": "tasha",
+   "text": "Bea, it is nine at night. Nobody is walking a dog.",
+   "shot": "tasha"
+  },
+  {
+   "spk": "tasha",
+   "text": "A man is walking a dog. The dog is wearing a sweater.",
+   "shot": "tasha",
+   "gesture": "facepalm",
+   "pre": 0.8
+  },
+  {
+   "spk": "bea",
+   "text": "With a little bee on it! A bee! That is me!",
+   "shot": "bea",
+   "gesture": "arms_up",
+   "jump": true,
+   "after": "boing"
+  },
+  {
+   "spk": "tasha",
+   "text": "That is a holiday sweater. It is probably a snowflake.",
+   "shot": "tasha"
+  },
+  {
+   "spk": "bea",
+   "text": "It is a bee, Tasha. It has a stinger.",
+   "shot": "TWO"
+  },
+  {
+   "spk": "tasha",
+   "text": "Fine. Text him. Right now.",
+   "shot": "tasha",
+   "gesture": "hips"
+  },
+  {
+   "spk": "bea",
+   "text": "I cannot text him on a sign that small. I need a bigger sign.",
+   "shot": "bea"
+  },
+  {
+   "spk": "tasha",
+   "text": "How big?",
+   "shot": "tasha"
+  },
+  {
+   "spk": "bea",
+   "text": "Universe. If I should text him, make it obvious.",
+   "shot": "bea",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "tasha",
+   "text": "Bea. Look up. That billboard.",
+   "shot": "tasha",
+   "gesture": "point"
+  },
+  {
+   "spk": "bea",
+   "text": "It says, text him!",
+   "shot": "bea",
+   "jump": true,
+   "after": "sting"
+  },
+  {
+   "spk": "tasha",
+   "text": "It says, text him for a free pillow. It is a mattress store.",
+   "shot": "tasha"
+  },
+  {
+   "spk": "bea",
+   "text": "The universe uses capital letters when it is serious.",
+   "shot": "bea",
+   "gesture": "point"
+  },
+  {
+   "spk": "tasha",
+   "text": "The universe is selling pillows.",
+   "shot": "tasha",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "bea",
+   "text": "Then I get a free pillow and a boyfriend.",
+   "shot": "bea"
+  },
+  {
+   "spk": "tasha",
+   "text": "That is a very good weekend.",
+   "shot": "tasha"
+  },
+  {
+   "spk": "bea",
+   "text": "Last sign. If my phone buzzes in three seconds, I text him.",
+   "shot": "bea",
+   "gesture": "think"
+  },
+  {
+   "spk": "tasha",
+   "text": "Three. Two. One.",
+   "shot": "W"
+  },
+  {
+   "spk": "bea",
+   "text": "It buzzed! It buzzed!",
+   "shot": "bea",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "tasha",
+   "text": "Who is it?",
+   "shot": "tasha"
+  },
+  {
+   "spk": "bea",
+   "text": "It is my dentist. Reminder. Cleaning on Tuesday.",
+   "shot": "bea",
+   "pre": 0.6
+  },
+  {
+   "spk": "tasha",
+   "text": "So the universe says floss.",
+   "shot": "tasha",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "bea",
+   "text": "Nobody gets a reminder at nine at night. That is a sign.",
+   "shot": "bea"
+  },
+  {
+   "spk": "tasha",
+   "text": "Bea, I am cold. I have been your sign assistant for an hour.",
+   "shot": "tasha",
+   "gesture": "cross"
+  },
+  {
+   "spk": "bea",
+   "text": "Universe, I am begging you. Something I cannot ignore.",
+   "shot": "bea",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "danny",
+   "text": "Excuse me. Is your name Bee? With two e's?",
+   "shot": "danny",
+   "gesture": "wave",
+   "pre": 0.8,
+   "after": "record_scratch"
+  },
+  {
+   "spk": "bea",
+   "text": "It is you. Coffee shop guy.",
+   "shot": "TWO"
+  },
+  {
+   "spk": "danny",
+   "text": "Danny. Hi. I live right up there. Third floor. My window is open.",
+   "shot": "danny",
+   "gesture": "point"
+  },
+  {
+   "spk": "tasha",
+   "text": "How long has your window been open?",
+   "shot": "danny"
+  },
+  {
+   "spk": "danny",
+   "text": "About an hour. I heard everything.",
+   "shot": "danny"
+  },
+  {
+   "spk": "bea",
+   "text": "Oh no.",
+   "shot": "bea",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "danny",
+   "text": "So I flicked my lamp twice. That was me.",
+   "shot": "danny",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "tasha",
+   "text": "The streetlight was a lamp?",
+   "shot": "tasha"
+  },
+  {
+   "spk": "danny",
+   "text": "And the dog is my dog. Pickles. My roommate walked him down.",
+   "shot": "danny"
+  },
+  {
+   "spk": "bea",
+   "text": "The bee sweater?",
+   "shot": "bea"
+  },
+  {
+   "spk": "danny",
+   "text": "It is a snowflake. I am so sorry.",
+   "shot": "danny"
+  },
+  {
+   "spk": "tasha",
+   "text": "Told you.",
+   "shot": "tasha",
+   "gesture": "hips"
+  },
+  {
+   "spk": "bea",
+   "text": "And the billboard?",
+   "shot": "bea"
+  },
+  {
+   "spk": "danny",
+   "text": "No. That was really a mattress store. That one was the universe.",
+   "shot": "danny",
+   "after": "sting"
+  },
+  {
+   "spk": "tasha",
+   "text": "And the phone?",
+   "shot": "tasha"
+  },
+  {
+   "spk": "danny",
+   "text": "That was really your dentist. I cannot help you there.",
+   "shot": "danny"
+  },
+  {
+   "spk": "bea",
+   "text": "So why did you come down?",
+   "shot": "TWO"
+  },
+  {
+   "spk": "danny",
+   "text": "You never texted. I waited three days. I checked my phone every minute.",
+   "shot": "danny"
+  },
+  {
+   "spk": "danny",
+   "text": "So I asked the universe for a sign.",
+   "shot": "danny",
+   "gesture": "think"
+  },
+  {
+   "spk": "tasha",
+   "text": "What did the universe say?",
+   "shot": "tasha"
+  },
+  {
+   "spk": "danny",
+   "text": "A girl yelled text him eleven times under my window.",
+   "shot": "danny"
+  },
+  {
+   "spk": "bea",
+   "text": "Okay. Danny. Do you want to get coffee?",
+   "shot": "bea",
+   "pre": 0.5
+  },
+  {
+   "spk": "danny",
+   "text": "Yes. I know a place. They spell names wrong.",
+   "shot": "danny",
+   "gesture": "wave"
+  },
+  {
+   "spk": "tasha",
+   "text": "Great. Can I go home now? My feet are a sign.",
+   "shot": "tasha",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "bea",
+   "text": "Universe. Thank you.",
+   "shot": "bea",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "danny",
+   "text": "You are welcome.",
+   "shot": "danny",
+   "pre": 0.6
+  },
+  {
+   "spk": "tasha",
+   "text": "Oh no. There are two of them now.",
+   "shot": "W",
+   "gesture": "facepalm",
+   "after": "rimshot"
+  }
+ ]
+}
