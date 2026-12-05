@@ -1,0 +1,513 @@
+{
+ "engine": "cast",
+ "id": 185,
+ "slug": "ten-out-of-ten-wrong-house",
+ "title": "Ten Out Of Ten",
+ "trend": "Instagram Reels 'This right here? 10/10' (show one thing to the camera, pause, rate it ten out of ten; neabeauty.ca original audio, SocialPilot Instagram Reels trends Dec 2-10 2026, Rising, 66K Reels, US) + college students coming home for winter break",
+ "target_seconds": 180,
+ "length_reason": "The 'This right here? 10/10' Reels are single quick clips of ten to thirty seconds, a quick one-clip format, so this stays at the short film length, 3:00, which also fits Instagram's three-minute limit.",
+ "scene": "kitchen",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "home from college",
+  "for winter break.",
+  "this right here?"
+ ],
+ "youtube_title": "Home for winter break, I rated everything 10/10. My sister kept asking who I was 🏠",
+ "description": "Marcus is home from college for winter break and everything in the house is a ten out of ten: the fridge, the laundry, Mom's meatloaf. His little sister keeps asking who he is. Then his phone buzzes.\n\n#cartoon #animation #funny #comedy #family",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny cartoon",
+  "comedy",
+  "cartoons",
+  "family",
+  "college",
+  "winter break",
+  "mom",
+  "siblings"
+ ],
+ "tiktok_caption": "home for winter break. this right here? ten out of ten. my sister keeps asking who I am 🏠 #cartoon #animation #funny #comedy #family",
+ "cast": [
+  {
+   "id": "marcus",
+   "name": "Marcus",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "short",
+    "color": "#1c1c1c"
+   },
+   "top": {
+    "color": "#8e2b2b",
+    "pattern": "hoodie"
+   },
+   "bottom": "#34495e",
+   "shoes": "#ecf0f1",
+   "accessories": [
+    "cap:#2c3e50"
+   ],
+   "eye": "happy",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#e74c3c",
+   "voice": {
+    "id": "am_echo",
+    "pitch": 0,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "lena",
+   "name": "Lena",
+   "kind": "human",
+   "color": "#f1c27d",
+   "scale": 0.9,
+   "hair": {
+    "style": "ponytail",
+    "color": "#5a3a22"
+   },
+   "top": {
+    "color": "#8e44ad",
+    "pattern": "stripes",
+    "pattern_color": "#d2b4de"
+   },
+   "bottom": "#2c3e50",
+   "accessories": [
+    "glasses"
+   ],
+   "eye": "sleepy",
+   "brows": "raised",
+   "mouth": "flat",
+   "label_color": "#bb8fce",
+   "voice": {
+    "id": "af_river",
+    "pitch": 1,
+    "tempo": 0.95
+   }
+  },
+  {
+   "id": "donna",
+   "name": "Donna",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "curly",
+    "color": "#a0522d"
+   },
+   "top": {
+    "color": "#27ae60",
+    "pattern": "apron",
+    "pattern_color": "#f9e79f"
+   },
+   "bottom": "#5d6d7e",
+   "accessories": [
+    "scarf:#f39c12"
+   ],
+   "eye": "round",
+   "brows": "neutral",
+   "mouth": "smile",
+   "blush": true,
+   "label_color": "#58d68d",
+   "voice": {
+    "id": "af_kore",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "toast",
+   "name": "The Toast",
+   "kind": "mascot",
+   "shape": "toast",
+   "color": "#f0c27b",
+   "crust": "#8b5a2b",
+   "scale": 0.9,
+   "accessories": [
+    "glasses",
+    "mustache:#5d4037"
+   ],
+   "eye": "sleepy",
+   "brows": "worried",
+   "mouth": "flat",
+   "label_color": "#f5b041",
+   "voice": {
+    "id": "bm_george",
+    "pitch": -1,
+    "tempo": 0.95
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "marcus",
+   "text": "Home for winter break. This kitchen right here? Ten out of ten.",
+   "shot": "W",
+   "gesture": "arms_up",
+   "jump": true,
+   "after": "ding"
+  },
+  {
+   "spk": "lena",
+   "text": "Who are you?",
+   "shot": "CU",
+   "pre": 0.8
+  },
+  {
+   "spk": "marcus",
+   "text": "Lena. It is me. Your big brother. College changes a man.",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "lena",
+   "text": "I do not have a big brother.",
+   "shot": "CU"
+  },
+  {
+   "spk": "marcus",
+   "text": "And she is still a teenager. Ten out of ten, love that for you.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "toast",
+   "text": "Good morning. I am the toast. Nobody ever asks the toast anything.",
+   "shot": "CU"
+  },
+  {
+   "spk": "donna",
+   "text": "Who is this handsome young man in my kitchen?",
+   "shot": "CU",
+   "gesture": "wave"
+  },
+  {
+   "spk": "marcus",
+   "text": "Mom! You got a new haircut. This hair right here? Ten out of ten.",
+   "shot": "TWO",
+   "gesture": "point",
+   "jump": true
+  },
+  {
+   "spk": "donna",
+   "text": "Ten out of ten. Nobody in this house rates my hair.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "lena",
+   "text": "Mom. Who is he?",
+   "shot": "lena"
+  },
+  {
+   "spk": "donna",
+   "text": "Lena, be nice to your brother. He came all the way home.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "toast",
+   "text": "Interesting. Very interesting. I will say nothing. I am bread.",
+   "shot": "CU"
+  },
+  {
+   "spk": "marcus",
+   "text": "Okay. The fridge. Let us see what we are working with.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "marcus",
+   "text": "Leftover meatloaf. A whole pie. Real orange juice, not the powder.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "marcus",
+   "text": "This fridge right here? Ten out of ten. At school my fridge is one sad lemon.",
+   "shot": "W",
+   "after": "applause"
+  },
+  {
+   "spk": "donna",
+   "text": "Eat the meatloaf, sweetheart. Eat the whole meatloaf.",
+   "shot": "CU",
+   "gesture": "wave"
+  },
+  {
+   "spk": "lena",
+   "text": "That is Dad's meatloaf. Dad has been waiting for that meatloaf since Tuesday.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "marcus",
+   "text": "Dad will understand. Wait. Did Dad shave his beard? He looks different in the pictures.",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "donna",
+   "text": "Yes. He shaved. Also he got taller. And Irish.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "marcus",
+   "text": "Bold move, Dad. Ten out of ten.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "toast",
+   "text": "He got Irish. I am in a toaster and even I think that is a lot.",
+   "shot": "CU",
+   "after": "rimshot"
+  },
+  {
+   "spk": "marcus",
+   "text": "Okay, I have to see my old room. I have missed my bed so much.",
+   "shot": "W",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "lena",
+   "text": "Upstairs, second door. It is a sewing room.",
+   "shot": "CU"
+  },
+  {
+   "spk": "marcus",
+   "text": "You turned my room into a sewing room the second I left?",
+   "shot": "TWO",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "lena",
+   "text": "It has been a sewing room since nineteen ninety nine.",
+   "shot": "CU"
+  },
+  {
+   "spk": "marcus",
+   "text": "Honestly? A sewing machine where my bed was. Very brave. Ten out of ten.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "donna",
+   "text": "You can sleep on the couch, honey. It folds out. Mostly.",
+   "shot": "CU",
+   "gesture": "wave"
+  },
+  {
+   "spk": "toast",
+   "text": "It does not fold out. It folds in. I have seen it eat a cousin.",
+   "shot": "CU"
+  },
+  {
+   "spk": "marcus",
+   "text": "Mom, I brought my laundry. Just three bags. Four. It is five bags.",
+   "shot": "W",
+   "gesture": "point"
+  },
+  {
+   "spk": "donna",
+   "text": "Give me all five. I love laundry. Nobody in this house brings me laundry.",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "lena",
+   "text": "I bring you laundry every Sunday.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "donna",
+   "text": "Not with this much energy, Lena.",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "marcus",
+   "text": "She folded my socks into little burritos. These socks right here? Eleven out of ten.",
+   "shot": "W",
+   "jump": true,
+   "after": "applause"
+  },
+  {
+   "spk": "lena",
+   "text": "You cannot do eleven. That is not how ten works.",
+   "shot": "CU"
+  },
+  {
+   "spk": "marcus",
+   "text": "College, Lena. They teach you things.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "toast",
+   "text": "He has been at college one semester. He came back with eleven.",
+   "shot": "CU"
+  },
+  {
+   "spk": "lena",
+   "text": "Okay. Quick question. What is the dog's name?",
+   "shot": "lena",
+   "gesture": "think",
+   "pre": 0.5
+  },
+  {
+   "spk": "marcus",
+   "text": "Easy. Buster.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "lena",
+   "text": "We have a cat. Her name is Doris.",
+   "shot": "CU"
+  },
+  {
+   "spk": "marcus",
+   "text": "Buster is her nickname. From me. Because she is my buster.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "donna",
+   "text": "That is so sweet. Doris loves it. Doris is a buster now.",
+   "shot": "CU",
+   "gesture": "wave"
+  },
+  {
+   "spk": "toast",
+   "text": "Doris is not a buster. Doris has never been a buster.",
+   "shot": "CU"
+  },
+  {
+   "spk": "marcus",
+   "text": "Hold on. My phone. Mom is texting me.",
+   "shot": "CU",
+   "gesture": "think",
+   "pre": 0.5
+  },
+  {
+   "spk": "donna",
+   "text": "I am not texting you. I am right here. Holding your socks.",
+   "shot": "TWO",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "marcus",
+   "text": "It says, where are you. So I wrote back, home.",
+   "shot": "CU"
+  },
+  {
+   "spk": "marcus",
+   "text": "Now it says, which one.",
+   "shot": "CU",
+   "pre": 0.6,
+   "after": "record_scratch"
+  },
+  {
+   "spk": "toast",
+   "text": "Look out the window, young man. The other window. Next door.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "marcus",
+   "text": "There is a lady next door, waving at me. In my kitchen. With my dad. Who has a beard.",
+   "shot": "W",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "lena",
+   "text": "Every house on this street looks the same. And every front door opens with one two three four.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "marcus",
+   "text": "Missus Patterson? You knew? You let me rate your fridge?",
+   "shot": "TWO",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "donna",
+   "text": "I knew at the front door. Then you said my hair was ten out of ten.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "donna",
+   "text": "Twenty two years I have lived here. Nobody has ever rated my hair. I made a choice.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "toast",
+   "text": "I knew too. I said nothing. Nobody asks the toast.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "marcus",
+   "text": "New text. Mom says, the meatloaf is ours. She made it Tuesday. She wants it back.",
+   "shot": "CU",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "lena",
+   "text": "So Dad's meatloaf was your dad's meatloaf.",
+   "shot": "CU"
+  },
+  {
+   "spk": "toast",
+   "text": "Two dads. One meatloaf. Nobody asked the toast.",
+   "shot": "CU"
+  },
+  {
+   "spk": "marcus",
+   "text": "Another text. She says, this right here? Two out of ten. Come home.",
+   "shot": "CU",
+   "gesture": "facepalm",
+   "after": "sting"
+  },
+  {
+   "spk": "donna",
+   "text": "Or. Hear me out. You stay. I keep folding. You keep rating.",
+   "shot": "TWO",
+   "gesture": "wave"
+  },
+  {
+   "spk": "lena",
+   "text": "Can I go live at his house? I want to be rated.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "marcus",
+   "text": "Lena. Real talk. You right here? Ten out of ten.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "lena",
+   "text": "I still do not know who you are.",
+   "shot": "CU",
+   "pre": 0.6
+  },
+  {
+   "spk": "toast",
+   "text": "This toast right here? Cold. Nobody asked. Ten out of ten.",
+   "shot": "W",
+   "gesture": "shrug",
+   "after": "rimshot"
+  }
+ ]
+}
