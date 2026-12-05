@@ -1,0 +1,502 @@
+{
+ "engine": "cast",
+ "format": "short",
+ "id": 180,
+ "slug": "dad-and-the-thermostat",
+ "title": "Why Would I Lie?",
+ "trend": "TikTok/Instagram/YouTube Shorts 'Why would I deceive you?' deadpan denial (a suspicious excuse answered with a wide-eyed, deadpan 'why would I lie to you?'; startups.co.uk social media trends December 2026, published Dec 1 2026, US) + first cold snap of December, the family thermostat war — Dad Frank denies setting the thermostat to seventy eight while wearing shorts with a hot lemonade; the evidence piles up (bowing candles, a lying-down plant, buttery fingerprint, the app history, he calls the thermostat buddy); twist: the thermostat reveals Mom turns it to sixty one at two a.m. in oven mitts and Mia turns it to eighty five at four a.m. for a lemon tree in her closet; button: Dad becomes the lemon tree's space heater",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "scene": "living_room",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "the thermostat says 78",
+  "dad says it wasn't him",
+  "why would he lie?"
+ ],
+ "youtube_title": "Someone turned the thermostat to 78. Dad says it wasn't him. Dad is in shorts 🌡️",
+ "description": "Someone turned the thermostat to seventy eight. Dad is wearing shorts, holding a hot lemonade, and says it wasn't him. Then the thermostat starts talking about the night shift.\n\n#cartoon #animation #funny #family #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "thermostat",
+  "dad",
+  "mom",
+  "winter"
+ ],
+ "tiktok_caption": "dad says he didn't touch the thermostat. dad is in shorts 🌡️ #cartoon #animation #funny #family",
+ "cast": [
+  {
+   "id": "carla",
+   "name": "Mom Carla",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "long",
+    "color": "#4a2c17"
+   },
+   "top": {
+    "color": "#8e44ad",
+    "pattern": "hoodie"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#dfe6e9",
+   "accessories": [
+    "scarf:#e67e22"
+   ],
+   "brows": "raised",
+   "label_color": "#d6a2e8",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "frank",
+   "name": "Dad Frank",
+   "kind": "human",
+   "color": "#f1c27d",
+   "scale": 1.1,
+   "hair": {
+    "style": "short",
+    "color": "#7f8c8d"
+   },
+   "top": {
+    "color": "#e74c3c",
+    "pattern": "plain"
+   },
+   "bottom": "#f39c12",
+   "shoes": "#2d3436",
+   "accessories": [
+    "mustache:#6d4c41",
+    "glasses"
+   ],
+   "eye": "happy",
+   "label_color": "#ff7675",
+   "voice": {
+    "id": "am_michael",
+    "pitch": -1,
+    "tempo": 0.97
+   }
+  },
+  {
+   "id": "mia",
+   "name": "Mia",
+   "kind": "human",
+   "color": "#c68642",
+   "scale": 0.92,
+   "hair": {
+    "style": "afro",
+    "color": "#2d1b0e"
+   },
+   "top": {
+    "color": "#00b894",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#34495e",
+   "shoes": "#fdcb6e",
+   "accessories": [
+    "headphones:#fdcb6e"
+   ],
+   "eye": "sleepy",
+   "mouth": "flat",
+   "label_color": "#55efc4",
+   "voice": {
+    "id": "af_nova",
+    "pitch": 1,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "therm",
+   "name": "The Thermostat",
+   "kind": "mascot",
+   "shape": "box",
+   "color": "#ecf0f1",
+   "accessories": [
+    "glasses:#2d3436",
+    "beard:#95a5a6"
+   ],
+   "eye": "sleepy",
+   "brows": "worried",
+   "label_color": "#74b9ff",
+   "voice": {
+    "id": "am_echo",
+    "pitch": -1,
+    "tempo": 0.93
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "carla",
+   "text": "Who turned the thermostat to seventy eight?",
+   "shot": "carla",
+   "gesture": "hips"
+  },
+  {
+   "spk": "frank",
+   "text": "Not me. Why would I lie to you?",
+   "shot": "frank",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "carla",
+   "text": "Frank. You are wearing shorts. In December.",
+   "shot": "TWO",
+   "gesture": "point",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "frank",
+   "text": "These are winter shorts. They are thicker.",
+   "shot": "frank"
+  },
+  {
+   "spk": "mia",
+   "text": "Dad, you are holding a lemonade.",
+   "shot": "mia"
+  },
+  {
+   "spk": "frank",
+   "text": "It is a hot lemonade. Why would I lie?",
+   "shot": "frank",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "therm",
+   "text": "Hello. I am the thermostat. I have been touched eleven times today.",
+   "shot": "therm",
+   "gesture": "wave",
+   "after": "sting"
+  },
+  {
+   "spk": "carla",
+   "text": "Eleven times?",
+   "shot": "therm"
+  },
+  {
+   "spk": "therm",
+   "text": "I feel like a doorbell at a birthday party.",
+   "shot": "therm"
+  },
+  {
+   "spk": "carla",
+   "text": "Our rule is sixty eight. Sixty eight is a family number.",
+   "shot": "carla",
+   "gesture": "point"
+  },
+  {
+   "spk": "frank",
+   "text": "Sixty eight is a refrigerator number.",
+   "shot": "frank",
+   "gesture": "cross"
+  },
+  {
+   "spk": "mia",
+   "text": "Mom, the candles on the table melted. They are leaning.",
+   "shot": "mia"
+  },
+  {
+   "spk": "carla",
+   "text": "Frank, the candles are bowing to you.",
+   "shot": "TWO"
+  },
+  {
+   "spk": "frank",
+   "text": "That is respect. Why would I lie?",
+   "shot": "frank",
+   "gesture": "hips"
+  },
+  {
+   "spk": "carla",
+   "text": "Okay. Then explain the plant.",
+   "shot": "carla",
+   "gesture": "point"
+  },
+  {
+   "spk": "mia",
+   "text": "The plant used to stand up. Now it is lying down like a teenager.",
+   "shot": "mia",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "frank",
+   "text": "I also lie down. Nobody calls me a suspect.",
+   "shot": "frank"
+  },
+  {
+   "spk": "therm",
+   "text": "He came by at six in the morning in a robe and whispered, just a little.",
+   "shot": "therm"
+  },
+  {
+   "spk": "frank",
+   "text": "That was a dream. Thermostats do not remember dreams.",
+   "shot": "frank",
+   "gesture": "think"
+  },
+  {
+   "spk": "therm",
+   "text": "I remember everything. I have a little screen.",
+   "shot": "therm"
+  },
+  {
+   "spk": "carla",
+   "text": "Frank, there is a fingerprint on the up button. It is buttery.",
+   "shot": "carla",
+   "gesture": "point"
+  },
+  {
+   "spk": "frank",
+   "text": "Lots of people have butter.",
+   "shot": "frank"
+  },
+  {
+   "spk": "mia",
+   "text": "Dad is the only one who eats toast standing at the thermostat.",
+   "shot": "W"
+  },
+  {
+   "spk": "frank",
+   "text": "It is warmer there. Why would I lie?",
+   "shot": "frank",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "carla",
+   "text": "Fine. I have the app. It shows who changed it.",
+   "shot": "carla"
+  },
+  {
+   "spk": "frank",
+   "text": "Do not open the app. The app is very dramatic.",
+   "shot": "frank",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "carla",
+   "text": "Seven in the morning, Frank. Nine, Frank. Noon, Frank's phone.",
+   "shot": "carla",
+   "gesture": "think"
+  },
+  {
+   "spk": "frank",
+   "text": "My phone has been acting on its own lately.",
+   "shot": "frank"
+  },
+  {
+   "spk": "therm",
+   "text": "His phone set me to eighty and said, let's go, buddy.",
+   "shot": "therm"
+  },
+  {
+   "spk": "mia",
+   "text": "Dad, you call the thermostat buddy?",
+   "shot": "TWO"
+  },
+  {
+   "spk": "frank",
+   "text": "We have a relationship. You would not understand.",
+   "shot": "frank",
+   "gesture": "cross"
+  },
+  {
+   "spk": "carla",
+   "text": "I am turning it back to sixty eight. Right now.",
+   "shot": "carla",
+   "gesture": "point"
+  },
+  {
+   "spk": "therm",
+   "text": "Thank you. Sixty eight. Finally, peace.",
+   "shot": "therm",
+   "after": "ding"
+  },
+  {
+   "spk": "frank",
+   "text": "Carla, it is twenty degrees outside. The squirrels are wearing scarves.",
+   "shot": "frank",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "carla",
+   "text": "Put on a sweater like a normal person.",
+   "shot": "carla"
+  },
+  {
+   "spk": "frank",
+   "text": "I do not believe in sweaters. Why would I lie?",
+   "shot": "frank",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "therm",
+   "text": "Can I say something? Since we are all being so honest.",
+   "shot": "therm",
+   "pre": 0.6
+  },
+  {
+   "spk": "carla",
+   "text": "Please.",
+   "shot": "carla"
+  },
+  {
+   "spk": "therm",
+   "text": "Every night at two in the morning, someone turns me down to sixty one.",
+   "shot": "therm",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "frank",
+   "text": "Sixty one? That is outside!",
+   "shot": "frank",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "therm",
+   "text": "She wears oven mitts. So there are no fingerprints.",
+   "shot": "therm"
+  },
+  {
+   "spk": "mia",
+   "text": "Mom. Is that true?",
+   "shot": "carla"
+  },
+  {
+   "spk": "carla",
+   "text": "Why would I lie?",
+   "shot": "carla",
+   "gesture": "shrug",
+   "pre": 0.9
+  },
+  {
+   "spk": "frank",
+   "text": "Carla! I have been waking up with frost on my mustache!",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "carla",
+   "text": "I like it cold when I sleep. You turn into a space heater at night.",
+   "shot": "carla"
+  },
+  {
+   "spk": "therm",
+   "text": "And then at four in the morning, someone turns me up to eighty five.",
+   "shot": "therm"
+  },
+  {
+   "spk": [
+    "carla",
+    "frank"
+   ],
+   "text": "Eighty five?",
+   "shot": "W",
+   "gesture": "arms_up",
+   "after": "sting"
+  },
+  {
+   "spk": "mia",
+   "text": "That is me.",
+   "shot": "mia",
+   "gesture": "wave",
+   "pre": 0.7
+  },
+  {
+   "spk": "carla",
+   "text": "Mia! Why?",
+   "shot": "mia"
+  },
+  {
+   "spk": "mia",
+   "text": "I am growing a lemon tree in my closet. It needs Florida.",
+   "shot": "mia"
+  },
+  {
+   "spk": "frank",
+   "text": "Is that where the lemonade came from?",
+   "shot": "frank",
+   "gesture": "think"
+  },
+  {
+   "spk": "mia",
+   "text": "It has given us three lemons. Very small ones. Very proud ones.",
+   "shot": "mia"
+  },
+  {
+   "spk": "therm",
+   "text": "Up and down, all night, for six weeks. I am so tired.",
+   "shot": "therm",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "carla",
+   "text": "Our gas bill was four hundred dollars, Frank.",
+   "shot": "TWO"
+  },
+  {
+   "spk": "frank",
+   "text": "I thought it was me. I felt so guilty. I even bought winter shorts.",
+   "shot": "frank"
+  },
+  {
+   "spk": "carla",
+   "text": "Okay. New rule. Nobody touches the thermostat.",
+   "shot": "W",
+   "gesture": "point"
+  },
+  {
+   "spk": [
+    "frank",
+    "mia"
+   ],
+   "text": "Agreed.",
+   "shot": "W"
+  },
+  {
+   "spk": "therm",
+   "text": "Thank you. I am going to rest now.",
+   "shot": "therm"
+  },
+  {
+   "spk": "carla",
+   "text": "Then who keeps the lemon tree warm?",
+   "shot": "carla",
+   "gesture": "think"
+  },
+  {
+   "spk": "mia",
+   "text": "Dad. He sits in the closet. He is a space heater.",
+   "shot": "mia",
+   "after": "rimshot"
+  },
+  {
+   "spk": "frank",
+   "text": "I would love that. It is very warm in there.",
+   "shot": "frank",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "therm",
+   "text": "Six in the morning. I hear a robe coming.",
+   "shot": "therm",
+   "pre": 0.8
+  },
+  {
+   "spk": "frank",
+   "text": "Just a little, buddy. Why would I lie?",
+   "shot": "W",
+   "gesture": "shrug"
+  }
+ ]
+}
