@@ -1,0 +1,491 @@
+{
+ "engine": "cast",
+ "format": "short",
+ "id": 181,
+ "slug": "the-dog-needs-a-job",
+ "title": "Guys, I'm Looking For A Job",
+ "trend": "Instagram Reels 'Guys, I'm looking for a job' (a deadpan announcement followed by a list of 'positions I would consider', each one more absurd; SocialBee latest Instagram trends, added Nov 19 2026, page updated Dec 3 2026, US) — Dad Marcus says the dog costs more than his car, so Biscuit the dog announces he is looking for a job and reads his positions in the park: doorbell with passion, floor cleaner (dinner time only), professional walker of Dad, security (scared of a leaf), Grandma's lap with benefits (ham); twist: neighbor Mrs. Kim walks by — Biscuit has worked for her for months as window security through the hole in the fence (the commute), paid in chicken strips and a dental plan, and both of them paid the same dog dentist; button: Mrs. Kim hires Dad to sit on her bench for one chicken strip — 'Welcome to the team. You report to me.'",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "scene": "park_day",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "dad said the dog",
+  "costs more than his car",
+  "guys, i'm looking for a job"
+ ],
+ "youtube_title": "Dad said the dog costs more than his car. So the dog started looking for a job 🐶",
+ "description": "Dad says the dog costs more than his car, so Biscuit announces he is looking for a job and reads his list of positions. Doorbell. Floor cleaner. Then the neighbor walks by.\n\n#cartoon #animation #funny #dog #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "dog",
+  "dad",
+  "pets",
+  "neighbor",
+  "family"
+ ],
+ "tiktok_caption": "dad said the dog costs more than his car. so the dog is looking for a job 🐶 #cartoon #animation #funny #dog",
+ "cast": [
+  {
+   "id": "biscuit",
+   "name": "Biscuit",
+   "kind": "animal",
+   "ears": "dog",
+   "color": "#d4a373",
+   "belly": "#fefae0",
+   "inner": "#a0522d",
+   "scale": 0.9,
+   "top": {
+    "color": "#e63946",
+    "pattern": "plain"
+   },
+   "accessories": [
+    "tie:#1d3557"
+   ],
+   "eye": "big",
+   "brows": "raised",
+   "label_color": "#f4a261",
+   "voice": {
+    "id": "am_liam",
+    "pitch": 0,
+    "tempo": 1.03
+   }
+  },
+  {
+   "id": "marcus",
+   "name": "Dad Marcus",
+   "kind": "human",
+   "color": "#8d5524",
+   "scale": 1.08,
+   "hair": {
+    "style": "bald",
+    "color": "#2d1b0e"
+   },
+   "top": {
+    "color": "#2a9d8f",
+    "pattern": "hoodie"
+   },
+   "bottom": "#264653",
+   "shoes": "#e9c46a",
+   "accessories": [
+    "beard:#2d1b0e",
+    "cap:#e76f51"
+   ],
+   "brows": "worried",
+   "label_color": "#2a9d8f",
+   "voice": {
+    "id": "am_adam",
+    "pitch": -1,
+    "tempo": 0.98
+   }
+  },
+  {
+   "id": "kayla",
+   "name": "Kayla",
+   "kind": "human",
+   "color": "#8d5524",
+   "scale": 0.92,
+   "hair": {
+    "style": "ponytail",
+    "color": "#1b1b1b"
+   },
+   "top": {
+    "color": "#ffb703",
+    "pattern": "dots",
+    "pattern_color": "#fb8500"
+   },
+   "bottom": "#023047",
+   "shoes": "#ffffff",
+   "accessories": [
+    "bow:#8ecae6"
+   ],
+   "eye": "happy",
+   "label_color": "#ffb703",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 1,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "kim",
+   "name": "Mrs. Kim",
+   "kind": "human",
+   "color": "#f1d3a1",
+   "hair": {
+    "style": "bun",
+    "color": "#bdc3c7"
+   },
+   "top": {
+    "color": "#6a4c93",
+    "pattern": "plain"
+   },
+   "bottom": "#3d405b",
+   "shoes": "#81b29a",
+   "accessories": [
+    "glasses:#c0392b",
+    "scarf:#f28482"
+   ],
+   "eye": "happy",
+   "label_color": "#cdb4db",
+   "voice": {
+    "id": "af_kore",
+    "pitch": -1,
+    "tempo": 0.95
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "biscuit",
+   "text": "Guys. I am looking for a job.",
+   "shot": "biscuit",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "marcus",
+   "text": "Nobody asked the dog to get a job.",
+   "shot": "marcus",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "kayla",
+   "text": "Dad, you said he costs more than your car.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "marcus",
+   "text": "He does. He went to a dog dentist. He has better teeth than me.",
+   "shot": "marcus"
+  },
+  {
+   "spk": "biscuit",
+   "text": "I heard everything. I have ears. They go up.",
+   "shot": "biscuit",
+   "after": "boing"
+  },
+  {
+   "spk": "biscuit",
+   "text": "So. Positions I would consider.",
+   "shot": "biscuit"
+  },
+  {
+   "spk": "kayla",
+   "text": "He made a list. He cannot hold a pen.",
+   "shot": "kayla",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "biscuit",
+   "text": "Position one. Doorbell.",
+   "shot": "biscuit",
+   "gesture": "point"
+  },
+  {
+   "spk": "marcus",
+   "text": "We have a doorbell.",
+   "shot": "marcus"
+  },
+  {
+   "spk": "biscuit",
+   "text": "You have a quiet doorbell. I am a doorbell with passion.",
+   "shot": "biscuit",
+   "gesture": "hips"
+  },
+  {
+   "spk": "kayla",
+   "text": "He barked at the mailman for forty minutes on Tuesday.",
+   "shot": "kayla"
+  },
+  {
+   "spk": "biscuit",
+   "text": "That was a meeting. It went long.",
+   "shot": "biscuit"
+  },
+  {
+   "spk": "marcus",
+   "text": "Nobody pays a doorbell, buddy.",
+   "shot": "marcus"
+  },
+  {
+   "spk": "biscuit",
+   "text": "Position two. Floor cleaner. Kitchen only. Dinner time only.",
+   "shot": "biscuit",
+   "gesture": "point"
+  },
+  {
+   "spk": "kayla",
+   "text": "That is just eating what Dad drops.",
+   "shot": "kayla"
+  },
+  {
+   "spk": "biscuit",
+   "text": "I call it customer service.",
+   "shot": "biscuit",
+   "after": "rimshot"
+  },
+  {
+   "spk": "marcus",
+   "text": "I do not drop that much food.",
+   "shot": "marcus",
+   "gesture": "cross"
+  },
+  {
+   "spk": "biscuit",
+   "text": "Thursday. Half a meatball. I was there for you.",
+   "shot": "biscuit"
+  },
+  {
+   "spk": "biscuit",
+   "text": "Position three. Professional walker.",
+   "shot": "biscuit"
+  },
+  {
+   "spk": "marcus",
+   "text": "You mean dog walker?",
+   "shot": "marcus"
+  },
+  {
+   "spk": "biscuit",
+   "text": "No. I walk you. Every day you get tired at that bench.",
+   "shot": "biscuit",
+   "gesture": "point"
+  },
+  {
+   "spk": "kayla",
+   "text": "He is right, Dad. You sit on that bench like it is your office.",
+   "shot": "TWO"
+  },
+  {
+   "spk": "marcus",
+   "text": "That bench has good energy.",
+   "shot": "marcus",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "biscuit",
+   "text": "I drag him around the park twice. I should get paid by the mile.",
+   "shot": "biscuit"
+  },
+  {
+   "spk": "marcus",
+   "text": "You drag me toward squirrels.",
+   "shot": "marcus"
+  },
+  {
+   "spk": "biscuit",
+   "text": "Squirrels are business contacts.",
+   "shot": "biscuit",
+   "gesture": "think"
+  },
+  {
+   "spk": "biscuit",
+   "text": "Position four. Security.",
+   "shot": "biscuit"
+  },
+  {
+   "spk": "kayla",
+   "text": "He is scared of the vacuum.",
+   "shot": "biscuit"
+  },
+  {
+   "spk": "biscuit",
+   "text": "The vacuum is a very loud man. Anyone would be scared.",
+   "shot": "biscuit"
+  },
+  {
+   "spk": "marcus",
+   "text": "He hid in the bathtub when a leaf blew into the yard.",
+   "shot": "marcus"
+  },
+  {
+   "spk": "biscuit",
+   "text": "It was a big leaf. It was moving with intention.",
+   "shot": "biscuit",
+   "gesture": "arms_up",
+   "after": "sting"
+  },
+  {
+   "spk": "marcus",
+   "text": "Okay. Who would ever hire you?",
+   "shot": "marcus",
+   "gesture": "hips"
+  },
+  {
+   "spk": "biscuit",
+   "text": "Position five. Grandma's lap. Full time, with benefits.",
+   "shot": "biscuit"
+  },
+  {
+   "spk": "kayla",
+   "text": "What benefits?",
+   "shot": "kayla"
+  },
+  {
+   "spk": "biscuit",
+   "text": "Ham.",
+   "shot": "biscuit",
+   "pre": 0.5
+  },
+  {
+   "spk": "marcus",
+   "text": "Grandma lives in Ohio.",
+   "shot": "marcus"
+  },
+  {
+   "spk": "biscuit",
+   "text": "I am willing to relocate.",
+   "shot": "biscuit"
+  },
+  {
+   "spk": "kim",
+   "text": "Biscuit! There you are. Good morning, Marcus.",
+   "shot": "kim",
+   "gesture": "wave",
+   "after": "ding"
+  },
+  {
+   "spk": "marcus",
+   "text": "Good morning, Mrs. Kim. You know my dog?",
+   "shot": "TWO"
+  },
+  {
+   "spk": "kim",
+   "text": "Know him? He works for me.",
+   "shot": "kim"
+  },
+  {
+   "spk": [
+    "marcus",
+    "kayla"
+   ],
+   "text": "He works for you?",
+   "shot": "W",
+   "gesture": "arms_up",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "kim",
+   "text": "Every afternoon he sits in my front window. Security.",
+   "shot": "kim"
+  },
+  {
+   "spk": "kim",
+   "text": "Since he started, no stolen packages. The geese are gone. The mailman is very polite now.",
+   "shot": "kim"
+  },
+  {
+   "spk": "kayla",
+   "text": "Dad. He has had a job this whole time.",
+   "shot": "kayla",
+   "gesture": "point"
+  },
+  {
+   "spk": "marcus",
+   "text": "How does he even get to your house?",
+   "shot": "marcus"
+  },
+  {
+   "spk": "kim",
+   "text": "The hole in your fence. He calls it the commute.",
+   "shot": "kim"
+  },
+  {
+   "spk": "biscuit",
+   "text": "Twenty steps. No traffic.",
+   "shot": "biscuit",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "marcus",
+   "text": "And what do you pay him?",
+   "shot": "kim"
+  },
+  {
+   "spk": "kim",
+   "text": "Two chicken strips a day, a warm blanket and a little dental plan.",
+   "shot": "kim"
+  },
+  {
+   "spk": "kayla",
+   "text": "A dental plan. Dad. The dog dentist.",
+   "shot": "TWO"
+  },
+  {
+   "spk": "kim",
+   "text": "Oh, I paid that. Did you get a bill too?",
+   "shot": "kim"
+  },
+  {
+   "spk": "marcus",
+   "text": "I paid it too. Four hundred dollars.",
+   "shot": "marcus",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "biscuit",
+   "text": "I went twice. My teeth have never been better.",
+   "shot": "biscuit"
+  },
+  {
+   "spk": "marcus",
+   "text": "So the dog has a job, a commute and two dentists.",
+   "shot": "marcus"
+  },
+  {
+   "spk": "kayla",
+   "text": "Dad, what positions would you consider?",
+   "shot": "kayla",
+   "gesture": "point"
+  },
+  {
+   "spk": "marcus",
+   "text": "Me?",
+   "shot": "marcus",
+   "pre": 0.6
+  },
+  {
+   "spk": "kim",
+   "text": "I do need someone to sit on the bench in front of my house. It looks friendly.",
+   "shot": "kim"
+  },
+  {
+   "spk": "marcus",
+   "text": "Sitting on a bench? What does it pay?",
+   "shot": "marcus",
+   "gesture": "think"
+  },
+  {
+   "spk": "kim",
+   "text": "One chicken strip.",
+   "shot": "kim"
+  },
+  {
+   "spk": "marcus",
+   "text": "I will take it.",
+   "shot": "marcus",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "biscuit",
+   "text": "Welcome to the team. You report to me.",
+   "shot": "biscuit",
+   "gesture": "point",
+   "after": "applause"
+  },
+  {
+   "spk": "kayla",
+   "text": "Guys. I am looking for a new family.",
+   "shot": "W",
+   "gesture": "shrug"
+  }
+ ]
+}
