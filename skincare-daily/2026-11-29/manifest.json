@@ -29,7 +29,7 @@
   "@SkincareDurbanWestville": {
    "domain": "skincare.durban",
    "shorts": 3,
-   "videos": 1,
+   "videos": 2,
    "all_pass": true,
    "status": "partial: staged items ready"
   },
@@ -47,12 +47,6 @@
    "handle": "@SkincareDurbanWestville",
    "slot_sast": "2026-11-29 20:00",
    "format": "short",
-   "reason": "catalog exhausted: after the replans no eligible product was left for this slot within the 7-day window (overlap limit: same channel, 7 days)"
-  },
-  {
-   "handle": "@SkincareDurbanWestville",
-   "slot_sast": "2026-11-29 18:00",
-   "format": "regular",
    "reason": "catalog exhausted: after the replans no eligible product was left for this slot within the 7-day window (overlap limit: same channel, 7 days)"
   },
   {
@@ -1495,6 +1489,70 @@
     "pass": true
    },
    "crossday_min_thumb_dist": 49,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.durban",
+   "handle": "@SkincareDurbanWestville",
+   "slot_sast": "2026-11-29 18:00",
+   "format": "video",
+   "slug": "westville-dynamic-skin-strengthening-serum-30ml",
+   "sku": "111508",
+   "variant": "30ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "dynamic skin strengthening serum",
+    "listing_url": "https://dermalogica.co.za/products/dynamic-skin-strengthening-serum-30ml?variant=50681821135162",
+    "checked": "2026-11-29",
+    "packshot": "skincare-daily/2026-11-29/images/d1129-111508-00.jpg",
+    "packshot_sha256": "ba5740e5c6ed5c8f72d3ecf89f7da882cd6227eab32b59243d95f65d1fe7c85f",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/DSSS_PDP_tiles_FinalProductSpotlight.jpg?v=1755175456"
+   },
+   "title": "Dermalogica Dynamic Skin Strengthening Serum 30 mL: Builds Barrier Resilience, and How to Use It",
+   "description": "Dermalogica dynamic skin strengthening serum: builds barrier resilience, from the Westville body care desk.\n\nWe earn a commission if you buy through our link at https://skincare.durban/.\n\n• Builds barrier resilience\n• barrier resilience age resistance\n• How to use: After cleansing, apply over face and neck in light, upward strokes. Follow with broad spectrum SPF for daytime use.\n\nChapters:\n0:00 Overview\n0:40 Directions from the listing\n0:51 First ingredients listed\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/dynamic-skin-strengthening-serum-30ml?variant=50681821135162, checked 2026-11-29); check the current listing before you buy.\n\nShop: https://skincare.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #DynamicSkinStrengtheningSerum #BodyCare",
+   "tags": [
+    "dynamic skin strengthening serum",
+    "dermalogica dynamic skin strengthening serum",
+    "body care",
+    "westville skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 64.5,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-11-29/renders/skincare.durban/westville-dynamic-skin-strengthening-serum-30ml.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-29/renders/skincare.durban/westville-dynamic-skin-strengthening-serum-30ml.mp4",
+   "sha256": "f82e6b40439940531b7b2d711c7babcf4ea530ab6d8c7b56d85341491268f622",
+   "thumbnail_path": "skincare-daily/2026-11-29/renders/skincare.durban/westville-dynamic-skin-strengthening-serum-30ml.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-29/renders/skincare.durban/westville-dynamic-skin-strengthening-serum-30ml.jpg",
+   "thumbnail_sha256": "f48eb12cdc3c8df6e8d1b85d3ee1d63ffba127432f6975d0cdd22e1604d07055",
+   "captions_path": "skincare-daily/2026-11-29/renders/skincare.durban/westville-dynamic-skin-strengthening-serum-30ml.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-29/renders/skincare.durban/westville-dynamic-skin-strengthening-serum-30ml.en.srt",
+   "captions_sha256": "b60f86e817a2daedb3ea35cd263346e400df3c44090b0f86410d9a815df4ccb5",
+   "listing_images": [
+    "skincare-daily/2026-11-29/images/d1129-111508-00.jpg",
+    "skincare-daily/2026-11-29/images/d1129-111508-01.jpg",
+    "skincare-daily/2026-11-29/images/d1129-111508-03.jpg",
+    "skincare-daily/2026-11-29/images/d1129-111508-05.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_bella (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.13,
+    "true_peak": -1.42,
+    "packshot_match": 0.871,
+    "srt_cues": 17,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 57,
    "status": "ready"
   },
   {

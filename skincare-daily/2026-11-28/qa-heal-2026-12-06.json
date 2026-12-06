@@ -1,0 +1,101 @@
+{
+ "summary": {
+  "renders": 2,
+  "passed": 2,
+  "fails": [],
+  "unique_products": true,
+  "free_photos_unique": true,
+  "store_images_shared_between_videos": [],
+  "min_thumb_dist": 127,
+  "min_frame_dist": 103,
+  "similarity_fails": []
+ },
+ "renders": [
+  {
+   "slug": "capetown-dynamic-skin-strengthening-serum-short",
+   "domain": "dermatology.capetown",
+   "format": "short",
+   "product": "dynamic skin strengthening serum",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 35.33,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.36,
+   "true_peak": -1.43,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 71,
+   "desc_bytes": 955,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.871,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.874,
+   "cover_ok": true,
+   "mp4_sha256": "513e5e056f9a056f1c2092584f068c4c704f27f474c11c63a9f65ec8fbbc1e25",
+   "jpg_sha256": "de60e7d637d1048b2334f9b1ed2ad9c5c098dea2643eb02ee3f427866fb693b6",
+   "srt_sha256": "e32809aa6225e0a4cf13018792c9b2ea7281251aaea37daeb38cfe0d2180ec46",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-phyto-nature-firming-serum-40ml-short",
+   "domain": "skincare.joburg",
+   "format": "short",
+   "product": "phyto nature firming serum",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 31.82,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.17,
+   "true_peak": -1.41,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 95,
+   "desc_bytes": 1080,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.947,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.976,
+   "cover_ok": true,
+   "mp4_sha256": "c1131de03a902c9d848d5c2a40c2a854efdc5c6e2b952a8f95138055ff9965d4",
+   "jpg_sha256": "442a7c4ed79dc8640e079baba48f41a0d63670853976a4aa57dff8c65ae5f376",
+   "srt_sha256": "8f92e38dc1f08507d5dac6074b0ef790946a6d1513f42d101fa0dede0385e47c",
+   "pass": true
+  }
+ ],
+ "pairs": [
+  {
+   "a": "capetown-dynamic-skin-strengthening-serum-short",
+   "b": "rosebank-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 127,
+   "frame_dist": 103
+  }
+ ]
+}

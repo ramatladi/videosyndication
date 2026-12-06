@@ -1,0 +1,430 @@
+{
+ "checked": "2026-11-28",
+ "note": "2026-11-28 daily batch (skincare-daily/sk.py)",
+ "channels": {
+  "skincare.joburg": {
+   "locality": "Rosebank",
+   "desk": "Moisturizers & textures",
+   "credential_line": false,
+   "voice": "af_heart",
+   "accent": [
+    74,
+    93,
+    78
+   ],
+   "card_side": "left",
+   "radius": 36,
+   "chip": "pill",
+   "title_weight": "Bold",
+   "transition": "fade",
+   "music": {
+    "root": 57,
+    "bpm": 72,
+    "prog": [
+     [
+      0,
+      4,
+      7,
+      11
+     ],
+     [
+      5,
+      9,
+      12,
+      16
+     ],
+     [
+      2,
+      5,
+      9,
+      12
+     ],
+     [
+      7,
+      11,
+      14,
+      17
+     ]
+    ]
+   }
+  },
+  "skincare.durban": {
+   "locality": "Westville",
+   "desk": "Body care",
+   "credential_line": false,
+   "voice": "af_bella",
+   "accent": [
+    0,
+    121,
+    125
+   ],
+   "card_side": "right",
+   "radius": 16,
+   "chip": "square",
+   "title_weight": "SemiBold",
+   "transition": "smoothleft",
+   "music": {
+    "root": 60,
+    "bpm": 96,
+    "prog": [
+     [
+      0,
+      4,
+      7,
+      12
+     ],
+     [
+      9,
+      12,
+      16,
+      21
+     ],
+     [
+      5,
+      9,
+      12,
+      17
+     ],
+     [
+      7,
+      11,
+      14,
+      19
+     ]
+    ]
+   }
+  },
+  "dermatologist.joburg": {
+   "locality": "Midrand",
+   "desk": "Building a skincare routine",
+   "credential_line": true,
+   "voice": "af_jessica",
+   "accent": [
+    35,
+    59,
+    110
+   ],
+   "card_side": "left",
+   "radius": 8,
+   "chip": "underline",
+   "title_weight": "Bold",
+   "transition": "smoothup",
+   "music": {
+    "root": 55,
+    "bpm": 84,
+    "prog": [
+     [
+      0,
+      3,
+      7,
+      10
+     ],
+     [
+      8,
+      12,
+      15,
+      19
+     ],
+     [
+      3,
+      7,
+      10,
+      14
+     ],
+     [
+      10,
+      14,
+      17,
+      21
+     ]
+    ]
+   }
+  },
+  "dermatology.joburg": {
+   "locality": "Bedfordview",
+   "desk": "Labels & ingredients",
+   "credential_line": true,
+   "voice": "af_nicole",
+   "accent": [
+    96,
+    46,
+    92
+   ],
+   "card_side": "right",
+   "radius": 28,
+   "chip": "pill",
+   "title_weight": "Bold",
+   "transition": "wipeleft",
+   "music": {
+    "root": 50,
+    "bpm": 66,
+    "prog": [
+     [
+      0,
+      3,
+      7,
+      10
+     ],
+     [
+      5,
+      8,
+      12,
+      15
+     ],
+     [
+      7,
+      10,
+      14,
+      17
+     ],
+     [
+      3,
+      7,
+      10,
+      14
+     ]
+    ]
+   }
+  },
+  "dermatology.durban": {
+   "locality": "uMhlanga",
+   "desk": "Hydration & layering",
+   "credential_line": true,
+   "voice": "af_sarah",
+   "accent": [
+    16,
+    96,
+    140
+   ],
+   "card_side": "left",
+   "radius": 44,
+   "chip": "square",
+   "title_weight": "SemiBold",
+   "transition": "dissolve",
+   "music": {
+    "root": 62,
+    "bpm": 104,
+    "prog": [
+     [
+      0,
+      4,
+      7,
+      11
+     ],
+     [
+      7,
+      11,
+      14,
+      18
+     ],
+     [
+      9,
+      12,
+      16,
+      19
+     ],
+     [
+      5,
+      9,
+      12,
+      16
+     ]
+    ]
+   }
+  },
+  "dermatology.capetown": {
+   "locality": "Cape Town",
+   "desk": "Daily sun care",
+   "credential_line": true,
+   "voice": "af_aoede",
+   "accent": [
+    196,
+    92,
+    28
+   ],
+   "card_side": "right",
+   "radius": 22,
+   "chip": "underline",
+   "title_weight": "Bold",
+   "transition": "fadeblack",
+   "music": {
+    "root": 53,
+    "bpm": 112,
+    "prog": [
+     [
+      0,
+      4,
+      7,
+      12
+     ],
+     [
+      5,
+      9,
+      12,
+      17
+     ],
+     [
+      7,
+      11,
+      14,
+      19
+     ],
+     [
+      4,
+      7,
+      11,
+      16
+     ]
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "slug": "capetown-dynamic-skin-strengthening-serum-short",
+   "domain": "dermatology.capetown",
+   "format": "short",
+   "product_name": "dynamic skin strengthening serum",
+   "spoken_name": "dynamic skin strengthening serum",
+   "product_url": "https://dermalogica.co.za/products/dynamic-skin-strengthening-serum-30ml?variant=50681821135162",
+   "packshot": "d1128-111508-00.jpg",
+   "title": "Reading the Label: Dermalogica Dynamic Skin Strengthening Serum #shorts",
+   "lead": "Dermalogica dynamic skin strengthening serum: builds barrier resilience, from the Cape Town daily sun care desk.",
+   "facts": [
+    "Builds barrier resilience",
+    "barrier resilience age resistance",
+    "How to use: After cleansing, apply over face and neck in light, upward strokes. Follow with broad spectrum SPF for daytime use."
+   ],
+   "tags": [
+    "dynamic skin strengthening serum",
+    "dermalogica dynamic skin strengthening serum",
+    "daily sun care",
+    "cape town skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #DynamicSkinStrengtheningSerum #DaytimeRoutine #shorts",
+   "thumb": {
+    "text": "Key ingredients",
+    "kicker": "CAPE TOWN",
+    "layout": "photo",
+    "photo": "d1128-111508-03.jpg",
+    "centering": [
+     0.5,
+     0.4
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "On the label",
+     "say": "Cape Town daily sun care desk: Dermalogica dynamic skin strengthening serum, thirty milliliters. Sun care runs all day, so today it is a product that sits next to your SPF. Today: what's on the label."
+    },
+    {
+     "type": "bullets",
+     "image": "d1128-111508-01.jpg",
+     "kicker": "ON THE LABEL",
+     "headline": "First ingredients listed",
+     "items": [
+      "Water",
+      "Propanediol",
+      "Squalane",
+      "Glycerin"
+     ],
+     "say": "The ingredient list starts with Water, Propanediol, Squalane, Glycerin, Butylene Glycol."
+    },
+    {
+     "type": "figure",
+     "image": "d1128-111508-03.jpg",
+     "kicker": "KEY INGREDIENTS",
+     "headline": "Milky serum powered by BioShield utilizes",
+     "say": "Milky serum powered by BioShield utilizes a biomimetic peptide, antioxidants and Squalane to help fortify barrier defenses."
+    },
+    {
+     "type": "end",
+     "sub": "30 mL",
+     "say": "That's Dermalogica dynamic skin strengthening serum. The link is in the description."
+    }
+   ],
+   "sku": "111508",
+   "variant": "30ml",
+   "slot_sast": "20:00",
+   "tier": "c",
+   "tier_why": "face product covered from the sun angle",
+   "angle": "ingredients",
+   "script_overlap_max": 0.88,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "rosebank-phyto-nature-firming-serum-40ml-short",
+   "domain": "skincare.joburg",
+   "format": "short",
+   "product_name": "phyto nature firming serum",
+   "spoken_name": "phyto nature firming serum",
+   "product_url": "https://dermalogica.co.za/products/phyto-nature-firming-serum-40ml-111369?variant=46591303483706",
+   "packshot": "d1128-111369-00.png",
+   "title": "What Dermalogica Phyto Nature Firming Serum 40 mL Does: Flash-firms, Lifts, Revitalizes #shorts",
+   "lead": "Dermalogica phyto nature firming serum: flash-firms, lifts, revitalizes, from the Rosebank moisturizer and texture desk.",
+   "facts": [
+    "Flash-firms, lifts, revitalizes",
+    "Reduces visible wrinkles in just 4 weeks",
+    "Double skin's luminosity after just 1 application",
+    "Minimizes the appearance of fine lines after just 1 application",
+    "How to use: Dispense 1-2 pumps into the palm of your hand. Blend the two serums and smooth over cleansed face and neck. Can be used morning and/or evening. Follow with your moisturizer."
+   ],
+   "tags": [
+    "phyto nature firming serum",
+    "dermalogica phyto nature firming serum",
+    "moisturizer and texture",
+    "rosebank skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #PhytoNatureFirmingSerum #MoisturizerDesk #shorts",
+   "thumb": {
+    "text": "Texture check",
+    "kicker": "ROSEBANK",
+    "layout": "right"
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "40 mL · Flash-firms, lifts, revitalizes",
+     "say": "Rosebank moisturizer and texture desk: Dermalogica phyto nature firming serum, forty milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1128-111369-02.jpg",
+     "kicker": "BENEFITS",
+     "headline": "Reduces visible wrinkles in just 4 weeks",
+     "say": "It reduces visible wrinkles in just 4 weeks, and double skin's luminosity after just 1 application."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Dispense 1-2 pumps into the palm",
+      "Blend the two serums",
+      "Can be used morning and/or evening"
+     ],
+     "say": "Dispense 1-2 pumps into the palm of your hand. Blend the two serums and smooth over cleansed face and neck. Can be used morning and/or evening. Follow with your moisturizer.",
+     "image": "d1128-111369-02.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "40 mL",
+     "say": "That's Dermalogica phyto nature firming serum. The link is in the description."
+    }
+   ],
+   "sku": "111369",
+   "variant": "40ml",
+   "slot_sast": "20:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  }
+ ]
+}
