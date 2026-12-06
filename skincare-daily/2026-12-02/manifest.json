@@ -5,6 +5,13 @@
  "commission_disclosure": "description only",
  "language": "American English",
  "channels": {
+  "@DermatologistJoburgMidrand": {
+   "domain": "dermatologist.joburg",
+   "shorts": 4,
+   "videos": 2,
+   "all_pass": true,
+   "status": "ready"
+  },
   "@DermatologyCapeTown": {
    "domain": "dermatology.capetown",
    "shorts": 4,
@@ -14,175 +21,421 @@
   },
   "@DermatologyDurbanUmhlanga": {
    "domain": "dermatology.durban",
-   "shorts": 1,
-   "videos": 0,
+   "shorts": 4,
+   "videos": 2,
    "all_pass": true,
-   "status": "partial: staged items ready"
+   "status": "ready"
   },
   "@DermatologyJoburgBedfordview": {
    "domain": "dermatology.joburg",
-   "shorts": 1,
-   "videos": 0,
+   "shorts": 4,
+   "videos": 2,
    "all_pass": true,
-   "status": "partial: staged items ready"
+   "status": "ready"
   },
   "@SkincareDurbanWestville": {
    "domain": "skincare.durban",
-   "shorts": 2,
+   "shorts": 4,
    "videos": 2,
    "all_pass": true,
-   "status": "partial: staged items ready"
+   "status": "ready"
   },
   "@SkincareJoburgRosebank": {
    "domain": "skincare.joburg",
-   "shorts": 1,
-   "videos": 0,
+   "shorts": 4,
+   "videos": 2,
    "all_pass": true,
-   "status": "partial: staged items ready"
+   "status": "ready"
   }
  },
  "not_staged": [],
- "unfilled_slots": [
+ "unfilled_slots": [],
+ "items": [
   {
-   "handle": "@SkincareJoburgRosebank",
-   "slot_sast": "2026-12-02 12:00",
-   "format": "short",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@SkincareJoburgRosebank",
-   "slot_sast": "2026-12-02 16:00",
-   "format": "short",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@SkincareJoburgRosebank",
-   "slot_sast": "2026-12-02 20:00",
-   "format": "short",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@SkincareJoburgRosebank",
-   "slot_sast": "2026-12-02 10:00",
-   "format": "regular",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@SkincareJoburgRosebank",
-   "slot_sast": "2026-12-02 18:00",
-   "format": "regular",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@SkincareDurbanWestville",
-   "slot_sast": "2026-12-02 16:00",
-   "format": "short",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@SkincareDurbanWestville",
-   "slot_sast": "2026-12-02 20:00",
-   "format": "short",
-   "reason": "not produced in this run"
-  },
-  {
+   "domain": "dermatologist.joburg",
    "handle": "@DermatologistJoburgMidrand",
    "slot_sast": "2026-12-02 08:00",
    "format": "short",
-   "reason": "not produced in this run"
+   "slug": "midrand-breakout-clearing-foaming-wash-295ml-short",
+   "sku": "111419",
+   "variant": "295ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "breakout clearing foaming wash",
+    "listing_url": "https://dermalogica.co.za/products/breakout-clearing-foaming-wash-breakout-clearing-foaming-wash?variant=45975458283834",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111419-00.jpg",
+    "packshot_sha256": "8f1c5000536481045412287485683f6408d6bc2c2bd9d9c0dedfeca9ca0343e1",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/6ozproductimage_f9de28b5-4e6e-49f8-b705-a9948c0b918c.jpg?v=1761902713"
+   },
+   "title": "Dermalogica Breakout Clearing Foaming Wash 295 mL Review: Fights Breakouts and Deep Cleans #shorts",
+   "description": "Dermalogica breakout clearing foaming wash: fights breakouts and deep cleans, from the Midrand routine desk.\n\nWe earn a commission if you buy through our link at https://dermatologist.joburg/.\n\n• Fights breakouts and deep cleans\n• Salicylic Acid dives deep into pores, clearing dead skin cells and trapped oils to help wipe out existing and future breakouts\n• Formulated with 8 botanicals including Tea Tree, Lavender and Camellia\n• Sinensis, known to gently soothe and calm irritated skin Orange Peel Extract revives, energizes, and refreshes\n• How to use: Morning and night, lather a small amount in damp hands, then rub over face, neck, chest ... anywhere you want to wipe out dirt and breakouts. Keep out of your eyes. Rinse thoroughly with warm water.\n\ndermatologist.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/breakout-clearing-foaming-wash-breakout-clearing-foaming-wash?variant=45975458283834, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatologist.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #BreakoutClearingFoamingWash #RoutineBuilder #shorts",
+   "tags": [
+    "breakout clearing foaming wash",
+    "dermalogica breakout clearing foaming wash",
+    "routine",
+    "midrand skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 32.12,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-breakout-clearing-foaming-wash-295ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-breakout-clearing-foaming-wash-295ml-short.mp4",
+   "sha256": "b890a5fa2e9c892c88de827efe8807d693f9b9705ef05a020df409e2ec0ff73d",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-breakout-clearing-foaming-wash-295ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-breakout-clearing-foaming-wash-295ml-short.jpg",
+   "thumbnail_sha256": "6a2be4d1f9ac8424ccb8bc922bb57f72ca2b0723ce89163915cf0530c1f8f8db",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-breakout-clearing-foaming-wash-295ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-breakout-clearing-foaming-wash-295ml-short.en.srt",
+   "captions_sha256": "6771c739625423e54070161cd9415f6b09d1b02dc79dd0ae61cfc6dbbe214f57",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111419-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111419-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111419-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111419-08.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_jessica (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.4,
+    "true_peak": -1.97,
+    "packshot_match": 0.889,
+    "srt_cues": 9,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 50,
+   "status": "ready"
   },
   {
+   "domain": "dermatologist.joburg",
+   "handle": "@DermatologistJoburgMidrand",
+   "slot_sast": "2026-12-02 10:00",
+   "format": "video",
+   "slug": "midrand-magnetic-afterglow-cleanser-295ml",
+   "sku": "811512",
+   "variant": "295ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "magnetic[+] afterglow cleanser",
+    "listing_url": "https://dermalogica.co.za/products/magnetic-afterglow-cleanser-150ml?variant=51541833548090",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-811512-00.jpg",
+    "packshot_sha256": "9fe5f48ae08773e668b584efeafb6e4b792bc5996c771c2613198591f51df0ff",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/MAGC_Benefits_10oz.webp?v=1751638687"
+   },
+   "title": "Dermalogica Magnetic[+] Afterglow Cleanser 295 mL: Cleanse, Magnetize, Glow, and How to Use It",
+   "description": "Dermalogica magnetic[+] afterglow cleanser: cleanse, magnetize, glow, from the Midrand routine desk.\n\nWe earn a commission if you buy through our link at https://dermatologist.joburg/.\n\n• Cleanse, magnetize, glow\n• Deposits long-lasting hydration + nutrients\n• Renews + revitalizes skin daily\n• Refreshing cleanse leaves a lasting glow\n• How to use: Massage onto dampened face and neck. Rinse with warm water. Keep out of eyes. Stop using if you experience redness or itching.\n\nChapters:\n0:00 Overview\n0:15 Cleanse, magnetize, glow\n0:37 All skin types, especially dehydrated skin\n0:48 Directions from the listing\n\ndermatologist.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/magnetic-afterglow-cleanser-150ml?variant=51541833548090, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatologist.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #MagneticAfterglowCleanser #RoutineBuilder",
+   "tags": [
+    "magnetic[+] afterglow cleanser",
+    "dermalogica magnetic[+] afterglow cleanser",
+    "routine",
+    "midrand skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 61.84,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-magnetic-afterglow-cleanser-295ml.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-magnetic-afterglow-cleanser-295ml.mp4",
+   "sha256": "88949738828ab766a37fb8db948886f527ad0058afffe24a2b90182ae5d8a9df",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-magnetic-afterglow-cleanser-295ml.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-magnetic-afterglow-cleanser-295ml.jpg",
+   "thumbnail_sha256": "e97e6fcd388f32eb35bd51c468667f98b3ae8ea3cee530f11b31aff7fca821a2",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-magnetic-afterglow-cleanser-295ml.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-magnetic-afterglow-cleanser-295ml.en.srt",
+   "captions_sha256": "ee456f25b566798cec011e5a34d8fb5a30c22c0d2c5099f5ec64ddcdcc964c00",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-811512-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-811512-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-811512-04.jpg",
+    "skincare-daily/2026-12-02/images/d1202-811512-06.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_jessica (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.44,
+    "true_peak": -1.91,
+    "packshot_match": 0.856,
+    "srt_cues": 20,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 53,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatologist.joburg",
    "handle": "@DermatologistJoburgMidrand",
    "slot_sast": "2026-12-02 12:00",
    "format": "short",
-   "reason": "not produced in this run"
+   "slug": "midrand-oil-to-foam-total-cleanser-250ml-short",
+   "sku": "111474",
+   "variant": "250ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "oil to foam total cleanser",
+    "listing_url": "https://dermalogica.co.za/products/oil-to-foam-total-cleanser-111474?variant=46591254921530",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111474-00.png",
+    "packshot_sha256": "b2631c3d4ed44820c6cff3bdfd8ab8f71fdf53e21cc4652e7e2445a350da9dbd",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Larger_1462f545-0d44-4794-936a-0623d963d40b.png?v=1698674251"
+   },
+   "title": "Dermalogica Oil to Foam Total Cleanser 250 mL, Explained Fast: Cleanses and Removes Make-up #shorts",
+   "description": "Dermalogica oil to foam total cleanser: cleanses and removes make-up, from the Midrand routine desk.\n\nWe earn a commission if you buy through our link at https://dermatologist.joburg/.\n\n• Cleanses and removes make-up\n• Leaves skin feeling ultra-clean and smooth\n• Gel-oil melts away make-up, sebum, and sunscreen\n• Cleanses away impurities and debris\n• How to use: Slightly dampen face. Massage gel-oil over face and eyes to dissolve surface oil and dirt. Wet hands and continue massaging to create a foam to wash away make-up, sebum, and sunscreen. Rinse with warm water.\n\ndermatologist.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/oil-to-foam-total-cleanser-111474?variant=46591254921530, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatologist.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #OiltoFoamTotalCleanser #RoutineBuilder #shorts",
+   "tags": [
+    "oil to foam total cleanser",
+    "dermalogica oil to foam total cleanser",
+    "routine",
+    "midrand skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 31.5,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-oil-to-foam-total-cleanser-250ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-oil-to-foam-total-cleanser-250ml-short.mp4",
+   "sha256": "11159a4610eaee516641f608f55b46eb4a845276b6dba608049f79694ed968f9",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-oil-to-foam-total-cleanser-250ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-oil-to-foam-total-cleanser-250ml-short.jpg",
+   "thumbnail_sha256": "60ac87f2c6c6ffa0e51583c256b78a4c7999897e834f3ea99034c1fbc971a490",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-oil-to-foam-total-cleanser-250ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-oil-to-foam-total-cleanser-250ml-short.en.srt",
+   "captions_sha256": "b25bf46d2e9fd81b0ad5e209eda5ece0350d7bae41b4efff034d38c240680431",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111474-00.png",
+    "skincare-daily/2026-12-02/images/d1202-111474-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111474-02.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_jessica (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.41,
+    "true_peak": -1.82,
+    "packshot_match": 0.957,
+    "srt_cues": 9,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 50,
+   "status": "ready"
   },
   {
+   "domain": "dermatologist.joburg",
    "handle": "@DermatologistJoburgMidrand",
    "slot_sast": "2026-12-02 16:00",
    "format": "short",
-   "reason": "not produced in this run"
+   "slug": "midrand-clearing-skin-wash-500ml-short",
+   "sku": "W101717",
+   "variant": "500ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "clearing skin wash",
+    "listing_url": "https://dermalogica.co.za/products/clearing-skin-wash-clearing-skin-wash?variant=45975459332410",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-W101717-00.png",
+    "packshot_sha256": "237901d4acc6fe2a46680132074ca2abfacc817adeeecb01ad19b351b65ad2b8",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Larger_8e69392a-be42-4afb-af0f-5cc755585ecc.png?v=1698720675"
+   },
+   "title": "Dermalogica Clearing Skin Wash 500 mL, Explained Fast: Clearing Oil and Prevents Breakouts #shorts",
+   "description": "Dermalogica clearing skin wash: clearing oil and prevents breakouts, from the Midrand routine desk.\n\nWe earn a commission if you buy through our link at https://dermatologist.joburg/.\n\n• Clearing oil and prevents breakouts\n• Helps prevent future breakouts Soothing botanicals help calm irritation\n• Clears away excess oil without stripping skin\n• How to use: Work a pea-sized amount into a lather in wet hands. Apply to dampened face and neck, massaging in circular motions while concentrating on areas of congestion and oiliness. Avoid eye area. Rinse thoroughly with warm water.\n\ndermatologist.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/clearing-skin-wash-clearing-skin-wash?variant=45975459332410, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatologist.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #ClearingSkinWash #RoutineBuilder #shorts",
+   "tags": [
+    "clearing skin wash",
+    "dermalogica clearing skin wash",
+    "routine",
+    "midrand skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 27.33,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-clearing-skin-wash-500ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-clearing-skin-wash-500ml-short.mp4",
+   "sha256": "2426becf20bf92d1baa3fc78524e55b746b89afa62e72cfb52e783acba8acbca",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-clearing-skin-wash-500ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-clearing-skin-wash-500ml-short.jpg",
+   "thumbnail_sha256": "f5c4dbb213841fe4f9103c9f9461772b4b8ab496b7ed4c604c7252718e6a2622",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-clearing-skin-wash-500ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-clearing-skin-wash-500ml-short.en.srt",
+   "captions_sha256": "68a6379c57b69f7b31857e894f3a6b460f5b94042a6bd9401adf430f1ac6a692",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-W101717-00.png",
+    "skincare-daily/2026-12-02/images/d1202-W101717-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-W101717-04.jpg",
+    "skincare-daily/2026-12-02/images/d1202-W101717-06.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_jessica (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.43,
+    "true_peak": -1.95,
+    "packshot_match": 0.952,
+    "srt_cues": 8,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 47,
+   "status": "ready"
   },
   {
+   "domain": "dermatologist.joburg",
+   "handle": "@DermatologistJoburgMidrand",
+   "slot_sast": "2026-12-02 18:00",
+   "format": "video",
+   "slug": "midrand-dynamic-skin-retinol-serum-10ml",
+   "sku": "411465",
+   "variant": "10ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "dynamic skin retinol serum",
+    "listing_url": "https://dermalogica.co.za/products/dynamic-skin-retinol-serum-30ml-111465?variant=50408435319098",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-411465-00.jpg",
+    "packshot_sha256": "305b297e31922b4ff021fa2f97d45cf81250a3e94220de6c6ce0fc084666a577",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/2024_Dynamic_Skin_Retinol_Serum_Travel_Ecomm_Rendering_0.34oz_FRONT.jpg?v=1737620137"
+   },
+   "title": "Dermalogica Dynamic Skin Retinol Serum Sizes and How to Use It",
+   "description": "Dermalogica dynamic skin retinol serum: retexturizes and evens skin tone, from the Midrand routine desk.\n\nWe earn a commission if you buy through our link at https://dermatologist.joburg/.\n\n• Retexturizes and evens skin tone\n• Helps reverse the appearance of wrinkles\n• Retexturizes for smoother skin\n• Reduces the appearance of pores\n• Evens skin tone\n• How to use: Start by cleansing your face using your preferred cleanser. Once your face is clean and dry, take a small amount of the product and apply it evenly over your entire face. Make sure to avoid getting the product into your eyes. For best results, it is recommended to use the product nightly\n\nChapters:\n0:00 Overview\n0:10 Bottle: Glass\n0:25 Directions from the listing\n0:43 Overview\n\ndermatologist.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/dynamic-skin-retinol-serum-30ml-111465?variant=50408435319098, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatologist.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #DynamicSkinRetinolSerum #RoutineBuilder",
+   "tags": [
+    "dynamic skin retinol serum",
+    "dermalogica dynamic skin retinol serum",
+    "routine",
+    "midrand skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 54.05,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-dynamic-skin-retinol-serum-10ml.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-dynamic-skin-retinol-serum-10ml.mp4",
+   "sha256": "7ca3dd8fb5c3ad458927b3173f9b67d5df071a0bae22558579f263583ac89e66",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-dynamic-skin-retinol-serum-10ml.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-dynamic-skin-retinol-serum-10ml.jpg",
+   "thumbnail_sha256": "1ec1aa3726467c3eb004d14a122a048a12c5b5487dc1670e9d0e05789fded005",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-dynamic-skin-retinol-serum-10ml.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-dynamic-skin-retinol-serum-10ml.en.srt",
+   "captions_sha256": "8b21e3e3e92a891650883fd90dade48c383f1b35c9422faa2c64b2aa69c69916",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-411465-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-411465-01.png",
+    "skincare-daily/2026-12-02/images/d1202-411465-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-411465-03.jpg",
+    "skincare-daily/2026-12-02/images/d1202-411465-07.jpg",
+    "skincare-daily/2026-12-02/images/d1202-411465-08.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_jessica (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.44,
+    "true_peak": -1.89,
+    "packshot_match": 0.97,
+    "srt_cues": 17,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 48,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatologist.joburg",
    "handle": "@DermatologistJoburgMidrand",
    "slot_sast": "2026-12-02 20:00",
    "format": "short",
-   "reason": "not produced in this run"
+   "slug": "midrand-smart-eye-density-undereye-serum-short",
+   "sku": "111525",
+   "variant": "Default Title",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "smart eye density undereye serum",
+    "listing_url": "https://dermalogica.co.za/products/smart-eye-density-undereye-serum?variant=53858274574650",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111525-00.png",
+    "packshot_sha256": "a7d47c38efff2414187701ab6660c5c7934a19e001b2241352185f43d06022da",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Smart_Eye_Density_0.5_OZ_BTL_FRONT_7ee4475e-4b30-4fdd-9ed0-a4f6ba5a6b8b.png?v=1786449429"
+   },
+   "title": "Dermalogica Smart Eye Density Undereye Serum Review: Rebuilds Undereye Density #shorts",
+   "description": "Dermalogica smart eye density undereye serum: rebuilds undereye density, from the Midrand routine desk.\n\nWe earn a commission if you buy through our link at https://dermatologist.joburg/.\n\n• Rebuilds undereye density\n• Visibly rebuilds undereye density\n• Plumps + hydrates for immediate volume\n• Visibly diminishes discoloration\n• How to use: Dispense a dot onto the ring finger. Using a gentle tapping motion, apply under the eye and along the orbital bone, starting at the inner corner under the eye and moving outward toward the temple. Use twice daily.\n\ndermatologist.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/smart-eye-density-undereye-serum?variant=53858274574650, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatologist.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #SmartEyeDensityUndereyeSerum #RoutineBuilder #shorts",
+   "tags": [
+    "smart eye density undereye serum",
+    "dermalogica smart eye density undereye serum",
+    "routine",
+    "midrand skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 27.33,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-smart-eye-density-undereye-serum-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-smart-eye-density-undereye-serum-short.mp4",
+   "sha256": "364ce2a909e5f61140754c749733b69a981c287dd6d921aa7401c94ccd7a6a45",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-smart-eye-density-undereye-serum-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-smart-eye-density-undereye-serum-short.jpg",
+   "thumbnail_sha256": "4a49ebdf6d4ee72816cf9db7396e571295813d1572c6692afdc9a04883a7d3c1",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-smart-eye-density-undereye-serum-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatologist.joburg/midrand-smart-eye-density-undereye-serum-short.en.srt",
+   "captions_sha256": "98f50f61fd22d9d03fac8504af20c7807af16c73879d30801dcb0736b3a2d950",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111525-00.png",
+    "skincare-daily/2026-12-02/images/d1202-111525-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111525-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111525-08.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_jessica (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.22,
+    "true_peak": -1.95,
+    "packshot_match": 0.996,
+    "srt_cues": 7,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 55,
+   "status": "ready"
   },
-  {
-   "handle": "@DermatologistJoburgMidrand",
-   "slot_sast": "2026-12-02 10:00",
-   "format": "regular",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@DermatologistJoburgMidrand",
-   "slot_sast": "2026-12-02 18:00",
-   "format": "regular",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@DermatologyJoburgBedfordview",
-   "slot_sast": "2026-12-02 12:00",
-   "format": "short",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@DermatologyJoburgBedfordview",
-   "slot_sast": "2026-12-02 16:00",
-   "format": "short",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@DermatologyJoburgBedfordview",
-   "slot_sast": "2026-12-02 20:00",
-   "format": "short",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@DermatologyJoburgBedfordview",
-   "slot_sast": "2026-12-02 10:00",
-   "format": "regular",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@DermatologyJoburgBedfordview",
-   "slot_sast": "2026-12-02 18:00",
-   "format": "regular",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@DermatologyDurbanUmhlanga",
-   "slot_sast": "2026-12-02 12:00",
-   "format": "short",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@DermatologyDurbanUmhlanga",
-   "slot_sast": "2026-12-02 16:00",
-   "format": "short",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@DermatologyDurbanUmhlanga",
-   "slot_sast": "2026-12-02 20:00",
-   "format": "short",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@DermatologyDurbanUmhlanga",
-   "slot_sast": "2026-12-02 10:00",
-   "format": "regular",
-   "reason": "not produced in this run"
-  },
-  {
-   "handle": "@DermatologyDurbanUmhlanga",
-   "slot_sast": "2026-12-02 18:00",
-   "format": "regular",
-   "reason": "not produced in this run"
-  }
- ],
- "items": [
   {
    "domain": "dermatology.capetown",
    "handle": "@DermatologyCapeTown",
@@ -625,6 +878,330 @@
    "status": "ready"
   },
   {
+   "domain": "dermatology.durban",
+   "handle": "@DermatologyDurbanUmhlanga",
+   "slot_sast": "2026-12-02 10:00",
+   "format": "video",
+   "slug": "umhlanga-breakout-clearing-booster-30ml",
+   "sku": "111295",
+   "variant": "30ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "breakout clearing booster",
+    "listing_url": "https://dermalogica.co.za/products/breakout-clearing-booster-30ml-111295?variant=46583581442362",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111295-00.jpg",
+    "packshot_sha256": "52929c3d5e2400f2de7ecf8918e745f25a98a3ea1a90385b1885348431c4e818",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/01-Packaging.jpg?v=1761904222"
+   },
+   "title": "Dermalogica Breakout Clearing Booster 30 mL Explained: Soothes and Rapidly Clears Skin",
+   "description": "Dermalogica breakout clearing booster: soothes and rapidly clears skin, from the uMhlanga hydration and layering desk.\n\nWe earn a commission if you buy through our link at https://dermatology.durban/.\n\n• Soothes and rapidly clears skin\n• Niacinamide reinforces skin’s defensive barrier and helps to even skin tone Seaweed-derived\n• Crispus Extract locks in moisture to help, soothe irritated skin Cruelty-free, gluten-free and vegan\n• How to use: Apply directly to blemish or breakout area, or apply a thin layer all over the face under moisturizer for breakout prevention.\n\nChapters:\n0:00 Overview\n0:16 Soothes and rapidly clears skin\n0:36 Crispus Extract locks in moisture to help\n0:49 Apply directly to blemish or breakout\n\ndermatology.durban is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/breakout-clearing-booster-30ml-111295?variant=46583581442362, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #BreakoutClearingBooster #LayeringGuide",
+   "tags": [
+    "breakout clearing booster",
+    "dermalogica breakout clearing booster",
+    "hydration and layering",
+    "umhlanga skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 71.03,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-breakout-clearing-booster-30ml.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-breakout-clearing-booster-30ml.mp4",
+   "sha256": "ab8d365bb5ea19b7014bbb62d676ae24a7c212fcf8fc7a399fb3099255e18692",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-breakout-clearing-booster-30ml.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-breakout-clearing-booster-30ml.jpg",
+   "thumbnail_sha256": "dc59690ebae0f9378f85606c5fdac07b77c631c85d9a23c4366871ab311261f2",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-breakout-clearing-booster-30ml.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-breakout-clearing-booster-30ml.en.srt",
+   "captions_sha256": "c2f3bca99c191df977cc8dbd073001e1c4d36ac87ef428861274febc77e81e32",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111295-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111295-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111295-04.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111295-05.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111295-06.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_sarah (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.39,
+    "true_peak": -1.47,
+    "packshot_match": 0.942,
+    "srt_cues": 22,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 51,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.durban",
+   "handle": "@DermatologyDurbanUmhlanga",
+   "slot_sast": "2026-12-02 12:00",
+   "format": "short",
+   "slug": "umhlanga-intensive-moisture-balance-150ml-short",
+   "sku": "811327",
+   "variant": "150ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "intensive moisture balance",
+    "listing_url": "https://dermalogica.co.za/products/intensive-moisture-balance-intensive-moisture-balance?variant=45975450550586",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-811327-00.png",
+    "packshot_sha256": "b9db6e4fc115142f1f7fe3a97440129144974f954493bfc32c0b9dacb470bf1f",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Largest.png?v=1716447454"
+   },
+   "title": "Dermalogica Intensive Moisture Balance: Every Size in Under a Minute (Layering Guide) #shorts",
+   "description": "Dermalogica intensive moisture balance: moisturizes dry, depleted skin, from the uMhlanga hydration and layering desk.\n\nWe earn a commission if you buy through our link at https://dermatology.durban/.\n\n• Moisturizes dry, depleted skin\n• Strengthens the skin's lipid barrier\n• Helps rebalance the skin's microbiome Intensely moisturizes dry, depleted skin\n• How to use: After cleansing and toning, apply over face and neck in light, upward strokes. Use twice daily, morning and night.\n\ndermatology.durban is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/intensive-moisture-balance-intensive-moisture-balance?variant=45975450550586, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #IntensiveMoistureBalance #LayeringGuide #shorts",
+   "tags": [
+    "intensive moisture balance",
+    "dermalogica intensive moisture balance",
+    "hydration and layering",
+    "umhlanga skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 37.04,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-intensive-moisture-balance-150ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-intensive-moisture-balance-150ml-short.mp4",
+   "sha256": "f297a8c4485e3a60225b440cda1f064467f20052c6d704550559ea1f69e97c97",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-intensive-moisture-balance-150ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-intensive-moisture-balance-150ml-short.jpg",
+   "thumbnail_sha256": "0cf30a04c67965800290dbec3017927e0b28114b1700575dd1ff3070b4ef0e85",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-intensive-moisture-balance-150ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-intensive-moisture-balance-150ml-short.en.srt",
+   "captions_sha256": "34acc5a264b1d1e4e89c7e75e2915418844254a5bff29c86008693a4e2e30e50",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-811327-00.png",
+    "skincare-daily/2026-12-02/images/d1202-811327-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-811327-03.jpg",
+    "skincare-daily/2026-12-02/images/d1202-811327-04.jpg",
+    "skincare-daily/2026-12-02/images/d1202-811327-05.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_sarah (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.38,
+    "true_peak": -2.02,
+    "packshot_match": 0.942,
+    "srt_cues": 11,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 51,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.durban",
+   "handle": "@DermatologyDurbanUmhlanga",
+   "slot_sast": "2026-12-02 16:00",
+   "format": "short",
+   "slug": "umhlanga-dark-spot-solutions-kit-short",
+   "sku": "111403INT",
+   "variant": "Skin Kits",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "dark spot solutions kit",
+    "listing_url": "https://dermalogica.co.za/products/dark-spot-solutions-kit-111403int?variant=46588883927354",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111403INT-00.png",
+    "packshot_sha256": "a78b9f5a5f4ab57c15d4b8acd31bcc60a65b31dab54542f99042eb908d0a9b1f",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Medium_827d309a-6ab7-464f-af96-46d37968d59f.png?v=1698907246"
+   },
+   "title": "Dermalogica Dark Spot Solutions Kit, Explained Fast: Fades and Prevents Dark Spots #shorts",
+   "description": "Dermalogica dark spot solutions kit: fades and prevents dark spots, from the uMhlanga hydration and layering desk.\n\nWe earn a commission if you buy through our link at https://dermatology.durban/.\n\n• Fades and prevents dark spots\n• What's inside: PowerBright Dark Spot Serum (10ml); PowerBright Moisturizer (12ml); PowerBright Overnight Cream (15ml)\n• start fading the appearance of dark spots within days. Defend: daily moisturizer helps shield against dark spots. Restore: nourishing nighttime cream optimizes skin moisture recovery and helps restore luminosity\n• How to use: powerbright dark spot serum: Each morning after cleansing and toning, apply one pump over face and neck in light, upward strokes. Allow one minute for product absorption. powerbright moisturizer spf 50: Apply over face and neck, avoiding the eye area, preferably 30 minutes prior to sun e\n\ndermatology.durban is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/dark-spot-solutions-kit-111403int?variant=46588883927354, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #DarkSpotSolutionsKit #LayeringGuide #shorts",
+   "tags": [
+    "dark spot solutions kit",
+    "dermalogica dark spot solutions kit",
+    "hydration and layering",
+    "umhlanga skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 30.21,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-dark-spot-solutions-kit-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-dark-spot-solutions-kit-short.mp4",
+   "sha256": "5a1f497872ccf5dca607894012ba12a2b51cd27d6015ab349e4ec87b333b6320",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-dark-spot-solutions-kit-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-dark-spot-solutions-kit-short.jpg",
+   "thumbnail_sha256": "b6f66131b4da0b37bc7b421a8add140d252b495206bfe6a11b3861e474cb3c6e",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-dark-spot-solutions-kit-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-dark-spot-solutions-kit-short.en.srt",
+   "captions_sha256": "7a57303008d92f7cd32651569118a72e55b7d80083eb4210affaac92e082ae31",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111403INT-00.png",
+    "skincare-daily/2026-12-02/images/d1202-111403INT-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111403INT-02.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_sarah (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.33,
+    "true_peak": -1.43,
+    "packshot_match": 0.919,
+    "srt_cues": 7,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 48,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.durban",
+   "handle": "@DermatologyDurbanUmhlanga",
+   "slot_sast": "2026-12-02 18:00",
+   "format": "video",
+   "slug": "umhlanga-skin-smoothing-cream-50ml",
+   "sku": "111324",
+   "variant": "50ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "skin smoothing cream",
+    "listing_url": "https://dermalogica.co.za/products/skin-smoothing-cream-skin-smoothing-cream?variant=45975454908730",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111324-00.jpg",
+    "packshot_sha256": "a0ac2faea67e7f715e86577d2b46eac11f5c7847907aaf052b4ddf80709a66e2",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Skin_Smoothing_Cream_1.7oz_Primary_FRONT_ac448f94-1518-4080-9639-c8b09fd13c01.jpg?v=1778851913"
+   },
+   "title": "Dermalogica Skin Smoothing Cream 50 mL: Where It Fits in a Routine, Step by Step",
+   "description": "Dermalogica skin smoothing cream: provides 48 hours of hydration, from the uMhlanga hydration and layering desk.\n\nWe earn a commission if you buy through our link at https://dermatology.durban/.\n\n• Provides 48 hours of hydration\n• Protects against environmental stress\n• Provides 48 hours of continuous hydration Powered by Active HydraMesh Technology\n• How to use: After cleansing and toning, apply over face and throat in light, upward strokes. Use twice daily, morning and night.\n\nChapters:\n0:00 Overview\n0:16 A dynamic Hyaluronic Acid Complex with Mallow\n0:33 Next-generation moisturizer\n0:45 This best-selling moisturizer features\n1:01 Also formulated with naturally-antioxidant\n\ndermatology.durban is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/skin-smoothing-cream-skin-smoothing-cream?variant=45975454908730, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #SkinSmoothingCream #LayeringGuide",
+   "tags": [
+    "skin smoothing cream",
+    "dermalogica skin smoothing cream",
+    "hydration and layering",
+    "umhlanga skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 72.62,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-skin-smoothing-cream-50ml.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-skin-smoothing-cream-50ml.mp4",
+   "sha256": "624d355fa5f4ec7665a90814ffc3d57306231bfcaac7c92c8cb9dedaa458c2d2",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-skin-smoothing-cream-50ml.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-skin-smoothing-cream-50ml.jpg",
+   "thumbnail_sha256": "885539637eee712f6d9a894369ea7efddbdde20aede88a959700891bdc0f59fd",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-skin-smoothing-cream-50ml.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-skin-smoothing-cream-50ml.en.srt",
+   "captions_sha256": "c24a7df02bf34cde956aa2346d2fe8353cca37cc3fccfafe080a434bf04c7155",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111324-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111324-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111324-03.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111324-05.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111324-06.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111324-07.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111324-09.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_sarah (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.49,
+    "true_peak": -1.43,
+    "packshot_match": 0.966,
+    "srt_cues": 18,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 50,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.durban",
+   "handle": "@DermatologyDurbanUmhlanga",
+   "slot_sast": "2026-12-02 20:00",
+   "format": "short",
+   "slug": "umhlanga-multivitamin-power-recovery-cream-50ml-short",
+   "sku": "111507",
+   "variant": "50ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "multivitamin power recovery cream",
+    "listing_url": "https://dermalogica.co.za/products/multivitamin-pwr-recovery-cream-50ml?variant=50525434446138",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111507-00.jpg",
+    "packshot_sha256": "2973886223bb885de7dc0daae524f74ffae4edeeb066b2e2ae055e84d418cde8",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/MultiVitaminPowerRecoveryCream_Bottle_9d8dc1d0-287e-4bde-b7eb-742973e1d55a.jpg?v=1779450596"
+   },
+   "title": "Treats + Helps Prevent Stressed Skin: Dermalogica MultiVitamin Power Recovery Cream 50 mL #shorts",
+   "description": "Dermalogica multivitamin power recovery cream: treats + helps prevent stressed skin, from the uMhlanga hydration and layering desk.\n\nWe earn a commission if you buy through our link at https://dermatology.durban/.\n\n• Treats + helps prevent stressed skin\n• Boosts skin resilience to prevent premature signs of skin aging\n• Provides immediate nourishment to hydrate + de-stress skin\n• Fights environmental stressors with powerful multivitamins\n• How to use: After cleansing and toning, apply over face and neck with light, upward strokes. Use twice daily, morning and night.\n\ndermatology.durban is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/multivitamin-pwr-recovery-cream-50ml?variant=50525434446138, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #MultiVitaminPowerRecoveryCream #LayeringGuide #shorts",
+   "tags": [
+    "multivitamin power recovery cream",
+    "dermalogica multivitamin power recovery cream",
+    "hydration and layering",
+    "umhlanga skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 37.63,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-multivitamin-power-recovery-cream-50ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-multivitamin-power-recovery-cream-50ml-short.mp4",
+   "sha256": "c63ccf0c2049657298e773d22d984d516c549c76a985b9bd70c9a68ef2803d04",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-multivitamin-power-recovery-cream-50ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-multivitamin-power-recovery-cream-50ml-short.jpg",
+   "thumbnail_sha256": "b6bdc2c48255c180c150346df5f89a71e01df19de1390416e0624b2eafb5965d",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-multivitamin-power-recovery-cream-50ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.durban/umhlanga-multivitamin-power-recovery-cream-50ml-short.en.srt",
+   "captions_sha256": "51c142e5a4aaf2091993178dc7cea191d6e0f432f735709cc1d3900c70aed61c",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111507-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111507-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111507-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111507-03.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_sarah (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.49,
+    "true_peak": -1.4,
+    "packshot_match": 0.97,
+    "srt_cues": 10,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 52,
+   "status": "ready"
+  },
+  {
    "domain": "dermatology.joburg",
    "handle": "@DermatologyJoburgBedfordview",
    "slot_sast": "2026-12-02 08:00",
@@ -686,6 +1263,323 @@
     "pass": true
    },
    "crossday_min_thumb_dist": 51,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.joburg",
+   "handle": "@DermatologyJoburgBedfordview",
+   "slot_sast": "2026-12-02 10:00",
+   "format": "video",
+   "slug": "bedfordview-neurotouch-symmetry-serum",
+   "sku": "111515",
+   "variant": "Default Title",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "neurotouch symmetry serum",
+    "listing_url": "https://dermalogica.co.za/products/neurotouch-symmetry-serum-30ml?variant=51752573567290",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111515-00.jpg",
+    "packshot_sha256": "fe6adce3bb3d85bddf0c0b8b9ecb7c1e9f3f8509d22c2b574d6f48c2a22fe025",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/NT_Benefits_1423c32e-c2d0-48eb-8fa9-9040dfcb955e.webp?v=1755590606"
+   },
+   "title": "Label Read: Dermalogica NeuroTouch Symmetry Serum, Step by Step",
+   "description": "Dermalogica neurotouch symmetry serum: visibly lifts + sculpts, from the Bedfordview labels and ingredients desk.\n\nWe earn a commission if you buy through our link at https://dermatology.joburg/.\n\n• Visibly lifts + sculpts\n• Leverages skin treatment expertise with the power of human touch\n• Supports the skin-mind connection\n• Visibly restores facial symmetry for a more sculpted appearance\n• How to use: Use daily. Shake well. Apply 4-6 drops onto clean skin, massaging in firm upward strokes. Keep out of eyes. Pair with the NeuroTouch sculpting technique, alone or with a partner.\n\nChapters:\n0:00 Overview\n0:23 Visibly lifts + sculpts\n1:19 Directions from the listing\n\ndermatology.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/neurotouch-symmetry-serum-30ml?variant=51752573567290, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #NeuroTouchSymmetrySerum #LabelRead",
+   "tags": [
+    "neurotouch symmetry serum",
+    "dermalogica neurotouch symmetry serum",
+    "labels and ingredients",
+    "bedfordview skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 117.25,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-neurotouch-symmetry-serum.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-neurotouch-symmetry-serum.mp4",
+   "sha256": "081a46393d4fb2ec92a9dbb26796f7ed5d84d4bcf2cb88cb4410921199bd3194",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-neurotouch-symmetry-serum.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-neurotouch-symmetry-serum.jpg",
+   "thumbnail_sha256": "b474bd64b4e56c1bd79ea9ae34f1effc22787efa05a9d4403683f1bad60ca8a6",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-neurotouch-symmetry-serum.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-neurotouch-symmetry-serum.en.srt",
+   "captions_sha256": "7bf6a0fb5821f2bc42cd2f9f66b696d557a633c96322c2e0832f52663f592eed",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111515-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111515-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111515-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111515-03.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_nicole (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.29,
+    "true_peak": -1.88,
+    "packshot_match": 0.929,
+    "srt_cues": 21,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 51,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.joburg",
+   "handle": "@DermatologyJoburgBedfordview",
+   "slot_sast": "2026-12-02 12:00",
+   "format": "short",
+   "slug": "bedfordview-stressed-skin-recovery-system-2-full-size-short",
+   "sku": "111513INT",
+   "variant": "Default Title",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "stressed skin recovery system (2 full-size)",
+    "listing_url": "https://dermalogica.co.za/products/stressed-skin-recovery-system?variant=51118900937018",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111513INT-00.jpg",
+    "packshot_sha256": "d7cd4db65b26f05566f49f838336350b4c95807d8df47ce24c99c3600be97702",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Stressed_Skin_Kit_SLEEVE_ANGLED_0b264ddb-51cb-4614-9cad-e8f71f47f54b.png?v=1745504002"
+   },
+   "title": "Dermalogica Stressed Skin Recovery System (2 Full-Size): Label Read 12-02 #shorts",
+   "description": "Dermalogica stressed skin recovery system (2 full-size): Multivitamin Power Recovery Cream, from the Bedfordview labels and ingredients desk.\n\nWe earn a commission if you buy through our link at https://dermatology.joburg/.\n\n• Multivitamin Power Recovery Cream\n• What's inside: multivitamin power recovery cream (50ml); multivitamin power recovery masque (75ml)\n• Repairs daily damage triggered by free radicals\n• Increases elasticity, boosts collagen synthesis\n• Multivitamin Power Recovery Cream\n• Provides immediate nourishment to hydrate + de-stress skin\n• How to use: multivitamin power recovery cream After cleansing and toning, apply over face and neck with light, upward strokes. Use twice daily, morning and night. multivitamin power recovery masque Apply generously to cleansed face and throat, avoiding the eye area. After 10 to 15 minutes, gently ye\n\ndermatology.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/stressed-skin-recovery-system?variant=51118900937018, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #StressedSkinRecoverySystem2FullSize #LabelRead #shorts",
+   "tags": [
+    "stressed skin recovery system (2 full-size)",
+    "dermalogica stressed skin recovery system (2 full-size)",
+    "labels and ingredients",
+    "bedfordview skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 53.22,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-stressed-skin-recovery-system-2-full-size-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-stressed-skin-recovery-system-2-full-size-short.mp4",
+   "sha256": "d220f762e37b14f5fbd185b117e5a630b8505cc236faba9dd689db6ab1f795ed",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-stressed-skin-recovery-system-2-full-size-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-stressed-skin-recovery-system-2-full-size-short.jpg",
+   "thumbnail_sha256": "4d0f1168c24b6379fb45ab3df6bb93c0378f2dbaec42b522201b31fa0f00c6bc",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-stressed-skin-recovery-system-2-full-size-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-stressed-skin-recovery-system-2-full-size-short.en.srt",
+   "captions_sha256": "c4dd40b116ca52c65e58d160ff12e8500f9ad49abc3f4050ef9db5093a0a79a9",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111513INT-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111513INT-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111513INT-05.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_nicole (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.35,
+    "true_peak": -1.94,
+    "packshot_match": 0.837,
+    "srt_cues": 9,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 49,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.joburg",
+   "handle": "@DermatologyJoburgBedfordview",
+   "slot_sast": "2026-12-02 16:00",
+   "format": "short",
+   "slug": "bedfordview-discover-healthy-skin-kit-short",
+   "sku": "111370",
+   "variant": "female",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "discover healthy skin kit",
+    "listing_url": "https://dermalogica.co.za/products/discover-healthy-skin-kit-male-111370m?variant=67681401798970",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111370-00.jpg",
+    "packshot_sha256": "4d7697c7ad10a16482762b13c615ca4538a75bdc0b0b1fef0c69a5b4a88a6dbe",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/discover-healthy-skin-pdp-cover-1.jpg?v=1721216039"
+   },
+   "title": "Polishes, Cleanses, Moisturizes: Dermalogica Discover Healthy Skin Kit #shorts",
+   "description": "Dermalogica discover healthy skin kit: polishes, cleanses, moisturizes, from the Bedfordview labels and ingredients desk.\n\nWe earn a commission if you buy through our link at https://dermatology.joburg/.\n\n• Polishes, cleanses, moisturizes\n• What's inside: Precleanse (1oz); Special Cleansing Gel (0.5oz); Daily Microfoliant (0.45oz); Skin Smoothing Cream (0.5oz)\n• Shields against dehydration and pollution\n• Antioxidants help fight skin-aging free radicals\n• Removes oils without clogging pores Conditioning essential fatty acids nourish skin\n• Enables your prescribed Dermalogica Cleanser to work more efficiently Special Cleansing Gel: Washes away impurities without stripping or drying Calming agents help soothe and purify skin Daily Microfoliant: Removes dulling surface debris and evens skin tone\n• How to use: Double cleanse morning and night by lathering a pea-size amount of Precleanse to melt away impurities and make-up from skin. Wet hands and continue massaging to create a light, milky emulsion. Rinse with lukewarm water. Gently lather a small amount of Special Cleansing Gel in moistened h\n\ndermatology.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/discover-healthy-skin-kit-male-111370m?variant=67681401798970, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #DiscoverHealthySkinKit #LabelRead #shorts",
+   "tags": [
+    "discover healthy skin kit",
+    "dermalogica discover healthy skin kit",
+    "labels and ingredients",
+    "bedfordview skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 57.93,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-discover-healthy-skin-kit-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-discover-healthy-skin-kit-short.mp4",
+   "sha256": "d06cd6a1fd07aa03550d9aefc48afa7e2f223a3d7ec6c00d1aa56405be0b125d",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-discover-healthy-skin-kit-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-discover-healthy-skin-kit-short.jpg",
+   "thumbnail_sha256": "59fb0958b446ffd03a36b67afe105a24ab7c0cd1d8203d2d75cc35083afb2744",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-discover-healthy-skin-kit-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-discover-healthy-skin-kit-short.en.srt",
+   "captions_sha256": "2efca19cb74432616219577d5962dfbe77cd12118dab82ddf1e5da7c01e64b63",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111370-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111370-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111370-03.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111370-04.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_nicole (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.33,
+    "true_peak": -1.9,
+    "packshot_match": 0.945,
+    "srt_cues": 9,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 57,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.joburg",
+   "handle": "@DermatologyJoburgBedfordview",
+   "slot_sast": "2026-12-02 18:00",
+   "format": "video",
+   "slug": "bedfordview-super-rich-repair-100ml",
+   "sku": "811063",
+   "variant": "100ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "super rich repair",
+    "listing_url": "https://dermalogica.co.za/products/super-rich-repair-super-rich-repair?variant=45975458021690",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-811063-00.jpg",
+    "packshot_sha256": "ef5fe474937fa847b7d8328bbc26ae7b555861ce1d70b068e19e43f6cb1fee35",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Canva_edit_super_rich_100ml_11cca082-684b-49df-a750-3f6227146859.png?v=1774269691"
+   },
+   "title": "Dermalogica Super Rich Repair 100 mL: What It Does and How to Use It",
+   "description": "Dermalogica super rich repair: nourishes chronically dry skin, from the Bedfordview labels and ingredients desk.\n\nWe earn a commission if you buy through our link at https://dermatology.joburg/.\n\n• Nourishes chronically dry skin\n• Replenishes barrier lipids while moisturizing Fortified with Allantoin to help soothe\n• Soothes and insulates skin against extreme environmental elements\n• How to use: Apply to face and neck with light, upward strokes. Wait for cream to absorb before applying additional products. Use twice daily. Store at room temperature.\n\nChapters:\n0:00 Overview\n0:10 Not dermatologists or doctors\n0:24 Nourishes chronically dry skin\n1:01 Replenishes barrier lipids while moisturizing\n1:16 Directions from the listing\n\ndermatology.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/super-rich-repair-super-rich-repair?variant=45975458021690, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #SuperRichRepair #LabelRead",
+   "tags": [
+    "super rich repair",
+    "dermalogica super rich repair",
+    "labels and ingredients",
+    "bedfordview skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 100.64,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-super-rich-repair-100ml.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-super-rich-repair-100ml.mp4",
+   "sha256": "17012b6bdf8dd022bcc636df9da13f567dab5ccbdcf03dc02f7432f0bc8ce5e6",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-super-rich-repair-100ml.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-super-rich-repair-100ml.jpg",
+   "thumbnail_sha256": "dfafbcdf477983883275951dd84b4ccbba7ec47e6701cdc4acd797360cfc6e3b",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-super-rich-repair-100ml.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-super-rich-repair-100ml.en.srt",
+   "captions_sha256": "35c09b62ea4e253dfea98775b0947e4e46f3a47a7bdfd82454c171a3274283a1",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-811063-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-811063-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-811063-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-811063-03.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_nicole (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.34,
+    "true_peak": -1.86,
+    "packshot_match": 0.962,
+    "srt_cues": 20,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 50,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.joburg",
+   "handle": "@DermatologyJoburgBedfordview",
+   "slot_sast": "2026-12-02 20:00",
+   "format": "short",
+   "slug": "bedfordview-phyto-nature-lifting-eye-cream-15ml-15ml-short",
+   "sku": "111487",
+   "variant": "15ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "phyto nature lifting eye cream 15ml",
+    "listing_url": "https://dermalogica.co.za/products/phyto-nature-lifting-eye-cream-15ml?variant=49107322831162",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111487-00.jpg",
+    "packshot_sha256": "ba0cffc835208dff1170b9f9b28745c24556f99d54798b30fe0ec3e2d21124f1",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Phyto_Nature_Lifting_Eye_Cream_FRONT.jpg?v=1786703018"
+   },
+   "title": "Dermalogica Phyto Nature Lifting Eye Cream 15ml: Lifts + Firms Sagging Eyes #shorts",
+   "description": "Dermalogica phyto nature lifting eye cream 15ml: lifts + firms sagging eyes, from the Bedfordview labels and ingredients desk.\n\nWe earn a commission if you buy through our link at https://dermatology.joburg/.\n\n• Lifts + firms sagging eyes\n• Visibly lifts, firms, and reduces eyelid folds\n• How to use: Warm a pea-sized amount between fingers. Gently pat onto under eyes and eyelids, massaging in an upward motion from the orbital bone toward temples. Use twice daily.\n\ndermatology.joburg is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/phyto-nature-lifting-eye-cream-15ml?variant=49107322831162, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://dermatology.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #PhytoNatureLiftingEyeCream15ml #LabelRead #shorts",
+   "tags": [
+    "phyto nature lifting eye cream 15ml",
+    "dermalogica phyto nature lifting eye cream 15ml",
+    "labels and ingredients",
+    "bedfordview skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 45.02,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-phyto-nature-lifting-eye-cream-15ml-15ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-phyto-nature-lifting-eye-cream-15ml-15ml-short.mp4",
+   "sha256": "5c2d21e95679c4d0314fcfc959cd51916dc23f011eacd36be15023769ab9dc4b",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-phyto-nature-lifting-eye-cream-15ml-15ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-phyto-nature-lifting-eye-cream-15ml-15ml-short.jpg",
+   "thumbnail_sha256": "97e6c51d5ac368b3aab964b45f5e4f73ba88a30e125f4780070bc01d31d3e640",
+   "captions_path": "skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-phyto-nature-lifting-eye-cream-15ml-15ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/dermatology.joburg/bedfordview-phyto-nature-lifting-eye-cream-15ml-15ml-short.en.srt",
+   "captions_sha256": "f48cad5b4ae2fbfb129955d4a900d4ad8fbd0f4202bebe9291c6f3ccac3b2dde",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111487-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111487-02.png"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_nicole (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.36,
+    "true_peak": -1.98,
+    "packshot_match": 0.955,
+    "srt_cues": 9,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 50,
    "status": "ready"
   },
   {
@@ -881,6 +1775,70 @@
   {
    "domain": "skincare.durban",
    "handle": "@SkincareDurbanWestville",
+   "slot_sast": "2026-12-02 16:00",
+   "format": "short",
+   "slug": "westville-sound-sleep-cocoon-10ml-short",
+   "sku": "411279",
+   "variant": "10ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "sound sleep cocoon",
+    "listing_url": "https://dermalogica.co.za/products/sound-sleep-cocoon-sound-sleep-cocoon?variant=45975457694010",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-411279-00.png",
+    "packshot_sha256": "825e9a28c9a508424114fc6f46999fc4ebd41cfbd845701dcf243420885865c2",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Medium_6c06e1ea-c0b1-45bc-8797-a16cd9ff1694.png?v=1698677221"
+   },
+   "title": "Dermalogica Sound Sleep Cocoon 10 mL: Which Step Is It? #shorts",
+   "description": "Dermalogica sound sleep cocoon: revitalizes and soothes senses, from the Westville body care desk.\n\nWe earn a commission if you buy through our link at https://skincare.durban/.\n\n• Revitalizes and soothes senses\n• Promotes deep, restful sleep for healthier-looking skin\n• Visibly increases radiance by morning\n• Reduces signs of skin fatigue and restores vitality\n• How to use: Smooth over face and neck as the last step of your nighttime regimen, over toners and targeted treatments. Allow gel-cream to melt into skin overnight.\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/sound-sleep-cocoon-sound-sleep-cocoon?variant=45975457694010, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://skincare.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #SoundSleepCocoon #BodyCare #shorts",
+   "tags": [
+    "sound sleep cocoon",
+    "dermalogica sound sleep cocoon",
+    "body care",
+    "westville skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 27.73,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-sound-sleep-cocoon-10ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-sound-sleep-cocoon-10ml-short.mp4",
+   "sha256": "f73e5e0658b08b14fc1cf57047b786ddf99c59db03b15d31c87a5972d5078388",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-sound-sleep-cocoon-10ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-sound-sleep-cocoon-10ml-short.jpg",
+   "thumbnail_sha256": "2923200e3c206a84aac6ee90c420ece47a468983a52ea7b7807c493555ac39c0",
+   "captions_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-sound-sleep-cocoon-10ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-sound-sleep-cocoon-10ml-short.en.srt",
+   "captions_sha256": "60914bcff452989eac945f59c4d5a37123b22d17276aab5b5f9e8185fb90cf75",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-411279-00.png",
+    "skincare-daily/2026-12-02/images/d1202-411279-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-411279-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-411279-03.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_bella (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.2,
+    "true_peak": -1.39,
+    "packshot_match": 0.981,
+    "srt_cues": 8,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 54,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.durban",
+   "handle": "@SkincareDurbanWestville",
    "slot_sast": "2026-12-02 18:00",
    "format": "video",
    "slug": "westville-daily-brightness-boosters-kit",
@@ -939,6 +1897,70 @@
     "true_peak": -1.46,
     "packshot_match": 0.949,
     "srt_cues": 17,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 48,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.durban",
+   "handle": "@SkincareDurbanWestville",
+   "slot_sast": "2026-12-02 20:00",
+   "format": "short",
+   "slug": "westville-phyto-nature-oxygen-cream-50ml-short",
+   "sku": "111466INT",
+   "variant": "50ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "phyto nature oxygen cream",
+    "listing_url": "https://dermalogica.co.za/products/phyto-nature-oxygen-cream-111466int?variant=46591263342906",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111466INT-00.png",
+    "packshot_sha256": "ff2c678f4d2857cb6028e82a66d593b19570816fad84f31cb5ffc7e4bbdaa99e",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Medium_cba4c4aa-848b-4641-8282-c1cf262e8370.png?v=1698674361"
+   },
+   "title": "Firms, Lifts, and Plumps: Dermalogica Phyto Nature Oxygen Cream 50 mL #shorts",
+   "description": "Dermalogica phyto nature oxygen cream: firms, lifts, and plumps, from the Westville body care desk.\n\nWe earn a commission if you buy through our link at https://skincare.durban/.\n\n• Firms, lifts, and plumps\n• Plumps and hydrates for ultra-smooth skin\n• Firms and lifts to reduce the appearance of skin aging\n• Revitalizes with oxygen-optimizing phytoactives for brighter, more radiant skin\n• How to use: After cleansing and toning, apply over face and neck in light, upward strokes. Use twice daily, morning and night.\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/phyto-nature-oxygen-cream-111466int?variant=46591263342906, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://skincare.durban/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #PhytoNatureOxygenCream #BodyCare #shorts",
+   "tags": [
+    "phyto nature oxygen cream",
+    "dermalogica phyto nature oxygen cream",
+    "body care",
+    "westville skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 27.43,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-phyto-nature-oxygen-cream-50ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-phyto-nature-oxygen-cream-50ml-short.mp4",
+   "sha256": "90ce18e166f4bb663260cac88ba0232ffd8e67b02262f4157053275db0ee2efc",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-phyto-nature-oxygen-cream-50ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-phyto-nature-oxygen-cream-50ml-short.jpg",
+   "thumbnail_sha256": "c0d2dd85ae34286a84a025f20bec3f7f8a191c312248825e674fc73d52c8daab",
+   "captions_path": "skincare-daily/2026-12-02/renders/skincare.durban/westville-phyto-nature-oxygen-cream-50ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.durban/westville-phyto-nature-oxygen-cream-50ml-short.en.srt",
+   "captions_sha256": "93725d8fa9e7a920e45603c19a160fcebd3d859200e571f698c4a6fd1e6061ee",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111466INT-00.png",
+    "skincare-daily/2026-12-02/images/d1202-111466INT-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111466INT-03.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111466INT-07.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_bella (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.2,
+    "true_peak": -1.46,
+    "packshot_match": 0.977,
+    "srt_cues": 7,
     "pass": true
    },
    "crossday_min_thumb_dist": 48,
@@ -1005,6 +2027,324 @@
     "pass": true
    },
    "crossday_min_thumb_dist": 49,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.joburg",
+   "handle": "@SkincareJoburgRosebank",
+   "slot_sast": "2026-12-02 10:00",
+   "format": "video",
+   "slug": "rosebank-dynamic-skin-strengthening-serum-30ml",
+   "sku": "111508",
+   "variant": "30ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "dynamic skin strengthening serum",
+    "listing_url": "https://dermalogica.co.za/products/dynamic-skin-strengthening-serum-30ml?variant=50681821135162",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111508-00.jpg",
+    "packshot_sha256": "ba5740e5c6ed5c8f72d3ecf89f7da882cd6227eab32b59243d95f65d1fe7c85f",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/DSSS_PDP_tiles_FinalProductSpotlight.jpg?v=1755175456"
+   },
+   "title": "Dermalogica Dynamic Skin Strengthening Serum 30 mL, Explained",
+   "description": "Dermalogica dynamic skin strengthening serum: builds barrier resilience, from the Rosebank moisturizer and texture desk.\n\nWe earn a commission if you buy through our link at https://skincare.joburg/.\n\n• Builds barrier resilience\n• barrier resilience age resistance\n• How to use: After cleansing, apply over face and neck in light, upward strokes. Follow with broad spectrum SPF for daytime use.\n\nChapters:\n0:00 Overview\n0:40 Directions from the listing\n0:51 First ingredients listed\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/dynamic-skin-strengthening-serum-30ml?variant=50681821135162, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://skincare.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #DynamicSkinStrengtheningSerum #MoisturizerDesk",
+   "tags": [
+    "dynamic skin strengthening serum",
+    "dermalogica dynamic skin strengthening serum",
+    "moisturizer and texture",
+    "rosebank skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 63.64,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-dynamic-skin-strengthening-serum-30ml.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-dynamic-skin-strengthening-serum-30ml.mp4",
+   "sha256": "f655d6438abd58a854bd5df31440a3394c8061abd3bd1e7d3ef66a601b892cdc",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-dynamic-skin-strengthening-serum-30ml.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-dynamic-skin-strengthening-serum-30ml.jpg",
+   "thumbnail_sha256": "fd4168b84ef8c43c39189d860c8568e610a499a93968af244cd451eb6be52f2e",
+   "captions_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-dynamic-skin-strengthening-serum-30ml.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-dynamic-skin-strengthening-serum-30ml.en.srt",
+   "captions_sha256": "7f79ee3e1dd94d7a0af2c19e8fbfbbbdee067ae2507866c30c9c227223776085",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111508-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111508-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111508-03.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111508-05.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111508-06.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_heart (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.2,
+    "true_peak": -1.42,
+    "packshot_match": 0.871,
+    "srt_cues": 17,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 48,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.joburg",
+   "handle": "@SkincareJoburgRosebank",
+   "slot_sast": "2026-12-02 12:00",
+   "format": "short",
+   "slug": "rosebank-antioxidant-hydramist-30ml-short",
+   "sku": "102022",
+   "variant": "30ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "antioxidant hydramist",
+    "listing_url": "https://dermalogica.co.za/products/antioxidant-hydramist-antioxidant-hydramist?variant=45975457497402",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-102022-00.jpg",
+    "packshot_sha256": "9d28d439b8ce3aa90ac0a9991bf3b675cd4868592347837711d8cea4f3c4f31d",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/2_Hero_Travel_d742be63-817b-489e-a480-d68c239dfe6f.jpg?v=1778847221"
+   },
+   "title": "Dermalogica Antioxidant Hydramist 30 mL, Explained Fast: Reduces Fine Lines and Hydrates #shorts",
+   "description": "Dermalogica antioxidant hydramist: reduces fine lines and hydrates, from the Rosebank moisturizer and texture desk.\n\nWe earn a commission if you buy through our link at https://skincare.joburg/.\n\n• Reduces fine lines and hydrates\n• Creates an antioxidant shield against free radicals Refreshing mist can be spritzed on skin throughout the day\n• Hydrates to reduce fine lines associated with dryness\n• How to use: After cleansing, spritz directly onto face and neck, avoiding the eyes. Also ideal as a refreshing spritz over make-up throughout the day.\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/antioxidant-hydramist-antioxidant-hydramist?variant=45975457497402, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://skincare.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #AntioxidantHydramist #MoisturizerDesk #shorts",
+   "tags": [
+    "antioxidant hydramist",
+    "dermalogica antioxidant hydramist",
+    "moisturizer and texture",
+    "rosebank skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 33.27,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-antioxidant-hydramist-30ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-antioxidant-hydramist-30ml-short.mp4",
+   "sha256": "503fa464c5de8071e0eb5982990c5f1fd16117f07289ddb695ee9208c0d7b688",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-antioxidant-hydramist-30ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-antioxidant-hydramist-30ml-short.jpg",
+   "thumbnail_sha256": "4a8aaf14043753f2ff3698ec858dae6de4d80c126e281f17199e0a2faf00f82b",
+   "captions_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-antioxidant-hydramist-30ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-antioxidant-hydramist-30ml-short.en.srt",
+   "captions_sha256": "818c63f3dabf8631c500f3c671864b7a527cf266222cf530ba4eab8b37a93883",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-102022-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-102022-02.jpg",
+    "skincare-daily/2026-12-02/images/d1202-102022-05.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_heart (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.27,
+    "true_peak": -1.48,
+    "packshot_match": 0.956,
+    "srt_cues": 9,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 48,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.joburg",
+   "handle": "@SkincareJoburgRosebank",
+   "slot_sast": "2026-12-02 16:00",
+   "format": "short",
+   "slug": "rosebank-protection-50-sport-spf50-150ml-short",
+   "sku": "111203",
+   "variant": "150ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "protection 50 sport spf50",
+    "listing_url": "https://dermalogica.co.za/products/protection-50-sport-spf50-150ml-111203?variant=46591339757882",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111203-00.jpg",
+    "packshot_sha256": "9e2a540dfbcdac8db83aafd5ab806c30f5a4ac8d9bf31f5cc9052b874d46c0a5",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/PR119BI457_111203_Protection_50_Sport_Spf50_SZ4.jpg?v=1696925504"
+   },
+   "title": "Dermalogica Protection 50 Sport SPF50 150 mL Review: Defends Against Skin Damage #shorts",
+   "description": "Dermalogica protection 50 sport spf50: defends against skin damage, from the Rosebank moisturizer and texture desk.\n\nWe earn a commission if you buy through our link at https://skincare.joburg/.\n\n• Defends against skin damage\n• Water-resistant (80 minutes) formula is perfect for the sport enthusiast Sophisticated Oleosome Technology helps powerfully defend skin against the sun's damaging rays and keep skin hydrated Feather-light formula blends smoothly into skin without leaving an uncomfortable film\n• How to use: Use daily on face and body for year-round protection against sun damage. Apply liberally and evenly to skin, preferably 15 minutes prior to sun exposure. Pay special attention to commonly-exposed areas, such as the hands. For continuous protection, apply regularly and reapply as needed a\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/protection-50-sport-spf50-150ml-111203?variant=46591339757882, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://skincare.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #Protection50SportSPF50 #MoisturizerDesk #shorts",
+   "tags": [
+    "protection 50 sport spf50",
+    "dermalogica protection 50 sport spf50",
+    "moisturizer and texture",
+    "rosebank skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 25.93,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-protection-50-sport-spf50-150ml-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-protection-50-sport-spf50-150ml-short.mp4",
+   "sha256": "d4595d1f480a37daf3f56b96bfaaf6846bbb32be9bb4faadd6d378ad5553ada9",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-protection-50-sport-spf50-150ml-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-protection-50-sport-spf50-150ml-short.jpg",
+   "thumbnail_sha256": "db0de70eb8ec912de79ec868512edbac159ab3dbfb0842e324f2f596721db2ea",
+   "captions_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-protection-50-sport-spf50-150ml-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-protection-50-sport-spf50-150ml-short.en.srt",
+   "captions_sha256": "955ddde0e7794616b52a05f3f4ab36db077f6f9a12fe3f1841d7a3a04f9420f7",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111203-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111203-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111203-02.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_heart (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.27,
+    "true_peak": -1.45,
+    "packshot_match": 0.982,
+    "srt_cues": 6,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 41,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.joburg",
+   "handle": "@SkincareJoburgRosebank",
+   "slot_sast": "2026-12-02 18:00",
+   "format": "video",
+   "slug": "rosebank-micro-pore-mist-118ml-118ml",
+   "sku": "111430",
+   "variant": "118ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "micro-pore mist 118ml",
+    "listing_url": "https://dermalogica.co.za/products/micro-pore-mist-118ml-111430?variant=46589510025530",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111430-00.png",
+    "packshot_sha256": "e7484e198e43af9b7815325e8d286b226678bcfcd048725a55bb45f52105f48a",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/Medium_6a8f3754-a597-44d4-86d3-f62fd94333fc.png?v=1698673088"
+   },
+   "title": "Dermalogica Micro-Pore Mist 118ml: Benefits, Directions and Who It Suits",
+   "description": "Dermalogica micro-pore mist 118ml: minimizes pores and refreshes, from the Rosebank moisturizer and texture desk.\n\nWe earn a commission if you buy through our link at https://skincare.joburg/.\n\n• Minimizes pores and refreshes\n• Wild rose hips flavonoid complex helps reduce oily shine and minimize pores from the first use Niacinamide (vitamin b3) helps diminish the appearance of pores and post-breakout marks, brighten skin and even tone Cucumber extract refreshes the senses for a cool pick-me-up\n• How to use: Spritz on after cleansing morning and night or throughout the day as needed.\n\nChapters:\n0:00 Overview\n0:31 Wild rose hips flavonoid complex helps reduce…\n0:51 Overview\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/micro-pore-mist-118ml-111430?variant=46589510025530, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://skincare.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #MicroPoreMist118ml #MoisturizerDesk",
+   "tags": [
+    "micro-pore mist 118ml",
+    "dermalogica micro-pore mist 118ml",
+    "moisturizer and texture",
+    "rosebank skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 62.43,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-micro-pore-mist-118ml-118ml.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-micro-pore-mist-118ml-118ml.mp4",
+   "sha256": "4d19c3507f0a854f56c4f5599e73df4891b3b4de8bfb48a21d1b8de8169e8b81",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-micro-pore-mist-118ml-118ml.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-micro-pore-mist-118ml-118ml.jpg",
+   "thumbnail_sha256": "e06fff55425acf1c81ac91abafc89cbb18ec1424d78af9d07a94fac1a686cd11",
+   "captions_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-micro-pore-mist-118ml-118ml.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-micro-pore-mist-118ml-118ml.en.srt",
+   "captions_sha256": "e346cad188ed3191d64c653381377a488ef6d2b90fb8045f0fa74f95592e23d9",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111430-00.png",
+    "skincare-daily/2026-12-02/images/d1202-111430-01.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111430-03.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111430-05.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_heart (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.26,
+    "true_peak": -1.46,
+    "packshot_match": 0.951,
+    "srt_cues": 14,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 44,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.joburg",
+   "handle": "@SkincareJoburgRosebank",
+   "slot_sast": "2026-12-02 20:00",
+   "format": "short",
+   "slug": "rosebank-phyto-nature-e-regenerating-daily-exosome-leave-on-treatment-short",
+   "sku": "111518",
+   "variant": "Default Title",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "phyto nature e² regenerating daily exosome leave-on treatment",
+    "listing_url": "https://dermalogica.co.za/products/phyto-nature-e-regenerating-daily-exosome-leave-on-treatment?variant=52469125218618",
+    "checked": "2026-12-02",
+    "packshot": "skincare-daily/2026-12-02/images/d1202-111518-00.jpg",
+    "packshot_sha256": "a94a88b4da58a893a4353fa5765e62af989671e44f3ccdd8f082053a2e06a2f3",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/PhytoNatureE2_3.4PRIMARY_FRONT_1.jpg?v=1775380723"
+   },
+   "title": "Renew + Resurface: Dermalogica Phyto Nature E² Regenerating Daily Exosome Leave-On Treatment #shorts",
+   "description": "Dermalogica phyto nature e² regenerating daily exosome leave-on treatment: renew + resurface, from the Rosebank moisturizer and texture desk.\n\nWe earn a commission if you buy through our link at https://skincare.joburg/.\n\n• Renew + resurface\n• Resurfaces to reveal brighter, smoother skin every day\n• Regenerative exosome blend helps diminish the appearance of fine lines + wrinkles\n• Accelerates skin's natural cellular renewal\n• How to use: Apply to clean skin. Allow to absorb, then follow with the rest of your skin care routine. Use twice daily.\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/phyto-nature-e-regenerating-daily-exosome-leave-on-treatment?variant=52469125218618, checked 2026-12-02); check the current listing before you buy.\n\nShop: https://skincare.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #PhytoNatureERegeneratingDailyExosomeLeaveOnTreatment #MoisturizerDesk #shorts",
+   "tags": [
+    "phyto nature e² regenerating daily exosome leave-on treatment",
+    "dermalogica phyto nature e² regenerating daily exosome leave-on treatment",
+    "moisturizer and texture",
+    "rosebank skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 35.17,
+   "resolution": "1080x1920",
+   "media_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-phyto-nature-e-regenerating-daily-exosome-leave-on-treatment-short.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-phyto-nature-e-regenerating-daily-exosome-leave-on-treatment-short.mp4",
+   "sha256": "b175e7d341c782dad9e6d3238a6b445387b40caf4bef2687b961e9443c0885a7",
+   "thumbnail_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-phyto-nature-e-regenerating-daily-exosome-leave-on-treatment-short.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-phyto-nature-e-regenerating-daily-exosome-leave-on-treatment-short.jpg",
+   "thumbnail_sha256": "7e6f7ba208b5dc9686c04c657f1ed55cb80d65c58e3b32c0d2a9eb4b7608ce34",
+   "captions_path": "skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-phyto-nature-e-regenerating-daily-exosome-leave-on-treatment-short.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-12-02/renders/skincare.joburg/rosebank-phyto-nature-e-regenerating-daily-exosome-leave-on-treatment-short.en.srt",
+   "captions_sha256": "8530f6e6210e3f5c75969f75d3cc8124eda1a376031c795e4a96ce42d00dfa96",
+   "listing_images": [
+    "skincare-daily/2026-12-02/images/d1202-111518-00.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111518-03.jpg",
+    "skincare-daily/2026-12-02/images/d1202-111518-08.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_heart (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.28,
+    "true_peak": -1.46,
+    "packshot_match": 0.977,
+    "srt_cues": 9,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 50,
    "status": "ready"
   }
  ]
