@@ -407,6 +407,18 @@
     },
     {
       "channel": "@SkincareJoburgRosebank",
+      "time": "10:00",
+      "format": "regular",
+      "status": "staged_awaiting_youtube_receipt",
+      "youtube_id": null,
+      "sku": "111508",
+      "title": "What Goes Into Dermalogica Dynamic Skin Strengthening Serum 30 mL: Ingredients and Directions",
+      "manifest_slug": "rosebank-dynamic-skin-strengthening-serum-30ml",
+      "media_sha256": "905d3a3b1b1b3def354d8474861d8defd4cca46d80b7202a144e911f1ed2164b",
+      "asset_checksums_verified": true
+    },
+    {
+      "channel": "@SkincareJoburgRosebank",
       "time": "12:00",
       "format": "short",
       "status": "youtube_scheduled",
@@ -459,10 +471,10 @@
     }
   ],
   "reconciliation": {
-    "staged_files_verified": 35,
+    "staged_files_verified": 36,
     "missing_renders": 0,
     "youtube_ids_recorded": 35,
-    "producer_refreshed": "2026-12-02T20:03+02:00"
+    "producer_refreshed": "2026-12-06T20:02+02:00"
   },
   "youtube_ids_recorded": 35
 }

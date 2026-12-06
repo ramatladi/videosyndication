@@ -43,27 +43,13 @@
   "@SkincareJoburgRosebank": {
    "domain": "skincare.joburg",
    "shorts": 4,
-   "videos": 1,
+   "videos": 2,
    "all_pass": true,
-   "status": "partial: staged items ready"
+   "status": "ready"
   }
  },
- "not_staged": [
-  [
-   "skincare.joburg",
-   "10:00",
-   "rosebank-biolumin-c-gel-moisturiser-50ml",
-   "qa"
-  ]
- ],
- "unfilled_slots": [
-  {
-   "handle": "@SkincareJoburgRosebank",
-   "slot_sast": "2026-11-16 10:00",
-   "format": "regular",
-   "reason": "not staged: qa"
-  }
- ],
+ "not_staged": [],
+ "unfilled_slots": [],
  "items": [
   {
    "domain": "dermatologist.joburg",
@@ -2031,6 +2017,72 @@
     "pass": true
    },
    "crossday_min_thumb_dist": 54,
+   "status": "ready"
+  },
+  {
+   "domain": "skincare.joburg",
+   "handle": "@SkincareJoburgRosebank",
+   "slot_sast": "2026-11-16 10:00",
+   "format": "video",
+   "slug": "rosebank-dynamic-skin-strengthening-serum-30ml",
+   "sku": "111508",
+   "variant": "30ml",
+   "selection": {
+    "tier": "d",
+    "why": "least recently used product (catalog thin; new script and visuals)"
+   },
+   "product": {
+    "name": "dynamic skin strengthening serum",
+    "listing_url": "https://dermalogica.co.za/products/dynamic-skin-strengthening-serum-30ml?variant=50681821135162",
+    "checked": "2026-11-16",
+    "packshot": "skincare-daily/2026-11-16/images/d1116-111508-00.jpg",
+    "packshot_sha256": "ba5740e5c6ed5c8f72d3ecf89f7da882cd6227eab32b59243d95f65d1fe7c85f",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/DSSS_PDP_tiles_FinalProductSpotlight.jpg?v=1755175456"
+   },
+   "title": "What Goes Into Dermalogica Dynamic Skin Strengthening Serum 30 mL: Ingredients and Directions",
+   "description": "Dermalogica dynamic skin strengthening serum: builds barrier resilience, from the Rosebank moisturizer and texture desk.\n\nWe earn a commission if you buy through our link at https://skincare.joburg/.\n\n• Builds barrier resilience\n• barrier resilience age resistance\n• How to use: After cleansing, apply over face and neck in light, upward strokes. Follow with broad spectrum SPF for daytime use.\n\nChapters:\n0:00 Overview\n0:15 Milky serum powered by BioShield utilizes\n0:33 Directions from the listing\n\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/dynamic-skin-strengthening-serum-30ml?variant=50681821135162, checked 2026-11-16); check the current listing before you buy.\n\nShop: https://skincare.joburg/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #DynamicSkinStrengtheningSerum #MoisturizerDesk",
+   "tags": [
+    "dynamic skin strengthening serum",
+    "dermalogica dynamic skin strengthening serum",
+    "moisturizer and texture",
+    "rosebank skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 57.83,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-11-16/renders/skincare.joburg/rosebank-dynamic-skin-strengthening-serum-30ml.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-16/renders/skincare.joburg/rosebank-dynamic-skin-strengthening-serum-30ml.mp4",
+   "sha256": "905d3a3b1b1b3def354d8474861d8defd4cca46d80b7202a144e911f1ed2164b",
+   "thumbnail_path": "skincare-daily/2026-11-16/renders/skincare.joburg/rosebank-dynamic-skin-strengthening-serum-30ml.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-16/renders/skincare.joburg/rosebank-dynamic-skin-strengthening-serum-30ml.jpg",
+   "thumbnail_sha256": "84e71220799c99f412f36b50304acca3586816bee286ec512bdd72d12da495dd",
+   "captions_path": "skincare-daily/2026-11-16/renders/skincare.joburg/rosebank-dynamic-skin-strengthening-serum-30ml.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-16/renders/skincare.joburg/rosebank-dynamic-skin-strengthening-serum-30ml.en.srt",
+   "captions_sha256": "2ac870d98c77839eb49a6ec32052e72a650d588389b6dd3cfaa71b1019ee6f1b",
+   "listing_images": [
+    "skincare-daily/2026-11-16/images/d1116-111508-00.jpg",
+    "skincare-daily/2026-11-16/images/d1116-111508-01.jpg",
+    "skincare-daily/2026-11-16/images/d1116-111508-03.jpg",
+    "skincare-daily/2026-11-16/images/d1116-111508-05.jpg",
+    "skincare-daily/2026-11-16/images/d1116-111508-06.jpg",
+    "skincare-daily/2026-11-16/images/d1116-111508-08.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_heart (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.26,
+    "true_peak": -1.44,
+    "packshot_match": 0.801,
+    "srt_cues": 16,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 48,
    "status": "ready"
   },
   {
