@@ -67,3 +67,12 @@ out.length+' products'
   at -0.07 dBTP (limit -0.5) and got a lower-ceiling limiter pass (same filter chain as `feature.master`, limit 0.70).
   Renders ~0.8-1.0 items a minute with two workers; `thumbs()` for a 33-36 item day takes ~8-12 min on one core, so start the next
   day's renders while the previous day finalizes.
+- 6 Dec 2026 run (for 7 Dec): store reachable; heal backlog at the start 233 slot gaps (3-6 Dec never staged). Placeholder dry-run:
+  13 Nov 1, 16 Nov 1, 17 Nov 1, 20 Nov 1, 28 Nov 2, 29 Nov 1, 1 Dec 1, 2 Dec 23, 3 Dec 35, 4 Dec 34, 5 Dec 35, 6 Dec 29, 7 Dec 36
+  (14, 15, 18, 19, 21, 22 Nov: no eligible product). Fixes: (1) `stage` on the sparse media checkout started `images/sources.json`
+  from `[]` (the file is outside the sparse patterns) and so dropped every earlier row of a heal day; it now starts from the
+  committed file (`git show HEAD:...`). Rows for 13, 17, 20, 29 Nov were restored from history; 16, 20, 29 Nov had already
+  lost rows in earlier runs. (2) `stage` stopped on old `unfilled_slots` rows that carry `channel` instead of `handle`.
+  (3) `parse()` drops results-in-time claims ("in just 4 weeks", "after just 1 application", "within days") from
+  descriptions, benefits and the tagline: the 2 Dec run had withdrawn a 28 Nov Short for exactly this, and this run's
+  first 28 Nov heal render repeated it (undone on media before publishing).

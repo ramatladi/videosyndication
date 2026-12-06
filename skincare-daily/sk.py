@@ -95,6 +95,10 @@ def parse(p):
     bl = [re.sub(r'^(?:[A-Z][\w\-]*(?: [\w\-+]+){0,5}):\s*', '', re.sub(r'\s+[A-Z][\w\-]*(?: [\w\-+]+){0,5}:$', '', b)) for b in bl]
     bl = [b for b in bl if b and not b.endswith(':') and len(b) > 8]
     claim = re.compile(r'(?i)%|clinical|\bstud(?:y|ies)\b|subjects|in vitro|\btested\b|untreated|results (?:at|after)|consumer|survey|perception|\*')
+    # 6 Dec 2026: results-in-time claims ("reduces visible wrinkles in just 4 weeks", "firmer after just 1 application") are
+    # clinical-result claims too (the 2 Dec run withdrew a 28 Nov Short for one); directions such as "leave on for 10 minutes" stay.
+    claim = re.compile(claim.pattern + r'|\b(?:in|within|after)\s+(?:just\s+|only\s+)?(?:\d+|one|two|three|four|five|six|seven|eight|ten|twelve)\s+(?:days?|weeks?|months?|uses?|applications?)\b|\bwithin (?:days|weeks|hours)\b', re.I)
+    if claim.search(tagline or ''): tagline = ''
     bl = [b for b in bl if not claim.search(b)]  # no clinical-study or percentage claims (Sello's standing rule)
     label = []
     mi2 = re.search(r'\bingredients\s+(.*?)(?:Dermalogica is dedicated|For an accurate|frequently asked|$)', s, re.I | re.S)
@@ -820,7 +824,10 @@ def stage(date, media):
             'listing_images': [f'{base}/images/{i}' for i in ims], 'narration': f"Kokoro text-to-speech, voice {spec['channels'][v['domain']]['voice']} (American English, female)",
             'music': 'original, made for this video', 'qa': {k: r[k] for k in ('lufs', 'true_peak', 'packshot_match', 'srt_cues', 'pass')},
             'crossday_min_thumb_dist': c.get('min_thumb_dist_vs_last_14_days'), 'status': 'ready'}
-    S = json.load(open(f'{dst}/images/sources.json')) if os.path.exists(f'{dst}/images/sources.json') else []
+    if os.path.exists(f'{dst}/images/sources.json'): S = json.load(open(f'{dst}/images/sources.json'))
+    else:  # 6 Dec 2026: the sparse media checkout has no images/sources.json; start from the committed one, never from [] (that dropped earlier rows)
+        r = subprocess.run(['git', '-C', media, 'show', f'HEAD:{base}/images/sources.json'], capture_output=True, text=True)
+        S = json.loads(r.stdout) if r.returncode == 0 else []
     have = {s['file'] for s in S}
     for it in items.values():
         for p in it['listing_images']:
@@ -838,7 +845,7 @@ def stage(date, media):
     shutil.copy2(f'{out}/qa.json', f'{dst}/qa{sfx}.json'); shutil.copy2(f'{out}/crossday.json', f'{dst}/crossday{sfx}.json')
     shutil.copy2(f'{w}/plan.json', f'{dst}/plan{sfx}.json'); shutil.copy2(f'{w}/features.json', f'{dst}/features{sfx}.json')
     probs = json.load(open(f'{w}/write_problems.json')) if os.path.exists(f'{w}/write_problems.json') else []
-    have_slots = {(it['handle'], it['slot_sast'][11:16]) for it in allit}; old_un = {(u['handle'], u['slot_sast'][11:16]): u for u in old.get('unfilled_slots', [])}
+    have_slots = {(it['handle'], it['slot_sast'][11:16]) for it in allit}; old_un = {(u.get('handle') or u.get('channel'), u['slot_sast'][11:16]): u for u in old.get('unfilled_slots', [])}  # older rows say 'channel'
     unfilled = []
     for dom, (h, _) in CH.items():
         for s_ in SHORT_SLOTS + VIDEO_SLOTS:
