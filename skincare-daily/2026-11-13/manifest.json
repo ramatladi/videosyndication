@@ -15,7 +15,7 @@
   "@DermatologyCapeTown": {
    "domain": "dermatology.capetown",
    "shorts": 1,
-   "videos": 0,
+   "videos": 1,
    "all_pass": true,
    "status": "partial: staged items ready"
   },
@@ -66,12 +66,6 @@
    "handle": "@DermatologyCapeTown",
    "slot_sast": "2026-11-13 20:00",
    "format": "short",
-   "reason": "heal (15 Nov): the 13 Nov run never staged this day; catalog exhausted for this slot (no eligible product within the 7-day window, forward and back, that passes the 0.85 script-overlap guard against every script)"
-  },
-  {
-   "handle": "@DermatologyCapeTown",
-   "slot_sast": "2026-11-13 10:00",
-   "format": "regular",
    "reason": "heal (15 Nov): the 13 Nov run never staged this day; catalog exhausted for this slot (no eligible product within the 7-day window, forward and back, that passes the 0.85 script-overlap guard against every script)"
   },
   {
@@ -522,6 +516,70 @@
     "pass": true
    },
    "crossday_min_thumb_dist": 47,
+   "status": "ready"
+  },
+  {
+   "domain": "dermatology.capetown",
+   "handle": "@DermatologyCapeTown",
+   "slot_sast": "2026-11-13 10:00",
+   "format": "video",
+   "slug": "capetown-dynamic-skin-strengthening-serum",
+   "sku": "111508",
+   "variant": "30ml",
+   "selection": {
+    "tier": "c",
+    "why": "face product covered from the sun angle"
+   },
+   "product": {
+    "name": "dynamic skin strengthening serum",
+    "listing_url": "https://dermalogica.co.za/products/dynamic-skin-strengthening-serum-30ml?variant=50681821135162",
+    "checked": "2026-11-13",
+    "packshot": "skincare-daily/2026-11-13/images/d1113-111508-00.jpg",
+    "packshot_sha256": "ba5740e5c6ed5c8f72d3ecf89f7da882cd6227eab32b59243d95f65d1fe7c85f",
+    "packshot_source": "https://cdn.shopify.com/s/files/1/0794/8464/9786/files/DSSS_PDP_tiles_FinalProductSpotlight.jpg?v=1755175456"
+   },
+   "title": "Dermalogica Dynamic Skin Strengthening Serum: How to Use It",
+   "description": "Dermalogica dynamic skin strengthening serum: builds barrier resilience, from the Cape Town daily sun care desk.\n\nWe earn a commission if you buy through our link at https://dermatology.capetown/.\n\n• Builds barrier resilience\n• barrier resilience age resistance\n• How to use: After cleansing, apply over face and neck in light, upward strokes. Follow with broad spectrum SPF for daytime use.\n\nChapters:\n0:00 Overview\n0:11 Builds barrier resilience\n0:52 Directions from the listing\n\ndermatology.capetown is not run by dermatologists or doctors.\nGeneral product information, not medical advice. Product details from the official product listing (https://dermalogica.co.za/products/dynamic-skin-strengthening-serum-30ml?variant=50681821135162, checked 2026-11-13); check the current listing before you buy.\n\nShop: https://dermatology.capetown/\n\nProduct images: Dermalogica South Africa store listing.\nMusic: original, made for this video. Narration: Kokoro text-to-speech.\n\n#Dermalogica #DynamicSkinStrengtheningSerum #DaytimeRoutine",
+   "tags": [
+    "dynamic skin strengthening serum",
+    "dermalogica dynamic skin strengthening serum",
+    "daily sun care",
+    "cape town skincare",
+    "dermalogica south africa"
+   ],
+   "category": "Howto & Style",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": true,
+   "altered_or_synthetic_content": false,
+   "duration_seconds": 68.73,
+   "resolution": "1920x1080",
+   "media_path": "skincare-daily/2026-11-13/renders/dermatology.capetown/capetown-dynamic-skin-strengthening-serum.mp4",
+   "media_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-13/renders/dermatology.capetown/capetown-dynamic-skin-strengthening-serum.mp4",
+   "sha256": "b58c60268e252fe67458f7cf608d243782c172ad9f575814af6e01f26d8ddc60",
+   "thumbnail_path": "skincare-daily/2026-11-13/renders/dermatology.capetown/capetown-dynamic-skin-strengthening-serum.jpg",
+   "thumbnail_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-13/renders/dermatology.capetown/capetown-dynamic-skin-strengthening-serum.jpg",
+   "thumbnail_sha256": "4cbd386205c7a41ba576edd8f0e2aea4d068d61ff51f0a342b43a46497d32bd5",
+   "captions_path": "skincare-daily/2026-11-13/renders/dermatology.capetown/capetown-dynamic-skin-strengthening-serum.en.srt",
+   "captions_url": "https://raw.githubusercontent.com/ramatladi/videosyndication/media/skincare-daily/2026-11-13/renders/dermatology.capetown/capetown-dynamic-skin-strengthening-serum.en.srt",
+   "captions_sha256": "bc24d3fde41e2dec112280366d032a286e73e09811ad7c2bcf810406e78daba6",
+   "listing_images": [
+    "skincare-daily/2026-11-13/images/d1113-111508-00.jpg",
+    "skincare-daily/2026-11-13/images/d1113-111508-01.jpg",
+    "skincare-daily/2026-11-13/images/d1113-111508-03.jpg",
+    "skincare-daily/2026-11-13/images/d1113-111508-05.jpg"
+   ],
+   "narration": "Kokoro text-to-speech, voice af_aoede (American English, female)",
+   "music": "original, made for this video",
+   "qa": {
+    "lufs": -14.3,
+    "true_peak": -1.45,
+    "packshot_match": 0.871,
+    "srt_cues": 18,
+    "pass": true
+   },
+   "crossday_min_thumb_dist": 51,
    "status": "ready"
   },
   {

@@ -94,6 +94,18 @@
       "publish_at": "2026-11-25T20:10:58Z"
     },
     {
+      "channel": "@DermatologyCapeTown",
+      "time": "10:00",
+      "format": "regular",
+      "status": "staged_awaiting_youtube_receipt",
+      "youtube_id": null,
+      "sku": "111508",
+      "title": "Dermalogica Dynamic Skin Strengthening Serum: How to Use It",
+      "manifest_slug": "capetown-dynamic-skin-strengthening-serum",
+      "media_sha256": "b58c60268e252fe67458f7cf608d243782c172ad9f575814af6e01f26d8ddc60",
+      "asset_checksums_verified": true
+    },
+    {
       "channel": "@DermatologyDurbanUmhlanga",
       "time": "08:00",
       "format": "short",
@@ -407,10 +419,10 @@
     }
   ],
   "reconciliation": {
-    "staged_files_verified": 31,
+    "staged_files_verified": 32,
     "missing_renders": 0,
     "youtube_ids_recorded": 31,
-    "producer_refreshed": "2026-12-02T20:03+02:00"
+    "producer_refreshed": "2026-12-06T20:00+02:00"
   },
   "youtube_ids_recorded": 31
 }
