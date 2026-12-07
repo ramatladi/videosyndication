@@ -10,79 +10,490 @@
   "scene": "street_night",
   "desk": false,
   "music": "upbeat",
-  "intro": ["dad spent nine hours", "on the christmas lights", "he wants a slow motion moment"],
+  "intro": [
+    "dad spent nine hours",
+    "on the christmas lights",
+    "he wants a slow motion moment"
+  ],
   "youtube_title": "Dad spent 9 hours on the Christmas lights. He just wants one slow-motion moment 🎄",
   "description": "Dad Hank spent nine hours on the house lights and he wants one perfect moment flipping the switch. The street has other plans.\n\n#cartoon #animation #funny #christmaslights #shorts",
-  "tags": ["cartoon", "animation", "funny", "comedy", "cartoons", "dad", "christmas lights", "neighbors", "family", "christmas"],
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "comedy",
+    "cartoons",
+    "dad",
+    "christmas lights",
+    "neighbors",
+    "family",
+    "christmas"
+  ],
   "tiktok_caption": "dad spent 9 hours on the christmas lights. he just wants one moment 🎄 #cartoon #animation #funny #christmaslights",
   "cast": [
-    {"id": "hank", "name": "Dad Hank", "kind": "human", "color": "#f1c27d", "scale": 1.12, "hair": {"style": "bald", "color": "#8d6e63"}, "top": {"color": "#c0392b", "pattern": "stripes", "pattern_color": "#27ae60"}, "bottom": "#34495e", "shoes": "#5d4037", "accessories": ["beanie:#27ae60", "beard:#a1887f"], "eye": "happy", "brows": "raised", "label_color": "#ff7675", "voice": {"id": "am_fenrir", "pitch": 0, "tempo": 0.97}},
-    {"id": "wren", "name": "Wren", "kind": "human", "color": "#ffdbac", "scale": 0.92, "hair": {"style": "long", "color": "#2d1b0e"}, "top": {"color": "#0984e3", "pattern": "hoodie", "pattern_color": "#74b9ff"}, "bottom": "#2d3436", "shoes": "#ffffff", "accessories": ["beanie:#fdcb6e"], "eye": "sleepy", "brows": "neutral", "mouth": "flat", "label_color": "#74b9ff", "voice": {"id": "af_river", "pitch": 1, "tempo": 1.02}},
-    {"id": "lou", "name": "Grandma Lou", "kind": "human", "color": "#e0ac69", "scale": 0.9, "hair": {"style": "bun", "color": "#ecf0f1"}, "top": {"color": "#8e44ad", "pattern": "dots", "pattern_color": "#f8c291"}, "bottom": "#6c5ce7", "shoes": "#2d3436", "accessories": ["glasses:#e84393", "scarf:#e67e22"], "eye": "round", "brows": "angry", "label_color": "#d6a2e8", "voice": {"id": "af_sarah", "pitch": -2, "tempo": 0.92}},
-    {"id": "gloria", "name": "Gloria", "kind": "human", "color": "#c68642", "scale": 1.0, "hair": {"style": "curly", "color": "#4a2c2a"}, "top": {"color": "#e1b12c", "pattern": "plain"}, "bottom": "#c0392b", "shoes": "#2d3436", "accessories": ["party_hat:#e84393", "scarf:#00cec9"], "eye": "happy", "brows": "raised", "mouth": "smile", "label_color": "#fbc531", "voice": {"id": "bf_alice", "pitch": 0, "tempo": 1.03}}
+    {
+      "id": "hank",
+      "name": "Dad Hank",
+      "kind": "human",
+      "color": "#f1c27d",
+      "scale": 1.12,
+      "hair": {
+        "style": "bald",
+        "color": "#8d6e63"
+      },
+      "top": {
+        "color": "#c0392b",
+        "pattern": "stripes",
+        "pattern_color": "#27ae60"
+      },
+      "bottom": "#34495e",
+      "shoes": "#5d4037",
+      "accessories": [
+        "beanie:#27ae60",
+        "beard:#a1887f"
+      ],
+      "eye": "happy",
+      "brows": "raised",
+      "label_color": "#ff7675",
+      "voice": {
+        "id": "am_fenrir",
+        "pitch": 0,
+        "tempo": 0.97
+      }
+    },
+    {
+      "id": "wren",
+      "name": "Wren",
+      "kind": "human",
+      "color": "#ffdbac",
+      "scale": 0.92,
+      "hair": {
+        "style": "long",
+        "color": "#2d1b0e"
+      },
+      "top": {
+        "color": "#0984e3",
+        "pattern": "hoodie",
+        "pattern_color": "#74b9ff"
+      },
+      "bottom": "#2d3436",
+      "shoes": "#ffffff",
+      "accessories": [
+        "beanie:#fdcb6e"
+      ],
+      "eye": "sleepy",
+      "brows": "neutral",
+      "mouth": "flat",
+      "label_color": "#74b9ff",
+      "voice": {
+        "id": "af_river",
+        "pitch": 1,
+        "tempo": 1.02
+      }
+    },
+    {
+      "id": "lou",
+      "name": "Grandma Lou",
+      "kind": "human",
+      "color": "#e0ac69",
+      "scale": 0.9,
+      "hair": {
+        "style": "bun",
+        "color": "#ecf0f1"
+      },
+      "top": {
+        "color": "#8e44ad",
+        "pattern": "dots",
+        "pattern_color": "#f8c291"
+      },
+      "bottom": "#6c5ce7",
+      "shoes": "#2d3436",
+      "accessories": [
+        "glasses:#e84393",
+        "scarf:#e67e22"
+      ],
+      "eye": "round",
+      "brows": "angry",
+      "label_color": "#d6a2e8",
+      "voice": {
+        "id": "af_sarah",
+        "pitch": -2,
+        "tempo": 0.92
+      }
+    },
+    {
+      "id": "gloria",
+      "name": "Gloria",
+      "kind": "human",
+      "color": "#c68642",
+      "scale": 1.0,
+      "hair": {
+        "style": "curly",
+        "color": "#4a2c2a"
+      },
+      "top": {
+        "color": "#e1b12c",
+        "pattern": "plain"
+      },
+      "bottom": "#c0392b",
+      "shoes": "#2d3436",
+      "accessories": [
+        "party_hat:#e84393",
+        "scarf:#00cec9"
+      ],
+      "eye": "happy",
+      "brows": "raised",
+      "mouth": "smile",
+      "label_color": "#fbc531",
+      "voice": {
+        "id": "bf_alice",
+        "pitch": 0,
+        "tempo": 1.03
+      }
+    }
   ],
   "lines": [
-    {"spk": "hank", "text": "Nine hours. Four ladders. One bad knee. This is my moment.", "shot": "hank", "gesture": "arms_up"},
-    {"spk": "wren", "text": "Okay Dad. Recording. Slow motion. Go.", "shot": "wren"},
-    {"spk": "hank", "text": "I walk to the switch. Slowly. Like a man in a movie.", "shot": "hank", "gesture": "talk"},
-    {"spk": "wren", "text": "Slower. You look like a man looking for his keys.", "shot": "wren"},
-    {"spk": "hank", "text": "I am looking at my house. My beautiful house.", "shot": "hank", "pre": 0.4},
-    {"spk": "hank", "text": "The wind in my beard. The snow on my", "shot": "hank", "gesture": "arms_up", "post": 0.1},
-    {"spk": "wren", "text": "Garbage truck.", "shot": "wren", "after": "whoosh"},
-    {"spk": "hank", "text": "On a Sunday night? Who picks up garbage on a Sunday night?", "shot": "hank", "gesture": "facepalm"},
-    {"spk": "wren", "text": "He waved at you. In slow motion. He looked great.", "shot": "wren"},
-    {"spk": "hank", "text": "From the top. I walk to the switch.", "shot": "hank"},
-    {"spk": "wren", "text": "Wait. My phone is at four percent.", "shot": "wren", "gesture": "shrug"},
-    {"spk": "hank", "text": "Then walk faster. In slow motion.", "shot": "TWO", "gesture": "point"},
-    {"spk": "wren", "text": "That is not how slow motion works.", "shot": "wren"},
-    {"spk": "hank", "text": "The wind in my beard. I reach for the switch.", "shot": "hank", "gesture": "arms_up"},
-    {"spk": "lou", "text": "Hank! Is the soup supposed to be bubbling?", "shot": "lou", "gesture": "wave"},
-    {"spk": "hank", "text": "Mom! I am having a moment!", "shot": "hank", "jump": true},
-    {"spk": "lou", "text": "The soup is having a moment too! It is on the ceiling!", "shot": "lou", "after": "boing"},
-    {"spk": "hank", "text": "Turn it down. To two. Not the soup. You.", "shot": "hank"},
-    {"spk": "lou", "text": "I raised you at this volume.", "shot": "lou", "gesture": "cross", "pre": 0.4},
-    {"spk": "wren", "text": "Three percent.", "shot": "wren"},
-    {"spk": "hank", "text": "Okay. No more walking. I am already here. I touch the switch.", "shot": "hank"},
-    {"spk": "wren", "text": "Dad. The dog has the cord.", "shot": "wren", "gesture": "point"},
-    {"spk": "hank", "text": "Biscuit! No! That is not a snake! Drop the snake!", "shot": "W", "gesture": "arms_up", "jump": true},
-    {"spk": "wren", "text": "He is running. With the whole roof.", "shot": "wren"},
-    {"spk": "lou", "text": "Good boy! Run, Biscuit!", "shot": "lou", "gesture": "wave"},
-    {"spk": "hank", "text": "Mom! You are not helping!", "shot": "hank"},
-    {"spk": "lou", "text": "I am helping Biscuit.", "shot": "lou", "pre": 0.4, "after": "rimshot"},
-    {"spk": "hank", "text": "Got it. The cord is back. A little wet. Still works. Probably.", "shot": "hank", "gesture": "shrug"},
-    {"spk": "wren", "text": "Two percent. This is your last take.", "shot": "wren"},
-    {"spk": "hank", "text": "Last take. Slow. The wind in my beard.", "shot": "hank"},
-    {"spk": "wren", "text": "Why is the sprinkler on?", "shot": "wren", "pre": 0.5},
-    {"spk": "hank", "text": "It is December. Who waters snow?", "shot": "hank", "gesture": "facepalm"},
-    {"spk": "wren", "text": "Keep going. It looks like a music video. A sad one.", "shot": "wren"},
-    {"spk": "hank", "text": "Soaking wet. Freezing. Ninety nine percent beard ice. I flip the switch.", "shot": "hank", "gesture": "arms_up"},
-    {"spk": "hank", "text": "Now.", "shot": "hank", "pre": 0.8, "after": "ding"},
-    {"spk": "wren", "text": "Dad.", "shot": "wren", "pre": 0.6},
-    {"spk": "hank", "text": "Why is my house dark?", "shot": "hank", "pre": 0.4},
-    {"spk": "wren", "text": "Because the house next door is on.", "shot": "wren", "gesture": "point"},
-    {"spk": "gloria", "text": "Oh, Hank! Thank you! Every year you are right on time!", "shot": "gloria", "gesture": "arms_up", "jump": true},
-    {"spk": "hank", "text": "Gloria. Why are your reindeer moving when I flip my switch?", "shot": "TWO"},
-    {"spk": "gloria", "text": "Have you never looked under the snow?", "shot": "gloria", "pre": 0.4},
-    {"spk": "wren", "text": "There is an orange cord. From our outlet. To her yard.", "shot": "wren", "after": "record_scratch"},
-    {"spk": "gloria", "text": "Three years now. It is a very good outlet.", "shot": "gloria", "gesture": "hips"},
-    {"spk": "hank", "text": "Three years? My bill went up three years ago!", "shot": "hank", "gesture": "arms_up"},
-    {"spk": "gloria", "text": "And who sends you a fruitcake every year?", "shot": "gloria"},
-    {"spk": "hank", "text": "That fruitcake was rent?", "shot": "hank", "pre": 0.5},
-    {"spk": "gloria", "text": "With extra cherries. I am not a monster.", "shot": "gloria"},
-    {"spk": "lou", "text": "I knew. Gloria gave me a fruitcake too.", "shot": "lou", "gesture": "shrug"},
-    {"spk": "hank", "text": "Mom! You took a bribe?", "shot": "hank"},
-    {"spk": "lou", "text": "It had cherries, Hank.", "shot": "lou", "pre": 0.3},
-    {"spk": "wren", "text": "So her house is the moment. And your house is the battery.", "shot": "wren"},
-    {"spk": "hank", "text": "My house is a battery. Nine hours. I built a battery.", "shot": "hank", "gesture": "facepalm"},
-    {"spk": "gloria", "text": "Wren, sweetie. Can you film me now? In slow motion?", "shot": "gloria", "gesture": "wave"},
-    {"spk": "wren", "text": "One percent. Sure. Go.", "shot": "wren"},
-    {"spk": "gloria", "text": "I walk to my reindeer. The wind in my hair.", "shot": "gloria", "gesture": "arms_up"},
-    {"spk": "gloria", "text": "My beautiful house. My beautiful", "shot": "gloria", "post": 0.1},
-    {"spk": "hank", "text": "Oops.", "shot": "hank", "pre": 0.3, "after": "sting"},
-    {"spk": "gloria", "text": "Hank! Plug me back in!", "shot": "gloria", "jump": true},
-    {"spk": "hank", "text": "Sorry. My dog has the cord. He is having a moment.", "shot": "hank", "gesture": "shrug"},
-    {"spk": "wren", "text": "Zero percent. That one we did not get.", "shot": "wren"},
-    {"spk": "hank", "text": "That one I will remember forever.", "shot": "hank", "gesture": "think"},
-    {"spk": "lou", "text": "Hank! The soup is on the dog!", "shot": "lou", "gesture": "wave"}
+    {
+      "spk": "hank",
+      "text": "Nine hours. Four ladders. One bad knee. This is my moment.",
+      "shot": "hank",
+      "gesture": "arms_up"
+    },
+    {
+      "spk": "wren",
+      "text": "Okay Dad. Recording. Slow motion. Go.",
+      "shot": "wren"
+    },
+    {
+      "spk": "hank",
+      "text": "I walk to the switch. Slowly. Like a man in a movie.",
+      "shot": "hank",
+      "gesture": "talk"
+    },
+    {
+      "spk": "wren",
+      "text": "Slower. You look like a man looking for his keys.",
+      "shot": "wren"
+    },
+    {
+      "spk": "hank",
+      "text": "I am looking at my house. My beautiful house.",
+      "shot": "hank",
+      "pre": 0.4
+    },
+    {
+      "spk": "hank",
+      "text": "The wind in my beard. The snow on my",
+      "shot": "hank",
+      "gesture": "arms_up",
+      "post": 0.1
+    },
+    {
+      "spk": "wren",
+      "text": "Garbage truck.",
+      "shot": "wren",
+      "after": "whoosh"
+    },
+    {
+      "spk": "hank",
+      "text": "On a Sunday night? Who picks up garbage on a Sunday night?",
+      "shot": "hank",
+      "gesture": "facepalm"
+    },
+    {
+      "spk": "hank",
+      "text": "From the top. I walk to the switch.",
+      "shot": "hank"
+    },
+    {
+      "spk": "wren",
+      "text": "Wait. My phone is at four percent.",
+      "shot": "wren",
+      "gesture": "shrug"
+    },
+    {
+      "spk": "hank",
+      "text": "Then walk faster. In slow motion.",
+      "shot": "TWO",
+      "gesture": "point"
+    },
+    {
+      "spk": "wren",
+      "text": "That is not how slow motion works.",
+      "shot": "wren"
+    },
+    {
+      "spk": "hank",
+      "text": "The wind in my beard. I reach for the switch.",
+      "shot": "hank",
+      "gesture": "arms_up"
+    },
+    {
+      "spk": "lou",
+      "text": "Hank! Is the soup supposed to be bubbling?",
+      "shot": "lou",
+      "gesture": "wave"
+    },
+    {
+      "spk": "hank",
+      "text": "Mom! I am having a moment!",
+      "shot": "hank",
+      "jump": true
+    },
+    {
+      "spk": "lou",
+      "text": "The soup is having a moment too! It is on the ceiling!",
+      "shot": "lou",
+      "after": "boing"
+    },
+    {
+      "spk": "wren",
+      "text": "Three percent.",
+      "shot": "wren"
+    },
+    {
+      "spk": "hank",
+      "text": "Okay. No more walking. I am already here. I touch the switch.",
+      "shot": "hank"
+    },
+    {
+      "spk": "wren",
+      "text": "Dad. The dog has the cord.",
+      "shot": "wren",
+      "gesture": "point"
+    },
+    {
+      "spk": "hank",
+      "text": "Biscuit! No! That is not a snake! Drop the snake!",
+      "shot": "W",
+      "gesture": "arms_up",
+      "jump": true
+    },
+    {
+      "spk": "wren",
+      "text": "He is running. With the whole roof.",
+      "shot": "wren"
+    },
+    {
+      "spk": "lou",
+      "text": "Good boy! Run, Biscuit!",
+      "shot": "lou",
+      "gesture": "wave"
+    },
+    {
+      "spk": "hank",
+      "text": "Mom! You are not helping!",
+      "shot": "hank"
+    },
+    {
+      "spk": "lou",
+      "text": "I am helping Biscuit.",
+      "shot": "lou",
+      "pre": 0.4,
+      "after": "rimshot"
+    },
+    {
+      "spk": "hank",
+      "text": "Got it. The cord is back. A little wet. Still works. Probably.",
+      "shot": "hank",
+      "gesture": "shrug"
+    },
+    {
+      "spk": "wren",
+      "text": "Two percent. This is your last take.",
+      "shot": "wren"
+    },
+    {
+      "spk": "hank",
+      "text": "Last take. Slow. The wind in my beard.",
+      "shot": "hank"
+    },
+    {
+      "spk": "wren",
+      "text": "Why is the sprinkler on?",
+      "shot": "wren",
+      "pre": 0.5
+    },
+    {
+      "spk": "hank",
+      "text": "It is December. Who waters snow?",
+      "shot": "hank",
+      "gesture": "facepalm"
+    },
+    {
+      "spk": "wren",
+      "text": "Keep going. It looks like a music video. A sad one.",
+      "shot": "wren"
+    },
+    {
+      "spk": "hank",
+      "text": "Soaking wet. Freezing. Ninety nine percent beard ice. I flip the switch.",
+      "shot": "hank",
+      "gesture": "arms_up"
+    },
+    {
+      "spk": "hank",
+      "text": "Now.",
+      "shot": "hank",
+      "pre": 0.8,
+      "after": "ding"
+    },
+    {
+      "spk": "wren",
+      "text": "Dad.",
+      "shot": "wren",
+      "pre": 0.6
+    },
+    {
+      "spk": "hank",
+      "text": "Why is my house dark?",
+      "shot": "hank",
+      "pre": 0.4
+    },
+    {
+      "spk": "wren",
+      "text": "Because the house next door is on.",
+      "shot": "wren",
+      "gesture": "point"
+    },
+    {
+      "spk": "gloria",
+      "text": "Oh, Hank! Thank you! Every year you are right on time!",
+      "shot": "gloria",
+      "gesture": "arms_up",
+      "jump": true
+    },
+    {
+      "spk": "hank",
+      "text": "Gloria. Why are your reindeer moving when I flip my switch?",
+      "shot": "TWO"
+    },
+    {
+      "spk": "gloria",
+      "text": "Have you never looked under the snow?",
+      "shot": "gloria",
+      "pre": 0.4
+    },
+    {
+      "spk": "wren",
+      "text": "There is an orange cord. From our outlet. To her yard.",
+      "shot": "wren",
+      "after": "record_scratch"
+    },
+    {
+      "spk": "gloria",
+      "text": "Three years now. It is a very good outlet.",
+      "shot": "gloria",
+      "gesture": "hips"
+    },
+    {
+      "spk": "hank",
+      "text": "Three years? My bill went up three years ago!",
+      "shot": "hank",
+      "gesture": "arms_up"
+    },
+    {
+      "spk": "gloria",
+      "text": "And who sends you a fruitcake every year?",
+      "shot": "gloria"
+    },
+    {
+      "spk": "hank",
+      "text": "That fruitcake was rent?",
+      "shot": "hank",
+      "pre": 0.5
+    },
+    {
+      "spk": "gloria",
+      "text": "With extra cherries. I am not a monster.",
+      "shot": "gloria"
+    },
+    {
+      "spk": "lou",
+      "text": "I knew. Gloria gave me a fruitcake too.",
+      "shot": "lou",
+      "gesture": "shrug"
+    },
+    {
+      "spk": "hank",
+      "text": "Mom! You took a bribe?",
+      "shot": "hank"
+    },
+    {
+      "spk": "lou",
+      "text": "It had cherries, Hank.",
+      "shot": "lou",
+      "pre": 0.3
+    },
+    {
+      "spk": "wren",
+      "text": "So her house is the moment. And your house is the battery.",
+      "shot": "wren"
+    },
+    {
+      "spk": "hank",
+      "text": "My house is a battery. Nine hours. I built a battery.",
+      "shot": "hank",
+      "gesture": "facepalm"
+    },
+    {
+      "spk": "gloria",
+      "text": "Wren, sweetie. Can you film me now? In slow motion?",
+      "shot": "gloria",
+      "gesture": "wave"
+    },
+    {
+      "spk": "wren",
+      "text": "One percent. Sure. Go.",
+      "shot": "wren"
+    },
+    {
+      "spk": "gloria",
+      "text": "I walk to my reindeer. The wind in my hair.",
+      "shot": "gloria",
+      "gesture": "arms_up"
+    },
+    {
+      "spk": "gloria",
+      "text": "My beautiful house. My beautiful",
+      "shot": "gloria",
+      "post": 0.1
+    },
+    {
+      "spk": "hank",
+      "text": "Oops.",
+      "shot": "hank",
+      "pre": 0.3,
+      "after": "sting"
+    },
+    {
+      "spk": "gloria",
+      "text": "Hank! Plug me back in!",
+      "shot": "gloria",
+      "jump": true
+    },
+    {
+      "spk": "hank",
+      "text": "Sorry. My dog has the cord. He is having a moment.",
+      "shot": "hank",
+      "gesture": "shrug"
+    },
+    {
+      "spk": "wren",
+      "text": "Zero percent. That one we did not get.",
+      "shot": "wren"
+    },
+    {
+      "spk": "hank",
+      "text": "That one I will remember forever.",
+      "shot": "hank",
+      "gesture": "think"
+    },
+    {
+      "spk": "lou",
+      "text": "Hank! The soup is on the dog!",
+      "shot": "lou",
+      "gesture": "wave"
+    }
   ]
 }
