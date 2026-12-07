@@ -1,0 +1,4935 @@
+{
+ "summary": {
+  "renders": 35,
+  "passed": 35,
+  "fails": [],
+  "unique_products": true,
+  "free_photos_unique": true,
+  "store_images_shared_between_videos": [],
+  "min_thumb_dist": 44,
+  "min_frame_dist": 22,
+  "similarity_fails": [
+   {
+    "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+    "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+    "thumb_dist": 86,
+    "frame_dist": 25
+   },
+   {
+    "a": "midrand-daily-glycolic-cleanser-150ml-short",
+    "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+    "thumb_dist": 88,
+    "frame_dist": 22
+   },
+   {
+    "a": "bedfordview-deep-breakout-liquid-patch-14ml",
+    "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+    "thumb_dist": 81,
+    "frame_dist": 25
+   }
+  ]
+ },
+ "renders": [
+  {
+   "slug": "capetown-skin-smoothing-cream-15ml-short",
+   "domain": "dermatology.capetown",
+   "format": "short",
+   "product": "skin smoothing cream",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 27.23,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.37,
+   "true_peak": -1.39,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 78,
+   "desc_bytes": 1036,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.968,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.959,
+   "cover_ok": true,
+   "mp4_sha256": "57b5563c2c096026c7f4a57d1d1dc749ecce78427f43302bc51ee89eb7b62b37",
+   "jpg_sha256": "1447a773ada729c8a43edc17287521f92ab92cd6754df5d7857c97c6f7a3c86d",
+   "srt_sha256": "f6593241d2c81bda5b3048da93e704a9204401241ab09ae0d1721ae427a15ec4",
+   "pass": true
+  },
+  {
+   "slug": "westville-intensive-moisture-balance-15ml-short",
+   "domain": "skincare.durban",
+   "format": "short",
+   "product": "intensive moisture balance",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 28.97,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.2,
+   "true_peak": -1.41,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 91,
+   "desc_bytes": 972,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.979,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.977,
+   "cover_ok": true,
+   "mp4_sha256": "38d9d16d64edce33d6bb784bd493d9365feb908387ff25e6cc074cd2bd41ac23",
+   "jpg_sha256": "66700457399900eef3d587d55adc91113e5ee7d95c3016b644a399a07ad41f42",
+   "srt_sha256": "e86054b2d1744f2326f68237cd9fe2af8d97245d2619fe8eb153f2fa6d313580",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-cooling-aqua-jelly-59ml-short",
+   "domain": "skincare.joburg",
+   "format": "short",
+   "product": "cooling aqua jelly",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 24.5,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.43,
+   "true_peak": -1.47,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 82,
+   "desc_bytes": 973,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.916,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.901,
+   "cover_ok": true,
+   "mp4_sha256": "c408a69dc9146f1553c5312dc85e8394878266338175d40112458cc3519a2629",
+   "jpg_sha256": "3118c354a5e3d96b8e3337e300d856cc6af3bc2bae0f9226a8c10eeddad3edbf",
+   "srt_sha256": "44a59d34fd3cb9668c67fd65889799829ae57689f87b0fe2a7f1643a7dd9b10b",
+   "pass": true
+  },
+  {
+   "slug": "midrand-daily-superfoliant-57grefill-short",
+   "domain": "dermatologist.joburg",
+   "format": "short",
+   "product": "daily superfoliant",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 30.02,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.48,
+   "true_peak": -1.9,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 65,
+   "desc_bytes": 1260,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.943,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.937,
+   "cover_ok": true,
+   "mp4_sha256": "25b3e8d875b9f905deb78b4fb108c7033fb082dc500534ea12e0f84e41317a42",
+   "jpg_sha256": "f6b4afad18aad825a4a99cfa6009705caa05d4defc32ec9408f7db34767b5d01",
+   "srt_sha256": "8a83960b81b7ee774395aa1729eceeeb8593b2bcd4f0279f295418d2e03a62a3",
+   "pass": true
+  },
+  {
+   "slug": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "product": "Age Bright Clearing Serum",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 32.13,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.32,
+   "true_peak": -1.9,
+   "loudness_ok": true,
+   "srt_cues": 7,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 82,
+   "desc_bytes": 1183,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.982,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.982,
+   "cover_ok": true,
+   "mp4_sha256": "40c8ffc60aaa667c77b7d8aa6b9e7c1458a83370a65259f51abbb9456c0eb772",
+   "jpg_sha256": "f612058fda4faf0cc197efd0306143fe1064f96f4be234bf9808657b3daed26a",
+   "srt_sha256": "e28042714998bfa3dc33294735d99f0fd8525564f510659192f7df809560eab1",
+   "pass": true
+  },
+  {
+   "slug": "umhlanga-circular-hydration-serum-30ml-short",
+   "domain": "dermatology.durban",
+   "format": "short",
+   "product": "circular hydration serum",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 36.81,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.41,
+   "true_peak": -1.47,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 74,
+   "desc_bytes": 1036,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.943,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.949,
+   "cover_ok": true,
+   "mp4_sha256": "07e4dd367dfae9798e12daf9d64c21b79e1d88206ecadbf790d400c93fd00f3e",
+   "jpg_sha256": "6e85e6c95dbc2cf0d4301b5f7ac85a02c1c72a24347796e56c4bf7ce60a85700",
+   "srt_sha256": "9a2cae9c8c7dbc37b2bb71e2e26dca2cc652cccbb9717b2b123c4e1228f92013",
+   "pass": true
+  },
+  {
+   "slug": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "domain": "dermatology.capetown",
+   "format": "video",
+   "product": "pro-collagen banking serum",
+   "w": 1920,
+   "h": 1080,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 81.72,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.32,
+   "true_peak": -1.36,
+   "loudness_ok": true,
+   "srt_cues": 23,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 89,
+   "desc_bytes": 1168,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.963,
+   "packshot_ok": true,
+   "mp4_sha256": "f26950bdab087c76a3e420081d106c8049d5167cb9939e564c794fccdd4268d2",
+   "jpg_sha256": "a1ddb1a61b868376f8a506cdd8e6966009f724e238d8db1b13e9f69178589d00",
+   "srt_sha256": "73045e17a608c5fa7cd9029927e769af665e3ad8193876b0b33eb295d9a5dd89",
+   "pass": true
+  },
+  {
+   "slug": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "domain": "dermatology.capetown",
+   "format": "short",
+   "product": "futurecode booster damage-correcting longevity serum",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 35.23,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.35,
+   "true_peak": -1.47,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 95,
+   "desc_bytes": 1501,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.926,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.917,
+   "cover_ok": true,
+   "mp4_sha256": "9e8f29ef9c7c5b2dbf3709782c68fdb2f254a6e6628872fb1df16b9a3114e607",
+   "jpg_sha256": "4acecdbbca1e96b0194ec84140698c74bb54c9d6ae14f17763d4112819e0ad85",
+   "srt_sha256": "31786d0e77aaf5715bc38fdc0b88cf745affa908d8ad546eb989004df7bbe087",
+   "pass": true
+  },
+  {
+   "slug": "capetown-powerbright-overnight-cream-50ml-short",
+   "domain": "dermatology.capetown",
+   "format": "short",
+   "product": "powerbright overnight cream",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 24.9,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.46,
+   "true_peak": -1.44,
+   "loudness_ok": true,
+   "srt_cues": 7,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 85,
+   "desc_bytes": 1049,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.98,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.979,
+   "cover_ok": true,
+   "mp4_sha256": "1d128c9b93a0dedceded150413f8c7b9cef409af3cca9474d910ce78ae8a82a7",
+   "jpg_sha256": "750beb48b21c99322a023a5676908b80edd987c366868545eeb658b078d1b8e9",
+   "srt_sha256": "af1403c386320eab7420e7d36e16484f692c39ad73578ff16f878715fb17d720",
+   "pass": true
+  },
+  {
+   "slug": "capetown-stressed-skin-recovery-system-2-full-size",
+   "domain": "dermatology.capetown",
+   "format": "video",
+   "product": "stressed skin recovery system (2 full-size)",
+   "w": 1920,
+   "h": 1080,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 98.84,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.3,
+   "true_peak": -1.43,
+   "loudness_ok": true,
+   "srt_cues": 26,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 70,
+   "desc_bytes": 1523,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.899,
+   "packshot_ok": true,
+   "mp4_sha256": "d5e27e79f07b2f9dee6185aa7290f3f49c7d56c169a4bc1ce856d9e9e9088b08",
+   "jpg_sha256": "8fdab046557f131c75c636aad1b69c91cbba2fdb81fd850aa25c8a425e52d649",
+   "srt_sha256": "1ffd7dda59b763e7468e0c669c87db2eba684deefecba9950055f5aab901ddb9",
+   "pass": true
+  },
+  {
+   "slug": "westville-super-rich-repair-50ml",
+   "domain": "skincare.durban",
+   "format": "video",
+   "product": "super rich repair",
+   "w": 1920,
+   "h": 1080,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 68.34,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.08,
+   "true_peak": -1.45,
+   "loudness_ok": true,
+   "srt_cues": 19,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 50,
+   "desc_bytes": 1145,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.968,
+   "packshot_ok": true,
+   "mp4_sha256": "45eee8074ba379c1920ef40970f28b20be69ac725ac101babfac508802619a4b",
+   "jpg_sha256": "822af8aeaf609368c4d48dc0062323cfb0166ae4030154a9093b9b868a5745ca",
+   "srt_sha256": "10e1ab09d580f2d77bbf730d86c271ace67c622398d90e98f4b56fb8aa870eb5",
+   "pass": true
+  },
+  {
+   "slug": "westville-antioxidant-hydramist-250ml-short",
+   "domain": "skincare.durban",
+   "format": "short",
+   "product": "antioxidant hydramist",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 33.54,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.14,
+   "true_peak": -1.46,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 97,
+   "desc_bytes": 1028,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.932,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.934,
+   "cover_ok": true,
+   "mp4_sha256": "de2bfc733a396dec5f80cf613471f5e17cf3aeb035554d76f490b746db0c7e91",
+   "jpg_sha256": "50af9e80bfd8a022e0ded95afbc720344288f5deb02f5f041a49dd59b4ed0c78",
+   "srt_sha256": "9c0b290517d08ecb03bb1dd30c77a236b9bd76e29ee98352426fcd9299f4b76a",
+   "pass": true
+  },
+  {
+   "slug": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "domain": "skincare.durban",
+   "format": "short",
+   "product": "breakout clearing foaming wash",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 36.53,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.15,
+   "true_peak": -1.4,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 91,
+   "desc_bytes": 1272,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.889,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.873,
+   "cover_ok": true,
+   "mp4_sha256": "6ca9c0d4362a81aec893fefb6b8396afd44dee4e5a288ca255d7cdfc46919394",
+   "jpg_sha256": "176dda8e6f8c60993dafac50a34ac2e1c1c8c3ced2256264533e2ea0a3ca66b9",
+   "srt_sha256": "ae0694f003adde5c9b6f00a1fa96ea4b449e61d7076a0a9e1e5f651e7a9a5a7f",
+   "pass": true
+  },
+  {
+   "slug": "westville-magnetic-afterglow-cleanser-150ml",
+   "domain": "skincare.durban",
+   "format": "video",
+   "product": "magnetic[+] afterglow cleanser",
+   "w": 1920,
+   "h": 1080,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 71.3,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.07,
+   "true_peak": -1.39,
+   "loudness_ok": true,
+   "srt_cues": 20,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 88,
+   "desc_bytes": 1057,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.862,
+   "packshot_ok": true,
+   "mp4_sha256": "a67f8b93094076cc5111469f35ecf87a1a51bd249d3d247949ce42d3bef78f53",
+   "jpg_sha256": "1281771de10bca94dabb6d6b0af1f9d7dde5be29d0b3c31e7a06ec9fe533302e",
+   "srt_sha256": "ef1f67a65a5974e3efcf8be40d82741b6854dbf6ce4f6dd7883a25a9e45d294c",
+   "pass": true
+  },
+  {
+   "slug": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "domain": "skincare.durban",
+   "format": "short",
+   "product": "get + keep your glow kit (2 full-size)",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 35.02,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.19,
+   "true_peak": -1.47,
+   "loudness_ok": true,
+   "srt_cues": 9,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 75,
+   "desc_bytes": 1287,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.91,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.904,
+   "cover_ok": true,
+   "mp4_sha256": "7690e9a79a982b01374c9f312efd506ecb80578b3e128e4d389899d7a9dddcaa",
+   "jpg_sha256": "d05a127649fdd8db0a91bba30c53097fbb61485bd72e82227059bfce8c71700a",
+   "srt_sha256": "9c0b182123db5a754d6a507f832e8133d1fb147c1883d565f6ee4969d6b5914f",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-breakout-biotic-moisturiser-short",
+   "domain": "skincare.joburg",
+   "format": "short",
+   "product": "breakout biotic moisturiser",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 29.13,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.28,
+   "true_peak": -1.46,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 76,
+   "desc_bytes": 972,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.823,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.891,
+   "cover_ok": true,
+   "mp4_sha256": "5be02de8c7bf7aa6678fffba7b50a6b081f1d2970946102ae9f297aac077471c",
+   "jpg_sha256": "cef675950e8a6fb89fb4ef239a833cd00add5f742c22a148cffee74c882d377b",
+   "srt_sha256": "4973eebe8fce511da00d830dc58ce4c72744e2c4dd99bf9bf35cc6a05a9e4e1b",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "domain": "skincare.joburg",
+   "format": "short",
+   "product": "skin soothing hydrating lotion",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 30.73,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.24,
+   "true_peak": -1.48,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 89,
+   "desc_bytes": 1000,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.942,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.93,
+   "cover_ok": true,
+   "mp4_sha256": "2dac3fa0a8e2c2e69dafcce44340888d2438b75383f1025a31c8a307e91c1675",
+   "jpg_sha256": "c7c77a2230d6a2f47f1232be03bdfad38f95710dda9410aeac27439b8ed989bf",
+   "srt_sha256": "2bae0d93884e2011cda30dd3ef436c13e8eb53133e89743ef7f06b84996f2675",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "domain": "skincare.joburg",
+   "format": "video",
+   "product": "multivitamin power recovery cream",
+   "w": 1920,
+   "h": 1080,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 62.43,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.3,
+   "true_peak": -1.38,
+   "loudness_ok": true,
+   "srt_cues": 16,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 83,
+   "desc_bytes": 1064,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.97,
+   "packshot_ok": true,
+   "mp4_sha256": "884b034634f613ef34c0bb82d1cdbeed401d04feb6178dc76224877f73a7f04a",
+   "jpg_sha256": "334132508b22c3546aebfa067c6d8aac555ad1695514a043dd7bba5d5a21e468",
+   "srt_sha256": "b11aba0ae28d837f1759d39f39a3b3854274218b0ef712cf2ebc152e41579867",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-porescreen-spf40-30ml-short",
+   "domain": "skincare.joburg",
+   "format": "short",
+   "product": "porescreen spf40",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 32.61,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.3,
+   "true_peak": -1.49,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 85,
+   "desc_bytes": 1057,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.98,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.975,
+   "cover_ok": true,
+   "mp4_sha256": "fa941fc3b223a45e7149a593a1e22d7dc82a07878493506a904f19dc2cc3185b",
+   "jpg_sha256": "4d71f352d310fc4e20984518486646204ae9ae9431d79eeb21c1b853a59b8265",
+   "srt_sha256": "4d8e8a7e5d181d4f1a8bd91a30868f11e2bd9fa1e75f1069d226fcad247e065b",
+   "pass": true
+  },
+  {
+   "slug": "midrand-multi-active-toner-50ml",
+   "domain": "dermatologist.joburg",
+   "format": "video",
+   "product": "multi active toner",
+   "w": 1920,
+   "h": 1080,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 61.93,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.43,
+   "true_peak": -1.91,
+   "loudness_ok": true,
+   "srt_cues": 18,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 75,
+   "desc_bytes": 1123,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.928,
+   "packshot_ok": true,
+   "mp4_sha256": "9429d1d6f42fff29ea3faf7cbcafbf853cc828581a5520cdbddfd72354b8a326",
+   "jpg_sha256": "a9ea2b4082f9bd62bad49cf9c9f715388e3ab4e6c1f011ac59da822231a29c5a",
+   "srt_sha256": "0cf8b98c4812be8a345c6d84bac428ff874ef45b693ea123468d84fcfeb1d6e9",
+   "pass": true
+  },
+  {
+   "slug": "midrand-daily-glycolic-cleanser-150ml-short",
+   "domain": "dermatologist.joburg",
+   "format": "short",
+   "product": "daily glycolic cleanser",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 26.83,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.46,
+   "true_peak": -1.94,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 94,
+   "desc_bytes": 962,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.949,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.947,
+   "cover_ok": true,
+   "mp4_sha256": "9c42220379548f688eb71a7cc26fc1a4558591ebc42b3e80c759b316307e3bd9",
+   "jpg_sha256": "50822460374122a2e4a2b3bf77b8121ac5c99c3d08b30a13846513267de212c9",
+   "srt_sha256": "246bd3bf9a078074b168e5f770b5e272ef59b217bc8987bb9ad8e0d70a87b7ff",
+   "pass": true
+  },
+  {
+   "slug": "midrand-intensive-moisture-cleanser-150ml-short",
+   "domain": "dermatologist.joburg",
+   "format": "short",
+   "product": "intensive moisture cleanser",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 24.2,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.49,
+   "true_peak": -1.89,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 73,
+   "desc_bytes": 1106,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.942,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.973,
+   "cover_ok": true,
+   "mp4_sha256": "f06eb956fc750e8980eea74ea33b828506a8fda16d09ecf43e7690d225071f4e",
+   "jpg_sha256": "c9adad9a8d1b7ea313a9162ec79c4d74e7670b6df1c237e4a9179c644157a528",
+   "srt_sha256": "69ad1a77bb83a01eb14cecec7e1633e9310388d8b91a66487730fb068007ba1e",
+   "pass": true
+  },
+  {
+   "slug": "midrand-discover-healthy-skin-kit",
+   "domain": "dermatologist.joburg",
+   "format": "video",
+   "product": "discover healthy skin kit",
+   "w": 1920,
+   "h": 1080,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 69.72,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.46,
+   "true_peak": -1.89,
+   "loudness_ok": true,
+   "srt_cues": 20,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 52,
+   "desc_bytes": 1792,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.935,
+   "packshot_ok": true,
+   "mp4_sha256": "66af76efc166438148aaac36de3a91887b4b69e4be0de1438fc8c5c8278b2ffd",
+   "jpg_sha256": "b53fceb13722d5a1b934a6646b7adc54acd8cbbcb39f36d5df76d2aa569608b1",
+   "srt_sha256": "9885855824d36fc6ae9073a905a1e6cb30aec8fd701071293aba6990218b74e9",
+   "pass": true
+  },
+  {
+   "slug": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "domain": "dermatologist.joburg",
+   "format": "short",
+   "product": "hyaluronic ceramide mist",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 34.83,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.44,
+   "true_peak": -1.84,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 93,
+   "desc_bytes": 1035,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.964,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.968,
+   "cover_ok": true,
+   "mp4_sha256": "fa3f30a378fb219287c7d455ad3c3f2f9debf0ea56ea6e4a2c096ef75dd4d44f",
+   "jpg_sha256": "9b8dc51852934f8272b453f0ab169087a86e1399f7d8972e48b3c04d5d42919f",
+   "srt_sha256": "edf6ac2001ffe24510e9aac72ba56d41b168fae4df51232959c47095f75d0ad1",
+   "pass": true
+  },
+  {
+   "slug": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "domain": "dermatology.joburg",
+   "format": "video",
+   "product": "deep breakout liquid patch",
+   "w": 1920,
+   "h": 1080,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 92.34,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.33,
+   "true_peak": -1.85,
+   "loudness_ok": true,
+   "srt_cues": 18,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 85,
+   "desc_bytes": 1351,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.968,
+   "packshot_ok": true,
+   "mp4_sha256": "8408ac8dbc722920779baf52356f7ee3e72e0db8bf79be104fbbdeafc428c758",
+   "jpg_sha256": "aae81809edd27c09b84708ef1becc8cf31435d857cddd93a1574ad4c9a36e28d",
+   "srt_sha256": "3e892d3f6540fcb64969c3a6daae21d775da2cca4ce3cc46e1b418daab7803fc",
+   "pass": true
+  },
+  {
+   "slug": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "product": "phyto nature firming serum",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 57.93,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.36,
+   "true_peak": -1.95,
+   "loudness_ok": true,
+   "srt_cues": 11,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 85,
+   "desc_bytes": 975,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.977,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.976,
+   "cover_ok": true,
+   "mp4_sha256": "316382f92ce0b5031e2d75dcb0000aba6bbe8af4620037a42b6e1530024b7bab",
+   "jpg_sha256": "94df1a61e557dc458286eb217bd32bbb011845a9a53edf724e5028610935c99a",
+   "srt_sha256": "1783b1a79642aefb520871602e40bc93da38eda71b0e139bab25a72c99c8dfa3",
+   "pass": true
+  },
+  {
+   "slug": "bedfordview-pro-collagen-banking-water-cream-short",
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "product": "pro-collagen banking water cream",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 55.91,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.35,
+   "true_peak": -1.91,
+   "loudness_ok": true,
+   "srt_cues": 11,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 75,
+   "desc_bytes": 1105,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.937,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.931,
+   "cover_ok": true,
+   "mp4_sha256": "b442d60181a8f8175d98c178fba9bb82e3fba19b4f8f31b03a09fe846615dbcc",
+   "jpg_sha256": "90b941b98230e3081220fde664a83acb1bf1d61b027867082706f0e17c1d59e3",
+   "srt_sha256": "77e395e24bea4c236a59f1922f1c608f08d2512fa29a7464884b4bdd8dea9a70",
+   "pass": true
+  },
+  {
+   "slug": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "domain": "dermatology.joburg",
+   "format": "video",
+   "product": "dynamic skin strengthening serum",
+   "w": 1920,
+   "h": 1080,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 110.93,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.3,
+   "true_peak": -1.91,
+   "loudness_ok": true,
+   "srt_cues": 19,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 82,
+   "desc_bytes": 1100,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.871,
+   "packshot_ok": true,
+   "mp4_sha256": "6433c9ed4b06c1fa266eee2460d96bbf14fa348bbc5d8f6d1c57d430c55beba5",
+   "jpg_sha256": "4f01248be32227cb1f6bbd07830dfa20d63793b61c5f8c109a3125f0b9f78d36",
+   "srt_sha256": "f6ad45d4125c769fdcbd70fafc49d743009126b76a3e7f90747dc67a13c29b37",
+   "pass": true
+  },
+  {
+   "slug": "bedfordview-daily-brightness-boosters-kit-short",
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "product": "daily brightness boosters kit",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 52.1,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.32,
+   "true_peak": -1.92,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 89,
+   "desc_bytes": 1341,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.979,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.948,
+   "cover_ok": true,
+   "mp4_sha256": "aa527771b93edac16dcd3cc4091a832ec08346bd9f5ac67495e8a24983db6f7e",
+   "jpg_sha256": "8694093906d10516d788d105e69966271b992e08a188f3c9b7cfd1021ebdf5f4",
+   "srt_sha256": "35e9f223000802e944d9a3530667a290895cc4e5b929b81118b7c9c84204ed9d",
+   "pass": true
+  },
+  {
+   "slug": "umhlanga-biolumin-c-eye-serum-15ml",
+   "domain": "dermatology.durban",
+   "format": "video",
+   "product": "biolumin-c eye serum",
+   "w": 1920,
+   "h": 1080,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 62.72,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.47,
+   "true_peak": -1.37,
+   "loudness_ok": true,
+   "srt_cues": 17,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 53,
+   "desc_bytes": 1132,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.972,
+   "packshot_ok": true,
+   "mp4_sha256": "adc5de11690475392af6a5167bf4174ee2e169a0fac7725b89b71152b85bd909",
+   "jpg_sha256": "e0a094d7bd5e8c6735779ed534412efac2ea43b65072d4d1dba9fd33a809359f",
+   "srt_sha256": "ce7544ff0fe7ab2d438ae3eb5213fdc8e4b94e87d0867967783c85ad6157992b",
+   "pass": true
+  },
+  {
+   "slug": "umhlanga-ultracalming-mist-177ml-short",
+   "domain": "dermatology.durban",
+   "format": "short",
+   "product": "ultracalming mist",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 35.11,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.45,
+   "true_peak": -1.33,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 79,
+   "desc_bytes": 1177,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.976,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.978,
+   "cover_ok": true,
+   "mp4_sha256": "bcb6c54f3e30438b8e0a56bdb8c42007fb3fad910f90cd6eebc6e88964f4b55d",
+   "jpg_sha256": "7b9519a3a8ce5ac6dbe2861b92007707e6b957842c401f154c8dff407e46c3ec",
+   "srt_sha256": "929f7f9097b0dfcce61f91b24ed3c12b90ef1fefd90617074bde385e5e9d69d6",
+   "pass": true
+  },
+  {
+   "slug": "umhlanga-calm-water-gel-50ml-short",
+   "domain": "dermatology.durban",
+   "format": "short",
+   "product": "calm water gel",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 28.17,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.35,
+   "true_peak": -1.43,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 85,
+   "desc_bytes": 1052,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.972,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.969,
+   "cover_ok": true,
+   "mp4_sha256": "8fbd14d330075bbe0e159a7fbe9b273ef406e8958e265ee9d2aa001860b89f0a",
+   "jpg_sha256": "99a6b1aa366a2ddbdbb9570f951e1e0626ac66699bbec1b5e3aef2c665430961",
+   "srt_sha256": "f2998015b6c08a4cf51443f72f0d98c148a924b3e1cd98efd045131b8dec138c",
+   "pass": true
+  },
+  {
+   "slug": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "domain": "dermatology.durban",
+   "format": "video",
+   "product": "phyto nature lifting eye cream 15ml",
+   "w": 1920,
+   "h": 1080,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 73.5,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.41,
+   "true_peak": -1.36,
+   "loudness_ok": true,
+   "srt_cues": 19,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 77,
+   "desc_bytes": 1104,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.979,
+   "packshot_ok": true,
+   "mp4_sha256": "54ac2c425a45dc6da61c991b6c470977c82bd94d2d20e694cc020494babfbb8b",
+   "jpg_sha256": "5560027ded19f8ee7109a254150e6520a59c2a336214ed801a240c4584864ce4",
+   "srt_sha256": "237a51d7eaf6aa7c3ad194ff7fb55703ad39aeeab7090b137d5590409047b337",
+   "pass": true
+  },
+  {
+   "slug": "umhlanga-smart-eye-density-undereye-serum-short",
+   "domain": "dermatology.durban",
+   "format": "short",
+   "product": "smart eye density undereye serum",
+   "w": 1080,
+   "h": 1920,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 30.92,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.48,
+   "true_peak": -1.45,
+   "loudness_ok": true,
+   "srt_cues": 9,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 68,
+   "desc_bytes": 1127,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.944,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.946,
+   "cover_ok": true,
+   "mp4_sha256": "d15e794b915fa9443b21e1c705ae73ecdc7bb79b71b3a8de52783ab3c5eeafb1",
+   "jpg_sha256": "96a3bfc114b1b0d3d067752200ed4cf94579bedeba3bddd5ff9afc8d64ccdd24",
+   "srt_sha256": "cc4beed56682387cbea9893b55e411ea9b09b90c216cf0a41b2da00e6d3e1190",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-powerbright-dark-spot-serum-30ml",
+   "domain": "skincare.joburg",
+   "format": "video",
+   "product": "powerbright dark spot serum",
+   "w": 1920,
+   "h": 1080,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 57.97,
+   "size_ok": true,
+   "duration_ok": true,
+   "lufs": -14.15,
+   "true_peak": -1.46,
+   "loudness_ok": true,
+   "srt_cues": 15,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 84,
+   "desc_bytes": 1096,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.966,
+   "packshot_ok": true,
+   "mp4_sha256": "9641e3e00a29cea64a3c5c2b17e88a3e88daf62feca65e7060a81a11d48447a3",
+   "jpg_sha256": "c6a17ff756adb5fa8e80375d51493c0a01ca34e1a36bbb1fece2a9c39139cbba",
+   "srt_sha256": "8a5fc9b99b9028e867af7b92a3dc99dfe56fba3dcf10b3761c4a09570472b62b",
+   "pass": true
+  }
+ ],
+ "pairs": [
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "westville-intensive-moisture-balance-15ml-short",
+   "thumb_dist": 73,
+   "frame_dist": 72
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "rosebank-cooling-aqua-jelly-59ml-short",
+   "thumb_dist": 81,
+   "frame_dist": 86
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "midrand-daily-superfoliant-57grefill-short",
+   "thumb_dist": 75,
+   "frame_dist": 81
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "thumb_dist": 68,
+   "frame_dist": 83
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "umhlanga-circular-hydration-serum-30ml-short",
+   "thumb_dist": 87,
+   "frame_dist": 69
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 57,
+   "frame_dist": 104
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "thumb_dist": 56,
+   "frame_dist": 74
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "capetown-powerbright-overnight-cream-50ml-short",
+   "thumb_dist": 73,
+   "frame_dist": 73
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "capetown-stressed-skin-recovery-system-2-full-size",
+   "thumb_dist": 83,
+   "frame_dist": 109
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "westville-super-rich-repair-50ml",
+   "thumb_dist": 88,
+   "frame_dist": 117
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "westville-antioxidant-hydramist-250ml-short",
+   "thumb_dist": 118,
+   "frame_dist": 84
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "thumb_dist": 81,
+   "frame_dist": 73
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "westville-magnetic-afterglow-cleanser-150ml",
+   "thumb_dist": 77,
+   "frame_dist": 112
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "thumb_dist": 87,
+   "frame_dist": 80
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 133,
+   "frame_dist": 97
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 72,
+   "frame_dist": 95
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 92,
+   "frame_dist": 109
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 56,
+   "frame_dist": 63
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 124,
+   "frame_dist": 105
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 82,
+   "frame_dist": 92
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 131,
+   "frame_dist": 58
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 78,
+   "frame_dist": 108
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 80,
+   "frame_dist": 58
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 70,
+   "frame_dist": 101
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 94,
+   "frame_dist": 90
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 99,
+   "frame_dist": 94
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 65,
+   "frame_dist": 103
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 138,
+   "frame_dist": 88
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 61,
+   "frame_dist": 103
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 67,
+   "frame_dist": 67
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 65,
+   "frame_dist": 86
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 87,
+   "frame_dist": 112
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 109,
+   "frame_dist": 105
+  },
+  {
+   "a": "capetown-skin-smoothing-cream-15ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 79,
+   "frame_dist": 106
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "rosebank-cooling-aqua-jelly-59ml-short",
+   "thumb_dist": 74,
+   "frame_dist": 93
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "midrand-daily-superfoliant-57grefill-short",
+   "thumb_dist": 88,
+   "frame_dist": 93
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "thumb_dist": 69,
+   "frame_dist": 97
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "umhlanga-circular-hydration-serum-30ml-short",
+   "thumb_dist": 72,
+   "frame_dist": 91
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 70,
+   "frame_dist": 124
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "thumb_dist": 65,
+   "frame_dist": 93
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "capetown-powerbright-overnight-cream-50ml-short",
+   "thumb_dist": 58,
+   "frame_dist": 88
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "capetown-stressed-skin-recovery-system-2-full-size",
+   "thumb_dist": 70,
+   "frame_dist": 114
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "westville-super-rich-repair-50ml",
+   "thumb_dist": 61,
+   "frame_dist": 110
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "westville-antioxidant-hydramist-250ml-short",
+   "thumb_dist": 109,
+   "frame_dist": 86
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "thumb_dist": 90,
+   "frame_dist": 81
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "westville-magnetic-afterglow-cleanser-150ml",
+   "thumb_dist": 76,
+   "frame_dist": 105
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "thumb_dist": 94,
+   "frame_dist": 78
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 136,
+   "frame_dist": 94
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 63,
+   "frame_dist": 94
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 89,
+   "frame_dist": 113
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 67,
+   "frame_dist": 90
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 121,
+   "frame_dist": 112
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 77,
+   "frame_dist": 73
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 134,
+   "frame_dist": 99
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 73,
+   "frame_dist": 122
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 61,
+   "frame_dist": 87
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 69,
+   "frame_dist": 116
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 93,
+   "frame_dist": 93
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 98,
+   "frame_dist": 84
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 78,
+   "frame_dist": 109
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 149,
+   "frame_dist": 109
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 66,
+   "frame_dist": 107
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 62,
+   "frame_dist": 95
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 62,
+   "frame_dist": 89
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 80,
+   "frame_dist": 115
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 116,
+   "frame_dist": 113
+  },
+  {
+   "a": "westville-intensive-moisture-balance-15ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 68,
+   "frame_dist": 111
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "midrand-daily-superfoliant-57grefill-short",
+   "thumb_dist": 86,
+   "frame_dist": 92
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "thumb_dist": 65,
+   "frame_dist": 58
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "umhlanga-circular-hydration-serum-30ml-short",
+   "thumb_dist": 80,
+   "frame_dist": 89
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 72,
+   "frame_dist": 97
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "thumb_dist": 85,
+   "frame_dist": 80
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "capetown-powerbright-overnight-cream-50ml-short",
+   "thumb_dist": 74,
+   "frame_dist": 85
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "capetown-stressed-skin-recovery-system-2-full-size",
+   "thumb_dist": 82,
+   "frame_dist": 109
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "westville-super-rich-repair-50ml",
+   "thumb_dist": 77,
+   "frame_dist": 108
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "westville-antioxidant-hydramist-250ml-short",
+   "thumb_dist": 125,
+   "frame_dist": 101
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "thumb_dist": 90,
+   "frame_dist": 86
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "westville-magnetic-afterglow-cleanser-150ml",
+   "thumb_dist": 76,
+   "frame_dist": 98
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "thumb_dist": 68,
+   "frame_dist": 91
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 126,
+   "frame_dist": 91
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 69,
+   "frame_dist": 87
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 93,
+   "frame_dist": 106
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 63,
+   "frame_dist": 67
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 117,
+   "frame_dist": 107
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 77,
+   "frame_dist": 88
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 130,
+   "frame_dist": 60
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 67,
+   "frame_dist": 117
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 65,
+   "frame_dist": 96
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 69,
+   "frame_dist": 103
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 95,
+   "frame_dist": 90
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 108,
+   "frame_dist": 93
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 90,
+   "frame_dist": 102
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 147,
+   "frame_dist": 84
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 70,
+   "frame_dist": 100
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 60,
+   "frame_dist": 83
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 72,
+   "frame_dist": 90
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 86,
+   "frame_dist": 101
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 106,
+   "frame_dist": 101
+  },
+  {
+   "a": "rosebank-cooling-aqua-jelly-59ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 72,
+   "frame_dist": 108
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "thumb_dist": 89,
+   "frame_dist": 82
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "umhlanga-circular-hydration-serum-30ml-short",
+   "thumb_dist": 86,
+   "frame_dist": 88
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 72,
+   "frame_dist": 108
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "thumb_dist": 81,
+   "frame_dist": 87
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "capetown-powerbright-overnight-cream-50ml-short",
+   "thumb_dist": 78,
+   "frame_dist": 77
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "capetown-stressed-skin-recovery-system-2-full-size",
+   "thumb_dist": 82,
+   "frame_dist": 107
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "westville-super-rich-repair-50ml",
+   "thumb_dist": 91,
+   "frame_dist": 110
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "westville-antioxidant-hydramist-250ml-short",
+   "thumb_dist": 131,
+   "frame_dist": 119
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "thumb_dist": 86,
+   "frame_dist": 101
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "westville-magnetic-afterglow-cleanser-150ml",
+   "thumb_dist": 86,
+   "frame_dist": 108
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "thumb_dist": 88,
+   "frame_dist": 99
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 126,
+   "frame_dist": 87
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 79,
+   "frame_dist": 107
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 89,
+   "frame_dist": 117
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 71,
+   "frame_dist": 82
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 117,
+   "frame_dist": 122
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 75,
+   "frame_dist": 82
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 130,
+   "frame_dist": 77
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 83,
+   "frame_dist": 124
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 85,
+   "frame_dist": 85
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 77,
+   "frame_dist": 115
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 105,
+   "frame_dist": 68
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 116,
+   "frame_dist": 89
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 94,
+   "frame_dist": 114
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 141,
+   "frame_dist": 88
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 80,
+   "frame_dist": 118
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 72,
+   "frame_dist": 72
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 86,
+   "frame_dist": 94
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 88,
+   "frame_dist": 122
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 102,
+   "frame_dist": 107
+  },
+  {
+   "a": "midrand-daily-superfoliant-57grefill-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 86,
+   "frame_dist": 125
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "umhlanga-circular-hydration-serum-30ml-short",
+   "thumb_dist": 71,
+   "frame_dist": 90
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 77,
+   "frame_dist": 97
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "thumb_dist": 62,
+   "frame_dist": 87
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "capetown-powerbright-overnight-cream-50ml-short",
+   "thumb_dist": 67,
+   "frame_dist": 78
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "capetown-stressed-skin-recovery-system-2-full-size",
+   "thumb_dist": 87,
+   "frame_dist": 111
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "westville-super-rich-repair-50ml",
+   "thumb_dist": 80,
+   "frame_dist": 100
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "westville-antioxidant-hydramist-250ml-short",
+   "thumb_dist": 114,
+   "frame_dist": 103
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "thumb_dist": 85,
+   "frame_dist": 90
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "westville-magnetic-afterglow-cleanser-150ml",
+   "thumb_dist": 81,
+   "frame_dist": 88
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "thumb_dist": 77,
+   "frame_dist": 95
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 133,
+   "frame_dist": 89
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 70,
+   "frame_dist": 107
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 98,
+   "frame_dist": 104
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 64,
+   "frame_dist": 82
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 136,
+   "frame_dist": 112
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 86,
+   "frame_dist": 88
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 137,
+   "frame_dist": 48
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 72,
+   "frame_dist": 120
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 66,
+   "frame_dist": 85
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 58,
+   "frame_dist": 106
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 62,
+   "frame_dist": 84
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 97,
+   "frame_dist": 78
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 65,
+   "frame_dist": 98
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 132,
+   "frame_dist": 78
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 57,
+   "frame_dist": 105
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 59,
+   "frame_dist": 70
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 53,
+   "frame_dist": 77
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 83,
+   "frame_dist": 108
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 113,
+   "frame_dist": 107
+  },
+  {
+   "a": "bedfordview-age-bright-clearing-serum-30ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 77,
+   "frame_dist": 104
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 80,
+   "frame_dist": 110
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "thumb_dist": 79,
+   "frame_dist": 89
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "capetown-powerbright-overnight-cream-50ml-short",
+   "thumb_dist": 68,
+   "frame_dist": 78
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "capetown-stressed-skin-recovery-system-2-full-size",
+   "thumb_dist": 64,
+   "frame_dist": 116
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "westville-super-rich-repair-50ml",
+   "thumb_dist": 71,
+   "frame_dist": 116
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "westville-antioxidant-hydramist-250ml-short",
+   "thumb_dist": 107,
+   "frame_dist": 73
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "thumb_dist": 82,
+   "frame_dist": 72
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "westville-magnetic-afterglow-cleanser-150ml",
+   "thumb_dist": 74,
+   "frame_dist": 112
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "thumb_dist": 88,
+   "frame_dist": 89
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 124,
+   "frame_dist": 105
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 71,
+   "frame_dist": 91
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 73,
+   "frame_dist": 109
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 75,
+   "frame_dist": 66
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 121,
+   "frame_dist": 106
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 75,
+   "frame_dist": 106
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 122,
+   "frame_dist": 63
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 71,
+   "frame_dist": 113
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 75,
+   "frame_dist": 83
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 83,
+   "frame_dist": 116
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 93,
+   "frame_dist": 97
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 96,
+   "frame_dist": 71
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 92,
+   "frame_dist": 113
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 139,
+   "frame_dist": 93
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 76,
+   "frame_dist": 113
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 64,
+   "frame_dist": 84
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 70,
+   "frame_dist": 91
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 74,
+   "frame_dist": 103
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 124,
+   "frame_dist": 95
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 78,
+   "frame_dist": 109
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "thumb_dist": 73,
+   "frame_dist": 98
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "capetown-powerbright-overnight-cream-50ml-short",
+   "thumb_dist": 60,
+   "frame_dist": 103
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "capetown-stressed-skin-recovery-system-2-full-size",
+   "thumb_dist": 64,
+   "frame_dist": 61
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "westville-super-rich-repair-50ml",
+   "thumb_dist": 75,
+   "frame_dist": 37
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "westville-antioxidant-hydramist-250ml-short",
+   "thumb_dist": 129,
+   "frame_dist": 110
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "thumb_dist": 86,
+   "frame_dist": 111
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "westville-magnetic-afterglow-cleanser-150ml",
+   "thumb_dist": 78,
+   "frame_dist": 79
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "thumb_dist": 76,
+   "frame_dist": 102
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 120,
+   "frame_dist": 97
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 61,
+   "frame_dist": 98
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 89,
+   "frame_dist": 107
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 65,
+   "frame_dist": 100
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 125,
+   "frame_dist": 112
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 73,
+   "frame_dist": 95
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 124,
+   "frame_dist": 96
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 77,
+   "frame_dist": 109
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 73,
+   "frame_dist": 99
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 61,
+   "frame_dist": 36
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 103,
+   "frame_dist": 89
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 94,
+   "frame_dist": 101
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 86,
+   "frame_dist": 25
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 141,
+   "frame_dist": 95
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 70,
+   "frame_dist": 105
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 64,
+   "frame_dist": 91
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 74,
+   "frame_dist": 102
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 78,
+   "frame_dist": 106
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 106,
+   "frame_dist": 112
+  },
+  {
+   "a": "capetown-pro-collagen-banking-serum-59mljumbo",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 76,
+   "frame_dist": 109
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "capetown-powerbright-overnight-cream-50ml-short",
+   "thumb_dist": 67,
+   "frame_dist": 73
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "capetown-stressed-skin-recovery-system-2-full-size",
+   "thumb_dist": 81,
+   "frame_dist": 98
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "westville-super-rich-repair-50ml",
+   "thumb_dist": 68,
+   "frame_dist": 94
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "westville-antioxidant-hydramist-250ml-short",
+   "thumb_dist": 116,
+   "frame_dist": 101
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "thumb_dist": 85,
+   "frame_dist": 85
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "westville-magnetic-afterglow-cleanser-150ml",
+   "thumb_dist": 79,
+   "frame_dist": 120
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "thumb_dist": 87,
+   "frame_dist": 89
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 135,
+   "frame_dist": 87
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 80,
+   "frame_dist": 93
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 88,
+   "frame_dist": 106
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 62,
+   "frame_dist": 75
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 120,
+   "frame_dist": 109
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 88,
+   "frame_dist": 85
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 127,
+   "frame_dist": 74
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 78,
+   "frame_dist": 114
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 74,
+   "frame_dist": 72
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 78,
+   "frame_dist": 99
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 84,
+   "frame_dist": 90
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 95,
+   "frame_dist": 93
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 71,
+   "frame_dist": 102
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 144,
+   "frame_dist": 92
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 65,
+   "frame_dist": 102
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 65,
+   "frame_dist": 69
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 61,
+   "frame_dist": 93
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 81,
+   "frame_dist": 106
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 105,
+   "frame_dist": 102
+  },
+  {
+   "a": "capetown-futurecode-booster-damage-correcting-longevity-serum-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 73,
+   "frame_dist": 108
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "capetown-stressed-skin-recovery-system-2-full-size",
+   "thumb_dist": 62,
+   "frame_dist": 98
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "westville-super-rich-repair-50ml",
+   "thumb_dist": 65,
+   "frame_dist": 109
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "westville-antioxidant-hydramist-250ml-short",
+   "thumb_dist": 119,
+   "frame_dist": 107
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "thumb_dist": 84,
+   "frame_dist": 89
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "westville-magnetic-afterglow-cleanser-150ml",
+   "thumb_dist": 70,
+   "frame_dist": 114
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "thumb_dist": 88,
+   "frame_dist": 95
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 134,
+   "frame_dist": 96
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 67,
+   "frame_dist": 87
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 91,
+   "frame_dist": 109
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 59,
+   "frame_dist": 80
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 117,
+   "frame_dist": 113
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 85,
+   "frame_dist": 89
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 126,
+   "frame_dist": 80
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 67,
+   "frame_dist": 116
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 59,
+   "frame_dist": 71
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 63,
+   "frame_dist": 103
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 83,
+   "frame_dist": 82
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 96,
+   "frame_dist": 88
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 78,
+   "frame_dist": 110
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 137,
+   "frame_dist": 97
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 72,
+   "frame_dist": 104
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 44,
+   "frame_dist": 80
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 60,
+   "frame_dist": 81
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 62,
+   "frame_dist": 110
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 100,
+   "frame_dist": 99
+  },
+  {
+   "a": "capetown-powerbright-overnight-cream-50ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 74,
+   "frame_dist": 108
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "westville-super-rich-repair-50ml",
+   "thumb_dist": 69,
+   "frame_dist": 65
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "westville-antioxidant-hydramist-250ml-short",
+   "thumb_dist": 109,
+   "frame_dist": 110
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "thumb_dist": 94,
+   "frame_dist": 119
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "westville-magnetic-afterglow-cleanser-150ml",
+   "thumb_dist": 80,
+   "frame_dist": 91
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "thumb_dist": 94,
+   "frame_dist": 107
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 130,
+   "frame_dist": 103
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 69,
+   "frame_dist": 97
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 93,
+   "frame_dist": 106
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 85,
+   "frame_dist": 110
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 111,
+   "frame_dist": 99
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 71,
+   "frame_dist": 91
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 114,
+   "frame_dist": 105
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 71,
+   "frame_dist": 104
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 79,
+   "frame_dist": 93
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 73,
+   "frame_dist": 70
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 81,
+   "frame_dist": 98
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 88,
+   "frame_dist": 100
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 94,
+   "frame_dist": 68
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 127,
+   "frame_dist": 108
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 84,
+   "frame_dist": 110
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 70,
+   "frame_dist": 94
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 72,
+   "frame_dist": 110
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 88,
+   "frame_dist": 113
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 108,
+   "frame_dist": 115
+  },
+  {
+   "a": "capetown-stressed-skin-recovery-system-2-full-size",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 88,
+   "frame_dist": 112
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "westville-antioxidant-hydramist-250ml-short",
+   "thumb_dist": 106,
+   "frame_dist": 114
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "thumb_dist": 87,
+   "frame_dist": 105
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "westville-magnetic-afterglow-cleanser-150ml",
+   "thumb_dist": 69,
+   "frame_dist": 75
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "thumb_dist": 77,
+   "frame_dist": 101
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 133,
+   "frame_dist": 99
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 80,
+   "frame_dist": 109
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 84,
+   "frame_dist": 115
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 72,
+   "frame_dist": 107
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 120,
+   "frame_dist": 111
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 84,
+   "frame_dist": 97
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 123,
+   "frame_dist": 106
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 66,
+   "frame_dist": 106
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 68,
+   "frame_dist": 95
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 82,
+   "frame_dist": 45
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 98,
+   "frame_dist": 90
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 101,
+   "frame_dist": 101
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 93,
+   "frame_dist": 36
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 144,
+   "frame_dist": 92
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 87,
+   "frame_dist": 113
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 61,
+   "frame_dist": 97
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 77,
+   "frame_dist": 104
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 71,
+   "frame_dist": 114
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 109,
+   "frame_dist": 115
+  },
+  {
+   "a": "westville-super-rich-repair-50ml",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 71,
+   "frame_dist": 109
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "thumb_dist": 121,
+   "frame_dist": 71
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "westville-magnetic-afterglow-cleanser-150ml",
+   "thumb_dist": 117,
+   "frame_dist": 101
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "thumb_dist": 113,
+   "frame_dist": 68
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 129,
+   "frame_dist": 95
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 116,
+   "frame_dist": 100
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 122,
+   "frame_dist": 113
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 104,
+   "frame_dist": 117
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 138,
+   "frame_dist": 109
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 124,
+   "frame_dist": 115
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 131,
+   "frame_dist": 95
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 98,
+   "frame_dist": 111
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 118,
+   "frame_dist": 106
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 120,
+   "frame_dist": 108
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 122,
+   "frame_dist": 102
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 119,
+   "frame_dist": 88
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 123,
+   "frame_dist": 99
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 134,
+   "frame_dist": 96
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 125,
+   "frame_dist": 114
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 107,
+   "frame_dist": 102
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 117,
+   "frame_dist": 106
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 123,
+   "frame_dist": 120
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 91,
+   "frame_dist": 92
+  },
+  {
+   "a": "westville-antioxidant-hydramist-250ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 119,
+   "frame_dist": 114
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "westville-magnetic-afterglow-cleanser-150ml",
+   "thumb_dist": 90,
+   "frame_dist": 110
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "thumb_dist": 104,
+   "frame_dist": 69
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 126,
+   "frame_dist": 91
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 77,
+   "frame_dist": 95
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 89,
+   "frame_dist": 106
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 83,
+   "frame_dist": 92
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 125,
+   "frame_dist": 107
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 95,
+   "frame_dist": 82
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 128,
+   "frame_dist": 88
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 101,
+   "frame_dist": 107
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 97,
+   "frame_dist": 90
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 91,
+   "frame_dist": 109
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 103,
+   "frame_dist": 108
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 114,
+   "frame_dist": 79
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 80,
+   "frame_dist": 110
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 133,
+   "frame_dist": 100
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 88,
+   "frame_dist": 103
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 94,
+   "frame_dist": 83
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 90,
+   "frame_dist": 92
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 84,
+   "frame_dist": 109
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 120,
+   "frame_dist": 114
+  },
+  {
+   "a": "westville-breakout-clearing-foaming-wash-177ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 84,
+   "frame_dist": 114
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "thumb_dist": 76,
+   "frame_dist": 110
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 142,
+   "frame_dist": 117
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 67,
+   "frame_dist": 113
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 75,
+   "frame_dist": 102
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 67,
+   "frame_dist": 122
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 127,
+   "frame_dist": 95
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 89,
+   "frame_dist": 111
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 136,
+   "frame_dist": 94
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 85,
+   "frame_dist": 108
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 65,
+   "frame_dist": 110
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 77,
+   "frame_dist": 85
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 95,
+   "frame_dist": 104
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 106,
+   "frame_dist": 105
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 96,
+   "frame_dist": 64
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 153,
+   "frame_dist": 104
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 80,
+   "frame_dist": 104
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 70,
+   "frame_dist": 98
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 70,
+   "frame_dist": 109
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 90,
+   "frame_dist": 106
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 122,
+   "frame_dist": 123
+  },
+  {
+   "a": "westville-magnetic-afterglow-cleanser-150ml",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 72,
+   "frame_dist": 98
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "rosebank-breakout-biotic-moisturiser-short",
+   "thumb_dist": 134,
+   "frame_dist": 82
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 85,
+   "frame_dist": 101
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 109,
+   "frame_dist": 108
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 81,
+   "frame_dist": 91
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 131,
+   "frame_dist": 115
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 85,
+   "frame_dist": 95
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 128,
+   "frame_dist": 91
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 79,
+   "frame_dist": 112
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 91,
+   "frame_dist": 93
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 95,
+   "frame_dist": 102
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 105,
+   "frame_dist": 99
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 102,
+   "frame_dist": 88
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 98,
+   "frame_dist": 103
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 141,
+   "frame_dist": 87
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 86,
+   "frame_dist": 108
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 72,
+   "frame_dist": 86
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 88,
+   "frame_dist": 104
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 88,
+   "frame_dist": 109
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 108,
+   "frame_dist": 112
+  },
+  {
+   "a": "westville-get-keep-your-glow-kit-2-full-size-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 90,
+   "frame_dist": 109
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "thumb_dist": 131,
+   "frame_dist": 89
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 129,
+   "frame_dist": 118
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 129,
+   "frame_dist": 94
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 69,
+   "frame_dist": 117
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 125,
+   "frame_dist": 71
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 76,
+   "frame_dist": 89
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 137,
+   "frame_dist": 116
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 131,
+   "frame_dist": 91
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 127,
+   "frame_dist": 102
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 133,
+   "frame_dist": 87
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 130,
+   "frame_dist": 100
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 140,
+   "frame_dist": 97
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 125,
+   "frame_dist": 93
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 136,
+   "frame_dist": 116
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 132,
+   "frame_dist": 86
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 138,
+   "frame_dist": 96
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 138,
+   "frame_dist": 110
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 146,
+   "frame_dist": 111
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 130,
+   "frame_dist": 116
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "thumb_dist": 76,
+   "frame_dist": 115
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 68,
+   "frame_dist": 94
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 128,
+   "frame_dist": 110
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 58,
+   "frame_dist": 88
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 135,
+   "frame_dist": 88
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 82,
+   "frame_dist": 110
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 72,
+   "frame_dist": 89
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 72,
+   "frame_dist": 110
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 96,
+   "frame_dist": 97
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 99,
+   "frame_dist": 89
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 77,
+   "frame_dist": 107
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 140,
+   "frame_dist": 105
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 73,
+   "frame_dist": 112
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 61,
+   "frame_dist": 73
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 51,
+   "frame_dist": 67
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 85,
+   "frame_dist": 111
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 109,
+   "frame_dist": 107
+  },
+  {
+   "a": "rosebank-skin-soothing-hydrating-lotion-60ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 71,
+   "frame_dist": 109
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "rosebank-porescreen-spf40-30ml-short",
+   "thumb_dist": 94,
+   "frame_dist": 110
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 118,
+   "frame_dist": 53
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 94,
+   "frame_dist": 115
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 131,
+   "frame_dist": 110
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 96,
+   "frame_dist": 84
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 92,
+   "frame_dist": 113
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 94,
+   "frame_dist": 110
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 110,
+   "frame_dist": 98
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 119,
+   "frame_dist": 114
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 93,
+   "frame_dist": 110
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 154,
+   "frame_dist": 108
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 95,
+   "frame_dist": 42
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 97,
+   "frame_dist": 103
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 85,
+   "frame_dist": 105
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 89,
+   "frame_dist": 30
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 135,
+   "frame_dist": 105
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-cream-50ml",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 83,
+   "frame_dist": 40
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "midrand-multi-active-toner-50ml",
+   "thumb_dist": 124,
+   "frame_dist": 114
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 70,
+   "frame_dist": 94
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 141,
+   "frame_dist": 47
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 56,
+   "frame_dist": 118
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 58,
+   "frame_dist": 83
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 70,
+   "frame_dist": 104
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 98,
+   "frame_dist": 91
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 107,
+   "frame_dist": 108
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 79,
+   "frame_dist": 101
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 142,
+   "frame_dist": 89
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 63,
+   "frame_dist": 102
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 47,
+   "frame_dist": 68
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 63,
+   "frame_dist": 96
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 69,
+   "frame_dist": 95
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 105,
+   "frame_dist": 88
+  },
+  {
+   "a": "rosebank-porescreen-spf40-30ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 61,
+   "frame_dist": 114
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "midrand-daily-glycolic-cleanser-150ml-short",
+   "thumb_dist": 114,
+   "frame_dist": 114
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 57,
+   "frame_dist": 111
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 130,
+   "frame_dist": 70
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 120,
+   "frame_dist": 107
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 120,
+   "frame_dist": 104
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 120,
+   "frame_dist": 105
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 121,
+   "frame_dist": 109
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 123,
+   "frame_dist": 97
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 126,
+   "frame_dist": 103
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 139,
+   "frame_dist": 48
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 123,
+   "frame_dist": 102
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 121,
+   "frame_dist": 102
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 121,
+   "frame_dist": 51
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 137,
+   "frame_dist": 109
+  },
+  {
+   "a": "midrand-multi-active-toner-50ml",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 129,
+   "frame_dist": 41
+  },
+  {
+   "a": "midrand-daily-glycolic-cleanser-150ml-short",
+   "b": "midrand-intensive-moisture-cleanser-150ml-short",
+   "thumb_dist": 119,
+   "frame_dist": 91
+  },
+  {
+   "a": "midrand-daily-glycolic-cleanser-150ml-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 74,
+   "frame_dist": 116
+  },
+  {
+   "a": "midrand-daily-glycolic-cleanser-150ml-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 88,
+   "frame_dist": 22
+  },
+  {
+   "a": "midrand-daily-glycolic-cleanser-150ml-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 90,
+   "frame_dist": 99
+  },
+  {
+   "a": "midrand-daily-glycolic-cleanser-150ml-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 116,
+   "frame_dist": 65
+  },
+  {
+   "a": "midrand-daily-glycolic-cleanser-150ml-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 91,
+   "frame_dist": 61
+  },
+  {
+   "a": "midrand-daily-glycolic-cleanser-150ml-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 85,
+   "frame_dist": 101
+  },
+  {
+   "a": "midrand-daily-glycolic-cleanser-150ml-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 138,
+   "frame_dist": 100
+  },
+  {
+   "a": "midrand-daily-glycolic-cleanser-150ml-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 81,
+   "frame_dist": 116
+  },
+  {
+   "a": "midrand-daily-glycolic-cleanser-150ml-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 69,
+   "frame_dist": 49
+  },
+  {
+   "a": "midrand-daily-glycolic-cleanser-150ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 73,
+   "frame_dist": 86
+  },
+  {
+   "a": "midrand-daily-glycolic-cleanser-150ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 95,
+   "frame_dist": 108
+  },
+  {
+   "a": "midrand-daily-glycolic-cleanser-150ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 121,
+   "frame_dist": 118
+  },
+  {
+   "a": "midrand-daily-glycolic-cleanser-150ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 79,
+   "frame_dist": 113
+  },
+  {
+   "a": "midrand-intensive-moisture-cleanser-150ml-short",
+   "b": "midrand-discover-healthy-skin-kit",
+   "thumb_dist": 135,
+   "frame_dist": 113
+  },
+  {
+   "a": "midrand-intensive-moisture-cleanser-150ml-short",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 139,
+   "frame_dist": 64
+  },
+  {
+   "a": "midrand-intensive-moisture-cleanser-150ml-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 135,
+   "frame_dist": 98
+  },
+  {
+   "a": "midrand-intensive-moisture-cleanser-150ml-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 117,
+   "frame_dist": 88
+  },
+  {
+   "a": "midrand-intensive-moisture-cleanser-150ml-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 114,
+   "frame_dist": 87
+  },
+  {
+   "a": "midrand-intensive-moisture-cleanser-150ml-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 128,
+   "frame_dist": 99
+  },
+  {
+   "a": "midrand-intensive-moisture-cleanser-150ml-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 109,
+   "frame_dist": 78
+  },
+  {
+   "a": "midrand-intensive-moisture-cleanser-150ml-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 136,
+   "frame_dist": 107
+  },
+  {
+   "a": "midrand-intensive-moisture-cleanser-150ml-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 136,
+   "frame_dist": 67
+  },
+  {
+   "a": "midrand-intensive-moisture-cleanser-150ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 136,
+   "frame_dist": 84
+  },
+  {
+   "a": "midrand-intensive-moisture-cleanser-150ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 128,
+   "frame_dist": 108
+  },
+  {
+   "a": "midrand-intensive-moisture-cleanser-150ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 136,
+   "frame_dist": 85
+  },
+  {
+   "a": "midrand-intensive-moisture-cleanser-150ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 134,
+   "frame_dist": 112
+  },
+  {
+   "a": "midrand-discover-healthy-skin-kit",
+   "b": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "thumb_dist": 68,
+   "frame_dist": 117
+  },
+  {
+   "a": "midrand-discover-healthy-skin-kit",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 78,
+   "frame_dist": 102
+  },
+  {
+   "a": "midrand-discover-healthy-skin-kit",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 86,
+   "frame_dist": 121
+  },
+  {
+   "a": "midrand-discover-healthy-skin-kit",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 93,
+   "frame_dist": 117
+  },
+  {
+   "a": "midrand-discover-healthy-skin-kit",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 89,
+   "frame_dist": 103
+  },
+  {
+   "a": "midrand-discover-healthy-skin-kit",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 136,
+   "frame_dist": 109
+  },
+  {
+   "a": "midrand-discover-healthy-skin-kit",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 67,
+   "frame_dist": 72
+  },
+  {
+   "a": "midrand-discover-healthy-skin-kit",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 65,
+   "frame_dist": 111
+  },
+  {
+   "a": "midrand-discover-healthy-skin-kit",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 77,
+   "frame_dist": 104
+  },
+  {
+   "a": "midrand-discover-healthy-skin-kit",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 77,
+   "frame_dist": 78
+  },
+  {
+   "a": "midrand-discover-healthy-skin-kit",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 89,
+   "frame_dist": 107
+  },
+  {
+   "a": "midrand-discover-healthy-skin-kit",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 71,
+   "frame_dist": 65
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "b": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "thumb_dist": 58,
+   "frame_dist": 109
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 92,
+   "frame_dist": 62
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 119,
+   "frame_dist": 57
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 95,
+   "frame_dist": 102
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 138,
+   "frame_dist": 92
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 79,
+   "frame_dist": 112
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 53,
+   "frame_dist": 47
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 65,
+   "frame_dist": 90
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 71,
+   "frame_dist": 110
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 109,
+   "frame_dist": 112
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-150ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 71,
+   "frame_dist": 114
+  },
+  {
+   "a": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "b": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "thumb_dist": 76,
+   "frame_dist": 97
+  },
+  {
+   "a": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 101,
+   "frame_dist": 110
+  },
+  {
+   "a": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 81,
+   "frame_dist": 25
+  },
+  {
+   "a": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 140,
+   "frame_dist": 93
+  },
+  {
+   "a": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 73,
+   "frame_dist": 102
+  },
+  {
+   "a": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 59,
+   "frame_dist": 99
+  },
+  {
+   "a": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 67,
+   "frame_dist": 111
+  },
+  {
+   "a": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 91,
+   "frame_dist": 108
+  },
+  {
+   "a": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 109,
+   "frame_dist": 118
+  },
+  {
+   "a": "bedfordview-deep-breakout-liquid-patch-14ml",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 85,
+   "frame_dist": 109
+  },
+  {
+   "a": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "b": "bedfordview-pro-collagen-banking-water-cream-short",
+   "thumb_dist": 101,
+   "frame_dist": 58
+  },
+  {
+   "a": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 73,
+   "frame_dist": 90
+  },
+  {
+   "a": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 128,
+   "frame_dist": 78
+  },
+  {
+   "a": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 89,
+   "frame_dist": 100
+  },
+  {
+   "a": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 93,
+   "frame_dist": 54
+  },
+  {
+   "a": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 83,
+   "frame_dist": 81
+  },
+  {
+   "a": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 109,
+   "frame_dist": 101
+  },
+  {
+   "a": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 109,
+   "frame_dist": 113
+  },
+  {
+   "a": "bedfordview-phyto-nature-firming-serum-40ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 101,
+   "frame_dist": 100
+  },
+  {
+   "a": "bedfordview-pro-collagen-banking-water-cream-short",
+   "b": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "thumb_dist": 92,
+   "frame_dist": 111
+  },
+  {
+   "a": "bedfordview-pro-collagen-banking-water-cream-short",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 107,
+   "frame_dist": 91
+  },
+  {
+   "a": "bedfordview-pro-collagen-banking-water-cream-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 106,
+   "frame_dist": 108
+  },
+  {
+   "a": "bedfordview-pro-collagen-banking-water-cream-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 104,
+   "frame_dist": 62
+  },
+  {
+   "a": "bedfordview-pro-collagen-banking-water-cream-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 96,
+   "frame_dist": 80
+  },
+  {
+   "a": "bedfordview-pro-collagen-banking-water-cream-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 112,
+   "frame_dist": 115
+  },
+  {
+   "a": "bedfordview-pro-collagen-banking-water-cream-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 112,
+   "frame_dist": 105
+  },
+  {
+   "a": "bedfordview-pro-collagen-banking-water-cream-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 114,
+   "frame_dist": 108
+  },
+  {
+   "a": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "b": "bedfordview-daily-brightness-boosters-kit-short",
+   "thumb_dist": 131,
+   "frame_dist": 98
+  },
+  {
+   "a": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 82,
+   "frame_dist": 108
+  },
+  {
+   "a": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 82,
+   "frame_dist": 99
+  },
+  {
+   "a": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 58,
+   "frame_dist": 109
+  },
+  {
+   "a": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 90,
+   "frame_dist": 105
+  },
+  {
+   "a": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 114,
+   "frame_dist": 117
+  },
+  {
+   "a": "bedfordview-dynamic-skin-strengthening-serum-30ml",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 84,
+   "frame_dist": 111
+  },
+  {
+   "a": "bedfordview-daily-brightness-boosters-kit-short",
+   "b": "umhlanga-biolumin-c-eye-serum-15ml",
+   "thumb_dist": 149,
+   "frame_dist": 100
+  },
+  {
+   "a": "bedfordview-daily-brightness-boosters-kit-short",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 145,
+   "frame_dist": 73
+  },
+  {
+   "a": "bedfordview-daily-brightness-boosters-kit-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 137,
+   "frame_dist": 85
+  },
+  {
+   "a": "bedfordview-daily-brightness-boosters-kit-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 141,
+   "frame_dist": 109
+  },
+  {
+   "a": "bedfordview-daily-brightness-boosters-kit-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 125,
+   "frame_dist": 89
+  },
+  {
+   "a": "bedfordview-daily-brightness-boosters-kit-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 149,
+   "frame_dist": 104
+  },
+  {
+   "a": "umhlanga-biolumin-c-eye-serum-15ml",
+   "b": "umhlanga-ultracalming-mist-177ml-short",
+   "thumb_dist": 60,
+   "frame_dist": 104
+  },
+  {
+   "a": "umhlanga-biolumin-c-eye-serum-15ml",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 72,
+   "frame_dist": 106
+  },
+  {
+   "a": "umhlanga-biolumin-c-eye-serum-15ml",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 78,
+   "frame_dist": 32
+  },
+  {
+   "a": "umhlanga-biolumin-c-eye-serum-15ml",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 106,
+   "frame_dist": 103
+  },
+  {
+   "a": "umhlanga-biolumin-c-eye-serum-15ml",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 66,
+   "frame_dist": 42
+  },
+  {
+   "a": "umhlanga-ultracalming-mist-177ml-short",
+   "b": "umhlanga-calm-water-gel-50ml-short",
+   "thumb_dist": 60,
+   "frame_dist": 75
+  },
+  {
+   "a": "umhlanga-ultracalming-mist-177ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 70,
+   "frame_dist": 104
+  },
+  {
+   "a": "umhlanga-ultracalming-mist-177ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 100,
+   "frame_dist": 103
+  },
+  {
+   "a": "umhlanga-ultracalming-mist-177ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 68,
+   "frame_dist": 103
+  },
+  {
+   "a": "umhlanga-calm-water-gel-50ml-short",
+   "b": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "thumb_dist": 78,
+   "frame_dist": 103
+  },
+  {
+   "a": "umhlanga-calm-water-gel-50ml-short",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 114,
+   "frame_dist": 96
+  },
+  {
+   "a": "umhlanga-calm-water-gel-50ml-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 74,
+   "frame_dist": 101
+  },
+  {
+   "a": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "b": "umhlanga-smart-eye-density-undereye-serum-short",
+   "thumb_dist": 114,
+   "frame_dist": 102
+  },
+  {
+   "a": "umhlanga-phyto-nature-lifting-eye-cream-15ml-15ml",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 76,
+   "frame_dist": 44
+  },
+  {
+   "a": "umhlanga-smart-eye-density-undereye-serum-short",
+   "b": "rosebank-powerbright-dark-spot-serum-30ml",
+   "thumb_dist": 114,
+   "frame_dist": 110
+  }
+ ]
+}
