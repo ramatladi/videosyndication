@@ -1,0 +1,524 @@
+{
+  "engine": "cast",
+  "format": "short",
+  "id": 187,
+  "slug": "we-need-to-talk",
+  "title": "We Need To Talk",
+  "trend": "TikTok 'Paid Me No Mind' overthinking (one line repeated over and over, each time with a new emphasis and a new face; newengen.com TikTok trends updated Dec 4 2026 and on4t December 2026 TikTok trends, US) — at eleven p.m. Jordan's boss Ms. Alvarez texts 'We need to talk tomorrow.' and he reads it every way: WE need to talk (the whole company), we NEED to talk (urgent, like a fire), TALK not email (fired people get talked to), TOMORROW (she wants him to suffer overnight), the period (periods are anger); roommate Kiki and his phone weigh in, he drafts replies and sends 'Sure.' with a period by accident; twist: the boss calls — she has been reading his 'Sure.' eleven ways for an hour, she only wants his chili recipe for the office party; button: she says 'See you tomorrow, Jordan.' and he starts on the comma",
+  "target_seconds": 175,
+  "length_reason": "YouTube Short",
+  "scene": "living_room",
+  "desk": false,
+  "music": "lofi",
+  "intro": [
+    "my boss texted",
+    "we need to talk tomorrow.",
+    "at eleven p.m."
+  ],
+  "youtube_title": "My boss texted 'We need to talk tomorrow.' at 11 p.m. I read it every possible way 😰",
+  "description": "At eleven at night Jordan's boss sends five words: we need to talk tomorrow. His roommate says go to bed. He reads it again. And again.\n\n#cartoon #animation #funny #office #shorts",
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "comedy",
+    "cartoons",
+    "office",
+    "boss",
+    "roommates",
+    "overthinking",
+    "work"
+  ],
+  "tiktok_caption": "my boss texted 'we need to talk tomorrow.' at 11 p.m. 😰 #cartoon #animation #funny #office",
+  "cast": [
+    {
+      "id": "jordan",
+      "name": "Jordan",
+      "kind": "human",
+      "color": "#c68642",
+      "scale": 1.0,
+      "hair": {
+        "style": "short",
+        "color": "#1b1b1b"
+      },
+      "top": {
+        "color": "#6c5ce7",
+        "pattern": "hoodie",
+        "pattern_color": "#a29bfe"
+      },
+      "bottom": "#2d3436",
+      "shoes": "#dfe6e9",
+      "accessories": [
+        "glasses:#2d3436"
+      ],
+      "eye": "big",
+      "brows": "worried",
+      "mouth": "frown",
+      "label_color": "#a29bfe",
+      "voice": {
+        "id": "am_echo",
+        "pitch": 1,
+        "tempo": 1.06
+      }
+    },
+    {
+      "id": "kiki",
+      "name": "Kiki",
+      "kind": "human",
+      "color": "#f1c27d",
+      "scale": 0.95,
+      "hair": {
+        "style": "ponytail",
+        "color": "#e17055"
+      },
+      "top": {
+        "color": "#00b894",
+        "pattern": "stripes",
+        "pattern_color": "#ffeaa7"
+      },
+      "bottom": "#636e72",
+      "shoes": "#fd79a8",
+      "accessories": [
+        "headphones:#fdcb6e"
+      ],
+      "eye": "sleepy",
+      "brows": "raised",
+      "mouth": "flat",
+      "label_color": "#55efc4",
+      "voice": {
+        "id": "af_nova",
+        "pitch": 0,
+        "tempo": 1.0
+      }
+    },
+    {
+      "id": "phone",
+      "name": "The Phone",
+      "kind": "mascot",
+      "shape": "phone",
+      "case": "#e84393",
+      "color": "#2d3436",
+      "scale": 0.9,
+      "accessories": [
+        "tie:#0984e3",
+        "mustache:#636e72"
+      ],
+      "eye": "sleepy",
+      "brows": "neutral",
+      "mouth": "flat",
+      "label_color": "#fd79a8",
+      "voice": {
+        "id": "bm_lewis",
+        "pitch": -1,
+        "tempo": 0.95
+      }
+    },
+    {
+      "id": "alvarez",
+      "name": "Ms. Alvarez",
+      "kind": "human",
+      "color": "#e0ac69",
+      "scale": 1.05,
+      "hair": {
+        "style": "bun",
+        "color": "#4e342e"
+      },
+      "top": {
+        "color": "#d63031",
+        "pattern": "suit",
+        "pattern_color": "#2d3436"
+      },
+      "bottom": "#2d3436",
+      "shoes": "#2d3436",
+      "accessories": [
+        "glasses:#b8860b",
+        "scarf:#fdcb6e"
+      ],
+      "eye": "round",
+      "brows": "worried",
+      "mouth": "smile",
+      "label_color": "#ff7675",
+      "voice": {
+        "id": "af_kore",
+        "pitch": 0,
+        "tempo": 1.0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "spk": "phone",
+      "text": "New message. From your boss. Eleven oh four p.m.",
+      "shot": "phone",
+      "after": "ding"
+    },
+    {
+      "spk": "jordan",
+      "text": "We need to talk tomorrow. Period.",
+      "shot": "jordan",
+      "pre": 0.3
+    },
+    {
+      "spk": "kiki",
+      "text": "Okay. Go to bed.",
+      "shot": "kiki"
+    },
+    {
+      "spk": "jordan",
+      "text": "Go to bed? Kiki, I have to read it again.",
+      "shot": "TWO",
+      "gesture": "arms_up"
+    },
+    {
+      "spk": "jordan",
+      "text": "We need to talk tomorrow.",
+      "shot": "jordan",
+      "gesture": "think"
+    },
+    {
+      "spk": "jordan",
+      "text": "We. Who is we? The whole company?",
+      "shot": "jordan"
+    },
+    {
+      "spk": "kiki",
+      "text": "It is you and her. That is the we.",
+      "shot": "kiki"
+    },
+    {
+      "spk": "jordan",
+      "text": "Or it is a we. A big we. Human resources is in the we.",
+      "shot": "jordan",
+      "gesture": "point"
+    },
+    {
+      "spk": "phone",
+      "text": "There is no one else in the we, sir.",
+      "shot": "phone"
+    },
+    {
+      "spk": "jordan",
+      "text": "Okay. Again. We need to talk tomorrow.",
+      "shot": "jordan"
+    },
+    {
+      "spk": "jordan",
+      "text": "Need. She did not say want. She needs it. Like water.",
+      "shot": "jordan",
+      "gesture": "arms_up"
+    },
+    {
+      "spk": "kiki",
+      "text": "People say need all the time. I need a sandwich.",
+      "shot": "kiki"
+    },
+    {
+      "spk": "jordan",
+      "text": "You do not text your sandwich at eleven at night.",
+      "shot": "TWO",
+      "gesture": "point"
+    },
+    {
+      "spk": "kiki",
+      "text": "You do not know my life.",
+      "shot": "kiki",
+      "pre": 0.5,
+      "after": "rimshot"
+    },
+    {
+      "spk": "jordan",
+      "text": "Talk. Why talk? Why not email? Fired people get talked to.",
+      "shot": "jordan",
+      "gesture": "facepalm"
+    },
+    {
+      "spk": "phone",
+      "text": "Promoted people also get talked to.",
+      "shot": "phone"
+    },
+    {
+      "spk": "jordan",
+      "text": "Promoted people get a cake. Is there a cake in this text?",
+      "shot": "jordan"
+    },
+    {
+      "spk": "phone",
+      "text": "I have checked. There is no cake.",
+      "shot": "phone",
+      "pre": 0.4
+    },
+    {
+      "spk": "jordan",
+      "text": "Tomorrow. Why not tonight? She wants me to suffer. Overnight. Like a stew.",
+      "shot": "jordan",
+      "gesture": "think"
+    },
+    {
+      "spk": "kiki",
+      "text": "She wants to sleep. Like a person. Like I want to.",
+      "shot": "kiki",
+      "gesture": "cross"
+    },
+    {
+      "spk": "jordan",
+      "text": "And the period. Kiki. There is a period.",
+      "shot": "W",
+      "gesture": "arms_up",
+      "jump": true
+    },
+    {
+      "spk": "kiki",
+      "text": "It is a sentence. Sentences end.",
+      "shot": "kiki"
+    },
+    {
+      "spk": "jordan",
+      "text": "Nobody uses a period. A period is a door closing.",
+      "shot": "jordan"
+    },
+    {
+      "spk": "phone",
+      "text": "She uses periods in every message. She signed her birthday card with one.",
+      "shot": "phone"
+    },
+    {
+      "spk": "jordan",
+      "text": "Happy birthday Jordan. Period. I thought that was a threat too.",
+      "shot": "jordan"
+    },
+    {
+      "spk": "kiki",
+      "text": "Just reply. Say okay. See you tomorrow.",
+      "shot": "kiki",
+      "gesture": "wave"
+    },
+    {
+      "spk": "jordan",
+      "text": "Okay is too short. She will think I am mad.",
+      "shot": "jordan"
+    },
+    {
+      "spk": "jordan",
+      "text": "Okay with three exclamation points is too happy. Like a man who knows.",
+      "shot": "jordan",
+      "gesture": "shrug"
+    },
+    {
+      "spk": "phone",
+      "text": "Draft one. Of course! Can't wait! Smiley face.",
+      "shot": "phone"
+    },
+    {
+      "spk": "jordan",
+      "text": "Delete. That is a man packing his desk.",
+      "shot": "jordan",
+      "gesture": "cross"
+    },
+    {
+      "spk": "phone",
+      "text": "Draft two. What is this regarding?",
+      "shot": "phone"
+    },
+    {
+      "spk": "kiki",
+      "text": "Ooh. That one sounds like a lawyer.",
+      "shot": "kiki"
+    },
+    {
+      "spk": "jordan",
+      "text": "Delete. Draft three. Sure.",
+      "shot": "jordan"
+    },
+    {
+      "spk": "phone",
+      "text": "Sent.",
+      "shot": "phone",
+      "pre": 0.5,
+      "after": "record_scratch"
+    },
+    {
+      "spk": "jordan",
+      "text": "Sent? I did not say send! I said sure!",
+      "shot": "jordan",
+      "gesture": "arms_up",
+      "jump": true
+    },
+    {
+      "spk": "phone",
+      "text": "You also pressed me. With your whole face.",
+      "shot": "phone"
+    },
+    {
+      "spk": "kiki",
+      "text": "Great. Sure. With a period.",
+      "shot": "kiki",
+      "pre": 0.4
+    },
+    {
+      "spk": "jordan",
+      "text": "With a period? I sent her a door?",
+      "shot": "jordan",
+      "gesture": "facepalm"
+    },
+    {
+      "spk": "jordan",
+      "text": "She is reading it right now. Sure. Period. Like a cowboy.",
+      "shot": "jordan"
+    },
+    {
+      "spk": "kiki",
+      "text": "Like a cowboy who quit.",
+      "shot": "kiki"
+    },
+    {
+      "spk": "phone",
+      "text": "Seen. Eleven twelve p.m.",
+      "shot": "phone",
+      "after": "ding"
+    },
+    {
+      "spk": "jordan",
+      "text": "Seen! And no reply! Kiki, she is typing!",
+      "shot": "W",
+      "gesture": "point"
+    },
+    {
+      "spk": "phone",
+      "text": "She stopped typing.",
+      "shot": "phone",
+      "pre": 0.6
+    },
+    {
+      "spk": "jordan",
+      "text": "She stopped typing.",
+      "shot": "jordan",
+      "pre": 0.4
+    },
+    {
+      "spk": "phone",
+      "text": "She is typing again.",
+      "shot": "phone"
+    },
+    {
+      "spk": "kiki",
+      "text": "This is the worst show I have ever watched. I cannot stop.",
+      "shot": "kiki",
+      "gesture": "hips"
+    },
+    {
+      "spk": "phone",
+      "text": "Incoming call. Ms. Alvarez.",
+      "shot": "phone",
+      "after": "sting"
+    },
+    {
+      "spk": "jordan",
+      "text": "A call? At night? This is a talk. The talk came early.",
+      "shot": "jordan"
+    },
+    {
+      "spk": "alvarez",
+      "text": "Jordan. Hi. Sorry. I need to ask you something.",
+      "shot": "alvarez",
+      "gesture": "wave"
+    },
+    {
+      "spk": "jordan",
+      "text": "Here it comes.",
+      "shot": "jordan",
+      "pre": 0.4
+    },
+    {
+      "spk": "alvarez",
+      "text": "Are you mad at me?",
+      "shot": "alvarez",
+      "pre": 0.5
+    },
+    {
+      "spk": "jordan",
+      "text": "Am I what?",
+      "shot": "TWO"
+    },
+    {
+      "spk": "alvarez",
+      "text": "You wrote sure. With a period. I have read it for an hour.",
+      "shot": "alvarez",
+      "gesture": "think"
+    },
+    {
+      "spk": "alvarez",
+      "text": "Sure. Sure? Sure. It sounds like a cowboy.",
+      "shot": "alvarez"
+    },
+    {
+      "spk": "kiki",
+      "text": "A cowboy who quit. I said that.",
+      "shot": "kiki",
+      "gesture": "point"
+    },
+    {
+      "spk": "jordan",
+      "text": "I am not mad. What do we need to talk about?",
+      "shot": "jordan"
+    },
+    {
+      "spk": "alvarez",
+      "text": "Your chili. From the potluck. Everybody wants the recipe for the holiday party.",
+      "shot": "alvarez",
+      "gesture": "arms_up"
+    },
+    {
+      "spk": "jordan",
+      "text": "The chili. That is the talk.",
+      "shot": "jordan",
+      "pre": 0.6
+    },
+    {
+      "spk": "alvarez",
+      "text": "I thought you would think it was weird. So I made it short.",
+      "shot": "alvarez"
+    },
+    {
+      "spk": "phone",
+      "text": "She also overthinks. I have spoken to her phone.",
+      "shot": "phone",
+      "after": "rimshot"
+    },
+    {
+      "spk": "jordan",
+      "text": "It is a can of beans and a lot of cinnamon.",
+      "shot": "jordan",
+      "gesture": "shrug"
+    },
+    {
+      "spk": "alvarez",
+      "text": "Cinnamon. Okay. Thank you. Goodnight. See you tomorrow, Jordan.",
+      "shot": "alvarez",
+      "gesture": "wave"
+    },
+    {
+      "spk": "kiki",
+      "text": "See? Nice. Now go to bed.",
+      "shot": "kiki"
+    },
+    {
+      "spk": "jordan",
+      "text": "See you tomorrow, comma, Jordan.",
+      "shot": "jordan",
+      "gesture": "think",
+      "pre": 0.6
+    },
+    {
+      "spk": "jordan",
+      "text": "Why the comma? What is she pausing for?",
+      "shot": "jordan",
+      "gesture": "arms_up"
+    },
+    {
+      "spk": "kiki",
+      "text": "Phone. Turn him off.",
+      "shot": "kiki",
+      "after": "boing"
+    }
+  ]
+}
