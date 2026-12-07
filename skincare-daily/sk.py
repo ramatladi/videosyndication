@@ -26,6 +26,8 @@ SHORT_SLOTS = ['08:00', '12:00', '16:00', '20:00']; VIDEO_SLOTS = ['10:00', '18:
 SLUGP = {'skincare.joburg': 'rosebank', 'skincare.durban': 'westville', 'dermatologist.joburg': 'midrand',
          'dermatology.joburg': 'bedfordview', 'dermatology.durban': 'umhlanga', 'dermatology.capetown': 'capetown'}
 WINDOW = 7  # rolling no-repeat window, days (per channel, per product)
+# store packshots that carry an award badge or printed claims (runs of 23 Nov-6 Dec banned these by hand every day): never planned
+PACKSHOT_BAN = {'special cleansing gel', 'liquid peelfoliant', 'daily milkfoliant', 'daily microfoliant', 'skin transformation duo'}
 
 # ---------------------------------------------------------------- listing text -> facts
 AMERICAN = [(r'\bmoisturis(e|er|ers|ing|ed|es)\b', r'moisturiz\1'), (r'\bcolour', 'color'), (r'\bageing\b', 'aging'),
@@ -207,7 +209,7 @@ def plan(date, catalog, media, fixed=None, banned=None):
         desk = CH[dom][1]; best = None
         for p in P:
             name = clean(p['title']).lower()
-            if name in today or last_ch.get((dom, name), 99) < WINDOW: continue
+            if name in today or name in PACKSHOT_BAN or last_ch.get((dom, name), 99) < WINDOW: continue
             fit = desk_fit(p, desk)
             if not fit: continue
             for v in p['variants']:

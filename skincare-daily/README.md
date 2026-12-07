@@ -76,3 +76,8 @@ out.length+' products'
   (3) `parse()` drops results-in-time claims ("in just 4 weeks", "after just 1 application", "within days") from
   descriptions, benefits and the tagline: the 2 Dec run had withdrawn a 28 Nov Short for exactly this, and this run's
   first 28 Nov heal render repeated it (undone on media before publishing).
+- 7 Dec 2026 run (for 8 Dec): store reachable. Heal at the start: 13-15, 18-22, 28, 29 Nov partial (no_row 4/4/2/2/5/7/8/17/2/7) and
+  3-7 Dec never staged. Placeholder dry-run: every Nov gap has no eligible product once the award-badge packshots are banned
+  (19 and 28 Nov's only picks were exactly those). Fix: `PACKSHOT_BAN` in `sk.py` now bans those products by name in `plan()`
+  (special cleansing gel, liquid peelfoliant, daily milkfoliant, daily microfoliant, skin transformation duo), so the daily hand
+  ban is no longer needed. Renders ran ~1.3 items a minute with two `feature.py` workers.
