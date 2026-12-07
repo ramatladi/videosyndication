@@ -6,13 +6,14 @@
       "channel": "@DermatologistJoburgMidrand",
       "time": "08:00",
       "format": "short",
-      "status": "staged_awaiting_youtube_receipt",
-      "youtube_id": null,
+      "status": "youtube_scheduled",
+      "youtube_id": "s0B2chJ70ws",
       "sku": "301338INT",
       "title": "Hydrates and Replenishes Skin: Dermalogica Hydration You Can Feel Kit (2 Full-Size) #shorts",
       "manifest_slug": "midrand-hydration-you-can-feel-kit-2-full-size-short",
       "media_sha256": "465c0ef95afd33120d942ed7c1f077b27a287ca0e1640d36caa98c63e8339478",
-      "asset_checksums_verified": true
+      "asset_checksums_verified": true,
+      "publish_at": "2026-12-07T04:38:17Z"
     },
     {
       "channel": "@DermatologistJoburgMidrand",
@@ -21,7 +22,7 @@
       "status": "staged_awaiting_youtube_receipt",
       "youtube_id": null,
       "sku": "111518",
-      "title": "Dermalogica Phyto Nature E² Regenerating Daily Exosome Leave-On Treatment: Routine Builder 11-29",
+      "title": "Dermalogica Phyto Nature E\u00b2 Regenerating Daily Exosome Leave-On Treatment: Routine Builder 11-29",
       "manifest_slug": "midrand-phyto-nature-e-regenerating-daily-exosome-leave-on-treatment",
       "media_sha256": "e4a45c062a8fe887c9053805c8ff4b4db3d17c4f884d3f1f68579cca2b8539cf",
       "asset_checksums_verified": true
@@ -356,5 +357,6 @@
     "missing_renders": 0,
     "youtube_ids_recorded": 0,
     "producer_refreshed": "2026-12-06T20:11+02:00"
-  }
+  },
+  "youtube_ids_recorded": 1
 }
