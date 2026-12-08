@@ -1,0 +1,3245 @@
+{
+ "checked": "2026-12-05",
+ "note": "2026-12-05 daily batch (skincare-daily/sk.py)",
+ "channels": {
+  "skincare.joburg": {
+   "locality": "Rosebank",
+   "desk": "Moisturizers & textures",
+   "credential_line": false,
+   "voice": "af_heart",
+   "accent": [
+    74,
+    93,
+    78
+   ],
+   "card_side": "left",
+   "radius": 36,
+   "chip": "pill",
+   "title_weight": "Bold",
+   "transition": "fade",
+   "music": {
+    "root": 57,
+    "bpm": 72,
+    "prog": [
+     [
+      0,
+      4,
+      7,
+      11
+     ],
+     [
+      5,
+      9,
+      12,
+      16
+     ],
+     [
+      2,
+      5,
+      9,
+      12
+     ],
+     [
+      7,
+      11,
+      14,
+      17
+     ]
+    ]
+   }
+  },
+  "skincare.durban": {
+   "locality": "Westville",
+   "desk": "Body care",
+   "credential_line": false,
+   "voice": "af_bella",
+   "accent": [
+    0,
+    121,
+    125
+   ],
+   "card_side": "right",
+   "radius": 16,
+   "chip": "square",
+   "title_weight": "SemiBold",
+   "transition": "smoothleft",
+   "music": {
+    "root": 60,
+    "bpm": 96,
+    "prog": [
+     [
+      0,
+      4,
+      7,
+      12
+     ],
+     [
+      9,
+      12,
+      16,
+      21
+     ],
+     [
+      5,
+      9,
+      12,
+      17
+     ],
+     [
+      7,
+      11,
+      14,
+      19
+     ]
+    ]
+   }
+  },
+  "dermatologist.joburg": {
+   "locality": "Midrand",
+   "desk": "Building a skincare routine",
+   "credential_line": true,
+   "voice": "af_jessica",
+   "accent": [
+    35,
+    59,
+    110
+   ],
+   "card_side": "left",
+   "radius": 8,
+   "chip": "underline",
+   "title_weight": "Bold",
+   "transition": "smoothup",
+   "music": {
+    "root": 55,
+    "bpm": 84,
+    "prog": [
+     [
+      0,
+      3,
+      7,
+      10
+     ],
+     [
+      8,
+      12,
+      15,
+      19
+     ],
+     [
+      3,
+      7,
+      10,
+      14
+     ],
+     [
+      10,
+      14,
+      17,
+      21
+     ]
+    ]
+   }
+  },
+  "dermatology.joburg": {
+   "locality": "Bedfordview",
+   "desk": "Labels & ingredients",
+   "credential_line": true,
+   "voice": "af_nicole",
+   "accent": [
+    96,
+    46,
+    92
+   ],
+   "card_side": "right",
+   "radius": 28,
+   "chip": "pill",
+   "title_weight": "Bold",
+   "transition": "wipeleft",
+   "music": {
+    "root": 50,
+    "bpm": 66,
+    "prog": [
+     [
+      0,
+      3,
+      7,
+      10
+     ],
+     [
+      5,
+      8,
+      12,
+      15
+     ],
+     [
+      7,
+      10,
+      14,
+      17
+     ],
+     [
+      3,
+      7,
+      10,
+      14
+     ]
+    ]
+   }
+  },
+  "dermatology.durban": {
+   "locality": "uMhlanga",
+   "desk": "Hydration & layering",
+   "credential_line": true,
+   "voice": "af_sarah",
+   "accent": [
+    16,
+    96,
+    140
+   ],
+   "card_side": "left",
+   "radius": 44,
+   "chip": "square",
+   "title_weight": "SemiBold",
+   "transition": "dissolve",
+   "music": {
+    "root": 62,
+    "bpm": 104,
+    "prog": [
+     [
+      0,
+      4,
+      7,
+      11
+     ],
+     [
+      7,
+      11,
+      14,
+      18
+     ],
+     [
+      9,
+      12,
+      16,
+      19
+     ],
+     [
+      5,
+      9,
+      12,
+      16
+     ]
+    ]
+   }
+  },
+  "dermatology.capetown": {
+   "locality": "Cape Town",
+   "desk": "Daily sun care",
+   "credential_line": true,
+   "voice": "af_aoede",
+   "accent": [
+    196,
+    92,
+    28
+   ],
+   "card_side": "right",
+   "radius": 22,
+   "chip": "underline",
+   "title_weight": "Bold",
+   "transition": "fadeblack",
+   "music": {
+    "root": 53,
+    "bpm": 112,
+    "prog": [
+     [
+      0,
+      4,
+      7,
+      12
+     ],
+     [
+      5,
+      9,
+      12,
+      17
+     ],
+     [
+      7,
+      11,
+      14,
+      19
+     ],
+     [
+      4,
+      7,
+      11,
+      16
+     ]
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "slug": "capetown-discover-healthy-skin-kit-short",
+   "domain": "dermatology.capetown",
+   "format": "short",
+   "product_name": "discover healthy skin kit",
+   "spoken_name": "discover healthy skin kit",
+   "product_url": "https://dermalogica.co.za/products/discover-healthy-skin-kit-male-111370m?variant=67681401798970",
+   "packshot": "d1205-111370-00.jpg",
+   "title": "Dermalogica Discover Healthy Skin Kit Review: Polishes, Cleanses, Moisturizes #shorts",
+   "lead": "Dermalogica discover healthy skin kit: polishes, cleanses, moisturizes, from the Cape Town daily sun care desk.",
+   "facts": [
+    "Polishes, cleanses, moisturizes",
+    "What's inside: Precleanse (1oz); Special Cleansing Gel (0.5oz); Daily Microfoliant (0.45oz); Skin Smoothing Cream (0.5oz)",
+    "Removes oils without clogging pores Conditioning essential fatty acids nourish skin",
+    "Enables your prescribed Dermalogica Cleanser to work more efficiently Special Cleansing Gel: Washes away impurities without stripping or drying Calming agents help soothe and purify skin Daily Microfoliant: Removes dulling surface debris and evens skin tone",
+    "Reveals brighter, smoother skin",
+    "Gentle enough for daily use Skin Smoothing Cream: Smooths fine lines and promotes elasticity",
+    "How to use: Double cleanse morning and night by lathering a pea-size amount of Precleanse to melt away impurities and make-up from skin. Wet hands and continue massaging to create a light, milky emulsion. Rinse with lukewarm water. Gently lather a small amount of Special Cleansing Gel in moistened h"
+   ],
+   "tags": [
+    "discover healthy skin kit",
+    "dermalogica discover healthy skin kit",
+    "daily sun care",
+    "cape town skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #DiscoverHealthySkinKit #DaytimeRoutine #shorts",
+   "thumb": {
+    "text": "Daily sun care pick",
+    "kicker": "CAPE TOWN",
+    "layout": "photo",
+    "photo": "d1205-111370-01.png",
+    "centering": [
+     0.5,
+     0.4
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "Polishes, cleanses, moisturizes",
+     "say": "Cape Town daily sun care desk: Dermalogica discover healthy skin kit."
+    },
+    {
+     "type": "bullets",
+     "kicker": "WHAT'S INSIDE",
+     "headline": "4 products in one kit",
+     "items": [
+      "Precleanse (1oz)",
+      "Special Cleansing Gel (0.5oz)",
+      "Daily Microfoliant (0.45oz)",
+      "Skin Smoothing Cream (0.5oz)"
+     ],
+     "say": "Inside the kit: Precleanse, 1oz; Special Cleansing Gel, 0.5oz; Daily Microfoliant, 0.45oz; Skin Smoothing Cream, 0.5oz.",
+     "image": "d1205-111370-01.png"
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Double cleanse morning",
+      "Rinse with lukewarm water",
+      "Gently lather a small amount"
+     ],
+     "say": "Double cleanse morning and night by lathering a pea-size amount of Precleanse to melt away impurities and make-up from skin.",
+     "image": "d1205-111370-02.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "Discover Healthy Skin Kit",
+     "say": "That's Dermalogica discover healthy skin kit. The link is in the description."
+    }
+   ],
+   "sku": "111370",
+   "variant": "female",
+   "slot_sast": "08:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "westville-cooling-aqua-jelly-59ml-short",
+   "domain": "skincare.durban",
+   "format": "short",
+   "product_name": "cooling aqua jelly",
+   "spoken_name": "cooling aqua jelly",
+   "product_url": "https://dermalogica.co.za/products/cooling-aqua-jelly-59ml-111431?variant=46588822126906",
+   "packshot": "d1205-111431-00.png",
+   "title": "Dermalogica Cooling Aqua Jelly 59 mL in Under a Minute: Hydrates and Cools Skin #shorts",
+   "lead": "Dermalogica cooling aqua jelly: hydrates and cools skin, from the Westville body care desk.",
+   "facts": [
+    "Hydrates and cools skin",
+    "Helps reduce excess oil and refines skin texture",
+    "Hydrates and cools skin for a refreshed feeling",
+    "Calms and soothes while brightening the skin’s appearance",
+    "How to use: Apply a pea-sized amount over entire face and neck as the last step in your routine. Use day and night."
+   ],
+   "tags": [
+    "cooling aqua jelly",
+    "dermalogica cooling aqua jelly",
+    "body care",
+    "westville skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #CoolingAquaJelly #BodyCare #shorts",
+   "thumb": {
+    "text": "Hydrates and cools skin",
+    "kicker": "WESTVILLE",
+    "layout": "photo",
+    "photo": "d1205-111431-05.jpg",
+    "centering": [
+     0.5,
+     0.1
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "59 mL · Hydrates and cools skin",
+     "say": "Westville body care desk: Dermalogica cooling aqua jelly, 59 milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111431-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Hydrates and cools skin",
+     "say": "A moisturizer for oily skin that gives all the dewy glow, none of the shine. This jelly-based cooling moisturizer’s water-like texture leaves skin feeling fresh and lightly hydrated."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111431-02.jpg",
+     "kicker": "BENEFITS",
+     "headline": "Helps reduce excess oil",
+     "say": "It helps reduce excess oil and refines skin texture, and hydrates and cools skin for a refreshed feeling."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply a pea-sized amount over entire",
+      "Use day and night"
+     ],
+     "say": "Apply a pea-sized amount over entire face and neck as the last step in your routine. Use day and night.",
+     "image": "d1205-111431-04.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "59 mL",
+     "say": "That's Dermalogica cooling aqua jelly. The link is in the description."
+    }
+   ],
+   "sku": "111431",
+   "variant": "59ml",
+   "slot_sast": "08:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "rosebank-skin-smoothing-cream-100ml-short",
+   "domain": "skincare.joburg",
+   "format": "short",
+   "product_name": "skin smoothing cream",
+   "spoken_name": "skin smoothing cream",
+   "product_url": "https://dermalogica.co.za/products/skin-smoothing-cream-skin-smoothing-cream?variant=45975454875962",
+   "packshot": "d1205-111323-00.jpg",
+   "title": "Dermalogica Skin Smoothing Cream Sizes at a Glance (Moisturizer Desk) #shorts",
+   "lead": "Dermalogica skin smoothing cream: provides 48 hours of hydration, from the Rosebank moisturizer and texture desk.",
+   "facts": [
+    "Provides 48 hours of hydration",
+    "Protects against environmental stress",
+    "Provides 48 hours of continuous hydration Powered by Active HydraMesh Technology",
+    "How to use: After cleansing and toning, apply over face and throat in light, upward strokes. Use twice daily, morning and night."
+   ],
+   "tags": [
+    "skin smoothing cream",
+    "dermalogica skin smoothing cream",
+    "moisturizer and texture",
+    "rosebank skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #SkinSmoothingCream #MoisturizerDesk #shorts",
+   "thumb": {
+    "text": "Sizes at a glance",
+    "kicker": "ROSEBANK",
+    "layout": "photo",
+    "photo": "d1205-111323-06.jpg",
+    "centering": [
+     0.5,
+     0.4
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "Sizes",
+     "say": "Rosebank moisturizer and texture desk: Dermalogica skin smoothing cream, one hundred milliliters. Today: the sizes it comes in."
+    },
+    {
+     "type": "bullets",
+     "image": "d1205-111323-01.jpg",
+     "kicker": "SIZES",
+     "headline": "4 sizes in store",
+     "items": [
+      "15 mL",
+      "50 mL",
+      "100 mL",
+      "150 mL"
+     ],
+     "say": "It comes in fifteen milliliters, fifty milliliters, one hundred milliliters and 150 milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111323-02.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "This best-selling moisturizer features",
+     "say": "This best-selling moisturizer features a state-of-the-art complex that works on a molecular level to help reduce Trans-Epidermal Water Loss (TEWL) and infuse skin with 48 hours of vital moisture."
+    },
+    {
+     "type": "end",
+     "sub": "100 mL",
+     "say": "That's Dermalogica skin smoothing cream. The link is in the description."
+    }
+   ],
+   "sku": "111323",
+   "variant": "100ml",
+   "slot_sast": "08:00",
+   "tier": "b",
+   "tier_why": "different size/kit of a desk product, SKU never used before",
+   "angle": "sizes",
+   "script_overlap_max": 0.9,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "midrand-dynamic-skin-recovery-spf50-15ml-short",
+   "domain": "dermatologist.joburg",
+   "format": "short",
+   "product_name": "dynamic skin recovery spf50",
+   "spoken_name": "dynamic skin recovery SPF fifty",
+   "product_url": "https://dermalogica.co.za/products/dynamic-skin-recovery-spf50-dynamic-skin-recovery-spf50?variant=49496930746682",
+   "packshot": "d1205-411485INT-00.jpg",
+   "title": "Dermalogica Dynamic Skin Recovery SPF50: Every Size in Under a Minute #shorts",
+   "lead": "Dermalogica dynamic skin recovery spf50: hydrates and combats skin aging, from the Midrand routine desk.",
+   "facts": [
+    "Hydrates and combats skin aging",
+    "Helps control the triggers that lead to skin aging",
+    "Blends smoothly into skin for a perfected finish",
+    "Provides long-lasting hydration and critical protection against UV light",
+    "How to use: After cleansing and toning, apply a generous amount to face and neck, preferably 30 minutes prior to sun exposure."
+   ],
+   "tags": [
+    "dynamic skin recovery spf50",
+    "dermalogica dynamic skin recovery spf50",
+    "routine",
+    "midrand skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #DynamicSkinRecoverySPF50 #RoutineBuilder #shorts",
+   "thumb": {
+    "text": "Every size",
+    "kicker": "MIDRAND",
+    "layout": "photo",
+    "photo": "d1205-411485INT-03.jpg",
+    "centering": [
+     0.5,
+     0.9
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "Sizes",
+     "say": "Midrand routine desk: Dermalogica dynamic skin recovery SPF fifty, fifteen milliliters. Today: the sizes it comes in."
+    },
+    {
+     "type": "bullets",
+     "image": "d1205-411485INT-01.jpg",
+     "kicker": "SIZES",
+     "headline": "3 sizes in store",
+     "items": [
+      "15 mL",
+      "50 mL",
+      "100 mL"
+     ],
+     "say": "It comes in fifteen milliliters, fifty milliliters and one hundred milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-411485INT-02.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Non-greasy formula blends seamlessly into skin",
+     "say": "Non-greasy formula blends seamlessly into skin, resulting in a flawless finish. Tea provides antioxidant protection against free radicals."
+    },
+    {
+     "type": "steps",
+     "image": "d1205-411485INT-03.jpg",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "After cleansing and toning"
+     ],
+     "say": "After cleansing and toning, apply a generous amount to face and neck, preferably 30 minutes prior to sun exposure."
+    },
+    {
+     "type": "end",
+     "sub": "15 mL",
+     "say": "That's Dermalogica dynamic skin recovery SPF fifty. The link is in the description."
+    }
+   ],
+   "sku": "411485INT",
+   "variant": "15ml",
+   "slot_sast": "08:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "sizes",
+   "script_overlap_max": 0.91,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "bedfordview-biolumin-c-gel-moisturiser-50ml-short",
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "product_name": "biolumin-c gel moisturiser",
+   "spoken_name": "biolumin-c gel moisturiser",
+   "product_url": "https://dermalogica.co.za/products/biolumin-c-gel-moisturiser-50ml-111441?variant=46583563682106",
+   "packshot": "d1205-111441-00.png",
+   "title": "Dermalogica BioLumin-C Gel Moisturiser 50 mL, Explained Fast: Brightens and Boosts Radiance #shorts",
+   "lead": "Dermalogica biolumin-c gel moisturiser: brightens and boosts radiance, from the Bedfordview labels and ingredients desk.",
+   "facts": [
+    "Brightens and boosts radiance",
+    "Provides weightless hydration",
+    "Gives skin a radiance boost",
+    "Brightens the appearance of skin immediately and over time",
+    "How to use: After cleansing and toning, apply over face and neck in light, upward strokes. Use twice daily, morning and night."
+   ],
+   "tags": [
+    "biolumin-c gel moisturiser",
+    "dermalogica biolumin-c gel moisturiser",
+    "labels and ingredients",
+    "bedfordview skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #BioLuminCGelmoisturizer #LabelRead #shorts",
+   "thumb": {
+    "text": "Brightens and boosts radiance",
+    "kicker": "BEDFORDVIEW",
+    "layout": "photo",
+    "photo": "d1205-111441-01.jpg",
+    "centering": [
+     0.5,
+     0.9
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "50 mL · Brightens and boosts radiance",
+     "say": "Bedfordview labels and ingredients desk: Dermalogica biolumin-c gel moisturiser, fifty milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111441-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Brightens and boosts radiance",
+     "say": "Daily brightening gel moisturizer provides weightless hydration and gives skin a radiance boost for healthy-looking skin."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111441-03.jpg",
+     "kicker": "BENEFITS",
+     "headline": "Provides weightless hydration",
+     "say": "It provides weightless hydration, and gives skin a radiance boost."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply over face and neck in light",
+      "Use twice daily, morning and night"
+     ],
+     "say": "After cleansing and toning, apply over face and neck in light, upward strokes. Use twice daily, morning and night.",
+     "image": "d1205-111441-01.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "50 mL",
+     "say": "That's Dermalogica biolumin-c gel moisturiser. The link is in the description."
+    }
+   ],
+   "sku": "111441",
+   "variant": "50ml",
+   "slot_sast": "08:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "umhlanga-daily-brightness-boosters-kit-short",
+   "domain": "dermatology.durban",
+   "format": "short",
+   "product_name": "daily brightness boosters kit",
+   "spoken_name": "daily brightness boosters kit",
+   "product_url": "https://dermalogica.co.za/products/daily-brightness-boosters-kit-111450int?variant=46588824224058",
+   "packshot": "d1205-111450INT-00.jpg",
+   "title": "Dermalogica Daily Brightness Boosters Kit: Layering Guide 12-05 #shorts",
+   "lead": "Dermalogica daily brightness boosters kit: brightens, conditions, hydrates, from the uMhlanga hydration and layering desk.",
+   "facts": [
+    "Brightens, conditions, hydrates",
+    "What's inside: Daily Glycolic Cleanser (30ml); BioLumin-C Serum (9ml); BioLumin-C Gel Moisturizer (15ml)",
+    "Cleanses and removes buildup",
+    "Brightens and evens skin tone",
+    "Brightens and reduces unbalanced pigmentation",
+    "Firms and helps reduce the appearance of fine lines and wrinkles Help prevent and correct free radical damage BioLumin-C Gel Moisturizer: Provides weightless hydration",
+    "How to use: Massage Daily Glycolic Cleanser onto dampened face and neck. Rinse with warm water. Dispense a full dropper of Biolumin-C Serum and smooth over cleansed face and neck. Follow with BioLumin-C Gel Moisturizer and apply over face and neck in light, upward strokes."
+   ],
+   "tags": [
+    "daily brightness boosters kit",
+    "dermalogica daily brightness boosters kit",
+    "hydration and layering",
+    "umhlanga skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #DailyBrightnessBoostersKit #LayeringGuide #shorts",
+   "thumb": {
+    "text": "Cleanses and removes buildup",
+    "kicker": "UMHLANGA",
+    "layout": "photo",
+    "photo": "d1205-111450INT-01.jpg",
+    "centering": [
+     0.5,
+     0.4
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "Brightens, conditions, hydrates",
+     "say": "uMhlanga hydration and layering desk: Dermalogica daily brightness boosters kit."
+    },
+    {
+     "type": "bullets",
+     "kicker": "WHAT'S INSIDE",
+     "headline": "3 products in one kit",
+     "items": [
+      "Daily Glycolic Cleanser (30 mL)",
+      "BioLumin-C Serum (9 mL)",
+      "BioLumin-C Gel Moisturizer (15 mL)"
+     ],
+     "say": "Inside the kit: Daily Glycolic Cleanser, thirty milliliters; BioLumin-C Serum, 9 milliliters; BioLumin-C Gel Moisturizer, fifteen milliliters.",
+     "image": "d1205-111450INT-02.jpg"
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111450INT-02.jpg",
+     "kicker": "BENEFITS",
+     "headline": "Cleanses and removes buildup",
+     "say": "It cleanses and removes buildup, and brightens and evens skin tone."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Massage Daily Glycolic Cleanser",
+      "Rinse with warm water",
+      "Dispense a full dropper"
+     ],
+     "say": "Massage Daily Glycolic Cleanser onto dampened face and neck. Rinse with warm water. Dispense a full dropper of Biolumin-C Serum and smooth over cleansed face and neck.",
+     "image": "d1205-111450INT-03.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "Daily Brightness Boosters Kit",
+     "say": "That's Dermalogica daily brightness boosters kit. The link is in the description."
+    }
+   ],
+   "sku": "111450INT",
+   "variant": "Skin Kits",
+   "slot_sast": "08:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "capetown-dynamic-skin-strengthening-serum-30ml",
+   "domain": "dermatology.capetown",
+   "format": "video",
+   "product_name": "dynamic skin strengthening serum",
+   "spoken_name": "dynamic skin strengthening serum",
+   "product_url": "https://dermalogica.co.za/products/dynamic-skin-strengthening-serum-30ml?variant=50681821135162",
+   "packshot": "d1205-111508-00.jpg",
+   "title": "Dermalogica Dynamic Skin Strengthening Serum 30 mL: Benefits, Directions and Who It Suits",
+   "lead": "Dermalogica dynamic skin strengthening serum: builds barrier resilience, from the Cape Town daily sun care desk.",
+   "facts": [
+    "Builds barrier resilience",
+    "barrier resilience age resistance",
+    "How to use: After cleansing, apply over face and neck in light, upward strokes. Follow with broad spectrum SPF for daytime use."
+   ],
+   "tags": [
+    "dynamic skin strengthening serum",
+    "dermalogica dynamic skin strengthening serum",
+    "daily sun care",
+    "cape town skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #DynamicSkinStrengtheningSerum #DaytimeRoutine",
+   "thumb": {
+    "text": "Builds barrier resilience",
+    "kicker": "CAPE TOWN",
+    "layout": "photo",
+    "photo": "d1205-111508-05.jpg",
+    "centering": [
+     0.5,
+     0.9
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "30 mL · Builds barrier resilience",
+     "say": "Cape Town daily sun care desk: Dermalogica dynamic skin strengthening serum, thirty milliliters."
+    },
+    {
+     "type": "note",
+     "image": "d1205-111508-05.jpg",
+     "kicker": "FIRST",
+     "headline": "Not dermatologists or doctors. General product information.",
+     "say": "First, dermatology dot capetown isn't run by dermatologists or doctors. This is general product information from the store listing."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111508-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Builds barrier resilience",
+     "say": "Age stronger: nourishing multi-defense serum builds barrier resilience to enhance endurance against skin-aging triggers. Milky serum powered by BioShield utilizes a biomimetic peptide, antioxidants and Squalane to help fortify barrier defenses. Evergreen Extract from a climate-resilient tree helps improve skin’s bounce-back and delivers a redensified look. Barrier-restoring Cotton Thistle and upcycled Tangerine Extract help skin recover and resist signs of aging."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111508-03.jpg",
+     "kicker": "BENEFIT 1",
+     "headline": "Barrier resilience age resistance",
+     "say": "barrier resilience age resistance."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply over face and neck in light",
+      "Follow with broad spectrum SPF"
+     ],
+     "say": "After cleansing, apply over face and neck in light, upward strokes. Follow with broad spectrum SPF for daytime use.",
+     "image": "d1205-111508-05.jpg"
+    },
+    {
+     "type": "bullets",
+     "image": "d1205-111508-05.jpg",
+     "kicker": "ON THE LABEL",
+     "headline": "First ingredients listed",
+     "items": [
+      "Water",
+      "Propanediol",
+      "Squalane",
+      "Glycerin"
+     ],
+     "say": "The ingredient list starts with Water, Propanediol, Squalane, Glycerin, Butylene Glycol."
+    },
+    {
+     "type": "end",
+     "sub": "30 mL",
+     "say": "That's Dermalogica dynamic skin strengthening serum. The link is in the description."
+    }
+   ],
+   "sku": "111508",
+   "variant": "30ml",
+   "slot_sast": "10:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "capetown-antioxidant-hydramist-30ml-short",
+   "domain": "dermatology.capetown",
+   "format": "short",
+   "product_name": "antioxidant hydramist",
+   "spoken_name": "antioxidant hydramist",
+   "product_url": "https://dermalogica.co.za/products/antioxidant-hydramist-antioxidant-hydramist?variant=45975457497402",
+   "packshot": "d1205-102022-00.jpg",
+   "title": "Dermalogica Antioxidant Hydramist 30 mL Review: Reduces Fine Lines and Hydrates #shorts",
+   "lead": "Dermalogica antioxidant hydramist: reduces fine lines and hydrates, from the Cape Town daily sun care desk.",
+   "facts": [
+    "Reduces fine lines and hydrates",
+    "Hydrates to reduce fine lines associated with dryness",
+    "Creates an antioxidant shield against free radicals Refreshing mist can be spritzed on skin throughout the day",
+    "How to use: After cleansing, spritz directly onto face and neck, avoiding the eyes. Also ideal as a refreshing spritz over make-up throughout the day."
+   ],
+   "tags": [
+    "antioxidant hydramist",
+    "dermalogica antioxidant hydramist",
+    "daily sun care",
+    "cape town skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #AntioxidantHydramist #DaytimeRoutine #shorts",
+   "thumb": {
+    "text": "In your routine",
+    "kicker": "CAPE TOWN",
+    "layout": "photo",
+    "photo": "d1205-102022-03.jpg",
+    "centering": [
+     0.5,
+     0.9
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "30 mL · Reduces fine lines and hydrates",
+     "say": "Cape Town daily sun care desk: Dermalogica antioxidant hydramist, thirty milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-102022-02.jpg",
+     "kicker": "BENEFITS",
+     "headline": "Hydrates to reduce fine lines associated",
+     "say": "It hydrates to reduce fine lines associated with dryness, and creates an antioxidant shield against free radicals Refreshing mist can be spritzed on skin throughout the day."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Spritz directly onto face and neck",
+      "Also ideal as a refreshing spritz"
+     ],
+     "say": "After cleansing, spritz directly onto face and neck, avoiding the eyes. Also ideal as a refreshing spritz over make-up throughout the day.",
+     "image": "d1205-102022-03.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "30 mL",
+     "say": "That's Dermalogica antioxidant hydramist. The link is in the description."
+    }
+   ],
+   "sku": "102022",
+   "variant": "30ml",
+   "slot_sast": "12:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "capetown-dark-spot-solutions-kit-short",
+   "domain": "dermatology.capetown",
+   "format": "short",
+   "product_name": "dark spot solutions kit",
+   "spoken_name": "dark spot solutions kit",
+   "product_url": "https://dermalogica.co.za/products/dark-spot-solutions-kit-111403int?variant=46588883927354",
+   "packshot": "d1205-111403INT-00.png",
+   "title": "Dermalogica Dark Spot Solutions Kit: Daytime Routine 12-05 #shorts",
+   "lead": "Dermalogica dark spot solutions kit: fades and prevents dark spots, from the Cape Town daily sun care desk.",
+   "facts": [
+    "Fades and prevents dark spots",
+    "What's inside: PowerBright Dark Spot Serum (10ml); PowerBright Moisturizer (12ml); PowerBright Overnight Cream (15ml)",
+    "How to use: powerbright dark spot serum: Each morning after cleansing and toning, apply one pump over face and neck in light, upward strokes. Allow one minute for product absorption. powerbright moisturizer spf 50: Apply over face and neck, avoiding the eye area, preferably 30 minutes prior to sun e"
+   ],
+   "tags": [
+    "dark spot solutions kit",
+    "dermalogica dark spot solutions kit",
+    "daily sun care",
+    "cape town skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #DarkSpotSolutionsKit #DaytimeRoutine #shorts",
+   "thumb": {
+    "text": "Fades and prevents dark spots",
+    "kicker": "CAPE TOWN",
+    "layout": "photo",
+    "photo": "d1205-111403INT-04.jpg",
+    "centering": [
+     0.5,
+     0.4
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "Fades and prevents dark spots",
+     "say": "Cape Town daily sun care desk: Dermalogica dark spot solutions kit."
+    },
+    {
+     "type": "bullets",
+     "kicker": "WHAT'S INSIDE",
+     "headline": "3 products in one kit",
+     "items": [
+      "PowerBright Dark Spot Serum (10 mL)",
+      "PowerBright Moisturizer (12 mL)",
+      "PowerBright Overnight Cream (15 mL)"
+     ],
+     "say": "Inside the kit: PowerBright Dark Spot Serum, 10 milliliters; PowerBright Moisturizer, 12 milliliters; PowerBright Overnight Cream, fifteen milliliters.",
+     "image": "d1205-111403INT-05.jpg"
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111403INT-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Fades and prevents dark spots",
+     "say": "Starts working fast to visibly fade plus help prevent."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Each morning after cleansing and toning",
+      "Allow one minute for product absorption.",
+      "Apply after PowerBright Dark Spot Serum."
+     ],
+     "say": "powerbright dark spot serum: Each morning after cleansing and toning, apply one pump over face and neck in light, upward strokes.",
+     "image": "d1205-111403INT-06.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "Dark Spot Solutions Kit",
+     "say": "That's Dermalogica dark spot solutions kit. The link is in the description."
+    }
+   ],
+   "sku": "111403INT",
+   "variant": "Skin Kits",
+   "slot_sast": "16:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "capetown-micro-pore-mist-118ml-118ml",
+   "domain": "dermatology.capetown",
+   "format": "video",
+   "product_name": "micro-pore mist 118ml",
+   "spoken_name": "micro-pore mist 118 milliliters",
+   "product_url": "https://dermalogica.co.za/products/micro-pore-mist-118ml-111430?variant=46589510025530",
+   "packshot": "d1205-111430-00.png",
+   "title": "Dermalogica Micro-Pore Mist 118ml: How to Use It",
+   "lead": "Dermalogica micro-pore mist 118ml: minimizes pores and refreshes, from the Cape Town daily sun care desk.",
+   "facts": [
+    "Minimizes pores and refreshes",
+    "Wild rose hips flavonoid complex helps reduce oily shine and minimize pores from the first use Niacinamide (vitamin b3) helps diminish the appearance of pores and post-breakout marks, brighten skin and even tone Cucumber extract refreshes the senses for a cool pick-me-up",
+    "How to use: Spritz on after cleansing morning and night or throughout the day as needed."
+   ],
+   "tags": [
+    "micro-pore mist 118ml",
+    "dermalogica micro-pore mist 118ml",
+    "daily sun care",
+    "cape town skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #MicroPoreMist118ml #DaytimeRoutine",
+   "thumb": {
+    "text": "Minimizes pores and refreshes",
+    "kicker": "CAPE TOWN",
+    "layout": "left"
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "118 mL · Minimizes pores and refreshes",
+     "say": "Cape Town daily sun care desk: Dermalogica micro-pore mist 118 milliliters."
+    },
+    {
+     "type": "note",
+     "image": "d1205-111430-05.jpg",
+     "kicker": "FIRST",
+     "headline": "Not dermatologists or doctors. General product information.",
+     "say": "First, dermatology dot capetown isn't run by dermatologists or doctors. This is general product information from the store listing."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111430-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Minimizes pores and refreshes",
+     "say": "Gentle enough to be used throughout the day for a pick-me-up whenever you need!. Why are there some colored specks on the Micro-Pore Mist bottle?. Finally, a mist that can do it all: minimize visible pores, reduce excess oil, and help diminish the appearance of post-breakout marks. Formulated with niacinamide and an antioxidant-rich blend, from the first spritz, get smaller pores by the time you walk out the door."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111430-03.jpg",
+     "kicker": "BENEFIT 1",
+     "headline": "Wild rose hips flavonoid complex helps reduce oily",
+     "say": "Wild rose hips flavonoid complex helps reduce oily shine and minimize pores from the first use Niacinamide (vitamin b3) helps diminish the appearance of pores and post-breakout marks, brighten skin and even tone Cucumber extract refreshes the senses for a cool pick-me-up."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Spritz on after cleansing morning",
+     "items": [
+      "Spritz on after cleansing morning"
+     ],
+     "say": "Spritz on after cleansing morning and night or throughout the day as needed.",
+     "image": "d1205-111430-01.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "118 mL",
+     "say": "That's Dermalogica micro-pore mist 118 milliliters. The link is in the description."
+    }
+   ],
+   "sku": "111430",
+   "variant": "118ml",
+   "slot_sast": "18:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "capetown-multivitamin-power-recovery-cream-50ml-short",
+   "domain": "dermatology.capetown",
+   "format": "short",
+   "product_name": "multivitamin power recovery cream",
+   "spoken_name": "multivitamin power recovery cream",
+   "product_url": "https://dermalogica.co.za/products/multivitamin-pwr-recovery-cream-50ml?variant=50525434446138",
+   "packshot": "d1205-111507-00.jpg",
+   "title": "Dermalogica MultiVitamin Power Recovery Cream: Daytime Routine 12-05 #shorts",
+   "lead": "Dermalogica multivitamin power recovery cream: treats + helps prevent stressed skin, from the Cape Town daily sun care desk.",
+   "facts": [
+    "Treats + helps prevent stressed skin",
+    "Boosts skin resilience to prevent premature signs of skin aging",
+    "Provides immediate nourishment to hydrate + de-stress skin",
+    "Fights environmental stressors with powerful multivitamins",
+    "How to use: After cleansing and toning, apply over face and neck with light, upward strokes. Use twice daily, morning and night."
+   ],
+   "tags": [
+    "multivitamin power recovery cream",
+    "dermalogica multivitamin power recovery cream",
+    "daily sun care",
+    "cape town skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #MultiVitaminPowerRecoveryCream #DaytimeRoutine #shorts",
+   "thumb": {
+    "text": "Read the label",
+    "kicker": "CAPE TOWN",
+    "layout": "photo",
+    "photo": "d1205-111507-01.jpg",
+    "centering": [
+     0.5,
+     0.1
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "50 mL · Treats + helps prevent stressed skin",
+     "say": "Cape Town daily sun care desk: Dermalogica multivitamin power recovery cream, fifty milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111507-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Treats + helps prevent stressed skin",
+     "say": "Stressed or prematurely aging skin, can show up as fine lines, loss of elasticity, dehydration, or dullness."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111507-03.jpg",
+     "kicker": "BENEFITS",
+     "headline": "Boosts skin resilience to prevent premature",
+     "say": "It boosts skin resilience to prevent premature signs of skin aging, and provides immediate nourishment to hydrate plus de-stress skin."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply over face and neck with light",
+      "Use twice daily, morning and night"
+     ],
+     "say": "After cleansing and toning, apply over face and neck with light, upward strokes. Use twice daily, morning and night.",
+     "image": "d1205-111507-03.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "50 mL",
+     "say": "That's Dermalogica multivitamin power recovery cream. The link is in the description."
+    }
+   ],
+   "sku": "111507",
+   "variant": "50ml",
+   "slot_sast": "20:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "westville-powerbright-overnight-cream-50ml",
+   "domain": "skincare.durban",
+   "format": "video",
+   "product_name": "powerbright overnight cream",
+   "spoken_name": "powerbright overnight cream",
+   "product_url": "https://dermalogica.co.za/products/powerbright-overnight-cream-50ml-111012-01?variant=46591325700410",
+   "packshot": "d1205-111012-01-00.png",
+   "title": "Dermalogica PowerBright Overnight Cream 50 mL Explained: Nourishes and Fades Dark Spots",
+   "lead": "Dermalogica powerbright overnight cream: nourishes and fades dark spots, from the Westville body care desk.",
+   "facts": [
+    "Nourishes and fades dark spots",
+    "Restores skin’s luminosity",
+    "Fades the appearance of dark spots",
+    "Smoothes and evens skin texture",
+    "How to use: Smooth over face and neck as the last step of your nighttime regimen. For best results, use PowerBright Dark Spot Serum each morning."
+   ],
+   "tags": [
+    "powerbright overnight cream",
+    "dermalogica powerbright overnight cream",
+    "body care",
+    "westville skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #PowerBrightOvernightCream #BodyCare",
+   "thumb": {
+    "text": "Body care pick",
+    "kicker": "WESTVILLE",
+    "layout": "photo",
+    "photo": "d1205-111012-01-04.jpg",
+    "centering": [
+     0.5,
+     0.1
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "50 mL · Nourishes and fades dark spots",
+     "say": "Westville body care desk: Dermalogica powerbright overnight cream, fifty milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111012-01-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Nourishes and fades dark spots",
+     "say": "Fade dark spots while you sleep: nourishing nighttime cream optimizes skin moisture recovery and helps restore luminosity. Niacinamide and Hexylresorcinol help fade the appearance of dark spots along with Vitamin C. Pumpkin Enzyme smoothes and evens skin texture. Antioxidant-rich Cranberry and Raspberry Seed oils help protect against the damaging effects of free radicals from pollution, and deliver essential fatty acids that moisturize to help reduce the appearance of fine lines."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111012-01-03.jpg",
+     "kicker": "BENEFIT 1",
+     "headline": "Restores skin’s luminosity",
+     "say": "Restores skin’s luminosity."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111012-01-04.jpg",
+     "kicker": "BENEFIT 2",
+     "headline": "Fades the appearance of dark spots",
+     "say": "Fades the appearance of dark spots."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Smooth over face",
+      "Use PowerBright Dark Spot Serum each"
+     ],
+     "say": "Smooth over face and neck as the last step of your nighttime regimen. For best results, use PowerBright Dark Spot Serum each morning.",
+     "image": "d1205-111012-01-04.jpg"
+    },
+    {
+     "type": "bullets",
+     "image": "d1205-111012-01-04.jpg",
+     "kicker": "ON THE LABEL",
+     "headline": "First ingredients listed",
+     "items": [
+      "Aqua/Water/Eau",
+      "Dimethicone",
+      "Methylheptyl Isostearate",
+      "Butylene Glycol"
+     ],
+     "say": "The ingredient list starts with Aqua Water Eau, Dimethicone, Methylheptyl Isostearate, Butylene Glycol, Niacinamide."
+    },
+    {
+     "type": "end",
+     "sub": "50 mL",
+     "say": "That's Dermalogica powerbright overnight cream. The link is in the description."
+    }
+   ],
+   "sku": "111012-01",
+   "variant": "50ml",
+   "slot_sast": "10:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "westville-skin-soothing-hydrating-lotion-60ml-short",
+   "domain": "skincare.durban",
+   "format": "short",
+   "product_name": "skin soothing hydrating lotion",
+   "spoken_name": "skin soothing hydrating lotion",
+   "product_url": "https://dermalogica.co.za/products/skin-soothing-hydrating-lotion-60ml-111122?variant=46591381209402",
+   "packshot": "d1205-111122-00.jpg",
+   "title": "Dermalogica Skin Soothing Hydrating Lotion 60 mL Review: Soothes Discomfort and Hydrates #shorts",
+   "lead": "Dermalogica skin soothing hydrating lotion: soothes discomfort and hydrates, from the Westville body care desk.",
+   "facts": [
+    "Soothes discomfort and hydrates",
+    "Gentle botanicals including Ginger, Orange and Grapefruit soothe the skin",
+    "moisturizing, plant-based Squalane softens and nourishes Hyaluronic Acid provides instant relief from skin dehydration",
+    "How to use: Apply over entire face and neck, day and night."
+   ],
+   "tags": [
+    "skin soothing hydrating lotion",
+    "dermalogica skin soothing hydrating lotion",
+    "body care",
+    "westville skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #SkinSoothingHydratingLotion #BodyCare #shorts",
+   "thumb": {
+    "text": "Soothes discomfort",
+    "kicker": "WESTVILLE",
+    "layout": "photo",
+    "photo": "d1205-111122-03.jpg",
+    "centering": [
+     0.5,
+     0.9
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "60 mL · Soothes discomfort and hydrates",
+     "say": "Westville body care desk: Dermalogica skin soothing hydrating lotion, sixty milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111122-02.jpg",
+     "kicker": "BENEFITS",
+     "headline": "Gentle botanicals including Ginger",
+     "say": "It gentle botanicals including Ginger, Orange and Grapefruit soothe the skin, and moisturizing, plant-based Squalane softens and nourishes Hyaluronic Acid provides instant relief from skin dehydration."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Apply over entire face and neck",
+     "items": [
+      "Apply over entire face and neck"
+     ],
+     "say": "Apply over entire face and neck, day and night.",
+     "image": "d1205-111122-01.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "60 mL",
+     "say": "That's Dermalogica skin soothing hydrating lotion. The link is in the description."
+    }
+   ],
+   "sku": "111122",
+   "variant": "60ml",
+   "slot_sast": "12:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "westville-hydration-you-can-feel-kit-2-full-size-short",
+   "domain": "skincare.durban",
+   "format": "short",
+   "product_name": "hydration you can feel kit (2 full-size)",
+   "spoken_name": "hydration you can feel kit",
+   "product_url": "https://dermalogica.co.za/products/hydration-you-can-feel-set-2026?variant=53577206825274",
+   "packshot": "d1205-301338INT-00.jpg",
+   "title": "Dermalogica Hydration You Can Feel Kit (2 Full-Size): Body Care 12-05 #shorts",
+   "lead": "Dermalogica hydration you can feel kit (2 full-size): hydrates and replenishes skin, from the Westville body care desk.",
+   "facts": [
+    "Hydrates and replenishes skin",
+    "What's inside: Skin Smoothing Cream (50ml); Circular Hydration Serum (30ml)",
+    "Powered by Active HydraMesh Technology™",
+    "Protects against environmental stress",
+    "Immediately hydrates to quench dehydrated skin",
+    "Provides hydration that lasts throughout the day and beyond",
+    "How to use: Smooth Circular Hydration Serum over cleansed face and neck morning and night after toning and before moisturizing. After cleansing and toning, apply Skin Smoothing Cream over face and neck in light, upward strokes. Use twice daily, morning and night."
+   ],
+   "tags": [
+    "hydration you can feel kit (2 full-size)",
+    "dermalogica hydration you can feel kit (2 full-size)",
+    "body care",
+    "westville skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #HydrationYouCanFeelKit2FullSize #BodyCare #shorts",
+   "thumb": {
+    "text": "Hydrates and replenishes skin",
+    "kicker": "WESTVILLE",
+    "layout": "split"
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "Hydrates and replenishes skin",
+     "say": "Westville body care desk: Dermalogica hydration you can feel kit."
+    },
+    {
+     "type": "bullets",
+     "kicker": "WHAT'S INSIDE",
+     "headline": "2 products in one kit",
+     "items": [
+      "Skin Smoothing Cream (50 mL)",
+      "Circular Hydration Serum (30 mL)"
+     ],
+     "say": "Inside the kit: Skin Smoothing Cream, fifty milliliters; Circular Hydration Serum, thirty milliliters.",
+     "image": "d1205-301338INT-02.jpg"
+    },
+    {
+     "type": "figure",
+     "image": "d1205-301338INT-02.jpg",
+     "kicker": "BENEFITS",
+     "headline": "Powered by Active HydraMesh Technology™",
+     "say": "It powered by Active HydraMesh Technology™, and protects against environmental stress."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Smooth Circular Hydration Serum",
+      "Apply Skin Smoothing Cream over face",
+      "Use twice daily, morning and night"
+     ],
+     "say": "Smooth Circular Hydration Serum over cleansed face and neck morning and night after toning and before moisturizing.",
+     "image": "d1205-301338INT-04.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "Hydration You Can Feel Kit (2 Full-Size)",
+     "say": "That's Dermalogica hydration you can feel kit. The link is in the description."
+    }
+   ],
+   "sku": "301338INT",
+   "variant": "Default Title",
+   "slot_sast": "16:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "westville-stressed-skin-recovery-system-2-full-size",
+   "domain": "skincare.durban",
+   "format": "video",
+   "product_name": "stressed skin recovery system (2 full-size)",
+   "spoken_name": "stressed skin recovery system",
+   "product_url": "https://dermalogica.co.za/products/stressed-skin-recovery-system?variant=51118900937018",
+   "packshot": "d1205-111513INT-00.jpg",
+   "title": "Dermalogica Stressed Skin Recovery System (2 Full-Size) Explained: Multivitamin Power Recovery Cream",
+   "lead": "Dermalogica stressed skin recovery system (2 full-size): Multivitamin Power Recovery Cream, from the Westville body care desk.",
+   "facts": [
+    "Multivitamin Power Recovery Cream",
+    "What's inside: multivitamin power recovery cream (50ml); multivitamin power recovery masque (75ml)",
+    "Provides immediate nourishment to hydrate + de-stress skin",
+    "Fights environmental stressors with powerful multivitamins",
+    "Boosts skin resilience to prevent premature signs of skin aging Multivitamin Power Recovery Masque A great restorative masque for skin exposed to stress",
+    "Repairs daily damage triggered by free radicals",
+    "How to use: multivitamin power recovery cream After cleansing and toning, apply over face and neck with light, upward strokes. Use twice daily, morning and night. multivitamin power recovery masque Apply generously to cleansed face and throat, avoiding the eye area. After 10 to 15 minutes, gently ye"
+   ],
+   "tags": [
+    "stressed skin recovery system (2 full-size)",
+    "dermalogica stressed skin recovery system (2 full-size)",
+    "body care",
+    "westville skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #StressedSkinRecoverySystem2FullSize #BodyCare",
+   "thumb": {
+    "text": "Body care pick",
+    "kicker": "WESTVILLE",
+    "layout": "photo",
+    "photo": "d1205-111513INT-05.jpg",
+    "centering": [
+     0.5,
+     0.4
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "Multivitamin Power Recovery Cream",
+     "say": "Westville body care desk: Dermalogica stressed skin recovery system."
+    },
+    {
+     "type": "bullets",
+     "kicker": "WHAT'S INSIDE",
+     "headline": "2 products in one kit",
+     "items": [
+      "MultiVitamin Power Recovery Cream (50 mL)",
+      "MultiVitamin Power Recovery Masque (75 mL)"
+     ],
+     "say": "Inside the kit: multivitamin power recovery cream, fifty milliliters; multivitamin power recovery masque, 75 milliliters.",
+     "image": "d1205-111513INT-02.jpg"
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111513INT-02.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Multivitamin Power Recovery Cream",
+     "say": "This system includes two essential products from the multivitamin power franchise: the NEW multivitamin power recovery cream and the fan favorite multivitamin power recovery masque. Together they work to not only restore stressed skin but also prevent future signs of aging. Kit includes: multivitamin power recovery cream fifty milliliters plus multivitamin power recovery masque 75 milliliters. The ultimate solution for skin that bears the brunt of daily stress and environmental challenges."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111513INT-05.jpg",
+     "kicker": "BENEFIT 1",
+     "headline": "Provides immediate nourishment to hydrate +",
+     "say": "Provides immediate nourishment to hydrate plus de-stress skin."
+    },
+    {
+     "type": "note",
+     "image": "d1205-111513INT-02.jpg",
+     "kicker": "BENEFIT 2",
+     "headline": "Fights environmental stressors with powerful",
+     "say": "Fights environmental stressors with powerful multivitamins."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Multivitamin power recovery cream After",
+      "Use twice daily",
+      "Gently yet thoroughly rinse with warm"
+     ],
+     "say": "multivitamin power recovery cream After cleansing and toning, apply over face and neck with light, upward strokes. Use twice daily, morning and night. multivitamin power recovery masque Apply generously to cleansed face and throat, avoiding the eye area. After 10 to 15 minutes, gently yet thoroughly rinse with warm water. Apply once per week or whenever the skin requires a soothing remedy. Follow with Dynamic Skin Recovery SPF fifty or prescribed Dermalogica moisturizer.",
+     "image": "d1205-111513INT-05.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "Stressed Skin Recovery System (2 Full-Size)",
+     "say": "That's Dermalogica stressed skin recovery system. The link is in the description."
+    }
+   ],
+   "sku": "111513INT",
+   "variant": "Default Title",
+   "slot_sast": "18:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "rosebank-dynamic-skin-retinol-serum-30ml",
+   "domain": "skincare.joburg",
+   "format": "video",
+   "product_name": "dynamic skin retinol serum",
+   "spoken_name": "dynamic skin retinol serum",
+   "product_url": "https://dermalogica.co.za/products/dynamic-skin-retinol-serum-30ml-111465?variant=46589187129658",
+   "packshot": "d1205-111465-00.jpg",
+   "title": "Dermalogica Dynamic Skin Retinol Serum 30 mL Routine Guide: When and How to Use It",
+   "lead": "Dermalogica dynamic skin retinol serum: retexturizes and evens skin tone, from the Rosebank moisturizer and texture desk.",
+   "facts": [
+    "Retexturizes and evens skin tone",
+    "Retexturizes for smoother skin",
+    "Reduces the appearance of pores",
+    "Evens skin tone",
+    "Helps reverse the appearance of wrinkles",
+    "How to use: Start by cleansing your face using your preferred cleanser. Once your face is clean and dry, take a small amount of the product and apply it evenly over your entire face. Make sure to avoid getting the product into your eyes. For best results, it is recommended to use the product nightly"
+   ],
+   "tags": [
+    "dynamic skin retinol serum",
+    "dermalogica dynamic skin retinol serum",
+    "moisturizer and texture",
+    "rosebank skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #DynamicSkinRetinolSerum #MoisturizerDesk",
+   "thumb": {
+    "text": "Which step?",
+    "kicker": "ROSEBANK",
+    "layout": "photo",
+    "photo": "d1205-111465-08.jpg",
+    "centering": [
+     0.5,
+     0.1
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "In a routine",
+     "say": "Rosebank moisturizer and texture desk: Dermalogica dynamic skin retinol serum, thirty milliliters. Today: where it goes in a routine."
+    },
+    {
+     "type": "steps",
+     "image": "d1205-111465-01.png",
+     "kicker": "IN YOUR ROUTINE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Start by cleansing your face using",
+      "Once your face is clean and dry",
+      "Make sure to avoid getting the product"
+     ],
+     "say": "Start by cleansing your face using your preferred cleanser. Once your face is clean and dry, take a small amount of the product and apply it evenly over your entire face. Make sure to avoid getting the product into your eyes. For best results, it is recommended to use the product nightly. Apply it before going to bed, allowing it to work overnight."
+    },
+    {
+     "type": "note",
+     "image": "d1205-111465-02.jpg",
+     "kicker": "RECOMMENDED FOR",
+     "headline": "All skin types concerned with fine lines and wrinkles",
+     "say": "The listing recommends it for all skin types concerned with fine lines and wrinkles, uneven texture and tone, and enlarged pores."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111465-03.jpg",
+     "kicker": "WHY IT IS THERE",
+     "headline": "Helps reverse the appearance of wrinkles",
+     "say": "Helps reverse the appearance of wrinkles."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111465-07.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "The paper used in this carton is recyclable",
+     "say": "The paper used in this carton is recyclable and comes from FSC certified responsibly managed forests."
+    },
+    {
+     "type": "note",
+     "image": "d1205-111465-07.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Bottle: Glass",
+     "say": "Materials: Bottle: Glass, Dropper: Mixed material, Carton: Paper What’s Recyclable: The bottle of this Dermalogica product is recyclable."
+    },
+    {
+     "type": "end",
+     "sub": "30 mL",
+     "say": "That's Dermalogica dynamic skin retinol serum. The link is in the description."
+    }
+   ],
+   "sku": "111465",
+   "variant": "30ml",
+   "slot_sast": "10:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "routine",
+   "script_overlap_max": 0.95,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "rosebank-breakout-clearing-booster-30ml-short",
+   "domain": "skincare.joburg",
+   "format": "short",
+   "product_name": "breakout clearing booster",
+   "spoken_name": "breakout clearing booster",
+   "product_url": "https://dermalogica.co.za/products/breakout-clearing-booster-30ml-111295?variant=46583581442362",
+   "packshot": "d1205-111295-00.jpg",
+   "title": "Soothes and Rapidly Clears Skin: Dermalogica Breakout Clearing Booster 30 mL #shorts",
+   "lead": "Dermalogica breakout clearing booster: soothes and rapidly clears skin, from the Rosebank moisturizer and texture desk.",
+   "facts": [
+    "Soothes and rapidly clears skin",
+    "Crispus Extract locks in moisture to help, soothe irritated skin Cruelty-free, gluten-free and vegan",
+    "Niacinamide reinforces skin’s defensive barrier and helps to even skin tone Seaweed-derived",
+    "How to use: Apply directly to blemish or breakout area, or apply a thin layer all over the face under moisturizer for breakout prevention."
+   ],
+   "tags": [
+    "breakout clearing booster",
+    "dermalogica breakout clearing booster",
+    "moisturizer and texture",
+    "rosebank skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #BreakoutClearingBooster #MoisturizerDesk #shorts",
+   "thumb": {
+    "text": "Texture check",
+    "kicker": "ROSEBANK",
+    "layout": "photo",
+    "photo": "d1205-111295-05.jpg",
+    "centering": [
+     0.5,
+     0.1
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "30 mL · Soothes and rapidly clears skin",
+     "say": "Rosebank moisturizer and texture desk: Dermalogica breakout clearing booster, thirty milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111295-04.jpg",
+     "kicker": "BENEFITS",
+     "headline": "Crispus Extract locks in moisture to help",
+     "say": "It crispus Extract locks in moisture to help, soothe irritated skin Cruelty-free, gluten-free and vegan, and niacinamide reinforces skin’s defensive barrier and helps to even skin tone Seaweed-derived."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Apply directly to blemish or breakout",
+     "items": [
+      "Apply directly to blemish or breakout"
+     ],
+     "say": "Apply directly to blemish or breakout area, or apply a thin layer all over the face under moisturizer for breakout prevention.",
+     "image": "d1205-111295-05.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "30 mL",
+     "say": "That's Dermalogica breakout clearing booster. The link is in the description."
+    }
+   ],
+   "sku": "111295",
+   "variant": "30ml",
+   "slot_sast": "12:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "rosebank-pro-collagen-banking-serum-30ml-short",
+   "domain": "skincare.joburg",
+   "format": "short",
+   "product_name": "pro-collagen banking serum",
+   "spoken_name": "pro-collagen banking serum",
+   "product_url": "https://dermalogica.co.za/products/pro-collagen-banking-serum-30ml?variant=47679201837370",
+   "packshot": "d1205-111483-00.png",
+   "title": "Dermalogica Pro-Collagen Banking Serum 30 mL in Your Routine #shorts",
+   "lead": "Dermalogica pro-collagen banking serum: plump skin + preserve collagen, from the Rosebank moisturizer and texture desk.",
+   "facts": [
+    "Plump skin + preserve collagen",
+    "Plumps and hydrates for a firmer appearance",
+    "Helps minimize the look of fine lines and wrinkles",
+    "Helps preserve collagen",
+    "How to use: Apply 2-3 pumps to clean, dry skin. Use once or twice daily, followed by moisturizer. Keep out of eyes."
+   ],
+   "tags": [
+    "pro-collagen banking serum",
+    "dermalogica pro-collagen banking serum",
+    "moisturizer and texture",
+    "rosebank skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #ProCollagenBankingSerum #MoisturizerDesk #shorts",
+   "thumb": {
+    "text": "In your routine",
+    "kicker": "ROSEBANK",
+    "layout": "photo",
+    "photo": "d1205-111483-07.jpg",
+    "centering": [
+     0.5,
+     0.4
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "In a routine",
+     "say": "Rosebank moisturizer and texture desk: Dermalogica pro-collagen banking serum, thirty milliliters. Today: where it goes in a routine."
+    },
+    {
+     "type": "steps",
+     "image": "d1205-111483-01.jpg",
+     "kicker": "IN YOUR ROUTINE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply 2-3 pumps to clean, dry skin",
+      "Use once or twice daily",
+      "Keep out of eyes"
+     ],
+     "say": "Apply 2-3 pumps to clean, dry skin. Use once or twice daily, followed by moisturizer. Keep out of eyes."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111483-06.jpg",
+     "kicker": "WHY IT IS THERE",
+     "headline": "Helps preserve collagen",
+     "say": "Helps preserve collagen."
+    },
+    {
+     "type": "end",
+     "sub": "30 mL",
+     "say": "That's Dermalogica pro-collagen banking serum. The link is in the description."
+    }
+   ],
+   "sku": "111483",
+   "variant": "30ml",
+   "slot_sast": "16:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "routine",
+   "script_overlap_max": 0.88,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "rosebank-phyto-nature-firming-serum-40ml",
+   "domain": "skincare.joburg",
+   "format": "video",
+   "product_name": "phyto nature firming serum",
+   "spoken_name": "phyto nature firming serum",
+   "product_url": "https://dermalogica.co.za/products/phyto-nature-firming-serum-40ml-111369?variant=46591303483706",
+   "packshot": "d1205-111369-00.png",
+   "title": "Dermalogica Phyto Nature Firming Serum 40 mL Explained: Flash-firms, Lifts, Revitalizes",
+   "lead": "Dermalogica phyto nature firming serum: flash-firms, lifts, revitalizes, from the Rosebank moisturizer and texture desk.",
+   "facts": [
+    "Flash-firms, lifts, revitalizes",
+    "How to use: Dispense 1-2 pumps into the palm of your hand. Blend the two serums and smooth over cleansed face and neck. Can be used morning and/or evening. Follow with your moisturizer."
+   ],
+   "tags": [
+    "phyto nature firming serum",
+    "dermalogica phyto nature firming serum",
+    "moisturizer and texture",
+    "rosebank skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #PhytoNatureFirmingSerum #MoisturizerDesk",
+   "thumb": {
+    "text": "Texture check",
+    "kicker": "ROSEBANK",
+    "layout": "photo",
+    "photo": "d1205-111369-02.jpg",
+    "centering": [
+     0.5,
+     0.4
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "40 mL · Flash-firms, lifts, revitalizes",
+     "say": "Rosebank moisturizer and texture desk: Dermalogica phyto nature firming serum, forty milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111369-02.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Flash-firms, lifts, revitalizes",
+     "say": "Our most advanced, dual-phase serum combines highly-active botanicals with biomimetic technology to reduce visible signs of skin aging and reawakens the nature of younger-looking skin."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Dispense 1-2 pumps into the palm",
+      "Blend the two serums",
+      "Can be used morning and/or evening"
+     ],
+     "say": "Dispense 1-2 pumps into the palm of your hand. Blend the two serums and smooth over cleansed face and neck. Can be used morning and/or evening. Follow with your moisturizer.",
+     "image": "d1205-111369-02.jpg"
+    },
+    {
+     "type": "bullets",
+     "image": "d1205-111369-06.jpg",
+     "kicker": "ON THE LABEL",
+     "headline": "First ingredients listed",
+     "items": [
+      "Isoamyl Laurate",
+      "Octyldodecanol",
+      "Isohexadecane",
+      "Diheptyl Succinate"
+     ],
+     "say": "The ingredient list starts with Isoamyl Laurate, Octyldodecanol, Isohexadecane, Diheptyl Succinate, Silica Silylate."
+    },
+    {
+     "type": "end",
+     "sub": "40 mL",
+     "say": "That's Dermalogica phyto nature firming serum. The link is in the description."
+    }
+   ],
+   "sku": "111369",
+   "variant": "40ml",
+   "slot_sast": "18:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "rosebank-ultracalming-mist-177ml-short",
+   "domain": "skincare.joburg",
+   "format": "short",
+   "product_name": "ultracalming mist",
+   "spoken_name": "ultracalming mist",
+   "product_url": "https://dermalogica.co.za/products/ultracalming-mist-177ml-110545?variant=46592473956666",
+   "packshot": "d1205-110545-00.jpg",
+   "title": "Dermalogica UltraCalming Mist: Moisturizer Desk 12-05 #shorts",
+   "lead": "Dermalogica ultracalming mist: soothes and relieves inflammation, from the Rosebank moisturizer and texture desk.",
+   "facts": [
+    "Soothes and relieves inflammation",
+    "Helps condition skin Can be used after waxing or exfoliation for soothing benefits",
+    "Quickly relieves inflammation and discomfort",
+    "How to use: After cleansing, spray over face, neck and chest with eyes closed. For added benefits, press into skin. May also be sprayed onto fingertips or dampened cotton pad and applied to the skin with light, upward strokes. Follow with UltraCalming Serum Concentrate."
+   ],
+   "tags": [
+    "ultracalming mist",
+    "dermalogica ultracalming mist",
+    "moisturizer and texture",
+    "rosebank skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #UltraCalmingMist #MoisturizerDesk #shorts",
+   "thumb": {
+    "text": "Ingredient check",
+    "kicker": "ROSEBANK",
+    "layout": "photo",
+    "photo": "d1205-110545-03.jpg",
+    "centering": [
+     0.5,
+     0.1
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "177 mL · Soothes and relieves inflammation",
+     "say": "Rosebank moisturizer and texture desk: Dermalogica ultracalming mist, 177 milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-110545-02.jpg",
+     "kicker": "BENEFITS",
+     "headline": "Helps condition skin Can be used after waxing",
+     "say": "It helps condition skin Can be used after waxing or exfoliation for soothing benefits, and quickly relieves inflammation and discomfort."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Spray over face",
+      "Press into skin",
+      "May also be sprayed onto fingertips"
+     ],
+     "say": "After cleansing, spray over face, neck and chest with eyes closed. For added benefits, press into skin.",
+     "image": "d1205-110545-02.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "177 mL",
+     "say": "That's Dermalogica ultracalming mist. The link is in the description."
+    }
+   ],
+   "sku": "110545",
+   "variant": "177ml",
+   "slot_sast": "20:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "midrand-invisible-physical-defense-spf30-50ml",
+   "domain": "dermatologist.joburg",
+   "format": "video",
+   "product_name": "invisible physical defense spf30",
+   "spoken_name": "invisible physical defense SPF thirty",
+   "product_url": "https://dermalogica.co.za/products/invisible-physical-defense-spf30-50ml-111412?variant=46589447110970",
+   "packshot": "d1205-111412-00.png",
+   "title": "Dermalogica Invisible Physical Defense SPF30 50 mL: Benefits, Directions and Who It Suits",
+   "lead": "Dermalogica invisible physical defense spf30: provides blue light protection, from the Midrand routine desk.",
+   "facts": [
+    "Provides blue light protection",
+    "Blends easily on all skin tones",
+    "Helps defend against UVA/UVB/blue light",
+    "Soothes all skin types - even sensitive",
+    "How to use: Apply liberally to face, preferably 30 minutes prior to sun exposure."
+   ],
+   "tags": [
+    "invisible physical defense spf30",
+    "dermalogica invisible physical defense spf30",
+    "routine",
+    "midrand skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #InvisiblePhysicalDefenseSPF30 #RoutineBuilder",
+   "thumb": {
+    "text": "Provides blue light protection",
+    "kicker": "MIDRAND",
+    "layout": "photo",
+    "photo": "d1205-111412-03.jpg",
+    "centering": [
+     0.5,
+     0.1
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "50 mL · Provides blue light protection",
+     "say": "Midrand routine desk: Dermalogica invisible physical defense SPF thirty, fifty milliliters."
+    },
+    {
+     "type": "note",
+     "image": "d1205-111412-03.jpg",
+     "kicker": "FIRST",
+     "headline": "Not dermatologists or doctors. General product information.",
+     "say": "First, dermatologist dot joburg isn't run by dermatologists or doctors. This is general product information from the store listing."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111412-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Provides blue light protection",
+     "say": "Bio-active Mushroom Complex helps soothe skin, and reduce UV-induced redness and dryness. Antioxidant Green Tea helps defend skin against free radical damage. Invisible, weightless defense that blends easily on skin, featuring only non-nano Zinc Oxide. Say goodbye to thick, white residue with this physical SPF formula that provides added blue light protection and helps soothe away the effects of environmental aggressors."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111412-02.jpg",
+     "kicker": "BENEFIT 1",
+     "headline": "Blends easily on all skin tones",
+     "say": "Blends easily on all skin tones."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111412-03.jpg",
+     "kicker": "BENEFIT 2",
+     "headline": "Helps defend against UVA/UVB/blue light",
+     "say": "Helps defend against UVA/UVB/blue light."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Apply liberally to face",
+     "items": [
+      "Apply liberally to face"
+     ],
+     "say": "Apply liberally to face, preferably 30 minutes prior to sun exposure.",
+     "image": "d1205-111412-03.jpg"
+    },
+    {
+     "type": "bullets",
+     "image": "d1205-111412-03.jpg",
+     "kicker": "ON THE LABEL",
+     "headline": "First ingredients listed",
+     "items": [
+      "Water",
+      "Zinc Oxide",
+      "Caprylic/Capric Triglyceride",
+      "Dimethicone"
+     ],
+     "say": "The ingredient list starts with Water, Zinc Oxide, Caprylic Capric Triglyceride, Dimethicone, Butyloctyl Salicylate."
+    },
+    {
+     "type": "end",
+     "sub": "50 mL",
+     "say": "That's Dermalogica invisible physical defense SPF thirty. The link is in the description."
+    }
+   ],
+   "sku": "111412",
+   "variant": "50ml",
+   "slot_sast": "10:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 0.91,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "midrand-stress-positive-eye-lift-25ml-short",
+   "domain": "dermatologist.joburg",
+   "format": "short",
+   "product_name": "stress positive eye lift",
+   "spoken_name": "stress positive eye lift",
+   "product_url": "https://dermalogica.co.za/products/stress-positive-eye-lift-25ml-111257?variant=46591395561786",
+   "packshot": "d1205-111257-00.png",
+   "title": "Where Dermalogica Stress Positive Eye Lift 25 mL Goes in a Routine (Routine Builder) #shorts",
+   "lead": "Dermalogica stress positive eye lift: firms, depuffs, and brightens, from the Midrand routine desk.",
+   "facts": [
+    "Firms, depuffs, and brightens",
+    "Firms skin to help generate a lifting effect",
+    "Visibly de-puffs the under-eye area",
+    "Brightens the appearance of dark under-eye circles",
+    "How to use: Apply generously around cleansed eye area using cooling massage applicator. Leave on for 3-5 minutes. Massage any excess product into skin, or tissue off. Use as needed for a quick boost, or daily to address signs of chronic eye fatigue."
+   ],
+   "tags": [
+    "stress positive eye lift",
+    "dermalogica stress positive eye lift",
+    "routine",
+    "midrand skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #StressPositiveEyeLift #RoutineBuilder #shorts",
+   "thumb": {
+    "text": "Where it fits",
+    "kicker": "MIDRAND",
+    "layout": "photo",
+    "photo": "d1205-111257-03.jpg",
+    "centering": [
+     0.5,
+     0.9
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "In a routine",
+     "say": "Midrand routine desk: Dermalogica stress positive eye lift, twenty-five milliliters. Today: where it goes in a routine."
+    },
+    {
+     "type": "steps",
+     "image": "d1205-111257-01.jpg",
+     "kicker": "IN YOUR ROUTINE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply generously around cleansed eye",
+      "Leave on for 3-5 minutes",
+      "Massage any excess product into skin"
+     ],
+     "say": "Apply generously around cleansed eye area using cooling massage applicator. Leave on for 3-5 minutes. Massage any excess product into skin, or tissue off. Use as needed for a quick boost, or daily to address signs of chronic eye fatigue."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111257-03.jpg",
+     "kicker": "WHY IT IS THERE",
+     "headline": "Brightens the appearance of dark under-eye circles",
+     "say": "Brightens the appearance of dark under-eye circles."
+    },
+    {
+     "type": "end",
+     "sub": "25 mL",
+     "say": "That's Dermalogica stress positive eye lift. The link is in the description."
+    }
+   ],
+   "sku": "111257",
+   "variant": "25ml",
+   "slot_sast": "12:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "routine",
+   "script_overlap_max": 0.92,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "midrand-stabilizing-repair-cream-50ml-short",
+   "domain": "dermatologist.joburg",
+   "format": "short",
+   "product_name": "stabilizing repair cream",
+   "spoken_name": "stabilizing repair cream",
+   "product_url": "https://dermalogica.co.za/products/stabilising-repair-cream?variant=47072806895930",
+   "packshot": "d1205-111476-00.jpg",
+   "title": "Soothes, Repairs and Strengthens Skin: Dermalogica Stabilizing Repair Cream 50 mL #shorts",
+   "lead": "Dermalogica stabilizing repair cream: soothes, repairs and strengthens skin, from the Midrand routine desk.",
+   "facts": [
+    "Soothes, repairs and strengthens skin"
+   ],
+   "tags": [
+    "stabilizing repair cream",
+    "dermalogica stabilizing repair cream",
+    "routine",
+    "midrand skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #StabilizingRepairCream #RoutineBuilder #shorts",
+   "thumb": {
+    "text": "Where it fits",
+    "kicker": "MIDRAND",
+    "layout": "right"
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "50 mL · Soothes, repairs and strengthens skin",
+     "say": "Midrand routine desk: Dermalogica stabilizing repair cream, fifty milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111476-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Soothes, repairs and strengthens skin",
+     "say": "Ideal for sensitive or reactive skin. Balmy-cream formula melts into skin to quickly alleviate redness and help prevent future irritation."
+    },
+    {
+     "type": "end",
+     "sub": "50 mL",
+     "say": "That's Dermalogica stabilizing repair cream. The link is in the description."
+    }
+   ],
+   "sku": "111476",
+   "variant": "50ml",
+   "slot_sast": "16:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "midrand-blackhead-clearing-fizz-mask-50ml",
+   "domain": "dermatologist.joburg",
+   "format": "video",
+   "product_name": "blackhead clearing fizz mask",
+   "spoken_name": "blackhead clearing fizz mask",
+   "product_url": "https://dermalogica.co.za/products/blackhead-clearing-fizz-mask-50ml-111293?variant=46583575609658",
+   "packshot": "d1205-111293-00.jpg",
+   "title": "Dermalogica Blackhead Clearing Fizz Mask 50 mL: How to Use It",
+   "lead": "Dermalogica blackhead clearing fizz mask: clears pores and blackheads, from the Midrand routine desk.",
+   "facts": [
+    "Clears pores and blackheads",
+    "Sulfur helps keep skin clear Kaolin Clay absorbs excess oil and purifies the skin",
+    "How to use: Apply to areas of congestion, and allow 3-5 minutes to fully activate. Rinse thoroughly and follow with your recommended Clear Start product."
+   ],
+   "tags": [
+    "blackhead clearing fizz mask",
+    "dermalogica blackhead clearing fizz mask",
+    "routine",
+    "midrand skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #BlackheadClearingFizzMask #RoutineBuilder",
+   "thumb": {
+    "text": "Clears pores and blackheads",
+    "kicker": "MIDRAND",
+    "layout": "photo",
+    "photo": "d1205-111293-06.jpg",
+    "centering": [
+     0.5,
+     0.4
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "50 mL · Clears pores and blackheads",
+     "say": "Midrand routine desk: Dermalogica blackhead clearing fizz mask, fifty milliliters."
+    },
+    {
+     "type": "note",
+     "image": "d1205-111293-05.jpg",
+     "kicker": "FIRST",
+     "headline": "Not dermatologists or doctors. General product information.",
+     "say": "First, dermatologist dot joburg isn't run by dermatologists or doctors. This is general product information from the store listing."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111293-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Clears pores and blackheads",
+     "say": "Clears pores and blackheads. This unique mask’s active fizzing formula effectively clears pores and helps target blackheads. Technology activates upon application, helping to open pores, decongest skin and facilitate blackhead clearing. Sulfur helps keep skin clear."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111293-03.jpg",
+     "kicker": "BENEFIT 1",
+     "headline": "Sulfur helps keep skin clear Kaolin Clay absorbs",
+     "say": "Sulfur helps keep skin clear Kaolin Clay absorbs excess oil and purifies the skin."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply to areas of congestion",
+      "Rinse thoroughly"
+     ],
+     "say": "Apply to areas of congestion, and allow 3-5 minutes to fully activate. Rinse thoroughly and follow with your recommended Clear Start product.",
+     "image": "d1205-111293-07.jpg"
+    },
+    {
+     "type": "bullets",
+     "image": "d1205-111293-05.jpg",
+     "kicker": "ON THE LABEL",
+     "headline": "First ingredients listed",
+     "items": [
+      "Water",
+      "Disiloxane",
+      "Sulfur",
+      "Cocamidopropyl Betaine"
+     ],
+     "say": "The ingredient list starts with Water, Disiloxane, Sulfur, Cocamidopropyl Betaine, Kaolin."
+    },
+    {
+     "type": "end",
+     "sub": "50 mL",
+     "say": "That's Dermalogica blackhead clearing fizz mask. The link is in the description."
+    }
+   ],
+   "sku": "111293",
+   "variant": "50ml",
+   "slot_sast": "18:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "midrand-golden-hour-hydrating-spf30-stick-short",
+   "domain": "dermatologist.joburg",
+   "format": "short",
+   "product_name": "golden hour hydrating spf30 stick",
+   "spoken_name": "golden hour hydrating SPF thirty stick",
+   "product_url": "https://dermalogica.co.za/products/golden-hour-hydrating-spf30-stick-20ml?variant=51971084190010",
+   "packshot": "d1205-111505INT-00.png",
+   "title": "Dermalogica Golden Hour Hydrating SPF30 Stick: Which Step Is It? #shorts",
+   "lead": "Dermalogica golden hour hydrating spf30 stick: protect, clarify, hydrate & glow, from the Midrand routine desk.",
+   "facts": [
+    "Protect, clarify, hydrate & glow",
+    "Helps keep pores clear with willow bark extract, a natural form of salicylic acid",
+    "Non-comedogenic formula won't clog pores",
+    "Portable for glow on the go",
+    "SPF30 broad spectrum UV protection",
+    "How to use: Apply liberally 15 minutes before sun exposure. Glide onto face and body (anywhere where you want to glow!) and gently rub in with hands. Reapply every two hours."
+   ],
+   "tags": [
+    "golden hour hydrating spf30 stick",
+    "dermalogica golden hour hydrating spf30 stick",
+    "routine",
+    "midrand skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #GoldenHourHydratingSPF30Stick #RoutineBuilder #shorts",
+   "thumb": {
+    "text": "Which step?",
+    "kicker": "MIDRAND",
+    "layout": "photo",
+    "photo": "d1205-111505INT-03.jpg",
+    "centering": [
+     0.5,
+     0.9
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "In a routine",
+     "say": "Midrand routine desk: Dermalogica golden hour hydrating SPF thirty stick. Today: where it goes in a routine."
+    },
+    {
+     "type": "steps",
+     "image": "d1205-111505INT-01.jpg",
+     "kicker": "IN YOUR ROUTINE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply liberally 15 minutes before sun",
+      "Glide onto face",
+      "Reapply every two hours"
+     ],
+     "say": "Apply liberally 15 minutes before sun exposure. Glide onto face and body (anywhere where you want to glow!) and gently rub in with hands. Reapply every two hours."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111505INT-03.jpg",
+     "kicker": "WHY IT IS THERE",
+     "headline": "Shimmering & hydrating golden glow for all skin",
+     "say": "Shimmering and hydrating golden glow for all skin tones."
+    },
+    {
+     "type": "end",
+     "sub": "Golden Hour Hydrating SPF30 Stick",
+     "say": "That's Dermalogica golden hour hydrating SPF thirty stick. The link is in the description."
+    }
+   ],
+   "sku": "111505INT",
+   "variant": "Default Title",
+   "slot_sast": "20:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "routine",
+   "script_overlap_max": 0.93,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "bedfordview-precleanse-30ml",
+   "domain": "dermatology.joburg",
+   "format": "video",
+   "product_name": "precleanse",
+   "spoken_name": "precleanse",
+   "product_url": "https://dermalogica.co.za/products/precleanse-precleanse?variant=45975457792314",
+   "packshot": "d1205-110663-00.jpg",
+   "title": "Dermalogica Precleanse 30 mL Explained: Melts Make-up and Impurities",
+   "lead": "Dermalogica precleanse: melts make-up and impurities, from the Bedfordview labels and ingredients desk.",
+   "facts": [
+    "Melts make-up and impurities",
+    "Removes oils without clogging pores. Conditioning essential fatty acids nourish skin. Enables your prescribed Dermalogica Cleanser to work more efficiently",
+    "How to use: Using dry hands, massage over dry face to dissolve surface oil and dirt. Concentrate on areas of congestion or stubborn debris. Wet hands and continue massaging to create a light, milky emulsion. Rinse with lukewarm water. Follow with recommended Dermalogica Cleanser for professional cle"
+   ],
+   "tags": [
+    "precleanse",
+    "dermalogica precleanse",
+    "labels and ingredients",
+    "bedfordview skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #Precleanse #LabelRead",
+   "thumb": {
+    "text": "Melts make-up and impurities",
+    "kicker": "BEDFORDVIEW",
+    "layout": "center"
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "30 mL · Melts make-up and impurities",
+     "say": "Bedfordview labels and ingredients desk: Dermalogica precleanse, thirty milliliters."
+    },
+    {
+     "type": "note",
+     "image": "d1205-110663-03.jpg",
+     "kicker": "FIRST",
+     "headline": "Not dermatologists or doctors. General product information.",
+     "say": "First, dermatology dot joburg isn't run by dermatologists or doctors. This is general product information from the store listing."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-110663-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Melts make-up and impurities",
+     "say": "Add water to transform this hydrophilic (water-loving) formula into a milky emulsion that easily rinses debris from the skin’s surface, allowing your prescribed Dermalogica Cleanser to penetrate even further for professional cleansing results. Deep-cleansing oil melts impurities and make-up from skin. Achieve ultra clean and healthy-looking skin with the Double Cleanse regimen that begins with PreCleanse. Thoroughly melt away layers of excess sebum (oil), sunscreen, waterproof make-up, environmental pollutants and residual products that build up on skin throughout the day with skin-fortifying Borage Seed, Kukui and Apricot oils."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-110663-02.jpg",
+     "kicker": "BENEFIT 1",
+     "headline": "Removes oils without clogging pores. Conditioning",
+     "say": "Removes oils without clogging pores. Conditioning essential fatty acids nourish skin. Enables your prescribed Dermalogica Cleanser to work more efficiently."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Using dry hands",
+      "Concentrate on areas of congestion",
+      "Rinse with lukewarm water"
+     ],
+     "say": "Using dry hands, massage over dry face to dissolve surface oil and dirt. Concentrate on areas of congestion or stubborn debris. Wet hands and continue massaging to create a light, milky emulsion. Rinse with lukewarm water. Follow with recommended Dermalogica Cleanser for professional cleansing results.",
+     "image": "d1205-110663-01.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "30 mL",
+     "say": "That's Dermalogica precleanse. The link is in the description."
+    }
+   ],
+   "sku": "110663",
+   "variant": "30ml",
+   "slot_sast": "10:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "bedfordview-ultracalming-cleanser-short",
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "product_name": "ultracalming cleanser",
+   "spoken_name": "ultracalming cleanser",
+   "product_url": "https://dermalogica.co.za/products/ultracalming-cleanser-ultracalming-cleanser?variant=52306636243258",
+   "packshot": "d1205-111523-00.jpg",
+   "title": "Dermalogica UltraCalming Cleanser in Under a Minute: Calms and Cools Sensitized Skin #shorts",
+   "lead": "Dermalogica ultracalming cleanser: calms and cools sensitized skin, from the Bedfordview labels and ingredients desk.",
+   "facts": [
+    "Calms and cools sensitized skin",
+    "Helps calm and cool redness and discomfort Easily rinses away or tissues off",
+    "How to use: Following the application of PreCleanse, apply to the face and throat, gently massaging with fingertips with light, upward strokes. Rinse thoroughly with warm water or remove with dry cotton pads. Follow with UltraCalming Mist and Barrier Repair."
+   ],
+   "tags": [
+    "ultracalming cleanser",
+    "dermalogica ultracalming cleanser",
+    "labels and ingredients",
+    "bedfordview skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #UltraCalmingCleanser #LabelRead #shorts",
+   "thumb": {
+    "text": "Helps calm",
+    "kicker": "BEDFORDVIEW",
+    "layout": "photo",
+    "photo": "d1205-111523-01.jpg",
+    "centering": [
+     0.5,
+     0.4
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "Calms and cools sensitized skin",
+     "say": "Bedfordview labels and ingredients desk: Dermalogica ultracalming cleanser."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111523-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Calms and cools sensitized skin",
+     "say": "This pH-balanced, non-foaming cleanser helps calm and cool reactive, sensitized or overprocessed skin."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111523-02.jpg",
+     "kicker": "BENEFITS",
+     "headline": "Helps calm",
+     "say": "It helps calm and cool redness and discomfort Easily rinses away or tissues off."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply to the face and throat",
+      "Rinse thoroughly with warm water",
+      "Follow with UltraCalming Mist"
+     ],
+     "say": "Following the application of PreCleanse, apply to the face and throat, gently massaging with fingertips with light, upward strokes. Rinse thoroughly with warm water or remove with dry cotton pads.",
+     "image": "d1205-111523-05.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "UltraCalming Cleanser",
+     "say": "That's Dermalogica ultracalming cleanser. The link is in the description."
+    }
+   ],
+   "sku": "111523",
+   "variant": "Refill 500ml",
+   "slot_sast": "12:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "bedfordview-phyto-nature-oxygen-cream-50ml-short",
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "product_name": "phyto nature oxygen cream",
+   "spoken_name": "phyto nature oxygen cream",
+   "product_url": "https://dermalogica.co.za/products/phyto-nature-oxygen-cream-111466int?variant=46591263342906",
+   "packshot": "d1205-111466INT-00.png",
+   "title": "Dermalogica Phyto Nature Oxygen Cream 50 mL, Explained Fast: Firms, Lifts, and Plumps #shorts",
+   "lead": "Dermalogica phyto nature oxygen cream: firms, lifts, and plumps, from the Bedfordview labels and ingredients desk.",
+   "facts": [
+    "Firms, lifts, and plumps",
+    "Firms and lifts to reduce the appearance of skin aging",
+    "Revitalizes with oxygen-optimizing phytoactives for brighter, more radiant skin",
+    "Plumps and hydrates for ultra-smooth skin",
+    "How to use: After cleansing and toning, apply over face and neck in light, upward strokes. Use twice daily, morning and night."
+   ],
+   "tags": [
+    "phyto nature oxygen cream",
+    "dermalogica phyto nature oxygen cream",
+    "labels and ingredients",
+    "bedfordview skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #PhytoNatureOxygenCream #LabelRead #shorts",
+   "thumb": {
+    "text": "Firms, lifts, and plumps",
+    "kicker": "BEDFORDVIEW",
+    "layout": "photo",
+    "photo": "d1205-111466INT-05.jpg",
+    "centering": [
+     0.5,
+     0.4
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "50 mL · Firms, lifts, and plumps",
+     "say": "Bedfordview labels and ingredients desk: Dermalogica phyto nature oxygen cream, fifty milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111466INT-02.jpg",
+     "kicker": "BENEFITS",
+     "headline": "Firms and lifts to reduce the appearance",
+     "say": "It firms and lifts to reduce the appearance of skin aging, and revitalizes with oxygen-optimizing phytoactives for brighter, more radiant skin."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply over face and neck in light",
+      "Use twice daily, morning and night"
+     ],
+     "say": "After cleansing and toning, apply over face and neck in light, upward strokes. Use twice daily, morning and night.",
+     "image": "d1205-111466INT-06.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "50 mL",
+     "say": "That's Dermalogica phyto nature oxygen cream. The link is in the description."
+    }
+   ],
+   "sku": "111466INT",
+   "variant": "50ml",
+   "slot_sast": "16:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "bedfordview-multivitamin-power-firm-15ml",
+   "domain": "dermatology.joburg",
+   "format": "video",
+   "product_name": "multivitamin power firm",
+   "spoken_name": "multivitamin power firm",
+   "product_url": "https://dermalogica.co.za/products/multivitamin-power-firm-15ml-106053?variant=46589513466170",
+   "packshot": "d1205-106053-00.jpg",
+   "title": "Dermalogica MultiVitamin Power Firm 15 mL: Firms and Improves Resilience, and How to Use It",
+   "lead": "Dermalogica multivitamin power firm: firms and improves resilience, from the Bedfordview labels and ingredients desk.",
+   "facts": [
+    "Firms and improves resilience",
+    "Protects against moisture loss to help minimize fine dryness lines",
+    "Shields against free radicals to help prevent environmental stress",
+    "Increases skin resilience and firmness",
+    "How to use: Smooth around eyes, concentrating on areas of visible aging."
+   ],
+   "tags": [
+    "multivitamin power firm",
+    "dermalogica multivitamin power firm",
+    "labels and ingredients",
+    "bedfordview skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #MultiVitaminPowerFirm #LabelRead",
+   "thumb": {
+    "text": "Every size",
+    "kicker": "BEDFORDVIEW",
+    "layout": "photo",
+    "photo": "d1205-106053-01.jpg",
+    "centering": [
+     0.5,
+     0.9
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "15 mL · Firms and improves resilience",
+     "say": "Bedfordview labels and ingredients desk: Dermalogica multivitamin power firm, fifteen milliliters."
+    },
+    {
+     "type": "note",
+     "image": "d1205-106053-01.jpg",
+     "kicker": "FIRST",
+     "headline": "Not dermatologists or doctors. General product information.",
+     "say": "First, dermatology dot joburg isn't run by dermatologists or doctors. This is general product information from the store listing."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-106053-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Firms and improves resilience",
+     "say": "Unique botanical extracts help firm, smooth skin texture, and minimize the appearance of fine lines. Makes a great make-up prep prior to concealer application. Powerful firming complex helps combat lines around the delicate eye area. Antioxidant vitamins C and E help improve resilience and scavenge free radicals, while acting as a protective barrier against further assault."
+    },
+    {
+     "type": "note",
+     "image": "d1205-106053-01.jpg",
+     "kicker": "BENEFIT 1",
+     "headline": "Protects against moisture loss to help minimize fine",
+     "say": "Protects against moisture loss to help minimize fine dryness lines."
+    },
+    {
+     "type": "note",
+     "image": "d1205-106053-01.jpg",
+     "kicker": "BENEFIT 2",
+     "headline": "Shields against free radicals to help prevent",
+     "say": "Shields against free radicals to help prevent environmental stress."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Smooth around eyes",
+     "items": [
+      "Smooth around eyes"
+     ],
+     "say": "Smooth around eyes, concentrating on areas of visible aging.",
+     "image": "d1205-106053-01.jpg"
+    },
+    {
+     "type": "bullets",
+     "image": "d1205-106053-01.jpg",
+     "kicker": "ON THE LABEL",
+     "headline": "First ingredients listed",
+     "items": [
+      "Dimethicone",
+      "Bis-Diglyceryl Polyacyladipate-2",
+      "Dimethicone Crosspolymer",
+      "Cetyl Ethylhexanoate"
+     ],
+     "say": "The ingredient list starts with Dimethicone, Bis-Diglyceryl Polyacyladipate-2, Dimethicone Crosspolymer, Cetyl Ethylhexanoate, Tocopheryl Acetate."
+    },
+    {
+     "type": "end",
+     "sub": "15 mL",
+     "say": "That's Dermalogica multivitamin power firm. The link is in the description."
+    }
+   ],
+   "sku": "106053",
+   "variant": "15ml",
+   "slot_sast": "18:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "bedfordview-clearing-skin-wash-500ml-short",
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "product_name": "clearing skin wash",
+   "spoken_name": "clearing skin wash",
+   "product_url": "https://dermalogica.co.za/products/clearing-skin-wash-clearing-skin-wash?variant=45975459332410",
+   "packshot": "d1205-W101717-00.png",
+   "title": "Dermalogica Clearing Skin Wash 500 mL in Your Routine #shorts",
+   "lead": "Dermalogica clearing skin wash: clearing oil and prevents breakouts, from the Bedfordview labels and ingredients desk.",
+   "facts": [
+    "Clearing oil and prevents breakouts",
+    "Clears away excess oil without stripping skin",
+    "Helps prevent future breakouts Soothing botanicals help calm irritation",
+    "How to use: Work a pea-sized amount into a lather in wet hands. Apply to dampened face and neck, massaging in circular motions while concentrating on areas of congestion and oiliness. Avoid eye area. Rinse thoroughly with warm water."
+   ],
+   "tags": [
+    "clearing skin wash",
+    "dermalogica clearing skin wash",
+    "labels and ingredients",
+    "bedfordview skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #ClearingSkinWash #LabelRead #shorts",
+   "thumb": {
+    "text": "In your routine",
+    "kicker": "BEDFORDVIEW",
+    "layout": "photo",
+    "photo": "d1205-W101717-04.jpg",
+    "centering": [
+     0.5,
+     0.1
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "In a routine",
+     "say": "Bedfordview labels and ingredients desk: Dermalogica clearing skin wash, 500 milliliters. Today: where it goes in a routine."
+    },
+    {
+     "type": "steps",
+     "image": "d1205-W101717-01.jpg",
+     "kicker": "IN YOUR ROUTINE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Work a pea-sized amount into a lather",
+      "Apply to dampened face and neck",
+      "Avoid eye area"
+     ],
+     "say": "Work a pea-sized amount into a lather in wet hands. Apply to dampened face and neck, massaging in circular motions while concentrating on areas of congestion and oiliness. Avoid eye area. Rinse thoroughly with warm water."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-W101717-03.jpg",
+     "kicker": "WHY IT IS THERE",
+     "headline": "Helps prevent future breakouts Soothing botanicals",
+     "say": "Helps prevent future breakouts Soothing botanicals help calm irritation."
+    },
+    {
+     "type": "end",
+     "sub": "500 mL",
+     "say": "That's Dermalogica clearing skin wash. The link is in the description."
+    }
+   ],
+   "sku": "W101717",
+   "variant": "500ml",
+   "slot_sast": "20:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "routine",
+   "script_overlap_max": 0.93,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "umhlanga-age-bright-clearing-serum-30ml",
+   "domain": "dermatology.durban",
+   "format": "video",
+   "product_name": "Age Bright Clearing Serum",
+   "spoken_name": "Age Bright Clearing Serum",
+   "product_url": "https://dermalogica.co.za/products/age-bright-clearing-serum-30ml-111342?variant=46583455940922",
+   "packshot": "d1205-111342-00.png",
+   "title": "Dermalogica Age Bright Clearing Serum 30 mL: How to Use It",
+   "lead": "Dermalogica Age Bright Clearing Serum: clears and prevents breakouts, from the uMhlanga hydration and layering desk.",
+   "facts": [
+    "Clears and prevents breakouts",
+    "Phytoactives from Resurrection Plant hydrate and smooth skin Niacinamide works together with White Shiitake Mushroom to promote brighter, more even skin tone",
+    "AGE Bright Complex works with the skin’s natural microbiome for clearer, brighter skin",
+    "How to use: Apply a thin layer and allow to dry. Use all over the face and under your recommended Dermalogica moisturizer twice a day, as needed."
+   ],
+   "tags": [
+    "Age Bright Clearing Serum",
+    "dermalogica Age Bright Clearing Serum",
+    "hydration and layering",
+    "umhlanga skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #AgeBrightClearingSerum #LayeringGuide",
+   "thumb": {
+    "text": "Clears and prevents breakouts",
+    "kicker": "UMHLANGA",
+    "layout": "photo",
+    "photo": "d1205-111342-05.jpg",
+    "centering": [
+     0.5,
+     0.1
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "30 mL · Clears and prevents breakouts",
+     "say": "uMhlanga hydration and layering desk: Dermalogica Age Bright Clearing Serum, thirty milliliters."
+    },
+    {
+     "type": "note",
+     "image": "d1205-111342-03.jpg",
+     "kicker": "FIRST",
+     "headline": "Not dermatologists or doctors. General product information.",
+     "say": "First, dermatology dot durban isn't run by dermatologists or doctors. This is general product information from the store listing."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111342-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Clears and prevents breakouts",
+     "say": "AGE Bright Complex works with the skin’s natural microbiome for clearer, brighter skin. This active two-in-one serum clears and helps prevent breakouts while reducing visible skin aging. Salicylic Acid reduces breakouts to clear skin. This highly-concentrated serum exfoliates to help prevent breakouts and accelerates cell turnover to reduce signs of skin aging."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111342-02.jpg",
+     "kicker": "BENEFIT 1",
+     "headline": "Phytoactives from Resurrection Plant hydrate",
+     "say": "Phytoactives from Resurrection Plant hydrate and smooth skin Niacinamide works together with White Shiitake Mushroom to promote brighter, more even skin tone."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111342-03.jpg",
+     "kicker": "BENEFIT 2",
+     "headline": "AGE Bright Complex works with the skin’s natural",
+     "say": "AGE Bright Complex works with the skin’s natural microbiome for clearer, brighter skin."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply a thin layer and allow to dry",
+      "Use all over the face"
+     ],
+     "say": "Apply a thin layer and allow to dry. Use all over the face and under your recommended Dermalogica moisturizer twice a day, as needed.",
+     "image": "d1205-111342-06.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "30 mL",
+     "say": "That's Dermalogica Age Bright Clearing Serum. The link is in the description."
+    }
+   ],
+   "sku": "111342",
+   "variant": "30ml",
+   "slot_sast": "10:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "umhlanga-breakout-biotic-moisturiser-short",
+   "domain": "dermatology.durban",
+   "format": "short",
+   "product_name": "breakout biotic moisturiser",
+   "spoken_name": "breakout biotic moisturiser",
+   "product_url": "https://dermalogica.co.za/products/breakout-biotic-moisturiser-50ml?variant=51688998568250",
+   "packshot": "d1205-111506INT-00.jpg",
+   "title": "What Dermalogica Breakout Biotic Moisturiser Does: Treats + Prevents Breakouts #shorts",
+   "lead": "Dermalogica breakout biotic moisturiser: treats + prevents breakouts, from the uMhlanga hydration and layering desk.",
+   "facts": [
+    "Treats + prevents breakouts",
+    "Treats + prevents breakouts daily. Hydrates + supports skin's microbiome. Helps aging skin look healthier, now and in the future",
+    "How to use: After cleansing and toning, apply over face and neck in light, upward strokes. Follow with SPF in the morning."
+   ],
+   "tags": [
+    "breakout biotic moisturiser",
+    "dermalogica breakout biotic moisturiser",
+    "hydration and layering",
+    "umhlanga skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #BreakoutBioticmoisturizer #LayeringGuide #shorts",
+   "thumb": {
+    "text": "Treats + prevents breakouts",
+    "kicker": "UMHLANGA",
+    "layout": "photo",
+    "photo": "d1205-111506INT-01.jpg",
+    "centering": [
+     0.5,
+     0.9
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "Treats + prevents breakouts",
+     "say": "uMhlanga hydration and layering desk: Dermalogica breakout biotic moisturiser."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111506INT-03.jpg",
+     "kicker": "BENEFITS",
+     "headline": "Treats + prevents breakouts daily. Hydrates +",
+     "say": "It treats plus prevents breakouts daily. Hydrates plus supports skin's microbiome. Helps aging skin look healthier, now and in the future."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply over face and neck in light",
+      "Follow with SPF in the morning"
+     ],
+     "say": "After cleansing and toning, apply over face and neck in light, upward strokes. Follow with SPF in the morning.",
+     "image": "d1205-111506INT-01.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "Breakout Biotic Moisturiser",
+     "say": "That's Dermalogica breakout biotic moisturiser. The link is in the description."
+    }
+   ],
+   "sku": "111506INT",
+   "variant": "Default Title",
+   "slot_sast": "12:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "umhlanga-expert-protect-renew-set-2-full-size-1-travel-short",
+   "domain": "dermatology.durban",
+   "format": "short",
+   "product_name": "expert protect + renew set (2 full-size + 1 travel)",
+   "spoken_name": "expert protect plus renew set",
+   "product_url": "https://dermalogica.co.za/products/expert-protect-renew?variant=67649842807098",
+   "packshot": "d1205-301347INT-00.jpg",
+   "title": "Dermalogica Expert Protect + Renew Set (2 Full-Size + 1 Travel): Layering Guide 12-05 #shorts",
+   "lead": "Dermalogica expert protect + renew set (2 full-size + 1 travel): smooth + radiant skin trio, from the uMhlanga hydration and layering desk.",
+   "facts": [
+    "Smooth + radiant skin trio",
+    "What's inside: Dynamic Skin Recovery SPF50 (50ml); Dynamic Skin Retinol Serum (30ml); Antioxidant Hydramist (30ml)",
+    "Helps control the triggers that lead to skin aging",
+    "Blends smoothly into skin for a perfected finish",
+    "Helps reverse the appearance of wrinkles",
+    "Retexturizes for smoother skin",
+    "How to use: Dynamic Skin Recovery SPF50: After cleansing and toning, apply a generous amount to face and neck, preferably 30 minutes prior to sun exposure. Dynamic Skin Retinol Serum: Once your face is clean and dry, apply a small amount evenly over your entire face, avoiding the eyes. Use nightly, "
+   ],
+   "tags": [
+    "expert protect + renew set (2 full-size + 1 travel)",
+    "dermalogica expert protect + renew set (2 full-size + 1 travel)",
+    "hydration and layering",
+    "umhlanga skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #ExpertProtectRenewSet2FullSize1Travel #LayeringGuide #shorts",
+   "thumb": {
+    "text": "How to layer it",
+    "kicker": "UMHLANGA",
+    "layout": "left"
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "Smooth + radiant skin trio",
+     "say": "uMhlanga hydration and layering desk: Dermalogica expert protect plus renew set."
+    },
+    {
+     "type": "bullets",
+     "kicker": "WHAT'S INSIDE",
+     "headline": "3 products in one kit",
+     "items": [
+      "Dynamic Skin Recovery SPF50 (50 mL)",
+      "Dynamic Skin Retinol Serum (30 mL)",
+      "Antioxidant Hydramist (30 mL)"
+     ],
+     "say": "Inside the kit: Dynamic Skin Recovery SPF fifty, fifty milliliters; Dynamic Skin Retinol Serum, thirty milliliters; Antioxidant Hydramist, thirty milliliters.",
+     "image": "d1205-301347INT-00.jpg"
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply a generous amount to face and neck",
+      "Apply a small amount evenly",
+      "Use nightly, before bed"
+     ],
+     "say": "Dynamic Skin Recovery SPF fifty: After cleansing and toning, apply a generous amount to face and neck, preferably 30 minutes prior to sun exposure.",
+     "image": "d1205-301347INT-00.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "Expert Protect + Renew Set (2 Full-Size + 1 Travel)",
+     "say": "That's Dermalogica expert protect plus renew set. The link is in the description."
+    }
+   ],
+   "sku": "301347INT",
+   "variant": "Default Title",
+   "slot_sast": "16:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "umhlanga-active-moist-50ml",
+   "domain": "dermatology.durban",
+   "format": "video",
+   "product_name": "active moist",
+   "spoken_name": "active moist",
+   "product_url": "https://dermalogica.co.za/products/active-moist-active-moist?variant=45975454515514",
+   "packshot": "d1205-111064-00.png",
+   "title": "Layering Guide: Dermalogica Active Moist 50 mL, Step by Step",
+   "lead": "Dermalogica active moist: provides oil-free hydration, from the uMhlanga hydration and layering desk.",
+   "facts": [
+    "Provides oil-free hydration",
+    "Provides effective, oil-free hydration without a greasy feel",
+    "Smooths and helps improve skin texture Sheer formula goes on quickly",
+    "How to use: Apply over damp face and throat with light, upward strokes. Best when used following Multi-Active Toner. Can be applied over or mixed with prescribed Dermalogica Concentrated Booster for additional results."
+   ],
+   "tags": [
+    "active moist",
+    "dermalogica active moist",
+    "hydration and layering",
+    "umhlanga skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #ActiveMoist #LayeringGuide",
+   "thumb": {
+    "text": "How to layer it",
+    "kicker": "UMHLANGA",
+    "layout": "photo",
+    "photo": "d1205-111064-05.jpg",
+    "centering": [
+     0.5,
+     0.4
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "50 mL · Provides oil-free hydration",
+     "say": "uMhlanga hydration and layering desk: Dermalogica active moist, fifty milliliters."
+    },
+    {
+     "type": "note",
+     "image": "d1205-111064-03.jpg",
+     "kicker": "FIRST",
+     "headline": "Not dermatologists or doctors. General product information.",
+     "say": "First, dermatology dot durban isn't run by dermatologists or doctors. This is general product information from the store listing."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111064-01.jpg",
+     "kicker": "WHAT IT IS",
+     "headline": "Provides oil-free hydration",
+     "say": "Sheer, easy-to-apply formula contains Prebiotic Moisture Complex and a unique combination of plant extracts that help improve surface texture and combat surface dehydration. Natural botanical extracts of Lemon, Cucumber and Burdock help to refine the skin."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111064-02.jpg",
+     "kicker": "BENEFIT 1",
+     "headline": "Provides effective",
+     "say": "Provides effective, oil-free hydration without a greasy feel."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-111064-03.jpg",
+     "kicker": "BENEFIT 2",
+     "headline": "Smooths and helps improve skin texture Sheer formula",
+     "say": "Smooths and helps improve skin texture Sheer formula goes on quickly."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply over damp face",
+      "Best when used following",
+      "Can be applied over or mixed"
+     ],
+     "say": "Apply over damp face and throat with light, upward strokes. Best when used following Multi-Active Toner. Can be applied over or mixed with prescribed Dermalogica Concentrated Booster for additional results.",
+     "image": "d1205-111064-08.jpg"
+    },
+    {
+     "type": "bullets",
+     "image": "d1205-111064-01.jpg",
+     "kicker": "ON THE LABEL",
+     "headline": "First ingredients listed",
+     "items": [
+      "Water",
+      "Caprylic/Capric Triglyceride",
+      "Pentylene Glycol",
+      "Butylene Glycol"
+     ],
+     "say": "The ingredient list starts with Water, Caprylic Capric Triglyceride, Pentylene Glycol, Butylene Glycol, Dimethicone."
+    },
+    {
+     "type": "end",
+     "sub": "50 mL",
+     "say": "That's Dermalogica active moist. The link is in the description."
+    }
+   ],
+   "sku": "111064",
+   "variant": "50ml",
+   "slot_sast": "18:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  },
+  {
+   "slug": "umhlanga-multivitamin-power-recovery-masque-75ml-short",
+   "domain": "dermatology.durban",
+   "format": "short",
+   "product_name": "multivitamin power recovery masque",
+   "spoken_name": "multivitamin power recovery masque",
+   "product_url": "https://dermalogica.co.za/products/multivitamin-power-recovery-masque-multivitamin-power-recovery-masque?variant=45975450779962",
+   "packshot": "d1205-110716-00.jpg",
+   "title": "Repairs and Rescues Aging Skin: Dermalogica MultiVitamin Power Recovery Masque 75 mL #shorts",
+   "lead": "Dermalogica multivitamin power recovery masque: repairs and rescues aging skin, from the uMhlanga hydration and layering desk.",
+   "facts": [
+    "Repairs and rescues aging skin",
+    "A great restorative masque for skin exposed to stress",
+    "Repairs daily damage triggered by free radicals",
+    "How to use: Apply generously to cleansed face and throat, avoiding the eye area. After 10 to 15 minutes, gently yet thoroughly rinse with warm water. Apply once per week or whenever the skin requires a soothing remedy. Follow with Dynamic Skin Recovery SPF50 or prescribed Dermalogica moisturizer."
+   ],
+   "tags": [
+    "multivitamin power recovery masque",
+    "dermalogica multivitamin power recovery masque",
+    "hydration and layering",
+    "umhlanga skincare",
+    "dermalogica south africa"
+   ],
+   "hashtags": "#Dermalogica #MultiVitaminPowerRecoveryMasque #LayeringGuide #shorts",
+   "thumb": {
+    "text": "How to layer it",
+    "kicker": "UMHLANGA",
+    "layout": "photo",
+    "photo": "d1205-110716-02.jpg",
+    "centering": [
+     0.5,
+     0.9
+    ]
+   },
+   "free_photos": [],
+   "scenes": [
+    {
+     "type": "cover",
+     "sub": "75 mL · Repairs and rescues aging skin",
+     "say": "uMhlanga hydration and layering desk: Dermalogica multivitamin power recovery masque, 75 milliliters."
+    },
+    {
+     "type": "figure",
+     "image": "d1205-110716-02.jpg",
+     "kicker": "BENEFITS",
+     "headline": "A great restorative masque for skin exposed",
+     "say": "It a great restorative masque for skin exposed to stress, and repairs daily damage triggered by free radicals."
+    },
+    {
+     "type": "steps",
+     "kicker": "HOW TO USE",
+     "headline": "Directions from the listing",
+     "items": [
+      "Apply generously to cleansed face",
+      "Gently yet thoroughly rinse with warm",
+      "Apply once per week or whenever the skin"
+     ],
+     "say": "Apply generously to cleansed face and throat, avoiding the eye area. After 10 to 15 minutes, gently yet thoroughly rinse with warm water.",
+     "image": "d1205-110716-01.jpg"
+    },
+    {
+     "type": "end",
+     "sub": "75 mL",
+     "say": "That's Dermalogica multivitamin power recovery masque. The link is in the description."
+    }
+   ],
+   "sku": "110716",
+   "variant": "75ml",
+   "slot_sast": "20:00",
+   "tier": "d",
+   "tier_why": "least recently used product (catalog thin; new script and visuals)",
+   "angle": "standard",
+   "script_overlap_max": 1.0,
+   "script_overlap_channel_7d": 0
+  }
+ ]
+}
