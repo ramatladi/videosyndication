@@ -135,13 +135,14 @@
       "channel": "@DermatologyCapeTown",
       "time": "18:00",
       "format": "regular",
-      "status": "staged_awaiting_youtube_receipt",
-      "youtube_id": null,
+      "status": "youtube_scheduled",
+      "youtube_id": "mWsD3PEoPvQ",
       "sku": "111473INT",
       "title": "Dermalogica PoreScreen SPF40 30 mL: How to Use It",
       "manifest_slug": "capetown-porescreen-spf40-30ml",
       "media_sha256": "4d2a0fa6de5e8d0bd024e4e4a751fa7f621530d36b0f0a3e93d4a2467b26bd3d",
-      "asset_checksums_verified": true
+      "asset_checksums_verified": true,
+      "publish_at": "2026-12-08T12:34:36Z"
     },
     {
       "channel": "@DermatologyCapeTown",
@@ -466,5 +467,5 @@
     "youtube_ids_recorded": 0,
     "producer_refreshed": "2026-12-07T21:48+02:00"
   },
-  "youtube_ids_recorded": 25
+  "youtube_ids_recorded": 26
 }
