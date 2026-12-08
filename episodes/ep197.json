@@ -1,0 +1,511 @@
+{
+  "engine": "cast",
+  "format": "short",
+  "id": 197,
+  "slug": "i-said-brad",
+  "title": "I Said Brad",
+  "trend": "TikTok POV videos (barista leaning over the counter toward the camera; trendrole.com TikTok trends updated Dec 7 2026, 'POV videos' format Rising +64% in a week, 133.3M views, most watched in the US) + holiday coffee-run season — two years ago Owen panicked and told the barista his name was Brad; now she asks about Brad's boat and pilot job daily and invites Brad to her holiday party where her mom wants to meet a pilot; his friend Dee walks in ('Who is Brad?'); twist: he confesses and she says she always knew — his card says Owen — she kept asking because the boat grows daily (it has a hot tub now), and her own name tag Rosa came from a drawer: she is Linda; button: he goes to the party as Brad, then Dee is asked her name and panics: 'Brad.' — the cup only has room for one name.",
+  "target_seconds": 175,
+  "length_reason": "YouTube Short",
+  "scene": "kitchen",
+  "desk": true,
+  "music": "lofi",
+  "intro": [
+    "pov: the barista asked my name",
+    "two years ago",
+    "and i panicked"
+  ],
+  "youtube_title": "The barista asked my name and I panicked. I said Brad. That was two years ago ☕",
+  "description": "Owen told the barista his name was Brad. Two years later Brad has a boat, a pilot job and an invite to her holiday party. The coffee cup has seen everything.\n\n#cartoon #animation #funny #coffee #shorts",
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "comedy",
+    "cartoons",
+    "coffee",
+    "barista",
+    "awkward",
+    "coffee shop",
+    "friends"
+  ],
+  "tiktok_caption": "the barista asked my name and i panicked. i said brad. that was two years ago ☕ #cartoon #animation #funny #coffee",
+  "cast": [
+    {
+      "id": "owen",
+      "name": "Owen",
+      "kind": "human",
+      "color": "#ffdbac",
+      "scale": 1.02,
+      "hair": {
+        "style": "curly",
+        "color": "#6d4c41"
+      },
+      "top": {
+        "color": "#00cec9",
+        "pattern": "hoodie",
+        "pattern_color": "#0984e3"
+      },
+      "bottom": "#2d3436",
+      "shoes": "#fdcb6e",
+      "accessories": [
+        "beanie:#d63031"
+      ],
+      "eye": "big",
+      "brows": "worried",
+      "blush": true,
+      "label_color": "#81ecec",
+      "voice": {
+        "id": "am_michael",
+        "pitch": 0,
+        "tempo": 1.03
+      }
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa",
+      "kind": "human",
+      "color": "#c68642",
+      "scale": 1.0,
+      "hair": {
+        "style": "bun",
+        "color": "#1b1b1b"
+      },
+      "top": {
+        "color": "#00b894",
+        "pattern": "apron",
+        "pattern_color": "#ffeaa7"
+      },
+      "bottom": "#2d3436",
+      "shoes": "#ffffff",
+      "accessories": [
+        "glasses:#e84393",
+        "bow:#e84393"
+      ],
+      "eye": "happy",
+      "brows": "raised",
+      "mouth": "smile",
+      "label_color": "#55efc4",
+      "voice": {
+        "id": "af_heart",
+        "pitch": 0,
+        "tempo": 1.04
+      }
+    },
+    {
+      "id": "dee",
+      "name": "Dee",
+      "kind": "human",
+      "color": "#8d5524",
+      "scale": 0.97,
+      "hair": {
+        "style": "long",
+        "color": "#4a2c1a"
+      },
+      "top": {
+        "color": "#fdcb6e",
+        "pattern": "stripes",
+        "pattern_color": "#e17055"
+      },
+      "bottom": "#6c5ce7",
+      "shoes": "#2d3436",
+      "accessories": [
+        "sunglasses:#2d3436",
+        "scarf:#6c5ce7"
+      ],
+      "eye": "round",
+      "brows": "raised",
+      "label_color": "#ffeaa7",
+      "voice": {
+        "id": "af_river",
+        "pitch": 0,
+        "tempo": 1.04
+      }
+    },
+    {
+      "id": "cup",
+      "name": "The Coffee Cup",
+      "kind": "mascot",
+      "shape": "cup",
+      "color": "#ffffff",
+      "sleeve": "#a1887f",
+      "lid": "#3e2723",
+      "scale": 0.88,
+      "accessories": [
+        "mustache:#3e2723",
+        "glasses:#2d3436"
+      ],
+      "eye": "sleepy",
+      "brows": "neutral",
+      "mouth": "flat",
+      "label_color": "#d7ccc8",
+      "voice": {
+        "id": "bm_fable",
+        "pitch": 0,
+        "tempo": 0.98
+      }
+    }
+  ],
+  "lines": [
+    {
+      "spk": "owen",
+      "text": "Two years ago the barista asked my name and I panicked.",
+      "shot": "owen",
+      "gesture": "facepalm"
+    },
+    {
+      "spk": "owen",
+      "text": "I said Brad. My name is Owen. I have never been a Brad.",
+      "shot": "owen",
+      "pre": 0.2
+    },
+    {
+      "spk": "rosa",
+      "text": "Brad! Good morning! The usual?",
+      "shot": "rosa",
+      "gesture": "wave",
+      "jump": true
+    },
+    {
+      "spk": "owen",
+      "text": "Yes. Thank you. It is me. Brad.",
+      "shot": "owen",
+      "gesture": "talk",
+      "after": "sting"
+    },
+    {
+      "spk": "cup",
+      "text": "She wrote Brad on me. In a heart. She does not do hearts for Owens.",
+      "shot": "cup"
+    },
+    {
+      "spk": "rosa",
+      "text": "How is the boat, Brad?",
+      "shot": "rosa",
+      "gesture": "think"
+    },
+    {
+      "spk": "owen",
+      "text": "The boat. Yes. The boat is good. Very wet.",
+      "shot": "owen",
+      "gesture": "shrug"
+    },
+    {
+      "spk": "cup",
+      "text": "He does not have a boat. He has a bike with a flat tire.",
+      "shot": "cup",
+      "after": "rimshot"
+    },
+    {
+      "spk": "rosa",
+      "text": "And you are still a pilot?",
+      "shot": "rosa"
+    },
+    {
+      "spk": "owen",
+      "text": "Still flying. Up and down. Mostly up.",
+      "shot": "owen",
+      "gesture": "arms_up"
+    },
+    {
+      "spk": "cup",
+      "text": "He works at the mattress store. He is a pilot of naps.",
+      "shot": "cup"
+    },
+    {
+      "spk": "owen",
+      "text": "Every day I add one detail and every day I go deeper.",
+      "shot": "owen",
+      "gesture": "facepalm"
+    },
+    {
+      "spk": "dee",
+      "text": "Owen? What are you doing here?",
+      "shot": "dee",
+      "gesture": "wave",
+      "pre": 0.4
+    },
+    {
+      "spk": "owen",
+      "text": "Dee. No. Not here. Not in the coffee place.",
+      "shot": "TWO"
+    },
+    {
+      "spk": "rosa",
+      "text": "Oh, you know Brad?",
+      "shot": "rosa",
+      "pre": 0.3
+    },
+    {
+      "spk": "dee",
+      "text": "Who is Brad?",
+      "shot": "dee",
+      "pre": 0.6,
+      "after": "record_scratch"
+    },
+    {
+      "spk": "owen",
+      "text": "I am Brad. Here. Only here. Outside I am Owen.",
+      "shot": "owen",
+      "gesture": "cross"
+    },
+    {
+      "spk": "dee",
+      "text": "You have a secret coffee identity?",
+      "shot": "dee",
+      "gesture": "hips"
+    },
+    {
+      "spk": "cup",
+      "text": "For two years. I have watched it all. I am the only witness.",
+      "shot": "cup"
+    },
+    {
+      "spk": "rosa",
+      "text": "Brad, are you coming to my holiday party on Saturday?",
+      "shot": "rosa",
+      "gesture": "point"
+    },
+    {
+      "spk": "owen",
+      "text": "Party. Saturday. Yes. Brad loves a party.",
+      "shot": "owen"
+    },
+    {
+      "spk": "rosa",
+      "text": "Great. Everybody will want to hear about the boat.",
+      "shot": "rosa",
+      "jump": true
+    },
+    {
+      "spk": "dee",
+      "text": "You have to bring the boat, Brad.",
+      "shot": "dee",
+      "gesture": "point"
+    },
+    {
+      "spk": "owen",
+      "text": "Dee, stop helping.",
+      "shot": "TWO",
+      "gesture": "facepalm"
+    },
+    {
+      "spk": "rosa",
+      "text": "My mom will be there. She has been dying to meet a pilot.",
+      "shot": "rosa"
+    },
+    {
+      "spk": "cup",
+      "text": "The lie now has a mother. It is a family lie.",
+      "shot": "cup",
+      "after": "boing"
+    },
+    {
+      "spk": "owen",
+      "text": "Okay. I cannot do this anymore. I have to tell her.",
+      "shot": "owen",
+      "gesture": "think"
+    },
+    {
+      "spk": "dee",
+      "text": "Do it. Rip it off like a bandage.",
+      "shot": "dee",
+      "gesture": "arms_up"
+    },
+    {
+      "spk": "owen",
+      "text": "Rosa. I need to tell you something.",
+      "shot": "owen",
+      "pre": 0.3
+    },
+    {
+      "spk": "rosa",
+      "text": "Okay.",
+      "shot": "rosa",
+      "pre": 0.4
+    },
+    {
+      "spk": "owen",
+      "text": "My name is not Brad.",
+      "shot": "owen",
+      "pre": 0.3
+    },
+    {
+      "spk": "owen",
+      "text": "It is Owen. I do not have a boat. I am not a pilot.",
+      "shot": "owen",
+      "gesture": "shrug"
+    },
+    {
+      "spk": "owen",
+      "text": "I sell mattresses and I panicked two years ago.",
+      "shot": "owen"
+    },
+    {
+      "spk": "cup",
+      "text": "Brave. Very brave. I am sweating, and I am a hot drink.",
+      "shot": "cup"
+    },
+    {
+      "spk": "rosa",
+      "text": "I know.",
+      "shot": "rosa",
+      "pre": 0.8
+    },
+    {
+      "spk": "owen",
+      "text": "You know?",
+      "shot": "owen",
+      "jump": true
+    },
+    {
+      "spk": "rosa",
+      "text": "Your card says Owen. It has said Owen every day for two years.",
+      "shot": "rosa",
+      "gesture": "shrug",
+      "after": "sting"
+    },
+    {
+      "spk": "dee",
+      "text": "She knew the whole time!",
+      "shot": "dee",
+      "gesture": "arms_up",
+      "jump": true
+    },
+    {
+      "spk": "owen",
+      "text": "Then why do you keep asking about the boat?",
+      "shot": "TWO",
+      "gesture": "think"
+    },
+    {
+      "spk": "rosa",
+      "text": "Because every day the boat gets bigger. Yesterday it had a hot tub.",
+      "shot": "rosa"
+    },
+    {
+      "spk": "rosa",
+      "text": "It is the best part of my morning.",
+      "shot": "rosa",
+      "gesture": "wave"
+    },
+    {
+      "spk": "cup",
+      "text": "Owen gave the boat a hot tub. I was there. I will not forget.",
+      "shot": "cup"
+    },
+    {
+      "spk": "owen",
+      "text": "So I can just be Owen now?",
+      "shot": "owen"
+    },
+    {
+      "spk": "rosa",
+      "text": "You can. But I have to tell you something too.",
+      "shot": "rosa",
+      "pre": 0.3
+    },
+    {
+      "spk": "rosa",
+      "text": "My name is not Rosa.",
+      "shot": "rosa",
+      "pre": 0.4
+    },
+    {
+      "spk": "owen",
+      "text": "What?",
+      "shot": "owen",
+      "pre": 0.3
+    },
+    {
+      "spk": "rosa",
+      "text": "On my first day I found this name tag in the drawer. Rosa quit in March.",
+      "shot": "rosa",
+      "gesture": "point"
+    },
+    {
+      "spk": "rosa",
+      "text": "My name is Linda. Everyone here calls me Rosa. I panicked too.",
+      "shot": "rosa",
+      "gesture": "facepalm"
+    },
+    {
+      "spk": "dee",
+      "text": "This whole coffee place is fake names.",
+      "shot": "dee",
+      "gesture": "arms_up"
+    },
+    {
+      "spk": "cup",
+      "text": "I have been holding coffee for two strangers.",
+      "shot": "cup"
+    },
+    {
+      "spk": "owen",
+      "text": "Nice to meet you, Linda.",
+      "shot": "TWO",
+      "gesture": "wave"
+    },
+    {
+      "spk": "rosa",
+      "text": "Nice to meet you, Owen. Are you still coming Saturday?",
+      "shot": "rosa"
+    },
+    {
+      "spk": "owen",
+      "text": "Do I come as Owen or as Brad?",
+      "shot": "owen",
+      "gesture": "think"
+    },
+    {
+      "spk": "rosa",
+      "text": "My mom wants the pilot.",
+      "shot": "rosa",
+      "pre": 0.3
+    },
+    {
+      "spk": "owen",
+      "text": "Brad it is.",
+      "shot": "owen",
+      "gesture": "hips",
+      "after": "applause"
+    },
+    {
+      "spk": "rosa",
+      "text": "Okay, next. Hi! What is your name?",
+      "shot": "rosa",
+      "gesture": "wave"
+    },
+    {
+      "spk": "dee",
+      "text": "Me? My name?",
+      "shot": "dee",
+      "pre": 0.4
+    },
+    {
+      "spk": "dee",
+      "text": "Brad.",
+      "shot": "dee",
+      "pre": 0.7
+    },
+    {
+      "spk": "owen",
+      "text": "Dee.",
+      "shot": "owen",
+      "pre": 0.4
+    },
+    {
+      "spk": "dee",
+      "text": "I panicked! It is contagious!",
+      "shot": "dee",
+      "gesture": "arms_up",
+      "jump": true
+    },
+    {
+      "spk": "cup",
+      "text": "Two Brads. I only have room on me for one name.",
+      "shot": "cup",
+      "pre": 0.3
+    }
+  ]
+}
