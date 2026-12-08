@@ -9,81 +9,455 @@
  "scene": "kitchen",
  "desk": false,
  "music": "lofi",
- "intro": ["he texted me after three weeks.", "universe, give me a sign.", "should i text him back?"],
+ "intro": [
+  "he finally texted me.",
+  "universe, give me a sign.",
+  "should i text him back?"
+ ],
  "youtube_title": "He texted after three weeks. I asked the universe for a sign. The toaster answered 🍞",
  "description": "Marcus finally texted Carmen back after three weeks, and she will not reply until the universe sends her a sign. The kitchen has a lot of opinions. Her roommate Dez is acting very calm about all of it.\n\n#cartoon #animation #funny #comedy #roommates",
- "tags": ["cartoon", "animation", "funny", "comedy", "cartoons", "roommates", "texting", "dating", "kitchen", "best friends"],
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "roommates",
+  "texting",
+  "dating",
+  "kitchen",
+  "best friends"
+ ],
  "tiktok_caption": "universe, give me a sign. should i text him back? 🍞 #cartoon #funny #roommates #comedy",
  "cast": [
-  {"id": "carmen", "name": "Carmen", "kind": "human", "color": "#d1a074", "hair": {"style": "ponytail", "color": "#2b1a12"},
-   "top": {"color": "#e88aa6", "pattern": "hoodie"}, "bottom": "#34495e", "shoes": "#ffffff", "accessories": ["bow:#c0392b"],
-   "eye": "big", "brows": "worried", "voice": {"id": "af_bella", "pitch": 0, "tempo": 1.03}},
-  {"id": "dez", "name": "Dez", "kind": "human", "color": "#8d5524", "hair": {"style": "afro", "color": "#1a1210"},
-   "top": {"color": "#2e8b57", "pattern": "stripes", "pattern_color": "#f5e6c8"}, "bottom": "#5d4037", "shoes": "#222222",
-   "accessories": ["glasses"], "eye": "sleepy", "mouth": "smile", "voice": {"id": "am_eric", "pitch": -1, "tempo": 0.97}},
-  {"id": "toast", "name": "The Toaster", "kind": "mascot", "shape": "toast", "color": "#e6b871", "crust": "#a0632b",
-   "accessories": ["tophat:#2c3e50"], "brows": "raised", "voice": {"id": "bm_george", "pitch": -1, "tempo": 0.95}}
+  {
+   "id": "carmen",
+   "name": "Carmen",
+   "kind": "human",
+   "color": "#d1a074",
+   "hair": {
+    "style": "ponytail",
+    "color": "#2b1a12"
+   },
+   "top": {
+    "color": "#e88aa6",
+    "pattern": "hoodie"
+   },
+   "bottom": "#34495e",
+   "shoes": "#ffffff",
+   "accessories": [
+    "bow:#c0392b"
+   ],
+   "eye": "big",
+   "brows": "worried",
+   "voice": {
+    "id": "af_bella",
+    "pitch": 0,
+    "tempo": 1.03
+   }
+  },
+  {
+   "id": "dez",
+   "name": "Dez",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "afro",
+    "color": "#1a1210"
+   },
+   "top": {
+    "color": "#2e8b57",
+    "pattern": "stripes",
+    "pattern_color": "#f5e6c8"
+   },
+   "bottom": "#5d4037",
+   "shoes": "#222222",
+   "accessories": [
+    "glasses"
+   ],
+   "eye": "sleepy",
+   "mouth": "smile",
+   "voice": {
+    "id": "am_eric",
+    "pitch": -1,
+    "tempo": 0.97
+   }
+  },
+  {
+   "id": "toast",
+   "name": "The Toaster",
+   "kind": "mascot",
+   "shape": "toast",
+   "color": "#e6b871",
+   "crust": "#a0632b",
+   "accessories": [
+    "tophat:#2c3e50"
+   ],
+   "brows": "raised",
+   "voice": {
+    "id": "bm_george",
+    "pitch": -1,
+    "tempo": 0.95
+   }
+  }
  ],
  "lines": [
-  {"spk": "carmen", "text": "Marcus texted me. After three weeks. He said hey stranger.", "shot": "CU", "gesture": "arms_up"},
-  {"spk": "dez", "text": "Okay. Text him back or do not. It is Tuesday.", "shot": "TWO", "gesture": "shrug"},
-  {"spk": "carmen", "text": "No. I am not deciding this. The universe is deciding this.", "shot": "CU", "gesture": "point"},
-  {"spk": "carmen", "text": "Universe. Give me a sign. Should I text him back?", "shot": "W", "gesture": "arms_up", "post": 0.9},
-  {"spk": "toast", "text": "Good evening.", "shot": "toast", "after": "ding"},
-  {"spk": "carmen", "text": "The toaster. The toaster is talking.", "shot": "TWO", "gesture": "facepalm"},
-  {"spk": "toast", "text": "I am not a toaster tonight, madam. I am a messenger.", "shot": "CU", "gesture": "wave"},
-  {"spk": "dez", "text": "Huh. Weird. Anyway, I am making a sandwich.", "shot": "dez", "gesture": "shrug"},
-  {"spk": "carmen", "text": "Dez, why are you not more surprised by this?", "shot": "TWO", "gesture": "point"},
-  {"spk": "dez", "text": "I have lived with you for two years. Nothing surprises me.", "shot": "CU", "gesture": "cross"},
-  {"spk": "carmen", "text": "Okay. Messenger. Is it a yes? Do I text him back?", "shot": "CU", "gesture": "think"},
-  {"spk": "toast", "text": "The universe says, look at the fridge.", "shot": "CU", "gesture": "point"},
-  {"spk": "carmen", "text": "The fridge has a magnet that says, go for it.", "shot": "CU", "gesture": "arms_up", "jump": true},
-  {"spk": "dez", "text": "That magnet has been there since we moved in.", "shot": "dez", "gesture": "shrug"},
-  {"spk": "carmen", "text": "And tonight it is speaking to me.", "shot": "CU", "gesture": "hips", "after": "sting"},
-  {"spk": "carmen", "text": "Okay. I am typing. Hey stranger back.", "shot": "CU", "gesture": "talk"},
-  {"spk": "carmen", "text": "Wait. No. One sign is a coincidence. I need two.", "shot": "CU", "gesture": "think"},
-  {"spk": "toast", "text": "Madam, the universe is very busy in December.", "shot": "TWO", "gesture": "shrug"},
-  {"spk": "carmen", "text": "Universe. If I should text him, make the lights flicker.", "shot": "W", "gesture": "arms_up", "post": 1.0},
-  {"spk": "dez", "text": "Oops. I leaned on the switch.", "shot": "dez", "gesture": "shrug", "after": "boing"},
-  {"spk": "carmen", "text": "The lights flickered! Dez, you saw that!", "shot": "TWO", "gesture": "point", "jump": true},
-  {"spk": "dez", "text": "I saw my elbow do it.", "shot": "CU", "gesture": "cross"},
-  {"spk": "toast", "text": "The universe works through many elbows.", "shot": "toast", "gesture": "talk"},
-  {"spk": "carmen", "text": "That is beautiful. That is going on a pillow.", "shot": "CU", "gesture": "hips"},
-  {"spk": "carmen", "text": "Okay. Two signs. I am sending it. Hey stranger.", "shot": "CU", "gesture": "talk"},
-  {"spk": "carmen", "text": "Wait. Is hey stranger too eager? Should I add a period?", "shot": "CU", "gesture": "think", "pre": 0.6},
-  {"spk": "dez", "text": "Carmen, it is two words.", "shot": "TWO", "gesture": "facepalm"},
-  {"spk": "carmen", "text": "Universe. Period or no period. Show me.", "shot": "W", "gesture": "arms_up", "post": 0.9},
-  {"spk": "toast", "text": "The universe has popped one slice of bread. One slice. One dot. A period.", "shot": "toast", "gesture": "point", "after": "boing"},
-  {"spk": "carmen", "text": "A period feels so final. Like I am breaking up with him.", "shot": "CU", "gesture": "facepalm"},
-  {"spk": "dez", "text": "You are not dating him. He said hey stranger.", "shot": "dez", "gesture": "shrug"},
-  {"spk": "carmen", "text": "Exclamation point, then. Universe, one more sign!", "shot": "CU", "gesture": "arms_up"},
-  {"spk": "toast", "text": "Madam, I only have two slots.", "shot": "TWO", "gesture": "shrug", "after": "rimshot"},
-  {"spk": "carmen", "text": "Fine. I am sending it. With no punctuation. Like a wild animal.", "shot": "CU", "gesture": "point", "jump": true},
-  {"spk": "carmen", "text": "Okay, it is typed. My thumb is on the button.", "shot": "CU", "gesture": "think"},
-  {"spk": "dez", "text": "Press it. Please. I am begging you. Press it.", "shot": "dez", "gesture": "arms_up"},
-  {"spk": "carmen", "text": "Why do you care so much?", "shot": "TWO", "gesture": "point", "pre": 0.5},
-  {"spk": "dez", "text": "I do not. I am very calm. Look at my sandwich.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "carmen", "text": "That is just two pieces of bread, Dez.", "shot": "CU", "gesture": "hips"},
-  {"spk": "toast", "text": "That bread came out of me. I know what that bread knows.", "shot": "toast", "gesture": "talk"},
-  {"spk": "carmen", "text": "Toaster. What does the bread know?", "shot": "TWO", "gesture": "think"},
-  {"spk": "toast", "text": "The bread knows that Dez has been typing under the table all night.", "shot": "CU", "gesture": "point", "after": "record_scratch"},
-  {"spk": "carmen", "text": "Dez. Who are you texting?", "shot": "W", "gesture": "cross", "pre": 0.8},
-  {"spk": "dez", "text": "Nobody. My cousin. A cousin. Marcus.", "shot": "dez", "gesture": "facepalm"},
-  {"spk": "carmen", "text": "Marcus is your cousin?", "shot": "CU", "gesture": "arms_up", "jump": true},
-  {"spk": "dez", "text": "He has asked me about you every day for three weeks.", "shot": "CU", "gesture": "shrug"},
-  {"spk": "dez", "text": "He finally said hey stranger. It took him nine drafts.", "shot": "CU", "gesture": "talk"},
-  {"spk": "carmen", "text": "So the magnet, the lights, the elbow?", "shot": "TWO", "gesture": "think"},
-  {"spk": "dez", "text": "I bought the magnet today. I put it there at five.", "shot": "dez", "gesture": "shrug"},
-  {"spk": "carmen", "text": "And the talking toaster?", "shot": "CU", "gesture": "point"},
-  {"spk": "dez", "text": "No. That one is real. I have no idea what that is.", "shot": "W", "gesture": "arms_up", "after": "sting"},
-  {"spk": "toast", "text": "Good evening.", "shot": "toast", "gesture": "wave"},
-  {"spk": "carmen", "text": "So he likes me? He asked about me every day?", "shot": "CU", "gesture": "hips", "jump": true},
-  {"spk": "dez", "text": "Every day. Please answer him. I want my evenings back.", "shot": "dez", "gesture": "facepalm"},
-  {"spk": "carmen", "text": "Okay. Sent. Hey stranger. No period.", "shot": "CU", "gesture": "talk", "after": "whoosh"},
-  {"spk": "dez", "text": "Finally. Thank you, universe.", "shot": "TWO", "gesture": "arms_up"},
-  {"spk": "carmen", "text": "Oh, he is typing. Typing. Stopped. Typing again.", "shot": "CU", "gesture": "think", "pre": 0.5},
-  {"spk": "dez", "text": "He is going to write nine more drafts.", "shot": "dez", "gesture": "facepalm"},
-  {"spk": "carmen", "text": "Universe. Give me a sign. Is he going to ask me out?", "shot": "W", "gesture": "arms_up", "post": 1.0},
-  {"spk": "toast", "text": "Madam, please. I am a toaster. Ask the microwave.", "shot": "toast", "gesture": "shrug", "after": "rimshot"}
+  {
+   "spk": "carmen",
+   "text": "Marcus texted me. After three weeks. He said hey stranger.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "dez",
+   "text": "Okay. Text him back or do not. It is Tuesday.",
+   "shot": "TWO",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "carmen",
+   "text": "No. I am not deciding this. The universe is deciding this.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "carmen",
+   "text": "Universe. Give me a sign. Should I text him back?",
+   "shot": "W",
+   "gesture": "arms_up",
+   "post": 0.9
+  },
+  {
+   "spk": "toast",
+   "text": "Good evening.",
+   "shot": "toast",
+   "after": "ding"
+  },
+  {
+   "spk": "carmen",
+   "text": "The toaster. The toaster is talking.",
+   "shot": "TWO",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "toast",
+   "text": "I am not a toaster tonight, madam. I am a messenger.",
+   "shot": "CU",
+   "gesture": "wave"
+  },
+  {
+   "spk": "dez",
+   "text": "Huh. Weird. Anyway, I am making a sandwich.",
+   "shot": "dez",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "carmen",
+   "text": "Dez, why are you not more surprised by this?",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "dez",
+   "text": "I have lived with you for two years. Nothing surprises me.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "carmen",
+   "text": "Okay. Messenger. Is it a yes? Do I text him back?",
+   "shot": "CU",
+   "gesture": "think"
+  },
+  {
+   "spk": "toast",
+   "text": "The universe says, look at the fridge.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "carmen",
+   "text": "The fridge has a magnet that says, go for it.",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "dez",
+   "text": "That magnet has been there since we moved in.",
+   "shot": "dez",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "carmen",
+   "text": "And tonight it is speaking to me.",
+   "shot": "CU",
+   "gesture": "hips",
+   "after": "sting"
+  },
+  {
+   "spk": "carmen",
+   "text": "Okay. Typing. Wait. I need a second sign.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "toast",
+   "text": "Madam, the universe is very busy in December.",
+   "shot": "TWO",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "carmen",
+   "text": "Universe. If I should text him, make the lights flicker.",
+   "shot": "W",
+   "gesture": "arms_up",
+   "post": 1.0
+  },
+  {
+   "spk": "dez",
+   "text": "Oops. I leaned on the switch.",
+   "shot": "dez",
+   "gesture": "shrug",
+   "after": "boing"
+  },
+  {
+   "spk": "carmen",
+   "text": "The lights flickered! Dez, you saw that!",
+   "shot": "TWO",
+   "gesture": "point",
+   "jump": true
+  },
+  {
+   "spk": "dez",
+   "text": "I saw my elbow do it.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "toast",
+   "text": "The universe works through many elbows.",
+   "shot": "toast",
+   "gesture": "talk"
+  },
+  {
+   "spk": "carmen",
+   "text": "Okay. Two signs. I am sending it. Hey stranger.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "carmen",
+   "text": "Wait. Is hey stranger too eager? Should I add a period?",
+   "shot": "CU",
+   "gesture": "think",
+   "pre": 0.6
+  },
+  {
+   "spk": "dez",
+   "text": "Carmen, it is two words.",
+   "shot": "TWO",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "carmen",
+   "text": "Universe. Period or no period. Show me.",
+   "shot": "W",
+   "gesture": "arms_up",
+   "post": 0.9
+  },
+  {
+   "spk": "toast",
+   "text": "One slice of bread. One dot. A period.",
+   "shot": "toast",
+   "gesture": "point",
+   "after": "boing"
+  },
+  {
+   "spk": "carmen",
+   "text": "A period feels so final. Like I am breaking up with him.",
+   "shot": "CU",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "dez",
+   "text": "You are not dating him. He said hey stranger.",
+   "shot": "dez",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "carmen",
+   "text": "Exclamation point, then. Universe, one more sign!",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "toast",
+   "text": "Madam, I only have two slots.",
+   "shot": "TWO",
+   "gesture": "shrug",
+   "after": "rimshot"
+  },
+  {
+   "spk": "carmen",
+   "text": "Fine. I am sending it. With no punctuation. Like a wild animal.",
+   "shot": "CU",
+   "gesture": "point",
+   "jump": true
+  },
+  {
+   "spk": "dez",
+   "text": "Press it. Please. I am begging you. Press it.",
+   "shot": "dez",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "carmen",
+   "text": "Why do you care so much?",
+   "shot": "TWO",
+   "gesture": "point",
+   "pre": 0.5
+  },
+  {
+   "spk": "dez",
+   "text": "I do not. I am very calm. Look at my sandwich.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "carmen",
+   "text": "That is just two pieces of bread, Dez.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "toast",
+   "text": "That bread came out of me. I know what that bread knows.",
+   "shot": "toast",
+   "gesture": "talk"
+  },
+  {
+   "spk": "carmen",
+   "text": "Toaster. What does the bread know?",
+   "shot": "TWO",
+   "gesture": "think"
+  },
+  {
+   "spk": "toast",
+   "text": "The bread knows that Dez has been typing under the table all night.",
+   "shot": "CU",
+   "gesture": "point",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "carmen",
+   "text": "Dez. Who are you texting?",
+   "shot": "W",
+   "gesture": "cross",
+   "pre": 0.8
+  },
+  {
+   "spk": "dez",
+   "text": "Nobody. My cousin. A cousin. Marcus.",
+   "shot": "dez",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "carmen",
+   "text": "Marcus is your cousin?",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "dez",
+   "text": "He has asked me about you every day for three weeks.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "dez",
+   "text": "He finally said hey stranger. It took him nine drafts.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "carmen",
+   "text": "So the magnet, the lights, the elbow?",
+   "shot": "TWO",
+   "gesture": "think"
+  },
+  {
+   "spk": "dez",
+   "text": "I bought the magnet today. I put it there at five.",
+   "shot": "dez",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "carmen",
+   "text": "And the talking toaster?",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "dez",
+   "text": "No. That one is real. I have no idea what that is.",
+   "shot": "W",
+   "gesture": "arms_up",
+   "after": "sting"
+  },
+  {
+   "spk": "toast",
+   "text": "Good evening.",
+   "shot": "toast",
+   "gesture": "wave"
+  },
+  {
+   "spk": "carmen",
+   "text": "So he likes me? He asked about me every day?",
+   "shot": "CU",
+   "gesture": "hips",
+   "jump": true
+  },
+  {
+   "spk": "dez",
+   "text": "Every day. Please answer him. I want my evenings back.",
+   "shot": "dez",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "carmen",
+   "text": "Okay. Sent. Hey stranger. No period.",
+   "shot": "CU",
+   "gesture": "talk",
+   "after": "whoosh"
+  },
+  {
+   "spk": "dez",
+   "text": "Finally. Thank you, universe.",
+   "shot": "TWO",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "carmen",
+   "text": "Oh, he is typing. Typing. Stopped. Typing again.",
+   "shot": "CU",
+   "gesture": "think",
+   "pre": 0.5
+  },
+  {
+   "spk": "carmen",
+   "text": "Universe. Give me a sign. Is he going to ask me out?",
+   "shot": "W",
+   "gesture": "arms_up",
+   "post": 1.0
+  },
+  {
+   "spk": "toast",
+   "text": "Madam, please. I am a toaster. Ask the microwave.",
+   "shot": "toast",
+   "gesture": "shrug",
+   "after": "rimshot"
+  }
  ]
 }
