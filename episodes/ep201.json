@@ -1,0 +1,514 @@
+{
+ "engine": "cast",
+ "format": "short",
+ "id": 201,
+ "slug": "out-of-reach",
+ "title": "Out Of Reach",
+ "trend": "TikTok couple comedy, remote out of reach (on a sofa one partner holds the TV remote up out of the other's reach; trendrole.com TikTok trends Dec 7 2026, 'Couple comedy' +42% in a week, 122.6M views, most watched in the US) + cozy winter TV nights — June says Friday is her night to pick the show and Wes holds the remote over his head (she is five foot one); escalations: couch vs coffee table, popcorn and foot-rub negotiations (the good blanket is for guests, last guest the plumber), the broom, Wes on the couch arm like a flamingo, calling his mother (voicemail, she is at bingo); twist: daughter Pia — it is Wednesday, the batteries are in her game controller since Sunday, the TV is off and they have been watching their own reflection, and the fridge chart says June every night; button: they sit and watch the black screen together, best show in years — the remote asks to be put down, it is afraid of heights: 'No.'",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "scene": "living_room",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "him:",
+  "holding the remote",
+  "where i can't reach"
+ ],
+ "youtube_title": "My husband held the remote over his head. I'm five foot one. This means war 📺",
+ "description": "It is June's night to pick the show, and Wes is holding the remote way up where she cannot reach it. Popcorn negotiations fail. Then their daughter walks in.\n\n#cartoon #animation #funny #couples #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "couples",
+  "marriage",
+  "tv night",
+  "husband and wife",
+  "family"
+ ],
+ "tiktok_caption": "my husband held the remote over his head. i'm five foot one. this means war 📺 #cartoon #animation #funny #couples",
+ "cast": [
+  {
+   "id": "june",
+   "name": "June",
+   "kind": "human",
+   "color": "#c68642",
+   "scale": 0.88,
+   "hair": {
+    "style": "bun",
+    "color": "#2d1b12"
+   },
+   "top": {
+    "color": "#e17055",
+    "pattern": "plain",
+    "pattern_color": "#fab1a0"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#ffeaa7",
+   "accessories": [
+    "glasses:#6c5ce7",
+    "scarf:#fdcb6e"
+   ],
+   "eye": "round",
+   "brows": "angry",
+   "blush": true,
+   "label_color": "#fab1a0",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 0,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "wes",
+   "name": "Wes",
+   "kind": "human",
+   "color": "#ffdbac",
+   "scale": 1.15,
+   "hair": {
+    "style": "short",
+    "color": "#6d4c41"
+   },
+   "top": {
+    "color": "#2d3436",
+    "pattern": "hoodie",
+    "pattern_color": "#636e72"
+   },
+   "bottom": "#b2bec3",
+   "shoes": "#0984e3",
+   "accessories": [
+    "beard:#6d4c41"
+   ],
+   "eye": "happy",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#dfe6e9",
+   "voice": {
+    "id": "am_adam",
+    "pitch": 0,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "remote",
+   "name": "The Remote",
+   "kind": "mascot",
+   "shape": "phone",
+   "case": "#2d3436",
+   "color": "#636e72",
+   "scale": 0.86,
+   "accessories": [
+    "mustache:#dfe6e9",
+    "tie:#d63031"
+   ],
+   "eye": "sleepy",
+   "brows": "worried",
+   "mouth": "flat",
+   "label_color": "#b2bec3",
+   "voice": {
+    "id": "bm_daniel",
+    "pitch": 0,
+    "tempo": 0.98
+   }
+  },
+  {
+   "id": "pia",
+   "name": "Pia",
+   "kind": "human",
+   "color": "#e0ac69",
+   "scale": 0.92,
+   "hair": {
+    "style": "ponytail",
+    "color": "#2d1b12"
+   },
+   "top": {
+    "color": "#00b894",
+    "pattern": "hoodie",
+    "pattern_color": "#55efc4"
+   },
+   "bottom": "#6c5ce7",
+   "shoes": "#ffffff",
+   "accessories": [
+    "headphones:#e84393"
+   ],
+   "eye": "sleepy",
+   "brows": "neutral",
+   "mouth": "flat",
+   "label_color": "#55efc4",
+   "voice": {
+    "id": "af_nova",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "june",
+   "text": "Wes. It is Friday. Friday is my night to pick the show. Give me the remote.",
+   "shot": "june",
+   "gesture": "point"
+  },
+  {
+   "spk": "wes",
+   "text": "No.",
+   "shot": "wes",
+   "pre": 0.4
+  },
+  {
+   "spk": "wes",
+   "text": "I am holding it up here now. Where it lives.",
+   "shot": "wes",
+   "gesture": "arms_up",
+   "after": "whoosh"
+  },
+  {
+   "spk": "june",
+   "text": "Wesley, I am five foot one. That is not fair and you know it.",
+   "shot": "june",
+   "gesture": "hips"
+  },
+  {
+   "spk": "remote",
+   "text": "I am the remote. I have been in the air for four minutes. I can see dust on the fan.",
+   "shot": "remote"
+  },
+  {
+   "spk": "june",
+   "text": "Look at the chart on the fridge. Friday. June. In my handwriting.",
+   "shot": "june"
+  },
+  {
+   "spk": "wes",
+   "text": "Your handwriting. Exactly. Anybody could write that. A raccoon could write that.",
+   "shot": "wes"
+  },
+  {
+   "spk": "june",
+   "text": "A raccoon did not buy the fridge magnets, Wes.",
+   "shot": "june",
+   "gesture": "cross"
+  },
+  {
+   "spk": "june",
+   "text": "Okay. Here I come.",
+   "shot": "june",
+   "jump": true
+  },
+  {
+   "spk": "wes",
+   "text": "You are jumping. That is adorable. You are not even close.",
+   "shot": "TWO"
+  },
+  {
+   "spk": "june",
+   "text": "I am standing on the couch now. Look at me. I am tall.",
+   "shot": "june",
+   "jump": true
+  },
+  {
+   "spk": "wes",
+   "text": "And now I am standing on the coffee table. I am taller.",
+   "shot": "wes",
+   "jump": true,
+   "after": "boing"
+  },
+  {
+   "spk": "remote",
+   "text": "My batteries are in my throat.",
+   "shot": "remote"
+  },
+  {
+   "spk": "june",
+   "text": "Fine. Let us negotiate like adults.",
+   "shot": "june",
+   "pre": 0.5,
+   "gesture": "think"
+  },
+  {
+   "spk": "wes",
+   "text": "I am listening. From up here.",
+   "shot": "wes"
+  },
+  {
+   "spk": "june",
+   "text": "I will make the popcorn with the extra butter.",
+   "shot": "june"
+  },
+  {
+   "spk": "wes",
+   "text": "Tempting. But I want the good blanket.",
+   "shot": "wes"
+  },
+  {
+   "spk": "june",
+   "text": "Nobody gets the good blanket. The good blanket is for guests.",
+   "shot": "june"
+  },
+  {
+   "spk": "wes",
+   "text": "We have not had a guest since the plumber.",
+   "shot": "wes",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "remote",
+   "text": "The plumber picked a cooking show. He was a lovely man.",
+   "shot": "remote"
+  },
+  {
+   "spk": "june",
+   "text": "Popcorn and a foot rub. Final offer.",
+   "shot": "june"
+  },
+  {
+   "spk": "wes",
+   "text": "Two foot rubs, and I pick the snacks for a month.",
+   "shot": "wes"
+  },
+  {
+   "spk": "june",
+   "text": "Two foot rubs is a crime, Wes.",
+   "shot": "june",
+   "gesture": "facepalm",
+   "after": "rimshot"
+  },
+  {
+   "spk": "june",
+   "text": "Okay. You want to play dirty? I am getting the broom.",
+   "shot": "june",
+   "jump": true
+  },
+  {
+   "spk": "wes",
+   "text": "Get the broom. I fear nothing.",
+   "shot": "wes",
+   "gesture": "hips"
+  },
+  {
+   "spk": "remote",
+   "text": "He fears spiders, mayonnaise and the dentist.",
+   "shot": "remote"
+  },
+  {
+   "spk": "june",
+   "text": "Broom. Hand me that remote, Wesley.",
+   "shot": "june",
+   "gesture": "point"
+  },
+  {
+   "spk": "wes",
+   "text": "I am now on the arm of the couch. One foot. Like a flamingo.",
+   "shot": "wes",
+   "jump": true
+  },
+  {
+   "spk": "june",
+   "text": "That arm is from a yard sale. It is going to break.",
+   "shot": "june"
+  },
+  {
+   "spk": "wes",
+   "text": "Then I go down with the ship.",
+   "shot": "wes",
+   "pre": 0.3
+  },
+  {
+   "spk": "remote",
+   "text": "I did not sign up for a ship.",
+   "shot": "remote"
+  },
+  {
+   "spk": "june",
+   "text": "Fine. I am calling your mother.",
+   "shot": "june",
+   "after": "ding"
+  },
+  {
+   "spk": "wes",
+   "text": "You would not.",
+   "shot": "wes",
+   "pre": 0.6
+  },
+  {
+   "spk": "june",
+   "text": "Speaker phone. It is ringing.",
+   "shot": "june",
+   "gesture": "point"
+  },
+  {
+   "spk": "wes",
+   "text": "Hang up! She will take your side! She always takes your side!",
+   "shot": "wes"
+  },
+  {
+   "spk": "june",
+   "text": "Because I am right, Wes.",
+   "shot": "june",
+   "gesture": "cross"
+  },
+  {
+   "spk": "wes",
+   "text": "No answer. Ha. She is at bingo. Bingo saves me again.",
+   "shot": "wes",
+   "jump": true
+  },
+  {
+   "spk": "remote",
+   "text": "Bingo has saved him four times this year.",
+   "shot": "remote"
+  },
+  {
+   "spk": "june",
+   "text": "Okay. Okay. You win. Pick the show. I do not even care.",
+   "shot": "june",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "wes",
+   "text": "Really?",
+   "shot": "wes",
+   "pre": 0.5
+  },
+  {
+   "spk": "june",
+   "text": "No!",
+   "shot": "june",
+   "jump": true,
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "wes",
+   "text": "I knew it! She grabbed my sock! She is pulling my sock!",
+   "shot": "wes",
+   "jump": true
+  },
+  {
+   "spk": "pia",
+   "text": "What are you two doing?",
+   "shot": "W",
+   "pre": 0.9
+  },
+  {
+   "spk": "june",
+   "text": "Pia. Tell your father Friday is mine.",
+   "shot": "june",
+   "gesture": "point"
+  },
+  {
+   "spk": "pia",
+   "text": "It is Wednesday.",
+   "shot": "pia",
+   "pre": 0.5,
+   "after": "record_scratch"
+  },
+  {
+   "spk": "wes",
+   "text": "It is Wednesday?",
+   "shot": "wes",
+   "pre": 0.4
+  },
+  {
+   "spk": "pia",
+   "text": "And the batteries are in my game controller. I took them on Sunday.",
+   "shot": "pia"
+  },
+  {
+   "spk": "remote",
+   "text": "I am empty. I have been empty for days. Nobody asked.",
+   "shot": "remote"
+  },
+  {
+   "spk": "pia",
+   "text": "Also the TV is not on. You two have been fighting in front of a black screen.",
+   "shot": "pia"
+  },
+  {
+   "spk": "june",
+   "text": "That is not a black screen. That is a show.",
+   "shot": "june",
+   "pre": 0.3
+  },
+  {
+   "spk": "pia",
+   "text": "That is your reflection, Mom. You have been watching yourselves.",
+   "shot": "pia",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "wes",
+   "text": "We look good though. Look at us. I am on one foot.",
+   "shot": "wes"
+  },
+  {
+   "spk": "june",
+   "text": "We do look good. Very athletic.",
+   "shot": "TWO"
+  },
+  {
+   "spk": "pia",
+   "text": "Mom made the chart. Every night on it says June.",
+   "shot": "pia",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "wes",
+   "text": "June.",
+   "shot": "wes",
+   "pre": 0.6
+  },
+  {
+   "spk": "june",
+   "text": "A raccoon wrote that.",
+   "shot": "june",
+   "pre": 0.3
+  },
+  {
+   "spk": "pia",
+   "text": "I am going to my room. Please come down off the furniture.",
+   "shot": "pia",
+   "gesture": "wave"
+  },
+  {
+   "spk": "wes",
+   "text": "So. What do we do now?",
+   "shot": "wes"
+  },
+  {
+   "spk": "june",
+   "text": "We sit. We watch the black screen. Together.",
+   "shot": "june"
+  },
+  {
+   "spk": "wes",
+   "text": "Honestly? Best show we have watched in years.",
+   "shot": "wes",
+   "gesture": "think"
+  },
+  {
+   "spk": "june",
+   "text": "Same time next Wednesday?",
+   "shot": "june"
+  },
+  {
+   "spk": "wes",
+   "text": "It is your night. It is always your night.",
+   "shot": "wes"
+  },
+  {
+   "spk": "remote",
+   "text": "Excellent. Now somebody please put me down. I am afraid of heights.",
+   "shot": "remote",
+   "after": "sting"
+  },
+  {
+   "spk": "wes",
+   "text": "No.",
+   "shot": "W",
+   "gesture": "arms_up"
+  }
+ ]
+}
