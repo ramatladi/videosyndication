@@ -1,0 +1,522 @@
+{
+ "engine": "cast",
+ "format": "short",
+ "id": 200,
+ "slug": "we-are-soulmates",
+ "title": "We Are Soulmates",
+ "trend": "TikTok 'I can't be Nikki, we're soulmates' advice vs reaction (simple advice on screen, then an over-the-top sobbing reaction to the crying audio; virlo.ai/trends Dec 8 2026, Fresh, 196 creators in 7 days, new this week, top example 2.9M views, US) + new-year gym membership season — Benny reads Carla's bank statement and gives simple advice: cancel the gym she has not visited since March of last year; she sobs that they are soulmates; the never-scanned key tag narrates; Benny calls, front-desk Troy begs her to stay (favorite member, never takes a towel, member of the month twenty one months running); twist: the gym closed in March of last year and is a bakery now, the member list came with the building, her payments buy the croissants; button: she goes to finally touch a machine (the coffee machine), the key tag begs to be scanned — they have a bell.",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "scene": "living_room",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "the advice:",
+  "just cancel the gym",
+  "my reaction:"
+ ],
+ "youtube_title": "My friend said just cancel the gym I never go to. But we're soulmates 😭",
+ "description": "Carla has not been to the gym since March of last year, and her friend Benny has some simple advice. She is not ready to let go. Then the front desk picks up the phone.\n\n#cartoon #animation #funny #gym #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "gym",
+  "best friends",
+  "new year",
+  "bakery",
+  "roommates"
+ ],
+ "tiktok_caption": "my friend said just cancel the gym i never go to. but we're soulmates 😭 #cartoon #animation #funny #gym",
+ "cast": [
+  {
+   "id": "carla",
+   "name": "Carla",
+   "kind": "human",
+   "color": "#e0ac69",
+   "scale": 1.0,
+   "hair": {
+    "style": "curly",
+    "color": "#3e2723"
+   },
+   "top": {
+    "color": "#e84393",
+    "pattern": "hoodie",
+    "pattern_color": "#fd79a8"
+   },
+   "bottom": "#6c5ce7",
+   "shoes": "#ffffff",
+   "accessories": [
+    "headphones:#00cec9"
+   ],
+   "eye": "big",
+   "brows": "worried",
+   "blush": true,
+   "label_color": "#fd79a8",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "benny",
+   "name": "Benny",
+   "kind": "human",
+   "color": "#8d5524",
+   "scale": 1.04,
+   "hair": {
+    "style": "short",
+    "color": "#1b1b1b"
+   },
+   "top": {
+    "color": "#0984e3",
+    "pattern": "stripes",
+    "pattern_color": "#74b9ff"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#d63031",
+   "accessories": [
+    "glasses:#2d3436",
+    "cap:#fdcb6e"
+   ],
+   "eye": "round",
+   "brows": "raised",
+   "mouth": "flat",
+   "label_color": "#74b9ff",
+   "voice": {
+    "id": "am_eric",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "tag",
+   "name": "The Key Tag",
+   "kind": "mascot",
+   "shape": "box",
+   "color": "#ff7675",
+   "scale": 0.86,
+   "accessories": [
+    "mustache:#2d3436",
+    "glasses:#2d3436"
+   ],
+   "eye": "sleepy",
+   "brows": "neutral",
+   "mouth": "flat",
+   "label_color": "#fab1a0",
+   "voice": {
+    "id": "bm_lewis",
+    "pitch": 0,
+    "tempo": 0.98
+   }
+  },
+  {
+   "id": "troy",
+   "name": "Troy",
+   "kind": "human",
+   "color": "#ffdbac",
+   "scale": 1.08,
+   "hair": {
+    "style": "spiky",
+    "color": "#f6c453"
+   },
+   "top": {
+    "color": "#00b894",
+    "pattern": "jersey",
+    "pattern_color": "#ffffff",
+    "number": "1"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#ffffff",
+   "accessories": [
+    "whistle:#dfe6e9",
+    "chef_hat:#ffffff"
+   ],
+   "eye": "happy",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#55efc4",
+   "voice": {
+    "id": "am_puck",
+    "pitch": 0,
+    "tempo": 1.05
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "carla",
+   "text": "Benny, can you look at my bank statement? Something is eating my money.",
+   "shot": "carla",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "benny",
+   "text": "Sure. Okay. Pizza. Pizza. Gym. Pizza. Gym. Gym.",
+   "shot": "benny",
+   "gesture": "think"
+  },
+  {
+   "spk": "benny",
+   "text": "Carla. When did you last go to the gym?",
+   "shot": "benny",
+   "pre": 0.3
+  },
+  {
+   "spk": "carla",
+   "text": "Define go.",
+   "shot": "carla",
+   "pre": 0.5
+  },
+  {
+   "spk": "benny",
+   "text": "Walk inside. Touch a machine. Leave sweaty.",
+   "shot": "benny",
+   "gesture": "point"
+  },
+  {
+   "spk": "carla",
+   "text": "Then March. Of last year. I touched the water fountain.",
+   "shot": "carla",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "benny",
+   "text": "That is almost two years of paying a building to think about you.",
+   "shot": "TWO"
+  },
+  {
+   "spk": "benny",
+   "text": "Simple advice. Just cancel it.",
+   "shot": "benny",
+   "gesture": "hips"
+  },
+  {
+   "spk": "carla",
+   "text": "No!",
+   "shot": "carla",
+   "gesture": "arms_up",
+   "jump": true,
+   "pre": 0.6,
+   "after": "record_scratch"
+  },
+  {
+   "spk": "carla",
+   "text": "I cannot cancel it! We are soulmates!",
+   "shot": "carla",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "benny",
+   "text": "It is a gym.",
+   "shot": "benny",
+   "pre": 0.4
+  },
+  {
+   "spk": "carla",
+   "text": "It believes in me! Every month it says, maybe this is the month, Carla!",
+   "shot": "carla",
+   "jump": true
+  },
+  {
+   "spk": "tag",
+   "text": "I am her gym key tag. I live on her keys. I have never been scanned.",
+   "shot": "tag"
+  },
+  {
+   "spk": "tag",
+   "text": "I have seen the inside of her purse more than the inside of the gym.",
+   "shot": "tag"
+  },
+  {
+   "spk": "carla",
+   "text": "He is right here. Every day. Jingling. Reminding me who I could be.",
+   "shot": "carla",
+   "gesture": "think"
+  },
+  {
+   "spk": "benny",
+   "text": "Who could you be?",
+   "shot": "benny"
+  },
+  {
+   "spk": "carla",
+   "text": "A woman who owns a foam roller.",
+   "shot": "carla",
+   "pre": 0.3
+  },
+  {
+   "spk": "benny",
+   "text": "You own a foam roller. The cat sleeps on it.",
+   "shot": "TWO",
+   "after": "rimshot"
+  },
+  {
+   "spk": "carla",
+   "text": "Okay, but what if I go in January?",
+   "shot": "carla",
+   "gesture": "point"
+  },
+  {
+   "spk": "benny",
+   "text": "You said that last January.",
+   "shot": "benny"
+  },
+  {
+   "spk": "carla",
+   "text": "And I meant it. Emotionally.",
+   "shot": "carla",
+   "gesture": "hips"
+  },
+  {
+   "spk": "benny",
+   "text": "Carla, the gym has a pool. Have you ever seen the pool?",
+   "shot": "benny"
+  },
+  {
+   "spk": "carla",
+   "text": "I have seen pictures of the pool. It looks very wet. I am so proud of it.",
+   "shot": "carla"
+  },
+  {
+   "spk": "tag",
+   "text": "She shows people photos of that pool like it is a grandchild.",
+   "shot": "tag"
+  },
+  {
+   "spk": "benny",
+   "text": "Fine. I will help. I will call and cancel it for you.",
+   "shot": "benny",
+   "gesture": "wave"
+  },
+  {
+   "spk": "carla",
+   "text": "Do not call them! They will hear me breathing and they will know!",
+   "shot": "carla",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "benny",
+   "text": "Know what?",
+   "shot": "benny"
+  },
+  {
+   "spk": "carla",
+   "text": "That I gave up on us!",
+   "shot": "carla",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "tag",
+   "text": "There was never an us. I have the scan count. It is zero.",
+   "shot": "tag",
+   "after": "ding"
+  },
+  {
+   "spk": "benny",
+   "text": "I am dialing. It is ringing.",
+   "shot": "benny",
+   "gesture": "point"
+  },
+  {
+   "spk": "carla",
+   "text": "Hang up. Hang up. Tell them I moved. Tell them I moved to the moon.",
+   "shot": "carla",
+   "jump": true
+  },
+  {
+   "spk": "troy",
+   "text": "Thank you for calling. This is Troy at the front desk. How can I help?",
+   "shot": "troy",
+   "gesture": "wave"
+  },
+  {
+   "spk": "benny",
+   "text": "Hi, Troy. My friend Carla would like to cancel her membership.",
+   "shot": "benny"
+  },
+  {
+   "spk": "troy",
+   "text": "Carla?",
+   "shot": "troy",
+   "pre": 0.8
+  },
+  {
+   "spk": "troy",
+   "text": "Carla Reyes? Oh no. Oh no, no, no.",
+   "shot": "troy",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "carla",
+   "text": "See? He is sad! I made Troy sad!",
+   "shot": "carla",
+   "gesture": "point"
+  },
+  {
+   "spk": "troy",
+   "text": "Carla, you cannot leave. You are our favorite member.",
+   "shot": "troy"
+  },
+  {
+   "spk": "benny",
+   "text": "She has not been there since March of last year.",
+   "shot": "benny"
+  },
+  {
+   "spk": "troy",
+   "text": "Exactly. She never takes a towel. She never breaks a machine. She is perfect.",
+   "shot": "troy",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "carla",
+   "text": "I am perfect.",
+   "shot": "carla",
+   "jump": true
+  },
+  {
+   "spk": "troy",
+   "text": "Your picture is on our wall. Member of the month. Twenty one months in a row.",
+   "shot": "troy",
+   "after": "applause"
+  },
+  {
+   "spk": "benny",
+   "text": "For not coming?",
+   "shot": "benny",
+   "pre": 0.4
+  },
+  {
+   "spk": "troy",
+   "text": "For believing. Every month the payment comes in and we all cheer.",
+   "shot": "troy"
+  },
+  {
+   "spk": "tag",
+   "text": "They cheer. I am a piece of plastic and I am getting emotional.",
+   "shot": "tag"
+  },
+  {
+   "spk": "carla",
+   "text": "Okay, Troy. Honestly? I am thinking about coming in. For real this time.",
+   "shot": "carla",
+   "gesture": "hips"
+  },
+  {
+   "spk": "troy",
+   "text": "Please do not do that.",
+   "shot": "troy",
+   "pre": 0.6,
+   "after": "record_scratch"
+  },
+  {
+   "spk": "carla",
+   "text": "What?",
+   "shot": "carla"
+  },
+  {
+   "spk": "troy",
+   "text": "The gym closed in March of last year. The building is a bakery now.",
+   "shot": "troy"
+  },
+  {
+   "spk": "benny",
+   "text": "A bakery.",
+   "shot": "benny",
+   "pre": 0.5
+  },
+  {
+   "spk": "troy",
+   "text": "The bakery bought the building and the member list came with it. Nobody told your bank.",
+   "shot": "troy"
+  },
+  {
+   "spk": "troy",
+   "text": "Your gym money buys our croissants. You are basically a part owner.",
+   "shot": "troy",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "carla",
+   "text": "So I paid a bakery for two years and I have never been to the bakery?",
+   "shot": "carla"
+  },
+  {
+   "spk": "troy",
+   "text": "Yes. Just like the gym. You are very consistent.",
+   "shot": "troy"
+  },
+  {
+   "spk": "tag",
+   "text": "I am the key to a building full of bread.",
+   "shot": "tag",
+   "after": "boing"
+  },
+  {
+   "spk": "benny",
+   "text": "Great. So now you can finally cancel it.",
+   "shot": "benny"
+  },
+  {
+   "spk": "carla",
+   "text": "Cancel it? Benny. Do you know what this means?",
+   "shot": "carla",
+   "gesture": "think"
+  },
+  {
+   "spk": "carla",
+   "text": "My soulmate became a bakery. It changed for me.",
+   "shot": "carla",
+   "jump": true
+  },
+  {
+   "spk": "benny",
+   "text": "It did not change for you.",
+   "shot": "benny",
+   "pre": 0.3
+  },
+  {
+   "spk": "carla",
+   "text": "Troy, is there a croissant with my name on it?",
+   "shot": "carla"
+  },
+  {
+   "spk": "troy",
+   "text": "There is a whole wall of you. Member of the month. Every month.",
+   "shot": "troy"
+  },
+  {
+   "spk": "carla",
+   "text": "Benny, get your coat. I am finally going to the gym.",
+   "shot": "carla",
+   "gesture": "wave",
+   "jump": true
+  },
+  {
+   "spk": "benny",
+   "text": "It is a bakery.",
+   "shot": "benny"
+  },
+  {
+   "spk": "carla",
+   "text": "And I will finally touch a machine. The coffee machine.",
+   "shot": "carla"
+  },
+  {
+   "spk": "tag",
+   "text": "Scan me. Please. Just once. Scan me.",
+   "shot": "tag",
+   "pre": 0.4,
+   "after": "sting"
+  },
+  {
+   "spk": "troy",
+   "text": "We do not have a scanner. We have a bell.",
+   "shot": "W"
+  }
+ ]
+}
