@@ -1,0 +1,496 @@
+{
+ "engine": "cast",
+ "format": "short",
+ "id": 202,
+ "slug": "who-is-that-grandma",
+ "title": "Who Is That?",
+ "trend": "TikTok 'Who's That?' soft launch (lip-sync 'Wait, hold on, who's that?' and reveal a partner a piece at a time; virlo.ai/trends Dec 8 2026, top example 6M views; sosial.app December 2026 TikTok content ideas, Virlo Dec 1 scan 291 creators, US) + family group chat holiday season — Grandma Dot posts a man's hand by two coffee cups in the family group chat, then a hat with a feather on a diner chair (he lets her have the last pickle), then the back of a head with a lima-bean bald spot captioned three hearts; Tasha and Darnell zoom in while Aunt Renee sends eleven question marks and Uncle Dave finds capital letters; Tasha calls; twist: the man is Grandpa Herb, sitting right next to her — he shaved his mustache for the first time since 1972 and bought a feather hat for their fifty-fourth anniversary, Grandma bet him five dollars nobody would notice and soft launched him to make the family call; button: Sunday diner plans, Herb still guards the pickles, Grandma posts a small fluffy hand holding her coffee — 'Who is that?' — the cat, in his hat.",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "scene": "kitchen",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "wait, hold on",
+  "who's that?",
+  "grandma posted a photo"
+ ],
+ "youtube_title": "Grandma posted a photo with a mystery man's hand. The family group chat lost it 👀",
+ "description": "Grandma posts coffee for two and a man's hand in the family group chat. Then a hat with a feather. Then three hearts. Tasha and Darnell need answers.\n\n#cartoon #animation #funny #grandma #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "grandma",
+  "grandpa",
+  "family group chat",
+  "family",
+  "anniversary"
+ ],
+ "tiktok_caption": "grandma posted a photo with a mystery man's hand. the family group chat lost it 👀 #cartoon #animation #funny #grandma",
+ "cast": [
+  {
+   "id": "tasha",
+   "name": "Tasha",
+   "kind": "human",
+   "color": "#8d5524",
+   "scale": 0.98,
+   "hair": {
+    "style": "afro",
+    "color": "#1b1b1b"
+   },
+   "top": {
+    "color": "#fdcb6e",
+    "pattern": "plain",
+    "pattern_color": "#e17055"
+   },
+   "bottom": "#0984e3",
+   "shoes": "#ffffff",
+   "accessories": [
+    "bow:#e84393"
+   ],
+   "eye": "big",
+   "brows": "raised",
+   "blush": true,
+   "label_color": "#ffeaa7",
+   "voice": {
+    "id": "af_kore",
+    "pitch": 0,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "darnell",
+   "name": "Darnell",
+   "kind": "human",
+   "color": "#6b4423",
+   "scale": 1.05,
+   "hair": {
+    "style": "short",
+    "color": "#1b1b1b"
+   },
+   "top": {
+    "color": "#6c5ce7",
+    "pattern": "jersey",
+    "pattern_color": "#ffffff",
+    "number": "7"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#d63031",
+   "accessories": [
+    "headphones:#00cec9"
+   ],
+   "eye": "round",
+   "brows": "worried",
+   "label_color": "#a29bfe",
+   "voice": {
+    "id": "am_liam",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "dot",
+   "name": "Grandma Dot",
+   "kind": "human",
+   "color": "#a0522d",
+   "scale": 0.92,
+   "hair": {
+    "style": "curly",
+    "color": "#e0e0e0"
+   },
+   "top": {
+    "color": "#d63031",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#6c5ce7",
+   "accessories": [
+    "glasses:#fdcb6e",
+    "scarf:#00b894"
+   ],
+   "eye": "happy",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#ff7675",
+   "voice": {
+    "id": "af_bella",
+    "pitch": -1,
+    "tempo": 0.98
+   }
+  },
+  {
+   "id": "herb",
+   "name": "Grandpa Herb",
+   "kind": "human",
+   "color": "#8b5a2b",
+   "scale": 1.04,
+   "hair": {
+    "style": "bald",
+    "color": "#bdbdbd"
+   },
+   "top": {
+    "color": "#2d3436",
+    "pattern": "suit",
+    "pattern_color": "#b2bec3"
+   },
+   "bottom": "#636e72",
+   "shoes": "#3e2723",
+   "accessories": [
+    "tophat:#6d4c41",
+    "glasses:#2d3436"
+   ],
+   "eye": "sleepy",
+   "brows": "neutral",
+   "mouth": "flat",
+   "label_color": "#dfe6e9",
+   "voice": {
+    "id": "am_onyx",
+    "pitch": 0,
+    "tempo": 0.95
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "tasha",
+   "text": "Darnell. Grandma just posted a photo in the family group chat.",
+   "shot": "tasha",
+   "gesture": "point"
+  },
+  {
+   "spk": "darnell",
+   "text": "Is it the cat again? It is always the cat in a hat.",
+   "shot": "darnell"
+  },
+  {
+   "spk": "tasha",
+   "text": "It is two coffee cups. And a hand. A man's hand.",
+   "shot": "tasha",
+   "pre": 0.3
+  },
+  {
+   "spk": "darnell",
+   "text": "Wait. Hold on.",
+   "shot": "darnell",
+   "pre": 0.6,
+   "jump": true
+  },
+  {
+   "spk": [
+    "tasha",
+    "darnell"
+   ],
+   "text": "Who is that?",
+   "shot": "W",
+   "after": "sting"
+  },
+  {
+   "spk": "darnell",
+   "text": "Zoom in. Zoom in on the hand.",
+   "shot": "darnell",
+   "gesture": "point"
+  },
+  {
+   "spk": "tasha",
+   "text": "He has a gold watch. And hair on his knuckles. A lot of hair.",
+   "shot": "tasha"
+  },
+  {
+   "spk": "darnell",
+   "text": "That is a confident knuckle. That is a man who owns a boat.",
+   "shot": "darnell",
+   "gesture": "think"
+  },
+  {
+   "spk": "tasha",
+   "text": "Caption says, coffee with someone special, heart.",
+   "shot": "TWO"
+  },
+  {
+   "spk": "darnell",
+   "text": "Grandma does not use hearts. Grandma uses one period. Like a judge.",
+   "shot": "darnell"
+  },
+  {
+   "spk": "tasha",
+   "text": "Aunt Renee already replied. Eleven question marks.",
+   "shot": "tasha"
+  },
+  {
+   "spk": "darnell",
+   "text": "Uncle Dave replied, who is this man, in all capital letters. He found the button.",
+   "shot": "darnell",
+   "after": "rimshot"
+  },
+  {
+   "spk": "tasha",
+   "text": "Okay. New photo. Two plates at the diner. And a hat on the other chair.",
+   "shot": "tasha",
+   "jump": true
+  },
+  {
+   "spk": "darnell",
+   "text": "A hat. A real grown man hat. With a little feather.",
+   "shot": "darnell",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "darnell",
+   "text": "Caption says, he always lets me have the last pickle.",
+   "shot": "darnell"
+  },
+  {
+   "spk": "tasha",
+   "text": "Grandpa never lets her have the last pickle. Grandpa guards the pickles.",
+   "shot": "tasha",
+   "gesture": "cross"
+  },
+  {
+   "spk": "darnell",
+   "text": "Where is Grandpa in all this? Does Grandpa know?",
+   "shot": "darnell",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "tasha",
+   "text": "Grandpa has not posted since the Fourth of July. And that was by accident.",
+   "shot": "tasha"
+  },
+  {
+   "spk": "darnell",
+   "text": "It was a photo of his own ear.",
+   "shot": "darnell",
+   "pre": 0.3
+  },
+  {
+   "spk": "tasha",
+   "text": "Third photo. The back of a man's head at the movies.",
+   "shot": "tasha",
+   "after": "whoosh"
+  },
+  {
+   "spk": "darnell",
+   "text": "He has a bald spot shaped like a lima bean.",
+   "shot": "darnell",
+   "gesture": "think"
+  },
+  {
+   "spk": "darnell",
+   "text": "Caption says, my handsome man. Three hearts.",
+   "shot": "darnell",
+   "jump": true
+  },
+  {
+   "spk": "tasha",
+   "text": "Three hearts! She has never given anybody three hearts!",
+   "shot": "tasha",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "tasha",
+   "text": "That is it. I am calling her.",
+   "shot": "tasha",
+   "gesture": "point",
+   "after": "ding"
+  },
+  {
+   "spk": "dot",
+   "text": "Hello, sweetheart. What a nice surprise. You never call.",
+   "shot": "dot",
+   "gesture": "wave"
+  },
+  {
+   "spk": "tasha",
+   "text": "Grandma. Who is the man in the photos?",
+   "shot": "tasha"
+  },
+  {
+   "spk": "dot",
+   "text": "Wait. Hold on. Who is that? Who said there is a man?",
+   "shot": "dot",
+   "pre": 0.5,
+   "gesture": "shrug"
+  },
+  {
+   "spk": "darnell",
+   "text": "The hand, Grandma. The hat with the feather. The lima bean.",
+   "shot": "darnell"
+  },
+  {
+   "spk": "dot",
+   "text": "Oh. You noticed. I did not think anybody looked at my photos.",
+   "shot": "dot",
+   "gesture": "think"
+  },
+  {
+   "spk": "darnell",
+   "text": "Grandma, does Grandpa know about your handsome man?",
+   "shot": "darnell"
+  },
+  {
+   "spk": "dot",
+   "text": "He knows everything. He is sitting right next to me.",
+   "shot": "dot",
+   "gesture": "hips"
+  },
+  {
+   "spk": "tasha",
+   "text": "Next to you? Grandma, that is so much worse!",
+   "shot": "tasha",
+   "jump": true,
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "darnell",
+   "text": "Put him on. I want to talk to this man.",
+   "shot": "darnell",
+   "gesture": "point"
+  },
+  {
+   "spk": "herb",
+   "text": "Hello, Darnell.",
+   "shot": "herb",
+   "pre": 0.9,
+   "after": "record_scratch"
+  },
+  {
+   "spk": "darnell",
+   "text": "Grandpa?",
+   "shot": "darnell",
+   "pre": 0.5
+  },
+  {
+   "spk": "herb",
+   "text": "It is my hand. My watch. My hat. My lima bean.",
+   "shot": "herb",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "tasha",
+   "text": "Grandpa, you do not have a hat with a feather.",
+   "shot": "tasha"
+  },
+  {
+   "spk": "herb",
+   "text": "I do now. I bought it for our anniversary. Fifty four years.",
+   "shot": "herb",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "dot",
+   "text": "He also shaved his mustache. For the first time since nineteen seventy two.",
+   "shot": "dot"
+  },
+  {
+   "spk": "darnell",
+   "text": "We did not recognize our own grandfather's knuckles.",
+   "shot": "darnell",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "herb",
+   "text": "Your grandmother said nobody would notice I shaved. She bet me five dollars.",
+   "shot": "herb"
+  },
+  {
+   "spk": "dot",
+   "text": "So I posted his hand, his hat and his head. Nothing. Then I posted heart.",
+   "shot": "dot",
+   "gesture": "point"
+  },
+  {
+   "spk": "tasha",
+   "text": "And the whole family lost their minds.",
+   "shot": "tasha"
+  },
+  {
+   "spk": "dot",
+   "text": "Forty minutes. Forty seven messages. Uncle Dave found capital letters.",
+   "shot": "dot",
+   "jump": true
+  },
+  {
+   "spk": "darnell",
+   "text": "So this was a trick to make us call you?",
+   "shot": "darnell"
+  },
+  {
+   "spk": "dot",
+   "text": "It was a soft launch, sweetheart. Of your grandfather.",
+   "shot": "dot",
+   "pre": 0.3,
+   "after": "applause"
+  },
+  {
+   "spk": "herb",
+   "text": "I feel very launched.",
+   "shot": "herb",
+   "gesture": "hips"
+  },
+  {
+   "spk": "darnell",
+   "text": "Can we come to the diner on Sunday? I want to see the feather in person.",
+   "shot": "darnell"
+  },
+  {
+   "spk": "dot",
+   "text": "Sunday at noon. And he still guards the pickles.",
+   "shot": "dot"
+  },
+  {
+   "spk": "herb",
+   "text": "The last pickle is mine. Fifty four years. Nothing has changed.",
+   "shot": "herb",
+   "gesture": "cross"
+  },
+  {
+   "spk": "tasha",
+   "text": "Grandma, the group chat is still going crazy. What do I tell them?",
+   "shot": "tasha"
+  },
+  {
+   "spk": "dot",
+   "text": "Tell them nothing. I am posting one more photo.",
+   "shot": "dot",
+   "gesture": "think"
+  },
+  {
+   "spk": "darnell",
+   "text": "Of what?",
+   "shot": "darnell",
+   "pre": 0.3
+  },
+  {
+   "spk": "dot",
+   "text": "A small hand. Very fluffy. Holding my coffee.",
+   "shot": "dot",
+   "jump": true
+  },
+  {
+   "spk": "tasha",
+   "text": "Grandma. Is that the cat?",
+   "shot": "tasha"
+  },
+  {
+   "spk": "dot",
+   "text": "Wait. Hold on.",
+   "shot": "dot",
+   "pre": 0.4
+  },
+  {
+   "spk": "all",
+   "text": "Who is that?",
+   "shot": "W",
+   "after": "sting"
+  },
+  {
+   "spk": "herb",
+   "text": "It is the cat. She is wearing my hat.",
+   "shot": "W"
+  }
+ ]
+}
