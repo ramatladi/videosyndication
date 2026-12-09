@@ -19,6 +19,10 @@ def get(url, accept="text/html,application/json"):
     with urllib.request.urlopen(req, timeout=45) as r:
         try: body = r.read()
         except http.client.IncompleteRead as e: body = e.partial  # the server closed early; keep what arrived
+        if body[:2] == b"\x1f\x8b":  # some sites (amazon.jobs) send gzip even when it was not asked for
+            import zlib
+            try: body = zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(body)
+            except zlib.error: pass
         return r.status, body.decode("utf-8", "replace")
 
 def text_of(markup):
