@@ -1,0 +1,525 @@
+{
+ "engine": "cast",
+ "id": 204,
+ "slug": "ten-out-of-ten",
+ "title": "Ten Out Of Ten",
+ "trend": "Instagram Reels 'This Right Here? 10/10' (show one thing, pause, then rate it ten out of ten; neabeauty.ca original audio, SocialPilot Instagram Reels trends Dec 2-10 2026, Rising, 66K Reels, US) + holiday dinner hosting season",
+ "target_seconds": 180,
+ "length_reason": "Quick one-clip rating format that runs well under a minute in the originals, so the channel minimum of about three minutes fits and keeps it Instagram-eligible.",
+ "scene": "kitchen",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "this right here?",
+  "ten out of ten",
+  "dad rates my cooking"
+ ],
+ "youtube_title": "I asked Dad to rate my Christmas dinner. Everything is 10/10. The dog disagrees 🍗",
+ "description": "Kayla is cooking Christmas dinner for the whole family, so tonight is the practice run. Dad gives every dish ten out of ten. Her brother does not. And somebody under the table has been doing all the tasting.\n\n#cartoon #animation #funny #comedy #family",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "dad",
+  "christmas dinner",
+  "cooking",
+  "dog"
+ ],
+ "tiktok_caption": "asked dad to rate my christmas dinner. everything is 10/10. the dog disagrees 🍗 #cartoon #funny #family #comedy #christmas",
+ "cast": [
+  {
+   "id": "kayla",
+   "name": "Kayla",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "ponytail",
+    "color": "#1a1210"
+   },
+   "top": {
+    "color": "#e84393",
+    "pattern": "apron",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#2c3e50",
+   "shoes": "#ffffff",
+   "accessories": [
+    "bow:#f1c40f"
+   ],
+   "eye": "big",
+   "brows": "worried",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 0,
+    "tempo": 1.03
+   }
+  },
+  {
+   "id": "dad",
+   "name": "Dad Marvin",
+   "kind": "human",
+   "color": "#c68642",
+   "scale": 1.1,
+   "hair": {
+    "style": "bald",
+    "color": "#2d1b0e"
+   },
+   "top": {
+    "color": "#c0392b",
+    "pattern": "stripes",
+    "pattern_color": "#27ae60"
+   },
+   "bottom": "#34495e",
+   "shoes": "#2d3436",
+   "accessories": [
+    "glasses",
+    "mustache:#2d1b0e"
+   ],
+   "eye": "happy",
+   "mouth": "smile",
+   "voice": {
+    "id": "am_michael",
+    "pitch": -1,
+    "tempo": 0.97
+   }
+  },
+  {
+   "id": "jordan",
+   "name": "Jordan",
+   "kind": "human",
+   "color": "#a0673f",
+   "scale": 0.92,
+   "hair": {
+    "style": "curly",
+    "color": "#1a1210"
+   },
+   "top": {
+    "color": "#2980b9",
+    "pattern": "hoodie"
+   },
+   "bottom": "#2c3e50",
+   "shoes": "#ffffff",
+   "accessories": [
+    "headphones:#f39c12"
+   ],
+   "eye": "sleepy",
+   "mouth": "flat",
+   "voice": {
+    "id": "am_liam",
+    "pitch": 1,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "pancake",
+   "name": "Pancake the Dog",
+   "kind": "animal",
+   "ears": "dog",
+   "color": "#d4a056",
+   "belly": "#f5deb3",
+   "scale": 0.9,
+   "top": {
+    "color": "#27ae60",
+    "pattern": "plain"
+   },
+   "accessories": [
+    "tie:#c0392b"
+   ],
+   "eye": "sleepy",
+   "brows": "raised",
+   "voice": {
+    "id": "bm_george",
+    "pitch": -1,
+    "tempo": 0.95
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "kayla",
+   "text": "Dad, I am cooking Christmas dinner for the whole family this year. Grandma included.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "kayla",
+   "text": "So this is the practice run. I need your honest review. Brutally honest.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "dad",
+   "text": "Sweetheart. I am the most honest man in this house.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "jordan",
+   "text": "He told the mailman his dog is a lion.",
+   "shot": "jordan",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "pancake",
+   "text": "I am a lion.",
+   "shot": "pancake",
+   "after": "boing"
+  },
+  {
+   "spk": "kayla",
+   "text": "Okay. Course one. Dinner rolls. From scratch.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "jordan",
+   "text": "They sound like rocks when they touch the plate.",
+   "shot": "TWO",
+   "gesture": "cross"
+  },
+  {
+   "spk": "dad",
+   "text": "Mm. Mm hmm. This right here?",
+   "shot": "CU",
+   "gesture": "think",
+   "pre": 0.5
+  },
+  {
+   "spk": "dad",
+   "text": "Ten out of ten.",
+   "shot": "CU",
+   "gesture": "point",
+   "after": "ding"
+  },
+  {
+   "spk": "kayla",
+   "text": "Really? Not too crunchy?",
+   "shot": "TWO",
+   "gesture": "talk"
+  },
+  {
+   "spk": "dad",
+   "text": "The crunch is a choice. A bold choice. Grandma loves a bold choice.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "jordan",
+   "text": "I tried to bite one. My tooth asked for a lawyer.",
+   "shot": "jordan",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "jordan",
+   "text": "Two out of ten. One point for the shape. One point because I love you.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "kayla",
+   "text": "Jordan, you get one plate and you use it to hurt me.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "pancake",
+   "text": "Under the table, everything is fine. Carry on.",
+   "shot": "pancake"
+  },
+  {
+   "spk": "kayla",
+   "text": "Course two. Mashed potatoes. Grandma's recipe. Mostly.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "jordan",
+   "text": "Mostly?",
+   "shot": "jordan",
+   "gesture": "think"
+  },
+  {
+   "spk": "kayla",
+   "text": "She said a pinch of salt. I do not know how big her fingers are.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "jordan",
+   "text": "This tastes like I fell off a boat.",
+   "shot": "TWO",
+   "gesture": "facepalm",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "dad",
+   "text": "This right here? Ten out of ten.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "dad",
+   "text": "Very coastal. Very relaxing. I can hear the seagulls.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "kayla",
+   "text": "Dad, you did not even make a face.",
+   "shot": "TWO",
+   "gesture": "hips"
+  },
+  {
+   "spk": "dad",
+   "text": "I am a professional. My face is on vacation.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "jordan",
+   "text": "Your plate is empty. You ate that whole mountain in four seconds.",
+   "shot": "jordan",
+   "gesture": "point"
+  },
+  {
+   "spk": "dad",
+   "text": "I was hungry for excellence.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "pancake",
+   "text": "Very hungry. Extremely hungry. Somebody is very hungry.",
+   "shot": "pancake",
+   "after": "boing"
+  },
+  {
+   "spk": "kayla",
+   "text": "Okay, the big one. Course three. The turkey.",
+   "shot": "W",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "jordan",
+   "text": "Why is it sweating?",
+   "shot": "jordan",
+   "gesture": "think"
+  },
+  {
+   "spk": "kayla",
+   "text": "It is resting. You let a turkey rest.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "jordan",
+   "text": "Kayla, it is cold in the middle. It still has a little ice in it.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "jordan",
+   "text": "This turkey is from Christmas and also from the freezer aisle.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "dad",
+   "text": "This right here? Ten out of ten. Crispy outside, refreshing inside.",
+   "shot": "CU",
+   "gesture": "point",
+   "after": "ding"
+  },
+  {
+   "spk": "dad",
+   "text": "Like a sorbet. A meat sorbet. Very fancy restaurant.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "jordan",
+   "text": "Zero out of ten. I am calling Grandma and telling her to bring sandwiches.",
+   "shot": "jordan",
+   "gesture": "cross"
+  },
+  {
+   "spk": "kayla",
+   "text": "Nobody is calling Grandma.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "kayla",
+   "text": "Dad. Everything is ten out of ten. That is not a review. That is a hug.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "dad",
+   "text": "I am a generous critic. I see the best in every potato.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "kayla",
+   "text": "Then eat this bite. Right here. In front of me.",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "dad",
+   "text": "Of course. Just let me drop my napkin.",
+   "shot": "CU",
+   "gesture": "talk",
+   "pre": 0.6
+  },
+  {
+   "spk": "kayla",
+   "text": "Wait. Why is your hand under the table?",
+   "shot": "TWO",
+   "gesture": "think"
+  },
+  {
+   "spk": "kayla",
+   "text": "Why is the dog wearing gravy like a necklace?",
+   "shot": "pancake",
+   "gesture": "point",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "pancake",
+   "text": "Good evening. I am the critic.",
+   "shot": "pancake",
+   "gesture": "wave"
+  },
+  {
+   "spk": "jordan",
+   "text": "The dog talks?",
+   "shot": "W",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "pancake",
+   "text": "Only during the holidays. And only about food.",
+   "shot": "pancake",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "pancake",
+   "text": "He has slid every bite to me since the rolls. I have been doing the tasting.",
+   "shot": "pancake",
+   "gesture": "point"
+  },
+  {
+   "spk": "pancake",
+   "text": "The rolls, a four. I buried two in the yard for later.",
+   "shot": "pancake"
+  },
+  {
+   "spk": "pancake",
+   "text": "The potatoes, a three. I drank from the toilet afterwards. To feel fresh.",
+   "shot": "pancake",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "pancake",
+   "text": "The turkey, a seven. I am a dog. I respect anything with ice.",
+   "shot": "pancake",
+   "gesture": "hips"
+  },
+  {
+   "spk": "kayla",
+   "text": "Dad. Why would you feed my whole dinner to Pancake?",
+   "shot": "TWO",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "dad",
+   "text": "Last year I gave your cookies a six. Honestly.",
+   "shot": "CU",
+   "gesture": "think",
+   "pre": 0.6
+  },
+  {
+   "spk": "dad",
+   "text": "And you did not bake for a whole year. The kitchen was so quiet.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "dad",
+   "text": "I would rather eat nothing than lose my favorite cook.",
+   "shot": "CU",
+   "gesture": "talk"
+  },
+  {
+   "spk": "kayla",
+   "text": "Dad.",
+   "shot": "CU",
+   "gesture": "facepalm",
+   "pre": 0.5
+  },
+  {
+   "spk": "jordan",
+   "text": "Okay, that is sweet. But also the turkey is still frozen.",
+   "shot": "jordan",
+   "gesture": "point"
+  },
+  {
+   "spk": "pancake",
+   "text": "Respectfully. I can teach her. I have watched this man grill since I was a puppy.",
+   "shot": "pancake",
+   "gesture": "hips"
+  },
+  {
+   "spk": "dad",
+   "text": "Hey.",
+   "shot": "dad",
+   "gesture": "cross"
+  },
+  {
+   "spk": "pancake",
+   "text": "Low and slow. And a pinch of salt the size of a dog's ear.",
+   "shot": "pancake",
+   "gesture": "point"
+  },
+  {
+   "spk": "kayla",
+   "text": "Fine. Practice run two is tomorrow. Honest scores only.",
+   "shot": "W",
+   "gesture": "point"
+  },
+  {
+   "spk": "kayla",
+   "text": "And Dad. This right here?",
+   "shot": "dad",
+   "gesture": "hips",
+   "pre": 0.4
+  },
+  {
+   "spk": "kayla",
+   "text": "Ten out of ten.",
+   "shot": "dad",
+   "gesture": "wave",
+   "after": "applause"
+  },
+  {
+   "spk": "dad",
+   "text": "Thank you. Can we order something with cheese now?",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "pancake",
+   "text": "Eleven out of ten. If it has crust.",
+   "shot": "pancake",
+   "gesture": "hips",
+   "after": "rimshot"
+  }
+ ]
+}
