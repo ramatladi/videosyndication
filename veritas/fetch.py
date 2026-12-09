@@ -60,7 +60,10 @@ def fetch(job):
         j = json.loads(body)
         return st, f"{j.get('title')}\nLocation: {(j.get('location') or {}).get('name')}\n\n" + text_of(html.unescape(j.get("content", "")))
     st, page = get(url)
-    return st, jobposting(page) or text_of(page)
+    jp = jobposting(page)
+    if jp and not re.search(r"(?i)qualification|requirement|salary|pay range", jp.split("[posting fields]")[0]):
+        jp += "\n\n[page text]\n" + text_of(page)  # the schema.org copy left out requirements and pay; keep the page too
+    return st, jp or text_of(page)
 
 LOGO_HINT = re.compile(r"logo|brand|wordmark", re.I)
 
