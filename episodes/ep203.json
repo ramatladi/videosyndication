@@ -1,0 +1,496 @@
+{
+ "engine": "cast",
+ "format": "short",
+ "id": 203,
+ "slug": "looks-like-a-thumb",
+ "title": "He Looks Like A Thumb",
+ "trend": "TikTok 'He looks like a thumb' bad-haircut roast (virlo.ai trending this week Dec 9 2026, New; on4t December 2026 TikTok trends sidebar, bad-haircut roast, US) + holiday family-photo season — to save forty dollars Mom Gina cuts Mateo's hair at home the day before the family photo with the dog's clippers; little sister Lulu: 'You look like a thumb'; Mom evens out the other side (a bigger thumb), Grandma bans hats (Uncle Phil, she cried), stand behind the tree like an ornament, a cereal-box wave on top (a thumb that sells used cars); twist: the guard says zero, not eight — the clippers were borrowed last night by someone small in duck pajamas (geese): Lulu gave her doll Brenda a fresh start and said nothing because Mom looked so confident; button: Mom gives Lulu a matching trim, Mateo: 'You look like a thumb.' — two thumbs in the family photo: 'Two thumbs. Up.'",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "scene": "bedroom",
+ "desk": false,
+ "music": "upbeat",
+ "intro": [
+  "mom: i can cut hair",
+  "how hard can it be",
+  "the haircut:"
+ ],
+ "youtube_title": "Mom cut my brother's hair at home to save forty dollars. He looks like a thumb 👍",
+ "description": "The family photo is tomorrow and Mom is not paying a barber. Mateo has some questions. His little sister has a lot of opinions.\n\n#cartoon #animation #funny #siblings #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "siblings",
+  "haircut",
+  "mom",
+  "family photo",
+  "family"
+ ],
+ "tiktok_caption": "mom cut my brother's hair at home to save forty dollars. he looks like a thumb 👍 #cartoon #animation #funny #siblings",
+ "cast": [
+  {
+   "id": "gina",
+   "name": "Mom Gina",
+   "kind": "human",
+   "color": "#e0ac69",
+   "scale": 1.02,
+   "hair": {
+    "style": "long",
+    "color": "#8e2c1b"
+   },
+   "top": {
+    "color": "#00cec9",
+    "pattern": "apron",
+    "pattern_color": "#ffeaa7"
+   },
+   "bottom": "#2d3436",
+   "shoes": "#e84393",
+   "accessories": [
+    "glasses:#d63031"
+   ],
+   "eye": "happy",
+   "brows": "raised",
+   "mouth": "smile",
+   "label_color": "#81ecec",
+   "voice": {
+    "id": "af_aoede",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "mateo",
+   "name": "Mateo",
+   "kind": "human",
+   "color": "#d1a26b",
+   "scale": 1.05,
+   "hair": {
+    "style": "spiky",
+    "color": "#2d1b12"
+   },
+   "top": {
+    "color": "#fdcb6e",
+    "pattern": "hoodie",
+    "pattern_color": "#e17055"
+   },
+   "bottom": "#0984e3",
+   "shoes": "#ffffff",
+   "accessories": [],
+   "eye": "big",
+   "brows": "worried",
+   "blush": true,
+   "label_color": "#ffeaa7",
+   "voice": {
+    "id": "am_echo",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "lulu",
+   "name": "Lulu",
+   "kind": "human",
+   "color": "#d1a26b",
+   "scale": 0.85,
+   "hair": {
+    "style": "ponytail",
+    "color": "#2d1b12"
+   },
+   "top": {
+    "color": "#a29bfe",
+    "pattern": "dots",
+    "pattern_color": "#ffeaa7"
+   },
+   "bottom": "#a29bfe",
+   "shoes": "#fdcb6e",
+   "accessories": [
+    "bow:#ffeaa7"
+   ],
+   "eye": "sleepy",
+   "brows": "raised",
+   "mouth": "flat",
+   "label_color": "#a29bfe",
+   "voice": {
+    "id": "af_river",
+    "pitch": 1,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "clippers",
+   "name": "The Clippers",
+   "kind": "mascot",
+   "shape": "box",
+   "color": "#b2bec3",
+   "scale": 0.86,
+   "accessories": [
+    "mustache:#2d3436",
+    "tie:#0984e3"
+   ],
+   "eye": "sleepy",
+   "brows": "worried",
+   "mouth": "flat",
+   "label_color": "#dfe6e9",
+   "voice": {
+    "id": "bm_george",
+    "pitch": 0,
+    "tempo": 0.98
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "gina",
+   "text": "Hold still, Mateo. The family photo is tomorrow and barbers cost forty dollars.",
+   "shot": "gina",
+   "gesture": "point"
+  },
+  {
+   "spk": "mateo",
+   "text": "Mom, have you ever cut hair before?",
+   "shot": "mateo"
+  },
+  {
+   "spk": "gina",
+   "text": "I watched a man do it once. At the mall. Through a window.",
+   "shot": "gina",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "clippers",
+   "text": "I am the clippers. I was bought for the dog. This is a big day for me.",
+   "shot": "clippers",
+   "after": "whoosh"
+  },
+  {
+   "spk": "gina",
+   "text": "Just a little off the side. Easy. Done.",
+   "shot": "gina"
+  },
+  {
+   "spk": "lulu",
+   "text": "Oh no.",
+   "shot": "lulu",
+   "pre": 0.8
+  },
+  {
+   "spk": "mateo",
+   "text": "What? What is oh no? Lulu, what happened?",
+   "shot": "mateo",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "lulu",
+   "text": "You look like a thumb.",
+   "shot": "lulu",
+   "pre": 0.5,
+   "after": "rimshot"
+  },
+  {
+   "spk": "mateo",
+   "text": "I do not look like a thumb.",
+   "shot": "mateo"
+  },
+  {
+   "spk": "lulu",
+   "text": "You look like a thumb that is surprised to be a thumb.",
+   "shot": "lulu",
+   "gesture": "point"
+  },
+  {
+   "spk": "gina",
+   "text": "It is one side. I will just even out the other side.",
+   "shot": "gina",
+   "gesture": "hips"
+  },
+  {
+   "spk": "clippers",
+   "text": "She always says that. That is how the dog lost his eyebrows.",
+   "shot": "clippers"
+  },
+  {
+   "spk": "gina",
+   "text": "There. Even. Perfectly even.",
+   "shot": "gina",
+   "jump": true
+  },
+  {
+   "spk": "lulu",
+   "text": "Now he is a bigger thumb.",
+   "shot": "lulu",
+   "pre": 0.4
+  },
+  {
+   "spk": "mateo",
+   "text": "Give me the mirror.",
+   "shot": "mateo",
+   "gesture": "point"
+  },
+  {
+   "spk": "mateo",
+   "text": "Okay. Okay. It is not that bad. It is a choice. It is bold.",
+   "shot": "mateo",
+   "pre": 0.6
+  },
+  {
+   "spk": "lulu",
+   "text": "It is a thumb with a choice.",
+   "shot": "TWO"
+  },
+  {
+   "spk": "mateo",
+   "text": "I can wear a hat. I will wear a hat in the photo.",
+   "shot": "mateo",
+   "gesture": "think"
+  },
+  {
+   "spk": "gina",
+   "text": "No hats. Grandma said no hats. Last year Uncle Phil wore a hat and she cried.",
+   "shot": "gina"
+  },
+  {
+   "spk": "lulu",
+   "text": "You could stand behind the tree. Like an ornament.",
+   "shot": "lulu",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "mateo",
+   "text": "I am not an ornament! I am a person!",
+   "shot": "mateo",
+   "jump": true,
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "lulu",
+   "text": "You are a thumb ornament.",
+   "shot": "lulu",
+   "after": "ding"
+  },
+  {
+   "spk": "gina",
+   "text": "Hold on. I can fix this. I will add a little style on top.",
+   "shot": "gina",
+   "gesture": "think"
+  },
+  {
+   "spk": "mateo",
+   "text": "What kind of style?",
+   "shot": "mateo"
+  },
+  {
+   "spk": "gina",
+   "text": "A little wave. Like a man on a cereal box.",
+   "shot": "gina",
+   "gesture": "wave"
+  },
+  {
+   "spk": "clippers",
+   "text": "I cannot make waves. I make lines. I am a lawn mower for heads.",
+   "shot": "clippers"
+  },
+  {
+   "spk": "gina",
+   "text": "There. Look at that. That is handsome.",
+   "shot": "gina",
+   "jump": true
+  },
+  {
+   "spk": "lulu",
+   "text": "Now he looks like a thumb that sells used cars.",
+   "shot": "lulu",
+   "pre": 0.3
+  },
+  {
+   "spk": "mateo",
+   "text": "That is the nicest thing you have said all day.",
+   "shot": "TWO"
+  },
+  {
+   "spk": "lulu",
+   "text": "It was not a compliment. It was an observation.",
+   "shot": "lulu",
+   "gesture": "cross"
+  },
+  {
+   "spk": "mateo",
+   "text": "Mom, why is it so short? It was never supposed to be this short.",
+   "shot": "mateo",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "gina",
+   "text": "I do not know! I used the long guard! The guard says number eight!",
+   "shot": "gina",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "clippers",
+   "text": "The guard does not say eight. The guard says zero.",
+   "shot": "clippers",
+   "pre": 0.6,
+   "after": "record_scratch"
+  },
+  {
+   "spk": "gina",
+   "text": "Zero? Who put zero on it? I keep it on eight!",
+   "shot": "gina",
+   "gesture": "point"
+  },
+  {
+   "spk": "clippers",
+   "text": "Someone borrowed me last night. Someone small. Someone in pajamas with ducks.",
+   "shot": "clippers"
+  },
+  {
+   "spk": "mateo",
+   "text": "Lulu.",
+   "shot": "mateo",
+   "pre": 0.8
+  },
+  {
+   "spk": "lulu",
+   "text": "I do not own duck pajamas.",
+   "shot": "lulu",
+   "pre": 0.3
+  },
+  {
+   "spk": "gina",
+   "text": "You are wearing duck pajamas right now.",
+   "shot": "gina"
+  },
+  {
+   "spk": "lulu",
+   "text": "These are geese.",
+   "shot": "lulu",
+   "pre": 0.5
+  },
+  {
+   "spk": "mateo",
+   "text": "What did you cut, Lulu?",
+   "shot": "mateo",
+   "gesture": "hips"
+  },
+  {
+   "spk": "lulu",
+   "text": "Nothing. My doll. Her name is Brenda. She wanted a fresh start.",
+   "shot": "lulu",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "clippers",
+   "text": "Brenda looks like a thumb now too. It is a whole family of thumbs.",
+   "shot": "clippers"
+  },
+  {
+   "spk": "gina",
+   "text": "Lulu, you changed it to zero and you said nothing for a whole haircut?",
+   "shot": "gina"
+  },
+  {
+   "spk": "lulu",
+   "text": "You looked so confident. I did not want to ruin your moment.",
+   "shot": "lulu",
+   "gesture": "think"
+  },
+  {
+   "spk": "mateo",
+   "text": "You ruined my head!",
+   "shot": "mateo",
+   "jump": true
+  },
+  {
+   "spk": "lulu",
+   "text": "Your head was already like that. I just let everybody see it.",
+   "shot": "lulu"
+  },
+  {
+   "spk": "gina",
+   "text": "Okay. Okay. Everybody stay calm. We need a plan for the photo.",
+   "shot": "gina",
+   "gesture": "hips"
+  },
+  {
+   "spk": "mateo",
+   "text": "We are not calling a barber? Forty dollars, Mom. I will pay it.",
+   "shot": "mateo"
+  },
+  {
+   "spk": "gina",
+   "text": "No. I have a better idea. Lulu, come sit in the chair.",
+   "shot": "gina",
+   "pre": 0.4
+  },
+  {
+   "spk": "lulu",
+   "text": "Why?",
+   "shot": "lulu",
+   "pre": 0.3
+  },
+  {
+   "spk": "gina",
+   "text": "Just a little trim. So you two match in the photo.",
+   "shot": "gina",
+   "gesture": "point"
+  },
+  {
+   "spk": "lulu",
+   "text": "No! I am too young to be a thumb!",
+   "shot": "lulu",
+   "jump": true,
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "clippers",
+   "text": "Hold still, small one. Number zero. It is only fair.",
+   "shot": "clippers",
+   "after": "whoosh"
+  },
+  {
+   "spk": "mateo",
+   "text": "Oh no.",
+   "shot": "mateo",
+   "pre": 0.8
+  },
+  {
+   "spk": "lulu",
+   "text": "What? What is oh no?",
+   "shot": "lulu"
+  },
+  {
+   "spk": "mateo",
+   "text": "You look like a thumb.",
+   "shot": "mateo",
+   "pre": 0.4,
+   "after": "applause"
+  },
+  {
+   "spk": "lulu",
+   "text": "Mom. I look like a thumb.",
+   "shot": "lulu",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "gina",
+   "text": "Two thumbs. In the family photo. Grandma is going to love it.",
+   "shot": "gina",
+   "jump": true
+  },
+  {
+   "spk": "lulu",
+   "text": "Two thumbs, Mom?",
+   "shot": "lulu",
+   "pre": 0.3
+  },
+  {
+   "spk": "gina",
+   "text": "Two thumbs. Up.",
+   "shot": "W",
+   "gesture": "arms_up",
+   "after": "sting"
+  }
+ ]
+}
