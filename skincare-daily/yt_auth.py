@@ -1,7 +1,8 @@
-"""One-time YouTube sign-in for the six skincare channels. Run this ON YOUR OWN COMPUTER (not in CI).
+"""One-time YouTube sign-in for the upload app's channels. Run this on your own computer.
 
-    python3 skincare-daily/yt_auth.py path/to/client_secret_XXXX.json            # all six, one after another
+    python3 skincare-daily/yt_auth.py path/to/client_secret_XXXX.json            # all channels, one after another
     python3 skincare-daily/yt_auth.py path/to/client_secret_XXXX.json MIDRAND    # just one channel (key or @handle)
+    python3 skincare-daily/yt_auth.py path/to/client_secret_XXXX.json VERITAS --keep-shared-client
     ... add  --port 8765  for a "Web application" client (http://localhost:8765/ must be a registered redirect URI)
 
 Needs Python 3 and the GitHub CLI signed in (`gh auth login`) with access to ramatladi/videosyndication.
@@ -9,6 +10,8 @@ For each channel it opens Google's consent page: choose that channel's account w
 It refuses to save anything unless the signed-in channel's handle matches the one asked for, then stores
 YT_SK_CLIENT_ID, YT_SK_CLIENT_SECRET, YT_SK_REFRESH_<KEY> and YT_SK_CHANNEL_<KEY> as GitHub Actions secrets
 (values go over stdin; nothing secret is printed or written to disk). Other channels' tokens are never touched.
+Use --keep-shared-client when adding a channel to an existing installation. Supply the JSON for the
+OAuth client already configured in GitHub Actions. Only the selected channel's credentials are saved.
 """
 import base64, hashlib, http.server, json, os, secrets, subprocess, sys, threading, time
 import urllib.error, urllib.parse, urllib.request, webbrowser
@@ -98,6 +101,9 @@ def gh_secret(name, value):
 
 def main(args):
     port = 0
+    keep_shared_client = '--keep-shared-client' in args
+    if keep_shared_client:
+        args.remove('--keep-shared-client')
     if '--port' in args:
         i = args.index('--port'); port = int(args[i + 1]); del args[i:i + 2]
     if not args:
@@ -110,11 +116,13 @@ def main(args):
         if not h:
             sys.exit(f'unknown channel {w}; use one of: ' + ', '.join(v['key'] for v in CHANNELS.values()))
         todo.append(h)
-    gh_secret('YT_SK_CLIENT_ID', cid); gh_secret('YT_SK_CLIENT_SECRET', csec)
     ok = []
     for h in todo:
         res = sign_in(cid, csec, host, port, h)
         if res:
+            if not ok and not keep_shared_client:
+                gh_secret('YT_SK_CLIENT_ID', cid)
+                gh_secret('YT_SK_CLIENT_SECRET', csec)
             key = CHANNELS[h]['key']
             gh_secret(f'YT_SK_REFRESH_{key}', res[0]); gh_secret(f'YT_SK_CHANNEL_{key}', res[1])
             print(f'{h}: saved'); ok.append(h)

@@ -67,7 +67,8 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    device_bash (`ls -at ~/mnt/Downloads | head`; it is a hidden `.Q6L2SF6YDW.com.anthropic.claudefordesktop.*` file),
    stage it with device_stage_files and save it as `/home/claude/skwork/catalog-DATE.json`.
    Note (12 Nov run): the hidden file can later be renamed to a visible name (the catalog became `catalog.json`) or
-   vanish; stage each download as soon as it reaches full size, and run image chunks one at a time (stage, then next).
+   vanish. Stage each download as soon as it reaches full size, and run image chunks one at a time (stage, then next).
+   Record the exact local paths of the catalog and image bundles downloaded by this run for step 8.
 3. **Plan**: `SK_WORK=/home/claude/skwork python3 skincare-daily/sk.py plan DATE /home/claude/skwork/catalog-DATE.json /tmp/launch-media`.
 4. **Images**: `python3 skincare-daily/sk.py fetchjs DATE /tmp/launch-media`, commit and push the queue
    (`skincare-daily/DATE/fetch/`) to media (the media checkout is sparse: always `git add --sparse ...`), then run each printed JS in the store tab (one call per chunk; if the call
@@ -94,13 +95,13 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    (hashes, selection tier, QA), verifies every hash and writes the receipt ledger rows the publisher expects, so no slot is left
    as `missing_render`. Commit and push the media branch (pull --rebase and retry if rejected); confirm a few
    raw.githubusercontent.com URLs return 200.
-8. **Clean up the Mac**: delete every hidden bundle this run downloaded:
-   `cd ~/mnt/Downloads && for f in .Q6L2SF6YDW.com.anthropic.claudefordesktop.*; do : > "$f"; rm -f -- "$f"; done`.
-   Also delete the visible `catalog.json` this run downloaded (check its size/time). If rm is refused, call device_request_delete_permission for the Downloads folder once; if that is declined or
-   unanswered, the files are already emptied (0 bytes) — list them in the report. Close the browser tab you opened.
+8. **Clean up the Mac**: close the store tab. Move the catalog and image bundles recorded by this run to the Trash
+   if the device permits it. Verify each file belongs to this run before moving it. Leave any file you cannot move
+   intact and list it in the report. Finish the run without requesting permanent deletion access or waiting for
+   cleanup approval.
    Delete /home/claude/skwork/DATE/img after staging.
 9. **Commit code changes** (main): only sk.py / docs fixes, never media. Commit as user.name "ramatladi",
    user.email "rsmphela@gmail.com", messages ending with the session's attribution lines.
-10. **Report** (final reply): per channel the 6 titles with SAST slots and selection tier; anything not staged and why;
+10. **Report** (final reply): per channel the three titles with SAST slots and selection tier; anything not staged and why;
    earlier days healed; ledger counts (staged, missing_render, youtube_id recorded). Send ONE PushNotification only if
    fewer than 18 items were staged or a heal failed.
