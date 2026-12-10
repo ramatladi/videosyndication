@@ -29,6 +29,25 @@ def pick_act(style, releases):
 CYCLE = ['deep', 'melodic', 'progressive', 'afro', 'rnb', 'house', 'tropical', 'deep', 'nudisco', 'melodic', 'soulful', 'progressive',
          'amapiano', 'indiedance', 'deep', 'french', 'melodic', 'trance', 'afro', 'hiphop', 'disco', 'deep', 'futurebass', 'melodic', 'tech',
          'house', 'vocal']
+# Three songs a day from 11 Dec 2026 (Sello, 10 Dec 2026): Shorts 11:55 and 19:55, video 23:55 SAST; every day one R&B,
+# one Hip Hop and one house-family song. Which genre gets which slot rotates daily, so each genre gets the video every 3rd day.
+DAILY_SLOTS = ['11:55', '19:55', '23:55']
+DAILY_GENRES = ['rnb', 'hiphop', 'house']
+# the house slot rotates through the old house rotation plus amapiano (Sello chose "all house styles + amapiano")
+HOUSE_CYCLE = ['deep', 'melodic', 'progressive', 'afro', 'house', 'tropical', 'deep', 'nudisco', 'melodic', 'soulful', 'progressive',
+               'amapiano', 'indiedance', 'deep', 'french', 'melodic', 'trance', 'afro', 'disco', 'deep', 'futurebass', 'melodic', 'tech',
+               'house', 'vocal']
+HOUSE_STYLES = set(HOUSE_CYCLE)
+
+
+def slot_genre(slot):
+    """'rnb' | 'hiphop' | 'house' for a daily Mureka slot (YYYY-MM-DDTHH:MM, SAST), else None."""
+    import datetime as dt
+    if not slot or slot[11:16] not in DAILY_SLOTS: return None
+    day = dt.date.fromisoformat(slot[:10]).toordinal()
+    return DAILY_GENRES[(DAILY_SLOTS.index(slot[11:16]) + day) % 3]
+
+
 KEYNAME = {'C': 'C', 'C#': 'C#', 'Db': 'Db', 'D': 'D', 'D#': 'D#', 'Eb': 'Eb', 'E': 'E', 'F': 'F', 'F#': 'F#', 'Gb': 'Gb', 'G': 'G',
            'G#': 'G#', 'Ab': 'Ab', 'A': 'A', 'A#': 'A#', 'Bb': 'Bb', 'B': 'B'}
 
@@ -85,17 +104,28 @@ def nxt(slot=None):
     used = [int(f[3:6]) for f in os.listdir(os.path.join(HERE, 'songs')) if re.fullmatch(r'mtr\d{3}\.json', f)]
     n = max([int(r['release'][3:]) for r in L] + [int(p['id'][3:]) for p in pend] + used) + 1   # dropped specs keep their id
     hand = [r for r in L if r.get('written_by_hand') or r.get('generated')]   # rotation counts hand-written and Creative Claw releases
-    style = CYCLE[len(hand) % len(CYCLE)]
-    if hand and hand[-1]['style'] == style: style = CYCLE[(len(hand) + 1) % len(CYCLE)]
+    group = slot_genre(slot)
+    if group in ('rnb', 'hiphop'):
+        style = group
+    elif group == 'house':                     # the day's house song rotates through the house family + amapiano
+        hh = [r for r in hand if r['style'] in HOUSE_STYLES]
+        style = HOUSE_CYCLE[len(hh) % len(HOUSE_CYCLE)]
+        if hh and hh[-1]['style'] == style: style = HOUSE_CYCLE[(len(hh) + 1) % len(HOUSE_CYCLE)]
+    else:
+        style = CYCLE[len(hand) % len(CYCLE)]
+        if hand and hand[-1]['style'] == style: style = CYCLE[(len(hand) + 1) % len(CYCLE)]
+    if group:                                  # resume only a pending song that belongs to this slot's genre
+        pend = [p for p in pend if (p.get('style') in HOUSE_STYLES if group == 'house' else p.get('style') == group)]
     act = pick_act(style, L)
     themed = [x for x in L if x.get('theme')]
     theme = THEMES[len(themed) % len(THEMES)]
     print(json.dumps({'release': f'mtr{n:03d}', 'style': style, 'theme': theme, 'artist': act['name'], 'artist_line': act['line'],
                       'artist_kind': act['kind'], 'artist_gender': act['gender'], 'artist_heritage': act['heritage'],
-                      'slot': slot, 'make': slot_source(slot),
+                      'slot': slot, 'genre_group': group, 'make': slot_source(slot),
                       'pending': pend,   # non-empty: RESUME pending[0] (no new generation); release/style/artist above are for a new song only
                       'rule': 'A song gets at most 2 takes. If take 2 also fails QC, run `drop --spec <file> --reason ...` and make an ENTIRELY NEW song (new title, lyrics and prompt) for the same slot (Sello, 14 Nov 2026).',
-                      'recent': [(r['release'], r['style'], r.get('key'), r.get('bpm'), r['title']) for r in hand[-8:]]}, indent=1))
+                      'recent': [(r['release'], r['style'], r.get('key'), r.get('bpm'), r['title']) for r in hand[-8:]],
+                      'recent_same_style': [(r['release'], r.get('key'), r.get('bpm'), r['title']) for r in hand if r['style'] == style][-6:]}, indent=1))
 
 
 GEN_FIELDS = ['id', 'title', 'artist', 'style', 'source']

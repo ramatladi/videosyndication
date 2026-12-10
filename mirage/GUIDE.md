@@ -142,6 +142,21 @@ Hit-writing rules (binding):
 Prompt additions: "<theme> love song, radio-ready pop topline over <genre>, chorus by 0:40, big catchy hook, emotional
 lead vocal, short intro" + the style palette as before.
 
+### Three songs a day: one R&B, one Hip Hop, one house (Sello, 10 Dec 2026; overrides "one song a day" wherever they differ)
+From 11 Dec 2026 Mirage uploads **three songs every day**: Shorts at **11:55** and **19:55**, a video at **23:55** (SAST),
+all Creative Claw Mureka songs as before (`mureka_slots.json`). Each day has exactly one **R&B** (`rnb`), one **Hip Hop**
+(`hiphop`) and one **house-family** song. `song_release.py next --slot <date>T<time>` decides it (`genre_group` in its
+output): the three genres rotate through the three slots day by day, so each genre gets the 23:55 video every third day.
+The house song follows `HOUSE_CYCLE` (every house style plus amapiano, so Dr English Amapiano and every house act still
+get releases). `pending` only lists songs of the slot's genre, so a run never resumes another slot's song.
+- Scheduled tasks: 07:43 → 11:55 Short, 09:37 → 19:55 Short, 16:37 → backup check of the 19:55 Short, 19:37 → 23:55 video.
+  A make-up goes to the next free time of the SAME slot (11:55, 19:55 or 23:55), never within 60 minutes of another
+  Mirage post.
+- Budget: 90 credits a day (630 a week, plus ~8 for Short lyric timing). Sello accepted on 10 Dec 2026 that the credits
+  run out around mid-March 2027; runs notify him when credits fall under **630** (one week left).
+- Variety: each genre now releases daily, so use `recent_same_style` from `next` as well as `recent` to keep key, tempo,
+  title words and lead sounds different from that genre's last songs.
+
 ### Amapiano, R&B and Hip Hop (Sello, 10 Dec 2026)
 Three styles joined the rotation (`CYCLE` in `song_release.py`, now 27 slots, each new style once per cycle) with their own
 acts in `artists.json` (added by hand, not by `build_roster.py`). Every other rule still applies: love-song themes and the
@@ -231,6 +246,8 @@ posted and the song existed only in the dead workspace (it went out as a make-up
    - Notify Sello (one PushNotification) whenever a song is dropped, so a run of bad takes is visible early.
 
 ## Schedule
+- **Since 11 Dec 2026: three Creative Claw songs a day** (Shorts 11:55 and 19:55, video 23:55; one R&B, one Hip Hop, one
+  house-family song each day). See "Three songs a day" above. The one-a-day schedule below is history.
 - **Since 2 Nov 2026: one Creative Claw song a day** (see "Creative Claw only" above): Shorts Mon/Wed/Fri/Sun 19:55, videos
   Tue/Thu/Sat 23:55. The 09:37 task makes the 19:55 Shorts (Mon/Wed/Fri/Sun), the 19:37 task the 23:55 videos (Tue/Thu/Sat).
   The four-a-day schedule below is history.

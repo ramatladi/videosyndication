@@ -1,16 +1,30 @@
 {
- "note": "Sello, 1 Nov 2026: songs are made with Creative Claw only (Mureka, sung with original lyrics); no more hand-written or Looperman (free sample) songs. One upload a day for 12 months on the $100 of credits (11,040 credits at 210 a week). Shorts Mon/Wed/Fri/Sun 19:55, videos Tue/Thu/Sat 23:55 (Africa/Johannesburg). Every other slot stays empty. song_release.py next --slot says which applies.",
+ "note": "Sello, 10 Dec 2026: THREE songs a day from 11 Dec 2026 - Shorts 11:55 and 19:55, video 23:55 (Africa/Johannesburg), every day; each day one R&B, one Hip Hop and one house-family song (song_release.py slot_genre rotates which genre gets which slot). 90 credits a day; Sello accepted that the credits run out around mid-March 2027 (notify under 630 = one week). Earlier: one song a day (1 Nov 2026), Shorts Mon/Wed/Fri/Sun 19:55, videos Tue/Thu/Sat 23:55. song_release.py next --slot says which applies.",
  "model": "music/mureka-v9.5",
  "credits_per_song": 30,
  "vocals": true,
  "hand_written": false,
  "weekly": [
+  {"weekday": "Mon", "time": "11:55", "format": "short"},
   {"weekday": "Mon", "time": "19:55", "format": "short"},
+  {"weekday": "Mon", "time": "23:55", "format": "video"},
+  {"weekday": "Tue", "time": "11:55", "format": "short"},
+  {"weekday": "Tue", "time": "19:55", "format": "short"},
   {"weekday": "Tue", "time": "23:55", "format": "video"},
+  {"weekday": "Wed", "time": "11:55", "format": "short"},
   {"weekday": "Wed", "time": "19:55", "format": "short"},
+  {"weekday": "Wed", "time": "23:55", "format": "video"},
+  {"weekday": "Thu", "time": "11:55", "format": "short"},
+  {"weekday": "Thu", "time": "19:55", "format": "short"},
   {"weekday": "Thu", "time": "23:55", "format": "video"},
+  {"weekday": "Fri", "time": "11:55", "format": "short"},
   {"weekday": "Fri", "time": "19:55", "format": "short"},
+  {"weekday": "Fri", "time": "23:55", "format": "video"},
+  {"weekday": "Sat", "time": "11:55", "format": "short"},
+  {"weekday": "Sat", "time": "19:55", "format": "short"},
   {"weekday": "Sat", "time": "23:55", "format": "video"},
-  {"weekday": "Sun", "time": "19:55", "format": "short"}
+  {"weekday": "Sun", "time": "11:55", "format": "short"},
+  {"weekday": "Sun", "time": "19:55", "format": "short"},
+  {"weekday": "Sun", "time": "23:55", "format": "video"}
  ]
 }
