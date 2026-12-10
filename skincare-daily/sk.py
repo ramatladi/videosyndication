@@ -414,6 +414,7 @@ def fit100(t):
     if len(t) <= 100: return t
     tag = ' #shorts' if t.endswith(' #shorts') else ''; body = t[:len(t) - len(tag)]
     body = body[:100 - len(tag)].rsplit(' ', 1)[0].rstrip(' ,:;-')
+    if body.count('(') > body.count(')'): body = body[:body.rfind('(')].rstrip(' ,:;-')  # never leave a parenthesis open
     return body + tag
 
 

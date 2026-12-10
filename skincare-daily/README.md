@@ -85,3 +85,4 @@ out.length+' products'
   `plan` since `planheal` needs a manifest); every Nov/early-Dec gap except 28 Nov and 8 Dec had no eligible product; the 28 Nov
   pick failed `write`, and the 8 Dec pick (biolumin-c gel moisturiser 50 mL, regular video) again rendered under 45 s. Fix:
   `VIDEO_THIN_BAN` in `sk.py` keeps listings too thin for a regular video out of `video` slots (Shorts still allowed).
+  `fit100()` no longer leaves a parenthesis open when it cuts a title (11 Dec: "...Ingredients and Directions (Layering", fixed by hand).
