@@ -36,7 +36,7 @@ Every run works through these steps in order, before starting new work:
   classrooms, crayons, playgrounds, "the new kid", parents' rules).
 - **Never call the audience children.** Greet "everyone"; say "you".
 - Warm, wry, a little funny. Marco may make one gentle joke about himself per episode.
-- American English: US spelling (pedaling, color, favorite, mom), US references and units (dollars, miles, Fahrenheit, 401(k), the DMV, Thanksgiving). Non-US quote authors are fine — say in a few words who they were.
+- American English: US spelling (pedaling, color, favorite, mom), US references and units (dollars, miles, Fahrenheit, 401(k), the DMV, Thanksgiving).
 
 ## Never mention AI
 No caption, title, description, tag or spoken line may say or hint that AI or a computer wrote, made or
@@ -53,6 +53,14 @@ chose anything. Present every video as our own.
 - Each quote is under 25 words. No song lyrics, no poems or verse, no lines from films or TV.
 - No quotes from living politicians, no political, religious or divisive topics, no tragedy.
 - Don't reuse any quote already listed in `wisewords/EPISODES.md`.
+- **Never reveal who said a quote (Sello, 10 Dec 2026).** No spoken line, title, description, TikTok caption
+  or tag may name the quote's author or hint who it is ("a famous inventor", "the Revolution writer"). The quote
+  enters the story as something a character says, remembers, reads on a note or was told by someone in the story
+  ("Her grandma used to say:", "Earl had taped a card to the mirror:"), and Marco never says where it came from.
+  Still fill in `author` in the JSON and still confirm the wording and author on Wikiquote or Quote Investigator
+  (the accuracy rule below this list stays), and keep listing authors in EPISODES.md, which is never published.
+  `render.py` (run first by `make.sh`) stops with `QUOTE SOURCE REVEALED` if any author's name appears; rewrite
+  that line, never blank out the `author` field to get past it.
 
 ## Structure: one story told through six quotes
 Do NOT read a quote and then explain it. Marco tells ONE continuous story about one ordinary
@@ -130,7 +138,7 @@ inside the story, not the hook.
      "lines": ["spoken line", "spoken line", …]}   // one sentence or two short ones per line
   ],
   "youtube_title": "…under 70 chars, a story hook, no #shorts",   // see "Titles that get watched"
-  "description": "…2 sentences + 3–5 hashtags (no #shorts)…",
+  "description": "…2 sentences + 3–5 hashtags (no #shorts), no quote authors named…",
   "tiktok_caption": "…under 150 chars with 3–5 hashtags…",
   "tags": ["quotes", "life advice", …]
 }

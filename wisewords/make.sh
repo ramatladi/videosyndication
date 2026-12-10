@@ -16,6 +16,7 @@ M=~/.cache/kokoro; mkdir -p $M
 [ -s $M/kokoro.onnx ] || curl -sSL -o $M/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
 [ -s $M/voices.bin ] || curl -sSL -o $M/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
 
+CHECK_ONLY=1 python3 "$HERE/render.py" "$EP" /dev/null || exit 4
 echo "== voice"; python3 "$HERE/tts.py" "$EP"
 echo "== render (tall for TikTok/Instagram, wide for YouTube) in parallel"
 # fetch the scene clips once, before the two renders start (reel.py also downloads atomically)

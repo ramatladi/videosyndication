@@ -14,6 +14,35 @@ import scene
 import reel as reelmod
 
 EP = json.load(open(sys.argv[1])); SEGMENTS = EP["segments"]
+
+
+def _source_check(ep):
+    """Sello (10 Dec 2026): never reveal who a quote is from. The `author` field stays in the JSON for
+    the accuracy check and EPISODES.md, but no spoken line, title, description, caption or tag may name it."""
+    texts = []
+    for s in ep["segments"]:
+        for l in s["lines"]:
+            l = l["text"] if isinstance(l, dict) else l
+            if s.get("quote") and s["quote"].strip(" .") in l: continue  # the quote line itself
+            texts.append(("spoken line", l))
+    for k in ("youtube_title", "description", "tiktok_caption"):
+        if ep.get(k): texts.append((k, ep[k]))
+    texts += [("tag", t) for t in ep.get("tags", [])]
+    bad = []
+    for s in ep["segments"]:
+        a = re.sub(r"\(.*?\)", "", s.get("author") or "").strip()
+        if not a or a.lower() in ("wise words", "marco reyes"): continue
+        names = {a, a.split()[-1]}
+        for where, txt in texts:
+            for n in names:
+                if len(n) > 2 and re.search(r"\b" + re.escape(n) + r"\b", txt):
+                    bad.append(f'{where} names "{n}": {txt[:90]}')
+    if bad:
+        sys.exit("QUOTE SOURCE REVEALED (never say who said a quote):\n  " + "\n  ".join(dict.fromkeys(bad)))
+
+
+_source_check(EP)
+if os.environ.get("CHECK_ONLY"): sys.exit(0)
 OUT = sys.argv[2]
 FMT = sys.argv[3] if len(sys.argv) > 3 else "tall"
 WORK = os.environ.get("WORK", "/tmp/wisewords_work"); os.makedirs(WORK, exist_ok=True)
