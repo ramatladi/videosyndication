@@ -21,6 +21,7 @@ try:
 except Exception:
     STYLE_LABEL = {}
 STYLE_LABEL.setdefault('chill', 'Melodic House')
+STYLE_LABEL.update({'amapiano': 'Amapiano', 'rnb': 'R&B', 'hiphop': 'Hip Hop'})   # 10 Dec 2026 (Sello)
 
 
 FONT_URLS = {'IBMPlexSans-SemiBold.ttf': 'https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans/fonts/complete/ttf/IBMPlexSans-SemiBold.ttf',

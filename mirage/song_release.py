@@ -24,9 +24,11 @@ def pick_act(style, releases):
     for r in releases: used[r.get('artist')] = used.get(r.get('artist'), 0) + 1
     acts = [a for a in ROSTER[style] if not a.get('retired')]
     return min(acts, key=lambda a: (used.get(a['name'], 0), ROSTER[style].index(a)))
-# 24-slot style rotation (deep/melodic most often: they are most of Sello's library), no style twice in a row
-CYCLE = ['deep', 'melodic', 'progressive', 'afro', 'house', 'tropical', 'deep', 'nudisco', 'melodic', 'soulful', 'progressive', 'indiedance',
-         'deep', 'french', 'melodic', 'trance', 'afro', 'disco', 'deep', 'futurebass', 'melodic', 'tech', 'house', 'vocal']
+# 27-slot style rotation (deep/melodic most often: they are most of Sello's library), no style twice in a row.
+# amapiano, rnb and hiphop added 10 Dec 2026 (Sello), once each per cycle.
+CYCLE = ['deep', 'melodic', 'progressive', 'afro', 'rnb', 'house', 'tropical', 'deep', 'nudisco', 'melodic', 'soulful', 'progressive',
+         'amapiano', 'indiedance', 'deep', 'french', 'melodic', 'trance', 'afro', 'hiphop', 'disco', 'deep', 'futurebass', 'melodic', 'tech',
+         'house', 'vocal']
 KEYNAME = {'C': 'C', 'C#': 'C#', 'Db': 'Db', 'D': 'D', 'D#': 'D#', 'Eb': 'Eb', 'E': 'E', 'F': 'F', 'F#': 'F#', 'Gb': 'Gb', 'G': 'G',
            'G#': 'G#', 'Ab': 'Ab', 'A': 'A', 'A#': 'A#', 'Bb': 'Bb', 'B': 'B'}
 

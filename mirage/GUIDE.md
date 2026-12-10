@@ -142,6 +142,29 @@ Hit-writing rules (binding):
 Prompt additions: "<theme> love song, radio-ready pop topline over <genre>, chorus by 0:40, big catchy hook, emotional
 lead vocal, short intro" + the style palette as before.
 
+### Amapiano, R&B and Hip Hop (Sello, 10 Dec 2026)
+Three styles joined the rotation (`CYCLE` in `song_release.py`, now 27 slots, each new style once per cycle) with their own
+acts in `artists.json` (added by hand, not by `build_roster.py`). Every other rule still applies: love-song themes and the
+hit-writing rules, original lyrics, Mureka only, the photo tiers and rotation, nothing mentions AI.
+- **Amapiano** (`amapiano`): one act only, **Dr English Amapiano**, always sung in **English** (no other language, no
+  borrowed phrases). The act has no set gender: alternate a male and a female lead from one release to the next (look at
+  the act's previous spec). Palette: log-drum bass (the signature bouncing, pitched log drum), jazzy piano and Rhodes chords,
+  airy pads, shakers and cabasa, soft kick on 1 and 3 with off-kilter percussion, occasional sax or flute; 110-115 BPM,
+  minor keys or dorian; long instrumental breaks are fine but the chorus still lands by about 0:40.
+- **R&B** (`rnb`): acts named from combinations of US states and cities (Savannah Denver, Houston & Vermont …). Sung,
+  intimate and smooth: Rhodes or electric piano, warm sub or 808 bass, finger snaps or rim clicks, soft trap or swung
+  hi-hats, lush stacked backing vocals and ad-libs; 68-100 BPM (slow jams 68-80, midtempo 85-100), minor 7th and 9th
+  chords. Voice from the act as usual (duos and vocal groups: lead + harmonies).
+- **Hip Hop** (`hiphop`): acts named the same way (Oakland Minnesota, Queens Arizona …). Verses are **rapped** (clear,
+  rhythmic, conversational bars that tell the theme's story; mark them `[Verse 1 - Rap]` in the lyrics), the chorus is a
+  **sung** melodic hook with the title (rapper & singer acts sing it themselves; others get a sung hook in the same
+  gender). Clean lyrics: no profanity, no violence, no drugs, no brand names. Palette: either boom-bap (dusty piano or soul
+  chords, upright-style bass, crisp swung drums, vinyl warmth; 86-96 BPM) or melodic trap (808 bass, rolling hi-hats,
+  sparse piano/guitar; 130-150 BPM half-time). Prompt opens "<theme> love song, radio-ready hip hop, rapped verses, sung
+  catchy hook, chorus by 0:40" and names the rapper's voice (male/female, tone, flow).
+- Labels and text: the video shows "Amapiano", "R&B" or "Hip Hop"; `describe.py` uses genre tags for them instead of the
+  house tags.
+
 ### Lyrics in the description (Sello, 29 Nov 2026)
 `describe.py` puts the theme and the full lyrics of a sung song into the YouTube description (found in the spec by title,
 or `--spec`), adds love-song search tags ("<title> lyrics", "love song", "breakup song" … by theme), and credits every

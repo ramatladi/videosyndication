@@ -11,7 +11,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 GENRE = {'disco': 'Disco', 'nudisco': 'Nu-Disco', 'afro': 'Afro House', 'deep': 'Deep House', 'melodic': 'Melodic House',
          'tropical': 'Tropical House', 'house': 'House', 'vocal': 'Vocal House', 'tech': 'Tech House', 'progressive': 'Progressive House',
-         'chill': 'Chill House', 'french': 'French House', 'trance': 'Trance', 'futurebass': 'Future Bass', 'indiedance': 'Indie Dance', 'funky': 'Funky House', 'soulful': 'Soulful House', 'organic': 'Organic House'}
+         'chill': 'Chill House', 'french': 'French House', 'trance': 'Trance', 'futurebass': 'Future Bass', 'indiedance': 'Indie Dance', 'funky': 'Funky House', 'soulful': 'Soulful House', 'organic': 'Organic House',
+         'amapiano': 'Amapiano', 'rnb': 'R&B', 'hiphop': 'Hip Hop'}
 TAGS = {'disco': ['disco', 'discohouse', 'funkydisco'], 'nudisco': ['nudisco', 'discohouse', 'indiedance'],
         'afro': ['afrohouse', 'afrobeats', 'amapiano'], 'deep': ['deephouse', 'chillhouse', 'lofihouse'],
         'melodic': ['melodichouse', 'melodictechno', 'chillout'], 'tropical': ['tropicalhouse', 'summervibes', 'beachhouse'],
@@ -19,7 +20,8 @@ TAGS = {'disco': ['disco', 'discohouse', 'funkydisco'], 'nudisco': ['nudisco', '
         'tech': ['techhouse', 'clubmusic', 'minimalhouse'], 'progressive': ['progressivehouse', 'summermusic', 'edm'],
         'soulful': ['soulfulhouse', 'deephouse', 'housemusic'], 'french': ['frenchhouse', 'filterhouse', 'discohouse'],
         'trance': ['trance', 'upliftingtrance', 'progressivetrance'], 'futurebass': ['futurebass', 'chillmusic', 'melodicbass'],
-        'indiedance': ['indiedance', 'nudisco', 'darkdisco']}
+        'indiedance': ['indiedance', 'nudisco', 'darkdisco'], 'amapiano': ['amapiano', 'amapianomix', 'logdrum'],
+        'rnb': ['rnb', 'rnbsoul', 'slowjams'], 'hiphop': ['hiphop', 'rap', 'lovesong']}
 USES = {'disco': 'sunset drives, rooftop parties and dancing at home', 'nudisco': 'late-night drives, city lights and dance floors',
         'afro': 'beach parties, workouts and sunset sessions', 'deep': 'pool days, night swims, studying and relaxing',
         'melodic': 'road trips, sunsets and focus sessions', 'tropical': 'beach days, pool parties and summer mornings',
@@ -27,7 +29,9 @@ USES = {'disco': 'sunset drives, rooftop parties and dancing at home', 'nudisco'
         'tech': 'club nights, gym sessions and driving', 'progressive': 'festival sunsets, road trips and running',
         'soulful': 'golden-hour drives, Sunday sessions and dinner parties', 'french': 'late-night drives, house parties and dancing',
         'trance': 'festival sunsets, night drives and workouts', 'futurebass': 'sunset drives, gaming sessions and feel-good days',
-        'indiedance': 'late-night drives, warehouse parties and running'}
+        'indiedance': 'late-night drives, warehouse parties and running', 'amapiano': 'weekend braais, rooftop parties and dancing',
+        'rnb': 'late nights, slow dances and quiet drives', 'hiphop': 'night drives, workouts and good-mood days'}
+NOT_HOUSE = {'amapiano': ['amapiano music', 'amapiano songs'], 'rnb': ['rnb music', 'r&b love song'], 'hiphop': ['hip hop music', 'rap love song']}
 
 
 PHOTO_TAG = {'bikini': 'bikini beach', 'fashion': 'summer fashion', 'nature': 'tropical scenery', 'couple': 'romantic couple'}
@@ -95,7 +99,7 @@ def make(title, style, key, bpm, fmt, mood, photographer, photo_page, photo_kind
         f'{g.lower()} {"short" if short else "music"} 2026.',
         '',
         hashtags])
-    tag_list = [g.lower(), f'{g.lower()}{" song" if vocals else " instrumental"}', f'{g.lower()} 2026', 'vocal house' if vocals else 'instrumental', 'house music', 'summer mix', 'beach vibes',
+    tag_list = [g.lower(), f'{g.lower()}{" song" if vocals else " instrumental"}', f'{g.lower()} 2026', *(NOT_HOUSE[style] if style in NOT_HOUSE else ['vocal house' if vocals else 'instrumental', 'house music']), 'summer mix', 'beach vibes',
                 artist, 'Mirage Tropical Records', title, f'{artist} {title}', PHOTO_TAG.get(photo_kind, 'summer vibes'), 'summer vibes', key] + (ttags + [f'{title} lyrics'] if theme or lyrics else [])
     assert len(text) <= 5000, f'description too long ({len(text)}): shorten the mood line'
     return {'yt_title': yt_title, 'description': text, 'tags': tag_list}

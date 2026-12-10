@@ -1,6 +1,6 @@
 {
- "note": "Mirage Tropical Records roster (Sello, 1 Nov 2026: up to 1000 DJs and artists, male/female and many heritages). All acts are fictional. Releases rotate through each style's roster: song_release.py next picks the act in the style with the fewest releases (roster order breaks ties). \"heritage\" is the cultural origin of the names used. The 15 original acts (original: true) come first. Rebuild with mirage/roster/build_roster.py.",
- "count": 1000,
+ "note": "Mirage Tropical Records roster (Sello, 1 Nov 2026: up to 1000 DJs and artists, male/female and many heritages). All acts are fictional. Releases rotate through each style's roster: song_release.py next picks the act in the style with the fewest releases (roster order breaks ties). \"heritage\" is the cultural origin of the names used. The 15 original acts (original: true) come first. Rebuild with mirage/roster/build_roster.py. Since 10 Dec 2026 (Sello): amapiano (one act, Dr English Amapiano, English lyrics), rnb and hiphop (acts named from combinations of US states and cities) were added by hand; build_roster.py does not know them, so keep them if the roster is ever rebuilt.",
+ "count": 1033,
  "roster": {
   "deep": [
    {"name": "Saltglass Society", "kind": "producer collective", "line": "late-night deep house from the coast", "gender": "unspecified", "heritage": "unspecified", "original": true},
@@ -1031,6 +1031,45 @@
    {"name": "Karim Jade", "kind": "producer", "gender": "male", "heritage": "Lebanese/Levantine", "line": "dark-disco indie dance"},
    {"name": "Myrto Nova", "kind": "producer", "gender": "female", "heritage": "Greek/Cypriot", "line": "post-punk indie dance grooves"},
    {"name": "Siyabonga Serenade", "kind": "multi-instrumentalist", "gender": "male", "heritage": "Southern African (Zulu/Xhosa)", "line": "synth-and-guitar indie dance"}
+  ],
+  "amapiano": [
+   {"name": "Dr English Amapiano", "kind": "producer & vocalist", "gender": "unspecified", "heritage": "unspecified", "line": "amapiano with English lyrics, log drums and jazzy keys", "original": true}
+  ],
+  "rnb": [
+   {"name": "Savannah Denver", "kind": "vocalist", "gender": "female", "heritage": "American (US)", "line": "silky late-night R&B"},
+   {"name": "Austin Carolina", "kind": "vocalist", "gender": "male", "heritage": "American (US)", "line": "smooth falsetto R&B"},
+   {"name": "Georgia Malibu", "kind": "singer-songwriter", "gender": "female", "heritage": "American (US)", "line": "soulful slow-jam R&B"},
+   {"name": "Phoenix Tennessee", "kind": "vocalist", "gender": "male", "heritage": "American (US)", "line": "warm 90s-style R&B"},
+   {"name": "Houston & Vermont", "kind": "duo", "gender": "mixed", "heritage": "American (US)", "line": "R&B love duets"},
+   {"name": "Charlotte Reno", "kind": "vocalist", "gender": "female", "heritage": "American (US)", "line": "modern alt-R&B"},
+   {"name": "Jackson Seattle", "kind": "singer-songwriter", "gender": "male", "heritage": "American (US)", "line": "Rhodes-led neo-soul R&B"},
+   {"name": "Madison Ohio", "kind": "vocalist", "gender": "female", "heritage": "American (US)", "line": "sultry midtempo R&B"},
+   {"name": "Memphis Avenue", "kind": "vocal group", "gender": "male", "heritage": "American (US)", "line": "harmony-rich R&B group"},
+   {"name": "Tulsa Montana", "kind": "vocalist", "gender": "female", "heritage": "American (US)", "line": "breezy summer R&B"},
+   {"name": "Orlando Maine", "kind": "vocalist", "gender": "male", "heritage": "American (US)", "line": "velvet-voiced bedroom R&B"},
+   {"name": "Boston & Sedona", "kind": "duo", "gender": "female", "heritage": "American (US)", "line": "two-voice harmony R&B"},
+   {"name": "Virginia Laredo", "kind": "singer-songwriter", "gender": "female", "heritage": "American (US)", "line": "acoustic-tinged R&B"},
+   {"name": "Detroit Kansas", "kind": "vocalist", "gender": "male", "heritage": "American (US)", "line": "gospel-rooted R&B"},
+   {"name": "Cheyenne Atlanta", "kind": "vocalist", "gender": "female", "heritage": "American (US)", "line": "glossy pop-R&B"},
+   {"name": "Dallas Delaware", "kind": "vocal group", "gender": "mixed", "heritage": "American (US)", "line": "R&B harmony collective"}
+  ],
+  "hiphop": [
+   {"name": "Oakland Minnesota", "kind": "rapper", "gender": "male", "heritage": "American (US)", "line": "laid-back West Coast love raps"},
+   {"name": "Queens Arizona", "kind": "rapper", "gender": "female", "heritage": "American (US)", "line": "sharp, melodic rap"},
+   {"name": "Brooklyn Nevada", "kind": "rapper", "gender": "male", "heritage": "American (US)", "line": "boom-bap storytelling"},
+   {"name": "Miami Wyoming", "kind": "rapper & singer", "gender": "female", "heritage": "American (US)", "line": "sung hooks over trap drums"},
+   {"name": "Chicago Delaware", "kind": "rapper", "gender": "male", "heritage": "American (US)", "line": "soulful sample-style hip hop"},
+   {"name": "Harlem Oregon", "kind": "rapper", "gender": "male", "heritage": "American (US)", "line": "smooth jazz-rap"},
+   {"name": "Dallas Idaho", "kind": "rapper", "gender": "female", "heritage": "American (US)", "line": "confident Southern flow"},
+   {"name": "Tampa & Utah", "kind": "duo", "gender": "male", "heritage": "American (US)", "line": "rap duo with sung hooks"},
+   {"name": "Nashville Bronx", "kind": "rapper & singer", "gender": "male", "heritage": "American (US)", "line": "melodic hip hop"},
+   {"name": "Cleveland Hawaii", "kind": "rapper", "gender": "female", "heritage": "American (US)", "line": "warm, laid-back rap"},
+   {"name": "Philly Alabama", "kind": "rapper", "gender": "male", "heritage": "American (US)", "line": "punchy East Coast bars"},
+   {"name": "Biloxi & Raleigh", "kind": "duo", "gender": "mixed", "heritage": "American (US)", "line": "rap and R&B duets"},
+   {"name": "Newark Missouri", "kind": "rapper", "gender": "male", "heritage": "American (US)", "line": "late-night trap soul"},
+   {"name": "Boise Louisiana", "kind": "rapper & singer", "gender": "female", "heritage": "American (US)", "line": "bouncy Southern hip hop"},
+   {"name": "Richmond Alaska", "kind": "rapper", "gender": "male", "heritage": "American (US)", "line": "lo-fi love raps"},
+   {"name": "Vegas Kentucky", "kind": "crew", "gender": "mixed", "heritage": "American (US)", "line": "hip hop crew, rap and sung hooks"}
   ]
  }
 }
