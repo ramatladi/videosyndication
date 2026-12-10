@@ -150,6 +150,15 @@ format pattern flips every 4 days (S V S V | V S V S) so every genre gets both f
 19:37 (23:55 video) tasks simply stop on the days that are not theirs. The 07:43 11:55-Short task is switched off.
 "rnb" songs are R&B/pop crossovers (a pop-leaning topline over R&B production). Budget: 30 credits a day again.
 
+### Hit-style titles on every upload (Sello, 10 Dec 2026)
+Every sung release uses the hit format: YouTube title `<Act> - <Title> | <2 style references> | <use>, <theme song>`
+(e.g. "Dr English Amapiano - Start Again Slowly | Black Coffee Sounds, Kabza Vibes | Beach Music, Love Song"; Shorts add
+" #shorts"; max 100 characters), and the description opens with "🔥 Written to be a hit…" and "🎧 For fans of <4 popular
+artists> (an original Mirage Tropical Records song, not affiliated with them)", plus "<artist> style" tags. `describe.py`
+does this automatically from `HIT_REFS` / `HIT_USES` per style (varied by title); `--sounds-like`, `--uses` and `--fans`
+override it. References only describe the sound ("Style", "Vibes", "Sounds", "Rhythm", "Flow"), never "feat." or anything
+that suggests the named artists made or endorsed the song.
+
 ### Unique design for every upload (Sello, 10 Dec 2026)
 "Each video must be unique, including art work, where artist name and song are placed in the video, including text type,
 color, etc." `mirage/design.py` gives every release its own design and `song_release.py build` stores it in the spec

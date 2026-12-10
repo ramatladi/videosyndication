@@ -34,6 +34,52 @@ USES = {'disco': 'sunset drives, rooftop parties and dancing at home', 'nudisco'
 NOT_HOUSE = {'amapiano': ['amapiano music', 'amapiano songs'], 'rnb': ['rnb music', 'r&b love song'], 'hiphop': ['hip hop music', 'rap love song']}
 
 
+# Hit format by default (Sello, 10 Dec 2026: "they must use today's hit-style titles"): per style, title references
+# ("<Artist> Style/Vibes/Sounds/Rhythm") and the comparable popular artists for the "For fans of" line. They describe
+# the sound only; the description says the song is original and not affiliated with them.
+HIT_REFS = {
+    'deep': (['Black Coffee Sounds', 'Lane 8 Vibes', 'Kerri Chandler Style', 'Disclosure Vibes'], 'Black Coffee, Lane 8, Kerri Chandler, Disclosure'),
+    'melodic': (['Ben Böhmer Vibes', 'Lane 8 Style', 'RÜFÜS DU SOL Sounds', 'Tinlicker Vibes'], 'Ben Böhmer, Lane 8, RÜFÜS DU SOL, Tinlicker'),
+    'progressive': (['Eric Prydz Style', 'Avicii Vibes', 'Deadmau5 Sounds'], 'Eric Prydz, Avicii, Deadmau5, Cristoph'),
+    'afro': (['Black Coffee Sounds', 'Keinemusik Vibes', 'Rampa Style', 'Adam Port Vibes'], 'Black Coffee, Keinemusik, Adam Port, Rampa'),
+    'house': (['David Guetta Rhythm', 'Calvin Harris Style', 'Fisher Vibes'], 'David Guetta, Calvin Harris, Fisher, Purple Disco Machine'),
+    'tropical': (['Kygo Style', 'Thomas Jack Vibes', 'Matoma Sounds', 'Felix Jaehn Vibes'], 'Kygo, Thomas Jack, Matoma, Felix Jaehn'),
+    'nudisco': (['Purple Disco Machine Vibes', 'Dua Lipa Groove', 'Breakbot Style'], 'Purple Disco Machine, Dua Lipa, Breakbot, Parcels'),
+    'soulful': (['Black Coffee Sounds', 'Louie Vega Style', 'Disclosure Vibes'], 'Black Coffee, Louie Vega, Disclosure, Honey Dijon'),
+    'indiedance': (['Bob Moses Sounds', 'Moderat Style', 'Tale Of Us Vibes'], 'Bob Moses, Moderat, Tale Of Us, Röyksopp'),
+    'french': (['Daft Punk Style', 'Justice Vibes', 'Cassius Sounds'], 'Daft Punk, Justice, Cassius, Breakbot'),
+    'trance': (['Armin van Buuren Style', 'Above & Beyond Vibes', 'Tiësto Sounds'], 'Armin van Buuren, Above & Beyond, Tiësto, Gareth Emery'),
+    'disco': (['Purple Disco Machine Vibes', 'Nile Rodgers Groove', 'Dua Lipa Disco'], 'Purple Disco Machine, Nile Rodgers, Dua Lipa, Jessie Ware'),
+    'futurebass': (['Illenium Style', 'Flume Vibes', 'San Holo Sounds'], 'Illenium, Flume, San Holo, Said The Sky'),
+    'tech': (['Fisher Vibes', 'Chris Lake Style', 'John Summit Sounds'], 'Fisher, Chris Lake, John Summit, Dom Dolla'),
+    'vocal': (['David Guetta Rhythm', 'Duke Dumont Vibes', 'Jax Jones Style'], 'David Guetta, Duke Dumont, Jax Jones, Joel Corry'),
+    'amapiano': (['Black Coffee Sounds', 'Kabza Vibes', 'Uncle Waffles Style', 'Tyla Vibes'], 'Black Coffee, Kabza De Small, Uncle Waffles, Tyla'),
+    'hiphop': (['J. Cole Flow', 'Drake Vibes', 'Kendrick Style', 'Anderson .Paak Vibes'], 'J. Cole, Drake, Kendrick Lamar, Anderson .Paak'),
+    'rnb': (['SZA Style', 'Ed Sheeran Pop Vibes', 'H.E.R. Vibes', 'Jhené Aiko Style'], 'SZA, Ed Sheeran, H.E.R., Jhené Aiko'),
+}
+HIT_USES = {'amapiano': ['Beach Music', 'Party Music', 'Dance Music'], 'hiphop': ['Road Trip Music', 'Workout Music', 'Late Night Music'],
+            'rnb': ['Late Night Music', 'Slow Dance Music', 'Chill Music'], 'tropical': ['Beach Music', 'Summer Music', 'Pool Party Music'],
+            'deep': ['Late Night Music', 'Chill Music', 'Study Music'], 'melodic': ['Road Trip Music', 'Hiking Sounds', 'Sunset Music'],
+            'progressive': ['Road Trip Music', 'Running Music', 'Sunset Music'], 'trance': ['Workout Music', 'Night Drive Music', 'Festival Music'],
+            'tech': ['Workout Music', 'Club Music', 'Driving Music']}
+THEME_SONG = [('break-up', 'Breakup Song'), ('heartbreak', 'Heartbreak Song'), ('missing', 'Missing You Song'), ('commitment', 'Wedding Song'),
+              ('', 'Love Song')]
+
+
+def hit_parts(style, title, theme, artist, short):
+    """Default hit-style title parts (title references, uses) and the 'For fans of' artists, varied by title, <= 100 chars."""
+    refs, fans = HIT_REFS.get(style, (['David Guetta Rhythm', 'Kygo Style'], 'David Guetta, Kygo, Calvin Harris'))
+    h = sum(map(ord, title))
+    uses_pool = HIT_USES.get(style, ['Road Trip Music', 'Beach Music', 'Party Music'])
+    song = next(v for k, v in THEME_SONG if k in (theme or ''))
+    for n_refs, n_uses in ((2, 2), (2, 1), (1, 2), (1, 1), (0, 1)):
+        r = [refs[(h + i) % len(refs)] for i in range(n_refs)]
+        u = ([uses_pool[h % len(uses_pool)]] if n_uses == 2 else []) + [song]
+        t = f'{artist} - {title} | ' + (', '.join(r) + ' | ' if r else '') + ', '.join(u) + (' #shorts' if short else '')
+        if len(t) <= 100: return ', '.join(r), ', '.join(u), fans
+    return '', song, fans
+
+
 PHOTO_TAG = {'bikini': 'bikini beach', 'fashion': 'summer fashion', 'nature': 'tropical scenery', 'couple': 'romantic couple'}
 # Love-song search words per theme (every song is about a moment in a romantic relationship, Sello 29 Nov 2026)
 THEME_TAGS = [('break-up', ['breakup song', 'sad love song']), ('heartbreak', ['heartbreak song', 'sad love song']),
@@ -79,8 +125,12 @@ def make(title, style, key, bpm, fmt, mood, photographer, photo_page, photo_kind
     # Hit format (Sello, 10 Dec 2026): "Act - Title | Kygo Style, Black Coffee Sounds | Road Trip Music, Love Song".
     # The references describe the sound only ("Style", "Sounds", "Vibes", "Rhythm"); never "feat." or anything that
     # suggests the named artists made or endorsed the song.
+    if sounds_like is None and vocals:          # hit format is the default for every sung release
+        sounds_like, uses, fans = hit_parts(style, title, theme, artist, short)
     if sounds_like:
         yt_title = f'{artist} - {title} | {sounds_like} | {uses or g}' + (' #shorts' if short else '')
+    elif uses:
+        yt_title = f'{artist} - {title} | {uses}' + (' #shorts' if short else '')
         assert len(yt_title) <= 100, f'title too long for YouTube ({len(yt_title)}): shorten the references or uses'
     tags = TAGS.get(style, [g.lower().replace(' ', '').replace('-', '')])
     hashtags = ' '.join('#' + t for t in tags + ([] if vocals else ['instrumental']) + ['summermix', re.sub(r'[^A-Za-z0-9]', '', artist), 'MirageTropicalRecords'] + (['shorts'] if short else []))
