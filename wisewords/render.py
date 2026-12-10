@@ -2,11 +2,11 @@
 
 usage: python3 render.py episode.json out.mp4 [tall|wide]
   tall = 1080x1920 (TikTok / Instagram Reels), wide = 1920x1080 (regular YouTube video).
-Marco and his studio fill the whole frame; headline, captions and the quote card float on top.
+Marco and his studio fill the whole frame. No text on screen: no title, headline, captions or quote card.
 """
 import os, sys, json, io, subprocess, random, math, re
 import numpy as np, soundfile as sf, cairosvg, cv2
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, D)
@@ -17,15 +17,10 @@ OUT = sys.argv[2]
 FMT = sys.argv[3] if len(sys.argv) > 3 else "tall"
 WORK = os.environ.get("WORK", "/tmp/wisewords_work"); os.makedirs(WORK, exist_ok=True)
 
-FONTS = os.path.join(D, "fonts")
-SERIF = os.path.join(FONTS, "SourceSerif4-Bold.ttf")
-SANS_B = os.path.join(FONTS, "IBMPlexSans-Bold.ttf")
-SANS_S = os.path.join(FONTS, "IBMPlexSans-SemiBold.ttf")
 W, H = (1080, 1920) if FMT == "tall" else (1920, 1080)
 FPS, TOTAL = 30, 175.0
 NFR = int(TOTAL * FPS)
 
-RED = (215, 38, 46); WHITE = (244, 241, 234); GOLD = (217, 180, 90); NAVY = (16, 24, 42)
 
 # ---------- timeline ----------
 lines = json.load(open(os.path.join(WORK, "lines.json")))
@@ -164,100 +159,11 @@ def view(si, tt):
     cx = min(max(cx, vw / 2), VW - vw / 2); cy = min(max(cy, vh / 2), VH - vh / 2)
     return cx - vw / 2, cy - vh / 2, vw, vh
 
-# ---------- fonts & overlays ----------
-def F(p, s): return ImageFont.truetype(p, s)
-def wrap(text, font, maxw):
-    ws, ls, cur = text.split(), [], ""
-    for w_ in ws:
-        t_ = (cur + " " + w_).strip()
-        if font.getlength(t_) > maxw and cur: ls.append(cur); cur = w_
-        else: cur = t_
-    ls.append(cur); return ls
-
-if FMT == "wide":
-    f_title, f_sub, f_head, f_cap = F(SERIF, 58), F(SANS_S, 24), F(SANS_B, 38), F(SANS_B, 52)
-    f_q, f_qs, f_qm, f_au = F(SERIF, 44), F(SERIF, 38), F(SERIF, 130), F(SANS_S, 30)
-    TITLE_XY, SUB_XY, HEAD_Y, HEAD_H = (56, 30), (58, 100), H - 292, 64
-    CAP_CY, CAP_MAXW, CAP_LH = H - 140, W - 360, 64
-    CARD_X, CARD_W, CARD_TOP, CARD_BOTTOM = 1150, 712, 170, None
-else:
-    f_title, f_sub, f_head, f_cap = F(SERIF, 66), F(SANS_S, 28), F(SANS_B, 42), F(SANS_B, 60)
-    f_q, f_qs, f_qm, f_au = F(SERIF, 50), F(SERIF, 43), F(SERIF, 140), F(SANS_S, 34)
-    TITLE_XY, SUB_XY, HEAD_Y, HEAD_H = (48, 44), (50, 124), 196, 76
-    CAP_CY, CAP_MAXW, CAP_LH = 1300, W - 100, 74
-    CARD_X, CARD_W, CARD_TOP, CARD_BOTTOM = 44, W - 88, None, H - 56
-
-# static overlay: shading, vignette, show title, LIVE pill
+# ---------- overlay: a soft vignette only, no text on screen ----------
 yy = np.linspace(0, 1, H)[:, None]; xx = np.linspace(0, 1, W)[None, :]
-top = np.clip(1 - yy / (0.17 if FMT == "wide" else 0.16), 0, 1) ** 1.6 * 0.75
-bot_start = 0.66 if FMT == "wide" else 0.55
-bot = np.clip((yy - bot_start) / (1 - bot_start), 0, 1) ** 1.2 * (0.82 if FMT == "wide" else 0.86)
 vig = np.clip((np.sqrt(((xx - 0.5) / 0.75) ** 2 + ((yy - 0.47) / 0.75) ** 2) - 0.55) / 0.45, 0, 1) * 0.45
-alpha = np.clip(1 - (1 - top) * (1 - bot) * (1 - vig), 0, 1)
-shade = np.zeros((H, W, 4), np.uint8); shade[..., 0:3] = (8, 10, 18); shade[..., 3] = (alpha * 255).astype(np.uint8)
+shade = np.zeros((H, W, 4), np.uint8); shade[..., 0:3] = (8, 10, 18); shade[..., 3] = (vig * 255).astype(np.uint8)
 overlay = Image.fromarray(shade, "RGBA")
-od = ImageDraw.Draw(overlay)
-od.text(TITLE_XY, EP.get("title", "Wise Words"), font=f_title, fill=WHITE)
-od.text(SUB_XY, EP.get("subtitle", "WITH MARCO REYES  ·  STORY NIGHT"), font=f_sub, fill=GOLD)
-lw = f_sub.getlength("LIVE") + 40; lx1 = W - 48; ly0 = TITLE_XY[1] + 18
-od.rounded_rectangle((lx1 - lw, ly0, lx1, ly0 + 46), 8, fill=RED)
-od.ellipse((lx1 - lw + 12, ly0 + 18, lx1 - lw + 22, ly0 + 28), fill=(255, 255, 255))
-od.text((lx1 - lw / 2 + 8, ly0 + 23), "LIVE", font=f_sub, fill=(255, 255, 255), anchor="mm")
-
-head_bands = []
-for s in SEGMENTS:
-    tw = f_head.getlength(s["head"])
-    im = Image.new("RGBA", (int(tw + 88), HEAD_H), RED + (255,)); dd = ImageDraw.Draw(im)
-    dd.rectangle((0, 0, 10, HEAD_H), fill=GOLD)
-    dd.text((44, HEAD_H // 2), s["head"], font=f_head, fill=(255, 255, 255), anchor="lm")
-    head_bands.append(im)
-
-# ---------- captions ----------
-def chunks(text, maxc=34):
-    ws, out, cur = text.split(), [], ""
-    for w_ in ws:
-        if cur and len(cur) + 1 + len(w_) > maxc: out.append(cur); cur = w_
-        else: cur = (cur + " " + w_).strip()
-    if cur: out.append(cur)
-    return out
-caps = []
-for l in lines:
-    ch = chunks(SEGMENTS[l["seg"]]["lines"][l["line"]])
-    tot = sum(len(c) for c in ch); t0 = l["start"]
-    for c in ch:
-        dur = l["dur"] * len(c) / tot
-        caps.append((t0, t0 + dur + (gap * 0.6 if c == ch[-1] else 0), c)); t0 += dur
-cap_cache = {}
-def cap_img(text):
-    if text not in cap_cache:
-        ls = wrap(text, f_cap, CAP_MAXW)
-        im = Image.new("RGBA", (W, CAP_LH * len(ls) + 40), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
-        for i, ln in enumerate(ls):
-            dd.text((W // 2, 20 + CAP_LH // 2 + i * CAP_LH), ln, font=f_cap, fill=(255, 255, 255), anchor="mm",
-                    stroke_width=6, stroke_fill=(10, 10, 16))
-        cap_cache[text] = im
-    return cap_cache[text]
-
-# ---------- quote card ----------
-card_cache = {}
-def card(si, prog, fade):
-    key = (si, round(prog, 2), prog >= 1, round(fade, 1))
-    if key in card_cache: return card_cache[key]
-    s = SEGMENTS[si]; fq, lh = f_q, int(f_q.size * 1.3)
-    ls = wrap(s["quote"], fq, CARD_W - 120)
-    if len(ls) > 4: fq, lh = f_qs, int(f_qs.size * 1.3); ls = wrap(s["quote"], fq, CARD_W - 120)
-    ch = 120 + lh * len(ls) + 80
-    im = Image.new("RGBA", (CARD_W, ch), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
-    a = int(232 * fade)
-    dd.rounded_rectangle((0, 0, CARD_W - 1, ch - 1), 22, fill=NAVY + (a,), outline=GOLD + (int(200 * fade),), width=3)
-    dd.text((34, -18), "“", font=f_qm, fill=GOLD + (int(255 * fade),))
-    k = round(len(s["quote"].split()) * prog); shown = 0
-    for i, ln in enumerate(ls):
-        ws = ln.split(); take = ws[:max(0, k - shown)]; shown += len(ws)
-        if take: dd.text((60, 104 + i * lh), " ".join(take), font=fq, fill=WHITE + (int(255 * fade),))
-    if prog >= 1: dd.text((60, ch - 62), "— " + s["author"], font=f_au, fill=GOLD + (int(255 * fade),))
-    card_cache[key] = im
-    return im
 
 # ---------- frames ----------
 PREV = [float(x) for x in os.environ.get("PREVIEW", "").split(",") if x]
@@ -269,7 +175,7 @@ random.seed(3); blinks = set()
 tb = 1.5
 while tb < TOTAL:
     f0 = int(tb * FPS); blinks.update(range(f0, f0 + 4)); tb += random.uniform(2.8, 5.5)
-ci, mouth_prev = 0, 0
+mouth_prev = 0
 for fi in (sorted(int(x * FPS) for x in PREV) if PREV else range(NFR)):
     tt = fi / FPS
     si = max(i for i, s in enumerate(seg_starts) if s <= tt)
@@ -295,22 +201,6 @@ for fi in (sorted(int(x * FPS) for x in PREV) if PREV else range(NFR)):
       fr.paste(him, (hxy[0] - box[0], hxy[1] - box[1]), him)
       fr = Image.fromarray(cv2.resize(np.asarray(fr), (W, H), interpolation=cv2.INTER_LINEAR))
     fr.paste(overlay, (0, 0), overlay)
-    # headline slides in
-    slide = min(1.0, local / 0.45); hb = head_bands[si]
-    fr.paste(hb, (int(-hb.width * (1 - slide) ** 3), HEAD_Y), hb)
-    # captions
-    while ci < len(caps) - 1 and caps[ci][1] < tt and caps[ci + 1][0] <= tt: ci += 1
-    if caps[ci][0] <= tt <= caps[ci][1]:
-        c = cap_img(caps[ci][2]); fr.paste(c, (0, int(CAP_CY - c.height / 2)), c)
-    # quote card types out as Marco says the quote, then stays for the chapter
-    t_on = qt[0] if qt else seg_starts[si] + 1.0
-    if tt >= t_on - 0.3:
-        prog = min(1.0, local / 3.0) if qt is None else max(0.0, min(1.0, (tt - qt[0]) / max(qt[1], 1.0)))
-        fade = min(1.0, (tt - t_on + 0.3) / 0.35)
-        out = max(0.0, min(1.0, (seg_ends[si] - tt) / 0.35)) if si < len(SEGMENTS) - 1 else 1.0
-        cd = card(si, prog, min(fade, out))
-        y = CARD_TOP if CARD_TOP is not None else CARD_BOTTOM - cd.height
-        fr.paste(cd, (CARD_X, int(y + 24 * (1 - fade))), cd)
     if PREV: fr.save(os.path.join(WORK, f"{FMT}_{fi}.png")); continue
     ff.stdin.write(fr.tobytes())
     if fi % 750 == 0: print(FMT, "frame", fi, flush=True)

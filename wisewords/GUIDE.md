@@ -7,7 +7,11 @@ green cardigan and gold glasses parked on his bald head — fills the screen fro
 warm study (night-city window, bookshelf, banker's lamp, vintage microphone). He tells one short story,
 and every turn in the story lands on a famous quote; he raises an open hand as he says each quote.
 The studio art lives in `wisewords/scene.py`; `render.py` handles the camera (alternating wide and close
-shots), captions, headline band and the quote card.
+shots).
+
+**No text on screen (Sello, 10 Dec 2026).** Episodes show no quotes, captions, titles, headline bands,
+LIVE pill or lettering of any kind: Marco's voice carries everything. `render.py` draws none of them;
+never add text back.
 
 ## Where episodes go (from ww030, 23 Oct 2026)
 - YouTube channel "Marco Reyes - Mr. Wise Words" (@MrWiseWords, Metricool brand 7614792): from 30 Nov 2026 THREE uploads a day (Sello, 29 Nov 2026; it was six), every one a different episode: 2 Shorts (the 1080×1920 file, YouTube type "short") at 08:00 and 18:00 America/New_York, and 1 regular video (the 1920×1080 file, YouTube type "video") at 20:00. The 12:00 Short, 15:00 video and 22:00 Short are retired: never fill them. Why: at six a day the channel averaged about 20 views an upload, and after 15 Nov most uploads got 1–6 views; fewer, stronger episodes get more of YouTube's test audience each.
@@ -62,13 +66,13 @@ stock-ticker or finance-jargon framing (indices, "trading at", "closed higher") 
    never once driven a car. Then the bus route was cut."). Viewers decide in the first two seconds
    whether to keep watching; a greeting there loses them. Then "Good evening, everyone. I'm Marco
    Reyes, and this is Wise Words." + who the story is about (≈4–5 lines in all). The open segment's
-   `quote` card carries the same hook in a few words.
+   `quote` field carries the same hook in a few words (it is not shown on screen).
 2–7. Six chapters (`head`: "CHAPTER N: SHORT TITLE"), 4–5 lines each: what happens, how the
    quote enters (a memory, a note, something a friend says), the quote spoken in full as its
    own line, then the action it leads to.
 8. Sign-off — a one-line recap of the six lessons as actions, then "I'm Marco Reyes. Good night."
-The on-screen quote card types out exactly when Marco says the quote, so the quote line must
-contain the quote's words as written in `quote`.
+Marco raises his hand exactly when he says the quote (nothing is shown on screen), so the quote line
+must contain the quote's words as written in `quote`.
 
 About **400–430 spoken words** in total. The renderer stops with `SCRIPT TOO LONG` / `SCRIPT TOO
 SHORT` and the number of seconds to cut or add.
@@ -100,10 +104,9 @@ inside the story, not the hook.
 ## Episode JSON (`wisewords/episodes/wwNNN.json`)
 ```
 {
-  "title": "Wise Words", "subtitle": "WITH MARCO REYES  ·  STORY NIGHT",
   "voice": "am_onyx", "speed": 0.86,
   "segments": [
-    {"head": "CHAPTER 1: THE COUCH",            // red headline band, UPPERCASE, under 30 chars
+    {"head": "CHAPTER 1: THE COUCH",            // chapter label for the script only, not shown on screen
      "quote": "…exact quote…", "author": "Albert Einstein",
      "lines": ["spoken line", "spoken line", …]}   // one sentence or two short ones per line
   ],

@@ -176,7 +176,6 @@ def desk():
         '<rect x="740" y="690" width="300" height="170" rx="6" fill="none" stroke="#2E1C10" stroke-width="5"/>'
         '<rect x="285" y="768" width="50" height="10" rx="5" fill="#C9962E"/><rect x="865" y="768" width="50" height="10" rx="5" fill="#C9962E"/>'
         '<rect x="540" y="728" width="120" height="64" rx="8" fill="#2A1A10" stroke="#C9962E" stroke-width="3"/>'
-        '<text x="590" y="774" text-anchor="middle" font-family="Source Serif 4, serif" font-size="38" font-weight="700" fill="#D9B45A">GN</text>'
         '<circle cx="632" cy="768" r="6" fill="#D7262E"/>'
         # banker's lamp
         '<ellipse cx="230" cy="560" rx="150" ry="70" fill="url(#glow)"/>'
