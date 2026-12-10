@@ -13,6 +13,13 @@ HUMAN = ['af_heart', 'af_bella', 'af_nicole', 'af_sarah', 'af_jessica', 'af_rive
          'bf_emma', 'bf_isabella', 'bf_alice', 'bf_lily', 'bm_george', 'bm_lewis', 'bm_daniel', 'bm_fable']
 OLD = {'slt': 'af_heart', 'us1': 'af_sarah', 'kal': 'am_michael', 'us2': 'am_onyx', 'us3': 'am_eric', 'en1': 'bm_george'}
 CAST = {c['id']: c for c in EP['cast']}
+# Sello, 10 Dec 2026: only people speak. Animals and objects never talk; a dog can bark ("bark": "<dog id>" on a line).
+if EP.get('style') == 'cinema':
+    for _i, _ln in enumerate(EP['lines']):
+        for _c in (list(CAST) if _ln['spk'] == 'all' else (_ln['spk'] if isinstance(_ln['spk'], list) else [_ln['spk']])):
+            if CAST[_c].get('kind', 'person') != 'person':
+                sys.exit(f'NON-HUMAN SPEAKER: line {_i + 1} gives dialogue to "{_c}" ({CAST[_c].get("kind")}). Only people speak; '
+                         f'give the line to a person, and use "bark": "{_c}" for a dog.')
 # Sello, 10 Dec 2026: in the cinema style only people speak. Animals and objects may be in the scene but never talk.
 if EP.get('style') == 'cinema':
     for _i, _ln in enumerate(EP['lines']):
@@ -58,11 +65,16 @@ def spk_list(s):
 # 'min_seconds' lets a series with short formats (Best Earthly Memes: 60 s videos, 30 s Shorts) go below 2:55.
 TARGET = min(1795.0, max(float(EP.get('min_seconds', 175)), float(EP.get('target_seconds', 175))))  # 2:55 minimum, 29:55 maximum
 synth_all = []
+if EP.get('style') == 'cinema':   # Sello, 10 Dec 2026: like real life, only people talk; animals and objects never speak (dogs may bark)
+    for ln in EP['lines']:
+        for c in spk_list(ln['spk']):
+            if CAST[c].get('kind', 'person') != 'person':
+                sys.exit(f'ONLY PEOPLE SPEAK: line "{ln["text"][:40]}" is spoken by {c} ({CAST[c].get("kind")}). Give it to a person; use "bark" for a dog.')
 for i, ln in enumerate(EP['lines']):
     ids = spk_list(ln['spk'])
     clips = {c: synth(c, ln['text'], f'{WD}/lines/{i:02d}_{c}.wav') for c in ids}
     synth_all.append((ln, ids, clips, max(len(c) for c in clips.values()) / SR))
-natural = INTRO + OUTRO + sum(ln.get('pre', 0.0) + d + ln.get('post', 0.45) + float(ln.get('dance', 0)) for ln, _, _, d in synth_all)
+natural = INTRO + OUTRO + sum(ln.get('pre', 0.0) + d + ln.get('post', 0.45) + float(ln.get('dance', 0)) + (0.7 if ln.get('bark') else 0) for ln, _, _, d in synth_all)
 extra = TARGET - natural
 nl = len(synth_all)
 if extra < 0:
@@ -72,7 +84,7 @@ outro_add = extra - per_gap * nl
 if outro_add > 4.0:
     sys.exit(f'SCRIPT TOO SHORT: natural length {natural:.1f}s; needs about {outro_add - 4.0 + 0.1:.1f}s more dialogue to reach {TARGET:.0f}s - add lines.')
 OUTRO += outro_add
-t = INTRO; lines = []; tracks = {}; sfx = []; dances = []; scene = EP.get('scene', 'studio')
+t = INTRO; barks = []; lines = []; tracks = {}; sfx = []; dances = []; scene = EP.get('scene', 'studio')
 for i, (ln, ids, clips, dur) in enumerate(synth_all):
     t += ln.get('pre', 0.0)
     if ln.get('scene') and ln['scene'] != scene and i > 0:
@@ -80,11 +92,15 @@ for i, (ln, ids, clips, dur) in enumerate(synth_all):
     scene = ln.get('scene', scene)
     lines.append(dict(i=i, spk=ids, text=ln['text'], shot=ln.get('shot', 'CU'), gesture=ln.get('gesture'),
                       jump=bool(ln.get('jump')), start=round(t, 3), end=round(t + dur, 3), scene=scene,
-                      emotion=ln.get('emotion'), react=ln.get('react'), cast=ln.get('cast')))
+                      emotion=ln.get('emotion'), react=ln.get('react'), cast=ln.get('cast'), bark=ln.get('bark')))
     for c, x in clips.items(): tracks.setdefault(c, []).append((t, x))
-    t += dur + ln.get('post', 0.45) + per_gap
+    for dog in ([ln['bark']] if isinstance(ln.get('bark'), str) else ln.get('bark') or []):
+        barks.append((lines[-1]['end'] + 0.15, dog))
+    t += dur + ln.get('post', 0.45) + per_gap + (0.7 if ln.get('bark') else 0)
     if ln.get('after'):
         sfx.append((lines[-1]['end'] + 0.2, ln['after']))
+    if ln.get('bark'):
+        sfx.append((lines[-1]['end'] + 0.15, 'bark:' + ln['bark']))
     if float(ln.get('dance', 0)) > 0:   # a dance (and sing-along) break right after this line, to the episode's song
         dances.append((round(t, 3), round(t + float(ln['dance']), 3), ln.get('dance_who') or list(CAST)))
         t += float(ln['dance'])
@@ -137,6 +153,26 @@ for k, (c, clips) in enumerate(tracks.items()):
     rms = np.array([np.sqrt(np.mean(tr[q * hop:(q + 1) * hop] ** 2)) if q * hop < N else 0 for q in range(nfr)])
     ref = np.percentile(rms[rms > 0.01], 90) if np.any(rms > 0.01) else 1
     env[c] = np.clip(np.convolve(np.clip(rms / ref, 0, 1.2), [0.25, 0.5, 0.25], mode='same'), 0, 1)
+if EP.get('style') == 'cinema':   # a dog's (or cat's) mouth opens with each bark or meow
+    def _present(k):
+        for j in range(k, -1, -1):
+            if EP['lines'][j].get('cast'): return EP['lines'][j]['cast']
+        return list(CAST)
+    for k, ln in enumerate(EP['lines']):
+        if ln.get('after') not in ('bark', 'meow'): continue
+        want = 'dog' if ln['after'] == 'bark' else 'cat'
+        tb = lines[k]['end'] + 0.2
+        for c in _present(k):
+            if CAST.get(c, {}).get('kind') != want: continue
+            e = env.setdefault(c, np.zeros(nfr))
+            for off in (0.0, 0.3, 0.6):
+                f0 = int((tb + off) * FPS)
+                for q, v in enumerate((0.6, 1.0, 0.85, 0.5, 0.2)):
+                    if 0 <= f0 + q < nfr: e[f0 + q] = max(e[f0 + q], v)
+for tb, dog in barks:
+    e = env.setdefault(dog, np.zeros(nfr))
+    for k in range(2):
+        f0 = int((tb + k * 0.28) * FPS); e[f0:f0 + 5] = np.maximum(e[f0:f0 + 5], [0.6, 1.0, 0.9, 0.5, 0.2][:len(e[f0:f0 + 5])])
 np.savez(f'{WD}/env.npz', **env)
 
 # ---------------------------------------------------------------- music
@@ -254,6 +290,17 @@ for t0, kind in sfx:
     elif kind == 'meow':
         x = tt(0.6); f = 700 + 300 * np.sin(np.pi * x / 0.6)
         add(t0, bp(np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.3 * np.sin(4 * np.pi * np.cumsum(f) / SR), 300, 3000) * np.sin(np.pi * x / 0.6), 0.15, 0.2, 0.3)
+    elif kind.startswith('bark'):   # a real-sounding dog bark (two woofs); the dog's mouth opens with it
+        dog = kind.partition(':')[2]
+        for k in range(2):
+            x = tt(0.22); f0 = 520 - 260 * x / 0.22
+            tone = np.sin(2 * np.pi * np.cumsum(f0) / SR) + 0.5 * np.sin(4 * np.pi * np.cumsum(f0) / SR) + 0.3 * np.sin(6 * np.pi * np.cumsum(f0) / SR)
+            b_ = (tone * 0.7 + bp(rg.standard_normal(len(x)), 300, 3000) * 0.6) * np.minimum(1, x / 0.01) * np.exp(-x * 14)
+            add(t0 + k * 0.32, b_, 0.32, 0.2, 0.3)
+            if dog:
+                e = env.setdefault(dog, np.zeros(nfr)); f0_, f1_ = int((t0 + k * 0.32) * FPS), int((t0 + k * 0.32 + 0.2) * FPS)
+                e[max(0, f0_):min(nfr, f1_)] = 1.0
+        np.savez(f'{WD}/env.npz', **env)
     elif kind == 'doorbell':
         for k, m in enumerate((76, 72)): x = tt(1.4); add(t0 + k * 0.45, (np.sin(2 * np.pi * mf(m) * x) + 0.3 * np.sin(2 * np.pi * mf(m) * 2.76 * x)) * np.exp(-x * 2.5), 0.22, 0, 0.4)
     elif kind == 'plane':
@@ -266,6 +313,13 @@ for t0, kind in sfx:
         for k, m in enumerate((84, 88, 91, 96)): add(t0 + k * 0.12, mbox(mf(m), 1.8), 0.08, 0, 0.6)
     elif kind == 'heartbeat':
         for k in range(3): add(t0 + k * 0.8, kick(), 0.25); add(t0 + k * 0.8 + 0.22, kick(), 0.18)
+for tb, dog in barks:   # a real dog's bark: a short pitched yelp with breath noise, twice
+    for k in range(2):
+        x = tt(0.2); f = 520 * (1 - 0.35 * x / 0.2) * (0.95 + 0.1 * rg.random())
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        v = sum(np.sin(ph * h) / h ** 0.8 for h in range(1, 9)) + bp(rg.standard_normal(len(x)), 600, 4000) * 1.2
+        v = bp(v, 250, 3500) * np.minimum(1, x / 0.008) * np.exp(-x * 14)
+        add(tb + k * 0.28, v / (np.max(np.abs(v)) + 1e-9), 0.5, 0.2, 0.35)
 # ambience for the cinema-style places, cross-fading at each change of place
 if EP.get('style') == 'cinema':
     segs = []; cur = None

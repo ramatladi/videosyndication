@@ -104,11 +104,12 @@ GESTURES = {
     'hold':     lambda s, t: (0.55, -1.35),
 }
 
-AGES = {  # hip, shoulder, head centre, head rx, head ry, shoulder half-width, hip half-width, leg half-width, arm lengths, arm widths
-    'adult': dict(hip=-470, sh=-790, hc=-928, rx=82, ry=104, sw=104, hw=74, lw=33, arm=(178, 168), aw=(27, 21)),
-    'teen':  dict(hip=-420, sh=-705, hc=-855, rx=84, ry=104, sw=90, hw=66, lw=29, arm=(160, 150), aw=(24, 19)),
-    'kid':   dict(hip=-265, sh=-475, hc=-622, rx=96, ry=112, sw=74, hw=58, lw=26, arm=(118, 112), aw=(21, 17)),
-    'elder': dict(hip=-455, sh=-760, hc=-890, rx=84, ry=104, sw=100, hw=78, lw=33, arm=(170, 162), aw=(26, 21)),
+AGES = {  # realistic proportions (Sello, 10 Dec 2026: as close to real life as possible): adults about 5.6 heads tall
+    # hip, shoulder, head centre, head rx, head ry, shoulder half-width, hip half-width, leg half-width, arm lengths, arm widths
+    'adult': dict(hip=-470, sh=-790, hc=-894, rx=70, ry=88, sw=104, hw=74, lw=33, arm=(178, 168), aw=(27, 21)),
+    'teen':  dict(hip=-420, sh=-705, hc=-809, rx=70, ry=88, sw=90, hw=66, lw=29, arm=(160, 150), aw=(24, 19)),
+    'kid':   dict(hip=-265, sh=-475, hc=-583, rx=84, ry=98, sw=74, hw=58, lw=26, arm=(118, 112), aw=(21, 17)),
+    'elder': dict(hip=-455, sh=-760, hc=-864, rx=72, ry=88, sw=100, hw=78, lw=33, arm=(170, 162), aw=(26, 21)),
 }
 
 class Hero:
@@ -385,9 +386,9 @@ class Hero:
     def _face(self, ctx, t, talk, st, cx, cy, rx, ry):
         emo = st.get('emotion') or self.s.get('mood', 'neutral'); look = st.get('look', 0.0)
         age = self.s.get('age', 'adult')
-        big = 1.18 if age == 'kid' else 1.0
-        ey = cy + ry * 0.06; ex = rx * 0.4
-        ew, eh = rx * 0.24 * big, ry * 0.15 * big
+        big = 1.1 if age == 'kid' else 1.0
+        ey = cy + ry * 0.04; ex = rx * 0.4
+        ew, eh = rx * 0.21 * big, ry * 0.12 * big
         blink = ((t + self.seed) % 3.7 < 0.11) and emo != 'surprised'
         iris = self.s.get('eyes', '#6b4a2b')
         for s in (-1, 1): self._eye(ctx, s * ex, ey, ew, eh, s, look, blink, emo, t, iris)
@@ -408,7 +409,7 @@ class Hero:
         src(ctx, shade(self.skin, 0.68)); ctx.set_line_width(3.5); ctx.stroke()
         ellipse(ctx, -nw * 0.4, ny - 4, nw * 0.5, nw * 0.3); ctx.set_source_rgba(1, 1, 1, 0.25); ctx.fill()
         # cheeks
-        bl = 0.32 if emo in ('love', 'laugh', 'cry', 'happy') else 0.18
+        bl = 0.2 if emo in ('love', 'laugh', 'cry') else 0.08
         for s in (-1, 1):
             g = cairo.RadialGradient(s * rx * 0.55, cy + ry * 0.38, 0, s * rx * 0.55, cy + ry * 0.38, rx * 0.26)
             g.add_color_stop_rgba(0, 1, 0.45, 0.45, bl); g.add_color_stop_rgba(1, 1, 0.45, 0.45, 0)
@@ -621,10 +622,10 @@ class Hero:
         ellipse(ctx, hx - 8, hy + 12, 8, 5); ctx.set_source_rgba(1, 1, 1, 0.6); ctx.fill()
         look = st.get('look', 0.0); blink = ((t + self.seed) % 4.3 < 0.11)
         for s in (-1, 1):
-            self._eye(ctx, hx + s * 48, hy - 30, 26, 20, s, look, blink, emo, t, self.s.get('eyes', '#4a2c16'))
+            self._eye(ctx, hx + s * 46, hy - 30, 19, 14, s, look, blink, emo if emo in ('happy', 'sad', 'surprised', 'neutral', 'worried') else 'neutral', t, self.s.get('eyes', '#4a2c16'))
             by = hy - 72 - 8 * talk; inner = {'sad': -10, 'cry': -12, 'worried': -8, 'angry': 10}.get(emo, 0)
-            ctx.move_to(hx + s * 26, by + inner); ctx.line_to(hx + s * 68, by - inner * 0.5); src(ctx, dark); ctx.set_line_width(9); ctx.stroke()
-        op = clamp(talk * 1.2 + (0.4 if emo in ('happy', 'laugh') else 0))
+            ctx.move_to(hx + s * 30, by + inner); ctx.line_to(hx + s * 60, by - inner * 0.5); src(ctx, dark, 0.5); ctx.set_line_width(6); ctx.stroke()
+        op = clamp(talk * 1.4 + (0.35 if emo in ('happy', 'laugh') else 0))   # talk = barking (dogs never speak)
         my = hy + 46
         ctx.new_path(); ctx.move_to(hx, my - 8); ctx.line_to(hx, my + 4); src(ctx, '#231815'); ctx.set_line_width(4); ctx.stroke()
         if op > 0.1:
@@ -633,8 +634,4 @@ class Hero:
             ctx.new_path(); ellipse(ctx, hx, my + 4 + h * 0.7, 20, 10 + h * 0.35); src(ctx, '#e0727a'); ctx.fill()
         else:
             for s in (-1, 1): ctx.move_to(hx, my + 4); ctx.curve_to(hx + s * 14, my + 18, hx + s * 30, my + 14, hx + s * 38, my + 2); src(ctx, '#231815'); ctx.set_line_width(4); ctx.stroke()
-        if emo == 'cry':
-            for s in (-1, 1):
-                u = (t * 0.9 + (0.3 if s > 0 else 0)) % 1
-                ctx.arc(hx + s * 52, hy - 5 + u * 110, 9, 0, 6.3); ctx.set_source_rgba(0.72, 0.9, 1, 0.9 * (1 - u * 0.6)); ctx.fill()
         ctx.restore()

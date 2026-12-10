@@ -15,7 +15,7 @@
   "a holiday story"
  ],
  "youtube_title": "Coming Home",
- "description": "A grandpa, a little girl and a dog who refuses to fetch.\n\n#cartoon #animation #christmas #family #funny",
+ "description": "A grandpa, a little girl and a dog who would rather sit on the ball.\n\n#cartoon #animation #christmas #family #funny",
  "tags": [
   "cartoon",
   "animation",
@@ -144,19 +144,19 @@
    "text": "That's my girl! Biscuit, go get it!",
    "shot": "TWO",
    "emotion": "laugh",
-   "gesture": "point"
+   "gesture": "point",
+   "bark": "biscuit"
   },
   {
    "scene": "beach",
    "spk": "maya",
-   "text": "Grandpa, Biscuit just sat down. He is not a fetching dog. He is a sitting dog.",
-   "shot": "TWO",
+   "text": "Grandpa, Biscuit doesn't fetch. He supervises.",
+   "shot": "biscuit",
    "emotion": "laugh",
+   "gesture": "facepalm",
    "react": {
-    "theo": "laugh",
-    "biscuit": "happy"
-   },
-   "after": "bark"
+    "theo": "laugh"
+   }
   },
   {
    "scene": "airport",
@@ -206,19 +206,25 @@
    "shot": "EST",
    "emotion": "happy",
    "gesture": "talk",
+   "bark": "biscuit",
    "after": "train_horn"
   },
   {
    "scene": "train_station",
    "spk": "theo",
-   "text": "Not one bark about this to Maya, Biscuit. It's a surprise.",
-   "shot": "TWO",
+   "text": "Now, not one word to Maya. It's a surprise.",
+   "shot": "CU",
    "emotion": "happy",
    "gesture": "point",
-   "react": {
-    "biscuit": "happy"
-   },
-   "after": "bark"
+   "bark": "biscuit"
+  },
+  {
+   "scene": "train_station",
+   "spk": "theo",
+   "text": "That was a word, Biscuit.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "facepalm"
   },
   {
    "scene": "snowy_street",
@@ -285,32 +291,21 @@
    "react": {
     "theo": "cry",
     "rosa": "cry"
-   }
-  },
-  {
-   "scene": "cozy_home",
-   "spk": "rosa",
-   "text": "And look who else came all this way.",
-   "shot": "W",
-   "emotion": "love",
-   "gesture": "point",
-   "react": {
-    "biscuit": "love",
-    "maya": "laugh"
    },
-   "after": "bark"
+   "bark": "biscuit"
   },
   {
    "scene": "cozy_home",
    "spk": "maya",
-   "text": "Biscuit, you came!",
+   "text": "And you too, Biscuit. You came too!",
    "shot": "W",
    "emotion": "laugh",
    "gesture": "arms_up",
    "react": {
-    "biscuit": "love",
-    "theo": "laugh"
-   }
+    "theo": "laugh",
+    "rosa": "laugh"
+   },
+   "bark": "biscuit"
   },
   {
    "scene": "cozy_home",

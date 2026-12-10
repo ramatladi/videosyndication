@@ -83,6 +83,14 @@ logos, copyrighted characters, lyrics or quotes. Refer to things generically ("t
 All-ages, US-English.
 
 ## Cinema style — REQUIRED for Best United States Cartoons (Sello, 10 Dec 2026)
+**REAL LIFE RULE (Sello, 10 Dec 2026 — overrides anything else in this guide or in a task prompt, including
+"talking objects" or "animals speak with a human voice"):** only PEOPLE speak. Animals and objects may be in the
+scene but never talk; a dog can bark (`"bark": "<dog id>"` on a line plays two woofs after it and opens the dog's
+mouth). Everything happens the way it would in reality: realistic situations, behaviour, places, looks and
+proportions; no talking objects, no magic, no animals acting like people. The joke or the emotion comes from what
+real people say and do (and how a real dog behaves). Every line must match what the viewer sees on screen.
+The renderer refuses a script that gives dialogue to a non-person (NON-HUMAN SPEAKER).
+
 Every new episode for this channel (regular videos and Shorts) sets `"style": "cinema"`. The old round-headed cast and the
 old sets below belong to Best Earthly Memes and must not be used here any more; the looks and identity of this channel must
 be clearly different. Aim for a feature-film feel: hilarious where it's funny, touching where it's emotional.
@@ -102,6 +110,9 @@ and need no voice. This overrides any instruction to use talking animals or talk
 (the owner, a neighbour, a shop clerk) and let the animal or object be the silent reason for the joke. The renderer stops
 with ONLY PEOPLE SPEAK if a line is given to a non-person.
 
+**Shots:** `EST` (establishing wide), `W` (wide), `TWO` (speaker and the last other speaker), `CU` (speaker close-up),
+or a character id to show someone else, e.g. `"shot": "biscuit"` to cut to the dog while a person talks.
+
 **Who is on screen (`cast` on a line):** list who is present from that line on. A character added in the same place
 walks in (visitors arriving, someone coming home); one left out walks off. Without `cast`, everyone is present.
 
@@ -114,7 +125,7 @@ applause, rimshot, record_scratch, ding. Each place has its own ambient sound au
 Music: `cinematic` (piano and strings), `tender` (slower, for emotional stories), `adventure` (bouncy, for chases and
 big plans), or the older upbeat | lofi | dramatic | spooky.
 
-**Cast spec (cinema):** `{"id", "name", "kind": "person" | "dog", "label_color", "voice"}` plus
+**Cast spec (cinema):** `{"id", "name", "kind": "person" | "dog", "label_color", "voice"}` (people only have a `voice`; a dog has none) plus
 - person: `age` kid | teen | adult | elder; `build` slim | average | broad; `skin` (hex); `eyes` (iris hex); `lashes`,
   `freckles` (true/false); `jaw` soft | square | narrow;
   `hair` `{"style": short | swept | wavy_long | long | bob | curls | ponytail | bun | silver_bun | braids | buzz | bald | bald_fringe, "color"}`;
@@ -144,7 +155,8 @@ Each cast member: `{"id", "name", "kind", "color", ... , "voice": {...}}`
   US male `am_michael` `am_adam` `am_eric` `am_liam` `am_onyx` (deep) `am_echo` `am_puck` (playful) `am_fenrir` (gruff);
   British female `bf_emma` `bf_isabella` `bf_alice` `bf_lily`; British male `bm_george` `bm_lewis` `bm_daniel` `bm_fable`.
   `pitch` −2…+2 semitones only (subtle), `tempo` 0.85–1.15. Animals and talking objects still speak with a normal human
-  voice (that contrast is part of the joke). Give every character a different `id`.
+  voice (that contrast is part of the joke) — Best Earthly Memes only; on Best United States Cartoons only people speak
+(see REAL LIFE RULE above). Give every character a different `id`.
 
 Make the look tell the joke instantly: a referee with a whistle and stripes, a dramatic cat in a suit, a phone that's "too online",
 a sleepy coffee cup, a ghost at a party, etc.

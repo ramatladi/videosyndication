@@ -61,6 +61,8 @@ def layout(k):
 def cine_pos(t):
     """{cid: (x, walking)} for everyone on screen at time t (cinema style)."""
     k = current_line(t); k = 0 if k is None else k
+    if k + 1 < len(LINES) and LINES[k + 1]['scene'] != LINES[k]['scene'] and t >= LINES[k + 1]['start'] - 0.45:
+        k += 1   # past the middle of the fade: the new place's people
     cur = layout(k)
     if k + 1 < len(LINES) and LINES[k + 1]['start'] - 1.1 <= t:   # people arriving or leaving before the next line
         nxt_k = k + 1
