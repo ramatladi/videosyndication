@@ -5,7 +5,7 @@
 
 1080x1920 (9:16) at 24 fps, same length as the audio, sized to stay under ~27 MB.
 """
-import argparse, subprocess, os, shutil, numpy as np
+import argparse, subprocess, os, shutil, json, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from scipy.io import wavfile
 
@@ -144,6 +144,7 @@ def main():
     for k in ('image', 'audio', 'title', 'style', 'credit', 'out'): ap.add_argument('--' + k, required=True)
     ap.add_argument('--artist', default='DJ Velvet Purple')
     ap.add_argument('--vocals', action='store_true', help='a sung song: the style line drops "Instrumental"')
+    ap.add_argument('--design', help='JSON design from design.py (unique layout, fonts, colours, equalizer per release)')
     ap.add_argument('--aac', help='final AAC (.m4a) to copy into the MP4 unchanged (the stream QC measures)')
     ap.add_argument('--extra-image', action='append', default=[], help='more photos: the background rotates through all of them (slideshow.py)')
     a = ap.parse_args()
@@ -156,11 +157,19 @@ def main():
     big = cover(Image.open(a.image).convert('RGB'), W * 2, H * 2)
     big = big.filter(ImageFilter.UnsharpMask(radius=3, percent=35, threshold=3))
     big.save(os.path.join(work, 'bg.png'))
-    ov, title_top = overlay(a.title, a.style, a.credit)
+    DES = json.loads(a.design) if a.design else None
+    if DES:   # unique design per release (Sello, 10 Dec 2026)
+        _sys.path.insert(0, HERE); import design as D
+        label = STYLE_LABEL.get(a.style, a.style.replace('_', ' ').title()).replace(' (Instrumental)', '') + ('' if VOCALS else '  ·  Instrumental')
+        ov, (EX, EY, EW, EH), title_top = D.render('video', W, H, DES, a.title, ARTIST, label)
+    else:
+        ov, title_top = overlay(a.title, a.style, a.credit)
     ov.save(os.path.join(work, 'ov.png'))
     bd = bands(a.audio, nframes)
     nb = bd.shape[1]; bar_w, gap, BHt = 16, 9, 120
     BWt = nb * bar_w + (nb - 1) * gap
+    EQX, EQY = (W - BWt) // 2, title_top - 40 - BHt
+    if DES: BWt, BHt, EQX, EQY = EW, EH, EX, EY
     dx, dy = np.random.default_rng(len(a.title)).uniform(-1, 1, 2)
     # camera move varies per release (seeded by the title): slow zoom in, slow zoom out, or a sideways drift
     mode = ['zoom_in', 'zoom_out', 'drift'][sum(map(ord, a.title)) % 3]
@@ -183,7 +192,7 @@ def main():
         make_bg([a.image] + a.extra_image, W, H, FPS, dur, os.path.join(work, 'bg.mp4'), seed=a.title)
     fc = (("[0:v]format=rgba[bg];" if rotate else f"[0:v]zoompan=z='{z}':x='{xs}':y='{ys}':d=1:s={W}x{H}:fps={FPS},format=rgba[bg];") +
           f"[bg][1:v]overlay=0:0:format=auto[a];"
-          f"[a][2:v]overlay=x={(W - BWt) // 2}:y={title_top - 40 - BHt}:format=auto[b];"
+          f"[a][2:v]overlay=x={EQX}:y={EQY}:format=auto[b];"
           f"[b]fade=t=in:st=0:d=1,fade=t=out:st={dur - 2:.3f}:d=2,format=yuv420p[v]")
     cmd = ['ffmpeg', '-y', '-v', 'error',
            ] + (['-i', os.path.join(work, 'bg.mp4')] if rotate else ['-loop', '1', '-framerate', str(FPS), '-t', f'{dur:.3f}', '-i', os.path.join(work, 'bg.png')]) + [
@@ -194,11 +203,13 @@ def main():
            ] + (['-c:a', 'copy'] if a.aac else ['-c:a', 'aac', '-b:a', '192k']) + ['-t', f'{dur:.3f}', '-movflags', '+faststart', a.out]
     enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in range(nframes):
-        im = Image.new('RGBA', (BWt, BHt), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        for i in range(nb):
-            h = 6 + bd[f, i] * (BHt - 14)
-            xx = i * (bar_w + gap)
-            d.rounded_rectangle([xx, BHt / 2 - h / 2, xx + bar_w - 1, BHt / 2 + h / 2], radius=7, fill=(255, 255, 255, 205))
+        if DES: im = D.draw_eq(bd[f], BWt, BHt, DES)
+        else:
+            im = Image.new('RGBA', (BWt, BHt), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+            for i in range(nb):
+                h = 6 + bd[f, i] * (BHt - 14)
+                xx = i * (bar_w + gap)
+                d.rounded_rectangle([xx, BHt / 2 - h / 2, xx + bar_w - 1, BHt / 2 + h / 2], radius=7, fill=(255, 255, 255, 205))
         try: enc.stdin.write(im.tobytes())
         except BrokenPipeError: break
     enc.stdin.close()

@@ -210,6 +210,7 @@ def main():
     for k in ('image', 'audio', 'title', 'style', 'credit', 'out'): ap.add_argument('--' + k, required=True)
     ap.add_argument('--artist', default='DJ Velvet Purple')
     ap.add_argument('--vocals', action='store_true', help='a sung song: the style line drops "Instrumental"')
+    ap.add_argument('--design', help='JSON design from design.py (unique layout, fonts, colours, equalizer per release)')
     ap.add_argument('--aac', help='final AAC (.m4a) to copy into the MP4 unchanged (the stream QC measures)')
     ap.add_argument('--extra-image', action='append', default=[], help='more photos: the background rotates through all of them (slideshow.py)')
     ap.add_argument('--lyrics', help='timed lyric lines JSON on this audio\'s timeline: shows karaoke lyrics (lyrics_align.py)')
@@ -223,16 +224,24 @@ def main():
     big = cover(Image.open(a.image).convert('RGB'), W * 2, H * 2)
     big = big.filter(ImageFilter.UnsharpMask(radius=3, percent=35, threshold=3))
     big.save(os.path.join(work, 'bg.png'))
-    ov, title_top = overlay(a.title, a.style, a.credit)
+    DES = json.loads(a.design) if a.design else None
+    if DES:   # unique design per release (Sello, 10 Dec 2026)
+        _sys.path.insert(0, HERE); import design as D
+        label = STYLE_LABEL.get(a.style, a.style.replace('_', ' ').title()).replace(' (Instrumental)', '') + ('' if VOCALS else '  ·  Instrumental')
+        ov, (EX, EY, EW, EH), title_top = D.render('short', W, H, DES, a.title, ARTIST, label)
+    else:
+        ov, title_top = overlay(a.title, a.style, a.credit)
     ov.save(os.path.join(work, 'ov.png'))
     bd = bands(a.audio, nframes)
     nb = bd.shape[1]; bar_w, gap, BHt = 14, 8, 110
     BWt = nb * bar_w + (nb - 1) * gap
+    EQX = (W - BWt) // 2
+    if DES: BWt, BHt, EQX = EW, EH, EX
     kar = Karaoke(a.lyrics) if a.lyrics else None
-    bars_y = title_top - 40 - BHt
+    bars_y = EY if DES else title_top - 40 - BHt
     # the piped layer: just the equalizer, or (with lyrics) a full-width strip with the lyric block above the equalizer
     if kar: PW, PH, PX, PY = W, kar.h + 24 + BHt, 0, bars_y - 24 - kar.h
-    else: PW, PH, PX, PY = BWt, BHt, (W - BWt) // 2, bars_y
+    else: PW, PH, PX, PY = BWt, BHt, EQX, bars_y
     dx, dy = np.random.default_rng(len(a.title)).uniform(-1, 1, 2)
     # camera move varies per release (seeded by the title): slow zoom in, slow zoom out, or a sideways drift
     mode = ['zoom_in', 'zoom_out', 'drift'][sum(map(ord, a.title)) % 3]
@@ -266,13 +275,15 @@ def main():
            ] + (['-c:a', 'copy'] if a.aac else ['-c:a', 'aac', '-b:a', '192k']) + ['-t', f'{dur:.3f}', '-movflags', '+faststart', a.out]
     enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in range(nframes):
-        im = Image.new('RGBA', (BWt, BHt), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        for i in range(nb):
-            h = 6 + bd[f, i] * (BHt - 14)
-            xx = i * (bar_w + gap)
-            d.rounded_rectangle([xx, BHt / 2 - h / 2, xx + bar_w - 1, BHt / 2 + h / 2], radius=7, fill=(255, 255, 255, 205))
+        if DES: im = D.draw_eq(bd[f], BWt, BHt, DES)
+        else:
+            im = Image.new('RGBA', (BWt, BHt), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+            for i in range(nb):
+                h = 6 + bd[f, i] * (BHt - 14)
+                xx = i * (bar_w + gap)
+                d.rounded_rectangle([xx, BHt / 2 - h / 2, xx + bar_w - 1, BHt / 2 + h / 2], radius=7, fill=(255, 255, 255, 205))
         if kar:
-            st = np.zeros((PH, PW, 4), np.uint8); st[PH - BHt:, (W - BWt) // 2:(W - BWt) // 2 + BWt] = np.asarray(im)
+            st = np.zeros((PH, PW, 4), np.uint8); st[PH - BHt:, EQX:EQX + BWt] = np.asarray(im)
             ly = kar.frame(f / FPS)
             if ly is not None: st[:kar.h] = ly
             buf = st.tobytes()

@@ -142,7 +142,28 @@ Hit-writing rules (binding):
 Prompt additions: "<theme> love song, radio-ready pop topline over <genre>, chorus by 0:40, big catchy hook, emotional
 lead vocal, short intro" + the style palette as before.
 
-### Three songs a day: one R&B, one Hip Hop, one house (Sello, 10 Dec 2026; overrides "one song a day" wherever they differ)
+### One song a day: house -> R&B/pop -> amapiano -> hip hop (Sello, 10 Dec 2026, latest; overrides "Three songs a day")
+From 11 Dec 2026 Mirage posts **one song a day** again. The genre rotates **any house style -> R&B/pop -> amapiano ->
+hip hop** and the format alternates **Short at 19:55 / video at 23:55** (SAST). `song_release.py day_plan()` decides it; the
+format pattern flips every 4 days (S V S V | V S V S) so every genre gets both formats. `next --slot` prints make.source
+"mureka" only for today's planned slot, and "none" for every other slot, so the 09:37 (19:55 Short), 16:37 (backup) and
+19:37 (23:55 video) tasks simply stop on the days that are not theirs. The 07:43 11:55-Short task is switched off.
+"rnb" songs are R&B/pop crossovers (a pop-leaning topline over R&B production). Budget: 30 credits a day again.
+
+### Unique design for every upload (Sello, 10 Dec 2026)
+"Each video must be unique, including art work, where artist name and song are placed in the video, including text type,
+color, etc." `mirage/design.py` gives every release its own design and `song_release.py build` stores it in the spec
+(`"design"`) and the ledger, and passes it to video.py / video_short.py:
+- layout (videos: classic, left, right, top, split, card; Shorts: classic, left, right, card), i.e. where the act's name,
+  the title, the style line and the equalizer sit;
+- badge for the act's name (pill, solid bar, outline box, plain text), title font (22 open-licence display fonts fetched
+  from Google Fonts on GitHub), label font, colour palette (16), equalizer style (bars, mirror, thin, dots), upper or title
+  case, outline stroke, title in the accent colour.
+`choose()` never repeats a full design (ledger + specs) and avoids the layout, title font and palette of the last 3
+releases. Frame checks still apply: everything legible, nothing over a face; if a design hides a face, crop or choose the
+photo differently rather than editing the design by hand. A resumed song keeps its design when the format is the same.
+
+### Three songs a day: one R&B, one Hip Hop, one house (superseded the same day) (Sello, 10 Dec 2026; overrides "one song a day" wherever they differ)
 From 11 Dec 2026 Mirage uploads **three songs every day**: Shorts at **11:55** and **19:55**, a video at **23:55** (SAST),
 all Creative Claw Mureka songs as before (`mureka_slots.json`). Each day has exactly one **R&B** (`rnb`), one **Hip Hop**
 (`hiphop`) and one **house-family** song. `song_release.py next --slot <date>T<time>` decides it (`genre_group` in its
@@ -246,7 +267,9 @@ posted and the song existed only in the dead workspace (it went out as a make-up
    - Notify Sello (one PushNotification) whenever a song is dropped, so a run of bad takes is visible early.
 
 ## Schedule
-- **Since 11 Dec 2026: three Creative Claw songs a day** (Shorts 11:55 and 19:55, video 23:55; one R&B, one Hip Hop, one
+- **Since 11 Dec 2026: ONE song a day** (house -> R&B/pop -> amapiano -> hip hop, alternating Short 19:55 / video 23:55;
+  see "One song a day" above). Briefly planned the same day:
+- three Creative Claw songs a day (Shorts 11:55 and 19:55, video 23:55; one R&B, one Hip Hop, one
   house-family song each day). See "Three songs a day" above. The one-a-day schedule below is history.
 - **Since 2 Nov 2026: one Creative Claw song a day** (see "Creative Claw only" above): Shorts Mon/Wed/Fri/Sun 19:55, videos
   Tue/Thu/Sat 23:55. The 09:37 task makes the 19:55 Shorts (Mon/Wed/Fri/Sun), the 19:37 task the 23:55 videos (Tue/Thu/Sat).

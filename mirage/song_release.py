@@ -14,7 +14,7 @@ video with the act's name on the brand pill -> machine ears (informational).
 import argparse, re, json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 V2 = os.path.join(REPO, 'djvelvetgrey', 'v2'); OUT = os.path.join(REPO, 'out'); LEDGER = os.path.join(HERE, 'ledger.json')
-sys.path.insert(0, os.path.join(HERE, 'loopkit'))
+sys.path.insert(0, os.path.join(HERE, 'loopkit')); sys.path.insert(0, HERE)
 ROSTER = json.load(open(os.path.join(HERE, 'artists.json')))['roster']   # style -> [acts]; 1000 fictional acts (Sello, 1 Nov 2026)
 
 
@@ -201,6 +201,10 @@ def build(a):
     q = json.load(open(base + '.qc.json'))
     if rc != 0: raise SystemExit(f"QC failed: {[f['check'] for f in q.get('failures', [])]}")
     vs = 'video_short.py' if a.format == 'short' else 'video.py'
+    # unique design per release (Sello, 10 Dec 2026): keep the spec's design if it matches the format, else choose a new one
+    import design as DZ
+    if not (spec.get('design') and spec['design'].get('format') == a.format):
+        spec['design'] = DZ.choose(rid, a.format); json.dump(spec, open(a.spec, 'w'), indent=1, ensure_ascii=False)
     lyr = []
     if a.format == 'short' and spec.get('vocals'):
         if not spec.get('lyric_timing'):
@@ -214,6 +218,7 @@ def build(a):
     subprocess.run([sys.executable, os.path.join(HERE, vs), '--image', a.photo, '--audio', base + '.delivery.wav', '--aac', base + '.m4a',
                     '--title', spec['title'], '--style', spec['style'], '--credit', '-', '--artist', spec['artist'], '--out', base + '.mp4']
                    + (['--vocals'] if spec.get('vocals') else [])
+                   + ['--design', json.dumps(spec['design'])]
                    + lyr
                    + sum((['--extra-image', x] for x in (a.extra_photo or [])), []), check=True)
     p = {'release': rid, 'title': spec['title'], 'artist': spec['artist'], 'style': spec['style'], 'key': spec['key'], 'bpm': spec['bpm'],
@@ -243,7 +248,7 @@ def record(a):
                           'spec': f'mirage/songs/{rid}.json', 'photographer': p['photographer'], 'photo_page': p['photo_page'],
                           'photo_kind': a.photo_kind or p.get('photo_kind') or 'bikini', 'metricool_uuid': a.uuid, 'media_url': a.media,
                           'reference': spec.get('reference'), 'ears': p.get('ears'), 'theme': spec.get('theme'),
-                          'photos': p.get('photos', 1), 'extra_photos': p.get('extra_photos', [])})
+                          'photos': p.get('photos', 1), 'extra_photos': p.get('extra_photos', []), 'design': spec.get('design')})
     if a.replaces:
         for r in L['releases']:
             if r['release'] == a.replaces: r['replaced_by'] = rid; r['status'] = 'replaced before publishing (old engine)'
