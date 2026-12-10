@@ -17,6 +17,11 @@ never add text back.
 - TikTok + Instagram Reels (Metricool brand everythingyouwant_tv, 7321327): only the video-slot episode, as their 1080×1920 version, at the same time as the YouTube video.
 - Nothing goes to the everythingyouwant_tv YouTube channel any more (episodes up to ww029 stay there).
 - Titles and descriptions never carry #shorts.
+- **The full story goes in the description (Sello, 10 Dec 2026).** The post text is the whole story as Marco
+  tells it, chapter by chapter with the family questions, then the hashtags: build it with
+  `python3 wisewords/describe.py wisewords/episodes/wwNNN.json`. Use its `youtube` text for YouTube and its
+  `social` text (cut at 2,200 characters with a pointer to YouTube) for TikTok and Instagram. The episode's own
+  `description` field only supplies the hashtags. describe.py also refuses any text that names a quote's author.
 
 ## Continuity rules (Sello, 10 Nov 2026)
 
@@ -140,7 +145,7 @@ inside the story, not the hook.
      "lines": ["spoken line", "spoken line", …]}   // one sentence or two short ones per line
   ],
   "youtube_title": "…under 70 chars, a story hook, no #shorts",   // see "Titles that get watched"
-  "description": "…2 sentences + 3–5 hashtags (no #shorts), no quote authors named…",
+  "description": "…2 sentences + 3–5 hashtags (no #shorts), no quote authors named; only its hashtags are published, the post text is the full story from describe.py…",
   "tiktok_caption": "…under 150 chars with 3–5 hashtags…",
   "tags": ["quotes", "life advice", …]
 }
