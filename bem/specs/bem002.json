@@ -1,0 +1,128 @@
+{
+ "engine": "cast",
+ "id": 9002,
+ "slug": "bem002",
+ "brand": "bem",
+ "format": "short",
+ "title": "Paid In Dance Moves",
+ "scene": "office",
+ "desk": false,
+ "min_seconds": 25,
+ "target_seconds": 30,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.2,
+ "music": "file",
+ "music_file": "out/mtr029.master.wav",
+ "music_offset": 40,
+ "music_bpm": 117,
+ "music_bed": 0.2,
+ "song_credit": "Cobalt Carousel - Disco Lantern Club",
+ "intro": [
+  "he owes me $20.",
+  "since march."
+ ],
+ "dilemma": "fairness (pay what you owe) vs friendship (let it slide)",
+ "youtube_title": "He said 'I'll pay you back' in March. Today he paid me in dance moves 💃 #shorts",
+ "description": "Jade wants her twenty dollars. Leo offers something else.\nMusic: \"Cobalt Carousel\" by Disco Lantern Club (Mirage Tropical Records)\n\n#memes #comedy #cartoon #friends #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "friends",
+  "money memes",
+  "pay me back",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "jade",
+   "name": "Jade",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "ponytail",
+    "color": "#111111"
+   },
+   "top": {
+    "color": "#2f6b4f",
+    "pattern": "suit",
+    "pattern_color": "#e8b23a"
+   },
+   "bottom": "#14211b",
+   "brows": "angry",
+   "voice": {
+    "id": "af_bella",
+    "pitch": 0,
+    "tempo": 1.08
+   }
+  },
+  {
+   "id": "leo",
+   "name": "Leo",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "curly",
+    "color": "#2d1b0e"
+   },
+   "top": {
+    "color": "#8e44ad",
+    "pattern": "hoodie"
+   },
+   "bottom": "#3b4a6b",
+   "mouth": "smile",
+   "voice": {
+    "id": "am_liam",
+    "pitch": 0,
+    "tempo": 1.1
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "jade",
+   "text": "You said you'd pay me back. That was March.",
+   "shot": "CU",
+   "gesture": "point",
+   "scene": "office"
+  },
+  {
+   "spk": "leo",
+   "text": "And I meant every word.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "jade",
+   "text": "Twenty dollars, or I tell the group chat.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "leo",
+   "text": "I can't pay. But I can dance.",
+   "shot": "W",
+   "gesture": "arms_up",
+   "dance": 8
+  },
+  {
+   "spk": "jade",
+   "text": "That was worth twelve dollars.",
+   "shot": "CU",
+   "scene": "park_day"
+  },
+  {
+   "spk": "leo",
+   "text": "So we're even?",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "jade",
+   "text": "You still owe me eight.",
+   "shot": "TWO",
+   "gesture": "point",
+   "after": "rimshot"
+  }
+ ]
+}

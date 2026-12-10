@@ -1,0 +1,182 @@
+{
+ "engine": "cast",
+ "id": 9001,
+ "slug": "bem001",
+ "brand": "bem",
+ "format": "video",
+ "title": "Kevin's Wallet",
+ "scene": "street_night",
+ "desk": false,
+ "min_seconds": 25,
+ "target_seconds": 60,
+ "intro_seconds": 1.6,
+ "outro_seconds": 2.4,
+ "music": "file",
+ "music_file": "out/mtr017.master.wav",
+ "music_offset": 30,
+ "music_bpm": 108,
+ "music_bed": 0.2,
+ "song_credit": "Papaya Tidepool - Coco Meridian",
+ "intro": [
+  "$200 on the sidewalk.",
+  "one of us has values"
+ ],
+ "dilemma": "honesty (return the cash) vs need (rent and pizza)",
+ "youtube_title": "Found $200 in a wallet. My roommate said Kevin isn't real. Kevin is our landlord 😳",
+ "description": "Tasha wants to return the wallet. Rico wants pizza. The wallet has opinions.\nMusic: \"Papaya Tidepool\" by Coco Meridian (Mirage Tropical Records)\n\n#memes #comedy #cartoon #roommates #money",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "roommates",
+  "money memes",
+  "honesty",
+  "animation",
+  "comedy"
+ ],
+ "cast": [
+  {
+   "id": "tasha",
+   "name": "Tasha",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "afro",
+    "color": "#1b1010"
+   },
+   "top": {
+    "color": "#e8b23a",
+    "pattern": "hoodie"
+   },
+   "bottom": "#2f6b4f",
+   "accessories": [
+    "glasses"
+   ],
+   "brows": "raised",
+   "voice": {
+    "id": "af_heart",
+    "pitch": 0,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "rico",
+   "name": "Rico",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "spiky",
+    "color": "#3b2412"
+   },
+   "top": {
+    "color": "#c8553d",
+    "pattern": "plain"
+   },
+   "bottom": "#34495e",
+   "eye": "sleepy",
+   "mouth": "smile",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.08
+   }
+  },
+  {
+   "id": "wallet",
+   "name": "The Wallet",
+   "kind": "mascot",
+   "shape": "box",
+   "color": "#7b4a2a",
+   "accessories": [
+    "sunglasses"
+   ],
+   "voice": {
+    "id": "am_puck",
+    "pitch": 1,
+    "tempo": 1.05
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "rico",
+   "text": "Tasha. Don't look down. Okay, look down.",
+   "shot": "CU",
+   "gesture": "point",
+   "scene": "street_night"
+  },
+  {
+   "spk": "tasha",
+   "text": "That's a wallet. With two hundred dollars in it.",
+   "shot": "CU",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "wallet",
+   "text": "Hi. I belong to a man named Kevin.",
+   "shot": "CU",
+   "gesture": "shrug",
+   "after": "ding"
+  },
+  {
+   "spk": "rico",
+   "text": "Kevin is a myth. Rent is real.",
+   "shot": "CU",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "tasha",
+   "text": "We're taking it home, and we're finding Kevin.",
+   "shot": "TWO",
+   "gesture": "cross"
+  },
+  {
+   "spk": "rico",
+   "text": "Hear me out. Pizza first. Guilt later.",
+   "shot": "CU",
+   "gesture": "shrug",
+   "scene": "kitchen"
+  },
+  {
+   "spk": "tasha",
+   "text": "Imagine you lost your rent money.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": "wallet",
+   "text": "Let's settle this the earthly way. Dance off!",
+   "shot": "W",
+   "gesture": "arms_up",
+   "dance": 14.8
+  },
+  {
+   "spk": "tasha",
+   "text": "I found Kevin. He lives next door.",
+   "shot": "CU",
+   "scene": "living_room"
+  },
+  {
+   "spk": "rico",
+   "text": "Wait. Kevin is our landlord.",
+   "shot": "CU",
+   "gesture": "facepalm",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "wallet",
+   "text": "Kevin says thank you. Also, your rent is late.",
+   "shot": "CU",
+   "gesture": "point"
+  },
+  {
+   "spk": [
+    "tasha",
+    "rico"
+   ],
+   "text": "Honesty pays. Just not today.",
+   "shot": "W",
+   "gesture": "shrug",
+   "after": "rimshot"
+  }
+ ]
+}

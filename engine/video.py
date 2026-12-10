@@ -14,6 +14,7 @@ W, H, FPS = (1920, 1080, 30) if LANDSCAPE else (1080, 1920, 30)
 EP = json.load(open(sys.argv[1])); WD = sys.argv[2]
 TL = json.load(open(f'{WD}/timeline.json'))
 TOTAL, INTRO, END, LINES = TL['total'], TL['intro'], TL['end'], TL['lines']
+DANCES = TL.get('dances', []); BPM = float(EP.get('music_bpm', 120)); BRAND = EP.get('brand')
 ENV = dict(np.load(f'{WD}/env.npz'))
 SCENE = EP.get('scene', 'studio'); DESK = bool(EP.get('desk', False))
 CAST = [Character(c) for c in EP['cast']]
@@ -42,6 +43,23 @@ def current_line(t):
     for k, l in enumerate(LINES):
         if l['start'] - 0.05 <= t: cur = k
     return cur
+
+def dance_at(t):
+    for a0, a1, who in DANCES:
+        if a0 <= t < a1: return a0, a1, who
+    return None
+
+def scene_state(t):
+    """(old scene, new scene or None, u). During a scene change (1.4 s around it) the old set slides out to the left
+    while the new one slides in from the right, and the cast walks; otherwise (scene, None, 0)."""
+    base = EP.get('scene', 'studio')
+    if not LINES or 'scene' not in LINES[0]: return base, None, 0.0
+    for k in range(1, len(LINES)):
+        if LINES[k]['scene'] != LINES[k - 1]['scene']:
+            tc = LINES[k]['start'] - 0.35
+            if tc - 0.7 <= t < tc + 0.7: return LINES[k - 1]['scene'], LINES[k]['scene'], ease((t - (tc - 0.7)) / 1.4)
+    k = current_line(t)
+    return (LINES[k]['scene'] if k is not None else LINES[0]['scene']), None, 0.0
 
 def head_pos(cid):
     x, fy, s = POS[cid]; ch = CAST[IDS.index(cid)]
@@ -76,6 +94,11 @@ def camera(t):
 
 def _camera(t):
     if t < INTRO: z, cx, cy = WIDE; return z * (1 + 0.05 * t / INTRO), cx, cy
+    d = dance_at(t)
+    if d:  # dance breaks: wide shot that pulses on the beat
+        z, cx, cy = WIDE; b = (t - d[0]) * BPM / 60
+        if LANDSCAPE: cy = cy - 60
+        return z * (1.0 + 0.03 * abs(math.sin(math.pi * b))), cx, cy
     k = current_line(t)
     if k is None: return WIDE
     z, cx, cy = shot_for(k)
@@ -206,7 +229,15 @@ def _draw_layers(t):
 def _draw_world(cset, ccast, cfront, t):
     for c in {id(x): x for x in (cset, ccast, cfront)}.values(): _cam(c, t)
     ctx = ccast
-    draw_scene(cset, SCENE, t)
+    sc, nxt_sc, u = scene_state(t)
+    pan = -1.0 if nxt_sc else 0.0   # walking direction flag for the cast
+    if nxt_sc:
+        span = 2080   # the set's width (scenes.X1 - scenes.X0), so the two sets meet edge to edge
+        cset.save(); cset.translate(-u * span, 0); draw_scene(cset, sc, t); cset.restore()
+        cset.save(); cset.translate((1 - u) * span, 0); draw_scene(cset, nxt_sc, t); cset.restore()
+    else:
+        draw_scene(cset, sc, t)
+    dz = dance_at(t)
     k = current_line(t); l = LINES[k] if k is not None else None
     speaking = l['spk'] if l and l['start'] <= t < l['end'] else []
     focus = (l['spk'][0] if l else IDS[0])
@@ -226,18 +257,70 @@ def _draw_world(cset, ccast, cfront, t):
             tgt = POS[focus][0]
         look = clamp((tgt - x) / 300, -1, 1)
         bob = 5 * math.sin(t * 1.7 + IDS.index(cid)) + 8 * talk * abs(math.sin(t * 6))
-        ctx.save(); ctx.translate(x, fy); ctx.scale(s, s)
+        rot = 0.0
+        if pan:  # travelling to the next place: a brisk walk (bounce and lean) while the set slides past
+            bob += 22 * abs(math.sin(t * 11 + IDS.index(cid))); rot = -0.06 * (1 if pan < 0 else -1); look = 1.0
+        if dz and cid in dz[2]:  # dance break: bounce on the beat, sway, spins of the arms, jumps on the downbeat
+            ki = IDS.index(cid); b = (t - dz[0]) * BPM / 60 + ki * 0.5
+            bob = 26 * abs(math.sin(math.pi * b)); x = x + 55 * math.sin(math.pi * b / 2 + ki)
+            rot = 0.10 * math.sin(math.pi * b / 2 + ki)
+            jump = 90 * max(0.0, math.sin(math.pi * (b % 4) / 1.0)) if int(b) % 4 == 0 else 0.0
+            gest = ['arms_up', 'point', 'arms_up', 'shrug', 'cross', 'arms_up'][(int(b) + ki) % 6]
+            look = math.sin(math.pi * b / 4 + ki)
+        ctx.save(); ctx.translate(x, fy); ctx.rotate(rot); ctx.scale(s, s)
         ch.draw(ctx, dict(t=t, talk=talk, gesture=gest, look=look, bob=bob, jump=jump))
         ctx.restore()
-    draw_front(cfront, SCENE, t, DESK)
+    if nxt_sc:
+        cfront.save(); cfront.translate(-u * 2080, 0); draw_front(cfront, sc, t, DESK); cfront.restore()
+        cfront.save(); cfront.translate((1 - u) * 2080, 0); draw_front(cfront, nxt_sc, t, DESK); cfront.restore()
+    else:
+        draw_front(cfront, sc, t, DESK)
     for c in {id(x): x for x in (cset, ccast, cfront)}.values(): c.restore()
 
 def _finish(ctx, t):
     g = cairo.RadialGradient(W / 2, H * 0.5, 450, W / 2, H * 0.5, 1300 if not LANDSCAPE else 1150)
     g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.5); ctx.set_source(g); ctx.paint()
     if t < 0.4: ctx.set_source_rgba(0, 0, 0, 1 - t / 0.4); ctx.paint()
+    if BRAND == 'bem':
+        draw_captions(ctx, t); _bem_overlay(ctx, t); return
     if t > TOTAL - 1.0: ctx.set_source_rgba(0, 0, 0, clamp((t - TOTAL + 1.0) / 0.8)); ctx.paint()
     draw_captions(ctx, t)
+
+def _bem_logo(ctx, cx, cy, r):
+    """Best Earthly Memes coin-planet: gold coin with a grin and a clay orbit ring."""
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(r / 100, r / 100)
+    def ring(front):
+        ctx.save(); ctx.rotate(-18 * math.pi / 180); ctx.scale(1, 30 / 96)
+        ctx.arc(0, 0, 96, 0 if front else math.pi, math.pi if front else 2 * math.pi); ctx.restore()
+        ctx.set_source_rgb(*hexc('#C8553D')[:3]); ctx.set_line_width(8); ctx.stroke()
+    ring(False)
+    ctx.arc(0, 0, 70, 0, 2 * math.pi); ctx.set_source_rgb(*hexc('#E8B23A')[:3]); ctx.fill()
+    ctx.set_source_rgb(*hexc('#14211B')[:3])
+    for ex in (-18, 20): ctx.arc(ex, 4, 8, 0, 2 * math.pi); ctx.fill()
+    ctx.move_to(-24, 24); ctx.curve_to(-10, 44, 14, 44, 28, 22); ctx.set_line_width(8); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+    ring(True); ctx.restore()
+
+def _bem_overlay(ctx, t):
+    # corner stamp, song credit during dance breaks, end card
+    _bem_logo(ctx, 70, 70, 46)
+    ctx.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(30)
+    ctx.move_to(130, 82); ctx.text_path('@BestEarthlyMemes'); ctx.set_source_rgba(0, 0, 0, 0.8); ctx.set_line_width(6); ctx.stroke_preserve()
+    ctx.set_source_rgb(1, 1, 1); ctx.fill()
+    d = dance_at(t)
+    if d and EP.get('song_credit'):
+        a = clamp((t - d[0]) / 0.3) * clamp((d[1] - t) / 0.3)
+        ctx.push_group(); text_box(ctx, ['\u266a ' + EP['song_credit'] + ' \u266a'], 190 if LANDSCAPE else 260, [40], [(0.91, 0.70, 0.23)])
+        ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    end0 = TOTAL - 1.6
+    if t >= end0:
+        a = clamp((t - end0) / 0.35)
+        ctx.set_source_rgba(*hexc('#14211B')[:3], a); ctx.paint()
+        ctx.push_group()
+        _bem_logo(ctx, W / 2, H / 2 - 120, 150)
+        ctx.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        for txt, sz, y, col in (('@BestEarthlyMemes', 64, H / 2 + 110, (0.95, 0.92, 0.87)), ('New memes every day', 40, H / 2 + 175, (0.91, 0.70, 0.23))):
+            ctx.set_font_size(sz); w_ = ctx.text_extents(txt).x_advance; ctx.move_to((W - w_) / 2, y); ctx.set_source_rgb(*col); ctx.show_text(txt)
+        ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
 
 def main():
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)

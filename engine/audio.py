@@ -6,7 +6,7 @@ import numpy as np
 
 EP = json.load(open(sys.argv[1])); WD = sys.argv[2]
 os.makedirs(f'{WD}/lines', exist_ok=True)
-SR = 44100; FPS = 30; INTRO = 3.0; OUTRO = 3.0
+SR = 44100; FPS = 30; INTRO = float(EP.get('intro_seconds', 3.0)); OUTRO = float(EP.get('outro_seconds', 3.0))
 # Natural human voices (Kokoro). `voice.id` picks one; old Festival `base` names map to a default.
 HUMAN = ['af_heart', 'af_bella', 'af_nicole', 'af_sarah', 'af_jessica', 'af_river', 'af_nova', 'af_kore', 'af_aoede',
          'am_michael', 'am_adam', 'am_eric', 'am_liam', 'am_onyx', 'am_echo', 'am_puck', 'am_fenrir',
@@ -48,13 +48,14 @@ def spk_list(s):
 # ---------------------------------------------------------------- timeline
 # Every episode is stretched to exactly TARGET seconds (episode 'target_seconds', 175 = 2:55 to 1795 = 29:55) by adding small pauses
 # between lines and a longer outro. Scripts that run long or far too short fail with a clear message.
-TARGET = min(1795.0, max(175.0, float(EP.get('target_seconds', 175))))  # 2:55 minimum, 29:55 maximum
+# 'min_seconds' lets a series with short formats (Best Earthly Memes: 60 s videos, 30 s Shorts) go below 2:55.
+TARGET = min(1795.0, max(float(EP.get('min_seconds', 175)), float(EP.get('target_seconds', 175))))  # 2:55 minimum, 29:55 maximum
 synth_all = []
 for i, ln in enumerate(EP['lines']):
     ids = spk_list(ln['spk'])
     clips = {c: synth(c, ln['text'], f'{WD}/lines/{i:02d}_{c}.wav') for c in ids}
     synth_all.append((ln, ids, clips, max(len(c) for c in clips.values()) / SR))
-natural = INTRO + OUTRO + sum(ln.get('pre', 0.0) + d + ln.get('post', 0.45) for ln, _, _, d in synth_all)
+natural = INTRO + OUTRO + sum(ln.get('pre', 0.0) + d + ln.get('post', 0.45) + float(ln.get('dance', 0)) for ln, _, _, d in synth_all)
 extra = TARGET - natural
 nl = len(synth_all)
 if extra < 0:
@@ -64,15 +65,21 @@ outro_add = extra - per_gap * nl
 if outro_add > 4.0:
     sys.exit(f'SCRIPT TOO SHORT: natural length {natural:.1f}s; needs about {outro_add - 4.0 + 0.1:.1f}s more dialogue to reach {TARGET:.0f}s - add lines.')
 OUTRO += outro_add
-t = INTRO; lines = []; tracks = {}; sfx = []
+t = INTRO; lines = []; tracks = {}; sfx = []; dances = []; scene = EP.get('scene', 'studio')
 for i, (ln, ids, clips, dur) in enumerate(synth_all):
     t += ln.get('pre', 0.0)
+    if ln.get('scene') and ln['scene'] != scene and i > 0:
+        sfx.append((t - 0.55, 'whoosh'))
+    scene = ln.get('scene', scene)
     lines.append(dict(i=i, spk=ids, text=ln['text'], shot=ln.get('shot', 'CU'), gesture=ln.get('gesture'),
-                      jump=bool(ln.get('jump')), start=round(t, 3), end=round(t + dur, 3)))
+                      jump=bool(ln.get('jump')), start=round(t, 3), end=round(t + dur, 3), scene=scene))
     for c, x in clips.items(): tracks.setdefault(c, []).append((t, x))
     t += dur + ln.get('post', 0.45) + per_gap
     if ln.get('after'):
         sfx.append((lines[-1]['end'] + 0.2, ln['after']))
+    if float(ln.get('dance', 0)) > 0:   # a dance (and sing-along) break right after this line, to the episode's song
+        dances.append((round(t, 3), round(t + float(ln['dance']), 3), ln.get('dance_who') or list(CAST)))
+        t += float(ln['dance'])
 END = t; TOTAL = TARGET
 N = int(TOTAL * SR); dry = np.zeros((2, N)); wet = np.zeros((2, N)); t_all = np.arange(N) / SR
 
@@ -130,6 +137,31 @@ for ln in lines: duck[int(ln['start'] * SR):int(ln['end'] * SR)] = 0.5
 duck = np.convolve(duck, np.ones(4410) / 4410, mode='same')
 mood = EP.get('music', 'upbeat')
 music = np.zeros(N)
+song = None
+if EP.get('music_file'):   # a finished track (e.g. a Mirage Tropical Records song): quiet bed, full level in dance breaks
+    import soundfile as _sf
+    _a, _sr = _sf.read(EP['music_file'], always_2d=True)
+    if _sr != SR:
+        _idx = np.arange(0, len(_a), _sr / SR); _a = np.stack([np.interp(_idx, np.arange(len(_a)), _a[:, c]) for c in range(2)], 1)
+    o = int(float(EP.get('music_offset', 0)) * SR); _a = _a[o:o + N]
+    song = np.zeros((2, N)); song[:, :len(_a)] = _a.T[:2]
+    lvl = np.full(N, float(EP.get('music_bed', 0.22)))
+    for a0, a1, _ in dances: lvl[int(a0 * SR):int(a1 * SR)] = 0.95
+    for ln in lines: lvl[int(ln['start'] * SR):int(ln['end'] * SR)] = np.minimum(lvl[int(ln['start'] * SR):int(ln['end'] * SR)], 0.12)
+    lvl = np.convolve(lvl, np.ones(8820) / 8820, mode='same')
+    fade = np.minimum(1, t_all / 0.5) * np.clip((TOTAL - t_all) / 1.5, 0, 1)
+    song *= lvl * fade
+    # dancers "sing along": their mouths follow the song's loudness during dance breaks
+    mono = np.abs(song).mean(0); hop = SR // FPS
+    mr = np.array([mono[q * hop:(q + 1) * hop].mean() if q * hop < N else 0 for q in range(nfr)])
+    mr = np.clip(mr / (np.percentile(mr[mr > 0], 95) + 1e-9), 0, 1) if np.any(mr > 0) else mr
+    for a0, a1, who in dances:
+        for c in who:
+            if c in env: e = env[c]
+            else: e = env[c] = np.zeros(nfr)
+            f0, f1 = int(a0 * FPS), min(nfr, int(a1 * FPS)); e[f0:f1] = np.maximum(e[f0:f1], 0.7 * mr[f0:f1] * (0.6 + 0.4 * np.abs(np.sin(np.arange(f1 - f0) * 0.9))))
+    np.savez(f'{WD}/env.npz', **env)
+    mood = 'file'
 def mput(t0, sig, g):
     i = int(t0 * SR)
     if 0 <= i < N: j = min(N, i + len(sig)); music[i:j] += sig[:j - i] * g
@@ -153,6 +185,8 @@ elif mood == 'lofi':
             if b in (1, 3): mput(tn + b * beat, snare(), 0.07)
             mput(tn + b * beat + beat / 2, hat(), 0.04)
     music += bp(rg.standard_normal(N), 1000, 6000) * 0.004 * (rg.random(N) > 0.9995) * 30 + bp(rg.standard_normal(N), 200, 3000) * 0.003
+elif mood == 'file':
+    pass
 else:  # upbeat
     beat = 60 / 112; prog = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]]
     for j, tn in enumerate(np.arange(0.0, END, beat * 4)):
@@ -165,6 +199,7 @@ else:  # upbeat
             if b % 2: mput(tn + b * beat, snare(0.12), 0.045)
 cut = int(END * SR); music[cut:] *= np.exp(-(t_all[cut:] - END) * 3)
 add(0, music * duck * np.minimum(1, t_all / 0.8), 1.0, 0, 0.3)
+if song is not None: dry += song * 0.9
 
 # ---------------------------------------------------------------- SFX
 for t0, kind in sfx:
@@ -197,5 +232,5 @@ dry *= np.minimum(1, t_all / 0.05) * np.clip((TOTAL - t_all) / 0.8, 0, 1)
 out = np.tanh(1.4 * dry / np.max(np.abs(dry))) / np.tanh(1.4) * 0.92
 with wave.open(f'{WD}/audio.wav', 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out.T * 32767).astype(np.int16).tobytes())
-json.dump(dict(total=TOTAL, intro=INTRO, end=END, lines=lines), open(f'{WD}/timeline.json', 'w'), indent=1)
+json.dump(dict(total=TOTAL, intro=INTRO, end=END, lines=lines, dances=dances), open(f'{WD}/timeline.json', 'w'), indent=1)
 print(f'audio ok: {TOTAL:.1f}s, {len(lines)} lines, mood {mood}')
