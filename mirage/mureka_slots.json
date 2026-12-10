@@ -1,5 +1,5 @@
 {
- "note": "Sello, 10 Dec 2026: THREE songs a day from 11 Dec 2026 - Shorts 11:55 and 19:55, video 23:55 (Africa/Johannesburg), every day; each day one R&B, one Hip Hop and one house-family song (song_release.py slot_genre rotates which genre gets which slot). 90 credits a day; Sello accepted that the credits run out around mid-March 2027 (notify under 630 = one week). Earlier: one song a day (1 Nov 2026), Shorts Mon/Wed/Fri/Sun 19:55, videos Tue/Thu/Sat 23:55. song_release.py next --slot says which applies.",
+ "note": "Sello, 10 Dec 2026 (latest): ONE song a day from 11 Dec 2026, genres in the order house -> R&B/pop -> amapiano -> hip hop, alternating Short 19:55 and video 23:55 (SAST); song_release.py day_plan() decides, `next --slot` prints make.source 'none' for any other slot. Earlier the same day: three a day (11:55/19:55 Shorts + 23:55 video); before that one a day on fixed weekdays. The weekly list below is history.",
  "model": "music/mureka-v9.5",
  "credits_per_song": 30,
  "vocals": true,

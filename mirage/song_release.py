@@ -29,23 +29,21 @@ def pick_act(style, releases):
 CYCLE = ['deep', 'melodic', 'progressive', 'afro', 'rnb', 'house', 'tropical', 'deep', 'nudisco', 'melodic', 'soulful', 'progressive',
          'amapiano', 'indiedance', 'deep', 'french', 'melodic', 'trance', 'afro', 'hiphop', 'disco', 'deep', 'futurebass', 'melodic', 'tech',
          'house', 'vocal']
-# Three songs a day from 11 Dec 2026 (Sello, 10 Dec 2026): Shorts 11:55 and 19:55, video 23:55 SAST; every day one R&B,
-# one Hip Hop and one house-family song. Which genre gets which slot rotates daily, so each genre gets the video every 3rd day.
-DAILY_SLOTS = ['11:55', '19:55', '23:55']
-DAILY_GENRES = ['rnb', 'hiphop', 'house']
-# the house slot rotates through the old house rotation plus amapiano (Sello chose "all house styles + amapiano")
+# Sello, 10 Dec 2026 (second change that day): ONE song a day from 11 Dec 2026, genres in the order house -> R&B/pop ->
+# amapiano -> hip hop, alternating Short (19:55) and video (23:55); see day_plan().
+DAILY_START = '2026-12-11'
+DAILY_GENRES = ['house', 'rnb', 'amapiano', 'hiphop']
+# "any house" rotates through the house family (amapiano has its own day now)
 HOUSE_CYCLE = ['deep', 'melodic', 'progressive', 'afro', 'house', 'tropical', 'deep', 'nudisco', 'melodic', 'soulful', 'progressive',
-               'amapiano', 'indiedance', 'deep', 'french', 'melodic', 'trance', 'afro', 'disco', 'deep', 'futurebass', 'melodic', 'tech',
+               'indiedance', 'deep', 'french', 'melodic', 'trance', 'afro', 'disco', 'deep', 'futurebass', 'melodic', 'tech',
                'house', 'vocal']
 HOUSE_STYLES = set(HOUSE_CYCLE)
 
 
 def slot_genre(slot):
-    """'rnb' | 'hiphop' | 'house' for a daily Mureka slot (YYYY-MM-DDTHH:MM, SAST), else None."""
-    import datetime as dt
-    if not slot or slot[11:16] not in DAILY_SLOTS: return None
-    day = dt.date.fromisoformat(slot[:10]).toordinal()
-    return DAILY_GENRES[(DAILY_SLOTS.index(slot[11:16]) + day) % 3]
+    """'house' | 'rnb' | 'amapiano' | 'hiphop' for today's planned upload slot, else None."""
+    p = day_plan(slot) if slot else None
+    return p['genre'] if p and slot[11:16] == p['time'] else None
 
 
 KEYNAME = {'C': 'C', 'C#': 'C#', 'Db': 'Db', 'D': 'D', 'D#': 'D#', 'Eb': 'Eb', 'E': 'E', 'F': 'F', 'F#': 'F#', 'Gb': 'Gb', 'G': 'G',
@@ -58,16 +56,25 @@ def ledger(): return json.load(open(LEDGER))
 def key_text(k): return (k[:-1] + ' minor') if k.endswith('m') else (k + ' major')
 
 
-def slot_source(slot):
-    """'mureka' if the slot (YYYY-MM-DDTHH:MM, SAST) is one of the weekly Creative Claw Mureka slots, else 'hand'."""
+def day_plan(date_s):
+    """One song a day from 11 Dec 2026 (Sello, 10 Dec 2026): genres rotate house -> rnb (R&B/pop) -> amapiano -> hiphop, and the
+    format alternates Short (19:55) / video (23:55). The format pattern flips every 4 days so each genre gets both formats
+    (S V S V | V S V S | ...). Returns {'genre', 'format', 'time'} or None before the start date."""
     import datetime as dt
+    d = (dt.date.fromisoformat(date_s[:10]) - dt.date.fromisoformat(DAILY_START)).days
+    if d < 0: return None
+    fmt = ['short', 'video'][(d + d // 4) % 2]
+    return {'genre': DAILY_GENRES[d % 4], 'format': fmt, 'time': '19:55' if fmt == 'short' else '23:55'}
+
+
+def slot_source(slot):
+    """'mureka' if the slot (YYYY-MM-DDTHH:MM, SAST) is today's planned upload, else 'none'."""
     if not slot: return None
     cfg = json.load(open(os.path.join(HERE, 'mureka_slots.json')))
-    d = dt.datetime.strptime(slot[:16], '%Y-%m-%dT%H:%M')
-    for w in cfg['weekly']:
-        if d.strftime('%a') == w['weekday'] and d.strftime('%H:%M') == w['time']:
-            return {'source': 'mureka', 'model': cfg['model'], 'credits': cfg['credits_per_song'], 'vocals': cfg['vocals'], 'format': w['format']}
-    return {'source': 'hand'} if cfg.get('hand_written', True) else {'source': 'none', 'why': 'no upload in this slot (Creative Claw only, one a day)'}
+    p = day_plan(slot)
+    if p and slot[11:16] == p['time']:
+        return {'source': 'mureka', 'model': cfg['model'], 'credits': cfg['credits_per_song'], 'vocals': cfg['vocals'], 'format': p['format']}
+    return {'source': 'none', 'why': 'no upload in this slot (one song a day: ' + (f"{p['format']} at {p['time']} today" if p else 'plan starts 2026-12-11') + ')'}
 
 
 def pending_specs(L=None):
@@ -105,7 +112,7 @@ def nxt(slot=None):
     n = max([int(r['release'][3:]) for r in L] + [int(p['id'][3:]) for p in pend] + used) + 1   # dropped specs keep their id
     hand = [r for r in L if r.get('written_by_hand') or r.get('generated')]   # rotation counts hand-written and Creative Claw releases
     group = slot_genre(slot)
-    if group in ('rnb', 'hiphop'):
+    if group in ('rnb', 'hiphop', 'amapiano'):
         style = group
     elif group == 'house':                     # the day's house song rotates through the house family + amapiano
         hh = [r for r in hand if r['style'] in HOUSE_STYLES]
