@@ -7,6 +7,12 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cast import Character, hexc, src, rrect, clamp, lerp
 from scenes import draw_scene, draw_front, FLOOR_Y
+# style "cinema" (Sello, 10 Dec 2026): feature-film characters (hero.py) and living sets (worlds.py), visitors who walk in,
+# per-line emotions with tears, fades between places, establishing shots, letterbox and a colour grade per set.
+_EP0 = json.load(open(sys.argv[1])); CINEMA = _EP0.get('style') == 'cinema'
+if CINEMA:
+    from hero import Hero
+    from worlds import draw_world, draw_world_front, GRADE
 
 # ASPECT=landscape renders a 16:9 1920x1080 version (long-form YouTube); default is 9:16 1080x1920
 LANDSCAPE = os.environ.get('ASPECT', 'portrait') == 'landscape'
@@ -17,7 +23,7 @@ TOTAL, INTRO, END, LINES = TL['total'], TL['intro'], TL['end'], TL['lines']
 DANCES = TL.get('dances', []); BPM = float(EP.get('music_bpm', 120)); BRAND = EP.get('brand')
 ENV = dict(np.load(f'{WD}/env.npz'))
 SCENE = EP.get('scene', 'studio'); DESK = bool(EP.get('desk', False))
-CAST = [Character(c) for c in EP['cast']]
+CAST = [(Hero(c) if CINEMA else Character(c)) for c in EP['cast']]
 IDS = [c['id'] for c in EP['cast']]
 n = len(CAST)
 XS = {1: [540], 2: [330, 750], 3: [215, 540, 865], 4: [150, 400, 680, 930]}[min(4, n)]
@@ -29,10 +35,44 @@ FEET_Y = 1700 if not DESK else 1780
 POS = {}
 WIDE = ({1: 1.3, 2: 1.15, 3: 1.04, 4: 0.96}[min(4, n)], 540, FEET_Y - 560)
 if LANDSCAPE: WIDE = (0.95, 540, FEET_Y - 420)
+if CINEMA:
+    BASE = {1: 0.8, 2: 0.78, 3: 0.75, 4: 0.72}[min(4, n)] if LANDSCAPE else {1: 0.95, 2: 0.9, 3: 0.84, 4: 0.8}[min(4, n)]
+    WIDE = (1.0, 540, 1245) if LANDSCAPE else (1.12, 540, 1200)
+    EST = (0.96, 540, 1205) if LANDSCAPE else (1.0, 540, 1150)
 for k, (cid, ch) in enumerate(zip(IDS, CAST)):
     s = BASE * float(EP['cast'][k].get('scale', 1.0))
     POS[cid] = (XS[k], FEET_Y, s)
 SPEC = {c['id']: c for c in EP['cast']}
+
+def present(k):
+    for j in range(min(k, len(LINES) - 1), -1, -1):
+        if LINES[j].get('cast'): return [c for c in IDS if c in LINES[j]['cast']]
+    return list(IDS)
+
+_LAY = {}
+def layout(k):
+    k = max(0, min(k, len(LINES) - 1)) if LINES else 0
+    if k in _LAY: return _LAY[k]
+    pr = present(k) if LINES else list(IDS); m = max(1, len(pr))
+    xs = {1: [540], 2: [330, 750], 3: [215, 540, 865], 4: [150, 400, 680, 930]}[min(4, m)]
+    if LANDSCAPE: xs = {1: [540], 2: [300, 780], 3: [130, 540, 950], 4: [0, 360, 720, 1080]}[min(4, m)]
+    _LAY[k] = {c: xs[i] for i, c in enumerate(pr[:4])}; return _LAY[k]
+
+def cine_pos(t):
+    """{cid: (x, walking)} for everyone on screen at time t (cinema style)."""
+    k = current_line(t); k = 0 if k is None else k
+    cur = layout(k)
+    if k + 1 < len(LINES) and LINES[k + 1]['start'] - 1.1 <= t:   # people arriving or leaving before the next line
+        nxt_k = k + 1
+        if LINES[nxt_k]['scene'] == LINES[k]['scene'] and layout(nxt_k) != cur:
+            u = ease((t - (LINES[nxt_k]['start'] - 1.1)) / 1.1); nl = layout(nxt_k); out = {}
+            for c in set(cur) | set(nl):
+                a = cur.get(c); b = nl.get(c)
+                if a is None: a = -380 if b < 540 else 1460
+                if b is None: b = -380 if a < 540 else 1460
+                out[c] = (lerp(a, b, u), abs(a - b) > 5 and u < 1)
+            return out
+    return {c: (x, False) for c, x in cur.items()}
 
 def ease(u): u = clamp(u); return u * u * (3 - 2 * u)
 def env(cid, t):
@@ -57,12 +97,24 @@ def scene_state(t):
     for k in range(1, len(LINES)):
         if LINES[k]['scene'] != LINES[k - 1]['scene']:
             tc = LINES[k]['start'] - 0.35
+            if CINEMA: continue
             if tc - 0.7 <= t < tc + 0.7: return LINES[k - 1]['scene'], LINES[k]['scene'], ease((t - (tc - 0.7)) / 1.4)
     k = current_line(t)
+    if CINEMA and k is not None and k + 1 < len(LINES) and LINES[k + 1]['scene'] != LINES[k]['scene'] and t >= LINES[k + 1]['start'] - 0.45:
+        k += 1   # the cut to the next place happens in the middle of the fade to black
     return (LINES[k]['scene'] if k is not None else LINES[0]['scene']), None, 0.0
 
-def head_pos(cid):
+def fade_black(t):
+    if not CINEMA: return 0.0
+    a = 0.0
+    for k in range(1, len(LINES)):
+        if LINES[k]['scene'] != LINES[k - 1]['scene']:
+            tc = LINES[k]['start'] - 0.45; a = max(a, 1 - clamp(abs(t - tc) / 0.42))
+    return a
+
+def head_pos(cid, k=None):
     x, fy, s = POS[cid]; ch = CAST[IDS.index(cid)]
+    if CINEMA and k is not None: x = layout(k).get(cid, x)
     return x, fy + ch.head[1] * s, ch.head[2] * s
 
 def frame(z, cx, hy, below):
@@ -74,16 +126,17 @@ def frame(z, cx, hy, below):
 
 def shot_for(k):
     l = LINES[k]; shot = l.get('shot', 'CU'); spk = l['spk']
+    if CINEMA and shot == 'EST': return EST
     if shot == 'W' or n == 1 and shot == 'TWO':
         return WIDE
     if shot == 'TWO' or len(spk) > 1:
         group = spk if len(spk) > 1 else [spk[0], next((LINES[j]['spk'][0] for j in range(k - 1, -1, -1) if LINES[j]['spk'][0] != spk[0]), IDS[(IDS.index(spk[0]) + 1) % n])]
-        hs = [head_pos(c) for c in group]
+        hs = [head_pos(c, k) for c in group]
         x0 = min(h[0] for h in hs); x1 = max(h[0] for h in hs)
         z = clamp(900 / max(400, x1 - x0 + 420), 1.0, 1.6)
         return frame(z, (x0 + x1) / 2, sum(h[1] for h in hs) / len(hs), 260)
     target = shot if shot in POS else spk[0]
-    hx, hy, hr = head_pos(target)
+    hx, hy, hr = head_pos(target, k)
     z = clamp(560 / (hr * 2.6), 1.3, 2.4)
     return frame(z, hx, hy, 330)
 
@@ -93,7 +146,10 @@ def camera(t):
     return z, cx, cy
 
 def _camera(t):
-    if t < INTRO: z, cx, cy = WIDE; return z * (1 + 0.05 * t / INTRO), cx, cy
+    if t < INTRO:
+        z, cx, cy = (EST if CINEMA else WIDE)
+        if CINEMA: return z * (1 + 0.04 * t / INTRO), cx - 60 + 60 * t / INTRO, cy
+        return z * (1 + 0.05 * t / INTRO), cx, cy
     d = dance_at(t)
     if d:  # dance breaks: wide shot that pulses on the beat
         z, cx, cy = WIDE; b = (t - d[0]) * BPM / 60
@@ -102,6 +158,9 @@ def _camera(t):
     k = current_line(t)
     if k is None: return WIDE
     z, cx, cy = shot_for(k)
+    if CINEMA and k > 0 and LINES[k].get('scene') == LINES[k - 1].get('scene') and LINES[k].get('shot') in ('W', 'EST', 'TWO') and LINES[k - 1].get('shot') in ('W', 'EST', 'TWO'):
+        u0 = ease((t - LINES[k]['start'] + 0.2) / 1.2); z0, cx0, cy0 = shot_for(k - 1)
+        z, cx, cy = lerp(z0, z, u0), lerp(cx0, cx, u0), lerp(cy0, cy, u0)
     nxt = LINES[k + 1]['start'] if k + 1 < len(LINES) else TOTAL
     u = clamp((t - LINES[k]['start']) / max(0.6, nxt - LINES[k]['start']))
     if t > END: u2 = ease((t - END) / 2.0); z, cx, cy = lerp(z, WIDE[0], u2), lerp(cx, WIDE[1], u2), lerp(cy, WIDE[2], u2)
@@ -236,13 +295,19 @@ def _draw_world(cset, ccast, cfront, t):
         cset.save(); cset.translate(-u * span, 0); draw_scene(cset, sc, t); cset.restore()
         cset.save(); cset.translate((1 - u) * span, 0); draw_scene(cset, nxt_sc, t); cset.restore()
     else:
-        draw_scene(cset, sc, t)
+        (draw_world if CINEMA else draw_scene)(cset, sc, t)
     dz = dance_at(t)
     k = current_line(t); l = LINES[k] if k is not None else None
     speaking = l['spk'] if l and l['start'] <= t < l['end'] else []
     focus = (l['spk'][0] if l else IDS[0])
-    for cid, ch in zip(IDS, CAST):
+    cpos = cine_pos(t) if CINEMA else None
+    order = sorted(zip(IDS, CAST), key=lambda p: (SPEC[p[0]].get('kind') != 'dog')) if CINEMA else list(zip(IDS, CAST))
+    for cid, ch in order:
         x, fy, s = POS[cid]
+        walking = False
+        if CINEMA:
+            if cid not in cpos: continue
+            x, walking = cpos[cid]
         talk = env(cid, t)
         gest = None
         if l and cid in l['spk'] and l.get('gesture') and t < l['end'] + 0.6: gest = l['gesture']
@@ -267,17 +332,88 @@ def _draw_world(cset, ccast, cfront, t):
             jump = 90 * max(0.0, math.sin(math.pi * (b % 4) / 1.0)) if int(b) % 4 == 0 else 0.0
             gest = ['arms_up', 'point', 'arms_up', 'shrug', 'cross', 'arms_up'][(int(b) + ki) % 6]
             look = math.sin(math.pi * b / 4 + ki)
+        emo = None
+        if CINEMA and l:
+            emo = (l.get('react') or {}).get(cid) or (l.get('emotion') if cid in l['spk'] else None)
+            if emo is None:   # keep the last emotion this character showed in this place
+                for j in range(k - 1, -1, -1):
+                    if LINES[j]['scene'] != l['scene']: break
+                    e2 = (LINES[j].get('react') or {}).get(cid) or (LINES[j].get('emotion') if cid in LINES[j]['spk'] else None)
+                    if e2: emo = e2 if e2 not in ('laugh', 'surprised', 'angry') else None; break
+        if CINEMA and walking:
+            bob = 10 * abs(math.sin(t * 9)); look = 1.0 if (cpos[cid][0] < POS[cid][0]) else -1.0
+        if CINEMA and pan == 0 and l and l.get('cast') and cid in l['cast'] and k > 0 and cid not in present(k - 1) and t < l['start'] + 0.6 and LINES[k - 1]['scene'] == l['scene']:
+            walking = True
         ctx.save(); ctx.translate(x, fy); ctx.rotate(rot); ctx.scale(s, s)
-        ch.draw(ctx, dict(t=t, talk=talk, gesture=gest, look=look, bob=bob, jump=jump))
+        ch.draw(ctx, dict(t=t, talk=talk, gesture=gest, look=look, bob=bob, jump=jump, emotion=emo, walk=1.0 if walking else 0.0))
         ctx.restore()
     if nxt_sc:
         cfront.save(); cfront.translate(-u * 2080, 0); draw_front(cfront, sc, t, DESK); cfront.restore()
         cfront.save(); cfront.translate((1 - u) * 2080, 0); draw_front(cfront, nxt_sc, t, DESK); cfront.restore()
+    elif CINEMA:
+        draw_world_front(cfront, sc, t)
     else:
         draw_front(cfront, sc, t, DESK)
     for c in {id(x): x for x in (cset, ccast, cfront)}.values(): c.restore()
 
+def _cine_finish(ctx, t):
+    sc = scene_state(t)[0]; tintm, sun = GRADE.get(sc, ((1, 1, 1), None))
+    ctx.save(); ctx.set_operator(cairo.OPERATOR_MULTIPLY); ctx.set_source_rgba(min(1, tintm[0]), min(1, tintm[1]), min(1, tintm[2]), 1); ctx.paint(); ctx.restore()
+    if sun:
+        sx, sy = sun[0] * W, sun[1] * H
+        g = cairo.RadialGradient(sx, sy, 0, sx, sy, W * 0.7); g.add_color_stop_rgba(0, 1, 0.9, 0.7, 0.22); g.add_color_stop_rgba(1, 1, 0.9, 0.7, 0)
+        ctx.save(); ctx.set_operator(cairo.OPERATOR_ADD); ctx.set_source(g); ctx.paint()
+        for k, (f, r, a) in enumerate(((0.35, 40, 0.10), (0.6, 70, 0.07), (1.25, 26, 0.12))):   # soft lens flare
+            fx, fy = sx + (W / 2 - sx) * f * 2, sy + (H / 2 - sy) * f * 2
+            g2 = cairo.RadialGradient(fx, fy, 0, fx, fy, r * (W / 1080)); g2.add_color_stop_rgba(0, 1, 0.85, 0.6, a); g2.add_color_stop_rgba(1, 1, 0.85, 0.6, 0)
+            ctx.set_source(g2); ctx.paint()
+        ctx.restore()
+    g = cairo.RadialGradient(W / 2, H * 0.5, min(W, H) * 0.45, W / 2, H * 0.5, max(W, H) * 0.75)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.55); ctx.set_source(g); ctx.paint()
+    fb = fade_black(t)
+    if t < 0.6: fb = max(fb, 1 - t / 0.6)
+    if t > TOTAL - 1.2: fb = max(fb, clamp((t - TOTAL + 1.2) / 1.0))
+    if fb > 0: ctx.set_source_rgba(0, 0, 0, fb); ctx.paint()
+    if LANDSCAPE:
+        bar = 68; ctx.rectangle(0, 0, W, bar); ctx.rectangle(0, H - bar, W, bar); ctx.set_source_rgb(0, 0, 0); ctx.fill()
+    cine_captions(ctx, t)
+
+def cine_captions(ctx, t):
+    if t < INTRO + 0.2:
+        it = EP.get('intro') or ['']
+        a = clamp((t - 0.4) / 0.5) * clamp((INTRO + 0.2 - t) / 0.4)
+        ctx.select_font_face('DejaVu Serif', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        y = H * 0.42 if LANDSCAPE else H * 0.3
+        g = cairo.LinearGradient(0, y - 140, 0, y + 140 + 60 * len(it)); g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(0.5, 0.05, 0.03, 0.02, 0.45 * a); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+        ctx.rectangle(0, y - 140, W, 280 + 60 * len(it)); ctx.set_source(g); ctx.fill()
+        for i, row in enumerate(it):
+            sz = (66 if LANDSCAPE else 70) if i == 0 else (44 if LANDSCAPE else 48)
+            ctx.set_font_size(sz); e = ctx.text_extents(row); x = (W - e.x_advance) / 2
+            for d in range(10, 0, -2):
+                ctx.move_to(x + 2, y + 3); ctx.text_path(row); ctx.set_source_rgba(0, 0, 0, 0.08 * a); ctx.set_line_width(d); ctx.stroke()
+            ctx.move_to(x, y); ctx.text_path(row); ctx.set_source_rgba(1, 0.96, 0.88, a) if i == 0 else ctx.set_source_rgba(1, 0.8, 0.45, a); ctx.fill()
+            y += sz * 1.35
+        return
+    for k, l in enumerate(LINES):
+        end = min(l['end'] + 0.35, LINES[k + 1]['start'] - 0.02) if k + 1 < len(LINES) else l['end'] + 0.6
+        if l['start'] - 0.05 <= t < end:
+            fs_ = 46 if LANDSCAPE else 54
+            body = wrap(ctx, l['text'], fs_, 1500 if LANDSCAPE else 920)
+            name = ' & '.join(SPEC[c].get('name', c) for c in l['spk'])
+            y = (H - 30 - (len(body) - 1) * fs_ * 1.2) if LANDSCAPE else 1660
+            ctx.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(30 if LANDSCAPE else 34)
+            e = ctx.text_extents(name); ny = y - fs_ * 1.05 - (0 if LANDSCAPE else 6)
+            if True:
+                ctx.move_to((W - e.x_advance) / 2, ny); ctx.text_path(name); ctx.set_source_rgba(0, 0, 0, 0.6); ctx.set_line_width(6); ctx.stroke_preserve(); ctx.set_source_rgb(*label_color(l['spk'][0])); ctx.fill()
+            ctx.set_font_size(fs_)
+            for row in body:
+                e = ctx.text_extents(row); x = (W - e.x_advance) / 2
+                ctx.move_to(x, y); ctx.text_path(row); ctx.set_source_rgba(0, 0, 0, 0.75); ctx.set_line_width(8); ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.stroke_preserve()
+                ctx.set_source_rgb(1, 1, 1); ctx.fill(); y += fs_ * 1.2
+            return
+
 def _finish(ctx, t):
+    if CINEMA: return _cine_finish(ctx, t)
     g = cairo.RadialGradient(W / 2, H * 0.5, 450, W / 2, H * 0.5, 1300 if not LANDSCAPE else 1150)
     g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.5); ctx.set_source(g); ctx.paint()
     if t < 0.4: ctx.set_source_rgba(0, 0, 0, 1 - t / 0.4); ctx.paint()

@@ -82,7 +82,45 @@ a big sports weekend, a holiday, the weather, a hyped release referred to generi
 logos, copyrighted characters, lyrics or quotes. Refer to things generically ("the big game", "that new show everyone is watching").
 All-ages, US-English.
 
+## Cinema style — REQUIRED for Best United States Cartoons (Sello, 10 Dec 2026)
+Every new episode for this channel (regular videos and Shorts) sets `"style": "cinema"`. The old round-headed cast and the
+old sets below belong to Best Earthly Memes and must not be used here any more; the looks and identity of this channel must
+be clearly different. Aim for a feature-film feel: hilarious where it's funny, touching where it's emotional.
+Full example: `episodes/examples/cinema_example.json` ("Coming Home").
+
+**Places (`scene`, set per line — move between at least 3, mixing indoor and outdoor):**
+outdoor `beach` (ocean, waves, sailboat, gulls, kite, beach ball), `snowy_street` (houses with lights, snowfall, passing
+cars with headlights), `city_street` (traffic both ways, traffic light, shops, pedestrians), `park` (swings, slide, a dog
+chasing a ball), `train_station` (a train pulls in with passengers, then leaves; station clock; travellers);
+indoor `airport` (planes taxi and take off behind the glass, departures board, travellers with suitcases), `plane_cabin`
+(clouds rushing past the windows), `cozy_home` (fireplace, Christmas tree, snow outside the window), `kitchen_home`.
+A change of place fades through black; put `"shot": "EST"` on the first line in a new place (establishing wide shot).
+
+**Who is on screen (`cast` on a line):** list who is present from that line on. A character added in the same place
+walks in (visitors arriving, someone coming home); one left out walks off. Without `cast`, everyone is present.
+
+**Emotions:** `emotion` on a line (for the speakers) and `react` `{"id": emotion}` for listeners:
+happy, laugh, sad, cry (real tears run down the cheeks), surprised, angry, love, worried, neutral.
+Gestures: talk, wave, point, shrug, arms_up, cross, hips, facepalm, think, reach (arms open), hug, wipe (wiping tears),
+clap, heart (hands on heart), throw, hold. `jump: true` for a happy jump.
+Sound after a line (`after`): doorbell, plane, train_horn, car_horn, chime, heartbeat, plus the older sting, boing, whoosh,
+applause, rimshot, record_scratch, ding. Each place has its own ambient sound automatically.
+Music: `cinematic` (piano and strings), `tender` (slower, for emotional stories), `adventure` (bouncy, for chases and
+big plans), or the older upbeat | lofi | dramatic | spooky.
+
+**Cast spec (cinema):** `{"id", "name", "kind": "person" | "dog", "label_color", "voice"}` plus
+- person: `age` kid | teen | adult | elder; `build` slim | average | broad; `skin` (hex); `eyes` (iris hex); `lashes`,
+  `freckles` (true/false); `jaw` soft | square | narrow;
+  `hair` `{"style": short | swept | wavy_long | long | bob | curls | ponytail | bun | silver_bun | braids | buzz | bald | bald_fringe, "color"}`;
+  `facial_hair` moustache | beard (+ `facial_hair_color`); `glasses` (frame hex); `lipstick`, `earrings`, `scarf` (hex);
+  `hat` beanie | pilot | sunhat | cap (optionally `"beanie:#hex"`);
+  `outfit` `{"top", "top_style": sweater | tshirt | hoodie | jacket | coat | dress | uniform, "pattern": stripes | zigzag | plaid,
+  "accent", "accent2", "inner", "tie", "bottom", "bottom_style": pants | skirt | shorts, "legs", "overalls"}`; `shoes`.
+- dog: `fur`, `collar`, `eyes`.
+Mix ages and skin tones, give each person a distinct silhouette (hair, outfit colour, height) so the cast reads at a glance.
+
 ## 2. Design the cast for the trend (2–4 characters)
+(For this channel use the Cinema style spec above; the spec below is the older look, still used by Best Earthly Memes.)
 Each cast member: `{"id", "name", "kind", "color", ... , "voice": {...}}`
 - `kind`: `human` | `animal` | `mascot` (a talking object or creature)
 - `color`: skin (human), fur (animal) or body colour (mascot) — hex

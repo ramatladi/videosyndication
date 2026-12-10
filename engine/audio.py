@@ -72,7 +72,8 @@ for i, (ln, ids, clips, dur) in enumerate(synth_all):
         sfx.append((t - 0.55, 'whoosh'))
     scene = ln.get('scene', scene)
     lines.append(dict(i=i, spk=ids, text=ln['text'], shot=ln.get('shot', 'CU'), gesture=ln.get('gesture'),
-                      jump=bool(ln.get('jump')), start=round(t, 3), end=round(t + dur, 3), scene=scene))
+                      jump=bool(ln.get('jump')), start=round(t, 3), end=round(t + dur, 3), scene=scene,
+                      emotion=ln.get('emotion'), react=ln.get('react'), cast=ln.get('cast')))
     for c, x in clips.items(): tracks.setdefault(c, []).append((t, x))
     t += dur + ln.get('post', 0.45) + per_gap
     if ln.get('after'):
@@ -187,6 +188,25 @@ elif mood == 'lofi':
     music += bp(rg.standard_normal(N), 1000, 6000) * 0.004 * (rg.random(N) > 0.9995) * 30 + bp(rg.standard_normal(N), 200, 3000) * 0.003
 elif mood == 'file':
     pass
+elif mood in ('cinematic', 'tender', 'adventure'):   # feature-film score: piano arpeggios over warm strings, a celesta on top
+    bpm = {'cinematic': 76, 'tender': 66, 'adventure': 104}[mood]; beat = 60 / bpm
+    prog = [[48, 55, 64, 67], [43, 55, 62, 67], [45, 57, 60, 64], [41, 53, 60, 65]]   # C G Am F
+    if mood == 'tender': prog = [[41, 57, 60, 65], [43, 55, 62, 67], [45, 57, 60, 64], [48, 55, 64, 67]]
+    def piano(f, d=2.5):
+        x = tt(d); return sum(np.sin(2 * np.pi * f * k * x) * np.exp(-x * (1.6 + 1.3 * k)) / k ** 1.6 for k in range(1, 7)) * np.minimum(1, x / 0.004)
+    def strings(fs_, d):
+        x = tt(d); s_ = sum(np.sin(2 * np.pi * f * x + 0.3 * np.sin(2 * np.pi * 5.2 * x)) + 0.4 * np.sin(2 * np.pi * f * 2.002 * x) for f in fs_)
+        return bp(s_, 120, 3500) * np.minimum(1, x / 1.2) * np.clip((d - x) / 1.0, 0, 1) / len(fs_)
+    bar = beat * 4
+    for j, tn in enumerate(np.arange(0.0, END + bar, bar)):
+        ch = prog[j % 4]
+        mput(tn, strings([mf(m) for m in ch[1:]] + [mf(ch[0] - 12)], bar + 1.0), 0.07)
+        pat = [0, 2, 3, 1, 2, 3, 1, 2] if mood != 'adventure' else [0, 2, 3, 2, 1, 2, 3, 2]
+        for b_ in range(8): mput(tn + b_ * beat / 2, piano(mf(ch[pat[b_]] + 12), 2.2), 0.05)
+        mput(tn, piano(mf(ch[0]), 3.5), 0.07)
+        if j % 2 == 1: mput(tn + beat * 2, mbox(mf(ch[3] + 24), 2.0), 0.025)
+        if mood == 'adventure':
+            for b_ in range(4): mput(tn + b_ * beat, kick(), 0.07 if b_ % 2 == 0 else 0.0); mput(tn + b_ * beat + beat / 2, hat(), 0.02)
 else:  # upbeat
     beat = 60 / 112; prog = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]]
     for j, tn in enumerate(np.arange(0.0, END, beat * 4)):
@@ -220,6 +240,52 @@ for t0, kind in sfx:
         add(t0, np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * bp(rg.standard_normal(len(x)), 500, 4000) * 0.5 * np.exp(-x * 4), 0.3)
     elif kind == 'ding':
         x = tt(1.5); add(t0, (np.sin(2 * np.pi * 1568 * x) + 0.4 * np.sin(2 * np.pi * 3920 * x)) * np.exp(-x * 3), 0.2, 0, 0.5)
+    elif kind == 'doorbell':
+        for k, m in enumerate((76, 72)): x = tt(1.4); add(t0 + k * 0.45, (np.sin(2 * np.pi * mf(m) * x) + 0.3 * np.sin(2 * np.pi * mf(m) * 2.76 * x)) * np.exp(-x * 2.5), 0.22, 0, 0.4)
+    elif kind == 'plane':
+        x = tt(6.0); add(t0, bp(rg.standard_normal(len(x)), 80, 1800) * np.sin(np.pi * x / 6.0) ** 2, 0.16, 0.3, 0.3)
+    elif kind == 'train_horn':
+        x = tt(1.6); add(t0, sum(np.sign(np.sin(2 * np.pi * f * x)) * 0.3 for f in (311, 370, 440)) * np.minimum(1, x / 0.05) * np.clip((1.6 - x) / 0.3, 0, 1), 0.06, -0.3, 0.5)
+    elif kind == 'car_horn':
+        x = tt(0.5); add(t0, np.sign(np.sin(2 * np.pi * 420 * x)) * np.sign(np.sin(2 * np.pi * 530 * x)) * 0.4 * np.clip((0.5 - x) / 0.1, 0, 1), 0.06, 0.4, 0.2)
+    elif kind == 'chime':
+        for k, m in enumerate((84, 88, 91, 96)): add(t0 + k * 0.12, mbox(mf(m), 1.8), 0.08, 0, 0.6)
+    elif kind == 'heartbeat':
+        for k in range(3): add(t0 + k * 0.8, kick(), 0.25); add(t0 + k * 0.8 + 0.22, kick(), 0.18)
+# ambience for the cinema-style places, cross-fading at each change of place
+if EP.get('style') == 'cinema':
+    segs = []; cur = None
+    for ln in lines:
+        if ln['scene'] != cur: segs.append([ln['scene'], max(0, ln['start'] - 0.45) if segs else 0.0]); cur = ln['scene']
+    for i, sg in enumerate(segs): sg.append(segs[i + 1][1] if i + 1 < len(segs) else TOTAL)
+    for sc, a0, a1 in segs:
+        d = a1 - a0 + 0.6
+        if d <= 0.2: continue
+        x = tt(d); nz = rg.standard_normal(len(x)); fade = np.minimum(1, x / 0.5) * np.clip((d - x) / 0.6, 0, 1)
+        if sc == 'beach':
+            amb = bp(nz, 150, 2500) * (0.55 + 0.45 * np.sin(2 * np.pi * x / 6.5) ** 2) * 0.9
+            for k in range(int(d / 4)):   # gulls
+                gx = tt(0.35); add(a0 + 1.5 + k * 4 + rg.random(), np.sin(2 * np.pi * np.cumsum(1400 - 600 * gx / 0.35) / SR) * np.sin(np.pi * gx / 0.35) * 0.5, 0.035, 0.5, 0.4)
+        elif sc == 'airport':
+            amb = bp(nz, 60, 900) * 0.5 + bp(nz, 1500, 5000) * 0.12 * (rg.random(len(x)) > 0.97)
+            jet = bp(rg.standard_normal(len(x)), 80, 2200) * np.sin(np.pi * ((x % 16) / 16)) ** 6 * 1.2; amb = amb + jet
+        elif sc == 'train_station':
+            amb = bp(nz, 40, 600) * (0.4 + 0.8 * np.clip(np.sin(np.pi * ((x % 20) / 20) / 0.7), 0, 1)) + bp(nz, 2000, 6000) * 0.05
+        elif sc == 'snowy_street':
+            amb = bp(nz, 100, 1200) * (0.35 + 0.25 * np.sin(2 * np.pi * x / 9) ** 2)
+            for k in range(int(d / 0.25)): add(a0 + k * 0.25, np.sin(2 * np.pi * 2600 * tt(0.08)) * np.exp(-tt(0.08) * 40), 0.006, 0.2, 0.5)   # faint bells
+        elif sc == 'cozy_home':
+            amb = bp(nz, 200, 3000) * 0.08 + bp(nz, 1000, 6000) * (rg.random(len(x)) > 0.9993) * 6.0
+        elif sc == 'city_street':
+            amb = bp(nz, 60, 1500) * (0.6 + 0.4 * np.sin(2 * np.pi * x / 5) ** 2)
+        elif sc == 'park':
+            amb = bp(nz, 300, 3000) * 0.15
+            for k in range(int(d / 1.5)): bx_ = tt(0.18); add(a0 + 0.5 + k * 1.5 + rg.random() * 0.5, np.sin(2 * np.pi * np.cumsum(3000 + 900 * np.sin(bx_ * 60)) / SR) * np.sin(np.pi * bx_ / 0.18), 0.02, -0.4, 0.4)
+        elif sc == 'plane_cabin':
+            amb = bp(nz, 40, 500) * 0.9
+        else:
+            amb = bp(nz, 100, 2000) * 0.1
+        add(a0, amb * fade, 0.05, 0, 0.2)
 add(0.2, pluck(mf(72), 1.2), 0.15, 0, 0.5); add(0.2, pluck(mf(79), 1.2), 0.1, 0, 0.5)
 add(END + 0.2, pluck(mf(72), 2.0), 0.15, 0, 0.6); add(END + 0.2, pluck(mf(76), 2.0), 0.12, 0, 0.6); add(END + 0.2, pluck(mf(79), 2.0), 0.12, 0, 0.6)
 
