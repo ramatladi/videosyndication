@@ -66,7 +66,8 @@ def clean_lyrics(text):
     return '\n'.join(out).strip()
 
 
-def make(title, style, key, bpm, fmt, mood, photographer, photo_page, photo_kind='bikini', artist='DJ Velvet Purple', vocals=False, spec=None):
+def make(title, style, key, bpm, fmt, mood, photographer, photo_page, photo_kind='bikini', artist='DJ Velvet Purple', vocals=False, spec=None,
+         sounds_like=None, uses=None, fans=None):
     g = GENRE.get(style, style.title()); short = fmt == 'short'
     spec = spec or find_spec(title) or {}
     theme = spec.get('theme') or ''
@@ -75,6 +76,12 @@ def make(title, style, key, bpm, fmt, mood, photographer, photo_page, photo_kind
     ttags = next(t for k, t in THEME_TAGS if k in theme)
     kind = '' if vocals else ' Instrumental'          # a sung song drops 'Instrumental' everywhere
     yt_title = f'{title} - {artist} | {g}{kind}' + (' #shorts' if short else '')
+    # Hit format (Sello, 10 Dec 2026): "Act - Title | Kygo Style, Black Coffee Sounds | Road Trip Music, Love Song".
+    # The references describe the sound only ("Style", "Sounds", "Vibes", "Rhythm"); never "feat." or anything that
+    # suggests the named artists made or endorsed the song.
+    if sounds_like:
+        yt_title = f'{artist} - {title} | {sounds_like} | {uses or g}' + (' #shorts' if short else '')
+        assert len(yt_title) <= 100, f'title too long for YouTube ({len(yt_title)}): shorten the references or uses'
     tags = TAGS.get(style, [g.lower().replace(' ', '').replace('-', '')])
     hashtags = ' '.join('#' + t for t in tags + ([] if vocals else ['instrumental']) + ['summermix', re.sub(r'[^A-Za-z0-9]', '', artist), 'MirageTropicalRecords'] + (['shorts'] if short else []))
     text = '\n'.join([
@@ -82,6 +89,8 @@ def make(title, style, key, bpm, fmt, mood, photographer, photo_page, photo_kind
         '',
         mood,
         '',
+    ] + ([f'🔥 Written to be a hit: a radio-ready {g} love song with a big, singable hook.',
+          f'🎧 For fans of {fans}' + ' (an original Mirage Tropical Records song, not affiliated with them).', ''] if fans else []) + [
         f'🔔 Subscribe to Mirage Tropical Records for new {g.lower()} every day, and tap the bell so you never miss a drop.',
         '👍 Like, comment and share if this one hits.',
         '',
@@ -101,7 +110,9 @@ def make(title, style, key, bpm, fmt, mood, photographer, photo_page, photo_kind
         hashtags])
     tag_list = [g.lower(), f'{g.lower()}{" song" if vocals else " instrumental"}', f'{g.lower()} 2026', *(NOT_HOUSE[style] if style in NOT_HOUSE else ['vocal house' if vocals else 'instrumental', 'house music']), 'summer mix', 'beach vibes',
                 artist, 'Mirage Tropical Records', title, f'{artist} {title}', PHOTO_TAG.get(photo_kind, 'summer vibes'), 'summer vibes', key] + (ttags + [f'{title} lyrics'] if theme or lyrics else [])
-    assert len(text) <= 5000, f'description too long ({len(text)}): shorten the mood line'
+    if fans:
+        tag_list += [f'{a.strip().lower()} style' for a in fans.split(',')][:4] + [f'{g.lower()} hit', 'new music 2026'] + [u.strip().lower() for u in (uses or '').split(',') if u.strip()][:3]
+        assert len(text) <= 5000, f'description too long ({len(text)}): shorten the mood line'
     return {'yt_title': yt_title, 'description': text, 'tags': tag_list}
 
 
@@ -113,5 +124,9 @@ if __name__ == '__main__':
     ap.add_argument('--photo-kind', choices=['bikini', 'fashion', 'nature', 'couple'], default='bikini')
     ap.add_argument('--spec', help='the song spec (default: found in mirage/songs/ by title); its lyrics, theme and extra photo credits go in the text')
     ap.add_argument('--vocals', action='store_true', help='a sung song (no "Instrumental" in the text)')
+    ap.add_argument('--sounds-like', help='hit format: style references for the title, e.g. "Kygo Style, Black Coffee Sounds"')
+    ap.add_argument('--uses', help='hit format: listening uses for the title, e.g. "Road Trip Music, Love Song"')
+    ap.add_argument('--fans', help='hit format: comparable popular artists for the "For fans of" line, e.g. "Kygo, Black Coffee"')
     a = ap.parse_args()
-    print(json.dumps(make(a.title, a.style, a.key, a.bpm, a.format, a.mood, a.photographer, a.photo_page, a.photo_kind, a.artist, a.vocals, json.load(open(a.spec)) if a.spec else None), indent=1, ensure_ascii=False))
+    print(json.dumps(make(a.title, a.style, a.key, a.bpm, a.format, a.mood, a.photographer, a.photo_page, a.photo_kind, a.artist, a.vocals, json.load(open(a.spec)) if a.spec else None,
+                          a.sounds_like, a.uses, a.fans), indent=1, ensure_ascii=False))
