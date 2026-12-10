@@ -10,10 +10,12 @@ Full working example: `episodes/examples/cast_example.json`.
 (The original barn episodes 001–002 used the legacy Marigold/Pip/Gourdon renderer — don't use that for new episodes.)
 
 ## Where episodes go (from 24 Oct 2026)
-- YouTube channel **Best United States Cartoons** (@BestUnitedStatesCartoons, Metricool brand 7615469) gets six uploads a day, each a new episode:
-  2 regular videos (1920×1080, type "video") at 08:00 and 12:00 America/New_York, 175–895 s, and
-  4 Shorts (1080×1920, type "short") at 10:00, 15:00, 18:00 and 21:00 America/New_York.
-- TikTok + Instagram (brand 7321327) get only the two video-slot episodes, as their 9:16 version.
+- YouTube channel **Best United States Cartoons** (@BestUnitedStatesCartoons, Metricool brand 7615469) gets three uploads a day, each a new episode
+  (Sello cut it from six on 10 Dec 2026):
+  1 regular video (1920×1080, type "video") at 12:00 America/New_York, 175–895 s, and
+  2 Shorts (1080×1920, type "short") at 10:00 and 18:00 America/New_York.
+  The old 08:00 video slot and the 15:00 and 21:00 Short slots are retired: never fill them.
+- TikTok + Instagram (brand 7321327) get only the video-slot episode, as their 9:16 version.
 - Nothing goes to the everythingyouwant_tv YouTube channel any more (episodes up to 031 stay there).
 - Films stay at 895 s or less, because the channel is not phone-verified.
 

@@ -1,8 +1,9 @@
-"""Publish the six skincare channels' staged videos to YouTube with the YouTube Data API.
+"""Publish staged videos to YouTube with the YouTube Data API: the six skincare channels and, since 10 Dec 2026,
+Veritas Recruitment Agency (veritas/<DATE>/manifest.json on the media branch, same format).
 
 Runs in GitHub Actions (.github/workflows/skincare-upload.yml), hourly. Standard library only.
 
-    python3 skincare-daily/yt_publish.py MEDIA_CHECKOUT [--since YYYY-MM-DD] [--max-uploads N] [--dry-run]
+    python3 skincare-daily/yt_publish.py MEDIA_CHECKOUT [--since YYYY-MM-DD] [--max-uploads N] [--dirs skincare-daily,veritas] [--dry-run]
 
 MEDIA_CHECKOUT is a checkout of the media branch holding skincare-daily/<DATE>/manifest.json and receipt-ledger.json
 (sparse is fine: videos, thumbnails and captions are downloaded from their raw.githubusercontent.com URLs and checked
@@ -37,6 +38,13 @@ POLL, POLL_TRIES = (0.01, 3) if TEST else (15.0, 8)
 SAST = dt.timezone(dt.timedelta(hours=2))
 TOKEN_RE = re.compile(r'(ya29\.[\w.-]+|1//[\w.-]+|GOCSPX-[\w-]+|Bearer\s+\S+)')
 _secrets_seen = set()
+
+
+# Slots each series still publishes (time of day of slot_sast). Sello, 10 Dec 2026: the skincare channels were cut from
+# 4 Shorts + 2 videos to 2 Shorts (12:00, 20:00) + 1 video (18:00) a day; items staged earlier for the retired slots are
+# never uploaded, so the backlog also follows the new three-a-day plan. A series not listed here publishes every ready item.
+KEEP_SLOTS = {k: set(v) for k, v in json.loads(os.environ['YT_KEEP_SLOTS']).items()} if os.environ.get('YT_KEEP_SLOTS') \
+    else {'skincare-daily': {'12:00', '18:00', '20:00'}}
 
 
 class Fail(Exception):
@@ -188,7 +196,7 @@ def resource(item, marker, publish_at):
         tags.append(t); total += len(t) + 2
     return {'paidProductPlacementDetails': {'hasPaidProductPlacement': bool(item.get('paid_promotion', True))},
             'snippet': {'title': item['title'], 'description': item['description'], 'tags': tags + [marker],
-                        'categoryId': '26', 'defaultLanguage': item.get('default_language', 'en'),
+                        'categoryId': str(item.get('category_id', '26')), 'defaultLanguage': item.get('default_language', 'en'),
                         'defaultAudioLanguage': item.get('audio_language', 'en')},
             'status': status}
 
@@ -313,7 +321,7 @@ class Media:
 def main(argv):
     if not argv or argv[0].startswith('-'):
         sys.exit(__doc__)
-    root, since, max_up, dry = argv[0], '2026-11-08', 12, False
+    root, since, max_up, dry, dirs = argv[0], '2026-11-08', 12, False, ['skincare-daily']
     a = argv[1:]
     while a:
         k = a.pop(0)
@@ -323,6 +331,8 @@ def main(argv):
             max_up = int(a.pop(0))
         elif k == '--dry-run':
             dry = True
+        elif k == '--dirs':
+            dirs = [d for d in a.pop(0).split(',') if d]
         else:
             sys.exit(f'unknown option {k}')
     media = Media(root, dry)
@@ -330,24 +340,28 @@ def main(argv):
     not_ready = [h for h, c in chans.items() if not c.ready()]
     if not_ready:
         print('not signed in yet (skipped):', ', '.join(not_ready))
-    base = os.path.join(root, 'skincare-daily')
-    days = sorted(d for d in os.listdir(base) if re.fullmatch(r'\d{4}-\d\d-\d\d', d) and d >= since
-                  and os.path.exists(os.path.join(base, d, 'manifest.json')))
     now = dt.datetime.now(dt.timezone.utc)
 
-    # Work list, in slot order.
+    # Work list, in slot order, across every series directory on the media branch.
     work = []
-    for day in days:
-        m = json.load(open(os.path.join(base, day, 'manifest.json')))
-        for it in m.get('items', []):
-            if it.get('status') == 'ready' and it.get('handle') in chans:
-                work.append((slot_utc(it['slot_sast']), day, it))
+    for series in dirs:
+        sbase = os.path.join(root, series)
+        if not os.path.isdir(sbase):
+            continue
+        keep = KEEP_SLOTS.get(series)
+        for day in sorted(d for d in os.listdir(sbase) if re.fullmatch(r'\d{4}-\d\d-\d\d', d) and d >= since
+                          and os.path.exists(os.path.join(sbase, d, 'manifest.json'))):
+            m = json.load(open(os.path.join(sbase, day, 'manifest.json')))
+            for it in m.get('items', []):
+                if it.get('status') == 'ready' and it.get('handle') in chans and \
+                        (keep is None or it['slot_sast'][11:16] in keep):
+                    work.append((slot_utc(it['slot_sast']), os.path.join(series, day), it))
     work.sort(key=lambda w: (w[0], w[2]['handle']))
 
     # Overdue items are spaced an hour apart per channel; continue after anything already assigned.
     next_overdue = {}
     for _, day, it in work:
-        rf = os.path.join(base, day, 'yt', it['slug'] + '.json')
+        rf = os.path.join(root, day, 'yt', it['slug'] + '.json')
         if os.path.exists(rf):
             r = json.load(open(rf))
             if r.get('overdue') and r.get('publish_at'):
@@ -357,14 +371,14 @@ def main(argv):
     uploads, needs_person, quota_hit, summary = 0, [], False, []
     for slot, day, it in work:
         ch = chans[it['handle']]
-        ledger_path = os.path.join(base, day, 'receipt-ledger.json')
+        ledger_path = os.path.join(root, day, 'receipt-ledger.json')
         L = json.load(open(ledger_path))
         row = next((r for r in L['items'] if r.get('manifest_slug') == it['slug']), None)
         if row is None or row.get('youtube_id'):
             continue
         if not ch.ready():
             continue
-        rdir = os.path.join(base, day, 'yt'); os.makedirs(rdir, exist_ok=True)
+        rdir = os.path.join(root, day, 'yt'); os.makedirs(rdir, exist_ok=True)
         rpath = os.path.join(rdir, it['slug'] + '.json')
         r = json.load(open(rpath)) if os.path.exists(rpath) else {}
         r.update(slug=it['slug'], handle=it['handle'], title=it['title'], slot_sast=it['slot_sast'])
@@ -385,7 +399,7 @@ def main(argv):
                         x['publish_at'] = r.get('publish_at') or r.get('published_now')
                 LL['youtube_ids_recorded'] = sum(1 for x in LL['items'] if x.get('youtube_id'))
                 json.dump(LL, open(ledger_path + '.tmp', 'w'), indent=2); os.replace(ledger_path + '.tmp', ledger_path)
-            media.push(rel, f'skincare yt: {day} {it["handle"]} {it["slug"]} {r["status"]}')
+            media.push(rel, f'yt: {day} {it["handle"]} {it["slug"]} {r["status"]}')
 
         if r.get('status') in ('FAILED', 'NEEDS_REVIEW'):
             needs_person.append(f'{day} {it["handle"]} {it["slug"]}: {r["status"]} {r.get("error", "")}')

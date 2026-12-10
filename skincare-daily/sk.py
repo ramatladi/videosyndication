@@ -2,7 +2,7 @@
 
   python3 sk.py heal    MEDIA                      # fix earlier days first: missing renders / ledger gaps -> report
   python3 sk.py planheal DATE CATALOG MEDIA        # earlier day with empty slots: keep its staged items, plan only the gaps
-  python3 sk.py plan    DATE CATALOG MEDIA         # pick 36 products (fallback tiers, rolling 7-day window) -> work/DATE/plan.json
+  python3 sk.py plan    DATE CATALOG MEDIA         # pick 18 products (2 Shorts + 1 video per channel) (fallback tiers, rolling 7-day window) -> work/DATE/plan.json
   python3 sk.py fetchjs DATE MEDIA                 # image queue -> media branch; prints one JS per chunk for the built-in browser
   python3 sk.py ingest  DATE BUNDLE [BUNDLE...]    # decode image bundles (sha256-checked) -> work/DATE/img
   python3 sk.py write   DATE                       # scripts from the listing text -> work/DATE/features.json (+ kit check)
@@ -22,7 +22,8 @@ CH = {  # domain: (handle, desk key)
     'skincare.joburg': ('@SkincareJoburgRosebank', 'moist'), 'skincare.durban': ('@SkincareDurbanWestville', 'body'),
     'dermatologist.joburg': ('@DermatologistJoburgMidrand', 'routine'), 'dermatology.joburg': ('@DermatologyJoburgBedfordview', 'labels'),
     'dermatology.durban': ('@DermatologyDurbanUmhlanga', 'hydra'), 'dermatology.capetown': ('@DermatologyCapeTown', 'sun')}
-SHORT_SLOTS = ['08:00', '12:00', '16:00', '20:00']; VIDEO_SLOTS = ['10:00', '18:00']
+# Sello, 10 Dec 2026: cut from 4 Shorts + 2 videos to 2 Shorts + 1 video per channel a day (18 items for the six channels).
+SHORT_SLOTS = ['12:00', '20:00']; VIDEO_SLOTS = ['18:00']
 SLUGP = {'skincare.joburg': 'rosebank', 'skincare.durban': 'westville', 'dermatologist.joburg': 'midrand',
          'dermatology.joburg': 'bedfordview', 'dermatology.durban': 'umhlanga', 'dermatology.capetown': 'capetown'}
 WINDOW = 7  # rolling no-repeat window, days (per channel, per product)
@@ -203,7 +204,7 @@ def plan(date, catalog, media, fixed=None, banned=None):
     taken = {(f['domain'], f['slot']) for f in fixed}
     order = ['dermatology.capetown', 'skincare.durban', 'skincare.joburg', 'dermatologist.joburg', 'dermatology.joburg', 'dermatology.durban']  # thinnest desks first
     slots = [(d, s, 'short') for d in order for s in SHORT_SLOTS] + [(d, s, 'video') for d in order for s in VIDEO_SLOTS]
-    slots.sort(key=lambda x: (x[1] != '08:00', order.index(x[0]), x[1]))  # 08:00 Shorts first
+    slots.sort(key=lambda x: (x[1] != SHORT_SLOTS[0], order.index(x[0]), x[1]))  # first Short slot first
     for dom, slot, fmt in slots:
         if (dom, slot) in taken: continue
         desk = CH[dom][1]; best = None

@@ -1,6 +1,6 @@
 # Acne Medicine Johannesburg — daily task
 
-Scheduled run: build and stage the **next day's** 4 Shorts + 2 full videos for the YouTube channel Acne Medicine
+Scheduled run: build and stage the **next day's** 2 Shorts + 1 full video (Sello cut it from 4 Shorts + 2 videos on 10 Dec 2026) for the YouTube channel Acne Medicine
 Johannesburg (`UCtwhnWNVzoS6MR0SkvZIDHQ`). Sello's Cloudflare connection does the YouTube upload from the media branch;
 **do not** upload, queue `acne-data`, or touch Metricool. Work unattended; never stop to ask. Report at the end.
 
@@ -25,8 +25,8 @@ Repo: `ramatladi/videosyndication` (clone `--depth 20`). Rules: `acnemedicine/GU
    clearly adult people in ordinary skincare scenes; reject anything showing another brand's products, nudity,
    suggestive or shower/bath body shots, children or teens, or text/watermarks. Add accepted photos to `pool.json`
    (`{"id","by","tag"}`, plus `"cx"` 0-1 when the subject of a landscape photo is off-centre, so Shorts crop to the face). After building, look at a frame from every scene that uses a landscape photo in a Short. Store images: Sello authorised Dermalogica store images on 7 Nov 2026, but this scheduled run cannot reach the store and `day.py` does not yet place a packshot, so keep these runs on Pexels photos until that support lands (verified store images for 12 products are in `skincare-launch/store/`).
-4. **Plan** `acnemedicine/days/DATE/plan.json` (same shape as `days/2026-11-07/plan.json`): slots Shorts 10:00, 13:00,
-   16:00, 19:00 and videos 14:00, 17:00. Shorts: 5-6 scenes, under 60 s (about 100-120 spoken words). Videos:
+4. **Plan** `acnemedicine/days/DATE/plan.json` (same shape as `days/2026-11-07/plan.json`): slots Shorts 10:00 and 19:00 and the
+   video 17:00. Shorts: 5-6 scenes, under 60 s (about 100-120 spoken words). Videos:
    12-16 scenes, more photos, about 2-3 min (300-420 words). Vary photos between items; thumbnail photo = a face photo
    that fits the product. Titles under 100 characters; Shorts end with "#shorts".
    **American English** (Sello, 7 Nov 2026) for scripts, captions, titles, descriptions, tags and thumbnail text:
@@ -44,17 +44,17 @@ Repo: `ramatladi/videosyndication` (clone `--depth 20`). Rules: `acnemedicine/GU
    how-to-use, review and South Africa tags, the three hashtags, chapters for full videos (from the real scene timings)
    and an English caption file from the narration. Scene captions in videos become chapter names, so keep them short
    and specific ("Salicylic acid 0.5%", not "What's inside").
-5. Quality (Sello, 7 Nov 2026, all skincare channels): six different products, each named in its title and spoken; no photo used twice in the day; no commission or affiliate words on screen or in narration (description only); American English. Then `python3 acnemedicine/day.py build acnemedicine/days/DATE/plan.json` (run in the background and poll; ~2-4 min per
+5. Quality (Sello, 7 Nov 2026, all skincare channels): three different products, each named in its title and spoken; no photo used twice in the day; no commission or affiliate words on screen or in narration (description only); American English. Then `python3 acnemedicine/day.py build acnemedicine/days/DATE/plan.json` (run in the background and poll; ~2-4 min per
    video). Check one frame from each video and each thumbnail by looking at them.
 6. `python3 acnemedicine/day.py stage acnemedicine/days/DATE/plan.json`. Confirm each
    `https://raw.githubusercontent.com/ramatladi/videosyndication/media/acnemedicine/DATE/<file>` returns 200 and
    its SHA-256 matches the manifest.
 7. Add DATE to `acnemedicine/ledger.json` (`{"date", "items": [{id, product, format, slot}]}`), commit `ledger.json`,
    `photos/pool.json` and the plan to `main` (fetch + rebase first), push. Do not commit photos or videos to `main`.
-8. Report to Sello in one short message: the six titles with times and any problem.
+8. Report to Sello in one short message: the three titles with times and any problem.
 
 ## Continuity (added 13 Nov 2026)
 The 12 Nov run ended after about 3 minutes and staged nothing, so 13 Nov had no posts until a catch-up run staged them at 01:00. To stop that happening again:
 1. **Heal today first.** Before building tomorrow, check whether the media branch has `acnemedicine/TODAY/manifest.json`. If it is missing, build and stage TODAY first, using only the slots at least 45 minutes away (the uploader takes the manifest's `publish_at` times). Then build tomorrow as usual.
 2. **Thin facts never block a day.** If `WebSearch` limited to dermalogica.co.za is refused or returns no usable page for a product, pick another product that hasn't been used in the last 7 days. If fewer than 6 products work, stage what passed (Shorts first) rather than nothing.
-3. **Never stop silently.** If the run stages fewer than 6 items for tomorrow, or stops early for any reason except "already staged", send ONE PushNotification with the step that failed and the exact error.
+3. **Never stop silently.** If the run stages fewer than 3 items for tomorrow, or stops early for any reason except "already staged", send ONE PushNotification with the step that failed and the exact error.

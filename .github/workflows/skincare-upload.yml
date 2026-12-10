@@ -1,5 +1,6 @@
 name: Skincare channels upload
-# Publishes the six skincare channels' staged videos (media branch, skincare-daily/<DATE>/manifest.json) to YouTube
+# Publishes the six skincare channels' staged videos (media branch, skincare-daily/<DATE>/manifest.json) and, since
+# 10 Dec 2026, Veritas Recruitment Agency's (veritas/<DATE>/manifest.json) to YouTube
 # with the YouTube Data API: future slots are scheduled for their SAST slot time, overdue ones posted now (spaced an
 # hour apart per channel). Up to 36 per run (a whole day; the API allowance is about 45 uploads a day, seen 15 Nov 2026), so
 # the first run after the evening production run schedules all of tomorrow. Video IDs go back into each day's receipt-ledger.json. All logic: skincare-daily/yt_publish.py.
@@ -27,7 +28,7 @@ jobs:
           git clone -q --filter=blob:none --no-checkout -b media \
             "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" media
           cd media
-          git sparse-checkout set --no-cone '/skincare-daily/*/*.json' '/skincare-daily/*/yt/*'
+          git sparse-checkout set --no-cone '/skincare-daily/*/*.json' '/skincare-daily/*/yt/*' '/veritas/*/*.json' '/veritas/*/yt/*'
           git checkout -q media
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -47,4 +48,6 @@ jobs:
           YT_SK_CHANNEL_UMHLANGA: ${{ secrets.YT_SK_CHANNEL_UMHLANGA }}
           YT_SK_REFRESH_CAPETOWN: ${{ secrets.YT_SK_REFRESH_CAPETOWN }}
           YT_SK_CHANNEL_CAPETOWN: ${{ secrets.YT_SK_CHANNEL_CAPETOWN }}
-        run: python3 skincare-daily/yt_publish.py media --max-uploads 36
+          YT_SK_REFRESH_VERITAS: ${{ secrets.YT_SK_REFRESH_VERITAS }}
+          YT_SK_CHANNEL_VERITAS: ${{ secrets.YT_SK_CHANNEL_VERITAS }}
+        run: python3 skincare-daily/yt_publish.py media --max-uploads 36 --dirs skincare-daily,veritas

@@ -62,8 +62,8 @@ checks YouTube Studio, then deletes or edits the result file.
 - Unused: the separate project `acne-medicine-uploader` (no billing, Testing mode) and its Desktop client.
 
 ## Daily output (Sello, 6 Nov 2026)
-- **4 Shorts + 2 full videos a day.** Short: 1080x1920, under 60 s. Full video: 1920x1080, about 3 min, with more product
-  and face images. Slots (SAST): Shorts 10:00, 13:00, 16:00, 19:00; videos 14:00, 17:00.
+- **2 Shorts + 1 full video a day** (Sello, 10 Dec 2026; was 4 Shorts + 2 videos). Short: 1080x1920, under 60 s. Full video: 1920x1080, about 3 min, with more product
+  and face images. Slots (SAST): Shorts 10:00, 19:00; video 17:00.
 - Built with `build_video.py` (photos with slow zoom, captions, female voice `af_heart`; female voices only) and a
   1280x720 thumbnail made from the product photo.
 - **Images: free Pexels photos only** (Sello, 6 Nov 2026: "just use free photos"). No Dermalogica images. The pool is

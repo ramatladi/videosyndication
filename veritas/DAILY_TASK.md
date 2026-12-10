@@ -4,7 +4,10 @@ The scheduled task "Veritas Recruitment Agency — daily US tech jobs" (01:47 Am
 step. From 30 Nov 2026 the channel gets TWO uploads a day (Sello, 29 Nov 2026, after a month of 5–8 uploads a day
 averaged about 12 views each): one Short and one video, each a DIFFERENT open US tech job read aloud by a natural voice,
 with the full job details and the employer's own application link in the description, on the Veritas Recruitment Agency
-YouTube channel through Metricool (brand "Veritas Recruitment Agency", blogId "7610311"). Audience: the USA. Work fully
+YouTube channel. Since 10 Dec 2026 uploads go through Sello's Google upload app, NOT Metricool (Sello gave the Metricool
+slot "7610311" to another channel that day; never post Veritas through Metricool again): this run builds and stages the
+videos on the media branch, and the GitHub Action .github/workflows/skincare-upload.yml uploads them to
+@VeritasRecruitmentAgency with the YouTube Data API at their slot times (`veritas/stage.py`). Audience: the USA. Work fully
 unattended — never stop to ask. Never name, link or hint at Global Newsflix (the site whose jobs collection is used)
 anywhere: not in a video, title, description, tag, file name, commit message or the public repo. Nothing may say AI made,
 wrote or chose anything.
@@ -14,12 +17,16 @@ when this run started. The old S2, S3, V2 and S4 slots are retired: never fill t
 If this run was started by the "Veritas backup check" task (the appended text says so), it is a normal run: do
 everything below for the slots still missing.
 
-1. Brand and duplicates. Call getBrandSettings and find brand 7610311 (label "Veritas Recruitment Agency"). If it has no
-   youtubeData, the channel is not connected in Metricool: send ONE PushNotification ("Veritas: YouTube channel not
-   connected in Metricool — nothing published today") and stop. Call getScheduledPosts (brandId "7610311", timezone
-   "America/New_York") for TODAY 00:00 to 23:59. A slot is filled if Metricool already has a post within ±45 minutes of
-   it, or veritas/ledger.json (on origin/main) has a release with that slot. A slot that is already more than 3 hours in
-   the past is missed: skip it and list it in the report. If no missing slots remain, stop silently.
+1. Duplicates and clean-up. Clone the media branch now (`git clone --depth 1 -b media
+   https://github.com/ramatladi/videosyndication /tmp/mediahost`, or `git pull --rebase` there if it exists). A slot is
+   filled if veritas/ledger.json (on origin/main) has a release with that slot, or a media-branch
+   veritas/<date>/manifest.json item has that "slot_et". A slot that is already more than 3 hours in the past is missed:
+   skip it and list it in the report. Clean-up: for every veritas/*/receipt-ledger.json row on the media branch that
+   has a youtube_id, `git rm` its vraNNN.mp4 and vraNNN_thumb.jpg at the media-branch root if they are still there, and
+   set that release's "youtube_id" (and "status": "uploaded") in veritas/ledger.json on main; commit and push both. If
+   the upload app has not signed in to the channel yet (the workflow log says "not signed in yet (skipped):
+   @VeritasRecruitmentAgency"), still build and stage: the videos wait on the media branch and go out once Sello signs in.
+   If no missing slots remain, stop silently.
 
 2. Repo. Work in the clone of ramatladi/videosyndication on main. Commits: user.name "ramatladi", user.email
    "rsmphela@gmail.com", message ending with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" and
@@ -90,33 +97,32 @@ everything below for the slots still missing.
    https://raw.githubusercontent.com/ramatladi/videosyndication/media/vraNNN.mp4 (and …/vraNNN_thumb.jpg) returns 200 with
    curl.
 
-9. Schedule each upload: `python3 veritas/describe.py veritas/jobs/vraNNN.json` → yt_title, description, tags. Before
-   scheduling, confirm that neither the job file nor that output contains "newsflix" or "news flix" in any letter case
-   (if it does, rewrite it). Immediately before each createScheduledPost, call getScheduledPosts again and `git pull
-   --rebase origin main` to re-read the ledger: if that slot is now filled (another run got there first), do not
-   schedule it — remove its files from the media branch and drop its job file. createScheduledPost blogId "7610311",
-   date = its slot as an ISO time with the New York offset (a slot already less than 30 minutes away or past: now + 30
-   minutes, at least 40 minutes apart from the day's other post). info: {"autoPublish": true, "descendants": [], "draft":
-   false, "firstCommentText": "", "hasNotReadNotes": false, "media": ["<raw URL>"], "videoThumbnailUrl": "<raw thumb
-   URL>" (videos only; omit for Shorts), "mediaAltText": [], "providers": [{"network": "youtube"}], "publicationDate":
-   {"dateTime": "<slot local, YYYY-MM-DDTHH:MM:00>", "timezone": "America/New_York"}, "shortener": false,
-   "smartLinkData": {"ids": []}, "text": "<description>", "youtubeData": {"title": "<yt_title>", "type":
-   "<short|video>", "privacy": "public", "tags": <tags>, "category": "SCIENCE_TECHNOLOGY", "madeForKids": false,
-   "isAiGeneratedContent": false}}. If a call times out or is unclear, wait 60 s and check getScheduledPosts before
-   retrying once. Only if Metricool rejects the thumbnail itself (VIDEO_THUMBNAIL_NOT_APPLICABLE), schedule again without
-   videoThumbnailUrl and say so in the report.
+9. Stage each upload for the Google upload app: `python3 veritas/describe.py veritas/jobs/vraNNN.json` must succeed and
+   neither the job file nor its output may contain "newsflix" or "news flix" in any letter case (if it does, rewrite
+   it). Re-read veritas/ledger.json (`git pull --rebase origin main`) and the media branch just before staging: if that
+   slot is now filled (another run got there first), remove your files from the media branch and drop your job file.
+   Then, in /tmp/mediahost: `python3 /home/claude/videosyndication/veritas/stage.py /tmp/mediahost
+   /home/claude/videosyndication/veritas/jobs/vraNNN.json <slot as YYYY-MM-DDTHH:MM America/New_York>` (videos also
+   `--thumb out/vraNNN_thumb.jpg`; the thumbnail must already be in the media checkout). A slot already less than 30
+   minutes away or past: use now + 30 minutes as the slot, at least 40 minutes apart from the day's other upload. Commit
+   and push the media branch (pull --rebase and retry if rejected). The uploader runs hourly at :41; it schedules a
+   future slot on YouTube (private until the slot time, then public) and posts an overdue one at once. Never post through
+   Metricool, never upload to YouTube yourself.
 
-10. Immediately after each post exists, add it to veritas/ledger.json ({"id", "source_id", "employer", "title", "url",
-    "format", "date": TODAY, "slot": "TODAYTHH:MM" (the planned slot, even if published later), "status": "scheduled",
-    "metricool_uuid", "media_url": <media URL in the response>, "thumb_url": <videoThumbnailUrl in the response, or
-    "">}) and commit and push the job file and ledger to main (never videos).
+10. Immediately after staging, add each upload to veritas/ledger.json ({"id", "source_id", "employer", "title", "url",
+    "format", "date": TODAY, "slot": "TODAYTHH:MM" (the planned slot, even if published later), "status": "staged",
+    "publisher": "google-app", "media_url": <raw media-branch URL>, "youtube_id": null}) and commit and push the job file
+    and ledger to main (never videos). The video files stay on the media branch until a later run's step 1 sees their
+    youtube_id.
 
-11. For each post whose response media URL starts with https://static.metricool.com, `git rm` its vraNNN.mp4 and
-    vraNNN_thumb.jpg on the media branch, commit and push.
+11. Check the hand-off: `gh workflow run skincare-upload.yml --ref main` (or wait for the next hourly run), watch it with
+    `gh run watch <id>` (at most 25 minutes) and read its log for your slugs: "uploaded <id> (scheduled …)" is success;
+    "not signed in yet" means Sello still has to sign the channel in (say so in the report); "quota reached" means the
+    next hourly run continues. Record any YouTube id in veritas/ledger.json.
 
 12. Report: if all missing slots were scheduled, end with a short summary in your final reply (each slot: employer,
-    role, city, pay, format, time ET, Metricool plannerUrl) and send no notification. If any slot could not be filled
-    (no usable jobs, fetch failed, build failed twice, Metricool refused, missed because it was more than 3 hours past,
+    role, city, pay, format, time ET, and the YouTube id or "staged, waiting for the uploader") and send no notification. If any slot could not be filled
+    (no usable jobs, fetch failed, build failed twice, staging failed, missed because it was more than 3 hours past,
     anything else), send ONE PushNotification saying exactly which slots are empty and why, and what you tried.
 
 ## Run discipline

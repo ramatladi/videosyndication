@@ -1,6 +1,7 @@
 # Six skincare channels: daily production task
 
-Scheduled run: produce and stage **tomorrow's** batch (4 Shorts + 2 regular videos per channel, 36 items) for the six
+Scheduled run: produce and stage **tomorrow's** batch (2 Shorts + 1 regular video per channel, 18 items; Sello cut it
+from 4 Shorts + 2 videos on 10 Dec 2026) for the six
 skincare channels below, then hand it to the publisher through the media-branch manifest and receipt ledger.
 **The GitHub Action `.github/workflows/skincare-upload.yml` publishes** (hourly, `skincare-daily/yt_publish.py`, YouTube
 Data API with the Google app; Codex no longer takes part, 11 Nov 2026). This run never uploads to YouTube, never
@@ -10,7 +11,7 @@ Work unattended; never stop to ask. Sello set these rules on 11 Nov 2026.
 
 | Domain | Handle | Desk | SAST slots |
 |---|---|---|---|
-| skincare.joburg | @SkincareJoburgRosebank | Rosebank: moisturizers & textures | Shorts 08:00 12:00 16:00 20:00; videos 10:00 18:00 |
+| skincare.joburg | @SkincareJoburgRosebank | Rosebank: moisturizers & textures | Shorts 12:00 20:00; video 18:00 |
 | skincare.durban | @SkincareDurbanWestville | Westville: body care | same |
 | dermatologist.joburg | @DermatologistJoburgMidrand | Midrand: building a routine | same |
 | dermatology.joburg | @DermatologyJoburgBedfordview | Bedfordview: labels & ingredients | same |
@@ -52,7 +53,7 @@ whose listing doesn't name its contents. Never take kit contents from another pr
 0. Setup: add_repo ramatladi/videosyndication (push); `git clone --depth 20 https://github.com/ramatladi/videosyndication /home/claude/videosyndication`;
    `bash setup.sh` (Kokoro voices, fonts); media checkout without videos:
    `git clone --filter=blob:none --no-checkout -b media https://github.com/ramatladi/videosyndication /tmp/launch-media && cd /tmp/launch-media && git sparse-checkout set --no-cone '/skincare-daily/*/*.json' '/skincare-daily/*/renders/*/*.jpg' '/skincare-launch/v2.1/*' && git checkout media`.
-   DATE = tomorrow (Africa/Johannesburg). If `skincare-daily/DATE/manifest.json` already lists 36 ready items, skip to step 8.
+   DATE = tomorrow (Africa/Johannesburg). If `skincare-daily/DATE/manifest.json` already lists 18 ready items, skip to step 8.
 1. **Heal first** (before any new work): `python3 skincare-daily/sk.py heal /tmp/launch-media DATE`. For every earlier
    day it refreshes the receipt ledger from the manifest (rows the publisher reads: `staged_awaiting_youtube_receipt`, checksums
    verified; rows with a `youtube_id` are never touched). If a day still lists `missing_render` or a slot with no row,
@@ -86,7 +87,7 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    Tip: to avoid fetching images for products that will fail the overlap guard, dry-run `write` with placeholder images
    first (13 Nov run) and fetch only the picks that pass.
    Then `python3 skincare-daily/sk.py render DATE` as a background job of this session (about 1.5 min per item, so
-   ~55 min for 36) and keep polling until it finishes: a background process dies when the session's reply ends, so
+   ~30 min for 18) and keep polling until it finishes: a background process dies when the session's reply ends, so
    never end the turn while it runs. `render` also picks each thumbnail's most distinct layout (14-day + batch dHash). It renders, retries failures once one by one, runs QA and the 14-day
    thumbnail check. Look at one frame of every item on a contact sheet. Fix and re-render anything that fails.
 7. **Stage**: `python3 skincare-daily/sk.py stage DATE /tmp/launch-media` — copies renders/images, writes the manifest
@@ -102,4 +103,4 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    user.email "rsmphela@gmail.com", messages ending with the session's attribution lines.
 10. **Report** (final reply): per channel the 6 titles with SAST slots and selection tier; anything not staged and why;
    earlier days healed; ledger counts (staged, missing_render, youtube_id recorded). Send ONE PushNotification only if
-   fewer than 36 items were staged or a heal failed.
+   fewer than 18 items were staged or a heal failed.

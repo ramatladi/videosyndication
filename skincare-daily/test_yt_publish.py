@@ -5,7 +5,7 @@ import datetime as dt, hashlib, http.server, json, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = {'videos': {}, 'uploads': 0, 'thumbs': 0, 'captions': 0, 'existing': {}}
-CH = {'ROSEBANK': 'UCrosebank000000000000000', 'MIDRAND': 'UCmidrand0000000000000000'}
+CH = {'ROSEBANK': 'UCrosebank000000000000000', 'MIDRAND': 'UCmidrand0000000000000000', 'VERITAS': 'UCveritas0000000000000000'}
 MP4 = b'\x00\x00\x00\x18ftypmp42' + b'\x00' * 20000
 JPG = b'\xff\xd8' + b'j' * 100
 SRT = b'1\n00:00:00,000 --> 00:00:01,000\nhi\n'
@@ -118,7 +118,7 @@ def main():
     env = dict(os.environ, YT_TEST_MODE='1', YT_TOKEN_URL=base + '/token', YT_API_BASE=base,
                YT_SK_CLIENT_ID='cid', YT_SK_CLIENT_SECRET='GOCSPX-secret',
                YT_SK_REFRESH_ROSEBANK='ROSEBANK', YT_SK_CHANNEL_ROSEBANK=CH['ROSEBANK'],
-               YT_SK_REFRESH_MIDRAND='MIDRAND', YT_SK_CHANNEL_MIDRAND=CH['MIDRAND'], RUNNER_TEMP=tmp, YT_SK_CAPTIONS='1')
+               YT_SK_REFRESH_MIDRAND='MIDRAND', YT_SK_CHANNEL_MIDRAND=CH['MIDRAND'], RUNNER_TEMP=tmp, YT_SK_CAPTIONS='1', YT_KEEP_SLOTS='{}')
     cmd = [sys.executable, os.path.join(HERE, 'yt_publish.py'), media, '--since', day]
     out = subprocess.run(cmd, env=env, capture_output=True, text=True)
     print(out.stdout, out.stderr)
@@ -141,6 +141,31 @@ def main():
     # Second run: nothing new.
     out2 = subprocess.run(cmd, env=env, capture_output=True, text=True)
     assert out2.returncode == 0 and STATE['uploads'] == 3, out2.stdout
+
+    # Three-a-day plan (Sello, 10 Dec 2026): skincare items in retired slots are never uploaded; Veritas items under
+    # veritas/<DATE>/ are published with --dirs, on the Veritas channel.
+    tomorrow = (now + dt.timedelta(days=1)).strftime('%Y-%m-%d')
+    d2 = os.path.join(media, 'skincare-daily', tomorrow); os.makedirs(d2)
+    its2 = [item('@SkincareJoburgRosebank', tomorrow + ' 08:00', 'r4', 'Rosebank retired slot #shorts'),
+            item('@SkincareJoburgRosebank', tomorrow + ' 12:00', 'r5', 'Rosebank kept slot #shorts')]
+    dv = os.path.join(media, 'veritas', tomorrow); os.makedirs(dv)
+    vit = item('@VeritasRecruitmentAgency', tomorrow + ' 15:15', 'vra900', 'Veritas job #shorts')
+    vit.update(paid_promotion=False, category_id='28')
+    for folder, its in ((d2, its2), (dv, [vit])):
+        json.dump({'items': its}, open(os.path.join(folder, 'manifest.json'), 'w'))
+        json.dump({'items': [{'manifest_slug': i['slug'], 'status': 'staged_awaiting_youtube_receipt', 'youtube_id': None}
+                             for i in its]}, open(os.path.join(folder, 'receipt-ledger.json'), 'w'))
+    sh('git', 'add', '.', cwd=media); sh('git', 'commit', '-q', '-m', 'seed 2', cwd=media)
+    sh('git', 'push', '-q', 'origin', 'media', cwd=media)
+    env3 = dict(env, YT_SK_REFRESH_VERITAS='VERITAS', YT_SK_CHANNEL_VERITAS=CH['VERITAS']); env3.pop('YT_KEEP_SLOTS')
+    out3 = subprocess.run(cmd + ['--dirs', 'skincare-daily,veritas'], env=env3, capture_output=True, text=True)
+    print(out3.stdout, out3.stderr)
+    assert out3.returncode == 0 and STATE['uploads'] == 5, (STATE['uploads'], out3.stdout)
+    titles = {x['title']: x for x in STATE['videos'].values()}
+    assert 'Rosebank retired slot #shorts' not in titles and 'Rosebank kept slot #shorts' in titles
+    assert titles['Veritas job #shorts']['who'] == 'VERITAS'
+    LV = json.load(open(os.path.join(dv, 'receipt-ledger.json')))['items'][0]
+    assert LV['youtube_id'] and LV['status'] == 'youtube_scheduled', LV
     print('ALL TESTS PASSED')
 
 
