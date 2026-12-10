@@ -4,8 +4,7 @@ Channel: YouTube **Beautiful Ladies Only** (@BeautifulLadiesOnly, channel ID `UC
 In Metricool it sits under the brand **"everythingyouwant_tv"** (blogId `7321327`, timezone Africa/Johannesburg).
 Post to **YouTube only**. Never add that brand's Facebook, Instagram or TikTok accounts.
 
-Each run builds and schedules the **next day's** batch: **2 Shorts and 1 video** (Sello, 10 Dec 2026; was 5 Shorts and 1 video
-from 2 Dec 2026).
+Each run builds and schedules the **next day's** batch: **5 Shorts and 1 video** (from 2 Dec 2026).
 
 ## What gets views (Metricool, Nov 2026; Sello asked on 1 Dec 2026 for every upload to aim at the most views)
 - Shorts are the channel: they averaged about 450 views, and the best reached 1,000–1,830. The 3-minute videos averaged
@@ -48,7 +47,7 @@ Every run works through these steps in order, before starting new work:
 - Video: 1920x1080, 12 photos × 15 s = 3:00; music starts at 0. A video may reuse photos from that day's Shorts.
 
 ## Daily slots (SAST, best YouTube hours from Metricool)
-Shorts at 12:00 and 19:00. The video at 17:00. (10:00, 14:00 and 16:00 are retired from 10 Dec 2026: never fill them.)
+Shorts at 10:00, 12:00, 14:00, 16:00 and 19:00. The video at 17:00.
 
 ## Steps
 1. `cd beautifulladies`. Read `ledger.json`. Never reuse a slug from `photos` used in the last 60 days, and never use a slug listed in `rejected`.
