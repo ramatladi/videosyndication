@@ -4,6 +4,7 @@ Veritas Recruitment Agency (veritas/<DATE>/manifest.json on the media branch, sa
 Runs in GitHub Actions (.github/workflows/skincare-upload.yml), hourly. Standard library only.
 
     python3 skincare-daily/yt_publish.py MEDIA_CHECKOUT [--since YYYY-MM-DD] [--max-uploads N] [--dirs skincare-daily,veritas] [--dry-run]
+    python3 skincare-daily/yt_publish.py MEDIA_CHECKOUT --publish-veritas-now vra175,vra176
 
 MEDIA_CHECKOUT is a checkout of the media branch holding skincare-daily/<DATE>/manifest.json and receipt-ledger.json
 (sparse is fine: videos, thumbnails and captions are downloaded from their raw.githubusercontent.com URLs and checked
@@ -322,6 +323,8 @@ def main(argv):
     if not argv or argv[0].startswith('-'):
         sys.exit(__doc__)
     root, since, max_up, dry, dirs = argv[0], '2026-11-08', 12, False, ['skincare-daily']
+    immediate_slugs = set()
+    veritas_handle = '@VeritasRecruitmentAgency'
     a = argv[1:]
     while a:
         k = a.pop(0)
@@ -333,10 +336,20 @@ def main(argv):
             dry = True
         elif k == '--dirs':
             dirs = [d for d in a.pop(0).split(',') if d]
+        elif k == '--publish-veritas-now':
+            immediate_slugs = {slug.strip() for slug in a.pop(0).split(',')} if a else set()
+            if not immediate_slugs or any(not re.fullmatch(r'vra[0-9]+', slug) for slug in immediate_slugs):
+                sys.exit('Provide comma-separated Veritas video IDs, such as vra175,vra176.')
         else:
             sys.exit(f'unknown option {k}')
+    if immediate_slugs:
+        dirs = ['veritas']
+        max_up = len(immediate_slugs)
     media = Media(root, dry)
-    chans = {h: Channel(h, v['key']) for h, v in CHANNELS.items()}
+    chans = {h: Channel(h, v['key']) for h, v in CHANNELS.items()
+             if not immediate_slugs or h == veritas_handle}
+    if immediate_slugs and not chans[veritas_handle].ready():
+        sys.exit('Veritas YouTube credentials are missing.')
     not_ready = [h for h, c in chans.items() if not c.ready()]
     if not_ready:
         print('not signed in yet (skipped):', ', '.join(not_ready))
@@ -353,9 +366,17 @@ def main(argv):
                           and os.path.exists(os.path.join(sbase, d, 'manifest.json'))):
             m = json.load(open(os.path.join(sbase, day, 'manifest.json')))
             for it in m.get('items', []):
+                if immediate_slugs and it.get('slug') not in immediate_slugs:
+                    continue
+                if not immediate_slugs and it.get('manual_only'):
+                    continue
                 if it.get('status') == 'ready' and it.get('handle') in chans and \
                         (keep is None or it['slot_sast'][11:16] in keep):
                     work.append((slot_utc(it['slot_sast']), os.path.join(series, day), it))
+    if immediate_slugs:
+        missing_slugs = immediate_slugs - {it['slug'] for _, _, it in work}
+        if missing_slugs:
+            sys.exit('Veritas video IDs missing from the ready queue: ' + ', '.join(sorted(missing_slugs)))
     work.sort(key=lambda w: (w[0], w[2]['handle']))
 
     # Overdue items are spaced an hour apart per channel; continue after anything already assigned.
@@ -426,7 +447,9 @@ def main(argv):
                     continue
                 if dry:
                     summary.append(f'{it["handle"]} {it["slot_sast"]} would upload'); uploads += 1; continue
-                if slot > now + dt.timedelta(minutes=10):
+                if immediate_slugs:
+                    publish_at, overdue = None, False
+                elif slot > now + dt.timedelta(minutes=10):
                     publish_at, overdue = iso(slot), False
                 else:
                     t = next_overdue.get(ch.handle)

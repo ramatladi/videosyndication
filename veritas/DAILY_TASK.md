@@ -73,9 +73,10 @@ everything below for the slots still missing.
    exact); no invented facts; "apply_url" = the job's URL; lines written for the voice (numbers as words, "A W S", "C plus
    plus", "four-oh-one-k") with "show" captions where the written form differs; voices alternate af_heart / am_michael;
    Shorts about 130–150 spoken words (5 scenes), videos 300–380 (6 scenes). yt_title follows the GUIDE's title rules
-   (the video's title is search-first). The voice must direct viewers to the application link in the description exactly
-   as the GUIDE says (videos: also in the first scene; every upload: the last scene's lines "To apply, find the direct
-   application link in the description…", and the last card's first point "Application link in the description").
+   (the video's title is search-first). Write a unique `description_intro` and a job-specific spoken opening and closing
+   for each upload, following the guide. Verify the full official vacancy URL and pay before using them. The voice
+   directs viewers to the application URL in the last scene and also in the first scene of the full video. The last
+   card's first point is "Application link in the description".
    `python3 veritas/describe.py veritas/jobs/vraNNN.json` must succeed for each.
 
 6. Independent fact check (mandatory): launch one Agent (general-purpose) that has not seen your work. Give it only the

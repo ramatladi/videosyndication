@@ -9,10 +9,12 @@ import sys, json
 JOB = json.load(open(sys.argv[1])); J, X = JOB["job"], JOB["details"]
 short = JOB["format"] == "short"
 bul = lambda xs: "\n".join(f"• {x}" for x in xs)
+intro = (JOB.get("description_intro") or f"{J['employer']} is hiring: {J['title']} in {J['location']}").strip()
 parts = [
-    f"{J['employer']} is hiring: {J['title']} in {J['location']}",
+    intro,
     "",
-    f"✅ Apply directly on {J['employer']}'s careers site: {J['apply_url']}",
+    "OFFICIAL JOB LISTING AND APPLICATION",
+    J["apply_url"],
     "",
     f"💵 Pay: {J['pay_full']}",
     f"🏢 Employer: {J['employer']}",
@@ -38,8 +40,8 @@ parts += ["", "PAY & BENEFITS", X["benefits"]]
 if X.get("notes"): parts += ["", "GOOD TO KNOW", bul(X["notes"])]
 parts += [
     "",
-    f"👉 How to apply: use the official link above ({J['apply_url']}). Details are summarised from {J['employer']}'s posting "
-    f"on {J['apply_site']}; the posting there is the final word on the role.",
+    f"How to apply: {'copy the full job listing URL above' if short else 'open the official job listing above'}. "
+    f"Check {J['apply_site']} for current availability and application instructions.",
     "",
     f"Veritas Recruitment Agency shares open US tech roles published on employers' own careers sites. We are not "
     f"{J['employer']} and are not affiliated with it. We never charge candidates and never ask for payment or bank details.",

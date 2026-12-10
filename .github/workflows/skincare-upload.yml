@@ -10,6 +10,11 @@ on:
   schedule:
     - cron: "41 * * * *"
   workflow_dispatch:
+    inputs:
+      veritas_videos:
+        description: Comma-separated Veritas video IDs to publish immediately. Leave blank for the normal queue.
+        required: false
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -50,4 +55,10 @@ jobs:
           YT_SK_CHANNEL_CAPETOWN: ${{ secrets.YT_SK_CHANNEL_CAPETOWN }}
           YT_SK_REFRESH_VERITAS: ${{ secrets.YT_SK_REFRESH_VERITAS }}
           YT_SK_CHANNEL_VERITAS: ${{ secrets.YT_SK_CHANNEL_VERITAS }}
-        run: python3 skincare-daily/yt_publish.py media --max-uploads 36 --dirs skincare-daily,veritas
+          VERITAS_VIDEOS: ${{ inputs.veritas_videos }}
+        run: |
+          if [ -n "$VERITAS_VIDEOS" ]; then
+            python3 skincare-daily/yt_publish.py media --publish-veritas-now "$VERITAS_VIDEOS"
+          else
+            python3 skincare-daily/yt_publish.py media --max-uploads 36 --dirs skincare-daily,veritas
+          fi

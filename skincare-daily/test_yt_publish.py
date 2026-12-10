@@ -151,7 +151,12 @@ def main():
     dv = os.path.join(media, 'veritas', tomorrow); os.makedirs(dv)
     vit = item('@VeritasRecruitmentAgency', tomorrow + ' 15:15', 'vra900', 'Veritas job #shorts')
     vit.update(paid_promotion=False, category_id='28')
-    for folder, its in ((d2, its2), (dv, [vit])):
+    manual = [item('@VeritasRecruitmentAgency', tomorrow + ' 16:00', 'vra901', 'Veritas immediate Short'),
+              item('@VeritasRecruitmentAgency', tomorrow + ' 18:00', 'vra902', 'Veritas immediate video', 'regular'),
+              item('@VeritasRecruitmentAgency', tomorrow + ' 20:00', 'vra903', 'Veritas unselected item')]
+    for entry in manual:
+        entry['manual_only'] = True
+    for folder, its in ((d2, its2), (dv, [vit, *manual])):
         json.dump({'items': its}, open(os.path.join(folder, 'manifest.json'), 'w'))
         json.dump({'items': [{'manifest_slug': i['slug'], 'status': 'staged_awaiting_youtube_receipt', 'youtube_id': None}
                              for i in its]}, open(os.path.join(folder, 'receipt-ledger.json'), 'w'))
@@ -166,6 +171,16 @@ def main():
     assert titles['Veritas job #shorts']['who'] == 'VERITAS'
     LV = json.load(open(os.path.join(dv, 'receipt-ledger.json')))['items'][0]
     assert LV['youtube_id'] and LV['status'] == 'youtube_scheduled', LV
+
+    targeted = cmd + ['--publish-veritas-now', 'vra901,vra902']
+    out4 = subprocess.run(targeted, env=env3, capture_output=True, text=True)
+    assert out4.returncode == 0 and STATE['uploads'] == 7, (STATE['uploads'], out4.stdout, out4.stderr)
+    immediate = [x for x in STATE['videos'].values() if x['title'].startswith('Veritas immediate')]
+    assert len(immediate) == 2
+    assert all(x['who'] == 'VERITAS' and x['status'] == {'privacyStatus': 'public'} for x in immediate), immediate
+    assert all(x['title'] != 'Veritas unselected item' for x in STATE['videos'].values())
+    retry = subprocess.run(targeted, env=env3, capture_output=True, text=True)
+    assert retry.returncode == 0 and STATE['uploads'] == 7, (retry.stdout, retry.stderr)
     print('ALL TESTS PASSED')
 
 

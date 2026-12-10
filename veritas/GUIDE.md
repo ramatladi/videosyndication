@@ -1,7 +1,7 @@
 # Veritas Recruitment Agency — daily US tech jobs (YouTube)
 
-Real, open US tech jobs read aloud by a natural voice, published on the **Veritas Recruitment Agency** YouTube channel
-through Metricool (brand "Veritas Recruitment Agency", YouTube only). Started 23 Oct 2026 (Sello).
+Real, open US tech jobs read aloud by a natural voice and published to **Veritas Recruitment Agency** on YouTube
+through the channel's Google upload app. Started 23 Oct 2026 (Sello).
 
 ## Every day: 1 Short + 1 video, for a US audience (from 30 Nov 2026)
 Two different jobs a day, one per upload. Slots (US Eastern, `America/New_York`):
@@ -55,27 +55,30 @@ Every run works through these steps in order, before starting new work:
   form for captions in `show` wherever they differ (numbers as digits, $ amounts).
 - **Never mention AI** as making, writing or choosing anything (jobs that involve AI are of course described as they are).
   YouTube: category SCIENCE_TECHNOLOGY, madeForKids false, isAiGeneratedContent false (Sello's standing preference).
-- Text: title from `yt_title` (Shorts get " #shorts" from `describe.py`), under 100 characters. Shorts:
-  "<Employer> Is Hiring: <Role> | <City, ST> | $<low>K–$<high>K". Videos (search-first, from 30 Nov 2026):
-  "<Role> Jobs at <Employer> in <City, ST>: $<low>K–$<high>K Salary + How to Apply" (or "Remote <Role> Jobs at
-  <Employer>…" for remote roles), so the words a job seeker searches come first. Description from `describe.py` (its
-  first line already names the employer, role and city); about 10 tags including "<role> jobs",
-  "<employer> jobs", "<city> jobs" and "tech jobs".
+- Discovery starts with a distinct reason to watch each episode. Choose the most useful verified detail for its audience,
+  such as the team, a specific technology, a published pay range or an explicit remote option. Carry that detail across
+  the spoken opening, title and first lines of the description.
+- Title: start `yt_title` with the role or employer and the words a candidate would search. Include the location or
+  workplace and the strongest fact that fits. Allow room for `#shorts` when applicable and keep the final title within
+  100 characters. Use different wording and search intent for the Short and the full video.
+- Description: write a unique `description_intro` that names the employer, role and location, and explains why the
+  vacancy is worth a look. `describe.py` places the full official vacancy URL immediately below it and includes the
+  job's duties, requirements, pay, benefits and how to apply. Add role-specific tags and a few relevant hashtags.
 
 ## Job file (`veritas/jobs/vraNNN.json`)
 `id`, `format` (`short`|`video`), `voice`, `speed`, `source_id` (the jobs table id), `job` {employer, logo (slug in
 `logos/logos.json`, or "" when there is none), title, short_title (the role in a few words, for the thumbnail), location,
 workplace, pay (short form for the screen), pay_full, type, posted, ref, apply_url, apply_site — workplace, type, posted
 and ref only when the posting itself states them, otherwise ""}, `details` {about,
-duties[], needs[], nice[], benefits, notes[]}, `yt_title`, `hashtags[]`, `tags[]`, `scenes[]` {head, bullets[]
+duties[], needs[], nice[], benefits, notes[]}, `yt_title`, `description_intro`, `hashtags[]`, `tags[]`, `scenes[]` {head, bullets[]
 (short screen points), lines[] (spoken), show[] (captions, null where the line reads as written)}.
 Shorts: 5 scenes (The role · What you'll do · What you need · Pay · How to apply), one or two lines each.
 Videos: 6 scenes (Today's job · About the team/company · What you'll do · What you need · Pay & benefits · How to apply).
-The first line of a video welcomes viewers to Veritas Recruitment Agency, and its first scene also says "You'll find the
-direct application link in the description." Every upload's last scene has the voice direct viewers to the link:
-Shorts "To apply, find the direct application link in the description." then "Follow Veritas for new tech jobs every
-day."; videos "To apply, find the direct application link in the description below. It takes you straight to
-<Employer>'s careers site." then the subscribe line. The last card's first point is "Application link in the description".
+Open with the job-specific reason to watch, then name Veritas Recruitment Agency and the vacancy. In full videos,
+mention the official listing during the first scene. Close with a detail that helps the viewer apply, such as where
+to find the requisition number or what material the employer requests. Point viewers to the application URL in the
+description and invite them to follow Veritas for new US tech jobs. For Shorts, tell viewers they can copy the full URL
+from the description. The last card's first point is "Application link in the description".
 See `jobs/vra001.json` (Short) and `jobs/vra005.json` (video).
 
 ## Employer logos and thumbnails
