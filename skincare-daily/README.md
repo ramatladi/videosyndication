@@ -81,3 +81,7 @@ out.length+' products'
   (19 and 28 Nov's only picks were exactly those). Fix: `PACKSHOT_BAN` in `sk.py` now bans those products by name in `plan()`
   (special cleansing gel, liquid peelfoliant, daily milkfoliant, daily microfoliant, skin transformation duo), so the daily hand
   ban is no longer needed. Renders ran ~1.3 items a minute with two `feature.py` workers.
+- 10 Dec 2026 run (for 11 Dec, 18-item format): store reachable. Heal: 12-09 and 12-10 never staged (18 slots each, planned with
+  `plan` since `planheal` needs a manifest); every Nov/early-Dec gap except 28 Nov and 8 Dec had no eligible product; the 28 Nov
+  pick failed `write`, and the 8 Dec pick (biolumin-c gel moisturiser 50 mL, regular video) again rendered under 45 s. Fix:
+  `VIDEO_THIN_BAN` in `sk.py` keeps listings too thin for a regular video out of `video` slots (Shorts still allowed).

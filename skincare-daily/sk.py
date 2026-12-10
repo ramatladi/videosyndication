@@ -29,6 +29,8 @@ SLUGP = {'skincare.joburg': 'rosebank', 'skincare.durban': 'westville', 'dermato
 WINDOW = 7  # rolling no-repeat window, days (per channel, per product)
 # store packshots that carry an award badge or printed claims (runs of 23 Nov-6 Dec banned these by hand every day): never planned
 PACKSHOT_BAN = {'special cleansing gel', 'liquid peelfoliant', 'daily milkfoliant', 'daily microfoliant', 'skin transformation duo'}
+# listings too thin for a 45 s regular video (renders fail duration_ok); still allowed in Shorts
+VIDEO_THIN_BAN = {'biolumin-c gel moisturiser'}
 
 # ---------------------------------------------------------------- listing text -> facts
 AMERICAN = [(r'\bmoisturis(e|er|ers|ing|ed|es)\b', r'moisturiz\1'), (r'\bcolour', 'color'), (r'\bageing\b', 'aging'),
@@ -211,6 +213,7 @@ def plan(date, catalog, media, fixed=None, banned=None):
         for p in P:
             name = clean(p['title']).lower()
             if name in today or name in PACKSHOT_BAN or last_ch.get((dom, name), 99) < WINDOW: continue
+            if fmt == 'video' and name in VIDEO_THIN_BAN: continue
             fit = desk_fit(p, desk)
             if not fit: continue
             for v in p['variants']:
