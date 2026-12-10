@@ -10,43 +10,319 @@
  "min_seconds": 40,
  "target_seconds": 66,
  "intro_seconds": 3.2,
- "intro": ["Coming Home", "a holiday story"],
+ "intro": [
+  "Coming Home",
+  "a holiday story"
+ ],
  "youtube_title": "Coming Home",
  "description": "A grandpa, a little girl and a dog who refuses to fetch.\n\n#cartoon #animation #christmas #family #funny",
- "tags": ["cartoon", "animation", "christmas", "family", "funny"],
+ "tags": [
+  "cartoon",
+  "animation",
+  "christmas",
+  "family",
+  "funny"
+ ],
  "tiktok_caption": "soon is not a real day #cartoon #animation #christmas #family",
  "cast": [
-  {"id": "maya", "name": "Maya", "kind": "person", "age": "kid", "skin": "#8d5a3b", "eyes": "#5a3a1a", "lashes": true, "freckles": true,
-   "hair": {"style": "curls", "color": "#2a1a12"},
-   "outfit": {"top": "#f2c14e", "top_style": "coat", "bottom": "#3d5a80", "accent": "#e07a5f"}, "shoes": "#c0392b",
-   "label_color": "#f2c14e", "voice": {"id": "af_nova", "pitch": 2, "tempo": 1.05}},
-  {"id": "rosa", "name": "Mom", "kind": "person", "age": "adult", "skin": "#c98e6a", "eyes": "#3f6e4a", "lashes": true,
-   "hair": {"style": "wavy_long", "color": "#3a1f14"}, "lipstick": "#a8323f", "earrings": "#e8c547", "scarf": "#f2e3c6",
-   "outfit": {"top": "#b5384a", "top_style": "coat", "bottom": "#2d3047", "inner": "#f4efe6"}, "shoes": "#3a2a22",
-   "label_color": "#ff8a8a", "voice": {"id": "af_bella", "pitch": 0, "tempo": 0.98}},
-  {"id": "theo", "name": "Grandpa Theo", "kind": "person", "age": "elder", "build": "broad", "skin": "#e3b294", "eyes": "#4f7cac",
-   "hair": {"style": "bald_fringe", "color": "#d9d4cc"}, "facial_hair": "beard", "facial_hair_color": "#e6e1d8", "glasses": "#6b4a2b",
-   "outfit": {"top": "#5b7f5e", "top_style": "sweater", "pattern": "zigzag", "accent": "#c94c4c", "bottom": "#6b5a48"}, "shoes": "#4a3426",
-   "label_color": "#9fd8a3", "voice": {"id": "am_michael", "pitch": -2, "tempo": 0.92}},
-  {"id": "biscuit", "name": "Biscuit", "kind": "dog", "fur": "#d9a05b", "collar": "#c94c4c",
-   "label_color": "#f5c27a", "voice": {"id": "am_puck", "pitch": -1, "tempo": 0.95}}
+  {
+   "id": "maya",
+   "name": "Maya",
+   "kind": "person",
+   "age": "kid",
+   "skin": "#8d5a3b",
+   "eyes": "#5a3a1a",
+   "lashes": true,
+   "freckles": true,
+   "hair": {
+    "style": "curls",
+    "color": "#2a1a12"
+   },
+   "outfit": {
+    "top": "#f2c14e",
+    "top_style": "coat",
+    "bottom": "#3d5a80",
+    "accent": "#e07a5f"
+   },
+   "shoes": "#c0392b",
+   "label_color": "#f2c14e",
+   "voice": {
+    "id": "af_nova",
+    "pitch": 2,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "rosa",
+   "name": "Mom",
+   "kind": "person",
+   "age": "adult",
+   "skin": "#c98e6a",
+   "eyes": "#3f6e4a",
+   "lashes": true,
+   "hair": {
+    "style": "wavy_long",
+    "color": "#3a1f14"
+   },
+   "lipstick": "#a8323f",
+   "earrings": "#e8c547",
+   "scarf": "#f2e3c6",
+   "outfit": {
+    "top": "#b5384a",
+    "top_style": "coat",
+    "bottom": "#2d3047",
+    "inner": "#f4efe6"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#ff8a8a",
+   "voice": {
+    "id": "af_bella",
+    "pitch": 0,
+    "tempo": 0.98
+   }
+  },
+  {
+   "id": "theo",
+   "name": "Grandpa Theo",
+   "kind": "person",
+   "age": "elder",
+   "build": "broad",
+   "skin": "#e3b294",
+   "eyes": "#4f7cac",
+   "hair": {
+    "style": "bald_fringe",
+    "color": "#d9d4cc"
+   },
+   "facial_hair": "beard",
+   "facial_hair_color": "#e6e1d8",
+   "glasses": "#6b4a2b",
+   "outfit": {
+    "top": "#5b7f5e",
+    "top_style": "sweater",
+    "pattern": "zigzag",
+    "accent": "#c94c4c",
+    "bottom": "#6b5a48"
+   },
+   "shoes": "#4a3426",
+   "label_color": "#9fd8a3",
+   "voice": {
+    "id": "am_michael",
+    "pitch": -2,
+    "tempo": 0.92
+   }
+  },
+  {
+   "id": "biscuit",
+   "name": "Biscuit",
+   "kind": "dog",
+   "fur": "#d9a05b",
+   "collar": "#c94c4c",
+   "label_color": "#f5c27a"
+  }
  ],
  "lines": [
-  {"scene": "beach", "cast": ["maya", "theo", "biscuit"], "spk": "maya", "text": "Grandpa, watch! I can kick it all the way to the ocean!", "shot": "EST", "emotion": "laugh", "gesture": "arms_up", "jump": true, "react": {"theo": "happy"}},
-  {"scene": "beach", "spk": "theo", "text": "That's my girl! Biscuit, go get it!", "shot": "TWO", "emotion": "laugh", "gesture": "point"},
-  {"scene": "beach", "spk": "biscuit", "text": "I am not a fetching dog. I am a sitting dog.", "shot": "CU", "emotion": "neutral", "react": {"maya": "laugh"}},
-  {"scene": "airport", "cast": ["maya", "rosa", "theo"], "spk": "theo", "text": "That's my flight, sweet pea. I'll see you soon.", "shot": "EST", "emotion": "sad", "gesture": "reach", "react": {"maya": "cry", "rosa": "sad"}, "after": "plane"},
-  {"scene": "airport", "spk": "maya", "text": "Soon is not a real day, Grandpa.", "shot": "CU", "emotion": "cry", "gesture": "wipe"},
-  {"scene": "airport", "spk": "rosa", "text": "Every plane out there is somebody flying home to somebody.", "shot": "TWO", "emotion": "love", "gesture": "heart", "react": {"maya": "sad"}},
-  {"scene": "train_station", "cast": ["theo", "biscuit"], "spk": "theo", "text": "Six months, three trains, and one very long nap. Ready, Biscuit?", "shot": "EST", "emotion": "happy", "gesture": "talk", "after": "train_horn"},
-  {"scene": "train_station", "spk": "biscuit", "text": "Ready. And I won't tell her. My lips are sealed. I have no lips.", "shot": "CU", "emotion": "happy", "react": {"theo": "laugh"}},
-  {"scene": "snowy_street", "cast": ["maya", "rosa"], "spk": "maya", "text": "Mom, why is a taxi stopping at our house?", "shot": "EST", "emotion": "surprised", "gesture": "point", "after": "car_horn"},
-  {"scene": "snowy_street", "spk": "rosa", "text": "I have absolutely no idea.", "shot": "CU", "emotion": "happy", "gesture": "cross", "react": {"maya": "worried"}},
-  {"scene": "cozy_home", "cast": ["maya", "rosa"], "spk": "rosa", "text": "Maya, honey, could you get the door?", "shot": "W", "emotion": "happy", "after": "doorbell"},
-  {"scene": "cozy_home", "cast": ["maya", "theo", "rosa", "biscuit"], "spk": "theo", "text": "Somebody told me soon is not a real day.", "shot": "W", "emotion": "love", "gesture": "reach", "react": {"maya": "surprised", "rosa": "love"}},
-  {"scene": "cozy_home", "spk": "maya", "text": "Grandpa! You came! You really came!", "shot": "TWO", "emotion": "cry", "gesture": "reach", "jump": true, "react": {"theo": "cry", "rosa": "cry"}},
-  {"scene": "cozy_home", "spk": "biscuit", "text": "I also came. Nobody ever says, Biscuit, you came.", "shot": "CU", "emotion": "sad", "react": {"maya": "laugh"}},
-  {"scene": "cozy_home", "spk": "maya", "text": "Biscuit, you came!", "shot": "W", "emotion": "laugh", "gesture": "arms_up", "react": {"biscuit": "love", "theo": "laugh"}},
-  {"scene": "cozy_home", "spk": "theo", "text": "Merry Christmas, sweet pea. Today is soon.", "shot": "TWO", "emotion": "love", "gesture": "heart", "react": {"maya": "love"}, "after": "chime"}
+  {
+   "scene": "beach",
+   "cast": [
+    "maya",
+    "theo",
+    "biscuit"
+   ],
+   "spk": "maya",
+   "text": "Grandpa, watch! I can kick it all the way to the ocean!",
+   "shot": "EST",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "jump": true,
+   "react": {
+    "theo": "happy"
+   }
+  },
+  {
+   "scene": "beach",
+   "spk": "theo",
+   "text": "That's my girl! Biscuit, go get it!",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "beach",
+   "spk": "maya",
+   "text": "Grandpa, Biscuit just sat down. He is not a fetching dog. He is a sitting dog.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "react": {
+    "theo": "laugh",
+    "biscuit": "happy"
+   },
+   "after": "bark"
+  },
+  {
+   "scene": "airport",
+   "cast": [
+    "maya",
+    "rosa",
+    "theo"
+   ],
+   "spk": "theo",
+   "text": "That's my flight, sweet pea. I'll see you soon.",
+   "shot": "EST",
+   "emotion": "sad",
+   "gesture": "reach",
+   "react": {
+    "maya": "cry",
+    "rosa": "sad"
+   },
+   "after": "plane"
+  },
+  {
+   "scene": "airport",
+   "spk": "maya",
+   "text": "Soon is not a real day, Grandpa.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe"
+  },
+  {
+   "scene": "airport",
+   "spk": "rosa",
+   "text": "Every plane out there is somebody flying home to somebody.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "maya": "sad"
+   }
+  },
+  {
+   "scene": "train_station",
+   "cast": [
+    "theo",
+    "biscuit"
+   ],
+   "spk": "theo",
+   "text": "Six months, three trains, and one very long nap. Ready, Biscuit?",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "talk",
+   "after": "train_horn"
+  },
+  {
+   "scene": "train_station",
+   "spk": "theo",
+   "text": "Not one bark about this to Maya, Biscuit. It's a surprise.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "point",
+   "react": {
+    "biscuit": "happy"
+   },
+   "after": "bark"
+  },
+  {
+   "scene": "snowy_street",
+   "cast": [
+    "maya",
+    "rosa"
+   ],
+   "spk": "maya",
+   "text": "Mom, why is a taxi stopping at our house?",
+   "shot": "EST",
+   "emotion": "surprised",
+   "gesture": "point",
+   "after": "car_horn"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "rosa",
+   "text": "I have absolutely no idea.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "cross",
+   "react": {
+    "maya": "worried"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "cast": [
+    "maya",
+    "rosa"
+   ],
+   "spk": "rosa",
+   "text": "Maya, honey, could you get the door?",
+   "shot": "W",
+   "emotion": "happy",
+   "after": "doorbell"
+  },
+  {
+   "scene": "cozy_home",
+   "cast": [
+    "maya",
+    "theo",
+    "rosa",
+    "biscuit"
+   ],
+   "spk": "theo",
+   "text": "Somebody told me soon is not a real day.",
+   "shot": "W",
+   "emotion": "love",
+   "gesture": "reach",
+   "react": {
+    "maya": "surprised",
+    "rosa": "love"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "maya",
+   "text": "Grandpa! You came! You really came!",
+   "shot": "TWO",
+   "emotion": "cry",
+   "gesture": "reach",
+   "jump": true,
+   "react": {
+    "theo": "cry",
+    "rosa": "cry"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "rosa",
+   "text": "And look who else came all this way.",
+   "shot": "W",
+   "emotion": "love",
+   "gesture": "point",
+   "react": {
+    "biscuit": "love",
+    "maya": "laugh"
+   },
+   "after": "bark"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "maya",
+   "text": "Biscuit, you came!",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "react": {
+    "biscuit": "love",
+    "theo": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "theo",
+   "text": "Merry Christmas, sweet pea. Today is soon.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "maya": "love"
+   },
+   "after": "chime"
+  }
  ]
 }

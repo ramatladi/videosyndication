@@ -13,6 +13,13 @@ HUMAN = ['af_heart', 'af_bella', 'af_nicole', 'af_sarah', 'af_jessica', 'af_rive
          'bf_emma', 'bf_isabella', 'bf_alice', 'bf_lily', 'bm_george', 'bm_lewis', 'bm_daniel', 'bm_fable']
 OLD = {'slt': 'af_heart', 'us1': 'af_sarah', 'kal': 'am_michael', 'us2': 'am_onyx', 'us3': 'am_eric', 'en1': 'bm_george'}
 CAST = {c['id']: c for c in EP['cast']}
+# Sello, 10 Dec 2026: in the cinema style only people speak. Animals and objects may be in the scene but never talk.
+if EP.get('style') == 'cinema':
+    for _i, _ln in enumerate(EP['lines']):
+        for _c in (list(CAST) if _ln['spk'] == 'all' else (_ln['spk'] if isinstance(_ln['spk'], list) else [_ln['spk']])):
+            if CAST[_c].get('kind', 'person') != 'person':
+                sys.exit(f"ONLY PEOPLE SPEAK: line {_i} is spoken by '{_c}' ({CAST[_c].get('kind')}). Animals and objects stay silent: "
+                         f"give the line to a person, and show the animal with 'react' (an emotion) or a sound such as 'after': 'bark'.")
 rg = np.random.default_rng(EP.get('id', 1))
 _K = None
 def kokoro():
@@ -240,6 +247,13 @@ for t0, kind in sfx:
         add(t0, np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * bp(rg.standard_normal(len(x)), 500, 4000) * 0.5 * np.exp(-x * 4), 0.3)
     elif kind == 'ding':
         x = tt(1.5); add(t0, (np.sin(2 * np.pi * 1568 * x) + 0.4 * np.sin(2 * np.pi * 3920 * x)) * np.exp(-x * 3), 0.2, 0, 0.5)
+    elif kind == 'bark':
+        for k in range(2):
+            x = tt(0.22); f = 420 * np.exp(-x * 4)
+            add(t0 + k * 0.3, bp(np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.6 + rg.standard_normal(len(x)) * 0.4, 250, 2500) * np.sin(np.pi * x / 0.22) ** 0.5, 0.3, 0.2, 0.3)
+    elif kind == 'meow':
+        x = tt(0.6); f = 700 + 300 * np.sin(np.pi * x / 0.6)
+        add(t0, bp(np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.3 * np.sin(4 * np.pi * np.cumsum(f) / SR), 300, 3000) * np.sin(np.pi * x / 0.6), 0.15, 0.2, 0.3)
     elif kind == 'doorbell':
         for k, m in enumerate((76, 72)): x = tt(1.4); add(t0 + k * 0.45, (np.sin(2 * np.pi * mf(m) * x) + 0.3 * np.sin(2 * np.pi * mf(m) * 2.76 * x)) * np.exp(-x * 2.5), 0.22, 0, 0.4)
     elif kind == 'plane':

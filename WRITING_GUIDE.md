@@ -96,6 +96,12 @@ indoor `airport` (planes taxi and take off behind the glass, departures board, t
 (clouds rushing past the windows), `cozy_home` (fireplace, Christmas tree, snow outside the window), `kitchen_home`.
 A change of place fades through black; put `"shot": "EST"` on the first line in a new place (establishing wide shot).
 
+**Only people speak (Sello, 10 Dec 2026):** every speaking character is a `person`. Animals (`dog`) and objects can be in
+the scene, react with emotions (`react`) and make their own sounds (`after`: `bark`, `meow`), but they never have dialogue
+and need no voice. This overrides any instruction to use talking animals or talking objects: give that role to a person
+(the owner, a neighbour, a shop clerk) and let the animal or object be the silent reason for the joke. The renderer stops
+with ONLY PEOPLE SPEAK if a line is given to a non-person.
+
 **Who is on screen (`cast` on a line):** list who is present from that line on. A character added in the same place
 walks in (visitors arriving, someone coming home); one left out walks off. Without `cast`, everyone is present.
 
@@ -103,7 +109,7 @@ walks in (visitors arriving, someone coming home); one left out walks off. Witho
 happy, laugh, sad, cry (real tears run down the cheeks), surprised, angry, love, worried, neutral.
 Gestures: talk, wave, point, shrug, arms_up, cross, hips, facepalm, think, reach (arms open), hug, wipe (wiping tears),
 clap, heart (hands on heart), throw, hold. `jump: true` for a happy jump.
-Sound after a line (`after`): doorbell, plane, train_horn, car_horn, chime, heartbeat, plus the older sting, boing, whoosh,
+Sound after a line (`after`): bark, meow, doorbell, plane, train_horn, car_horn, chime, heartbeat, plus the older sting, boing, whoosh,
 applause, rimshot, record_scratch, ding. Each place has its own ambient sound automatically.
 Music: `cinematic` (piano and strings), `tender` (slower, for emotional stories), `adventure` (bouncy, for chases and
 big plans), or the older upbeat | lofi | dramatic | spooky.
@@ -116,7 +122,7 @@ big plans), or the older upbeat | lofi | dramatic | spooky.
   `hat` beanie | pilot | sunhat | cap (optionally `"beanie:#hex"`);
   `outfit` `{"top", "top_style": sweater | tshirt | hoodie | jacket | coat | dress | uniform, "pattern": stripes | zigzag | plaid,
   "accent", "accent2", "inner", "tie", "bottom", "bottom_style": pants | skirt | shorts, "legs", "overalls"}`; `shoes`.
-- dog: `fur`, `collar`, `eyes`.
+- dog (silent): `fur`, `collar`, `eyes`; no `voice`.
 Mix ages and skin tones, give each person a distinct silhouette (hair, outfit colour, height) so the cast reads at a glance.
 
 ## 2. Design the cast for the trend (2–4 characters)
