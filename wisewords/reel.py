@@ -36,18 +36,22 @@ class Clip:
     def __init__(self, path):
         cap = cv2.VideoCapture(path)
         fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
-        frames = []
+        frames = []                                    # kept as JPEG bytes: 11 raw clips would need ~6 GB
         while True:
             ok, f = cap.read()
             if not ok: break
-            frames.append(f)
+            frames.append(cv2.imencode(".jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 94])[1].tobytes())
         cap.release()
-        if not frames: raise RuntimeError(f"no frames in {path}")
+        if len(frames) < fps * 3: raise RuntimeError(f"only {len(frames)} frames read from {path}")
         self.frames, self.fps = frames, fps
         self.dur = len(frames) / fps
+        self._last = (-1, None)
 
     def at(self, t):
-        return self.frames[min(len(self.frames) - 1, max(0, int(t * self.fps)))]
+        i = min(len(self.frames) - 1, max(0, int(t * self.fps)))
+        if self._last[0] != i:
+            self._last = (i, cv2.imdecode(np.frombuffer(self.frames[i], np.uint8), cv2.IMREAD_COLOR))
+        return self._last[1]
 
 
 class Reel:
@@ -82,7 +86,7 @@ class Reel:
                 name = solo[si_solo % len(solo)]; si_solo += 1
                 if name == last: name = solo[si_solo % len(solo)]; si_solo += 1
             clip = self.clips[name]
-            length = min(clip.dur - 0.15, SHOT + XFADE)
+            length = max(2.0, min(clip.dur - 0.15, SHOT + XFADE))
             # snap a shot boundary to the next segment start when it is close, so chapters change scene
             nxt = min([e for e in seg_ends if e > t + 3.0] or [total])
             if 0 < nxt - t < length + 2.0 and nxt - t > 3.0: length = min(length, nxt - t + XFADE)
