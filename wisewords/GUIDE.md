@@ -22,7 +22,7 @@ never add text back.
 
 Every run works through these steps in order, before starting new work:
 
-1. **Resume first.** Look for work from the last 36 hours that was made but never posted: an episode JSON in wisewords/episodes/ with a row in wisewords/EPISODES.md. Check Metricool (getScheduledPosts on the brand, from that day to tomorrow) for a post with its title. If there is none, it never aired: render it again if its video file is gone, host it, schedule it in this run's slot (or at now + 30 minutes if this run's slot has passed), and update the ledger. Only then move on to new work, and never make new work for a slot this resumed item filled.
+1. **Resume first.** Look for work from the last 36 hours that was made but never posted: an episode JSON in wisewords/episodes/ with a row in wisewords/EPISODES.md. Check Metricool (getScheduledPosts on the brand, from that day to tomorrow) for a post with its title. If there is none, it never aired: render it again if its video file is gone, host it, schedule it in this run's slot (or at now + 30 minutes if this run's slot has passed), and update the ledger. Only then move on to new work, and never make new work for a slot this resumed item filled. Episodes ww001–ww203 were deleted from the channel by Sello on 10 Dec 2026: never resume, re-render or re-post any of them.
 2. **Missed slots.** If a slot from the last 6 hours is empty because an earlier run failed or never ran, fill it with resumed or new work at now + 30 minutes, at most two make-up posts per run and 40 minutes apart. Leave slots older than 6 hours empty: never flood the channel to catch up.
 3. **Record as you go.** Commit the episode JSON and EPISODES.md file right after writing it, and add the ledger or log entry right after createScheduledPost returns, so a run that dies part-way leaves enough behind for step 1 of the next run.
 4. **Leftover hosted files.** Remove files on the media branch belonging to this series that are older than 24 hours, once Metricool has its copy (the post exists) or the item is logged as posted. Leave anything newer: it may belong to a run in progress.
@@ -52,7 +52,9 @@ chose anything. Present every video as our own.
   "Maya Angelou", "Dr. Seuss" and "Oscar Wilde" lines).
 - Each quote is under 25 words. No song lyrics, no poems or verse, no lines from films or TV.
 - No quotes from living politicians, no political, religious or divisive topics, no tragedy.
-- Don't reuse any quote already listed in `wisewords/EPISODES.md`.
+- Reusing quotes is allowed (Sello, 10 Dec 2026: he deleted every episode up to ww203 from the channel, so old
+  quotes may come back). Just don't repeat a quote used in the last 30 episodes of `wisewords/EPISODES.md`, and
+  still avoid authors used in the last 6 episodes.
 - **Never reveal who said a quote (Sello, 10 Dec 2026).** No spoken line, title, description, TikTok caption
   or tag may name the quote's author or hint who it is ("a famous inventor", "the Revolution writer"). The quote
   enters the story as something a character says, remembers, reads on a note or was told by someone in the story
