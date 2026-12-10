@@ -29,5 +29,9 @@ for f in "$ROOT/out/$NAME.mp4" "$ROOT/out/${NAME}_yt.mp4"; do
   S=$(du -m "$f" | cut -f1)
   echo "DONE ${f#$ROOT/} ${WH} duration=${D}s size=${S}MB"
 done
-echo "== lip-sync check"
-python3 "$HERE/qc_lips.py" "$ROOT/out/$NAME.mp4" tall && python3 "$HERE/qc_lips.py" "$ROOT/out/${NAME}_yt.mp4" wide || { echo "LIP SYNC FAILED: do not publish"; exit 3; }
+# The scene reel (default) hides Marco's mouth in every shot, so there is nothing to lip-sync; the old studio
+# host (STYLE=studio) still gets the lip-sync check.
+if [ "${STYLE:-scenes}" = "studio" ] || [ ! -f "$HERE/host/scenes.json" ]; then
+  echo "== lip-sync check"
+  python3 "$HERE/qc_lips.py" "$ROOT/out/$NAME.mp4" tall && python3 "$HERE/qc_lips.py" "$ROOT/out/${NAME}_yt.mp4" wide || { echo "LIP SYNC FAILED: do not publish"; exit 3; }
+fi

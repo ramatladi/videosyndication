@@ -11,6 +11,7 @@ from PIL import Image
 D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, D)
 import scene
+import reel as reelmod
 
 EP = json.load(open(sys.argv[1])); SEGMENTS = EP["segments"]
 OUT = sys.argv[2]
@@ -48,7 +49,7 @@ for si, s_ in enumerate(SEGMENTS):
     qw = _w(s_["quote"]); best = None
     for l in lines:
         if l["seg"] != si: continue
-        ov = len(qw & _w(s_["lines"][l["line"]])) / max(1, len(qw))
+        ov = len(qw & _w(reelmod.text_of(s_["lines"][l["line"]]))) / max(1, len(qw))
         if ov >= 0.6 and (best is None or ov > best[0]): best = (ov, l["start"], l["dur"])
     qtime[si] = (best[1], best[2] * 0.9) if best else None
 
@@ -78,9 +79,14 @@ rms = np.array([np.sqrt(np.mean(voice[i * hop:(i + 1) * hop] ** 2)) for i in ran
 ref = np.percentile(rms[rms > 0.005], 90) if (rms > 0.005).any() else 1
 lvl = rms / ref
 
-# ---------- 3D host (host.py) or the drawn studio ----------
+# ---------- scene reel (reel.py, default since 10 Dec 2026), 3D studio host (host.py) or the drawn studio ----------
 import host as hostmod
-HOST = hostmod.config() if os.environ.get("HOST", "1") != "0" else None
+STYLE = os.environ.get("STYLE", "scenes" if reelmod.config() else "studio")
+REEL = reelmod.Reel(FMT, W, H, FPS, TOTAL, SEGMENTS, seg_starts, lines, WORK,
+                    seed=int(re.sub(r"\D", "", os.path.basename(sys.argv[1])) or 0)) if STYLE == "scenes" else None
+HOST = hostmod.config() if (REEL is None and os.environ.get("HOST", "1") != "0") else None
+if REEL is not None:
+    json.dump(REEL.shots, open(os.path.join(WORK, f"shots_{FMT}.json"), "w"), indent=1)
 if HOST:
     qwin = [(q[0] - 0.4, q[0] + q[1] / 0.9 + 0.6) for si, q in qtime.items() if q and 0 < si < len(SEGMENTS) - 1]
     if HOST.get("lips") and os.environ.get("LIPS", "1") != "0":
@@ -186,7 +192,9 @@ for fi in (sorted(int(x * FPS) for x in PREV) if PREV else range(NFR)):
     mouth_prev = m
     qt = qtime.get(si)
     pointing = qt is not None and 0 < si < len(SEGMENTS) - 1 and qt[0] - 0.2 <= tt <= qt[0] + qt[1] / 0.9 + 0.6
-    if HOST:
+    if REEL is not None:
+        fr = REEL.frame(tt)
+    elif HOST:
         fr = host_frame(fi, si, tt)
     else:
       # studio crop for this camera position, with Marco's head and hands

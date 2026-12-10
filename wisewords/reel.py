@@ -1,0 +1,135 @@
+"""Scene reel for Wise Words (Sello, 10 Dec 2026): Marco on the move instead of the studio desk.
+
+Marco tells the story over a sequence of short scene clips from wisewords/host/scenes.json (walking, driving, on a
+plane, at the beach, a dealership, a mansion, a boutique, and with his wife, son or daughter). His mouth is hidden in
+every clip (side view, back view or a face scarf), so nothing needs lip-sync. Each shot plays one clip once (about
+7 s) and cross-fades into the next; a clip used again in the same episode is mirrored and framed tighter so it
+reads as a new angle. A segment with "scene": "<family member>" opens on that family scene, and every line spoken
+by a family member plays over their scene.
+
+Tall (9:16) output fills the frame; wide (16:9) output puts the 9:16 clip in the middle over a blurred, darkened
+copy of itself. No text is ever drawn.
+"""
+import json, os, random, urllib.request
+import cv2, numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CFG_PATH = os.path.join(HERE, "host", "scenes.json")
+XFADE = 0.5          # seconds of cross-fade between shots
+SHOT = 7.0           # target seconds per shot (clips are ~8 s)
+
+
+def config():
+    return json.load(open(CFG_PATH)) if os.path.exists(CFG_PATH) else None
+
+
+def text_of(line):
+    return line if isinstance(line, str) else line["text"]
+
+
+def who_of(line):
+    return "marco" if isinstance(line, str) else line.get("who", "marco")
+
+
+class Clip:
+    def __init__(self, path):
+        cap = cv2.VideoCapture(path)
+        fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
+        frames = []
+        while True:
+            ok, f = cap.read()
+            if not ok: break
+            frames.append(f)
+        cap.release()
+        if not frames: raise RuntimeError(f"no frames in {path}")
+        self.frames, self.fps = frames, fps
+        self.dur = len(frames) / fps
+
+    def at(self, t):
+        return self.frames[min(len(self.frames) - 1, max(0, int(t * self.fps)))]
+
+
+class Reel:
+    def __init__(self, fmt, W, H, fps, total, segments, seg_starts, lines, work, seed=0):
+        self.cfg, self.fmt, self.W, self.H, self.FPS = config(), fmt, W, H, fps
+        self.clips = {}
+        for group in ("solo", "family"):
+            for name, url in self.cfg[group].items():
+                dst = os.path.join(work, f"scene_{name}.mp4")
+                if not os.path.exists(dst) or os.path.getsize(dst) == 0:
+                    urllib.request.urlretrieve(url, dst)
+                self.clips[name] = Clip(dst)
+        self.shots = self._plan(total, segments, seg_starts, lines, seed)
+
+    def _plan(self, total, segments, seg_starts, lines, seed):
+        rng = random.Random(seed)
+        solo = list(self.cfg["solo"]); rng.shuffle(solo)
+        # time ranges that must show a family scene: lines spoken by a family member
+        fam_lines = [(l["start"], l["end"], l["who"]) for l in lines if l.get("who", "marco") != "marco"]
+        seg_scene = [s.get("scene") for s in segments]
+        seg_ends = seg_starts[1:] + [total]
+        shots, t, si_solo, used, last = [], 0.0, 0, {}, None
+        while t < total - 0.5:
+            si = max(i for i, s in enumerate(seg_starts) if s <= t + 0.01)
+            name = None
+            for a, b, who in fam_lines:                       # a family member speaks during this shot
+                if a < t + SHOT and b > t and who in self.clips and who != last: name = who; break
+            if name is None and seg_scene[si] in self.clips and t - seg_starts[si] < SHOT and seg_scene[si] != last:
+                name = seg_scene[si]                          # the segment opens on its family scene
+            # never the same scene twice in a row (a cross-fade into its own mirror ghosts)
+            if name is None:
+                name = solo[si_solo % len(solo)]; si_solo += 1
+                if name == last: name = solo[si_solo % len(solo)]; si_solo += 1
+            clip = self.clips[name]
+            length = min(clip.dur - 0.15, SHOT + XFADE)
+            # snap a shot boundary to the next segment start when it is close, so chapters change scene
+            nxt = min([e for e in seg_ends if e > t + 3.0] or [total])
+            if 0 < nxt - t < length + 2.0 and nxt - t > 3.0: length = min(length, nxt - t + XFADE)
+            n = used.get(name, 0); used[name] = n + 1
+            shots.append({"name": name, "start": t, "len": length, "mirror": n % 2 == 1, "zoom": 1.0 + 0.08 * (n % 3)})
+            last = name
+            t += length - XFADE
+        shots[-1]["len"] = max(shots[-1]["len"], total - shots[-1]["start"] + 0.1)
+        return shots
+
+    def _shot_frame(self, sh, tt):
+        clip = self.clips[sh["name"]]
+        local = (tt - sh["start"]) * min(1.0, (clip.dur - 0.15) / max(sh["len"], 0.01))  # slow down if a shot runs long
+        f = clip.at(local)
+        if sh["mirror"]: f = cv2.flip(f, 1)
+        p = (tt - sh["start"]) / max(sh["len"], 0.01)
+        z = sh["zoom"] + 0.04 * p                      # gentle push-in on every shot
+        h, w = f.shape[:2]; cw, ch = w / z, h / z
+        x0, y0 = int((w - cw) / 2), int((h - ch) / 2 - 0.03 * h * (z - 1))
+        y0 = max(0, min(h - int(ch), y0))
+        return f[y0:y0 + int(ch), x0:x0 + int(cw)]
+
+    def _place(self, f):
+        if self.fmt == "tall":
+            return cv2.resize(f, (self.W, self.H), interpolation=cv2.INTER_AREA)
+        # wide: 9:16 clip centred over a blurred, darkened copy that covers the frame
+        h, w = f.shape[:2]
+        fg_h = self.H; fg_w = int(round(w * fg_h / h / 2) * 2)
+        fg = cv2.resize(f, (fg_w, fg_h), interpolation=cv2.INTER_AREA)
+        sw = 192; sh_ = int(sw * h / w)
+        small = cv2.resize(f, (sw, sh_), interpolation=cv2.INTER_AREA)
+        cy = (sh_ - 108) // 2
+        small = small[max(0, cy):max(0, cy) + 108]
+        bg = cv2.GaussianBlur(small, (0, 0), 6)
+        bg = (cv2.resize(bg, (self.W, self.H), interpolation=cv2.INTER_LINEAR) * 0.6).astype(np.uint8)
+        x = (self.W - fg_w) // 2
+        bg[:, x:x + fg_w] = fg
+        return bg
+
+    def frame(self, tt):
+        cur = [s for s in self.shots if s["start"] <= tt < s["start"] + s["len"]]
+        if not cur: cur = [self.shots[-1]]
+        if len(cur) >= 2:                               # cross-fade between the two overlapping shots
+            a, b = cur[-2], cur[-1]
+            k = min(1.0, max(0.0, (tt - b["start"]) / XFADE))
+            fa, fb = self._place(self._shot_frame(a, tt)), self._place(self._shot_frame(b, tt))
+            f = cv2.addWeighted(fa, 1 - k, fb, k, 0)
+        else:
+            f = self._place(self._shot_frame(cur[0], tt))
+        return Image.fromarray(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))
