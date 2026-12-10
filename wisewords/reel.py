@@ -62,7 +62,9 @@ class Reel:
             for name, url in self.cfg[group].items():
                 dst = os.path.join(work, f"scene_{name}.mp4")
                 if not os.path.exists(dst) or os.path.getsize(dst) == 0:
-                    urllib.request.urlretrieve(url, dst)
+                    part = f"{dst}.{os.getpid()}.part"   # tall and wide render in parallel: never read a half file
+                    urllib.request.urlretrieve(url, part)
+                    os.replace(part, dst)
                 self.clips[name] = Clip(dst)
         self.shots = self._plan(total, segments, seg_starts, lines, seed)
 

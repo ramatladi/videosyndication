@@ -175,7 +175,9 @@ overlay = Image.fromarray(shade, "RGBA")
 PREV = [float(x) for x in os.environ.get("PREVIEW", "").split(",") if x]
 ff = None if PREV else subprocess.Popen(
     ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-     "-i", "-", "-i", WAV, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+     "-i", "-", "-i", WAV, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+     # the scene reel is real footage: cap the bitrate so each file stays under ~40 MB (media branch, Metricool)
+     *(["-maxrate", "1700k", "-bufsize", "3400k"] if REEL is not None else []), "-pix_fmt", "yuv420p",
      "-c:a", "aac", "-b:a", "192k", "-t", str(TOTAL), "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
 random.seed(3); blinks = set()
 tb = 1.5
