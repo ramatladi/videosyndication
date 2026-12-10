@@ -3,9 +3,8 @@
 A recurring story video, **exactly 2:55**, rendered in two versions from the same script:
 `out/wwNNN.mp4` (1080×1920) and `out/wwNNN_yt.mp4` (1920×1080).
 Marco Reyes — a round, jolly, old-school storyteller with a white handlebar moustache, red bow tie,
-green cardigan and gold glasses parked on his bald head — fills the screen from his wingback chair in a
-warm study (night-city window, bookshelf, banker's lamp, vintage microphone). He tells one short story,
-and every turn in the story lands on a famous quote; he raises an open hand as he says each quote.
+green cardigan and gold glasses parked on his bald head — tells one short story while we see him out in
+the world (see "Marco on the move" below), and every turn in the story lands on a famous quote.
 The studio art lives in `wisewords/scene.py`; `render.py` handles the camera (alternating wide and close
 shots).
 
@@ -77,7 +76,27 @@ must contain the quote's words as written in `quote`.
 About **400–430 spoken words** in total. The renderer stops with `SCRIPT TOO LONG` / `SCRIPT TOO
 SHORT` and the number of seconds to cut or add.
 
-## The 3D Marco host (Sello, 1 Dec 2026)
+## Marco on the move: the scene reel (Sello, 10 Dec 2026; replaces the studio desk)
+Marco no longer sits at the studio desk. He tells the story over a reel of short scenes made once with Creative
+Claw from the saved "Marco Reyes" Character (`wisewords/host/scenes.json`): walking a city street, driving, on a
+plane, on a beach at sunset, by a window at dusk, in a luxury car showroom, outside a seaside mansion, in a menswear
+boutique, and with his family: his WIFE in their lounge, his SON on a golf course and his DAUGHTER beside his
+private jet. His mouth is hidden in every scene (side or back view, or a face scarf; the wife and daughter wear a
+niqab, the son a scarf), so nothing is lip-synced: Sello chose this because per-episode lip-sync costs too much.
+`reel.py` cuts a new scene about every 7 seconds with a short cross-fade, changes scene at each chapter, mirrors a
+scene used twice; the wide (YouTube video) version shows the 9:16 scene in the middle over a blurred copy.
+`STYLE=studio` brings back the old desk host (with its lip-sync check) for tests only.
+- **Family questions.** In about two chapters per episode, one of Marco's family asks him a short question about
+  the story, and he answers before carrying on: a line written as `{"who": "daughter", "text": "Dad, did she give
+  up?"}` (who = wife, son or daughter) and `"scene": "<who>"` on that segment, so the chapter opens on that scene.
+  One family member per episode, rotating wife, son, daughter. They call him "Marco" (wife) or "Dad". Keep each
+  question under 15 words; it counts toward the spoken words.
+- **Voices are free** (Kokoro, rendered in the workspace): Marco am_onyx, wife bf_emma (British English), son
+  am_michael and daughter af_bella (American). Sello (10 Dec 2026): keep American and English accents; no paid voices.
+- **Never make new scenes or clips in a daily run.** The library was made once; reuse it. Creative Claw credits are
+  only spent when Sello asks for new scenes.
+
+## The 3D Marco host (Sello, 1 Dec 2026; retired 10 Dec 2026, kept for STYLE=studio tests)
 Marco is a 3D-animated host (saved in Creative Claw as the Character "Marco Reyes"), and his mouth is LIP-SYNCED to
 his voice. Sello's rule (1 Dec 2026, after the first 3D episode went out with a mouth that ignored the voice): never
 publish an episode whose mouth doesn't match the speech.
