@@ -32,8 +32,14 @@ def who_of(line):
     return "marco" if isinstance(line, str) else line.get("who", "marco")
 
 
+def entries(value):
+    """A scenes.json value is a URL, a {"url", "start", "end", "branded"} object, or a list of either."""
+    items = value if isinstance(value, list) else [value]
+    return [{"url": it} if isinstance(it, str) else dict(it) for it in items]
+
+
 class Clip:
-    def __init__(self, path):
+    def __init__(self, path, start=0.0, end=None, branded=False):
         cap = cv2.VideoCapture(path)
         fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
         frames = []                                    # kept as JPEG bytes: 11 raw clips would need ~6 GB
@@ -42,7 +48,9 @@ class Clip:
             if not ok: break
             frames.append(cv2.imencode(".jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 94])[1].tobytes())
         cap.release()
+        frames = frames[int(start * fps): int(end * fps) if end else None]   # only the usable part of the clip
         if len(frames) < fps * 3: raise RuntimeError(f"only {len(frames)} frames read from {path}")
+        self.branded = branded                         # carries logos or words: never mirror it
         self.frames, self.fps = frames, fps
         self.dur = len(frames) / fps
         self._last = (-1, None)
@@ -57,15 +65,18 @@ class Clip:
 class Reel:
     def __init__(self, fmt, W, H, fps, total, segments, seg_starts, lines, work, seed=0):
         self.cfg, self.fmt, self.W, self.H, self.FPS = config(), fmt, W, H, fps
-        self.clips = {}
+        self.clips, self.variants = {}, {}
         for group in ("solo", "family"):
-            for name, url in self.cfg[group].items():
-                dst = os.path.join(work, f"scene_{name}.mp4")
-                if not os.path.exists(dst) or os.path.getsize(dst) == 0:
-                    part = f"{dst}.{os.getpid()}.part"   # tall and wide render in parallel: never read a half file
-                    urllib.request.urlretrieve(url, part)
-                    os.replace(part, dst)
-                self.clips[name] = Clip(dst)
+            for name, value in self.cfg[group].items():
+                for i, e in enumerate(entries(value)):
+                    key = name if i == 0 else f"{name}~{i}"
+                    dst = os.path.join(work, "scene_" + os.path.basename(e["url"].split("?")[0]))
+                    if not os.path.exists(dst) or os.path.getsize(dst) == 0:
+                        part = f"{dst}.{os.getpid()}.part"   # tall and wide render in parallel: never read a half file
+                        urllib.request.urlretrieve(e["url"], part)
+                        os.replace(part, dst)
+                    self.clips[key] = Clip(dst, e.get("start", 0.0), e.get("end"), e.get("branded", False))
+                    self.variants.setdefault(name, []).append(key)
         self.shots = self._plan(total, segments, seg_starts, lines, seed)
 
     def _plan(self, total, segments, seg_starts, lines, seed):
@@ -87,13 +98,19 @@ class Reel:
             if name is None:
                 name = solo[si_solo % len(solo)]; si_solo += 1
                 if name == last: name = solo[si_solo % len(solo)]; si_solo += 1
-            clip = self.clips[name]
+            n = used.get(name, 0); used[name] = n + 1
+            vs = self.variants.get(name, [name])
+            key = vs[n % len(vs)]                             # family members with several scenes take turns
+            clip = self.clips[key]
             length = max(2.0, min(clip.dur - 0.15, SHOT + XFADE))
+            # a long clip starts somewhere new each time it is used
+            span = max(0.0, clip.dur - 0.15 - length)
+            offset = span * ((n * 0.618) % 1.0) if span > 1.0 else 0.0
             # snap a shot boundary to the next segment start when it is close, so chapters change scene
             nxt = min([e for e in seg_ends if e > t + 3.0] or [total])
             if 0 < nxt - t < length + 2.0 and nxt - t > 3.0: length = min(length, nxt - t + XFADE)
-            n = used.get(name, 0); used[name] = n + 1
-            shots.append({"name": name, "start": t, "len": length, "mirror": n % 2 == 1, "zoom": 1.0 + 0.08 * (n % 3)})
+            shots.append({"name": key, "start": t, "len": length, "offset": offset,
+                          "mirror": n % 2 == 1 and not clip.branded, "zoom": 1.0 + 0.08 * (n % 3)})
             last = name
             t += length - XFADE
         shots[-1]["len"] = max(shots[-1]["len"], total - shots[-1]["start"] + 0.1)
@@ -101,7 +118,7 @@ class Reel:
 
     def _shot_frame(self, sh, tt):
         clip = self.clips[sh["name"]]
-        local = (tt - sh["start"]) * min(1.0, (clip.dur - 0.15) / max(sh["len"], 0.01))  # slow down if a shot runs long
+        local = sh.get("offset", 0.0) + (tt - sh["start"]) * min(1.0, (clip.dur - 0.15) / max(sh["len"], 0.01))  # slow down if a shot runs long
         f = clip.at(local)
         if sh["mirror"]: f = cv2.flip(f, 1)
         p = (tt - sh["start"]) / max(sh["len"], 0.01)

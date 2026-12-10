@@ -95,11 +95,15 @@ SHORT` and the number of seconds to cut or add.
 Marco no longer sits at the studio desk. He tells the story over a reel of short scenes made once with Creative
 Claw from the saved "Marco Reyes" Character (`wisewords/host/scenes.json`): walking a city street, driving, on a
 plane, on a beach at sunset, by a window at dusk, in a luxury car showroom, outside a seaside mansion, in a menswear
-boutique, and with his family: his WIFE in their lounge, his SON on a golf course and his DAUGHTER beside his
-private jet. His mouth is hidden in every scene (side or back view, or a face scarf; the wife and daughter wear a
+boutique, and (added 10 Dec 2026, each carrying the official Contifield, Frontier36 and Nuna Gaming logos with
+their web addresses) hiking, tennis, ice hockey, skydiving, paragliding, in a Rolls-Royce Phantom, in a mine,
+fishing with friends on a lake, riding a horse on the beach and on a quad bike in the city; and with his family:
+his WIFE in their lounge, his SON on a golf course, his DAUGHTER beside his private jet, and his wife and daughter
+receiving gift-wrapped Mercedes cars at the mansion (that scene takes turns with their own). His mouth is hidden in every scene (side or back view, or a face scarf; the wife and daughter wear a
 niqab, the son a scarf), so nothing is lip-synced: Sello chose this because per-episode lip-sync costs too much.
 `reel.py` cuts a new scene about every 7 seconds with a short cross-fade, changes scene at each chapter, mirrors a
-scene used twice; the wide (YouTube video) version shows the 9:16 scene in the middle over a blurred copy.
+scene used twice (never a branded scene: its logos would read backwards), starts a long clip at a different
+point each time, and plays only the clean part of a clip when scenes.json gives an "end"; the wide (YouTube video) version shows the 9:16 scene in the middle over a blurred copy.
 `STYLE=studio` brings back the old desk host (with its lip-sync check) for tests only.
 - **Family questions.** In about two chapters per episode, one of Marco's family asks him a short question about
   the story, and he answers before carrying on: a line written as `{"who": "daughter", "text": "Dad, did she give
