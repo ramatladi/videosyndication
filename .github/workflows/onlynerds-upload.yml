@@ -1,0 +1,40 @@
+name: Only Nerds upload
+# Publishes Only Nerds' staged videos (media branch, onlynerds/<DATE>/manifest.json, written by onlynerds-build.yml) to
+# @OnlyNerdsHQ with the Google upload app (YouTube Data API): future slots (15:00 Short, 19:00 video, 23:00 Short SAST)
+# are scheduled for their slot time, overdue ones posted now, an hour apart. Kept separate from skincare-upload.yml so
+# this channel runs on its own schedule. Logic: skincare-daily/yt_publish.py. Secrets (written by
+# skincare-daily/yt_auth.py ... ONLYNERDS --keep-shared-client): YT_SK_CLIENT_ID, YT_SK_CLIENT_SECRET (shared app),
+# YT_SK_REFRESH_ONLYNERDS, YT_SK_CHANNEL_ONLYNERDS. Without them the run just reports "not signed in yet".
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: onlynerds-upload
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check out media (manifests and ledgers only)
+        run: |
+          git clone -q --filter=blob:none --no-checkout -b media \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" media
+          cd media
+          git sparse-checkout set --no-cone '/onlynerds/*/*.json' '/onlynerds/*/yt/*'
+          git checkout -q media
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Publish
+        env:
+          YT_SK_CLIENT_ID: ${{ secrets.YT_SK_CLIENT_ID }}
+          YT_SK_CLIENT_SECRET: ${{ secrets.YT_SK_CLIENT_SECRET }}
+          YT_SK_REFRESH_ONLYNERDS: ${{ secrets.YT_SK_REFRESH_ONLYNERDS }}
+          YT_SK_CHANNEL_ONLYNERDS: ${{ secrets.YT_SK_CHANNEL_ONLYNERDS }}
+        run: python3 skincare-daily/yt_publish.py media --max-uploads 6 --dirs onlynerds

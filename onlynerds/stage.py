@@ -4,7 +4,7 @@
     python3 onlynerds/stage.py MEDIA_CHECKOUT [--date YYYY-MM-DD] [--only slug,slug]
 
 Sello, 12 Dec 2026: Only Nerds (@OnlyNerdsHQ) publishes 2 Shorts + 1 regular video a day through the Google upload
-app (YouTube Data API, .github/workflows/skincare-upload.yml, channel key ONLYNERDS), not Metricool.
+app (YouTube Data API, .github/workflows/onlynerds-upload.yml, channel key ONLYNERDS), not Metricool.
 
 For every onlynerds/plans/<DATE>/<slug>.json not yet in MEDIA_CHECKOUT/onlynerds/<DATE>/manifest.json:
   1. render it with onlynerds/make.py (4K: Short 2160x3840 <= 2:59, video 3840x2160 <= 5:00, narration only);

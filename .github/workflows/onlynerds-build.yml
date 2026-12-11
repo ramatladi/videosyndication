@@ -3,7 +3,7 @@ name: Only Nerds build
 # published through the Google upload app (YouTube Data API), not Metricool. A daily Claude scheduled task writes the
 # day's three plans to onlynerds/plans/<DATE>/ (short-1, video, short-2); this renders them in 4K (onlynerds/make.py),
 # attaches the files to the release onlynerds-<DATE> and stages them on the media branch under onlynerds/<DATE>/.
-# skincare-upload.yml (hourly, channel key ONLYNERDS) then schedules each upload for its slot. Details: onlynerds/GUIDE.md.
+# onlynerds-upload.yml (hourly, channel key ONLYNERDS) then schedules each upload for its slot. Details: onlynerds/GUIDE.md.
 on:
   push:
     branches: [main]

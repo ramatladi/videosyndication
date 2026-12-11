@@ -19,7 +19,7 @@ Metricool. https://www.youtube.com/@OnlyNerdsHQ
 2. **`.github/workflows/onlynerds-build.yml`** (on that push, plus an 11:17 SAST backup) renders each plan in 4K with
    `make.py`, checks it, attaches the MP4 + thumbnail to the release `onlynerds-<DATE>`, and stages it on the media
    branch in `onlynerds/<DATE>/manifest.json`.
-3. **`.github/workflows/skincare-upload.yml`** (hourly) uploads each staged item to the channel (key `ONLYNERDS`),
+3. **`.github/workflows/onlynerds-upload.yml`** (hourly, at :47) uploads each staged item to the channel (key `ONLYNERDS`),
    scheduled for its slot: Short 1 at 15:00, video at 19:00, Short 2 at 23:00 SAST (08:00, 12:00, 16:00 New York).
    Overdue items post at once, an hour apart. Results go to `onlynerds/<DATE>/yt/<slug>.json` on media.
 
