@@ -20,11 +20,10 @@ CHECK_ONLY=1 python3 "$HERE/render.py" "$EP" /dev/null || exit 4
 echo "== voice"; python3 "$HERE/tts.py" "$EP"
 echo "== render (tall for TikTok/Instagram, wide for YouTube) in parallel"
 # fetch the scene clips once, before the two renders start (reel.py also downloads atomically)
-python3 -c "import sys,os; sys.path.insert(0,'$HERE'); import reel,urllib.request; c=reel.config() or {}
-for g in ('solo','family'):
-  for n,u in c.get(g,{}).items():
-    d=os.path.join(os.environ['WORK'],f'scene_{n}.mp4')
-    if not os.path.exists(d) or os.path.getsize(d)==0: urllib.request.urlretrieve(u,d+'.part'); os.replace(d+'.part',d)" || true
+python3 -c "import sys,os; sys.path.insert(0,'$HERE'); import reel,urllib.request
+for u in reel.all_urls(reel.config()):
+  d=reel.local_path(os.environ['WORK'],u)
+  if not os.path.exists(d) or os.path.getsize(d)==0: urllib.request.urlretrieve(u,d+'.part'); os.replace(d+'.part',d)" || true
 python3 "$HERE/render.py" "$EP" "$ROOT/out/$NAME.mp4" tall > "$WORK/tall.log" 2>&1 & P1=$!
 python3 "$HERE/render.py" "$EP" "$ROOT/out/${NAME}_yt.mp4" wide > "$WORK/wide.log" 2>&1 & P2=$!
 wait $P1; R1=$?; wait $P2; R2=$?

@@ -103,7 +103,7 @@ receiving gift-wrapped Mercedes cars at the mansion (that scene takes turns with
 niqab, the son a scarf), so nothing is lip-synced: Sello chose this because per-episode lip-sync costs too much.
 `reel.py` cuts a new scene about every 7 seconds with a short cross-fade, changes scene at each chapter, mirrors a
 scene used twice (never a branded scene: its logos would read backwards), starts a long clip at a different
-point each time, and plays only the clean part of a clip when scenes.json gives an "end"; the wide (YouTube video) version shows the 9:16 scene in the middle over a blurred copy.
+point each time, and plays only the clean part of a clip when scenes.json gives an "end"; the wide (YouTube video) version uses each scene's own 16:9 clip ("wide" in scenes.json, made 11 Dec 2026 from the same first frame widened to 16:9) and fills the frame; only a scene without a "wide" clip falls back to the 9:16 clip in the middle over a blurred copy. A new scene needs both versions.
 `STYLE=studio` brings back the old desk host (with its lip-sync check) for tests only.
 - **Family questions.** In about two chapters per episode, one of Marco's family asks him a short question about
   the story, and he answers before carrying on: a line written as `{"who": "daughter", "text": "Dad, did she give

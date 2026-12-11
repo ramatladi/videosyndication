@@ -7,8 +7,9 @@ every clip (side view, back view or a face scarf), so nothing needs lip-sync. Ea
 reads as a new angle. A segment with "scene": "<family member>" opens on that family scene, and every line spoken
 by a family member plays over their scene.
 
-Tall (9:16) output fills the frame; wide (16:9) output puts the 9:16 clip in the middle over a blurred, darkened
-copy of itself. No text is ever drawn.
+Tall (9:16) output fills the frame. Wide (16:9) output (the regular YouTube video) uses each scene's own 16:9 clip
+("wide" in scenes.json, Sello 11 Dec 2026) and fills the frame with it; a scene that has no wide clip yet falls back
+to its 9:16 clip in the middle over a blurred, darkened copy of itself. No text is ever drawn.
 """
 import json, os, random, urllib.request
 import cv2, numpy as np
@@ -33,9 +34,25 @@ def who_of(line):
 
 
 def entries(value):
-    """A scenes.json value is a URL, a {"url", "start", "end", "branded"} object, or a list of either."""
+    """A scenes.json value is a URL, a {"url", "start", "end", "branded", "wide", "wide_start", "wide_end"} object,
+    or a list of either. "wide" is the 16:9 version of the same scene; "start"/"end" trim only the 9:16 clip and
+    "wide_start"/"wide_end" only the 16:9 one."""
     items = value if isinstance(value, list) else [value]
     return [{"url": it} if isinstance(it, str) else dict(it) for it in items]
+
+
+def local_path(work, url):
+    return os.path.join(work, "scene_" + os.path.basename(url.split("?")[0]))
+
+
+def all_urls(cfg):
+    """Every clip URL in scenes.json (9:16 and 16:9), for prefetching."""
+    out = []
+    for group in ("solo", "family"):
+        for value in (cfg or {}).get(group, {}).values():
+            for e in entries(value):
+                out += [u for u in (e.get("url"), e.get("wide")) if u]
+    return list(dict.fromkeys(out))
 
 
 class Clip:
@@ -70,12 +87,16 @@ class Reel:
             for name, value in self.cfg[group].items():
                 for i, e in enumerate(entries(value)):
                     key = name if i == 0 else f"{name}~{i}"
-                    dst = os.path.join(work, "scene_" + os.path.basename(e["url"].split("?")[0]))
+                    if fmt == "wide" and e.get("wide"):        # the scene's own 16:9 clip fills the YouTube frame
+                        url, start, end = e["wide"], e.get("wide_start", 0.0), e.get("wide_end")
+                    else:
+                        url, start, end = e["url"], e.get("start", 0.0), e.get("end")
+                    dst = local_path(work, url)
                     if not os.path.exists(dst) or os.path.getsize(dst) == 0:
                         part = f"{dst}.{os.getpid()}.part"   # tall and wide render in parallel: never read a half file
-                        urllib.request.urlretrieve(e["url"], part)
+                        urllib.request.urlretrieve(url, part)
                         os.replace(part, dst)
-                    self.clips[key] = Clip(dst, e.get("start", 0.0), e.get("end"), e.get("branded", False))
+                    self.clips[key] = Clip(dst, start, end, e.get("branded", False))
                     self.variants.setdefault(name, []).append(key)
         self.shots = self._plan(total, segments, seg_starts, lines, seed)
 
@@ -129,8 +150,14 @@ class Reel:
         return f[y0:y0 + int(ch), x0:x0 + int(cw)]
 
     def _place(self, f):
-        if self.fmt == "tall":
-            return cv2.resize(f, (self.W, self.H), interpolation=cv2.INTER_AREA)
+        h, w = f.shape[:2]
+        if self.fmt == "tall" or (w > h) == (self.W > self.H):   # clip already has the output's shape: fill the frame
+            s = max(self.W / w, self.H / h)
+            if abs(w * s - self.W) > 2 or abs(h * s - self.H) > 2:   # cover, centred, if the ratio is a little off
+                cw, ch = int(round(self.W / s)), int(round(self.H / s))
+                x0, y0 = (w - cw) // 2, (h - ch) // 2
+                f = f[y0:y0 + ch, x0:x0 + cw]
+            return cv2.resize(f, (self.W, self.H), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
         # wide: 9:16 clip centred over a blurred, darkened copy that covers the frame
         h, w = f.shape[:2]
         fg_h = self.H; fg_w = int(round(w * fg_h / h / 2) * 2)

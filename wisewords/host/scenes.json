@@ -1,21 +1,49 @@
 {
-  "note": "Marco Reyes scene library (Sello, 10 Dec 2026). Made once with Creative Claw from the saved Marco Reyes Character; reused in every episode, never regenerated in a daily run. Every clip is 9:16, about 8 s, silent of speech, with Marco's mouth hidden (side view, back view or face scarf), so no lip-sync is needed. 'solo' scenes rotate behind Marco's narration; 'family' scenes play when that family member speaks or is the segment's scene. Branded scenes (Sello, 10 Dec 2026) carry the official Contifield, Frontier36 and Nuna Gaming logos with their domains and are never mirrored; 'end' keeps only a clip's clean opening seconds. The gift scene (wife and daughter receiving Mercedes cars) is a second scene for both wife and daughter. Never add a clip whose signs show any other brand or garbled lettering.",
+  "note": "Marco Reyes scene library (Sello, 10 Dec 2026). Made once with Creative Claw from the saved Marco Reyes Character; reused in every episode, never regenerated in a daily run. Every clip is 9:16, about 8 s (each also has a 16:9 'wide' version for the regular YouTube video, made 11 Dec 2026 from the same first frame widened; 'wide_start'/'wide_end' keep only its clean part; hockey has none yet because its board lettering came out garbled), silent of speech, with Marco's mouth hidden (side view, back view or face scarf), so no lip-sync is needed. 'solo' scenes rotate behind Marco's narration; 'family' scenes play when that family member speaks or is the segment's scene. Branded scenes (Sello, 10 Dec 2026) carry the official Contifield, Frontier36 and Nuna Gaming logos with their domains and are never mirrored; 'end' keeps only a clip's clean opening seconds. The gift scene (wife and daughter receiving Mercedes cars) is a second scene for both wife and daughter. Never add a clip whose signs show any other brand or garbled lettering.",
   "solo": {
-    "street": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/1a615185-a7f7-418d-b46d-44ed4d51519d.mp4",
-    "driving": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/85c805fc-544d-47d2-8de4-97848ce1c555.mp4",
-    "plane": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/c4c926e2-18ae-47d3-a214-3899666f1332.mp4",
-    "beach": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/ed3c3fdc-7506-4b62-80c2-a327ac48a659.mp4",
-    "window": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/3dd41b90-8ec9-42aa-93bb-831443a80def.mp4",
-    "dealership": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/2b51cd2a-1674-4932-bc9c-de1f768d84d3.mp4",
-    "mansion": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/1d278a20-ef3f-4a29-872b-43bb0782f4f7.mp4",
-    "boutique": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/c518f4c9-d9eb-442b-9a78-609d02263851.mp4",
+    "street": {
+      "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/1a615185-a7f7-418d-b46d-44ed4d51519d.mp4",
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/04e0677d-0bb9-4b00-8f56-ec4cd1ccc9aa.mp4"
+    },
+    "driving": {
+      "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/85c805fc-544d-47d2-8de4-97848ce1c555.mp4",
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/ee6e57bc-4df3-4872-a181-b572c70b20e0.mp4"
+    },
+    "plane": {
+      "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/c4c926e2-18ae-47d3-a214-3899666f1332.mp4",
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/47c8a1eb-ae9c-4d21-9f17-ebcc389b419f.mp4"
+    },
+    "beach": {
+      "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/ed3c3fdc-7506-4b62-80c2-a327ac48a659.mp4",
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/2feba0bb-b509-47af-b5da-25fc5675d4ba.mp4"
+    },
+    "window": {
+      "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/3dd41b90-8ec9-42aa-93bb-831443a80def.mp4",
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/76fa7b7b-e17c-45f6-983a-b6da24ccdb0f.mp4"
+    },
+    "dealership": {
+      "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/2b51cd2a-1674-4932-bc9c-de1f768d84d3.mp4",
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/1b2bca2e-b900-498b-8dd0-e00b1de011b2.mp4",
+      "wide_end": 4.3
+    },
+    "mansion": {
+      "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/1d278a20-ef3f-4a29-872b-43bb0782f4f7.mp4",
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/31125c22-e378-4b4f-adc2-eeb85b26a481.mp4"
+    },
+    "boutique": {
+      "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/c518f4c9-d9eb-442b-9a78-609d02263851.mp4",
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/68ff5c08-7f2a-4884-9abb-c59f8d3dffa2.mp4"
+    },
     "hiking": {
       "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/8e17c128-f4b2-4904-8268-0d214bf8dcfc.mp4",
-      "branded": true
+      "branded": true,
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/94c36be6-2e0e-48c3-86d8-1d3e5e906688.mp4",
+      "wide_end": 3.3
     },
     "tennis": {
       "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/96f06803-c53e-49d3-b775-b05ffa6fe38d.mp4",
-      "branded": true
+      "branded": true,
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/758b3656-1853-4f34-851f-b17e117cee81.mp4"
     },
     "hockey": {
       "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/5c711391-c6b1-4282-a83a-8c64f9027a43.mp4",
@@ -23,48 +51,68 @@
     },
     "skydiving": {
       "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/c85f0a7b-17c5-4617-87cd-f7cffb479f85.mp4",
-      "branded": true
+      "branded": true,
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/1281fc29-655a-4a8d-9c67-0196b3eae2b3.mp4"
     },
     "paragliding": {
       "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/9e4e39f8-89c4-4e55-aa1e-b939fcd1be9b.mp4",
-      "branded": true
+      "branded": true,
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/78ad3ea9-8dfd-465f-b2ee-ccb878d2e4c4.mp4",
+      "wide_end": 7.2
     },
     "rolls": {
       "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/532fcea2-f0e3-4e0c-96f8-73b08b888922.mp4",
       "branded": true,
-      "end": 4.0
+      "end": 4.0,
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/4a210379-6072-4754-86c0-66a22b747c26.mp4"
     },
     "mine": {
       "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/3127fa6a-ce1b-4ffe-921e-2cc198404376.mp4",
-      "branded": true
+      "branded": true,
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/b20395a1-3384-4e90-9f67-f444c1b1cbc0.mp4",
+      "wide_start": 3.0
     },
     "fishing": {
       "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/131a3ce7-7127-4b4c-b9ff-993bacebf20f.mp4",
-      "branded": true
+      "branded": true,
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/d2af131f-0c78-4bbd-9237-e67f576019b7.mp4"
     },
     "horse": {
       "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/e27248a2-6027-4fcc-934e-255e147bf4ed.mp4",
-      "branded": true
+      "branded": true,
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/129af39a-5cb8-4609-9d85-c8b26e1e2afa.mp4"
     },
     "quad": {
       "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/346981ef-6963-4a8b-9b08-a225125ea515.mp4",
-      "branded": true
+      "branded": true,
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/ba940ff5-3e61-4854-9fd2-5e822fcc7c22.mp4"
     }
   },
   "family": {
     "wife": [
-      "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/f15a2259-1907-41e5-b717-059dab680447.mp4",
+      {
+        "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/f15a2259-1907-41e5-b717-059dab680447.mp4",
+        "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/8b830484-9111-4195-976f-5ead6b91b3d5.mp4"
+      },
       {
         "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/5ffed63d-5f7c-4d69-91c3-3376796ddecf.mp4",
-        "branded": true
+        "branded": true,
+        "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/1d128df9-12f9-49c2-8113-00afb41bd5ad.mp4"
       }
     ],
-    "son": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/ad56e73b-5a0d-4192-b5f4-6d44aea74750.mp4",
+    "son": {
+      "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/ad56e73b-5a0d-4192-b5f4-6d44aea74750.mp4",
+      "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/c2d093d9-fbeb-4a22-8c7f-59d7c6f8d78b.mp4"
+    },
     "daughter": [
-      "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/6ac24b86-cb9b-48cb-a12b-af24035e93b9.mp4",
+      {
+        "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/6ac24b86-cb9b-48cb-a12b-af24035e93b9.mp4",
+        "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/b012d999-8c4e-4f04-9462-72cc57bee6af.mp4"
+      },
       {
         "url": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/5ffed63d-5f7c-4d69-91c3-3376796ddecf.mp4",
-        "branded": true
+        "branded": true,
+        "wide": "https://cdn.creativeclaw.co/u/8ca3b8ef/videos/1d128df9-12f9-49c2-8113-00afb41bd5ad.mp4"
       }
     ]
   },
