@@ -9,6 +9,10 @@ published again; earlier staged items in the old format must never be uploaded.
 
 ## Cadence
 - Per channel per day: **2 Shorts + 1 regular video**.
+- **Exception, the six skincare channels (Sello, 12 Dec 2026): 1 Short + 1 regular video per channel per day**
+  (6 items a day in all). This overrides every other skincare count, including any count in the scheduled task's
+  own prompt (e.g. "36 items" or "4 Shorts + 2 videos"). Stage only these two slots per channel; extra items are
+  never staged.
 - Shorts at most **2 min 59 s**; regular videos at most **5 min**.
 
 ## Picture
