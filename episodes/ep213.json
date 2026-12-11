@@ -1,0 +1,692 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "format": "short",
+ "id": 213,
+ "slug": "row-two-seat-four",
+ "title": "Row Two, Seat Four",
+ "trend": "Nostalgic POV look-back (a slowed piano instrumental under a POV on an old memory, then a cut to the present; virlo.ai/trends Dec 2026, Rising as of Dec 10, 496M total views, top 42.1M, examples about past students, US) — told without the song as a real-life story: a grown man visits his third grade teacher twenty years later",
+ "length_reason": "YouTube Short",
+ "scene": "train_station",
+ "music": "cinematic",
+ "target_seconds": 175,
+ "intro_seconds": 3.0,
+ "intro": [
+  "pov: you visit your third grade teacher",
+  "twenty years later"
+ ],
+ "youtube_title": "I visited my third grade teacher after twenty years. She remembered the hamster 🐹",
+ "description": "Marcus goes home for the first time in twenty years to see Mrs. Alvarez. He is sure he was her favorite. She remembers the volcano, the library book and what happened to the class hamster.\n\n#cartoon #animation #funny #teacher #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "teacher",
+  "school",
+  "hometown",
+  "heartwarming",
+  "family"
+ ],
+ "tiktok_caption": "twenty years later she still remembers the hamster 🐹 #cartoon #animation #funny #teacher",
+ "cast": [
+  {
+   "id": "marcus",
+   "name": "Marcus",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#e0ac85",
+   "eyes": "#3f6e4a",
+   "freckles": true,
+   "jaw": "narrow",
+   "hair": {
+    "style": "swept",
+    "color": "#b5652b"
+   },
+   "glasses": "#2d3047",
+   "outfit": {
+    "top": "#2f5d8a",
+    "top_style": "coat",
+    "inner": "#f4efe6",
+    "tie": "#c94c4c",
+    "bottom": "#5a4a3a"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#8fb8ff",
+   "voice": {
+    "id": "am_adam",
+    "pitch": 0,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "lena",
+   "name": "Lena",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#b07a52",
+   "eyes": "#2b1a10",
+   "lashes": true,
+   "hair": {
+    "style": "curls",
+    "color": "#24160e"
+   },
+   "earrings": "#e8c547",
+   "hat": "beanie:#e7a33e",
+   "outfit": {
+    "top": "#b5384a",
+    "top_style": "jacket",
+    "accent": "#f2c14e",
+    "bottom": "#2d3047"
+   },
+   "shoes": "#f4f0ea",
+   "label_color": "#ff9aa8",
+   "voice": {
+    "id": "af_nova",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "alvarez",
+   "name": "Mrs. Alvarez",
+   "kind": "person",
+   "age": "elder",
+   "build": "slim",
+   "skin": "#c68a5c",
+   "eyes": "#4a2c16",
+   "lashes": true,
+   "hair": {
+    "style": "bob",
+    "color": "#cfc8be"
+   },
+   "glasses": "#3a2a22",
+   "earrings": "#d9d9d9",
+   "lipstick": "#a8323f",
+   "outfit": {
+    "top": "#5b7f5e",
+    "top_style": "sweater",
+    "pattern": "stripes",
+    "accent": "#f2e3c6",
+    "bottom": "#4a4a5a"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#9fd8a3",
+   "voice": {
+    "id": "bf_emma",
+    "pitch": -1,
+    "tempo": 0.93
+   }
+  }
+ ],
+ "lines": [
+  {
+   "scene": "train_station",
+   "spk": "marcus",
+   "text": "Twenty years. First time back home. And I'm going to see Mrs. Alvarez.",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "cast": [
+    "marcus",
+    "lena"
+   ],
+   "after": "train_horn"
+  },
+  {
+   "scene": "train_station",
+   "spk": "lena",
+   "text": "Your third grade teacher? Babe, she will not remember you.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "train_station",
+   "spk": "marcus",
+   "text": "Remember me? I was her favorite.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "heart"
+  },
+  {
+   "scene": "train_station",
+   "spk": "lena",
+   "text": "Every man says that about his third grade teacher.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "marcus": "worried"
+   }
+  },
+  {
+   "scene": "train_station",
+   "spk": "marcus",
+   "text": "Mine is true. She gave me a gold star. Once. For being quiet during a fire drill.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "scene": "train_station",
+   "spk": "lena",
+   "text": "That's not favorite. That's relief.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "park",
+   "spk": "marcus",
+   "text": "That slide. That's where I broke my arm.",
+   "shot": "EST",
+   "emotion": "sad",
+   "gesture": "point",
+   "cast": [
+    "marcus",
+    "lena"
+   ]
+  },
+  {
+   "scene": "park",
+   "spk": "lena",
+   "text": "On a slide? It's four feet tall.",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "park",
+   "spk": "marcus",
+   "text": "I went down it standing up. Like a surfer. For one second I was a legend.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "park",
+   "spk": "lena",
+   "text": "And then?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "talk"
+  },
+  {
+   "scene": "park",
+   "spk": "marcus",
+   "text": "And then I was a kid with a cast. She carried me to the nurse herself.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "hold",
+   "react": {
+    "lena": "love"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "marcus",
+   "text": "She signed my cast. Be careful, Marcus. Careful underlined three times.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "park",
+   "spk": "lena",
+   "text": "Three underlines. That's a teacher who had seen things.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "lena",
+   "text": "This is it? The house with the reindeer on the lawn?",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "point",
+   "cast": [
+    "marcus",
+    "lena"
+   ],
+   "after": "car_horn"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "marcus",
+   "text": "Okay. Be cool. She might not know me. Just let me explain.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "talk"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "alvarez",
+   "text": "Marcus Bell. Row two. Seat four.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "cast": [
+    "marcus",
+    "lena",
+    "alvarez"
+   ],
+   "after": "doorbell",
+   "react": {
+    "marcus": "surprised",
+    "lena": "surprised"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "marcus",
+   "text": "You remember me!",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "jump",
+   "jump": true
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "alvarez",
+   "text": "You still owe the school library a book about sharks.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point",
+   "react": {
+    "lena": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "marcus",
+   "text": "That was twenty years ago.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "alvarez",
+   "text": "The sharks have been waiting. Come in. Wipe your feet. Both feet, Marcus.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lena",
+   "text": "Mrs. Alvarez, was he really your favorite?",
+   "shot": "EST",
+   "emotion": "laugh",
+   "gesture": "talk",
+   "cast": [
+    "marcus",
+    "lena",
+    "alvarez"
+   ]
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "Let me tell you about the volcano.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "think",
+   "react": {
+    "marcus": "worried"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "We don't need to talk about the volcano.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "reach"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "Science fair. He used a whole bottle of dish soap. The principal was standing right in front.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hold"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lena",
+   "text": "Oh no.",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "Principal Hughes walked around in bubbles until lunch.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "react": {
+    "lena": "laugh",
+    "marcus": "sad"
+   },
+   "after": "rimshot"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "He said it was the cleanest he had ever been.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "And then there was Peanut.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "pre": 0.6
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "Please. Not Peanut.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "reach"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lena",
+   "text": "Who is Peanut?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "The class hamster. Marcus took him home for winter break.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "Peanut left a plain brown hamster. Peanut came back with a big white spot.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "hold",
+   "react": {
+    "lena": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "Peanut had a very relaxing break.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "Peanut also came back a girl.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hips",
+   "react": {
+    "lena": "laugh",
+    "marcus": "cry"
+   },
+   "after": "record_scratch"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "My mom and I went to four pet stores. Four.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lena",
+   "text": "You replaced the class hamster and never told anyone?",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "Oh, I knew. I named her Peanut Two. She was a much better student.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "heart",
+   "react": {
+    "marcus": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "Mrs. Alvarez, I actually came to tell you something.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk",
+   "pre": 0.8
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "I got a job. At our old school. Third grade. Your old room.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "alvarez": "neutral",
+    "lena": "love"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "I know.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "pre": 0.8
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "You know?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "The principal called me for a reference. Principal Hughes. Still a little soapy.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold",
+   "react": {
+    "lena": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "What did you tell him?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "reach"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "I told him to hire you. And to keep you away from the dish soap.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "marcus": "laugh",
+    "lena": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "Wait here. I have something of yours.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "Every year my kids wrote what they wanted to be. I kept all of them.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "hold",
+   "react": {
+    "marcus": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lena",
+   "text": "Read it, babe. Out loud.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "reach"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "When I grow up I will be a teacher like Mrs. Alvarez. Or a shark.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "react": {
+    "lena": "cry",
+    "alvarez": "cry"
+   },
+   "after": "chime"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "You picked the right one. The sharks don't have good benefits.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "marcus": "laugh",
+    "lena": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "You really kept it for twenty years?",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "Teachers keep everything. We just don't tell you.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "Now. You'll need this for your class.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold",
+   "pre": 0.6
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "The shark book! You had it the whole time?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "I found it in Peanut's cage the week you came back. Peanut Two had been reading it.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "react": {
+    "lena": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lena",
+   "text": "So, Mrs. Alvarez. Was he your favorite?",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "Every kid is my favorite.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "marcus": "happy"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "alvarez",
+   "text": "He was my favorite problem.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "marcus": "laugh",
+    "lena": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "Careful. Underlined three times.",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "hug",
+   "react": {
+    "alvarez": "love",
+    "lena": "love"
+   },
+   "after": "applause"
+  }
+ ]
+}
