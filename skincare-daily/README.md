@@ -86,3 +86,9 @@ out.length+' products'
   pick failed `write`, and the 8 Dec pick (biolumin-c gel moisturiser 50 mL, regular video) again rendered under 45 s. Fix:
   `VIDEO_THIN_BAN` in `sk.py` keeps listings too thin for a regular video out of `video` slots (Shorts still allowed).
   `fit100()` no longer leaves a parenthesis open when it cuts a title (11 Dec: "...Ingredients and Directions (Layering", fixed by hand).
+- 11 Dec 2026 run (for 12 Dec): store reachable and the catalog snapshot ran (138 products), but no file reached ~/Downloads:
+  a script-triggered download did nothing, and a click on a page link opened a save dialog in the desktop app that an
+  unattended run cannot answer (computer use has no granted apps). The workspace and the Mac shell still can't reach
+  dermalogica.co.za or cdn.shopify.com, so no catalog or images could be brought in and 12 Dec was not produced. Heal refreshed
+  the ledgers only (no missing renders; 50 `no_row` gaps over 13 Nov-8 Dec, unchanged). Needs a download path that saves
+  without a dialog (or the store/CDN allowed in the workspace network settings) before the next run.
