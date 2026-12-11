@@ -12,10 +12,10 @@ FMT=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['format'])"
 python3 engine/audio.py "$SPEC" "$WD"
 if [ "$FMT" = "video" ]; then
   ASPECT=landscape python3 engine/video.py "$SPEC" "$WD" video "$WD/master.mp4" | tail -1
-  ffmpeg -v error -y -i "$WD/master.mp4" -c:v libx264 -preset slow -b:v 6000k -maxrate 8000k -bufsize 12000k -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "out/$NAME.mp4"
+  ffmpeg -v error -y -i "$WD/master.mp4" -c:v libx264 -preset slow -b:v 6000k -maxrate 8000k -bufsize 12000k -pix_fmt yuv420p -af loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000 -c:a aac -b:a 192k -movflags +faststart "out/$NAME.mp4"
   ls -la "out/$NAME.mp4"
 else
   python3 engine/video.py "$SPEC" "$WD" video "$WD/master.mp4" | tail -1
-  ffmpeg -v error -y -i "$WD/master.mp4" -c:v libx264 -preset slow -b:v 5000k -maxrate 7000k -bufsize 10000k -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "out/${NAME}_s.mp4"
+  ffmpeg -v error -y -i "$WD/master.mp4" -c:v libx264 -preset slow -b:v 5000k -maxrate 7000k -bufsize 10000k -pix_fmt yuv420p -af loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000 -c:a aac -b:a 192k -movflags +faststart "out/${NAME}_s.mp4"
   ls -la "out/${NAME}_s.mp4"
 fi

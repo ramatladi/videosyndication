@@ -5,7 +5,7 @@ from cast import hexc, src, ellipse, fs, rrect, shade
 
 FLOOR_Y = 1250
 X0, X1, Y0, Y1 = -500, 1580, -300, 2350
-SCENES = ['studio', 'kitchen', 'living_room', 'classroom', 'office', 'street_night', 'park_day', 'stadium', 'bedroom', 'barn', 'halloween_porch']
+SCENES = ['studio', 'kitchen', 'living_room', 'classroom', 'office', 'street_night', 'park_day', 'stadium', 'bedroom', 'barn', 'halloween_porch', 'dollar_store', 'snowy_street', 'cozy_cabin', 'winter_market']
 
 def vgrad(ctx, y0, y1, c0, c1, x0=X0, x1=X1, ya=None, yb=None):
     g = cairo.LinearGradient(0, y0, 0, y1); g.add_color_stop_rgba(0, *hexc(c0)); g.add_color_stop_rgba(1, *hexc(c1))
@@ -180,6 +180,91 @@ def draw_scene(ctx, name, t):
             for s in (-1, 1): ctx.move_to(x + s * r * 0.4, y - r * 0.3); ctx.line_to(x + s * r * 0.15, y); ctx.line_to(x + s * r * 0.6, y); ctx.close_path(); src(ctx, '#ffd166'); ctx.fill()
             glow(ctx, x, y, r * 3, (1, 0.6, 0.15), 0.25)
         floor_boards(ctx, '#5d4037', '#2e1f1a')
+    elif name == 'dollar_store':   # bright discount store: shelves of colourful boxes, price signs
+        vgrad(ctx, Y0, FLOOR_Y, '#fff8e1', '#ffe9b0')
+        for i in range(10): ctx.rectangle(-480 + i * 220, 40, 160, 22); src(ctx, '#ffffff', 0.9); ctx.fill(); glow(ctx, -400 + i * 220, 60, 160, (1, 1, 0.9), 0.15)
+        for x0 in (-470, 790):
+            rrect(ctx, x0, 300, 760, 900, 10); fs(ctx, '#b0bec5', lw=6)
+            for si, y in enumerate(range(360, 1180, 200)):
+                ctx.rectangle(x0, y + 150, 760, 18); src(ctx, '#78909c'); ctx.fill()
+                xx = x0 + 20
+                while xx < x0 + 720:
+                    w = rng.uniform(50, 110); h = rng.uniform(70, 145)
+                    rrect(ctx, xx, y + 150 - h, w - 6, h, 6); fs(ctx, rng.choice(['#e74c3c', '#3498db', '#f1c40f', '#2ecc71', '#9b59b6', '#e67e22', '#ff7eb6']), lw=3); xx += w
+        rrect(ctx, 330, 150, 420, 150, 18); fs(ctx, '#e53935', '#ffffff', 8)
+        ctx.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(84)
+        ctx.move_to(375, 260); src(ctx, '#ffffff'); ctx.show_text('ALL $1')
+        for k, x in enumerate((-300, 1020)):
+            rrect(ctx, x, 230, 150, 90, 10); fs(ctx, '#ffeb3b', lw=4); ctx.set_font_size(54); ctx.move_to(x + 18, 295); src(ctx, '#d32f2f'); ctx.show_text('SALE')
+        vgrad(ctx, FLOOR_Y, Y1, '#eceff1', '#b0bec5')
+        for y in range(FLOOR_Y, Y1, 110):
+            for x in range(-500 + (y // 110 % 2) * 110, 1600, 220): ctx.rectangle(x, y, 110, 110); ctx.set_source_rgba(0, 0, 0, 0.06); ctx.fill()
+    elif name == 'snowy_street':   # winter evening street: string lights, snow piles, falling snow
+        vgrad(ctx, Y0, FLOOR_Y, '#1c2a4a', '#4a6a9a')
+        x = -500
+        while x < 1580:
+            w = rng.uniform(260, 380); h = rng.uniform(600, 900)
+            ctx.rectangle(x, FLOOR_Y - h, w - 14, h); src(ctx, rng.choice(['#7b3f3f', '#4e5d6c', '#5d4a6e', '#3f6b5a'])); ctx.fill()
+            ctx.rectangle(x - 6, FLOOR_Y - h - 26, w + 2, 30); src(ctx, '#f5f9ff'); ctx.fill()
+            for yy in range(int(FLOOR_Y - h + 70), FLOOR_Y - 120, 150):
+                for xx in range(int(x + 30), int(x + w - 80), 110):
+                    rrect(ctx, xx, yy, 60, 80, 6); ctx.set_source_rgba(1, 0.82, 0.45, 0.9 if rng.random() > 0.3 else 0.15); ctx.fill()
+            x += w
+        for i in range(24):
+            lx = -480 + i * 90; ly = 420 + 40 * math.sin(i * 0.9)
+            ctx.arc(lx, ly, 11, 0, 6.3); src(ctx, ['#ff5252', '#ffd740', '#69f0ae', '#40c4ff'][i % 4]); ctx.fill()
+            glow(ctx, lx, ly, 50, (1, 0.9, 0.6), 0.25 + 0.15 * math.sin(t * 3 + i))
+        ctx.move_to(-480, 420); [ctx.line_to(-480 + i * 90, 420 + 40 * math.sin(i * 0.9)) for i in range(24)]; src(ctx, '#222222'); ctx.set_line_width(3); ctx.stroke()
+        vgrad(ctx, FLOOR_Y, Y1, '#e3ecf7', '#aebfd6')
+        for x in (-380, 300, 1250): ellipse(ctx, x, FLOOR_Y + 10, 200, 60); src(ctx, '#ffffff'); ctx.fill()
+        for i in range(90):
+            sx = (rng.uniform(X0, X1) + 30 * math.sin(t + i)) ; sy = (rng.uniform(Y0, FLOOR_Y) + t * 90 * rng.uniform(0.6, 1.2)) % (FLOOR_Y - Y0) + Y0
+            ctx.arc(sx, sy, rng.uniform(3, 7), 0, 6.3); src(ctx, '#ffffff', 0.85); ctx.fill()
+    elif name == 'cozy_cabin':   # grandma's knitting room: log walls, fireplace, yarn baskets, wreath
+        vgrad(ctx, Y0, FLOOR_Y, '#8d5a34', '#6d4326')
+        for y in range(-300, FLOOR_Y, 90):
+            ctx.rectangle(X0, y, X1 - X0, 80); src(ctx, '#9c6640' if (y // 90) % 2 else '#8a5733'); ctx.fill()
+            ctx.move_to(X0, y + 80); ctx.line_to(X1, y + 80); ctx.set_source_rgba(0, 0, 0, 0.25); ctx.set_line_width(4); ctx.stroke()
+        rrect(ctx, 260, 560, 560, 690, 10); fs(ctx, '#9e9e9e', lw=6)
+        for yy in range(580, 1240, 60):
+            for xx in range(270 + (yy // 60 % 2) * 40, 810, 80): rrect(ctx, xx, yy, 74, 54, 6); src(ctx, '#8a8a8a'); ctx.fill()
+        rrect(ctx, 380, 880, 320, 370, 30); src(ctx, '#2b1a10'); ctx.fill()
+        for k in range(5):
+            fx = 420 + k * 60; fl = 120 + 50 * math.sin(t * 7 + k * 1.7)
+            ctx.move_to(fx - 30, 1240); ctx.curve_to(fx - 30, 1180, fx, 1240 - fl, fx, 1240 - fl); ctx.curve_to(fx, 1240 - fl, fx + 30, 1180, fx + 30, 1240); ctx.close_path(); src(ctx, ['#ff7043', '#ffca28'][k % 2]); ctx.fill()
+        glow(ctx, 540, 1150, 520, (1, 0.6, 0.2), 0.35)
+        rrect(ctx, 220, 520, 640, 50, 8); fs(ctx, '#5d3a1f', lw=5)
+        ctx.arc(540, 330, 120, 0, 6.3); src(ctx, '#2e7d32'); ctx.set_line_width(46); ctx.stroke()
+        for k in range(8): ctx.arc(540 + 120 * math.cos(k * 0.785), 330 + 120 * math.sin(k * 0.785), 14, 0, 6.3); src(ctx, '#e53935'); ctx.fill()
+        window(ctx, -360, 280, 320, 380, '#203a63', '#6f8fc4', frame='#5d3a1f', night=True, t=t)
+        window(ctx, 1120, 280, 320, 380, '#203a63', '#6f8fc4', frame='#5d3a1f', night=True, t=t)
+        for k, (x, c) in enumerate(((-200, '#e91e63'), (-60, '#03a9f4'), (1180, '#ffc107'), (1320, '#8bc34a'))):
+            rrect(ctx, x - 70, 1110, 140, 140, 20); fs(ctx, '#a1784f', lw=5); ctx.arc(x, 1105, 48, 0, 6.3); fs(ctx, c, lw=4)
+        floor_boards(ctx, '#7a4a2a', '#4a2c18')
+        ellipse(ctx, 540, 1520, 620, 130); src(ctx, '#c62828', 0.55); ctx.fill()
+    elif name == 'winter_market':   # outdoor holiday market at dusk: wooden stalls with striped awnings, lanterns, tree
+        vgrad(ctx, Y0, FLOOR_Y, '#2a1f4f', '#b0607a')
+        ctx.move_to(540, 140); ctx.line_to(760, 760); ctx.line_to(320, 760); ctx.close_path(); src(ctx, '#1b5e20'); ctx.fill()
+        ctx.move_to(540, 340); ctx.line_to(820, 1000); ctx.line_to(260, 1000); ctx.close_path(); src(ctx, '#2e7d32'); ctx.fill()
+        ctx.rectangle(510, 1000, 60, 120); src(ctx, '#5d4037'); ctx.fill()
+        for i in range(18):
+            ox = 540 + rng.uniform(-220, 220); oy = rng.uniform(420, 980)
+            if abs(ox - 540) < (oy - 140) * 0.42: ctx.arc(ox, oy, 14, 0, 6.3); src(ctx, rng.choice(['#ffd740', '#ff5252', '#40c4ff']), 0.6 + 0.4 * math.sin(t * 2 + i)); ctx.fill()
+        for x0, c in ((-470, '#c62828'), (860, '#1565c0')):
+            rrect(ctx, x0, 620, 600, 630, 6); fs(ctx, '#8d6e63', lw=6)
+            for k in range(6):
+                ctx.move_to(x0 + k * 100, 520); ctx.line_to(x0 + k * 100 + 100, 520); ctx.line_to(x0 + k * 100 + 100, 640); ctx.curve_to(x0 + k * 100 + 80, 680, x0 + k * 100 + 20, 680, x0 + k * 100, 640); ctx.close_path()
+                src(ctx, c if k % 2 else '#ffffff'); ctx.fill()
+            rrect(ctx, x0 + 30, 900, 540, 50, 8); fs(ctx, '#6d4c41', lw=4)
+            for k in range(6): rrect(ctx, x0 + 50 + k * 88, 820, 70, 80, 14); fs(ctx, rng.choice(['#e91e63', '#ff9800', '#4caf50', '#9c27b0', '#00bcd4']), lw=3)
+        for i in range(8):
+            lx = -400 + i * 280; ctx.arc(lx, 470, 22, 0, 6.3); src(ctx, '#ffe082'); ctx.fill(); glow(ctx, lx, 470, 140, (1, 0.85, 0.5), 0.3)
+        vgrad(ctx, FLOOR_Y, Y1, '#cfd8e3', '#8e9bb0')
+        for y in range(FLOOR_Y, Y1, 90):
+            for x in range(-500 + (y // 90 % 2) * 60, 1600, 120): rrect(ctx, x, y, 112, 82, 10); ctx.set_source_rgba(0, 0, 0, 0.07); ctx.fill()
+        for i in range(60):
+            sx = rng.uniform(X0, X1); sy = (rng.uniform(Y0, FLOOR_Y) + t * 70) % (FLOOR_Y - Y0) + Y0
+            ctx.arc(sx, sy, rng.uniform(3, 6), 0, 6.3); src(ctx, '#ffffff', 0.8); ctx.fill()
     elif name == 'barn':
         here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(here))
         import render as R

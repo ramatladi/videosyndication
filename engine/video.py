@@ -43,6 +43,14 @@ for k, (cid, ch) in enumerate(zip(IDS, CAST)):
     s = BASE * float(EP['cast'][k].get('scale', 1.0))
     POS[cid] = (XS[k], FEET_Y, s)
 SPEC = {c['id']: c for c in EP['cast']}
+# per-line "cast" in the cartoon (non-cinema) style: only the listed characters are on screen, re-spaced across the frame
+ROSTER = (not CINEMA) and any(l.get('cast') for l in EP.get('lines', []))
+def roster_x(cid, k):
+    if not ROSTER: return POS[cid][0]
+    pr = present(0 if k is None else k); m = max(1, len(pr))
+    if cid not in pr: return None
+    xs = {1: [540], 2: [280, 800] if LANDSCAPE else [330, 750], 3: [120, 540, 960] if LANDSCAPE else [215, 540, 865], 4: [-20, 360, 720, 1100] if LANDSCAPE else [150, 400, 680, 930]}[min(4, m)]
+    return xs[pr.index(cid)] if pr.index(cid) < 4 else None
 
 def present(k):
     for j in range(min(k, len(LINES) - 1), -1, -1):
@@ -117,6 +125,7 @@ def fade_black(t):
 def head_pos(cid, k=None):
     x, fy, s = POS[cid]; ch = CAST[IDS.index(cid)]
     if CINEMA and k is not None: x = layout(k).get(cid, x)
+    elif ROSTER and k is not None: x = roster_x(cid, k) if roster_x(cid, k) is not None else x
     return x, fy + ch.head[1] * s, ch.head[2] * s
 
 def frame(z, cx, hy, below):
@@ -156,6 +165,7 @@ def _camera(t):
     if d:  # dance breaks: wide shot that pulses on the beat
         z, cx, cy = WIDE; b = (t - d[0]) * BPM / 60
         if LANDSCAPE: cy = cy - 60
+        elif EP.get('brand') == 'bem': z = z * 0.86   # portrait: room for arms and spins
         return z * (1.0 + 0.03 * abs(math.sin(math.pi * b))), cx, cy
     k = current_line(t)
     if k is None: return WIDE
@@ -207,13 +217,14 @@ def draw_captions(ctx, t):
     for k, l in enumerate(LINES):
         end = min(l['end'] + 0.35, LINES[k + 1]['start'] - 0.02) if k + 1 < len(LINES) else l['end'] + 0.6
         if l['start'] - 0.05 <= t < end:
-            body = wrap(ctx, l['text'], 52 if LANDSCAPE else 56, 1500 if LANDSCAPE else 900)
+            CAP = (70 if LANDSCAPE else 62) if EP.get('brand') == 'bem' else (52 if LANDSCAPE else 56)
+            body = wrap(ctx, l['text'], CAP, 1600 if LANDSCAPE else 920)
             name = ' & '.join(SPEC[c].get('name', c).upper() for c in l['spk'])
-            fs_ = 52 if LANDSCAPE else 56
+            fs_ = CAP
             ctx.set_font_size(34 if LANDSCAPE else 36)
             if len(l['spk']) > 1 and ctx.text_extents(name).x_advance > (1500 if LANDSCAPE else 900):
                 name = 'EVERYONE' if len(l['spk']) == len(IDS) else ' & '.join(SPEC[c].get('name', c).split()[-1].upper() for c in l['spk'])
-            text_box(ctx, [name] + body, H - 70 - 34 * len(body) if LANDSCAPE else 1360, [34 if LANDSCAPE else 36] + [fs_] * len(body), [label_color(l['spk'][0])] + [(1, 1, 1)] * len(body))
+            text_box(ctx, [name] + body, H - 70 - (CAP * 0.62) * len(body) if LANDSCAPE else 1360, [34 if LANDSCAPE else 36] + [fs_] * len(body), [label_color(l['spk'][0])] + [(1, 1, 1)] * len(body))
             return
 
 # ---- look (Sello, 1 Dec 2026: better-looking cartoons) --------------------------------------------------------------
@@ -307,6 +318,9 @@ def _draw_world(cset, ccast, cfront, t):
     for cid, ch in order:
         x, fy, s = POS[cid]
         walking = False
+        if ROSTER:   # half-way through a scene change the incoming scene's cast takes over
+            x = roster_x(cid, k + 1 if (nxt_sc and u > 0.5 and k is not None and k + 1 < len(LINES)) else k)
+            if x is None: continue
         if CINEMA:
             if cid not in cpos: continue
             x, walking = cpos[cid]

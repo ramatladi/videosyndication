@@ -1,0 +1,224 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "id": 9003,
+ "slug": "bem003",
+ "format": "video",
+ "title": "The Secret Santa Raffle",
+ "scene": "dollar_store",
+ "target_seconds": 60,
+ "intro_seconds": 1.4,
+ "outro_seconds": 2.4,
+ "music_file": "out/mtr012.master.wav",
+ "music_offset": 36,
+ "music_bpm": 122,
+ "song_credit": "Lantern Coast - Saltglass Society",
+ "intro": [
+  "$20 limit.",
+  "he spent $300."
+ ],
+ "dilemma": "playing by the rules (the $20 limit) vs buying favour (a $300 gift for the boss)",
+ "youtube_title": "$20 Secret Santa limit. He got the boss a $300 massage chair. Then came the raffle 🎁",
+ "description": "Gloria follows the $20 Secret Santa rule. Dex buys the boss a $300 massage chair. The office raffle has other plans.\nMusic: \"Lantern Coast\" by Saltglass Society (Mirage Tropical Records)\n\n#memes #comedy #cartoon #secretsanta #officehumor",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "secret santa",
+  "office humor",
+  "money memes",
+  "holiday party",
+  "animation",
+  "comedy"
+ ],
+ "cast": [
+  {
+   "id": "gloria",
+   "name": "Gloria",
+   "kind": "human",
+   "color": "#a0522d",
+   "hair": {
+    "style": "bun",
+    "color": "#2b1a12"
+   },
+   "top": {
+    "color": "#1f8a70",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#3a2e5c",
+   "accessories": [
+    "scarf"
+   ],
+   "brows": "raised",
+   "mouth": "smile",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "dex",
+   "name": "Dex",
+   "kind": "human",
+   "color": "#f0c8a0",
+   "hair": {
+    "style": "short",
+    "color": "#c25a1c"
+   },
+   "top": {
+    "color": "#2c5aa0",
+    "pattern": "suit",
+    "pattern_color": "#f1c40f"
+   },
+   "bottom": "#1c2238",
+   "accessories": [
+    "mustache",
+    "tie"
+   ],
+   "eye": "big",
+   "voice": {
+    "id": "am_eric",
+    "pitch": 0,
+    "tempo": 1.1
+   }
+  },
+  {
+   "id": "barb",
+   "name": "Barb",
+   "kind": "human",
+   "color": "#5a3825",
+   "hair": {
+    "style": "short",
+    "color": "#bdbdbd"
+   },
+   "top": {
+    "color": "#b03a7a",
+    "pattern": "suit",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#2b2b2b",
+   "accessories": [
+    "party_hat",
+    "glasses"
+   ],
+   "brows": "neutral",
+   "voice": {
+    "id": "af_kore",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "dex",
+   "text": "Secret Santa limit is twenty bucks. I just spent three hundred.",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "scene": "dollar_store",
+   "cast": [
+    "dex",
+    "gloria"
+   ]
+  },
+  {
+   "spk": "gloria",
+   "text": "The limit is twenty. I spent nineteen fifty. I read the fine print.",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "spk": "dex",
+   "text": "I drew the boss. This isn't a gift. It's a promotion with a bow on it.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "dex",
+   "text": "It's a massage chair. Eleven settings. One is called promotion.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "gloria",
+   "text": "So rules are just suggestions now?",
+   "shot": "TWO",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "dex",
+   "text": "Watch and learn, budget queen.",
+   "shot": "W",
+   "gesture": "point",
+   "scene": "studio",
+   "cast": [
+    "dex",
+    "gloria",
+    "barb"
+   ]
+  },
+  {
+   "spk": "barb",
+   "text": "A massage chair? Dex! For me?",
+   "shot": "CU",
+   "gesture": "arms_up",
+   "after": "ding"
+  },
+  {
+   "spk": "dex",
+   "text": "Only the best, for the best boss.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "barb",
+   "text": "That calls for a dance. Everybody!",
+   "shot": "W",
+   "gesture": "arms_up",
+   "dance": 11.0
+  },
+  {
+   "spk": "barb",
+   "text": "Like the memo said. Any gift over twenty goes in the raffle.",
+   "shot": "CU",
+   "gesture": "point",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "barb",
+   "text": "And the winner is... Gloria!",
+   "shot": "W",
+   "gesture": "arms_up",
+   "after": "applause"
+  },
+  {
+   "spk": "dex",
+   "text": "Can I at least sit in it once?",
+   "shot": "CU",
+   "gesture": "shrug",
+   "scene": "snowy_street",
+   "cast": [
+    "dex",
+    "gloria"
+   ]
+  },
+  {
+   "spk": "gloria",
+   "text": "Sure. Twenty dollars a minute.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "spk": "gloria",
+   "text": "You can't buy a promotion. But I'll rent you a chair.",
+   "shot": "TWO",
+   "gesture": "point",
+   "after": "rimshot"
+  }
+ ]
+}

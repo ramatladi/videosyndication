@@ -1,0 +1,138 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "id": 9004,
+ "slug": "bem004",
+ "format": "short",
+ "title": "Grandma's Sweater Empire",
+ "scene": "cozy_cabin",
+ "target_seconds": 30,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.2,
+ "music_file": "out/mtr013.master.wav",
+ "music_offset": 40,
+ "music_bpm": 120,
+ "song_credit": "Sunbird Valley - Aurelle Vane",
+ "intro": [
+  "grandma knits 40 sweaters.",
+  "I smell a business."
+ ],
+ "dilemma": "giving from the heart (gifts for family) vs profit (sell everything)",
+ "youtube_title": "Told Grandma her sweaters could make us rich. She opened her laptop and laughed 🧶 #shorts",
+ "description": "Malik wants to turn Grandma's sweaters into a side hustle. Grandma is three steps ahead.\nMusic: \"Sunbird Valley\" by Aurelle Vane (Mirage Tropical Records)\n\n#memes #comedy #cartoon #sidehustle #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "grandma",
+  "side hustle",
+  "money memes",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "malik",
+   "name": "Malik",
+   "kind": "human",
+   "color": "#6b4226",
+   "hair": {
+    "style": "short",
+    "color": "#111111"
+   },
+   "top": {
+    "color": "#d84315",
+    "pattern": "hoodie"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "beanie"
+   ],
+   "eye": "big",
+   "voice": {
+    "id": "am_adam",
+    "pitch": 0,
+    "tempo": 1.1
+   }
+  },
+  {
+   "id": "odette",
+   "name": "Grandma Odette",
+   "kind": "human",
+   "color": "#8a5a3b",
+   "hair": {
+    "style": "curly",
+    "color": "#e0e0e0"
+   },
+   "top": {
+    "color": "#7e57c2",
+    "pattern": "dots",
+    "pattern_color": "#ffd54f"
+   },
+   "bottom": "#4a148c",
+   "accessories": [
+    "glasses"
+   ],
+   "brows": "raised",
+   "mouth": "smile",
+   "voice": {
+    "id": "bf_emma",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "malik",
+   "text": "Grandma! These sweaters could make us rich!",
+   "shot": "TWO",
+   "gesture": "arms_up",
+   "scene": "cozy_cabin"
+  },
+  {
+   "spk": "odette",
+   "text": "They're gifts, baby. Love isn't for sale.",
+   "shot": "TWO",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "malik",
+   "text": "Love isn't. Sweaters are. Let's go!",
+   "shot": "TWO",
+   "gesture": "point"
+  },
+  {
+   "spk": "malik",
+   "text": "Sweaters! Fifteen dollars! Who wants one?",
+   "shot": "W",
+   "gesture": "arms_up",
+   "scene": "winter_market",
+   "dance": 9
+  },
+  {
+   "spk": "malik",
+   "text": "Ten dollars! ...Five?",
+   "shot": "TWO",
+   "gesture": "facepalm",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "odette",
+   "text": "Baby, mine sell online. Two hundred each.",
+   "shot": "TWO",
+   "gesture": "hips",
+   "after": "ding"
+  },
+  {
+   "spk": "odette",
+   "text": "Love's free, baby. Sweaters are two hundred.",
+   "shot": "TWO",
+   "gesture": "point",
+   "after": "rimshot"
+  }
+ ]
+}
