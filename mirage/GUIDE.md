@@ -316,3 +316,12 @@ Media is hosted temporarily on the repo's `media` branch (`mtrNNN.mp4`) and remo
 - `artists.json` — the 1000-act roster (`roster/build_roster.py` built it). `video.py` / `video_short.py` (`--artist`), `describe.py` (`--artist`).
 - `ledger.json` — every release (format, slot, title, act, style, key, tempo, photo, Metricool uuid, ears).
 - Legacy (before 26 Oct): `make_release.py` + djvelvetgrey engine v4 studio mode, `catalog.json`, `taste/` research.
+
+### American Hip Hop and R&B channel (Sello, 11 Dec 2026)
+Every Mirage `hiphop` and `rnb` (R&B/pop) release also goes to the separate YouTube channel **American Hip Hop and R&B**
+(@AmericanHipHopandRB), never through Metricool. Mirage runs do nothing extra: `.github/workflows/hiphoprnb-build.yml`
+(02:23 and 20:23 SAST) reads `mirage/ledger.json`, rebuilds each new Hip Hop / R&B release with `mirage/hiphoprnb.py`
+(its own design, starting on a different photo, and its own title and description, never Mirage's wording or a title
+used before on the channel) and stages it on the media branch under `hiphoprnb/<DATE>/`; the hourly
+`skincare-upload.yml` publishes it with the YouTube Data API (channel key HIPHOPRNB, sign-in via
+`skincare-daily/yt_auth.py`). Only Hip Hop and R&B/pop: house, disco and amapiano never go to this channel.
