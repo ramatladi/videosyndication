@@ -1,5 +1,7 @@
 # Six skincare channels: daily production task
 
+> **Binding since 11 Dec 2026: read [VIDEO_STANDARD.md](../VIDEO_STANDARD.md) first.** 4K only (Shorts 2160x3840, videos 3840x2160), 2 Shorts + 1 video per channel per day, narrator only with NO on-screen text or captions, the channel's official logo, nothing overlapping. It overrides any resolution, caption, cadence or on-screen-text rule below. Old-format items are never staged or uploaded, and the publishers stay off until the first 4K batch is reviewed.
+
 Scheduled run: produce and stage **tomorrow's** batch (2 Shorts + 1 regular video per channel, 18 items; Sello cut it
 from 4 Shorts + 2 videos on 10 Dec 2026) for the six
 skincare channels below, then hand it to the publisher through the media-branch manifest and receipt ledger.
