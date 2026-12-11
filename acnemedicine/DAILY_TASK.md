@@ -1,5 +1,7 @@
 # Acne Medicine Johannesburg — daily task
 
+> **Binding since 11 Dec 2026: read [VIDEO_STANDARD.md](../VIDEO_STANDARD.md) first.** 4K only (Shorts 2160x3840, videos 3840x2160), 2 Shorts + 1 video per channel per day, narrator only with NO on-screen text or captions, the channel's official logo, nothing overlapping. It overrides any resolution, caption, cadence or on-screen-text rule below. Old-format items are never staged or uploaded, and the publishers stay off until the first 4K batch is reviewed.
+
 Scheduled run: build and stage the **next day's** 2 Shorts + 1 full video (Sello cut it from 4 Shorts + 2 videos on 10 Dec 2026) for the YouTube channel Acne Medicine
 Johannesburg (`UCtwhnWNVzoS6MR0SkvZIDHQ`). Sello's Cloudflare connection does the YouTube upload from the media branch;
 **do not** upload, queue `acne-data`, or touch Metricool. Work unattended; never stop to ask. Report at the end.

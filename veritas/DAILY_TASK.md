@@ -1,5 +1,7 @@
 # Veritas Recruitment Agency — daily run (1 Short + 1 video)
 
+> **Binding since 11 Dec 2026: read [VIDEO_STANDARD.md](../VIDEO_STANDARD.md) first.** 4K only (Shorts 2160x3840, videos 3840x2160), 2 Shorts + 1 video per channel per day, narrator only with NO on-screen text or captions, the channel's official logo, nothing overlapping. It overrides any resolution, caption, cadence or on-screen-text rule below. Old-format items are never staged or uploaded, and the publishers stay off until the first 4K batch is reviewed.
+
 The scheduled task "Veritas Recruitment Agency — daily US tech jobs" (01:47 America/New_York) follows this file step by
 step. From 30 Nov 2026 the channel gets TWO uploads a day (Sello, 29 Nov 2026, after a month of 5–8 uploads a day
 averaged about 12 views each): one Short and one video, each a DIFFERENT open US tech job read aloud by a natural voice,
