@@ -1,0 +1,50 @@
+{
+ "format": "short",
+ "field": "Physics",
+ "url": "https://globalnewsflix.com/nerd/",
+ "title": "Graphene's atoms can pick a direction to spin",
+ "hook": "What if the atoms in a sheet of carbon could choose which way to spin?",
+ "summary": "A new model shows how vibrating atoms in graphene can settle on one direction of rotation, opening a small energy gap for its electrons.",
+ "tags": [
+  "graphene",
+  "physics",
+  "phonons",
+  "materials science"
+ ],
+ "scenes": [
+  {
+   "type": "lattice",
+   "params": {
+    "kind": "hex",
+    "motion": "circular",
+    "direction": 1
+   },
+   "say": "Graphene is a single layer of carbon atoms in a honeycomb. Its atoms never sit still. They jiggle, and here they move in tiny circles."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "clockwise",
+    "right": "anticlockwise",
+    "mode": "spin"
+   },
+   "say": "Those circles can turn either way. Normally both directions happen equally, so nothing special shows up."
+  },
+  {
+   "type": "cone",
+   "params": {
+    "gap": 0.7,
+    "gap_label": "gap opens"
+   },
+   "say": "But when the spin picks one direction, the electrons feel it. The two energy cones that normally touch are pulled apart, and a gap opens."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "23 meV",
+    "label": "gap opened"
+   },
+   "say": "The gap is about twenty three milli electron volts. Small, but enough to change how the material carries current."
+  }
+ ]
+}

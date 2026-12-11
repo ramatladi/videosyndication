@@ -1,0 +1,71 @@
+{
+ "format": "short",
+ "field": "Nanotechnology",
+ "url": "https://globalnewsflix.com/f/c274a6e681e58779/graphene-vibrations-can-choose-a-direction-of-rotation",
+ "title": "Graphene's atoms can choose which way to spin",
+ "hook": "What if the atoms in a sheet of carbon had to choose which way to spin?",
+ "summary": "A new model shows how vibrating atoms in graphene, pumped with light, end up circling in just one direction, and how that choice opens a small energy gap for its electrons.",
+ "tags": [
+  "graphene",
+  "phonons",
+  "Dirac cone",
+  "nanotechnology",
+  "condensed matter physics"
+ ],
+ "scenes": [
+  {
+   "type": "lattice",
+   "params": {
+    "kind": "hex",
+    "motion": "circular",
+    "direction": 1
+   },
+   "say": "Graphene is a single layer of carbon atoms arranged like a honeycomb. Its atoms are never still. They can vibrate in tiny circles, either clockwise or counterclockwise."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "clockwise",
+    "right": "counterclockwise",
+    "mode": "spin"
+   },
+   "say": "Now shine light on it, so that energy piles up in the electrons. At first, the electrons boost both directions of spin by exactly the same amount. It's a perfect tie."
+  },
+  {
+   "type": "particles",
+   "params": {
+    "mode": "split"
+   },
+   "say": "But the two spins feed on the same supply of energy, and each one starves the other about twice as hard as it starves itself. So a tiny random nudge decides the winner, and one direction takes over completely."
+  },
+  {
+   "type": "cone",
+   "params": {
+    "gap": 0.7,
+    "gap_label": "gap opens"
+   },
+   "say": "That choice changes the electrons. Graphene's two energy cones normally touch at a single point. The circling atoms pull them apart and open a gap."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "23 meV",
+    "label": "energy gap"
+   },
+   "say": "In the model, the gap is about twenty three milli electron volts, reached in roughly forty trillionths of a second."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "logistic",
+    "markers": [
+     {
+      "x": 0.85,
+      "label": "steady spin"
+     }
+    ]
+   },
+   "say": "There's a catch. The energy boost from a quick flash of light fades faster than that, so a real experiment would need to keep the electrons pumped for longer. Still, it shows how light could one day switch graphene's electronic properties on demand."
+  }
+ ]
+}

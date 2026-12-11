@@ -1,0 +1,171 @@
+{
+ "format": "long",
+ "field": "Robotics",
+ "url": "https://globalnewsflix.com/f/d0025291d1821e32/teaching-a-robot-a-new-task-in-under-an-hour",
+ "title": "This Robot Learns a New Skill in Under an Hour, From Scratch",
+ "hook": "Teaching a robot a new job usually takes days. This one learns from scratch in less than an hour.",
+ "summary": "A method called live imitation trains a two-armed robot from random settings while a person corrects it in real time. Seven of nine real tasks reached 88 to 100 percent success in 17 to 40 minutes.",
+ "tags": [
+  "robotics",
+  "robot learning",
+  "imitation learning",
+  "reinforcement learning",
+  "bimanual robot",
+  "machine learning"
+ ],
+ "scenes": [
+  {
+   "type": "robot",
+   "params": {
+    "targets": 3,
+    "label": "new task"
+   },
+   "say": "Picture a robot with two arms that has never seen a task before. Maybe it's folding something, or fitting two parts together. The usual way to teach it takes a long time. First people record lots of demonstrations. Then the robot trains on them offline. Only after that does it start practicing for real."
+  },
+  {
+   "type": "chip",
+   "params": {
+    "label": "the usual way",
+    "blocks": [
+     "record demos",
+     "train offline",
+     "practice live",
+     "deploy"
+    ]
+   },
+   "say": "Most research tries to squeeze more learning out of every example. That's called sample efficiency. But this team asked a different question. How much actual clock time does a person spend waiting before the robot is useful?"
+  },
+  {
+   "type": "network",
+   "params": {
+    "layers": [
+     4,
+     6,
+     6,
+     3
+    ],
+    "labels": [
+     "camera",
+     "",
+     "",
+     "motors"
+    ]
+   },
+   "say": "Every robot runs on a policy. That's the set of rules, stored in a neural network, that turns what the robot sees into how it moves. The team's first question was simple. Is it worth spending time building a good starting policy?"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "trained start",
+    "right": "random start",
+    "mode": "grow",
+    "left_value": 1,
+    "right_value": 2
+   },
+   "say": "So they raced two robots. One began with a policy trained on recorded demonstrations. The other began completely random, knowing nothing, and learned while a person stepped in to correct it. Within minutes, the random start had overtaken the trained one."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "exp",
+    "markers": [
+     {
+      "x": 0.3,
+      "label": "random start pulls ahead"
+     }
+    ]
+   },
+   "say": "That's surprising. The head start didn't help much, because live corrections teach the robot exactly what it's getting wrong, right when it's getting it wrong."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "saved in batches",
+    "right": "used instantly",
+    "mode": "size",
+    "left_value": 2,
+    "right_value": 1
+   },
+   "say": "The second question was about timing. How fast does a correction need to reach the robot? They compared three options. Corrections used instantly beat corrections saved up in batches, and both beat offline demonstrations, with the same amount of data. Fully online learning also took half the clock time of the batch approach."
+  },
+  {
+   "type": "chip",
+   "params": {
+    "label": "live imitation",
+    "blocks": [
+     "see",
+     "act",
+     "correct",
+     "update"
+    ]
+   },
+   "say": "So they built a method called live imitation. The robot starts from random settings. A person watches and takes over whenever it slips up. Every correction trains the network straight away, and the robot always runs the newest version, even in the middle of an attempt."
+  },
+  {
+   "type": "network",
+   "params": {
+    "count": 40
+   },
+   "say": "There's no offline stage at all. No critic judging each move, and no reward model scoring the results. Just the robot, a person, and a loop of trying and correcting."
+  },
+  {
+   "type": "robot",
+   "params": {
+    "targets": 5,
+    "label": "precise fix"
+   },
+   "say": "Some jobs need very precise final touches. For those, the team adds an extra layer of reinforcement learning on top, a small correction that learns by trial and error. It reuses the data already collected, so it still needs nothing recorded in advance."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "88-100%",
+    "label": "success on 7 of 9 tasks"
+   },
+   "say": "Then the real test. Nine everyday two-armed tasks on a real robot. Seven of them reached between eighty eight and one hundred percent success, within seventeen to forty minutes of switching the robot on."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "63-69%",
+    "label": "hardest 2 tasks, 1 hour"
+   },
+   "say": "The two hardest tasks were tougher. They reached sixty three to sixty nine percent success within an hour. Good progress, but not finished."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     25,
+     12
+    ],
+    "labels": [
+     "best gain",
+     "smallest gain"
+    ],
+    "unit": "points"
+   },
+   "say": "Against earlier methods on four of the tasks, live imitation hit high success on three before the others had even started practicing live. Given the same practice time, it scored twelve to twenty five percentage points higher, while using the same amount of practice data or less."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "decay",
+    "markers": [
+     {
+      "x": 0.8,
+      "label": "under an hour"
+     }
+    ]
+   },
+   "say": "There are limits. Only four tasks were compared with older methods, and the two hardest tasks still have a way to go. But the big idea is clear. Skip the long preparation, and let the robot learn while someone guides it."
+  },
+  {
+   "type": "globe",
+   "params": {
+    "points": 30
+   },
+   "say": "If that holds up, setting up a robot for a new job could drop from days to well under an hour. And that could bring useful robots into a lot more workplaces."
+  }
+ ]
+}

@@ -1,0 +1,974 @@
+#!/usr/bin/env python3
+"""Code-rendered 3D (and other-dimension) scenes for Only Nerds (youtube.com/@OnlyNerdsHQ) explainer videos.
+
+Sello, 12 Dec 2026: 3D and other-dimension explainers; the channel identity is Only Nerds only (no news-site
+branding, links or mentions anywhere in the videos).
+Every picture is drawn here from geometry (no AI images, no stock): a small painter's-algorithm 3D engine on
+cairo (antialiased vector drawing), so a 4K frame costs the same as a small one apart from fill area.
+
+A scene is a function scene(R, t, dur, p) that sets the camera and adds items; R.frame() draws them depth-sorted.
+Scene types and their parameters are listed in SCENES; the video maker validates an AI scene plan against it.
+"""
+import math, colorsys
+from functools import lru_cache
+from pathlib import Path
+import numpy as np
+import cairocffi as cairo
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).resolve().parent
+BRAND_DIR = HERE / "brand"
+FONT_FILES = [HERE / "assets" / "Inter.ttf", Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")]
+
+PALETTE = {
+    "red": (0.882, 0.051, 0.059), "cyan": (0.22, 0.74, 0.97), "amber": (0.98, 0.75, 0.14), "green": (0.13, 0.77, 0.37),
+    "violet": (0.65, 0.55, 0.98), "pink": (0.96, 0.45, 0.71), "white": (0.93, 0.95, 0.98), "grey": (0.55, 0.6, 0.7),
+    "blue": (0.36, 0.55, 1.0), "orange": (0.98, 0.45, 0.09), "teal": (0.08, 0.72, 0.65),
+}
+SEQ = ["cyan", "amber", "violet", "green", "pink", "blue", "orange", "teal"]
+
+
+def col(name, default="cyan"):
+    if isinstance(name, (tuple, list)):
+        return tuple(name)
+    return PALETTE.get(str(name or default), PALETTE[default])
+
+
+def ease(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def norm(v):
+    n = np.linalg.norm(v)
+    return v / n if n > 1e-9 else v
+
+
+# ------------------------------------------------------------------ text
+@lru_cache(maxsize=8)
+def _font(size, weight):
+    for f in FONT_FILES:
+        try:
+            ft = ImageFont.truetype(str(f), size)
+            try:
+                ft.set_variation_by_name(weight)
+            except Exception:
+                pass
+            return ft
+        except Exception:
+            continue
+    return ImageFont.load_default()
+
+
+def pil_to_surface(im):
+    """RGBA PIL image -> cairo ARGB32 surface (premultiplied, BGRA in memory)."""
+    a = np.asarray(im.convert("RGBA"), dtype=np.uint16)
+    alpha = a[..., 3:4]
+    prem = (a[..., :3] * alpha // 255).astype(np.uint8)
+    bgra = np.dstack([prem[..., 2], prem[..., 1], prem[..., 0], a[..., 3].astype(np.uint8)])
+    h, w = bgra.shape[:2]
+    stride = cairo.ImageSurface.format_stride_for_width(cairo.FORMAT_ARGB32, w)
+    buf = bytearray(stride * h)
+    arr = np.frombuffer(buf, dtype=np.uint8).reshape(h, stride)
+    arr[:, : w * 4] = bgra.reshape(h, w * 4)
+    return cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_ARGB32, w, h, stride)
+
+
+@lru_cache(maxsize=512)
+def text_surface(text, size, color=(1, 1, 1), weight="SemiBold", pill=True, max_width=0):
+    ft = _font(int(size), weight)
+    lines = [text]
+    if max_width:
+        words, lines, cur = text.split(), [], ""
+        for w in words:
+            trial = (cur + " " + w).strip()
+            if cur and ft.getlength(trial) > max_width:
+                lines.append(cur)
+                cur = w
+            else:
+                cur = trial
+        lines.append(cur)
+    lh = int(size * 1.22)
+    tw = int(max(ft.getlength(l) for l in lines))
+    padx, pady = (int(size * 0.55), int(size * 0.32)) if pill else (2, 2)
+    im = Image.new("RGBA", (tw + 2 * padx, lh * len(lines) + 2 * pady), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    if pill:
+        d.rounded_rectangle([0, 0, im.width - 1, im.height - 1], radius=int(size * 0.45), fill=(6, 10, 20, 190),
+                            outline=tuple(int(c * 255) for c in color) + (150,), width=max(1, int(size * 0.06)))
+    for i, l in enumerate(lines):
+        x = (im.width - ft.getlength(l)) / 2
+        d.text((x, pady + i * lh), l, font=ft, fill=tuple(int(c * 255) for c in color) + (255,))
+    return pil_to_surface(im)
+
+
+@lru_cache(maxsize=8)
+def logo_surface(name, height):
+    im = Image.open(BRAND_DIR / name).convert("RGBA")
+    im = im.resize((max(1, int(im.width * height / im.height)), int(height)), Image.LANCZOS)
+    return pil_to_surface(im)
+
+
+# ------------------------------------------------------------------ renderer
+class Renderer:
+    def __init__(self, W, H):
+        self.W, self.H = W, H
+        self.surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        self.ctx = cairo.Context(self.surface)
+        self.unit = min(W, H)  # scenes are laid out for a square that fits the frame's short side
+        self.cx, self.cy = W / 2, H * (0.5 if W >= H else 0.46)
+        self.bg = self._background()
+        self.items = []
+        self.overlays = []
+        self.set_camera()
+
+    def _background(self):
+        s = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.W, self.H)
+        c = cairo.Context(s)
+        g = cairo.LinearGradient(0, 0, 0, self.H)
+        g.add_color_stop_rgb(0, 0.02, 0.03, 0.06)
+        g.add_color_stop_rgb(1, 0.035, 0.05, 0.10)
+        c.set_source(g)
+        c.paint()
+        r = cairo.RadialGradient(self.cx, self.cy, 0, self.cx, self.cy, max(self.W, self.H) * 0.7)
+        r.add_color_stop_rgba(0, 0.10, 0.16, 0.32, 0.55)
+        r.add_color_stop_rgba(1, 0, 0, 0, 0)
+        c.set_source(r)
+        c.paint()
+        rng = np.random.default_rng(7)
+        for _ in range(int(self.W * self.H / 9000)):
+            x, y = rng.random() * self.W, rng.random() * self.H
+            c.set_source_rgba(0.7, 0.8, 1, rng.random() * 0.18)
+            c.arc(x, y, self.unit * 0.0012 * (0.5 + rng.random()), 0, 2 * math.pi)
+            c.fill()
+        return s
+
+    # camera: orbit around target; world Y is up
+    def set_camera(self, yaw=0.6, pitch=0.35, dist=6.0, fov=45, target=(0, 0, 0), zoom=1.0):
+        t = np.array(target, float)
+        pos = t + dist * np.array([math.cos(pitch) * math.sin(yaw), math.sin(pitch), math.cos(pitch) * math.cos(yaw)])
+        fwd = norm(t - pos)
+        right = norm(np.cross(fwd, [0, 1, 0]))
+        up = np.cross(right, fwd)
+        self.cam_pos, self.R = pos, np.stack([right, up, fwd])
+        self.f = zoom * (1.0 if self.W >= self.H else 1.22) * (self.unit * 0.5) / math.tan(math.radians(fov) / 2)
+        self.cam_dist = dist
+        self.light = norm(np.array([-0.45, 0.8, 0.55]))
+        self.view_dir = -fwd
+
+    def project(self, P):
+        P = np.atleast_2d(np.asarray(P, float))
+        v = (P - self.cam_pos) @ self.R.T
+        z = np.maximum(v[:, 2], 0.05)
+        return np.stack([self.cx + self.f * v[:, 0] / z, self.cy - self.f * v[:, 1] / z], 1), z
+
+    def fog(self, z):
+        return float(np.clip(1.25 - 0.32 * (z - self.cam_dist), 0.25, 1.0))
+
+    # ---------------- items (world-space)
+    def sphere(self, p, r, color, alpha=1.0, glow=False):
+        self.items.append(("sphere", np.asarray(p, float), r, col(color), alpha, glow))
+
+    def line(self, a, b, color, width=0.03, alpha=1.0):
+        self.items.append(("line", np.asarray(a, float), np.asarray(b, float), col(color), width, alpha))
+
+    def polyline(self, pts, color, width=0.03, alpha=1.0, closed=False):
+        pts = np.asarray(pts, float)
+        n = len(pts) if closed else len(pts) - 1
+        for i in range(n):
+            self.line(pts[i], pts[(i + 1) % len(pts)], color, width, alpha)
+
+    def poly(self, pts, color, alpha=1.0, edge=None, two_sided=True, shade=True):
+        self.items.append(("poly", np.asarray(pts, float), col(color), alpha, edge, two_sided, shade))
+
+    def arrow(self, a, b, color, width=0.04, alpha=1.0, head=0.22):
+        a, b = np.asarray(a, float), np.asarray(b, float)
+        d = b - a
+        L = np.linalg.norm(d)
+        if L < 1e-6:
+            return
+        u = d / L
+        tip_base = b - u * min(head, L * 0.5)
+        self.line(a, tip_base, color, width, alpha)
+        side = norm(np.cross(u, self.view_dir))
+        hw = min(head, L * 0.5) * 0.55
+        self.poly([b, tip_base + side * hw, tip_base - side * hw], color, alpha, shade=False)
+
+    def label(self, p, text, color="white", size=0.034, alpha=1.0, offset=(0, 0)):
+        if text:
+            self.items.append(("label", np.asarray(p, float), str(text)[:60], col(color), size, alpha, offset))
+
+    def screen_text(self, text, x, y, size=0.05, color="white", alpha=1.0, pill=False, weight="Bold", max_width=0.86):
+        """Frame-anchored text (x, y as shares of width/height); used for titles and key numbers, never captions."""
+        if text:
+            self.overlays.append(("text", str(text), x, y, size, col(color), alpha, pill, weight, max_width))
+
+    def screen_logo(self, name, x, y, height, alpha=1.0):
+        self.overlays.append(("logo", name, x, y, height, alpha))
+
+    # ---------------- draw
+    def frame(self, fade=1.0):
+        c = self.ctx
+        c.set_source_surface(self.bg, 0, 0)
+        c.paint()
+        drawn = []
+        for it in self.items:
+            kind = it[0]
+            if kind == "sphere":
+                (xy,), (z,) = self.project(it[1])
+                drawn.append((z, it, xy, None))
+            elif kind == "line":
+                xy, z = self.project(np.stack([it[1], it[2]]))
+                drawn.append((float(z.mean()), it, xy, z))
+            elif kind == "poly":
+                xy, z = self.project(it[1])
+                drawn.append((float(z.mean()), it, xy, z))
+            elif kind == "label":
+                (xy,), (z,) = self.project(it[1])
+                drawn.append((-1e9, it, xy, z))  # labels on top
+        drawn.sort(key=lambda d: -d[0])
+        for z, it, xy, zz in drawn:
+            kind = it[0]
+            if kind == "sphere":
+                _, p, r, color, alpha, glow = it
+                rr = self.f * r / z
+                if rr < 0.4:
+                    continue
+                a = alpha * self.fog(z)
+                if glow:
+                    g = cairo.RadialGradient(xy[0], xy[1], rr * 0.5, xy[0], xy[1], rr * 3)
+                    g.add_color_stop_rgba(0, *color, 0.35 * a)
+                    g.add_color_stop_rgba(1, *color, 0)
+                    c.set_source(g)
+                    c.arc(xy[0], xy[1], rr * 3, 0, 2 * math.pi)
+                    c.fill()
+                g = cairo.RadialGradient(xy[0] - rr * 0.35, xy[1] - rr * 0.4, rr * 0.05, xy[0], xy[1], rr)
+                hi = tuple(min(1, x * 0.45 + 0.6) for x in color)
+                lo = tuple(x * 0.28 for x in color)
+                g.add_color_stop_rgba(0, *hi, a)
+                g.add_color_stop_rgba(0.55, *color, a)
+                g.add_color_stop_rgba(1, *lo, a)
+                c.set_source(g)
+                c.arc(xy[0], xy[1], rr, 0, 2 * math.pi)
+                c.fill()
+            elif kind == "line":
+                _, a3, b3, color, width, alpha = it
+                w = max(0.6, self.f * width / float(zz.mean()))
+                a = alpha * self.fog(float(zz.mean()))
+                c.set_line_cap(cairo.LINE_CAP_ROUND)
+                c.set_line_width(w)
+                c.set_source_rgba(*color, a)
+                c.move_to(*xy[0])
+                c.line_to(*xy[1])
+                c.stroke()
+            elif kind == "poly":
+                _, P, color, alpha, edge, two_sided, shade = it
+                k = 1.0
+                if shade and len(P) >= 3:
+                    n = norm(np.cross(P[1] - P[0], P[2] - P[0]))
+                    d = float(np.dot(n, self.light))
+                    k = 0.32 + 0.68 * (abs(d) if two_sided else max(0.0, d))
+                a = alpha * self.fog(float(zz.mean()))
+                c.move_to(*xy[0])
+                for q in xy[1:]:
+                    c.line_to(*q)
+                c.close_path()
+                c.set_source_rgba(*(x * k for x in color), a)
+                if edge:
+                    c.fill_preserve()
+                    c.set_line_width(max(0.5, self.unit * 0.0009))
+                    c.set_source_rgba(*col(edge), a * 0.55)
+                    c.stroke()
+                else:
+                    c.fill()
+            elif kind == "label":
+                _, p, text, color, size, alpha, offset = it
+                s = text_surface(text, int(self.unit * size), color)
+                x = xy[0] - s.get_width() / 2 + offset[0] * self.unit
+                y = xy[1] - s.get_height() / 2 + offset[1] * self.unit
+                x = min(max(x, self.W * 0.03), self.W * 0.97 - s.get_width())
+                y = min(max(y, self.H * 0.03), self.H * 0.97 - s.get_height())
+                c.set_source_surface(s, x, y)
+                c.paint_with_alpha(alpha)
+        for ov in self.overlays:
+            if ov[0] == "text":
+                _, text, x, y, size, color, alpha, pill, weight, mw = ov
+                s = text_surface(text, int(self.unit * size), color, weight, pill, int(self.W * mw))
+                c.set_source_surface(s, self.W * x - s.get_width() / 2, self.H * y - s.get_height() / 2)
+                c.paint_with_alpha(alpha)
+            else:
+                _, name, x, y, height, alpha = ov
+                s = logo_surface(name, int(self.unit * height))
+                c.set_source_surface(s, self.W * x - s.get_width() / 2, self.H * y - s.get_height() / 2)
+                c.paint_with_alpha(alpha)
+        if fade < 1.0:
+            c.set_source_surface(self.bg, 0, 0)
+            c.paint_with_alpha(1.0 - max(0.0, fade))
+        self.items, self.overlays = [], []
+        self.surface.flush()
+        return self.surface.get_data()
+
+
+# ------------------------------------------------------------------ geometry helpers
+def rot_y(a):
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+
+
+def rot_x(a):
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+
+
+def orbit_cam(R, t, dur, dist=6.0, pitch=0.38, speed=0.12, yaw0=0.5, target=(0, 0, 0), push=0.12):
+    u = t / max(dur, 0.01)
+    R.set_camera(yaw=yaw0 + speed * t, pitch=pitch + 0.05 * math.sin(t * 0.3), dist=dist * (1 - push * ease(u)), target=target)
+
+
+def grow(t, start=0.0, length=1.2):
+    return ease((t - start) / length)
+
+
+# ------------------------------------------------------------------ scenes
+def s_title(R, t, dur, p):
+    """Opening card: rotating wireframe icosahedron inside a particle ring, the wordmark and the title."""
+    R.set_camera(yaw=0.4 + 0.25 * t, pitch=0.3, dist=6.5)
+    phi = (1 + 5 ** 0.5) / 2
+    V = np.array([(-1, phi, 0), (1, phi, 0), (-1, -phi, 0), (1, -phi, 0), (0, -1, phi), (0, 1, phi), (0, -1, -phi), (0, 1, -phi),
+                  (phi, 0, -1), (phi, 0, 1), (-phi, 0, -1), (-phi, 0, 1)], float) * 0.62
+    V = V @ rot_x(0.3 * t).T
+    k = grow(t, 0, 1.5)
+    for i in range(12):
+        for j in range(i + 1, 12):
+            if abs(np.linalg.norm(V[i] - V[j]) - 2 * 0.62) < 0.05:
+                R.line(V[i] * k, V[j] * k, "cyan", 0.018, 0.85)
+    for v in V:
+        R.sphere(v * k, 0.07, "red", glow=True)
+    n = 90
+    for i in range(n):
+        a = 2 * math.pi * i / n + 0.15 * t
+        rr = 2.1 + 0.08 * math.sin(5 * a + t)
+        R.sphere((rr * math.cos(a), 0.12 * math.sin(3 * a + t), rr * math.sin(a)), 0.028, SEQ[i % 4], 0.9 * k)
+    wide = R.W >= R.H
+    R.screen_logo("onlynerds/onlynerds-wordmark-white.png", 0.5, 0.11 if wide else 0.1, 0.07 if wide else 0.065, grow(t, 0.2, 0.8))
+    R.screen_text(p.get("field", "").upper(), 0.5, 0.76 if wide else 0.7, 0.03, "red", grow(t, 0.6), pill=False, weight="Bold")
+    R.screen_text(p.get("title", ""), 0.5, 0.85 if wide else 0.78, 0.052 if wide else 0.058, "white", grow(t, 0.8), weight="Bold",
+                  max_width=0.8 if wide else 0.86)
+
+
+def s_outro(R, t, dur, p):
+    R.set_camera(yaw=0.2 * t, pitch=0.25, dist=6)
+    for i in range(60):
+        a = 2 * math.pi * i / 60 + 0.3 * t
+        y = 1.4 * math.sin(2 * a + t * 0.5) * 0.3
+        R.sphere((1.6 * math.cos(a), y, 1.6 * math.sin(a)), 0.035, SEQ[i % 3], 0.8)
+    R.screen_logo("onlynerds/onlynerds-mark-512.png", 0.5, 0.42 if R.W >= R.H else 0.4, 0.24, grow(t, 0, 0.8))
+    R.screen_logo("onlynerds/onlynerds-wordmark-white.png", 0.5, 0.68 if R.W >= R.H else 0.6, 0.07, grow(t, 0.3, 0.8))
+    R.screen_text("@OnlyNerdsHQ", 0.5, 0.76 if R.W >= R.H else 0.65, 0.032, "grey", grow(t, 0.6), weight="SemiBold")
+
+
+def s_lattice(R, t, dur, p):
+    """Crystal lattice ('hex' graphene-like, 'square', 'cubic'); atoms vibrate ('circular' with direction ±1, 'linear',
+    'wave' or 'none'). Two sublattices are coloured differently."""
+    orbit_cam(R, t, dur, dist=p.get("dist", 6.5), pitch=0.75 if p.get("kind", "hex") != "cubic" else 0.45, speed=0.08)
+    kind, motion, direction = p.get("kind", "hex"), p.get("motion", "circular"), 1 if p.get("direction", 1) >= 0 else -1
+    amp = 0.11 * grow(t, 0.6, 1.5)
+    atoms, subl = [], []
+    if kind == "hex":
+        a = 0.55
+        a1, a2 = np.array([a * 1.5, 0, a * math.sqrt(3) / 2]), np.array([a * 1.5, 0, -a * math.sqrt(3) / 2])
+        d = np.array([a, 0, 0])
+        for i in range(-4, 5):
+            for j in range(-4, 5):
+                base = i * a1 + j * a2
+                for s, off in ((0, np.zeros(3)), (1, d)):
+                    q = base + off
+                    if np.hypot(q[0], q[2]) < 2.5:
+                        atoms.append(q); subl.append(s)
+    elif kind == "cubic":
+        for i in range(-2, 3):
+            for j in range(-2, 3):
+                for k in range(-2, 3):
+                    atoms.append(np.array([i, j, k], float) * 0.6); subl.append((i + j + k) % 2)
+    else:
+        for i in range(-4, 5):
+            for j in range(-4, 5):
+                atoms.append(np.array([i, 0, j], float) * 0.5); subl.append((i + j) % 2)
+    atoms = np.array(atoms)
+    w = 2 * math.pi * 0.7
+    disp = np.zeros_like(atoms)
+    for n, (q, s) in enumerate(zip(atoms, subl)):
+        sign = 1 if s == 0 else -1
+        if motion == "circular":
+            ph = w * t * direction
+            disp[n] = sign * amp * np.array([math.cos(ph), 0, math.sin(ph)])
+        elif motion == "linear":
+            disp[n] = sign * amp * np.array([math.cos(w * t), 0, 0])
+        elif motion == "wave":
+            disp[n] = np.array([0, amp * 1.6 * math.sin(w * t - 2.2 * q[0]), 0])
+    pos = atoms + disp
+    bond = 0.56 if kind == "hex" else 0.61 if kind == "cubic" else 0.51
+    for i in range(len(atoms)):
+        for j in range(i + 1, len(atoms)):
+            if np.linalg.norm(atoms[i] - atoms[j]) < bond:
+                R.line(pos[i], pos[j], "grey", 0.03, 0.8)
+    ca, cb = col(p.get("color_a", "cyan")), col(p.get("color_b", "amber"))
+    for q, s in zip(pos, subl):
+        R.sphere(q, 0.11 if kind != "cubic" else 0.09, ca if s == 0 else cb)
+    if motion == "circular" and p.get("show_paths", True):
+        for q, s in list(zip(atoms, subl))[: len(atoms)]:
+            if np.hypot(q[0], q[2]) < 0.9:
+                ring = [q + np.array([amp * math.cos(x), 0.0, amp * math.sin(x)]) for x in np.linspace(0, 2 * math.pi, 18)]
+                R.polyline(ring, "white", 0.008, 0.45, closed=True)
+    if p.get("label"):
+        R.label((0, 0.9, 0), p["label"], p.get("label_color", "white"))
+    if p.get("label_a"):
+        R.label(atoms[0] + np.array([0, 0.35, 0]), p["label_a"], ca, 0.028)
+
+
+def s_cone(R, t, dur, p):
+    """Energy-band cones (Dirac cones). A gap opens to `gap` (0..1) over the scene; labels for upper/lower bands."""
+    orbit_cam(R, t, dur, dist=7.8, pitch=0.28, speed=0.1)
+    gap = float(p.get("gap", 0.4)) * grow(t, dur * 0.35, dur * 0.4)
+    N, rmax = 26, 1.6
+    rs = np.linspace(0, rmax, 9)
+    th = np.linspace(0, 2 * math.pi, N + 1)
+    for sgn, color in ((1, p.get("color_up", "cyan")), (-1, p.get("color_down", "amber"))):
+        for i in range(len(rs) - 1):
+            for j in range(N):
+                quad = []
+                for r_, a_ in ((rs[i], th[j]), (rs[i + 1], th[j]), (rs[i + 1], th[j + 1]), (rs[i], th[j + 1])):
+                    z = sgn * (math.sqrt(r_ * r_ + gap * gap) * 0.85)
+                    quad.append((r_ * math.cos(a_), z, r_ * math.sin(a_)))
+                R.poly(quad, color, 0.78, edge="white")
+    R.line((0, -1.8, 0), (0, 1.9, 0), "white", 0.012, 0.6)
+    R.label((0, 1.95, 0), p.get("axis", "Energy"), "white", 0.028)
+    if gap > 0.03 and p.get("gap_label"):
+        R.arrow((1.9, -gap * 0.85, 0), (1.9, gap * 0.85, 0), "red", 0.025, 1.0, 0.12)
+        R.label((1.9, 0.0, 0), p["gap_label"], "red", 0.03, offset=(0.14, 0))
+
+
+SURF = {
+    "gaussian": lambda x, y, k: 1.2 * np.exp(-(x * x + y * y) * 1.1) * k,
+    "peaks": lambda x, y, k: k * (0.9 * np.exp(-((x - 0.7) ** 2 + (y - 0.4) ** 2) * 2) - 0.7 * np.exp(-((x + 0.8) ** 2 + (y + 0.5) ** 2) * 2) + 0.4 * np.exp(-((x + 0.2) ** 2 + (y - 1.1) ** 2) * 3)),
+    "saddle": lambda x, y, k: 0.35 * (x * x - y * y) * k,
+    "ripple": lambda x, y, k: 0.25 * np.sin(4 * np.hypot(x, y) - k * 6) / (1 + np.hypot(x, y)),
+    "wave": lambda x, y, k: 0.3 * np.sin(2.5 * x - k * 5) * np.cos(1.2 * y),
+    "well": lambda x, y, k: -1.1 * k / np.sqrt(x * x + y * y + 0.25) + 0.6 * k,
+    "bowl": lambda x, y, k: 0.3 * (x * x + y * y) * k - 0.6 * k,
+    "landscape": lambda x, y, k: k * (0.35 * np.sin(1.7 * x) * np.cos(1.3 * y) + 0.2 * np.sin(3.1 * x + 1.7 * y) + 0.15 * np.cos(2.3 * y - x)),
+}
+
+
+def s_surface(R, t, dur, p):
+    """A 3D surface z = f(x, y): 'gaussian', 'peaks', 'saddle', 'ripple', 'wave', 'well', 'bowl', 'landscape'.
+    Optional ball rolling to the lowest point ('ball': true), axis labels."""
+    orbit_cam(R, t, dur, dist=6.0, pitch=0.5, speed=0.1)
+    shape = p.get("shape", "peaks") if p.get("shape") in SURF else "peaks"
+    animated = shape in ("ripple", "wave")
+    k = (t * 0.25) if animated else grow(t, 0.2, 2.0)
+    n = 26
+    xs = np.linspace(-1.8, 1.8, n)
+    X, Y = np.meshgrid(xs, xs)
+    Z = SURF[shape](X, Y, k)
+    lo, hi = float(Z.min()), float(Z.max()) + 1e-6
+    for i in range(n - 1):
+        for j in range(n - 1):
+            zc = (Z[i, j] - lo) / (hi - lo) if hi - lo > 1e-3 else 0.5
+            hue = 0.62 - 0.55 * zc
+            c3 = colorsys.hsv_to_rgb(hue, 0.75, 0.95)
+            quad = [(X[i, j], Z[i, j], Y[i, j]), (X[i, j + 1], Z[i, j + 1], Y[i, j + 1]), (X[i + 1, j + 1], Z[i + 1, j + 1], Y[i + 1, j + 1]), (X[i + 1, j], Z[i + 1, j], Y[i + 1, j])]
+            R.poly(quad, c3, 0.92, edge=(0.05, 0.08, 0.15))
+    if p.get("ball"):
+        i, j = np.unravel_index(np.argmin(Z), Z.shape)
+        start = np.array([1.5, 1.5])
+        target = np.array([X[i, j], Y[i, j]])
+        q = start + (target - start) * grow(t, dur * 0.3, dur * 0.5)
+        zq = float(SURF[shape](np.array(q[0]), np.array(q[1]), k))
+        R.sphere((q[0], zq + 0.1, q[1]), 0.1, "red", glow=True)
+    for lab, pos in ((p.get("x_label"), (2.1, lo, 0)), (p.get("y_label"), (0, lo, 2.1)), (p.get("z_label"), (-1.9, hi + 0.2, -1.9))):
+        if lab:
+            R.label(pos, lab, "white", 0.026)
+
+
+def s_curve(R, t, dur, p):
+    """A growing curve on 3D axes: 'exp', 'logistic', 'decay', 'sine', 'linear', 'step'. Markers: [{"x":0..1,"label":".."}]."""
+    R.set_camera(yaw=0.35 + 0.05 * math.sin(t * 0.4), pitch=0.22, dist=6.2, target=(0, 0.3, 0))
+    kind = p.get("kind", "logistic")
+    xs = np.linspace(0, 1, 120)
+    f = {"exp": lambda x: (np.exp(3.2 * x) - 1) / (math.exp(3.2) - 1), "logistic": lambda x: 1 / (1 + np.exp(-10 * (x - 0.45))),
+         "decay": lambda x: np.exp(-4 * x), "sine": lambda x: 0.5 + 0.45 * np.sin(4 * math.pi * x), "linear": lambda x: x,
+         "step": lambda x: (x > 0.5).astype(float) * 0.85 + 0.05}.get(kind, lambda x: x)
+    ys = f(xs)
+    Wd, Ht = 3.6, 2.2
+    ox, oy = -Wd / 2, -0.9
+    R.arrow((ox, oy, 0), (ox + Wd + 0.3, oy, 0), "grey", 0.018, 0.9, 0.12)
+    R.arrow((ox, oy, 0), (ox, oy + Ht + 0.3, 0), "grey", 0.018, 0.9, 0.12)
+    for gx in np.linspace(0, 1, 6)[1:]:
+        R.line((ox + gx * Wd, oy, 0), (ox + gx * Wd, oy + Ht, 0), "grey", 0.005, 0.25)
+    m = int(len(xs) * grow(t, 0.4, dur * 0.6))
+    color = p.get("color", "cyan")
+    pts = [(ox + x * Wd, oy + y * Ht, 0) for x, y in zip(xs[:m], ys[:m])]
+    for i in range(len(pts) - 1):
+        a, b = np.array(pts[i]), np.array(pts[i + 1])
+        R.poly([a, b, b + (0, 0, -0.35), a + (0, 0, -0.35)], color, 0.35, shade=False)
+        R.line(a, b, color, 0.035)
+    if pts:
+        R.sphere(pts[-1], 0.08, "red", glow=True)
+    if p.get("x_label"):
+        R.label((ox + Wd, oy - 0.3, 0), p["x_label"], "white", 0.026)
+    if p.get("y_label"):
+        R.label((ox, oy + Ht + 0.45, 0), p["y_label"], "white", 0.026)
+    for mk in p.get("markers", [])[:3]:
+        x = float(mk.get("x", 0.5))
+        if xs[max(m - 1, 0)] >= x:
+            y = float(f(np.array([x]))[0])
+            P = np.array((ox + x * Wd, oy + y * Ht, 0))
+            R.line((P[0], oy, 0), P, "amber", 0.012, 0.8)
+            R.sphere(P, 0.07, "amber")
+            R.label(P + (0, 0.35, 0), mk.get("label", ""), "amber", 0.027)
+
+
+def s_bars(R, t, dur, p):
+    """3D bar chart of up to 6 values: {"values":[...], "labels":[...], "unit":".."}."""
+    vals = [float(v) for v in p.get("values", [1, 2, 3])][:6] or [1]
+    labels = list(p.get("labels", []))[:6]
+    n = len(vals)
+    vmax = max(abs(v) for v in vals) or 1
+    R.set_camera(yaw=0.55 + 0.06 * t, pitch=0.38, dist=6.4, target=(0, 0.6, 0))
+    gap = 3.4 / n
+    for i, v in enumerate(vals):
+        h = 2.2 * abs(v) / vmax * grow(t, 0.3 + 0.25 * i, 1.2)
+        x = -1.7 + gap * (i + 0.5)
+        s = gap * 0.32
+        c = SEQ[i % len(SEQ)]
+        y0, y1 = 0.0, max(h, 0.01)
+        corners = [(x - s, -s), (x + s, -s), (x + s, s), (x - s, s)]
+        for k in range(4):
+            (ax, az), (bx, bz) = corners[k], corners[(k + 1) % 4]
+            R.poly([(ax, y0, az), (bx, y0, bz), (bx, y1, bz), (ax, y1, az)], c, 0.95)
+        R.poly([(cx_, y1, cz) for cx_, cz in corners], c, 0.95)
+        if h > 0.05:
+            unit = p.get("unit", "")
+            txt = f"{vals[i]:g}{(' ' + unit) if unit else ''}"
+            R.label((x, y1 + 0.3, 0), txt, c, 0.03)
+        if i < len(labels):
+            R.label((x, -0.35, s * 2), labels[i], "white", 0.024)
+    R.poly([(-1.9, 0, -0.6), (1.9, 0, -0.6), (1.9, 0, 0.6), (-1.9, 0, 0.6)], (0.15, 0.2, 0.3), 0.6, shade=False)
+
+
+def s_stat(R, t, dur, p):
+    """One key number, big, with orbiting rings: {"value":"23 meV", "label":"gap opened"}."""
+    R.set_camera(yaw=0.3 * t, pitch=0.35, dist=6)
+    for k, (r, c) in enumerate(((1.7, "cyan"), (2.0, "red"), (2.3, "violet"))):
+        tilt = rot_x(0.5 + 0.4 * k) @ rot_y(0.3 * t * (1 if k % 2 else -1))
+        m = int(64 * grow(t, 0.1 * k, 1.0))
+        ring = [tilt @ np.array([r * math.cos(a), 0, r * math.sin(a)]) for a in np.linspace(0, 2 * math.pi, 64)[:m]]
+        if len(ring) > 1:
+            R.polyline(ring, c, 0.02, 0.8)
+            R.sphere(ring[-1], 0.06, c, glow=True)
+    wide = R.W >= R.H
+    R.screen_text(p.get("value", ""), 0.5, 0.47 if wide else 0.44, 0.13, "white", grow(t, 0.3, 0.6), weight="Bold")
+    R.screen_text(p.get("label", ""), 0.5, 0.62 if wide else 0.55, 0.04, "amber", grow(t, 0.6, 0.6), weight="SemiBold", max_width=0.7)
+
+
+def s_versus(R, t, dur, p):
+    """Two things side by side, e.g. clockwise vs anticlockwise: {"left":"..","right":"..","mode":"spin"|"size"|"grow",
+    "left_value":1, "right_value":2}."""
+    R.set_camera(yaw=0.0, pitch=0.3, dist=4.8)
+    mode = p.get("mode", "spin")
+    for side, (x, c, lab) in enumerate(((-1.35, p.get("left_color", "cyan"), p.get("left")), (1.35, p.get("right_color", "amber"), p.get("right")))):
+        sgn = 1 if side == 0 else -1
+        if mode == "spin":
+            a = 2.4 * t * sgn
+            for k in range(8):
+                b = a + 2 * math.pi * k / 8
+                R.sphere((x + 0.7 * math.cos(b), 0.0, 0.7 * math.sin(b)), 0.08, c, 1.0 - 0.08 * k)
+            ring = [(x + 0.7 * math.cos(b), 0, 0.7 * math.sin(b)) for b in np.linspace(0, 2 * math.pi, 40)]
+            R.polyline(ring, c, 0.01, 0.4, closed=True)
+            tip = a + 0.6 * sgn
+            R.arrow((x + 0.95 * math.cos(a), 0, 0.95 * math.sin(a)), (x + 0.95 * math.cos(tip), 0, 0.95 * math.sin(tip)), c, 0.02, 0.9, 0.15)
+            R.sphere((x, 0, 0), 0.14, "white")
+        else:
+            v = float(p.get("left_value" if side == 0 else "right_value", 1))
+            mx = max(float(p.get("left_value", 1)), float(p.get("right_value", 1)), 1e-6)
+            r = 0.25 + 0.6 * (v / mx) * grow(t, 0.3, 1.2)
+            R.sphere((x, 0, 0), r, c, glow=True)
+        R.label((x, -1.15, 0), lab, c, 0.032)
+    R.label((0, 0, 0), p.get("middle", "vs"), "white", 0.03)
+
+
+def s_molecule(R, t, dur, p):
+    """Ball-and-stick molecule: preset 'water','co2','methane','benzene','caffeine','glucose','random'."""
+    orbit_cam(R, t, dur, dist=5.6, pitch=0.3, speed=0.35)
+    preset = p.get("preset", "random")
+    elem = {"C": ("grey", 0.17), "H": ("white", 0.1), "O": ("red", 0.16), "N": ("blue", 0.16), "S": ("amber", 0.19), "P": ("orange", 0.19)}
+    if preset == "water":
+        A = [("O", (0, 0, 0)), ("H", (0.75, 0.55, 0)), ("H", (-0.75, 0.55, 0))]
+    elif preset == "co2":
+        A = [("C", (0, 0, 0)), ("O", (1.1, 0, 0)), ("O", (-1.1, 0, 0))]
+    elif preset == "methane":
+        A = [("C", (0, 0, 0))] + [("H", tuple(np.array(v) * 0.6)) for v in ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))]
+    elif preset == "benzene":
+        A = []
+        for k in range(6):
+            a = math.pi / 3 * k
+            A.append(("C", (0.9 * math.cos(a), 0, 0.9 * math.sin(a))))
+            A.append(("H", (1.55 * math.cos(a), 0, 1.55 * math.sin(a))))
+    else:
+        rng = np.random.default_rng(abs(hash(preset)) % 2 ** 32 if preset != "random" else int(p.get("seed", 3)))
+        A, pts = [], [np.zeros(3)]
+        A.append(("C", (0, 0, 0)))
+        for k in range(14):
+            base = pts[rng.integers(len(pts))]
+            d = norm(rng.normal(size=3)) * 0.85
+            q = base + d
+            if all(np.linalg.norm(q - o) > 0.7 for o in pts):
+                pts.append(q)
+                A.append((rng.choice(["C", "C", "N", "O", "C", "S"]), tuple(q)))
+        A = [(e, tuple(np.array(q) - np.mean(pts, 0))) for e, q in A]
+    k = grow(t, 0, 1.2)
+    P = [np.array(q) * k for _, q in A]
+    for i in range(len(A)):
+        for j in range(i + 1, len(A)):
+            d = np.linalg.norm(np.array(A[i][1]) - np.array(A[j][1]))
+            if d < 1.15:
+                mid = (P[i] + P[j]) / 2
+                R.line(P[i], mid, elem[A[i][0]][0], 0.06)
+                R.line(mid, P[j], elem[A[j][0]][0], 0.06)
+    for (e, _), q in zip(A, P):
+        R.sphere(q, elem[e][1] * 1.4, elem[e][0])
+    if p.get("label"):
+        R.label((0, 1.7, 0), p["label"], "white", 0.032)
+
+
+def s_orbits(R, t, dur, p):
+    """Central body with orbiting bodies (planets, electrons, satellites): {"count":3, "center_label":"..", "labels":[..]}."""
+    orbit_cam(R, t, dur, dist=6.8, pitch=0.42, speed=0.06)
+    n = max(1, min(6, int(p.get("count", 3))))
+    R.sphere((0, 0, 0), 0.38, p.get("center_color", "amber"), glow=True)
+    labels = p.get("labels", [])
+    for i in range(n):
+        r = 0.9 + 0.45 * i
+        tilt = rot_x(0.12 * i)
+        ring = [tilt @ np.array([r * math.cos(a), 0, r * math.sin(a)]) for a in np.linspace(0, 2 * math.pi, 64)]
+        R.polyline(ring, "grey", 0.008, 0.5, closed=True)
+        a = t * (1.4 / (1 + i)) + i * 1.7
+        q = tilt @ np.array([r * math.cos(a), 0, r * math.sin(a)])
+        R.sphere(q, 0.1 + 0.03 * (i % 3), SEQ[i % len(SEQ)])
+        if i < len(labels):
+            R.label(q + (0, 0.3, 0), labels[i], SEQ[i % len(SEQ)], 0.024)
+    if p.get("center_label"):
+        R.label((0, 0.75, 0), p["center_label"], "amber", 0.028)
+
+
+def s_helix(R, t, dur, p):
+    """DNA double helix with base pairs; optional highlighted region ("highlight": true, "label": "..")."""
+    R.set_camera(yaw=0.4 * t, pitch=0.15, dist=6.2)
+    n = 26
+    m = int(n * grow(t, 0, 1.6))
+    pairs = ["cyan", "amber", "green", "pink"]
+    for i in range(m):
+        y = -2.1 + 4.2 * i / (n - 1)
+        a = i * 0.55
+        p1 = np.array([0.8 * math.cos(a), y, 0.8 * math.sin(a)])
+        p2 = np.array([0.8 * math.cos(a + math.pi), y, 0.8 * math.sin(a + math.pi)])
+        hl = p.get("highlight") and 10 <= i <= 14
+        R.line(p1, (p1 + p2) / 2, pairs[i % 4] if not hl else "red", 0.05)
+        R.line((p1 + p2) / 2, p2, pairs[(i + 2) % 4] if not hl else "red", 0.05)
+        R.sphere(p1, 0.1, "violet")
+        R.sphere(p2, 0.1, "blue")
+        if i:
+            a0 = (i - 1) * 0.55
+            y0 = -2.1 + 4.2 * (i - 1) / (n - 1)
+            R.line((0.8 * math.cos(a0), y0, 0.8 * math.sin(a0)), p1, "violet", 0.04)
+            R.line((0.8 * math.cos(a0 + math.pi), y0, 0.8 * math.sin(a0 + math.pi)), p2, "blue", 0.04)
+    if p.get("label"):
+        R.label((1.4, 0.3, 0), p["label"], "red" if p.get("highlight") else "white", 0.03)
+
+
+def s_network(R, t, dur, p):
+    """3D network of nodes and links with signals travelling along links (neurons, internet, social or ML models).
+    {"layers": [3,5,5,2]} draws a layered neural network instead of a random cloud; "labels": per layer."""
+    orbit_cam(R, t, dur, dist=6.4, pitch=0.25, speed=0.12)
+    rng = np.random.default_rng(int(p.get("seed", 5)))
+    layers = p.get("layers")
+    nodes, edges = [], []
+    if layers:
+        layers = [max(1, min(8, int(x))) for x in layers][:6]
+        L = len(layers)
+        idx = []
+        for li, cnt in enumerate(layers):
+            row = []
+            for k in range(cnt):
+                row.append(len(nodes))
+                nodes.append(np.array([-1.9 + 3.8 * li / max(L - 1, 1), (k - (cnt - 1) / 2) * 0.55, 0.0]))
+            idx.append(row)
+        for a, b in zip(idx, idx[1:]):
+            edges += [(i, j) for i in a for j in b]
+    else:
+        for _ in range(int(p.get("count", 28))):
+            nodes.append(norm(rng.normal(size=3)) * (1.0 + 0.9 * rng.random()))
+        for i in range(len(nodes)):
+            d = sorted(range(len(nodes)), key=lambda j: np.linalg.norm(nodes[i] - nodes[j]))
+            edges += [(i, j) for j in d[1:3] if i < j]
+    k = grow(t, 0, 1.2)
+    for i, j in edges:
+        R.line(nodes[i] * k, nodes[j] * k, "grey", 0.01, 0.45)
+    for e, (i, j) in enumerate(edges):
+        ph = (t * 0.7 + e * 0.37) % 1.0
+        if (e * 7) % 3 == 0:
+            q = nodes[i] + (nodes[j] - nodes[i]) * ph
+            R.sphere(q * k, 0.04, "amber", glow=True)
+    for n_, q in enumerate(nodes):
+        R.sphere(q * k, 0.1, SEQ[(n_ * 3) % 4])
+    if layers and p.get("labels"):
+        for li, lab in enumerate(p["labels"][: len(layers)]):
+            R.label((-1.9 + 3.8 * li / max(len(layers) - 1, 1), -1.9, 0), lab, "white", 0.024)
+    if p.get("label"):
+        R.label((0, 2.1, 0), p["label"], "white", 0.03)
+
+
+def s_particles(R, t, dur, p):
+    """Many particles: 'gas' (random motion in a box), 'flow' (stream past an obstacle), 'swarm' (gathering),
+    'split' (one population splitting into two groups)."""
+    orbit_cam(R, t, dur, dist=6.5, pitch=0.35, speed=0.08)
+    mode = p.get("mode", "gas")
+    rng = np.random.default_rng(11)
+    N = 140
+    base = rng.uniform(-1.6, 1.6, (N, 3))
+    vel = rng.normal(size=(N, 3))
+    for k in range(N):
+        if mode == "gas":
+            q = base[k] + 0.6 * np.sin(vel[k] * t * 0.8 + k)
+        elif mode == "flow":
+            x = (base[k, 0] + 0.7 * t) % 3.4 - 1.7
+            r = math.hypot(x, base[k, 1])
+            push = 0.35 / max(r, 0.3)
+            q = np.array([x, base[k, 1] * (1 + push * 0.8), base[k, 2] * 0.6])
+        elif mode == "split":
+            u = grow(t, dur * 0.25, dur * 0.5)
+            side = 1 if k % 2 else -1
+            q = base[k] * (0.6 - 0.25 * u) + np.array([side * 1.2 * u, 0, 0])
+        else:
+            u = grow(t, 0.3, dur * 0.6)
+            q = base[k] * (1 - 0.75 * u) + 0.1 * np.sin(vel[k] * t)
+        c = SEQ[k % 2] if mode == "split" else SEQ[k % 4]
+        R.sphere(q, 0.045, c)
+    if mode in ("gas", "swarm"):
+        b = 1.9
+        cube = [(-b, -b, -b), (b, -b, -b), (b, b, -b), (-b, b, -b), (-b, -b, b), (b, -b, b), (b, b, b), (-b, b, b)]
+        for i, j in ((0, 1), (1, 2), (2, 3), (3, 0), (4, 5), (5, 6), (6, 7), (7, 4), (0, 4), (1, 5), (2, 6), (3, 7)):
+            R.line(cube[i], cube[j], "grey", 0.008, 0.35)
+    if mode == "flow":
+        R.sphere((0, 0, 0), 0.35, "red")
+    for key, pos in (("label_a", (-1.3, 1.6, 0)), ("label_b", (1.3, 1.6, 0)), ("label", (0, 2.1, 0))):
+        if p.get(key):
+            R.label(pos, p[key], "white", 0.028)
+
+
+def s_globe(R, t, dur, p):
+    """Earth-like globe with latitude/longitude grid, glowing points ("points": count) and an optional atmosphere band."""
+    R.set_camera(yaw=0.25 * t, pitch=0.3, dist=5.4)
+    r = 1.5
+    for lat in np.linspace(-60, 60, 5):
+        a = math.radians(lat)
+        ring = [(r * math.cos(a) * math.cos(b), r * math.sin(a), r * math.cos(a) * math.sin(b)) for b in np.linspace(0, 2 * math.pi, 48)]
+        R.polyline(ring, "blue", 0.01, 0.55, closed=True)
+    for lon in range(0, 180, 30):
+        b = math.radians(lon)
+        ring = [(r * math.cos(a) * math.cos(b), r * math.sin(a), r * math.cos(a) * math.sin(b)) for a in np.linspace(0, 2 * math.pi, 48)]
+        R.polyline(ring, "blue", 0.01, 0.55, closed=True)
+    R.sphere((0, 0, 0), r * 0.985, (0.05, 0.16, 0.32), 0.92)
+    rng = np.random.default_rng(int(p.get("seed", 2)))
+    for k in range(int(p.get("points", 14))):
+        v = norm(rng.normal(size=3)) * r * 1.01
+        R.sphere(v, 0.05 + 0.03 * math.sin(t * 2 + k) ** 2, p.get("point_color", "amber"), glow=True)
+    if p.get("atmosphere"):
+        ring = [(1.85 * math.cos(b), 0.25 * math.sin(3 * b + t), 1.85 * math.sin(b)) for b in np.linspace(0, 2 * math.pi, 72)]
+        R.polyline(ring, "cyan", 0.02, 0.6, closed=True)
+    if p.get("label"):
+        R.label((0, 2.0, 0), p["label"], "white", 0.03)
+
+
+def s_shells(R, t, dur, p):
+    """Layered sphere cut-away (atom, cell, planet, star): {"layers":["core","mantle","crust"]}."""
+    orbit_cam(R, t, dur, dist=6.0, pitch=0.4, speed=0.1)
+    layers = list(p.get("layers", ["core", "middle", "outer"]))[:5] or ["core"]
+    n = len(layers)
+    open_ = grow(t, 0.4, 1.6)
+    for i in range(n - 1, -1, -1):
+        r = 0.45 + 1.25 * (i + 1) / n
+        c = SEQ[i % len(SEQ)]
+        # draw a shell as latitude bands, leaving a wedge open toward the camera
+        for la in np.linspace(-80, 80, 9):
+            a1, a2 = math.radians(la), math.radians(la + 20)
+            for lo in np.linspace(0, 340, 18):
+                b1, b2 = math.radians(lo), math.radians(lo + 20)
+                if open_ > 0 and (lo < 90 * open_) and i < n:
+                    continue
+                q = [(r * math.cos(a) * math.cos(b), r * math.sin(a), r * math.cos(a) * math.sin(b)) for a, b in ((a1, b1), (a1, b2), (a2, b2), (a2, b1))]
+                R.poly(q, c, 0.9 if i == 0 else 0.55)
+        R.label((r * 0.7 * math.cos(math.radians(45)), 0.15 - 0.3 * i, r * 0.7 * math.sin(math.radians(45))), layers[i], c, 0.026)
+
+
+def s_robot(R, t, dur, p):
+    """Articulated robot arm reaching for targets; "targets": count, "label": text."""
+    orbit_cam(R, t, dur, dist=6.4, pitch=0.35, speed=0.1, target=(0, 0.7, 0))
+    n = int(p.get("targets", 3))
+    targets = [np.array([1.3 * math.cos(2 * math.pi * k / n), 0.2, 1.3 * math.sin(2 * math.pi * k / n)]) for k in range(n)]
+    seg = (1.1, 0.95, 0.5)
+    phase = (t / 2.2) % n
+    k = int(phase)
+    u = ease(phase - k)
+    tgt = targets[k] * u + targets[(k - 1) % n] * (1 - u)
+    yaw = math.atan2(tgt[2], tgt[0])
+    d = math.hypot(tgt[0], tgt[2])
+    h = tgt[1] - 0.4
+    L1, L2 = seg[0], seg[1] + seg[2]
+    D = min(math.hypot(d, h), L1 + L2 - 1e-3)
+    a2 = math.acos(max(-1, min(1, (D * D - L1 * L1 - L2 * L2) / (2 * L1 * L2))))
+    a1 = math.atan2(h, d) + math.atan2(L2 * math.sin(a2), L1 + L2 * math.cos(a2))
+    dirv = np.array([math.cos(yaw), 0, math.sin(yaw)])
+    j0 = np.array([0, 0.4, 0])
+    j1 = j0 + L1 * (dirv * math.cos(a1) + np.array([0, math.sin(a1), 0]))
+    j2 = j1 + L2 * (dirv * math.cos(a1 - a2) + np.array([0, math.sin(a1 - a2), 0]))
+    R.poly([(-0.5, 0, -0.5), (0.5, 0, -0.5), (0.5, 0, 0.5), (-0.5, 0, 0.5)], "grey", 0.9)
+    R.line((0, 0, 0), j0, "grey", 0.18)
+    R.line(j0, j1, "amber", 0.14)
+    R.line(j1, j2, "amber", 0.11)
+    for j in (j0, j1, j2):
+        R.sphere(j, 0.12, "white")
+    for q in targets:
+        R.sphere(q, 0.12, "green" if np.linalg.norm(q - j2) < 0.15 else "cyan", glow=True)
+    R.poly([(-2.2, 0, -2.2), (2.2, 0, -2.2), (2.2, 0, 2.2), (-2.2, 0, 2.2)], (0.1, 0.14, 0.22), 0.5, shade=False)
+    if p.get("label"):
+        R.label((0, 2.4, 0), p["label"], "white", 0.03)
+
+
+def s_chip(R, t, dur, p):
+    """Microchip / computer: grid of blocks with signal pulses along traces; "label", "blocks": labels for 4 blocks."""
+    orbit_cam(R, t, dur, dist=7.0, pitch=0.85, speed=0.07)
+    R.poly([(-2, 0, -2), (2, 0, -2), (2, 0, 2), (-2, 0, 2)], (0.05, 0.25, 0.18), 0.95, shade=False)
+    blocks = list(p.get("blocks", []))
+    pos = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+    for i, (x, z) in enumerate(pos):
+        s, hgt = 0.55, 0.25 + 0.1 * (i % 2)
+        c = SEQ[i]
+        cs = [(x - s, z - s), (x + s, z - s), (x + s, z + s), (x - s, z + s)]
+        for k in range(4):
+            (ax, az), (bx, bz) = cs[k], cs[(k + 1) % 4]
+            R.poly([(ax, 0, az), (bx, 0, bz), (bx, hgt, bz), (ax, hgt, az)], (0.12, 0.13, 0.16), 1)
+        R.poly([(a, hgt, b) for a, b in cs], c, 0.9)
+        if i < len(blocks):
+            R.label((x, hgt + 0.35, z), blocks[i], c, 0.024)
+    traces = [((-1, -1), (1, -1)), ((1, -1), (1, 1)), ((1, 1), (-1, 1)), ((-1, 1), (-1, -1)), ((-1, -1), (1, 1))]
+    for e, ((ax, az), (bx, bz)) in enumerate(traces):
+        R.line((ax, 0.02, az), (bx, 0.02, bz), "amber", 0.025, 0.7)
+        ph = (t * 0.6 + e * 0.23) % 1
+        R.sphere((ax + (bx - ax) * ph, 0.08, az + (bz - az) * ph), 0.06, "white", glow=True)
+    if p.get("label"):
+        R.label((0, 1.3, 0), p["label"], "white", 0.03)
+
+
+def _tesseract(t):
+    V = np.array([[x, y, z, w] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1) for w in (-1, 1)], float)
+    E = [(i, j) for i in range(16) for j in range(i + 1, 16) if np.sum(np.abs(V[i] - V[j])) == 2]
+    a, b = 0.5 * t, 0.3 * t
+    Rxw = np.eye(4); Rxw[0, 0] = Rxw[3, 3] = math.cos(a); Rxw[0, 3] = -math.sin(a); Rxw[3, 0] = math.sin(a)
+    Ryz = np.eye(4); Ryz[1, 1] = Ryz[2, 2] = math.cos(b); Ryz[1, 2] = -math.sin(b); Ryz[2, 1] = math.sin(b)
+    V = V @ (Rxw @ Ryz).T
+    k = 2.6 / (2.6 - V[:, 3])
+    return V[:, :3] * k[:, None] * 0.75, E, V[:, 3]
+
+
+def s_dimensions(R, t, dur, p):
+    """Point -> line -> square -> cube -> tesseract (4D, rotating in its fourth dimension). "stop": 1..4 sets the
+    highest dimension reached; "labels" true shows 0D..4D tags."""
+    R.set_camera(yaw=0.5 + 0.15 * t, pitch=0.3, dist=7)
+    stop = int(p.get("stop", 4))
+    step = min(stop, int(t / max(dur / (stop + 1), 0.5)))
+    u = ease((t % max(dur / (stop + 1), 0.5)) / 0.9)
+    if step >= 4 or stop == 4 and step == 4:
+        V, E, w = _tesseract(t)
+        for i, j in E:
+            c = "violet" if abs(w[i] - w[j]) > 0.5 else "cyan"
+            R.line(V[i], V[j], c, 0.025)
+        for q in V:
+            R.sphere(q, 0.07, "red")
+        lab = "4D"
+    else:
+        s = 0.9
+        signs = [(x, y, z) for x in ((-1, 1) if step >= 1 else (0,)) for y in ((-1, 1) if step >= 2 else (0,)) for z in ((-1, 1) if step >= 3 else (0,))]
+        grow_axis = [1.0, 1.0, 1.0]
+        if step:
+            grow_axis[step - 1] = u  # the newest dimension stretches out of the previous shape
+        pts = [np.array([sx * s * grow_axis[0], sy * s * grow_axis[1], sz * s * grow_axis[2]]) for sx, sy, sz in signs]
+        for i in range(len(signs)):
+            for j in range(i + 1, len(signs)):
+                if sum(a != b for a, b in zip(signs[i], signs[j])) == 1:
+                    R.line(pts[i], pts[j], "cyan", 0.03)
+        for q in pts:
+            R.sphere(q, 0.1, "red", glow=True)
+        lab = f"{step}D"
+    if p.get("labels", True):
+        R.screen_text(lab, 0.5, 0.83 if R.W >= R.H else 0.72, 0.07, "amber", 1.0, weight="Bold")
+
+
+def s_wave(R, t, dur, p):
+    """Waves: 'interference' (two sources), 'standing', 'packet' — drawn as a 3D height field of dots."""
+    orbit_cam(R, t, dur, dist=7.4, pitch=0.6, speed=0.07)
+    mode = p.get("mode", "interference")
+    n = 34
+    xs = np.linspace(-2, 2, n)
+    X, Y = np.meshgrid(xs, xs)
+    if mode == "standing":
+        Z = 0.4 * np.sin(2.4 * X) * np.cos(2.0 * t)
+    elif mode == "packet":
+        Z = 0.5 * np.exp(-((X - (t * 0.5 % 4 - 2)) ** 2) * 2) * np.cos(7 * X - 5 * t)
+    else:
+        d1, d2 = np.hypot(X + 0.8, Y), np.hypot(X - 0.8, Y)
+        Z = 0.18 * (np.sin(6 * d1 - 4 * t) + np.sin(6 * d2 - 4 * t))
+    for i in range(0, n):
+        for j in range(0, n):
+            z = Z[i, j]
+            hue = 0.58 - 0.4 * (z + 0.4) / 0.8
+            R.sphere((X[i, j], z, Y[i, j]), 0.035, colorsys.hsv_to_rgb(min(max(hue, 0), 1), 0.8, 1.0))
+    if mode == "interference":
+        for sx in (-0.8, 0.8):
+            R.sphere((sx, 0.5, 0), 0.1, "red", glow=True)
+    if p.get("label"):
+        R.label((0, 1.4, 0), p["label"], "white", 0.03)
+
+
+def s_cells(R, t, dur, p):
+    """Biological cells: membranes with nuclei, dividing or being targeted by small particles ("mode":"divide"|"target")."""
+    orbit_cam(R, t, dur, dist=6.0, pitch=0.3, speed=0.09)
+    mode = p.get("mode", "divide")
+    u = grow(t, dur * 0.25, dur * 0.5)
+    centers = [(-0.7 * u, 0, 0), (0.7 * u, 0, 0)] if mode == "divide" else [(0, 0, 0)]
+    for c in centers:
+        c = np.array(c)
+        for k in range(160):
+            th = math.acos(1 - 2 * (k + 0.5) / 160)
+            ph = math.pi * (1 + 5 ** 0.5) * k
+            r = 1.05 + 0.04 * math.sin(3 * ph + 2 * t)
+            R.sphere(c + r * np.array([math.sin(th) * math.cos(ph), math.cos(th), math.sin(th) * math.sin(ph)]), 0.05, "pink", 0.55)
+        R.sphere(c, 0.42, "violet", glow=True)
+    if mode == "target":
+        for k in range(10):
+            a = 2 * math.pi * k / 10
+            r = 2.4 - 1.3 * grow(t, 0.3 + 0.1 * k, dur * 0.6)
+            R.sphere((r * math.cos(a), 0.4 * math.sin(a * 2), r * math.sin(a)), 0.08, "amber", glow=True)
+    if p.get("label"):
+        R.label((0, 1.6, 0), p["label"], "white", 0.03)
+
+
+SCENES = {
+    "title": s_title, "outro": s_outro, "lattice": s_lattice, "cone": s_cone, "surface": s_surface, "curve": s_curve,
+    "bars": s_bars, "stat": s_stat, "versus": s_versus, "molecule": s_molecule, "orbits": s_orbits, "helix": s_helix,
+    "network": s_network, "particles": s_particles, "globe": s_globe, "shells": s_shells, "robot": s_robot,
+    "chip": s_chip, "dimensions": s_dimensions, "wave": s_wave, "cells": s_cells,
+}
+
+SCENE_GUIDE = {name: (fn.__doc__ or "").strip().replace("\n", " ") for name, fn in SCENES.items() if name not in ("title", "outro")}
