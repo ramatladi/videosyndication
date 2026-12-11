@@ -136,8 +136,10 @@ class Channel:
                         {'Authorization': 'Bearer ' + self.token()})
         return json.loads(raw) if raw else {}
 
-    def recent_uploads(self, pages=4):
-        """{video_id: snippet} for the channel's latest uploads (50 per page, 1 quota unit per page)."""
+    def recent_uploads(self, pages=2):
+        """{video_id: snippet} for the channel's latest 100 uploads (50 per page, 1 quota unit per page).
+        Two pages since 11 Dec 2026 (was four): the shared project's daily quota ran out; 100 uploads covers
+        several days of every channel's cadence, which is all the duplicate check needs."""
         if self._titles is not None:
             return self._titles
         self.token()
