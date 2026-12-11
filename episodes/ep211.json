@@ -1,0 +1,548 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "format": "short",
+ "id": 211,
+ "slug": "lunch-in-my-city",
+ "title": "Lunch In My City",
+ "trend": "Lunch in my city (search lunch in your city and review the first result; SocialPilot TikTok trends Dec 1-10 2026, weekly city editions, one review 3.5M views, US)",
+ "length_reason": "YouTube Short",
+ "scene": "city_street",
+ "music": "adventure",
+ "target_seconds": 175,
+ "intro_seconds": 3.0,
+ "intro": [
+  "lunch in my city",
+  "first result only"
+ ],
+ "youtube_title": "First lunch spot near me had 4.9 stars. The owner was my mom 🥟",
+ "description": "Leo goes to the first lunch spot that comes up: 4.9 stars, 312 reviews, a side door on Maple Lane. He knows that address.\n\n#cartoon #animation #funny #mom #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "mom",
+  "lunch",
+  "food",
+  "family",
+  "cartoons"
+ ],
+ "tiktok_caption": "first lunch spot near me had 4.9 stars 🥟 #cartoon #animation #funny #mom",
+ "cast": [
+  {
+   "id": "leo",
+   "name": "Leo",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#c68a5c",
+   "eyes": "#3b2414",
+   "hair": {
+    "style": "swept",
+    "color": "#20140e"
+   },
+   "outfit": {
+    "top": "#3d5a80",
+    "top_style": "jacket",
+    "inner": "#f4efe6",
+    "bottom": "#a7835a"
+   },
+   "shoes": "#f4f0ea",
+   "label_color": "#8fb8ff",
+   "voice": {
+    "id": "am_liam",
+    "pitch": 0,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "priya",
+   "name": "Priya",
+   "kind": "person",
+   "age": "adult",
+   "skin": "#9c6644",
+   "eyes": "#2b1a10",
+   "lashes": true,
+   "hair": {
+    "style": "ponytail",
+    "color": "#0f0a08"
+   },
+   "earrings": "#d9d9d9",
+   "outfit": {
+    "top": "#e7a33e",
+    "top_style": "hoodie",
+    "accent": "#f4efe6",
+    "bottom": "#2d3047"
+   },
+   "shoes": "#c94c4c",
+   "label_color": "#ffc86b",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 0,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "carmen",
+   "name": "Carmen",
+   "kind": "person",
+   "age": "adult",
+   "skin": "#d49a6a",
+   "eyes": "#4a2c16",
+   "lashes": true,
+   "hair": {
+    "style": "bun",
+    "color": "#5a4a42"
+   },
+   "glasses": "#3a2a22",
+   "earrings": "#e8c547",
+   "lipstick": "#a8323f",
+   "outfit": {
+    "top": "#b03a48",
+    "top_style": "dress",
+    "legs": "#d49a6a"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#ff9aa8",
+   "voice": {
+    "id": "af_bella",
+    "pitch": -1,
+    "tempo": 0.97
+   }
+  }
+ ],
+ "lines": [
+  {
+   "scene": "city_street",
+   "spk": "leo",
+   "text": "Welcome back. Today I search lunch in my city and go to the very first result.",
+   "cast": [
+    "leo",
+    "priya"
+   ],
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "scene": "city_street",
+   "spk": "priya",
+   "text": "No skipping. Whatever comes up first, you eat it.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "leo",
+   "text": "Rules are rules. Okay. Searching lunch near me.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "scene": "city_street",
+   "spk": "leo",
+   "text": "First result. Carmen's Kitchen. Four point nine stars.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "hold"
+  },
+  {
+   "scene": "city_street",
+   "spk": "priya",
+   "text": "Four point nine? With how many reviews?",
+   "shot": "TWO",
+   "emotion": "surprised"
+  },
+  {
+   "scene": "city_street",
+   "spk": "leo",
+   "text": "Three hundred and twelve.",
+   "shot": "CU",
+   "emotion": "surprised"
+  },
+  {
+   "scene": "city_street",
+   "spk": "priya",
+   "text": "Nobody gets four point nine. My dentist has a three.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "react": {
+    "leo": "laugh"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "leo",
+   "text": "It says homemade lunch, Tuesday to Saturday. Ring the side door.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk"
+  },
+  {
+   "scene": "city_street",
+   "spk": "priya",
+   "text": "A side door. That's either amazing or a very bad idea.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "leo",
+   "text": "It's twelve minutes away. Right through the park.",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "point",
+   "after": "car_horn"
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "Read me a review while we walk. A real one.",
+   "cast": [
+    "leo",
+    "priya"
+   ],
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "park",
+   "spk": "leo",
+   "text": "The rice made me call my mother. Five stars.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "That's sweet. Another one.",
+   "shot": "CU",
+   "emotion": "love"
+  },
+  {
+   "scene": "park",
+   "spk": "leo",
+   "text": "Best empanadas in the state. The owner asks if you've eaten today.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "Your mom asks you that every single phone call.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "park",
+   "spk": "leo",
+   "text": "Every mom asks that. It's in the mom handbook.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "What street is it on?",
+   "shot": "CU",
+   "emotion": "neutral"
+  },
+  {
+   "scene": "park",
+   "spk": "leo",
+   "text": "Maple Lane. Number forty two.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "Leo. Didn't you grow up on Maple Lane?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "point",
+   "react": {
+    "leo": "worried"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "leo",
+   "text": "Lots of people live on Maple Lane.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "What number did you grow up at?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "scene": "park",
+   "spk": "leo",
+   "text": "Forty two.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "react": {
+    "priya": "laugh"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "Your mom has three hundred reviews and you never left one.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "park",
+   "spk": "leo",
+   "text": "My mom doesn't have a business. My mom has a slow cooker and opinions.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "facepalm",
+   "after": "doorbell"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carmen",
+   "text": "Side door is open! Lunch is ready!",
+   "cast": [
+    "carmen"
+   ],
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "leo",
+   "text": "Mom?",
+   "cast": [
+    "carmen",
+    "leo",
+    "priya"
+   ],
+   "shot": "W",
+   "emotion": "surprised",
+   "react": {
+    "carmen": "happy",
+    "priya": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carmen",
+   "text": "Mijo! You came for lunch! Did you eat today?",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "reach"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "priya",
+   "text": "There it is. The handbook.",
+   "shot": "CU",
+   "emotion": "laugh"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "leo",
+   "text": "Mom, you're Carmen's Kitchen? With four point nine stars?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carmen",
+   "text": "Since March. I sell forty lunches a day.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "leo",
+   "text": "Forty lunches? Out of this kitchen?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carmen",
+   "text": "Out of this kitchen. Your old bedroom is the pantry now.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hips",
+   "react": {
+    "priya": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "priya",
+   "text": "Your room is a pantry. I love that.",
+   "shot": "CU",
+   "emotion": "laugh"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "leo",
+   "text": "You never told me!",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carmen",
+   "text": "You never asked. You call on Sundays and talk about your car.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "cross"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "priya",
+   "text": "She's not wrong. I've heard those calls.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "react": {
+    "carmen": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "leo",
+   "text": "Okay. I have to review this honestly. On camera.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "talk"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carmen",
+   "text": "Honestly? Then sit down and eat while it's hot.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "leo",
+   "text": "Wow. These are better than when I was a kid.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carmen",
+   "text": "When you were a kid they were free. Now it's a business.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "react": {
+    "priya": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "leo",
+   "text": "Five stars. Okay, how much do I owe you?",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carmen",
+   "text": "Twelve dollars.",
+   "shot": "CU",
+   "emotion": "happy"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "leo",
+   "text": "Twelve dollars? Mom! I'm your son!",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carmen",
+   "text": "That is the family price. Everyone else pays fourteen.",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "hips",
+   "react": {
+    "priya": "laugh",
+    "leo": "surprised"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "priya",
+   "text": "Pay the lady. Four point nine stars.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "leo",
+   "text": "Fine. And my review says the owner asks if you ate. Every time.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "react": {
+    "carmen": "love"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carmen",
+   "text": "And you'll come back Tuesday.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "reach"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "leo",
+   "text": "Tuesday. Can I take one more for the road?",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carmen",
+   "text": "Two dollars.",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "hips",
+   "react": {
+    "leo": "laugh",
+    "priya": "laugh"
+   },
+   "after": "chime"
+  }
+ ]
+}

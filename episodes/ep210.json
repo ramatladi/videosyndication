@@ -1,0 +1,608 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "id": 210,
+ "slug": "the-brr-basket",
+ "title": "The Brr Basket",
+ "trend": "Brr basket gifting (pack a winter care basket and hand it over; SocialPilot TikTok trends Dec 1-10 2026, #burrbasket 39.5K videos, US) told as a real-life family story",
+ "length_reason": "Gift-basket clips run under a minute, but this is told as a three-place holiday story, so 3:00 is the shortest full story.",
+ "scene": "kitchen_home",
+ "music": "cinematic",
+ "target_seconds": 180,
+ "intro_seconds": 3.2,
+ "intro": [
+  "the brr basket",
+  "a winter story"
+ ],
+ "youtube_title": "We made Grandma a winter basket. She'd already made us two 🧺",
+ "description": "Nina packs the perfect winter basket for Grandma June. Her brother keeps eating the cocoa. Grandma has a surprise of her own.\n\n#cartoon #animation #family #christmas #grandma",
+ "tags": [
+  "cartoon",
+  "animation",
+  "family",
+  "christmas",
+  "grandma",
+  "winter",
+  "funny",
+  "holidays",
+  "siblings",
+  "cartoons"
+ ],
+ "tiktok_caption": "we made grandma a winter basket 🧺 #cartoon #animation #family #christmas",
+ "cast": [
+  {
+   "id": "nina",
+   "name": "Nina",
+   "kind": "person",
+   "age": "adult",
+   "skin": "#f2cfb3",
+   "eyes": "#3d6b8f",
+   "lashes": true,
+   "freckles": true,
+   "hair": {
+    "style": "bob",
+    "color": "#b5532a"
+   },
+   "outfit": {
+    "top": "#2e7d6b",
+    "top_style": "coat",
+    "bottom": "#3a3f58",
+    "inner": "#f4efe6"
+   },
+   "scarf": "#e8c547",
+   "shoes": "#5a3b2a",
+   "label_color": "#7fd6c2",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "marcus",
+   "name": "Marcus",
+   "kind": "person",
+   "age": "adult",
+   "build": "broad",
+   "skin": "#7a4b2e",
+   "eyes": "#3b2414",
+   "jaw": "square",
+   "hair": {
+    "style": "buzz",
+    "color": "#151010"
+   },
+   "facial_hair": "beard",
+   "facial_hair_color": "#151010",
+   "outfit": {
+    "top": "#c0392b",
+    "top_style": "hoodie",
+    "accent": "#f4efe6",
+    "bottom": "#2d3047"
+   },
+   "shoes": "#e9e4da",
+   "label_color": "#ff8a7a",
+   "voice": {
+    "id": "am_eric",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "june",
+   "name": "Grandma June",
+   "kind": "person",
+   "age": "elder",
+   "build": "slim",
+   "skin": "#e8b896",
+   "eyes": "#6b8f5a",
+   "hair": {
+    "style": "silver_bun",
+    "color": "#e6e2dc"
+   },
+   "glasses": "#8a5a35",
+   "earrings": "#e8c547",
+   "lipstick": "#b5566b",
+   "outfit": {
+    "top": "#8e4a6b",
+    "top_style": "sweater",
+    "pattern": "plaid",
+    "accent": "#c9a0b8",
+    "bottom": "#4a4a5a"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#e6b0d0",
+   "voice": {
+    "id": "af_heart",
+    "pitch": -2,
+    "tempo": 0.9
+   }
+  },
+  {
+   "id": "pepper",
+   "name": "Pepper",
+   "kind": "dog",
+   "fur": "#8a5a35",
+   "collar": "#2f6db3",
+   "label_color": "#d9a066"
+  }
+ ],
+ "lines": [
+  {
+   "scene": "kitchen_home",
+   "spk": "nina",
+   "text": "Okay. This year Grandma June gets the best brr basket in the whole state.",
+   "cast": [
+    "nina",
+    "marcus",
+    "pepper"
+   ],
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "marcus",
+   "text": "What is a brr basket?",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "nina",
+   "text": "A basket for cold weather. Socks, cocoa, hand warmers, a blanket. Brr.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "marcus",
+   "text": "So it's a basket that says, sorry we never visit.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "nina",
+   "text": "It says we love you. In fleece.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "react": {
+    "marcus": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "nina",
+   "text": "Fuzzy socks. Check. Hand warmers. Check.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "nina",
+   "text": "And six packets of hot cocoa.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "marcus",
+   "text": "Five packets. I'm testing them for quality.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug",
+   "react": {
+    "nina": "angry"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "nina",
+   "text": "Marcus, she has one tiny kettle. Stop drinking her cocoa.",
+   "shot": "TWO",
+   "emotion": "angry",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "marcus",
+   "text": "I'm protecting her from bad cocoa. That's love.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "heart"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "nina",
+   "text": "Pepper, the blanket is for Grandma. Not for you.",
+   "shot": "pepper",
+   "emotion": "worried",
+   "gesture": "point",
+   "bark": "pepper"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "marcus",
+   "text": "He disagrees. Strongly.",
+   "shot": "W",
+   "emotion": "laugh",
+   "react": {
+    "nina": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "nina",
+   "text": "Last thing. A card. Write something nice.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "marcus",
+   "text": "Dear Grandma. Sorry about the cocoa.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "talk",
+   "react": {
+    "nina": "angry"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "nina",
+   "text": "Write it again. Nicer.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "marcus",
+   "text": "Why does Grandma live on the only hill in town?",
+   "cast": [
+    "nina",
+    "marcus",
+    "pepper"
+   ],
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "talk",
+   "after": "car_horn"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "nina",
+   "text": "Because she likes the view. Careful, the basket is heavy.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "marcus",
+   "text": "It's heavy because you packed a blanket and a toaster.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "nina",
+   "text": "It's a waffle maker. She said she missed waffles. Once. In March.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "marcus",
+   "text": "She said she missed waffles, so you bought her a machine?",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "nina",
+   "text": "That's how love works, Marcus. You listen, then you buy a machine.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "talk",
+   "react": {
+    "marcus": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "marcus",
+   "text": "Nina. When did we last come up here?",
+   "shot": "TWO",
+   "emotion": "sad",
+   "gesture": "rest",
+   "react": {
+    "nina": "worried"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "nina",
+   "text": "Her birthday. In June.",
+   "shot": "CU",
+   "emotion": "sad"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "marcus",
+   "text": "It's December.",
+   "shot": "CU",
+   "emotion": "sad"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "nina",
+   "text": "I know what month it is.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "wipe"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "marcus",
+   "text": "Then this basket better be really good.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "nina": "love"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "nina",
+   "text": "Ring the bell before I cry on the waffle maker.",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "marcus": "laugh"
+   },
+   "after": "doorbell"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "june",
+   "text": "Coming, coming! Nobody rings my bell in December.",
+   "cast": [
+    "june"
+   ],
+   "shot": "EST",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "nina",
+   "text": "Surprise, Grandma! We brought you a brr basket!",
+   "cast": [
+    "nina",
+    "june",
+    "marcus",
+    "pepper"
+   ],
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "react": {
+    "june": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "june",
+   "text": "My grandbabies. In my living room. In December.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "We were in the neighborhood. For the first time since June.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "react": {
+    "june": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "june",
+   "text": "Hush. Let an old woman cry a little.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "react": {
+    "marcus": "love",
+    "nina": "love"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "june",
+   "text": "And Pepper! Look at you. You got so big.",
+   "shot": "pepper",
+   "emotion": "happy",
+   "gesture": "reach",
+   "bark": "pepper"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "nina",
+   "text": "Fuzzy socks, hand warmers, a blanket, and a waffle maker.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "june",
+   "text": "And five packets of cocoa. Somebody counted wrong.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point",
+   "react": {
+    "nina": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "That was a quality check.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug",
+   "react": {
+    "june": "laugh",
+    "nina": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "june",
+   "text": "Now wait right there. Don't move. I have something for you too.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "nina",
+   "text": "Grandma, you didn't have to get us anything.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "june",
+   "text": "Get? Look under the tree. I wrapped those in October.",
+   "shot": "W",
+   "emotion": "love",
+   "gesture": "point",
+   "react": {
+    "nina": "surprised",
+    "marcus": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "October? Grandma, why didn't you call us?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "june",
+   "text": "I did call. You were busy. So I kept knitting.",
+   "shot": "CU",
+   "emotion": "sad",
+   "react": {
+    "nina": "cry",
+    "marcus": "sad"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "I saw your missed calls. I kept saying I'd call back tomorrow.",
+   "shot": "CU",
+   "emotion": "sad",
+   "react": {
+    "june": "love"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "june",
+   "text": "Tomorrow came a lot of times, sweetheart.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "nina",
+   "text": "I'm so sorry, Grandma.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "june",
+   "text": "Don't be sorry. Be here. On Sundays.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "reach",
+   "react": {
+    "nina": "cry"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "Every Sunday. And I'll bring the cocoa.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "june",
+   "text": "You'll bring six packets.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "nina": "laugh",
+    "marcus": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marcus",
+   "text": "Six. Fine. Probably five.",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "shrug",
+   "bark": "pepper",
+   "react": {
+    "june": "laugh",
+    "nina": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "nina",
+   "text": "Merry Christmas, Grandma.",
+   "shot": "W",
+   "emotion": "love",
+   "gesture": "reach",
+   "react": {
+    "june": "love",
+    "marcus": "love"
+   },
+   "after": "chime"
+  }
+ ]
+}
