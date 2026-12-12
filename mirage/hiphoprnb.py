@@ -92,7 +92,9 @@ def staged(root):
         for d in os.listdir(base):
             f = os.path.join(base, d, 'manifest.json')
             if os.path.exists(f):
-                done |= {it['release'] for it in json.load(open(f)).get('items', [])}
+                # Only 4K builds count (Sello's standard, 12 Dec 2026); older copies are rebuilt and the upload guard
+                # withdraws them.
+                done |= {it['release'] for it in json.load(open(f)).get('items', []) if it.get('standard') == '4k'}
     return done
 
 
@@ -171,7 +173,7 @@ def main():
     # Sello's standard: per day at most 1 video and 2 Shorts on the channel
     left = {'video': 1, 'short': 2}
     for it in M['items']:
-        if it.get('format') in left:
+        if it.get('format') in left and it.get('standard') == '4k':
             left[it['format']] -= 1
     n = 0
     for r in todo:
@@ -192,7 +194,7 @@ def main():
                                'title': ktitle, 'description': desc, 'tags': tags, 'category_id': '10',
                                'default_language': 'en', 'audio_language': 'en', 'made_for_kids': False,
                                'paid_promotion': False, 'altered_or_synthetic_content': False,
-                               'media_url': RAW + f'{SERIES}/{day}/{slug}.mp4', 'sha256': sha, 'status': 'ready'})
+                               'media_url': RAW + f'{SERIES}/{day}/{slug}.mp4', 'sha256': sha, 'status': 'ready', 'standard': '4k'})
             R['items'].append({'channel': HANDLE, 'time': s[11:], 'format': kind, 'status': 'staged', 'title': ktitle,
                                'manifest_slug': slug, 'media_sha256': sha})
             left[kind] -= 1
