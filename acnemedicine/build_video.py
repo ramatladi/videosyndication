@@ -87,8 +87,10 @@ def base_frame(img_path, fit, W, H, cx=0.5):
     if H > W:   # keep it inside the Short's safe area vertically, below the corner mark (nothing overlaps)
         sb = safe_box(W, H); top = sb[1] + mark_height(W, H) * 1.3
         s = min(s, (sb[3] - top) / im.height, (sb[2] - sb[0]) / im.width)
+    if W > H:   # videos: clear of the corner mark on the left (and the same margin on the right) and the player controls
+        s = min(s, (W * 0.70) / im.width, (H * 0.80) / im.height)
     im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
-    y = (h - im.height) // 2
+    y = (h - im.height) // 2 if H > W else int(H * 0.45 - im.height / 2)
     if H > W:
         y = int((top + sb[3]) / 2 - im.height / 2)
     x = (w - im.width) // 2
