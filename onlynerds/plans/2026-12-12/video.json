@@ -12,7 +12,7 @@
     "arms": 2,
     "label": "new task"
    },
-   "say": "Picture a robot with two arms that has never seen a task before. Maybe it's folding something, or fitting two parts together. The usual way to teach it takes a long time. First people record lots of demonstrations. Then the robot trains on them offline. Only after that does it start practicing for real.",
+   "say": "Picture a robot with two arms that has never seen a task before. The usual way to teach it takes a long time. First people record lots of demonstrations. Then the robot trains on them offline. Only after that does it start practicing for real.",
    "chapter": "The slow usual way"
   },
   {
@@ -26,7 +26,7 @@
      "deploy"
     ]
    },
-   "say": "Most robot learning research tries to squeeze more learning out of every example. But this team asked a different question. How much actual clock time does a person spend waiting before the robot is useful?",
+   "say": "Instead of asking how much data a robot needs, this team asked a different question. How much actual clock time does a person spend waiting before the robot is useful?",
    "chapter": "Why clock time matters"
   },
   {
@@ -69,7 +69,7 @@
     "label2": "trained start",
     "markers": [
      {
-      "x": 0.3,
+      "x": 0.443,
       "label": "overtakes"
      }
     ]
@@ -180,8 +180,8 @@
     "blocks": [
      "4 of 9 compared",
      "hardest: 63-69%",
-     "",
-     ""
+     "7 of 9: 88-100%",
+     "all within 1 hour"
     ]
    },
    "say": "There are limits. Only four tasks were compared with older methods, and the two hardest tasks still have a way to go. But the big idea is clear. Skip the long preparation, and let the robot learn while someone guides it.",
@@ -207,5 +207,5 @@
   "robotics explained",
   "machine learning"
  ],
- "rev": 7
+ "rev": 8
 }

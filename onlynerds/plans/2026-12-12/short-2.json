@@ -30,8 +30,8 @@
   {
    "type": "versus",
    "params": {
-    "left": "Sa Ta Na Ma: less in sync",
-    "right": "Hare Krishna: more in sync",
+    "left": "Sa Ta Na Ma: sync ↓",
+    "right": "Hare Krishna: sync ↑",
     "mode": "size",
     "left_value": 1,
     "right_value": 2
@@ -39,10 +39,12 @@
    "say": "Here's the twist. After Hare Krishna practice, the front and top of the brain became more in sync. After Sa Ta Na Ma practice, they became less in sync. Same kind of meditation, opposite effects."
   },
   {
-   "type": "wave",
+   "type": "signals",
    "params": {
-    "mode": "packet",
-    "label": "10-12 Hz: upper alpha"
+    "top": "frontal",
+    "bottom": "parietal",
+    "lock": true,
+    "label": "strongest at 10-12 Hz (upper alpha)"
    },
    "say": "The difference was strongest in the upper alpha range, between ten and twelve cycles per second."
   },
@@ -52,7 +54,7 @@
     "value": "78.2%",
     "label": "accuracy from short windows"
    },
-   "say": "Averaging over a whole session hid most of it. But a computer looking at short slices of time could tell the two groups apart up to seventy eight point two percent of the time. It suggests the way brain teamwork changes moment to moment carries real information."
+   "say": "Averaging over a whole session hid most of it. But a computer looking at short slices of time could tell the two practices apart up to seventy eight point two percent of the time. So how the brain's teamwork changes from moment to moment seems to matter."
   }
  ],
  "seo_title": "Two Mantra Meditations Changed the Brain in Opposite Ways: EEG Alpha Waves Explained",
@@ -66,5 +68,5 @@
   "Sa Ta Na Ma",
   "meditation research"
  ],
- "rev": 7
+ "rev": 8
 }
