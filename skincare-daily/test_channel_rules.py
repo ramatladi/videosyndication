@@ -74,6 +74,25 @@ class ChannelRules(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 yt_auth.main(['fixture.json', 'HIPHOPRNB', 'EVERYTHING'])
 
+    def test_reviewed_packshot_must_match_even_when_a_gallery_is_reordered(self):
+        cards = [{'file': 'ad.png', 'sha256': 'ad'}, {'file': 'detail.png', 'sha256': 'photo'},
+                 {'file': 'bottle.png', 'sha256': 'pack'}]
+        approved = ['pack', 'photo']
+        self.assertEqual(sk.review_selection(cards, approved), [cards[2], cards[1]])
+        self.assertEqual(sk.review_selection(cards[:-1], approved), [])
+        self.assertEqual(sk.review_selection(cards, approved, ['bottle.png']), [])
+        self.assertEqual(sk.review_selection(cards, approved, ['detail.png']), [cards[2]])
+        self.assertEqual(sk.review_selection(cards, None), cards)
+
+    def test_only_matching_release_uses_reviewed_hashes(self):
+        reviewed = sk.review_for_day('2026-12-13')
+        self.assertEqual(len(reviewed), 12)
+        for digests in reviewed.values():
+            self.assertTrue(digests)
+            for digest in digests:
+                self.assertRegex(digest, '^[a-f0-9]{64}$')
+        self.assertEqual(sk.review_for_day('2099-01-01'), {})
+
     def test_two_slots_per_channel_and_expired_days(self):
         self.assertEqual(len(sk.CH), 6)
         self.assertEqual(sk.SHORT_SLOTS, ['12:00'])
