@@ -93,6 +93,18 @@ class ChannelRules(unittest.TestCase):
                 self.assertRegex(digest, '^[a-f0-9]{64}$')
         self.assertEqual(sk.review_for_day('2099-01-01'), {})
 
+    def test_reviewed_text_cannot_be_applied_to_another_listing_or_variant(self):
+        approved = sk.review_for_day('2026-12-13', 'editorial')
+        self.assertEqual(set(approved), set(sk.review_for_day('2026-12-13')))
+        for copy in approved.values():
+            self.assertLessEqual(len(copy['title']), 100)
+            self.assertTrue(all(chapter and line.endswith(('.', '?')) for chapter, line in copy['segments']))
+            item = {'domain': copy['domain'], 'format': copy['format']}
+            selection = {'variant_id': copy['variant_id']}
+            self.assertFalse(sk.apply_reviewed_copy(item, {'variant_id': -1}, {}, copy, []))
+            with self.assertRaises(ValueError):
+                sk.apply_reviewed_copy(item, selection, {'body': 'changed'}, copy, ['picture'])
+
     def test_two_slots_per_channel_and_expired_days(self):
         self.assertEqual(len(sk.CH), 6)
         self.assertEqual(sk.SHORT_SLOTS, ['12:00'])

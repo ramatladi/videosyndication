@@ -98,6 +98,8 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    The review selects source images by SKU and SHA-256 for scenes and thumbnails. Reject any outdated packshot,
    inspect any new product separately and still check every final render. The 13 December review corresponds to
    the `skincare-inputs` artifact from run 48952775011. Use it only while fresh and while the ledger still matches.
+   The same review includes edited narration and metadata for those 12 specific variants, channels and formats.
+   Check the latest listing and final video before staging. A changed product description needs fresh review.
 6. **Write + render**: `SK_MEDIA=/tmp/launch-media python3 skincare-daily/sk.py write DATE` (prints kit/text/overlap
    problems; a slot with a problem is replanned with the next product). If a replanned product has no images yet
    ("fewer than 2 store images"), run `fetchjs` again (it queues only the missing SKUs), ingest, and `write` again.
