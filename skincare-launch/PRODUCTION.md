@@ -1,7 +1,7 @@
 # Six skincare channels: production instructions
 
 Channels: skincare.joburg, skincare.durban, dermatologist.joburg, dermatology.joburg, dermatology.durban,
-dermatology.capetown. Builder: `skincare-launch/build_launch.py` with `specs.json`.
+dermatology.capetown. For daily runs use [the daily pipeline](../skincare-daily/DAILY_TASK.md) and [the current standard](../VIDEO_STANDARD.md).
 
 ## Channel identity: Dermalogica product and skincare education (Sello, 7 Nov 2026)
 Each channel is named by its locality and has one brand desk. Travel or packing may appear only as an
@@ -29,7 +29,7 @@ lists them, even when they use another spelling. Narration uses American female 
 - Every product, thumbnail photo, script, storyboard and visual sequence is unique: no repeated photographs, stock
   montages or shared templates between channels or between videos.
 - QA before staging: listing and image URL checked, thumbnail and render match the product, cross-batch visual
-  similarity check, SRT captions from the narration.
+  similarity check, timing transcript for local QA only.
 
 ### Images: store photos + free photos (Sello, 7 Nov 2026)
 - **Sello's confirmation (7 Nov 2026, 01:03 SAST):** Dermalogica images may be used. This covers the Dermalogica
@@ -45,15 +45,16 @@ lists them, even when they use another spelling. Narration uses American female 
   images, or a size chart that duplicates another product's.
 
 ### Renderer and QA (`feature.py`, `qa_feature.py`)
-- `features.json`: per-channel look (accent, card side, corner radius, chip style, title weight, transition,
-  thumbnail layout, music, voice) and per-video scripts. Scene types: cover, photo, stat, bullets, steps, note, end.
-- Every frame carries the locality/desk badge and the fine print ("Not dermatologists or doctors · Not medical
-  advice" on the four dermatology/dermatologist channels). Progress bar in the channel accent; crossfades only
-  between scenes, so a Short's first frame is the clean product cover.
-- `python3 qa_feature.py features.json out/feature` must pass before staging: size/codec, Shorts ≤ 59.5 s,
-  -14 LUFS (±1.5) and true peak ≤ -0.5 dB, one SRT cue per scene, American English, commission text in the
-  description only, product in title and narration, packshot found in the thumbnail and the Short's cover frame,
-  no near-identical thumbnails or frames across the batch, no product or free photo used twice.
+- The daily renderer composes each reviewed asset at native 4K. The logo files in `wordmarks/`
+  are transparent 1400-pixel exports of each live site's `public/assets/logo.svg` in
+  `ramatladi/xneelo-site-redesigns`. Keep them in sync with approved site branding.
+- A full product photo opens and closes each item. Show the uncut subject below the wordmark, with a
+  blurred background. Use the channel's American female narrator. The disclosure and disclaimer stay
+  in the description. Only the separate thumbnail uses editorial text.
+- `python3 qa_feature.py features.json out/feature` checks 4K H.264 High at 30 fps, AAC 48 kHz,
+  duration (Short up to 179 seconds, regular video 45 to 300 seconds), loudness, the spoken product
+  name and claims, image matching, timing, and duplicate images. Inspect the standard's five frame
+  samples before staging. Never upload the QA transcript.
 
 ## Commission disclosure (Sello, 6 Nov 2026; supersedes the six-channel launch brief)
 - Same format as Acne Medicine Johannesburg: the affiliate commission disclosure goes **in the YouTube description

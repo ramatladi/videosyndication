@@ -1,19 +1,22 @@
 # Six skincare channels: daily production task
 
-> **Binding since 11 Dec 2026: read [VIDEO_STANDARD.md](../VIDEO_STANDARD.md) first.** 4K only (Shorts 2160x3840, videos 3840x2160), **1 Short + 1 video per channel per day for the skincare channels (Sello, 12 Dec 2026), 6 items a day in all, overriding any count in the task prompt or below**, narrator only with NO on-screen text or captions, the channel's official logo, nothing overlapping. It overrides any resolution, caption, cadence or on-screen-text rule below. Old-format items are never staged or uploaded, and the publishers stay off until the first 4K batch is reviewed.
+Read [VIDEO_STANDARD.md](../VIDEO_STANDARD.md) first. Prepare one Short at 12:00 and one regular video
+at 18:00 SAST for each channel, for a maximum of 12 items a day. This supersedes earlier counts and times.
+Render at 2160×3840 for Shorts and 3840×2160 for regular videos. Use only the narrator, the official site
+wordmark and the reviewed product images. Keep the timing transcript local. No captions, title cards,
+music or added text belong in the video. The separate thumbnail may contain product copy.
 
-Scheduled run: produce and stage **tomorrow's** batch (2 Shorts + 1 regular video per channel, 18 items; Sello cut it
-from 4 Shorts + 2 videos on 10 Dec 2026) for the six
+Scheduled run: produce and stage tomorrow's batch for the six
 skincare channels below, then hand it to the publisher through the media-branch manifest and receipt ledger.
 **The GitHub Action `.github/workflows/skincare-upload.yml` publishes** (hourly, `skincare-daily/yt_publish.py`, YouTube
 Data API with the Google app; Codex no longer takes part, 11 Nov 2026). This run never uploads to YouTube, never
-schedules posts, never touches Metricool or YouTube Studio, and never writes a `youtube_id`. Channel sign-in is a
-one-time step Sello runs on his own computer: `python3 skincare-daily/yt_auth.py <client_secret.json>`.
+schedules posts, never touches Metricool or YouTube Studio, and never writes a `youtube_id`. For additional channels preserve the shared client by running
+`python3 skincare-daily/yt_auth.py <client_secret.json> <KEY> --keep-shared-client` locally.
 Work unattended; never stop to ask. Sello set these rules on 11 Nov 2026.
 
 | Domain | Handle | Desk | SAST slots |
 |---|---|---|---|
-| skincare.joburg | @SkincareJoburgRosebank | Rosebank: moisturizers & textures | Shorts 12:00 20:00; video 18:00 |
+| skincare.joburg | @SkincareJoburgRosebank | Rosebank: moisturizers & textures | Short 12:00 and video 18:00 |
 | skincare.durban | @SkincareDurbanWestville | Westville: body care | same |
 | dermatologist.joburg | @DermatologistJoburgMidrand | Midrand: building a routine | same |
 | dermatology.joburg | @DermatologyJoburgBedfordview | Bedfordview: labels & ingredients | same |
@@ -55,15 +58,26 @@ whose listing doesn't name its contents. Never take kit contents from another pr
 0. Setup: add_repo ramatladi/videosyndication (push); `git clone --depth 20 https://github.com/ramatladi/videosyndication /home/claude/videosyndication`;
    `bash setup.sh` (Kokoro voices, fonts); media checkout without videos:
    `git clone --filter=blob:none --no-checkout -b media https://github.com/ramatladi/videosyndication /tmp/launch-media && cd /tmp/launch-media && git sparse-checkout set --no-cone '/skincare-daily/*/*.json' '/skincare-daily/*/renders/*/*.jpg' '/skincare-launch/v2.1/*' && git checkout media`.
-   DATE = tomorrow (Africa/Johannesburg). If `skincare-daily/DATE/manifest.json` already lists 18 ready items, skip to step 8.
-1. **Heal first** (before any new work): `python3 skincare-daily/sk.py heal /tmp/launch-media DATE`. For every earlier
+   DATE = tomorrow (Africa/Johannesburg). If `skincare-daily/DATE/manifest.json` already lists 12 ready items in the current format, skip to step 8.
+1. **Check the ledger** (before any new work): `python3 skincare-daily/sk.py heal /tmp/launch-media DATE`. For every earlier
    day it refreshes the receipt ledger from the manifest (rows the publisher reads: `staged_awaiting_youtube_receipt`, checksums
    verified; rows with a `youtube_id` are never touched). If a day still lists `missing_render` or a slot with no row,
-   produce those items first with steps 2-7 for that day (same tiers, logged), then do DATE. For that day use
+   report it separately. Prioritize DATE. Expired slots cannot go live after their South African calendar day. For a same-day repair use
    `sk.py planheal DAY CATALOG MEDIA` instead of `plan`: it keeps the day's staged items (`existing`) and plans only the
    gaps; `fetchjs`/`write` skip existing items and `stage` writes `plan/features/qa-heal-<run date>.json` beside the
    originals (never overwrites them) and records still-empty slots under `unfilled_slots`.
-2. **Catalog**: open https://dermalogica.co.za/collections/all in the built-in browser (load the built-in-browser skill;
+2. **Catalog and photos**. Use the manual Actions workflow `skincare-inputs.yml` on main first.
+   It prepares tomorrow's public store listings and variant images using the same plan and product history.
+   It has read-only repository access, no YouTube connection, and no separate schedule. Use the inputs
+   from the matching successful manual run only. A pull-request test does not retain the files.
+   - Download its `skincare-inputs` artifact into a clean, run-specific directory. Confirm the date matches
+     DATE and that it contains `catalog.json`, `DATE/plan.json` and `images.json`. Keep these files local.
+   - Use `python3 skincare-daily/import_inputs.py DATE INPUT_DIRECTORY /tmp/launch-media` to check the plan
+     against the current ledger, verify the image bytes and build the local image index. Proceed to step 5.
+   - On a stale plan, retry once with fresh inputs. For unavailable Actions access, use the direct store
+     route below. If a save dialog prevents transfer, report the block and keep all previous files intact.
+     Never treat a previous catalog as current. Do not skip image review or other quality checks.
+   - **Direct store fallback**: open https://dermalogica.co.za/collections/all in the built-in browser (load the built-in-browser skill;
    the workspace and the device shell cannot reach the store). Run the catalog snapshot JS from `skincare-daily/README.md`
    (same-origin `/products.json` plus each product page's text) — it downloads one JSON into ~/Downloads. Find it with
    device_bash (`ls -at ~/mnt/Downloads | head`; it is a hidden `.Q6L2SF6YDW.com.anthropic.claudefordesktop.*` file),
@@ -71,8 +85,8 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    Note (12 Nov run): the hidden file can later be renamed to a visible name (the catalog became `catalog.json`) or
    vanish. Stage each download as soon as it reaches full size, and run image chunks one at a time (stage, then next).
    Record the exact local paths of the catalog and image bundles downloaded by this run for step 8.
-3. **Plan**: `SK_WORK=/home/claude/skwork python3 skincare-daily/sk.py plan DATE /home/claude/skwork/catalog-DATE.json /tmp/launch-media`.
-4. **Images**: `python3 skincare-daily/sk.py fetchjs DATE /tmp/launch-media`, commit and push the queue
+3. **Plan for direct store fallback**: `SK_WORK=/home/claude/skwork python3 skincare-daily/sk.py plan DATE /home/claude/skwork/catalog-DATE.json /tmp/launch-media`.
+4. **Images for direct store fallback**: `python3 skincare-daily/sk.py fetchjs DATE /tmp/launch-media`, commit and push the queue
    (`skincare-daily/DATE/fetch/`) to media (the media checkout is sparse: always `git add --sparse ...`), then run each printed JS in the store tab (one call per chunk; if the call
    times out it keeps running: poll ~/mnt/Downloads until the bundle appears). Stage the bundles and
    `python3 skincare-daily/sk.py ingest DATE <bundle paths>` (SHA-256 checked per image).
@@ -90,9 +104,9 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    Tip: to avoid fetching images for products that will fail the overlap guard, dry-run `write` with placeholder images
    first (13 Nov run) and fetch only the picks that pass.
    Then `python3 skincare-daily/sk.py render DATE` as a background job of this session (about 1.5 min per item, so
-   ~30 min for 18) and keep polling until it finishes: a background process dies when the session's reply ends, so
+   allow time for 12 4K encodes) and keep polling until it finishes: a background process dies when the session's reply ends, so
    never end the turn while it runs. `render` also picks each thumbnail's most distinct layout (14-day + batch dHash). It renders, retries failures once one by one, runs QA and the 14-day
-   thumbnail check. Look at one frame of every item on a contact sheet. Fix and re-render anything that fails.
+   thumbnail check. Inspect the first and last seconds and the 10%, 50% and 90% frames on phone and desktop contact sheets. Fix and re-render anything that fails.
 7. **Stage**: `python3 skincare-daily/sk.py stage DATE /tmp/launch-media` — copies renders/images, writes the manifest
    (hashes, selection tier, QA), verifies every hash and writes the receipt ledger rows the publisher expects, so no slot is left
    as `missing_render`. Commit and push the media branch (pull --rebase and retry if rejected); confirm a few
@@ -104,6 +118,6 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    Delete /home/claude/skwork/DATE/img after staging.
 9. **Commit code changes** (main): only sk.py / docs fixes, never media. Commit as user.name "ramatladi",
    user.email "rsmphela@gmail.com", messages ending with the session's attribution lines.
-10. **Report** (final reply): per channel the three titles with SAST slots and selection tier; anything not staged and why;
+10. **Report** (final reply): per channel both titles with SAST slots and selection tier; anything not staged and why;
    earlier days healed; ledger counts (staged, missing_render, youtube_id recorded). Send ONE PushNotification only if
-   fewer than 18 items were staged or a heal failed.
+   fewer than 12 items were staged or a heal failed.

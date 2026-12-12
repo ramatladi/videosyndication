@@ -2,7 +2,7 @@
 
   python3 sk.py heal    MEDIA                      # fix earlier days first: missing renders / ledger gaps -> report
   python3 sk.py planheal DATE CATALOG MEDIA        # earlier day with empty slots: keep its staged items, plan only the gaps
-  python3 sk.py plan    DATE CATALOG MEDIA         # pick 18 products (2 Shorts + 1 video per channel) (fallback tiers, rolling 7-day window) -> work/DATE/plan.json
+  python3 sk.py plan    DATE CATALOG MEDIA         # pick 12 products (one of each format per channel) (fallback tiers, rolling 7-day window) -> work/DATE/plan.json
   python3 sk.py fetchjs DATE MEDIA                 # image queue -> media branch; prints one JS per chunk for the built-in browser
   python3 sk.py ingest  DATE BUNDLE [BUNDLE...]    # decode image bundles (sha256-checked) -> work/DATE/img
   python3 sk.py write   DATE                       # scripts from the listing text -> work/DATE/features.json (+ kit check)
@@ -22,8 +22,9 @@ CH = {  # domain: (handle, desk key)
     'skincare.joburg': ('@SkincareJoburgRosebank', 'moist'), 'skincare.durban': ('@SkincareDurbanWestville', 'body'),
     'dermatologist.joburg': ('@DermatologistJoburgMidrand', 'routine'), 'dermatology.joburg': ('@DermatologyJoburgBedfordview', 'labels'),
     'dermatology.durban': ('@DermatologyDurbanUmhlanga', 'hydra'), 'dermatology.capetown': ('@DermatologyCapeTown', 'sun')}
-# Sello, 10 Dec 2026: cut from 4 Shorts + 2 videos to 2 Shorts + 1 video per channel a day (18 items for the six channels).
-SHORT_SLOTS = ['12:00', '20:00']; VIDEO_SLOTS = ['18:00']
+# One Short and one video per channel, in South African time.
+SHORT_SLOTS = ['12:00']
+VIDEO_SLOTS = ['18:00']
 SLUGP = {'skincare.joburg': 'rosebank', 'skincare.durban': 'westville', 'dermatologist.joburg': 'midrand',
          'dermatology.joburg': 'bedfordview', 'dermatology.durban': 'umhlanga', 'dermatology.capetown': 'capetown'}
 WINDOW = 7  # rolling no-repeat window, days (per channel, per product)
@@ -194,7 +195,9 @@ def history(media):
 def plan(date, catalog, media, fixed=None, banned=None):
     """fixed: picks to keep as they are (replanning only some slots); banned: {(domain, slot): {sku or product name}}."""
     fixed = fixed or []; banned = banned or {}
-    D = dt.date.fromisoformat(date); P = [p for p in json.load(open(catalog))['products'] if eligible(p)]
+    D = dt.date.fromisoformat(date)
+    with open(catalog) as source:
+        P = [p for p in json.load(source)['products'] if eligible(p)]
     H = [h for h in history(media) if h['date'] != date]  # heal days: later days' picks count too (window runs both ways)
     since = lambda h: abs((D - dt.date.fromisoformat(h['date'])).days)
     last_any = {}; last_ch = {}; sku_used = {}
@@ -238,7 +241,8 @@ def plan(date, catalog, media, fixed=None, banned=None):
                       'last_used_days_ago': None if last_any.get(clean(p['title']).lower(), 99) == 99 else last_any[clean(p['title']).lower()]})
         log.append({k: picks[-1][k] for k in ('domain', 'slot', 'format', 'title', 'sku', 'tier', 'why')})
     os.makedirs(f'{WORK}/{date}', exist_ok=True)
-    json.dump({'date': date, 'catalog': os.path.abspath(catalog), 'window_days': WINDOW, 'items': picks}, open(f'{WORK}/{date}/plan.json', 'w'), indent=1)
+    with open(f'{WORK}/{date}/plan.json', 'w') as output:
+        json.dump({'date': date, 'catalog': os.path.abspath(catalog), 'window_days': WINDOW, 'items': picks}, output, indent=1)
     from collections import Counter
     print(json.dumps({'items': len(picks), 'tiers': Counter(p['tier'] for p in picks)}, default=str))
     return picks
@@ -567,6 +571,7 @@ def angle_scenes(ang, f, p, it, sp, intro, how, ben, desc, pics, short, size):
 
 
 def write(date):
+    os.makedirs(STORE, exist_ok=True)
     pl = json.load(open(f'{WORK}/{date}/plan.json')); cat = {p['handle']: p for p in json.load(open(pl['catalog']))['products']}
     imgs = json.load(open(f'{WORK}/{date}/images.json')); H = history(os.environ.get('SK_MEDIA', '/tmp/launch-media'))
     used_titles = {h['title'].lower() for h in H}; base = json.load(open(f'{LAUNCH}/features.json'))
@@ -744,7 +749,7 @@ def render(date, only=()):
     # QA only on what rendered
     ok = [v for v in spec['videos'] if os.path.exists(f"{out}/{v['slug']}.json")]
     json.dump(dict(spec, videos=ok), open(f'{w}/features-rendered.json', 'w'), indent=1, ensure_ascii=False)
-    subprocess.run(['python3', f'{LAUNCH}/qa_feature.py', f'{w}/features-rendered.json', out], capture_output=True, text=True)
+    subprocess.run(['python3', f'{LAUNCH}/qa_feature.py', f'{w}/features-rendered.json', out], check=True)
     crossday(date)
     q = json.load(open(f'{out}/qa.json'))
     print(json.dumps({'rendered': len(ok), 'not_rendered': todo, 'qa_fails': q['summary']['fails'], 'similarity_fails': len(q['summary']['similarity_fails'])}, indent=1))
@@ -801,7 +806,10 @@ def crossday(date):
 # ---------------------------------------------------------------- stage + ledger for the publisher
 def stage(date, media):
     w = f'{WORK}/{date}'; out = f'{w}/out'; base = f'skincare-daily/{date}'; dst = f'{media}/{base}'
-    spec = json.load(open(f'{w}/features-rendered.json')); q = {r['slug']: r for r in json.load(open(f'{out}/qa.json'))['renders']}
+    spec = json.load(open(f'{w}/features-rendered.json'))
+    report = json.load(open(f'{out}/qa.json'))
+    q = {r['slug']: r for r in report['renders']}
+    similar = {pair[k] for pair in report['summary']['similarity_fails'] for k in ('a', 'b')}
     cross = {r['slug']: r for r in json.load(open(f'{out}/crossday.json'))}; imgs = json.load(open(f'{w}/images.json'))
     src = {x['file']: dict(file=x['file'], sku=s, source=x['url'], sha256=x['sha256'], role='packshot (variant image)' if i == 0 else 'listing image')
            for s, L in imgs.items() for i, x in enumerate(L)}
@@ -809,10 +817,22 @@ def stage(date, media):
     old = json.load(open(f'{dst}/manifest.json')) if os.path.exists(f'{dst}/manifest.json') else {'items': []}
     items = {i['slug']: i for i in old['items']}; failed = []
     for v in spec['videos']:
-        r = q[v['slug']]; c = cross.get(v['slug'], {'ok': True})
+        r = q[v['slug']]
+        c = cross.get(v['slug'], {'ok': False})
+        short = v['format'] == 'short'
+        size = (2160, 3840) if short else (3840, 2160)
+        allowed = SHORT_SLOTS if short else VIDEO_SLOTS
+        slot = f"{date} {v['slot_sast']}"
+        occupied = any(it['domain'] == v['domain'] and it['slot_sast'] == slot and it['slug'] != v['slug']
+                       for it in items.values())
+        if (v['slot_sast'] not in allowed or occupied or v['slug'] in similar or
+                (r['w'], r['h']) != size or not r.get('streams_ok') or
+                not 0 < r['duration'] <= (179 if short else 300)):
+            failed.append((v['domain'], v['slot_sast'], v['slug'], 'retired/occupied slot, duplicate or invalid media'))
+            continue
         if not (r['pass'] and c['ok']): failed.append((v['domain'], v['slot_sast'], v['slug'], 'qa' if not r['pass'] else 'too similar to an earlier thumbnail')); continue
         d = f"{dst}/renders/{v['domain']}"; os.makedirs(d, exist_ok=True); files = {}
-        for ext, nm in (('.mp4', '.mp4'), ('.jpg', '.jpg'), ('.srt', '.en.srt')):
+        for ext, nm in (('.mp4', '.mp4'), ('.jpg', '.jpg')):
             shutil.copy2(f"{out}/{v['slug']}{ext}", f"{d}/{v['slug']}{nm}"); files[nm] = f"{base}/renders/{v['domain']}/{v['slug']}{nm}"
         assert sha(f"{d}/{v['slug']}.mp4") == r['mp4_sha256']
         ims = sorted({v['packshot']} | {s['image'] for s in v['scenes'] if s.get('image')} | ({v['thumb']['photo']} if v.get('thumb', {}).get('photo') else set()))
@@ -827,9 +847,8 @@ def stage(date, media):
             'duration_seconds': r['duration'], 'resolution': f"{r['w']}x{r['h']}",
             'media_path': files['.mp4'], 'media_url': RAW + files['.mp4'], 'sha256': r['mp4_sha256'],
             'thumbnail_path': files['.jpg'], 'thumbnail_url': RAW + files['.jpg'], 'thumbnail_sha256': r['jpg_sha256'],
-            'captions_path': files['.en.srt'], 'captions_url': RAW + files['.en.srt'], 'captions_sha256': sha(f"{d}/{v['slug']}.en.srt"),
             'listing_images': [f'{base}/images/{i}' for i in ims], 'narration': f"Kokoro text-to-speech, voice {spec['channels'][v['domain']]['voice']} (American English, female)",
-            'music': 'original, made for this video', 'qa': {k: r[k] for k in ('lufs', 'true_peak', 'packshot_match', 'srt_cues', 'pass')},
+            'music': None, 'qa': {k: r[k] for k in ('lufs', 'true_peak', 'packshot_match', 'srt_cues', 'pass')},
             'crossday_min_thumb_dist': c.get('min_thumb_dist_vs_last_14_days'), 'status': 'ready'}
     if os.path.exists(f'{dst}/images/sources.json'): S = json.load(open(f'{dst}/images/sources.json'))
     else:  # 6 Dec 2026: the sparse media checkout has no images/sources.json; start from the committed one, never from [] (that dropped earlier rows)
@@ -846,7 +865,7 @@ def stage(date, media):
         c = chan.setdefault(it['handle'], {'domain': it['domain'], 'shorts': 0, 'videos': 0, 'all_pass': True})
         c['shorts' if it['format'] == 'short' else 'videos'] += 1; c['all_pass'] &= it['qa']['pass']
     for c in chan.values():
-        c['status'] = 'ready' if c['all_pass'] and c['shorts'] == 4 and c['videos'] == 2 else 'partial: staged items ready'
+        c['status'] = 'ready' if c['all_pass'] and c['shorts'] == len(SHORT_SLOTS) and c['videos'] == len(VIDEO_SLOTS) else 'partial: staged items ready'
     pl = json.load(open(f'{w}/plan.json')); heal_run = any(i.get('existing') for i in pl['items'])
     sfx = f"-heal-{dt.date.today().isoformat()}" if heal_run else ''  # a heal run never overwrites the day's original plan/features/QA
     shutil.copy2(f'{out}/qa.json', f'{dst}/qa{sfx}.json'); shutil.copy2(f'{out}/crossday.json', f'{dst}/crossday{sfx}.json')
@@ -876,6 +895,8 @@ def verify(media, date):
     m = json.load(open(f'{media}/skincare-daily/{date}/manifest.json')); bad = []
     for it in m['items']:
         for p, k in (('media_path', 'sha256'), ('thumbnail_path', 'thumbnail_sha256'), ('captions_path', 'captions_sha256')):
+            if p == 'captions_path' and p not in it:
+                continue  # Older manifests included caption files.
             fp = f'{media}/{it[p]}'
             if os.path.exists(fp): h = sha(fp)
             else:  # sparse media checkout: an earlier run's file is not checked out; hash the committed blob instead
@@ -916,13 +937,13 @@ def heal(media, today):
         days = sorted(set(days) | {str(a + dt.timedelta(n)) for n in range((b - a).days)})
     for date in days:
         d = f'{media}/skincare-daily/{date}'
-        if date >= today: continue
+        if date >= today or date < '2026-12-12': continue  # Never rebuild retired batches.
         if not os.path.exists(f'{d}/manifest.json'):  # the day's run never reached `stage`: every slot is a gap
             out.append({'date': date, 'never_staged': True, 'missing_render': [], 'no_row': [(h, s) for dom, (h, _) in CH.items() for s in SHORT_SLOTS + VIDEO_SLOTS],
                         'awaiting_youtube_id': 0}); continue
         ledger(media, date)
         L = json.load(open(f'{d}/receipt-ledger.json'))
-        miss = [(r['channel'], r['time']) for r in L['items'] if r.get('status') == 'missing_render']
+        miss = [(r['channel'], r['time']) for r in L['items'] if r.get('status') == 'missing_render' and r['time'] in SHORT_SLOTS + VIDEO_SLOTS]
         have = {(r['channel'], r['time']) for r in L['items']}
         gaps = [(h, s) for dom, (h, _) in CH.items() for s in SHORT_SLOTS + VIDEO_SLOTS if (h, s) not in have]
         out.append({'date': date, 'missing_render': miss, 'no_row': gaps, 'awaiting_youtube_id': sum(1 for r in L['items'] if r.get('status') == 'staged_awaiting_youtube_receipt')})
