@@ -137,7 +137,7 @@ def main():
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
     # YouTube plays everything at about -14 LUFS: master the voice there, true peak under -1.5 dB (no clipping)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(OUT / "raw.wav"), "-af",
-                    "highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), str(OUT / "voice.wav")], check=True)
+                    "highpass=f=70,loudnorm=I=-14:TP=-2:LRA=11,alimiter=limit=0.70:level=false", "-ar", str(SR), str(OUT / "voice.wav")], check=True)
 
     R = N.Renderer(W, H)
     stride = R.surface.get_stride()

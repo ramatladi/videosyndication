@@ -200,7 +200,7 @@ def speech(mp4, meta, work):
         model = WhisperModel(os.environ.get('WHISPER_MODEL', 'base.en'), device='cpu', compute_type='int8')
         heard = ' '.join(x.text for x in model.transcribe(str(wav), beam_size=1, language='en')[0])
     except Exception as e:  # noqa: BLE001 - the model download can fail; that must not pass silently
-        return [f'speech check could not run ({type(e).__name__})']
+        return [f'speech check could not run ({type(e).__name__}: {str(e)[:160]})']
     rate = word_error(' '.join(x['say'] for x in meta.get('scenes', [])), heard)
     meta['speech_error_rate'] = round(rate, 3)
     return [f'narration heard back differs from the script by {rate:.0%} (over 15%)'] if rate > 0.15 else []

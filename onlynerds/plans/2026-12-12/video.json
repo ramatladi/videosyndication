@@ -118,10 +118,17 @@
    "chapter": "Extra precision"
   },
   {
-   "type": "stat",
+   "type": "bars",
    "params": {
-    "value": "88-100%",
-    "label": "success on 7 of 9 tasks"
+    "values": [
+     100,
+     88
+    ],
+    "labels": [
+     "best of the 7",
+     "lowest of the 7"
+    ],
+    "unit": "% success"
    },
    "say": "Then the real test. Nine everyday two-armed tasks on a real robot. Seven of them reached between eighty eight and one hundred percent success, within seventeen to forty minutes of switching the robot on.",
    "chapter": "The results"
@@ -185,5 +192,5 @@
   "robotics explained",
   "machine learning"
  ],
- "rev": 3
+ "rev": 4
 }
