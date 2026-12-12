@@ -251,9 +251,11 @@
    "source_url": "https://globalnewsflix.com/f/c274a6e681e58779/graphene-vibrations-can-choose-a-direction-of-rotation",
    "field": "Nanotechnology",
    "seconds": 81.4,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.0
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.0,
+   "review_notes": "scene 3: particle split did not show one rotation winning; fixed in rev 6",
+   "reviewed_at": "2026-12-12T06:06+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -291,9 +293,11 @@
    "source_url": "https://globalnewsflix.com/f/510516beaeda3752/two-mantra-meditations-change-brain-wave-teamwork-in-opposite-directions",
    "field": "Neuroscience",
    "seconds": 75.9,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.02
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.02,
+   "review_notes": "scenes 1,2,4 decorative or misleading (bars of frequencies), 'small' study claim; fixed in rev 6",
+   "reviewed_at": "2026-12-12T06:06+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -331,9 +335,11 @@
    "source_url": "https://globalnewsflix.com/f/d0025291d1821e32/teaching-a-robot-a-new-task-in-under-an-hour",
    "field": "Robotics",
    "seconds": 223.1,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.0
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.0,
+   "review_notes": "scenes 1,5,6,8,10,13 and 'days' claim: one-armed robot, single curve, batch sphere read as winner, decorative network, 88 bar looked taller than 100, unlabelled limits curve; fixed in rev 6",
+   "reviewed_at": "2026-12-12T06:06+02:00"
   }
  ]
 }
