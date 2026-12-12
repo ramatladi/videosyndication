@@ -571,7 +571,7 @@ def s_surface(R, t, dur, p):
 
 def s_curve(R, t, dur, p):
     """A growing curve on 3D axes: 'exp', 'logistic', 'decay', 'sine', 'linear', 'step'. Markers: [{"x":0..1,"label":".."}]."""
-    R.set_camera(yaw=0.35 + 0.05 * math.sin(t * 0.4), pitch=0.22, dist=6.2, target=(0, 0.3, 0))
+    R.set_camera(yaw=0.35 + 0.12 * math.sin(t * 0.4), pitch=0.22, dist=6.2, target=(0, 0.3, 0))
     kind = p.get("kind", "logistic")
     xs = np.linspace(0, 1, 120)
     f = {"exp": lambda x: (np.exp(3.2 * x) - 1) / (math.exp(3.2) - 1), "logistic": lambda x: 1 / (1 + np.exp(-10 * (x - 0.45))),
@@ -593,6 +593,9 @@ def s_curve(R, t, dur, p):
         R.line(a, b, color, 0.035)
     if pts:
         R.sphere(pts[-1], 0.08, "red", glow=True)
+        if m >= len(xs):  # once drawn, a pulse keeps travelling along the curve so the frame never freezes
+            q = pts[int((t * 0.35 % 1.0) * (len(pts) - 1))]
+            R.sphere(q, 0.055, "white", 0.9, glow=True)
     if p.get("x_label"):
         R.label((ox + Wd, oy - 0.3, 0), p["x_label"], "white", 0.026)
     if p.get("y_label"):
@@ -655,7 +658,7 @@ def s_stat(R, t, dur, p):
 def s_versus(R, t, dur, p):
     """Two things side by side, e.g. clockwise vs anticlockwise: {"left":"..","right":"..","mode":"spin"|"size"|"grow",
     "left_value":1, "right_value":2}."""
-    R.set_camera(yaw=0.0, pitch=0.3, dist=4.8)
+    R.set_camera(yaw=0.14 * math.sin(0.35 * t), pitch=0.3 + 0.05 * math.sin(0.27 * t), dist=4.8)  # never a still frame
     mode = p.get("mode", "spin")
     for side, (x, c, lab) in enumerate(((-1.35, p.get("left_color", "cyan"), p.get("left")), (1.35, p.get("right_color", "amber"), p.get("right")))):
         sgn = 1 if side == 0 else -1
@@ -672,8 +675,11 @@ def s_versus(R, t, dur, p):
         else:
             v = float(p.get("left_value" if side == 0 else "right_value", 1))
             mx = max(float(p.get("left_value", 1)), float(p.get("right_value", 1)), 1e-6)
-            r = 0.25 + 0.6 * (v / mx) * grow(t, 0.3, 1.2)
+            r = (0.25 + 0.6 * (v / mx) * grow(t, 0.3, 1.2)) * (1 + 0.03 * math.sin(2.2 * t + side))
             R.sphere((x, 0, 0), r, c, glow=True)
+            for k in range(3 + int(3 * v / mx)):  # small orbiting particles keep the comparison alive on screen
+                b = 0.9 * t * sgn + 2 * math.pi * k / (3 + int(3 * v / mx))
+                R.sphere((x + (r + 0.18) * math.cos(b), 0.12 * math.sin(b * 2), (r + 0.18) * math.sin(b)), 0.035, c, 0.85)
         R.label((x, -1.15, 0), lab, c, 0.032)
     R.label((0, 0, 0), p.get("middle", "vs"), "white", 0.03)
 

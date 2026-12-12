@@ -133,8 +133,11 @@ def main():
                                             np.zeros(int(round(s["dur"] * SR)) - len(s["audio"]) - int(PAD * SR), np.float32)]) for s in scenes])
     peak = float(np.abs(audio).max()) or 1.0
     pcm = (np.clip(audio / peak * 0.89, -1, 1) * 32767).astype(np.int16)
-    with wave.open(str(OUT / "voice.wav"), "wb") as w:
+    with wave.open(str(OUT / "raw.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+    # YouTube plays everything at about -14 LUFS: master the voice there, true peak under -1.5 dB (no clipping)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(OUT / "raw.wav"), "-af",
+                    "highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), str(OUT / "voice.wav")], check=True)
 
     R = N.Renderer(W, H)
     stride = R.surface.get_stride()
@@ -179,6 +182,8 @@ def main():
 
     meta = describe(plan, fmt, title, scenes, total)
     meta["qc"] = qc
+    meta["scenes"] = [{"type": s["type"], "start": round(s["start"], 2), "dur": round(s["dur"], 2), "say": s["say"],
+                       "params": s["params"]} for s in scenes]
     (OUT / "meta.json").write_text(json.dumps(meta, indent=1))
     print("done", frames, "frames")
 

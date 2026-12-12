@@ -14,7 +14,7 @@ For every onlynerds/plans/<DATE>/<slug>.json not yet in MEDIA_CHECKOUT/onlynerds
      upload workflow publishes at the plan's slot (future slots are scheduled, overdue ones posted now).
 Videos are public, not made for kids, and never labelled as altered/synthetic content (Sello's standing rule).
 """
-import argparse, datetime as dt, hashlib, json, os, subprocess, sys, tempfile
+import argparse, datetime as dt, hashlib, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -69,13 +69,20 @@ def quality(mp4, meta, fmt, secs, work):
     if 'black_start' in bd.stderr:
         problems.append('video has a black stretch of 1.5 s or more')
     # sound: narration present and at a normal level
-    lo = run(['ffmpeg', '-v', 'info', '-i', str(mp4), '-af', 'ebur128', '-vn', '-f', 'null', '-'])
+    lo = run(['ffmpeg', '-v', 'info', '-i', str(mp4), '-af', 'ebur128=peak=true', '-vn', '-f', 'null', '-'])
     try:
-        lufs = float(lo.stderr.rsplit('I:', 1)[1].split('LUFS')[0])
-        if not -26 <= lufs <= -8:
-            problems.append(f'narration loudness {lufs:.1f} LUFS is outside -26..-8')
+        summary = lo.stderr.rsplit('Summary:', 1)[1]
+        lufs = float(summary.split('I:', 1)[1].split('LUFS')[0])
+        peak = float(summary.split('Peak:', 1)[1].split('dBFS')[0])
+        if not -17 <= lufs <= -11:
+            problems.append(f'loudness {lufs:.1f} LUFS (want about -14, YouTube\'s level)')
+        if peak > -1.0:
+            problems.append(f'true peak {peak:.1f} dBFS (want under -1, or it can distort)')
     except (IndexError, ValueError):
         problems.append('could not measure narration loudness')
+    fr = run(['ffmpeg', '-v', 'info', '-i', str(mp4), '-vf', 'freezedetect=n=-60dB:d=8', '-an', '-f', 'null', '-'])
+    if 'freeze_start' in fr.stderr:
+        problems.append('picture frozen for 8 s or more')
     sil = run(['ffmpeg', '-v', 'info', '-i', str(mp4), '-af', 'silencedetect=n=-45dB:d=4', '-vn', '-f', 'null', '-'])
     if 'silence_start' in sil.stderr:
         problems.append('narration has a silent gap of 4 s or more')
@@ -94,7 +101,149 @@ def quality(mp4, meta, fmt, secs, work):
         problems.append('mentions ' + ', '.join(bad))
     if sum(len(x) + 2 for x in meta['tags']) > 480:
         problems.append('tags over 480 characters')
+    problems += technical(mp4, meta, fmt, secs, work)
+    problems += pacing(meta)
+    problems += seo(meta)
+    problems += speech(mp4, meta, work)
     return problems
+
+
+def technical(mp4, meta, fmt, secs, work):
+    """File checks YouTube cares about: H.264 + AAC, 30 fps, audio as long as the picture, fast start, thumbnail."""
+    out = []
+    raw = run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,codec_name,pix_fmt,r_frame_rate,duration',
+               '-of', 'json', str(mp4)]).stdout
+    st = {x['codec_type']: x for x in json.loads(raw).get('streams', [])}
+    v, a = st.get('video', {}), st.get('audio', {})
+    if v.get('codec_name') != 'h264' or v.get('pix_fmt') != 'yuv420p':
+        out.append(f"video codec {v.get('codec_name')}/{v.get('pix_fmt')} (want h264/yuv420p)")
+    if v.get('r_frame_rate') not in ('30/1', '30000/1001'):
+        out.append(f"frame rate {v.get('r_frame_rate')} (want 30)")
+    if a.get('codec_name') != 'aac':
+        out.append(f"audio codec {a.get('codec_name')} (want aac)")
+    try:
+        if abs(float(a['duration']) - float(v['duration'])) > 0.5:
+            out.append('audio and picture lengths differ by more than 0.5 s')
+    except (KeyError, ValueError):
+        pass
+    with open(mp4, 'rb') as f:  # moov before mdat, so YouTube and phones can start playing at once
+        head = f.read(4 * 1024 * 1024)
+    if head.find(b'moov') < 0 or (head.find(b'mdat') >= 0 and head.find(b'moov') > head.find(b'mdat')):
+        out.append('file is not fast-start')
+    thumb = work / 'thumbnail.jpg'
+    if not thumb.exists():
+        thumb = mp4.with_suffix('.jpg')
+    if not thumb.exists():
+        out.append('no thumbnail')
+    else:
+        from PIL import Image
+        w, h = Image.open(thumb).size
+        if (w, h) != ((1280, 720) if fmt == 'long' else (720, 1280)) or thumb.stat().st_size > 2_000_000:
+            out.append(f'thumbnail {w}x{h}, {thumb.stat().st_size // 1024} KB (want 1280x720/720x1280 under 2 MB)')
+    return out
+
+
+SYMBOLS = re.compile(r'[%/&~^=<>#@*_\\]|\b\d+\.?\d*\s*(meV|eV|GHz|MHz|Hz|nm|km|kg|mg|ms|ps|fs)\b')
+
+
+def pacing(meta):
+    """Narration a listener can follow, scenes neither rushed nor dragging, nothing the voice will misread."""
+    out = []
+    sc = [x for x in meta.get('scenes', []) if x['type'] not in ('title', 'outro')]
+    words = sum(len(x['say'].split()) for x in meta.get('scenes', []))
+    talk = sum(x['dur'] for x in meta.get('scenes', []))
+    if talk and not 1.9 <= words / talk <= 3.3:
+        out.append(f'narration pace {words / talk:.1f} words/s (want 1.9-3.3)')
+    for i, x in enumerate(sc, 1):
+        if x['dur'] < 3.5:
+            out.append(f"scene {i} ({x['type']}) only {x['dur']:.1f} s on screen")
+        if x['dur'] > 30:
+            out.append(f"scene {i} ({x['type']}) holds one picture for {x['dur']:.0f} s (split it)")
+        m = SYMBOLS.search(x['say'])
+        if m:
+            out.append(f"scene {i} narration has '{m.group(0)}' (write it the way it is spoken)")
+    types = [x['type'] for x in sc]
+    if any(a == b for a, b in zip(types, types[1:])):
+        out.append('two scenes in a row use the same picture type')
+    if len(sc) >= 4 and len(set(types)) < max(3, len(sc) // 2):
+        out.append(f'only {len(set(types))} different picture types in {len(sc)} scenes (too repetitive)')
+    return out
+
+
+def seo(meta):
+    out = []
+    t, d = meta['title'].replace(' #shorts', ''), meta['description']
+    if t.isupper() or sum(c.isupper() for c in t) > 0.6 * sum(c.isalpha() for c in t):
+        out.append('title is shouting (too many capitals)')
+    if any(w in t.lower() for w in ('you won\'t believe', 'shocking', 'insane', 'gone wrong', '!!!')):
+        out.append('title reads as clickbait')
+    kw = [k.lower() for k in meta.get('tags', [])[:3]]
+    first = d[:200].lower()
+    if kw and not any(any(w in first for w in k.split() if len(w) > 3) for k in kw):
+        out.append('first lines of the description do not contain the main search phrase')
+    if d.count('#') > 15:
+        out.append('more than 15 hashtags (YouTube ignores them all)')
+    if len(meta.get('tags', [])) < 5:
+        out.append('fewer than 5 tags')
+    return out
+
+
+def speech(mp4, meta, work):
+    """Listen back: transcribe the narration and compare it with the script (catches garbled or misread words)."""
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        return ['speech check could not run (faster-whisper missing)']
+    wav = work / 'listen.wav'
+    run(['ffmpeg', '-v', 'error', '-y', '-i', str(mp4), '-ac', '1', '-ar', '16000', str(wav)])
+    try:
+        model = WhisperModel(os.environ.get('WHISPER_MODEL', 'base.en'), device='cpu', compute_type='int8')
+        heard = ' '.join(x.text for x in model.transcribe(str(wav), beam_size=1, language='en')[0])
+    except Exception as e:  # noqa: BLE001 - the model download can fail; that must not pass silently
+        return [f'speech check could not run ({type(e).__name__})']
+    rate = word_error(' '.join(x['say'] for x in meta.get('scenes', [])), heard)
+    meta['speech_error_rate'] = round(rate, 3)
+    return [f'narration heard back differs from the script by {rate:.0%} (over 15%)'] if rate > 0.15 else []
+
+
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen ' \
+       'seventeen eighteen nineteen'.split()
+TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
+
+
+def spell(n):
+    """Integer to words the way the narrator says it (speech recognition writes digits, scripts write words)."""
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        return TENS[n // 10] + ('' if n % 10 == 0 else ' ' + ONES[n % 10])
+    for size, name in ((10 ** 9, 'billion'), (10 ** 6, 'million'), (1000, 'thousand'), (100, 'hundred')):
+        if n >= size:
+            rest = n % size
+            return spell(n // size) + ' ' + name + ('' if not rest else ' ' + spell(rest))
+    return str(n)
+
+
+def _words(text):
+    import unicodedata
+    text = unicodedata.normalize('NFKD', text.lower()).replace('%', ' percent ').replace('-', ' ')
+    text = re.sub(r'(\d),(\d{3})', r'\1\2', text)
+    text = re.sub(r'(\d)\.(\d+)', lambda m: m.group(1) + ' point ' + ' '.join(m.group(2)), text)
+    text = re.sub(r'\d+', lambda m: ' ' + spell(int(m.group(0))) + ' ' if len(m.group(0)) < 10 else m.group(0), text)
+    return re.findall(r"[a-z']+", text)
+
+
+def word_error(script, heard):
+    a, b = _words(script), _words(heard)
+    if not a:
+        return 1.0
+    prev = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        cur = [i] + [0] * len(b)
+        for j, y in enumerate(b, 1):
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (x != y))
+        prev = cur
+    return prev[-1] / len(a)
 
 
 def review_sheet(mp4, fmt, secs, dest):
@@ -118,6 +267,35 @@ def review_sheet(mp4, fmt, secs, dest):
     for i, im in enumerate(tiles):
         sheet.paste(im, ((i % cols) * w, (i // cols) * h))
     sheet.save(dest, quality=80)
+    return dest
+
+
+def scene_sheet(mp4, meta, fmt, dest):
+    """One row per scene: three real 4K frames (25/55/85% through the scene), numbered to match meta.json's scenes,
+    for the visual accuracy review (is the picture right for what is said at that moment?)."""
+    from PIL import Image, ImageDraw
+    w = 360 if fmt == 'long' else 180
+    rows = []
+    for n, sc in enumerate(meta.get('scenes', [])):
+        row = []
+        for k, frac in enumerate((0.25, 0.55, 0.85)):
+            f = dest.with_suffix(f'.{n}.{k}.jpg')
+            run(['ffmpeg', '-v', 'error', '-y', '-ss', f"{sc['start'] + sc['dur'] * frac:.2f}", '-i', str(mp4),
+                 '-frames:v', '1', '-vf', f'scale={w}:-2', str(f)])
+            if f.exists():
+                row.append(Image.open(f).convert('RGB')); f.unlink()
+        if row:
+            rows.append((n, sc['type'], row))
+    if not rows:
+        return None
+    tw, th = rows[0][2][0].size
+    sheet = Image.new('RGB', (40 + 3 * tw, len(rows) * th), (10, 12, 20))
+    d = ImageDraw.Draw(sheet)
+    for i, (n, typ, row) in enumerate(rows):
+        d.text((4, i * th + 4), f'{n}', fill=(255, 220, 0))
+        for k, im in enumerate(row):
+            sheet.paste(im, (40 + k * tw, i * th))
+    sheet.save(dest, quality=82)
     return dest
 
 
@@ -163,9 +341,12 @@ def main():
             (work / 'video.mp4').rename(mp4); (work / 'thumbnail.jpg').rename(jpg)
             problems = quality(mp4, meta, fmt, secs, work)
             sheet = review_sheet(mp4, fmt, secs, work / f'{slug}-review.jpg')
+            scenes = scene_sheet(mp4, meta, fmt, work / f'{slug}-scenes.jpg')
             if problems:
                 failed.append(f'{slug}: ' + '; '.join(problems)); continue
-            base = release_upload(f'onlynerds-{day}', [mp4, jpg] + ([sheet] if sheet else []))
+            (work / f'{slug}-meta.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False))
+            extra = [x for x in (sheet, scenes, work / f'{slug}-meta.json') if x]
+            base = release_upload(f'onlynerds-{day}', [mp4, jpg] + extra)
             slot = plan.get('slot') or SLOTS.get(role, '19:00')
             item = {'handle': HANDLE, 'slot_sast': f'{day} {slot}', 'format': 'short' if fmt == 'short' else 'video',
                     'slug': slug, 'title': meta['title'], 'description': meta['description'], 'tags': meta['tags'],
@@ -174,7 +355,7 @@ def main():
                     'media_url': base + mp4.name, 'sha256': sha(mp4),
                     'thumbnail_url': base + jpg.name, 'thumbnail_sha256': sha(jpg),
                     'source_url': plan.get('url', ''), 'field': plan.get('field', ''), 'seconds': round(secs, 1),
-                    'status': 'hold' if plan.get('hold') else 'ready'}
+                    'status': 'hold', 'review': 'pending', 'speech_error_rate': meta.get('speech_error_rate')}
             M['items'].append(item)
             R['items'].append({'channel': HANDLE, 'time': slot, 'format': item['format'], 'status': 'staged',
                                'title': meta['title'], 'manifest_slug': slug, 'media_sha256': item['sha256']})

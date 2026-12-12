@@ -25,7 +25,11 @@ Read onlynerds/GUIDE.md first; its identity rules are binding.
 5. Commit onlynerds/plans/<today>/ to main and push (pull --rebase and retry if rejected). The push starts
    .github/workflows/onlynerds-build.yml (render + quality gate, about 20-30 minutes).
 6. Wait for the build: poll the media branch every 5 minutes (up to 45 min) for onlynerds/<today>/manifest.json with
-   all three slugs. If onlynerds/<today>/qc-failures.json appears, read why, fix those plans (shorten, change scenes,
-   fix the title) and push again; repeat at most twice. Download each <slug>-review.jpg from the release
-   (https://github.com/ramatladi/videosyndication/releases/download/onlynerds-<today>/<slug>-review.jpg) and check
-   it with Read; if a real 4K frame shows a problem, fix the plan, delete nothing, and report it.
+   all three items. If onlynerds/<today>/qc-failures.json appears, read why, fix those plans (raise "rev") and push
+   again; at most two rounds.
+7. Visual accuracy review (REVIEW.md, binding): for each staged item still "review": "pending", download
+   <slug>-scenes.jpg, <slug>-review.jpg and <slug>-meta.json from
+   https://github.com/ramatladi/videosyndication/releases/download/onlynerds-<today>/, give them with the article's
+   facts and the rubric to a separate general-purpose Agent that did not write the plans, and approve or reject
+   with onlynerds/review.py on a checkout of the media branch, then push media. Fix and re-review rejected ones
+   (raise "rev") as REVIEW.md says. Finish this well before 15:00 SAST, the first slot.

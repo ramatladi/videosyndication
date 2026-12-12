@@ -73,6 +73,16 @@ tags. Write `seo_title`, `summary` and `keywords` for search: the exact phrase a
   apart, it is not 4K or too long, there is a black stretch >= 1.5 s or a silent gap >= 4 s, loudness is outside
   -26..-8 LUFS, the title is not 20-100 chars, any narration line is missing from the description, or anything
   mentions the news site. Refusals are written to the media branch as `onlynerds/<DATE>/qc-failures.json`.
-- Each staged item also gets `<slug>-review.jpg` on its release: 12 frames with the safe area outlined.
+- Also refused: wrong codecs (H.264/yuv420p, AAC, 30 fps), audio and picture lengths differing, a file that is not
+  fast-start, a bad thumbnail (1280x720 or 720x1280, under 2 MB), loudness away from -14 LUFS or true peak above
+  -1 dB, narration faster or slower than 1.9-3.3 words/s, scenes under 3.5 s or over 30 s, two scenes in a row
+  with the same picture type or too few picture types, symbols the voice would misread, a shouting or clickbait
+  title, a description that does not open with the search phrase, fewer than 5 tags, more than 15 hashtags, and a
+  listen-back check: the narration is transcribed (faster-whisper) and must match the script within 15%.
+- Each staged item gets on its release: `<slug>-review.jpg` (12 frames, safe area outlined), `<slug>-scenes.jpg`
+  (three real frames per scene) and `<slug>-meta.json` (scene timings and narration).
+- **Nothing uploads until the visual accuracy review passes** (`REVIEW.md`): staged items wait as "hold"; an
+  independent reviewer checks each scene's real frames against its narration and the article, then
+  `review.py approve` releases it to the hourly upload, or `review.py reject` blocks it until the plan is fixed.
 
 Preview locally: `PREVIEW=1 python3 onlynerds/make.py onlynerds/examples/short.json /tmp/on` (one-third size).
