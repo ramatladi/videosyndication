@@ -164,6 +164,10 @@ def resource(item, marker):
             'status': status}
 
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from standard_guard import check as standard_check  # noqa: E402
+
+
 def upload(token, path, size, item, marker):
     url = API + '/upload/youtube/v3/videos?' + urllib.parse.urlencode(
         {'uploadType': 'resumable', 'part': 'snippet,status,paidProductPlacementDetails', 'notifySubscribers': 'true'})
@@ -290,6 +294,11 @@ def main(qpath, video_path, res_dir, persist_cmd):
                 return 1
             persist(status='UPLOADED', video_id=found, reconciled=True)
         if not r.get('video_id'):
+            reason = standard_check(video_path, item.get('format') or ('short' if item.get('short') else 'video'))
+            if reason:   # Sello's 4K narrator-only standard: never upload an old-format file
+                persist(status='WITHDRAWN_OLD_FORMAT', error=reason)
+                print(f"{item.get('id')}: withdrawn: {reason}")
+                return 0
             size = validate(item, video_path)
             marker = f"amjref{secrets.token_hex(6)}"           # new for every attempt, saved before any bytes
             persist(status='UPLOADING', upload_started=now(), upload_marker=marker, bytes=size, error=None)
