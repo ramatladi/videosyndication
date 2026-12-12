@@ -125,7 +125,8 @@ def texts(spec, rid, root, ph):
     return title, desc, tags
 
 
-def build(spec_path, rid, ph, work):
+def build(spec_path, rid, ph, work, kinds):
+    """Master the song with song_release.py, then render 4K lyric-only media (Sello, 12 Dec 2026)."""
     spec_copy = os.path.join(work, rid + '.json'); shutil.copy(spec_path, spec_copy)
     imgs = []
     for n, x in enumerate(ph):
@@ -135,8 +136,15 @@ def build(spec_path, rid, ph, work):
            '--photo', imgs[0], '--photographer', ph[0].get('photographer', ''), '--photo-kind', ph[0].get('kind', 'couple')]
     for i in imgs[1:]:
         cmd += ['--extra-photo', i]
-    subprocess.run(cmd, check=True)
-    return os.path.join(REPO, 'out', rid + '.mp4')
+    subprocess.run(cmd, check=True)          # mastering + QC; its 1080p design video is not used
+    base = os.path.join(REPO, 'out', rid)
+    out = {}
+    for kind in kinds:
+        dst = os.path.join(work, f'{rid}-{kind}.mp4')
+        subprocess.run([sys.executable, os.path.join(HERE, 'hiphoprnb_4k.py'), '--spec', spec_copy, '--base', base,
+                        '--kind', kind, '--out', dst] + sum((['--photo', i] for i in imgs), []), check=True)
+        out[kind] = dst
+    return out
 
 
 def main():
@@ -160,25 +168,36 @@ def main():
     R = json.load(open(lpath)) if os.path.exists(lpath) else {'date': day, 'timezone': 'Africa/Johannesburg', 'items': []}
     slot = dt.datetime.strptime(a.slot, '%Y-%m-%d %H:%M').replace(tzinfo=SAST) if a.slot else now
     work = tempfile.mkdtemp()
-    for i, r in enumerate(todo):
+    # Sello's standard: per day at most 1 video and 2 Shorts on the channel
+    left = {'video': 1, 'short': 2}
+    for it in M['items']:
+        if it.get('format') in left:
+            left[it['format']] -= 1
+    n = 0
+    for r in todo:
+        kinds = [k for k in ('video', 'short') if left[k] > 0]
+        if not kinds:
+            print('daily cap reached (1 video + 2 Shorts); the rest wait for tomorrow'); break
         rid = r['release']; spec_path = os.path.join(REPO, r['spec']); spec = json.load(open(spec_path))
         ph = photos(spec)
-        mp4 = os.path.join(a.prebuilt, rid + '.mp4') if a.prebuilt else build(spec_path, rid, ph, work)
-        slug = 'ahr-' + rid
-        dst = os.path.join(ddir, slug + '.mp4'); shutil.copy(mp4, dst)
-        sha = hashlib.sha256(open(dst, 'rb').read()).hexdigest()
+        media = build(spec_path, rid, ph, work, kinds)
         title, desc, tags = texts(spec, rid, a.media, ph)
-        s = (slot + dt.timedelta(hours=i)).strftime('%Y-%m-%d %H:%M')
-        M['items'].append({'handle': HANDLE, 'release': rid, 'slot_sast': s, 'format': 'video', 'slug': slug,
-                           'title': title, 'description': desc, 'tags': tags, 'category_id': '10',
-                           'default_language': 'en', 'audio_language': 'en', 'made_for_kids': False,
-                           'paid_promotion': False, 'altered_or_synthetic_content': False,
-                           'media_url': RAW + f'{SERIES}/{day}/{slug}.mp4', 'sha256': sha, 'status': 'ready'})
-        R['items'].append({'channel': HANDLE, 'time': s[11:], 'format': 'video', 'status': 'staged', 'title': title,
-                           'manifest_slug': slug, 'media_sha256': sha})
-        json.dump(M, open(mpath, 'w'), indent=1, ensure_ascii=False); json.dump(R, open(lpath, 'w'), indent=1, ensure_ascii=False)
-        print('staged', rid, '->', title)
-
+        for kind, mp4 in media.items():
+            slug = f'ahr-{rid}' + ('-short' if kind == 'short' else '')
+            dst = os.path.join(ddir, slug + '.mp4'); shutil.copy(mp4, dst)
+            sha = hashlib.sha256(open(dst, 'rb').read()).hexdigest()
+            ktitle = (title[:91].rstrip() + ' #shorts') if kind == 'short' else title
+            s = (slot + dt.timedelta(hours=n)).strftime('%Y-%m-%d %H:%M'); n += 1
+            M['items'].append({'handle': HANDLE, 'release': rid, 'slot_sast': s, 'format': kind, 'slug': slug,
+                               'title': ktitle, 'description': desc, 'tags': tags, 'category_id': '10',
+                               'default_language': 'en', 'audio_language': 'en', 'made_for_kids': False,
+                               'paid_promotion': False, 'altered_or_synthetic_content': False,
+                               'media_url': RAW + f'{SERIES}/{day}/{slug}.mp4', 'sha256': sha, 'status': 'ready'})
+            R['items'].append({'channel': HANDLE, 'time': s[11:], 'format': kind, 'status': 'staged', 'title': ktitle,
+                               'manifest_slug': slug, 'media_sha256': sha})
+            left[kind] -= 1
+            json.dump(M, open(mpath, 'w'), indent=1, ensure_ascii=False); json.dump(R, open(lpath, 'w'), indent=1, ensure_ascii=False)
+            print('staged', rid, kind, '->', ktitle)
 
 if __name__ == '__main__':
     main()
