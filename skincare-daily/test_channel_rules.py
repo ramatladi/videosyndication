@@ -29,6 +29,17 @@ class ChannelRules(unittest.TestCase):
             self.assertEqual([c.args[0] for c in store.call_args_list],
                              ['YT_SK_REFRESH_HIPHOPRNB', 'YT_SK_CHANNEL_HIPHOPRNB'])
 
+    def test_explicit_auth_only_does_not_enable_a_publisher(self):
+        handle = '@EverythingYouWantGlobal'
+        self.assertNotIn(handle, yt_publish.CHANNELS)
+        self.assertNotIn(handle, yt_auth.CHANNELS)
+        with patch.object(yt_auth, 'client', return_value=('test', 'mock', 'localhost')), \
+                patch.object(yt_auth, 'sign_in', return_value=None) as sign_in, \
+                patch.object(yt_auth, 'gh_secret') as save:
+            yt_auth.main(['fixture.json', 'EVERYTHING'])
+            self.assertEqual(sign_in.call_args.args[-1], handle)
+            save.assert_not_called()
+
     def test_two_slots_per_channel_and_expired_days(self):
         self.assertEqual(len(sk.CH), 6)
         self.assertEqual(sk.SHORT_SLOTS, ['12:00'])

@@ -571,6 +571,7 @@ def angle_scenes(ang, f, p, it, sp, intro, how, ben, desc, pics, short, size):
 
 
 def write(date):
+    os.makedirs(STORE, exist_ok=True)
     pl = json.load(open(f'{WORK}/{date}/plan.json')); cat = {p['handle']: p for p in json.load(open(pl['catalog']))['products']}
     imgs = json.load(open(f'{WORK}/{date}/images.json')); H = history(os.environ.get('SK_MEDIA', '/tmp/launch-media'))
     used_titles = {h['title'].lower() for h in H}; base = json.load(open(f'{LAUNCH}/features.json'))

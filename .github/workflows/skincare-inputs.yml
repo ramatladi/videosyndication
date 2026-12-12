@@ -28,8 +28,17 @@ jobs:
           sparse-checkout: |
             /skincare-daily/*/manifest.json
             /skincare-launch/v2.1/manifest.json
+      - name: Check input validation and channel rules
+        run: |
+          python3 -m unittest discover -s skincare-daily -p 'test_collect_inputs.py'
+          python3 -m unittest discover -s skincare-daily -p 'test_channel_rules.py'
       - name: Collect public listing text and SKU images
         run: python3 skincare-daily/collect_inputs.py prior review
+      - name: Confirm the downloaded bundle passes image and plan verification
+        run: |
+          python3 -m pip install --quiet Pillow==11.3.0
+          day=$(TZ=Africa/Johannesburg date -d tomorrow +%F)
+          SK_WORK="$RUNNER_TEMP/skincare-check" python3 skincare-daily/import_inputs.py "$day" review prior
       - name: Save inputs only for manually requested runs
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

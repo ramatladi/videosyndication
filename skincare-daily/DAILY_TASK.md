@@ -66,7 +66,18 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    `sk.py planheal DAY CATALOG MEDIA` instead of `plan`: it keeps the day's staged items (`existing`) and plans only the
    gaps; `fetchjs`/`write` skip existing items and `stage` writes `plan/features/qa-heal-<run date>.json` beside the
    originals (never overwrites them) and records still-empty slots under `unfilled_slots`.
-2. **Catalog**: open https://dermalogica.co.za/collections/all in the built-in browser (load the built-in-browser skill;
+2. **Catalog and photos**. Use the manual Actions workflow `skincare-inputs.yml` on main first.
+   It prepares tomorrow's public store listings and variant images using the same plan and product history.
+   It has read-only repository access, no YouTube connection, and no separate schedule. Use the inputs
+   from the matching successful manual run only. A pull-request test does not retain the files.
+   - Download its `skincare-inputs` artifact into a clean, run-specific directory. Confirm the date matches
+     DATE and that it contains `catalog.json`, `DATE/plan.json` and `images.json`. Keep these files local.
+   - Use `python3 skincare-daily/import_inputs.py DATE INPUT_DIRECTORY /tmp/launch-media` to check the plan
+     against the current ledger, verify the image bytes and build the local image index. Proceed to step 5.
+   - On a stale plan, retry once with fresh inputs. For unavailable Actions access, use the direct store
+     route below. If a save dialog prevents transfer, report the block and keep all previous files intact.
+     Never treat a previous catalog as current. Do not skip image review or other quality checks.
+   - **Direct store fallback**: open https://dermalogica.co.za/collections/all in the built-in browser (load the built-in-browser skill;
    the workspace and the device shell cannot reach the store). Run the catalog snapshot JS from `skincare-daily/README.md`
    (same-origin `/products.json` plus each product page's text) — it downloads one JSON into ~/Downloads. Find it with
    device_bash (`ls -at ~/mnt/Downloads | head`; it is a hidden `.Q6L2SF6YDW.com.anthropic.claudefordesktop.*` file),
@@ -74,8 +85,8 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    Note (12 Nov run): the hidden file can later be renamed to a visible name (the catalog became `catalog.json`) or
    vanish. Stage each download as soon as it reaches full size, and run image chunks one at a time (stage, then next).
    Record the exact local paths of the catalog and image bundles downloaded by this run for step 8.
-3. **Plan**: `SK_WORK=/home/claude/skwork python3 skincare-daily/sk.py plan DATE /home/claude/skwork/catalog-DATE.json /tmp/launch-media`.
-4. **Images**: `python3 skincare-daily/sk.py fetchjs DATE /tmp/launch-media`, commit and push the queue
+3. **Plan for direct store fallback**: `SK_WORK=/home/claude/skwork python3 skincare-daily/sk.py plan DATE /home/claude/skwork/catalog-DATE.json /tmp/launch-media`.
+4. **Images for direct store fallback**: `python3 skincare-daily/sk.py fetchjs DATE /tmp/launch-media`, commit and push the queue
    (`skincare-daily/DATE/fetch/`) to media (the media checkout is sparse: always `git add --sparse ...`), then run each printed JS in the store tab (one call per chunk; if the call
    times out it keeps running: poll ~/mnt/Downloads until the bundle appears). Stage the bundles and
    `python3 skincare-daily/sk.py ingest DATE <bundle paths>` (SHA-256 checked per image).

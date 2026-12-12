@@ -21,6 +21,9 @@ REPO = 'ramatladi/videosyndication'
 SCOPES = ' '.join('https://www.googleapis.com/auth/' + s for s in ('youtube.upload', 'youtube.readonly'))
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHANNELS = {h: v for h, v in json.load(open(os.path.join(HERE, 'CHANNELS.json'))).items() if not h.startswith('_')}
+# Consent can be prepared separately from any new content or publishing schedule.
+# An auth-only account must be named explicitly and stays outside the production registry.
+AUTH_ONLY = {'@EverythingYouWantGlobal': {'key': 'EVERYTHING'}}
 TIMEOUT = 600
 
 
@@ -123,11 +126,12 @@ def main(args):
     if args[1:]:
         # Adding one Brand Account must never change the client used by the other channels.
         keep_shared_client = True
+    known = {**CHANNELS, **AUTH_ONLY}
     todo = []
     for w in want:
-        h = next((h for h, v in CHANNELS.items() if w.lower() in (h.lower(), v['key'].lower())), None)
+        h = next((h for h, v in known.items() if w.lower() in (h.lower(), v['key'].lower())), None)
         if not h:
-            sys.exit(f'unknown channel {w}; use one of: ' + ', '.join(v['key'] for v in CHANNELS.values()))
+            sys.exit(f'unknown channel {w}; use one of: ' + ', '.join(v['key'] for v in known.values()))
         todo.append(h)
     ok = []
     for h in todo:
@@ -136,12 +140,16 @@ def main(args):
             if not ok and not keep_shared_client:
                 gh_secret('YT_SK_CLIENT_ID', cid)
                 gh_secret('YT_SK_CLIENT_SECRET', csec)
-            key = CHANNELS[h]['key']
+            key = known[h]['key']
             gh_secret(f'YT_SK_REFRESH_{key}', res[0]); gh_secret(f'YT_SK_CHANNEL_{key}', res[1])
             print(f'{h}: saved'); ok.append(h)
     missed = [h for h in todo if h not in ok]
     print(f'\nSaved {len(ok)} of {len(todo)} channels.' + (' Run again for: ' + ', '.join(
-        CHANNELS[h]['key'] for h in missed) if missed else ' Publishing starts on the next hourly run.'))
+        known[h]['key'] for h in missed) if missed else ''))
+    if any(h in AUTH_ONLY for h in ok):
+        print('Everything You Want has no publishing job. No content will be uploaded for it.')
+    if any(h in CHANNELS for h in ok):
+        print('Registered publishers will check their queue on their next run.')
     print('Delete the downloaded client JSON once you no longer need it.')
 
 
