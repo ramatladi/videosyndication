@@ -237,7 +237,7 @@ def render(spec_path, base, kind, photos, out):
                     '-loop', '1', '-framerate', str(FPS), '-t', f'{total:.2f}', '-i', bug, '-i', audio,
                     '-filter_complex', graph, '-map', '[v]', '-map', '4:a', '-t', f'{total:.2f}', '-r', str(FPS),
                     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-profile:v', 'high', '-level', '5.1',
-                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], check=True)
+                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-ar', '48000', '-b:a', '256k', '-movflags', '+faststart', out], check=True)
     sys.path.insert(0, REPO)
     from standard_guard import check
     reason = check(out, kind)

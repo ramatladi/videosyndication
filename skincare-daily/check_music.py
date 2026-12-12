@@ -1,12 +1,13 @@
 """Verify a music release from the media branch without changing channel or ledger state."""
 import argparse
-from fractions import Fraction
 from pathlib import Path
 import datetime
 import hashlib
 import json
 import re
-import subprocess
+import shutil
+import tempfile
+from music_media import prepare_copy
 
 from yt_publish import manifest_item, standard_check
 
@@ -18,19 +19,11 @@ def validate_media(path, kind, digest):
     error = standard_check(str(path), kind)
     if error:
         raise ValueError(error)
-    raw = subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries',
-        'stream=codec_type,width,height,codec_name,profile,pix_fmt,avg_frame_rate,sample_rate:format=duration',
-        '-of', 'json', str(path)], timeout=120)
-    data = json.loads(raw)
-    video, = [s for s in data['streams'] if s['codec_type'] == 'video']
-    audio, = [s for s in data['streams'] if s['codec_type'] == 'audio']
-    fps = Fraction(video['avg_frame_rate'])
-    duration = float(data['format']['duration'])
-    if not (0 < duration <= (179 if kind == 'short' else 300) and 25 <= fps <= 30 and
-            video['codec_name'] == 'h264' and video['profile'] == 'High' and video['pix_fmt'] == 'yuv420p' and
-            audio['codec_name'] == 'aac' and audio['sample_rate'] == '48000' and len(data['streams']) == 2):
-        raise ValueError('Unexpected media format')
-    print(f"{path.name}: {video['width']}x{video['height']} at {fps} fps, H.264 High, AAC 48 kHz, {duration:.2f}s, SHA-256 verified")
+    with tempfile.TemporaryDirectory() as work:
+        copy = Path(work) / path.name
+        shutil.copyfile(path, copy)
+        prepare_copy(copy, kind)
+        print(f"{path.name}: verified source hash and 4K output with 48 kHz audio")
 
 
 def verify_release(root, day):
