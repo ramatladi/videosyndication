@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""American Hip Hop & R&B: 4K lyric videos and Shorts (Sello, 12 Dec 2026: "only lyrics for the music channel").
+
+The only text on screen is the song's lyrics, the current line with its sung words turning gold, plus the
+channel's official logo (ident at the start and end, a small corner mark in between). No title, act name,
+style, equalizer or credits on screen; those go in the description.
+
+    python3 mirage/hiphoprnb_4k.py --spec SPEC --base out/mtrNNN --kind video|short --photo a.jpg ... --out x.mp4
+
+`--base` is the stem song_release.py build left behind (<base>.gen.mp3, .delivery.wav, .m4a, .meta.json).
+Songs whose spec has no lyric_timing are transcribed locally with faster-whisper and aligned to the
+written lyrics with mirage/lyrics_align.py (no paid service).
+"""
+import argparse, json, os, subprocess, sys, tempfile
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+# The channel's own official logo (its YouTube avatar, the maroon-and-gold "HIP-HOP & R&B / AMERICAN" seal),
+# downloaded at build time so the videos always carry the logo the channel actually shows.
+LOGO_URL = ('https://yt3.ggpht.com/2D2H0RgZ9mN3j7xprg5xNWPaLyeSWHcY33UJD5bU6hpOgpJ3SwX-KssiM5H7G6ecOoI5HUKcw-o'
+            '=s2048-no-rj')
+_LOGO = None
+
+
+def official_logo():
+    """The seal as a circular RGBA image (YouTube avatars are shown as circles)."""
+    global _LOGO
+    if _LOGO is None:
+        path = os.path.join(tempfile.gettempdir(), 'ahr-logo.png')
+        if not os.path.exists(path):
+            subprocess.run(['curl', '-sSLf', '--retry', '3', '-o', path, LOGO_URL], check=True)
+        im = Image.open(path).convert('RGBA')
+        mask = Image.new('L', im.size, 0)
+        ImageDraw.Draw(mask).ellipse((0, 0, im.width - 1, im.height - 1), fill=255)
+        im.putalpha(mask)
+        _LOGO = im
+    return _LOGO
+FONT = os.path.join(REPO, 'assets', 'fonts', 'ArchivoBlack-Regular.ttf')
+SIZE = {'video': (3840, 2160), 'short': (2160, 3840)}
+INK = (12, 12, 16)
+GOLD = (212, 168, 67, 255)
+WHITE = (246, 244, 238, 255)
+FPS = 25
+IDENT_IN, IDENT_OUT = 3.0, 4.0
+
+
+def seconds_of(path):
+    return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of',
+                                          'csv=p=0', path]).decode())
+
+
+def timed_lyrics(spec_path, base):
+    """Lyric lines on the delivered (cut) timeline: [{s, e, words: [[text, s, e], ...]}]."""
+    spec = json.load(open(spec_path))
+    if not spec.get('lyric_timing'):
+        from faster_whisper import WhisperModel
+        model = WhisperModel('small', device='cpu', compute_type='int8')
+        segments, _ = model.transcribe(base + '.gen.mp3', language='en', word_timestamps=True, vad_filter=False)
+        words = [{'text': w.word.strip(), 'start': w.start, 'end': w.end, 'type': 'word'}
+                 for seg in segments for w in (seg.words or []) if w.word.strip()]
+        wpath = base + '.words.json'
+        json.dump(words, open(wpath, 'w'))
+        subprocess.run([sys.executable, os.path.join(HERE, 'lyrics_align.py'), '--spec', spec_path, '--words', wpath],
+                       check=True)
+        spec = json.load(open(spec_path))
+    meta = json.load(open(base + '.meta.json'))
+    c = float(meta.get('cut_start_s') or 0)
+    length = float(meta.get('length_s') or 1e9)
+    return [{'s': x['s'] - c, 'e': x['e'] - c, 'words': [[t, s0 - c, e0 - c] for t, s0, e0 in x['words']]}
+            for x in spec.get('lyric_timing') or [] if x['e'] - c > 0 and x['s'] - c < length - 1]
+
+
+# The photo lives in its own band and the lyrics in another, so they never overlap.
+PHOTO_BAND = {'video': (0.04, 0.68), 'short': (0.08, 0.60)}
+LYRIC_BAND = {'video': (0.70, 0.86), 'short': (0.62, 0.79)}
+
+
+def fitted(photo, size, kind, scale=1.08):
+    """The whole photo inside its band, over a soft, darkened blur of itself (never crops a person)."""
+    w, h = (round(v * scale) for v in size)
+    back = ImageOps.fit(photo, (w // 8, h // 8), Image.LANCZOS).filter(ImageFilter.GaussianBlur(6)).resize((w, h))
+    back = Image.blend(back, Image.new('RGB', (w, h), INK), 0.55)
+    top, bottom = PHOTO_BAND[kind]
+    band_h = (bottom - top) * h
+    k = min(w / scale * 0.96 / photo.width, band_h / photo.height)
+    front = photo.resize((round(photo.width * k), round(photo.height * k)), Image.LANCZOS)
+    back.paste(front, ((w - front.width) // 2, round(top * h + (band_h - front.height) / 2)))
+    return back
+
+
+def wrap(draw, words, font, max_w):
+    lines, cur = [], []
+    for i, w in enumerate(words):
+        test = ' '.join(t for t, _ in cur + [(w, i)])
+        if cur and draw.textlength(test, font=font) > max_w:
+            lines.append(cur); cur = []
+        cur.append((w, i))
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def lyric_strip(kind, words, sung, out):
+    """Transparent full-frame PNG with one lyric line: words[:sung] gold, the rest white."""
+    W, H = SIZE[kind]
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    if words:
+        d = ImageDraw.Draw(img)
+        size = 120 if kind == 'video' else 118
+        font = ImageFont.truetype(FONT, size)
+        max_w = W * (0.78 if kind == 'video' else 0.70)
+        rows = wrap(d, [w for w, _, _ in words], font, max_w)[:3]
+        line_h = int(size * 1.35)
+        # the lyric band sits under the photo band: above the player controls (video, bottom 12%) or the
+        # Shorts caption/buttons (bottom 20%), and left of the Shorts buttons (right 15%)
+        band_top, band_bottom = (v * H for v in LYRIC_BAND[kind])
+        top = band_top + (band_bottom - band_top - line_h * len(rows)) / 2
+        bottom = top + line_h * len(rows)
+        centre = W / 2 if kind == 'video' else W * 0.46
+        pad = 40
+        widths = [d.textlength(' '.join(w for w, _ in r), font=font) for r in rows]
+        box = (centre - max(widths) / 2 - pad, top - pad, centre + max(widths) / 2 + pad, bottom + pad * 0.6)
+        shade = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(shade).rounded_rectangle(box, radius=36, fill=(8, 8, 12, 150))
+        img = Image.alpha_composite(img, shade)
+        d = ImageDraw.Draw(img)
+        for r, row in enumerate(rows):
+            x = centre - widths[r] / 2
+            y = top + r * line_h
+            for w, i in row:
+                d.text((x, y), w, font=font, fill=GOLD if i < sung else WHITE)
+                x += d.textlength(w + ' ', font=font)
+    img.save(out)
+
+
+def ident_png(kind, out):
+    W, H = SIZE[kind]
+    card = Image.new('RGBA', (W, H), INK + (255,))
+    mw = int(min(W, H) * 0.62)
+    mark = official_logo().resize((mw, mw), Image.LANCZOS)
+    card.alpha_composite(mark, ((W - mark.width) // 2, (H - mark.height) // 2))
+    card.save(out)
+
+
+def bug_png(kind, out):
+    W, H = SIZE[kind]
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    size = 220 if kind == 'video' else 250
+    mark = official_logo().resize((size, size), Image.LANCZOS)
+    layer.alpha_composite(mark, (90, 80) if kind == 'video' else (110, 330))
+    layer.save(out)
+
+
+def render(spec_path, base, kind, photos, out):
+    W, H = SIZE[kind]
+    work = tempfile.mkdtemp()
+    audio = base + '.m4a'
+    total = seconds_of(audio)
+    if kind == 'short':
+        total = min(total, 178.0)
+    lines = timed_lyrics(spec_path, base)
+    if not lines:
+        raise SystemExit('REFUSED: no timed lyrics; the music channel shows lyrics only')
+
+    # background: each photo whole over its blur, slow pan, cross-fades
+    imgs = [Image.open(p).convert('RGB') for p in photos][:6]
+    seg = total / len(imgs)
+    parts = []
+    for n, im in enumerate(imgs):
+        bg = os.path.join(work, f'bg{n}.jpg')
+        fitted(im, (W, H), kind).save(bg, quality=92)
+        dur = seg + (1.0 if n < len(imgs) - 1 else 0)
+        x = f"(iw-ow)*t/{dur:.2f}" if n % 2 == 0 else f"(iw-ow)*(1-t/{dur:.2f})"
+        p = os.path.join(work, f'bg{n}.mp4')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(FPS), '-t', f'{dur:.2f}',
+                        '-i', bg, '-vf', f"crop={W}:{H}:x='{x}':y='(ih-oh)/2',setsar=1,format=yuv420p",
+                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', p], check=True)
+        parts.append((p, dur))
+    chain, offset, label = '', 0.0, '[0:v]'
+    for n in range(1, len(parts)):
+        offset += parts[n - 1][1] - 1.0
+        chain += f"{label}[{n}:v]xfade=transition=fade:duration=1:offset={offset:.2f}[x{n}];"
+        label = f'[x{n}]'
+    background = os.path.join(work, 'background.mp4')
+    cmd = ['ffmpeg', '-v', 'error', '-y']
+    for p, _ in parts:
+        cmd += ['-i', p]
+    if len(parts) > 1:
+        cmd += ['-filter_complex', chain.rstrip(';'), '-map', label]
+    cmd += ['-t', f'{total:.2f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', background]
+    subprocess.run(cmd, check=True)
+
+    # lyric overlay: one PNG per state (line with k words sung), as a timed concat list
+    blank = os.path.join(work, 'blank.png')
+    lyric_strip(kind, [], 0, blank)
+    events, n = [], 0
+    for line in lines:
+        words = line['words']
+        times = [max(0.0, line['s'])] + [max(0.0, w[1]) for w in words[1:]] + [line['e'] + 0.4]
+        for k in range(len(words)):
+            png = os.path.join(work, f'l{n:05d}.png'); n += 1
+            lyric_strip(kind, words, k + 1, png)
+            events.append((times[k], times[k + 1], png))
+    listing, t = [], 0.0
+    for s, e, png in sorted(events):
+        s = max(s, t)
+        if s >= total or e <= s:
+            continue
+        if s > t:
+            listing.append((blank, s - t))
+        listing.append((png, min(e, total) - s)); t = min(e, total)
+    if t < total:
+        listing.append((blank, total - t))
+    concat = os.path.join(work, 'lyrics.txt')
+    with open(concat, 'w') as f:
+        for png, d in listing:
+            f.write(f"file '{png}'\nduration {d:.3f}\n")
+        f.write(f"file '{listing[-1][0]}'\n")
+
+    ident, bug = os.path.join(work, 'ident.png'), os.path.join(work, 'bug.png')
+    ident_png(kind, ident); bug_png(kind, bug)
+    end = total - IDENT_OUT
+    graph = (f"[1:v]format=rgba,fps={FPS}[ly];[0:v][ly]overlay=0:0:eof_action=pass[a];"
+             f"[a][3:v]overlay=0:0:enable='between(t,{IDENT_IN},{end:.2f})'[b];"
+             f"[2:v]format=rgba,split[i1][i2];[i1]fade=t=out:st={IDENT_IN - 0.6}:d=0.6:alpha=1[ia];"
+             f"[i2]fade=t=in:st={end:.2f}:d=0.6:alpha=1[ib];"
+             f"[b][ia]overlay=0:0[c];[c][ib]overlay=0:0,format=yuv420p[v]")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', background, '-f', 'concat', '-safe', '0', '-i', concat,
+                    '-loop', '1', '-framerate', str(FPS), '-t', f'{total:.2f}', '-i', ident,
+                    '-loop', '1', '-framerate', str(FPS), '-t', f'{total:.2f}', '-i', bug, '-i', audio,
+                    '-filter_complex', graph, '-map', '[v]', '-map', '4:a', '-t', f'{total:.2f}', '-r', str(FPS),
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-profile:v', 'high', '-level', '5.1',
+                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], check=True)
+    sys.path.insert(0, REPO)
+    from standard_guard import check
+    reason = check(out, kind)
+    if reason:
+        raise SystemExit('REFUSED: ' + reason)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--spec', required=True); ap.add_argument('--base', required=True)
+    ap.add_argument('--kind', choices=['video', 'short'], required=True)
+    ap.add_argument('--photo', action='append', required=True); ap.add_argument('--out', required=True)
+    a = ap.parse_args()
+    print(render(a.spec, a.base, a.kind, a.photo, a.out))
+
+
+if __name__ == '__main__':
+    main()

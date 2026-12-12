@@ -1,6 +1,7 @@
 name: American Hip Hop and R&B build
 # Sello, 11 Dec 2026: the @AmericanHipHopandRB channel carries Mirage Tropical Records' Hip Hop and R&B/pop songs, each
-# with its own title, description and design; no Metricool. This rebuilds every new Mirage `hiphop` / `rnb` release
+# with its own title and description; no Metricool. Since 12 Dec 2026 (Sello): 4K, the only text on screen is the
+# lyrics plus the channel logo (mirage/hiphoprnb_4k.py); at most 1 video + 2 Shorts a day. This rebuilds every new Mirage `hiphop` / `rnb` release
 # (mirage/ledger.json) with mirage/hiphoprnb.py and stages it on the media branch under hiphoprnb/<DATE>/.
 # skincare-upload.yml (hourly) then publishes it with the YouTube Data API (channel key HIPHOPRNB).
 on:
@@ -31,7 +32,7 @@ jobs:
       - name: Tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config >/dev/null
-          python -m pip install --quiet pycairo numpy scipy pillow soundfile librosa pyloudnorm
+          python -m pip install --quiet pycairo numpy scipy pillow soundfile librosa pyloudnorm faster-whisper
       - name: Check out media (this channel only)
         run: |
           git clone -q --filter=blob:none --no-checkout -b media \

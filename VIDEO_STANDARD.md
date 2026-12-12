@@ -15,6 +15,13 @@ published again; earlier staged items in the old format must never be uploaded.
   never staged.
 - Shorts at most **2 min 59 s**; regular videos at most **5 min**.
 
+## Channel-specific (Sello, 12 Dec 2026)
+- **American Hip Hop & R&B (music):** no narrator; the **only text on screen is the song's lyrics** (current line,
+  sung words gold) plus the channel's official logo. Built by `mirage/hiphoprnb_4k.py`, 4K, 1 video + 2 Shorts a day.
+- **Best Earthly Memes (cartoon comedy):** narrator only; the characters do not speak lines and nothing is written
+  on screen.
+- **Global Newsflix:** every edition is narrated in English, including the non-English editions.
+
 ## Picture
 - **4K only.** Shorts 2160x3840 (9:16); videos 3840x2160 (16:9). Render natively at 4K (no 1080p upscale of
   text-heavy frames); H.264 High, yuv420p, 25-30 fps, AAC 48 kHz.
