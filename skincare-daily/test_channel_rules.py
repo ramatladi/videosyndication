@@ -1,4 +1,6 @@
 import json
+import io
+from contextlib import redirect_stdout
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +12,18 @@ import yt_publish
 
 
 class ChannelRules(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(redirect_stdout(io.StringIO()))
+
+    def test_two_matching_registrations_without_changing_shared_client(self):
+        with patch.object(yt_auth, 'client', return_value=('test', 'mock', 'localhost')), \
+                patch.object(yt_auth, 'sign_in', return_value=('fixture', 'fake_id')), \
+                patch.object(yt_auth, 'gh_secret') as saved, patch.object(yt_auth, 'confirm_registration', return_value=True):
+            yt_auth.main(['fixture.json', 'HIPHOPRNB', 'EVERYTHING'])
+            self.assertEqual([call.args[0] for call in saved.call_args_list], [
+                'YT_SK_REFRESH_HIPHOPRNB', 'YT_SK_CHANNEL_HIPHOPRNB',
+                'YT_SK_REFRESH_EVERYTHING', 'YT_SK_CHANNEL_EVERYTHING'])
+
     def test_legacy_music_only_in_correct_series(self):
         item = {'handle': '@AmericanHipHopandRB', 'standard': '4k', 'slug': 'ahr-mtr069'}
         canonical = yt_publish.manifest_item('hiphoprnb', item)

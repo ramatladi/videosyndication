@@ -9,7 +9,7 @@ import tempfile
 
 def streams(path, kind):
     raw = subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries',
-        'stream=codec_type,width,height,codec_name,profile,pix_fmt,avg_frame_rate,sample_rate:format=duration',
+        'stream=codec_type,width,height,codec_name,profile,pix_fmt,color_range,avg_frame_rate,sample_rate:format=duration',
         '-of', 'json', str(path)], timeout=120)
     data = json.loads(raw)
     video, = [s for s in data['streams'] if s['codec_type'] == 'video']
@@ -19,9 +19,13 @@ def streams(path, kind):
     print(f"Source: {video['width']}x{video['height']} at {fps} fps, {video['codec_name']} {video['profile']}, "
           f"{audio['codec_name']} {audio['sample_rate']} Hz, {duration:.2f}s")
     expected = {'short': (2160, 3840), 'video': (3840, 2160)}[kind]
+    # FFmpeg also labels full-range, planar 8-bit 4:2:0 as yuvj420p. Preserve the actual range flag.
+    # https://ffmpeg.org/doxygen/6.1/pixfmt_8h.html
+    is_420 = video['pix_fmt'] == 'yuv420p' or (
+        video['pix_fmt'] == 'yuvj420p' and video.get('color_range') == 'pc')
     if not (0 < duration <= (179 if kind == 'short' else 300) and 25 <= fps <= 30 and
             (video['width'], video['height']) == expected and video['codec_name'] == 'h264' and
-            video['profile'] == 'High' and video['pix_fmt'] == 'yuv420p' and
+            video['profile'] == 'High' and is_420 and
             audio['codec_name'] == 'aac' and len(data['streams']) == 2):
         raise ValueError('Unexpected music picture or audio format')
     return duration, int(audio['sample_rate'])
