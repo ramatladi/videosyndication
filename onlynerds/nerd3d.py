@@ -570,7 +570,8 @@ def s_surface(R, t, dur, p):
 
 
 def s_curve(R, t, dur, p):
-    """A growing curve on 3D axes: 'exp', 'logistic', 'decay', 'sine', 'linear', 'step'. Markers: [{"x":0..1,"label":".."}]."""
+    """A growing curve on 3D axes: 'exp', 'logistic', 'decay', 'sine', 'linear', 'step'. Markers: [{"x":0..1,"label":".."}].
+    Compare two curves: "kind2" ('slow', 'early', 'logistic', 'linear', 'exp', 'decay'), "label1", "label2", "color2"."""
     R.set_camera(yaw=0.35 + 0.12 * math.sin(t * 0.4), pitch=0.22, dist=6.2, target=(0, 0.3, 0))
     kind = p.get("kind", "logistic")
     xs = np.linspace(0, 1, 120)
@@ -591,6 +592,21 @@ def s_curve(R, t, dur, p):
         a, b = np.array(pts[i]), np.array(pts[i + 1])
         R.poly([a, b, b + (0, 0, -0.35), a + (0, 0, -0.35)], color, 0.35, shade=False)
         R.line(a, b, color, 0.035)
+    if p.get("kind2"):  # a second curve to compare against (e.g. "trained start" vs "random start")
+        f2 = {"exp": lambda x: (np.exp(3.2 * x) - 1) / (math.exp(3.2) - 1), "logistic": lambda x: 1 / (1 + np.exp(-10 * (x - 0.45))),
+              "slow": lambda x: 0.55 * x + 0.25, "early": lambda x: 0.35 + 0.3 * x, "linear": lambda x: x,
+              "decay": lambda x: np.exp(-4 * x)}.get(p["kind2"], lambda x: x)
+        ys2 = f2(xs)
+        pts2 = [(ox + x * Wd, oy + y * Ht, 0.02) for x, y in zip(xs[:m], ys2[:m])]
+        c2 = p.get("color2", "amber")
+        for i in range(len(pts2) - 1):
+            R.line(pts2[i], pts2[i + 1], c2, 0.035)
+        if pts2:
+            R.sphere(pts2[-1], 0.07, c2, glow=True)
+            if p.get("label2"):
+                R.label(np.array(pts2[-1]) + (0.1, -0.3, 0), p["label2"], c2, 0.026)
+        if pts and p.get("label1"):
+            R.label(np.array(pts[-1]) + (0.1, 0.3, 0), p["label1"], color, 0.026)
     if pts:
         R.sphere(pts[-1], 0.08, "red", glow=True)
         if m >= len(xs):  # once drawn, a pulse keeps travelling along the curve so the frame never freezes
@@ -611,7 +627,8 @@ def s_curve(R, t, dur, p):
 
 
 def s_bars(R, t, dur, p):
-    """3D bar chart of up to 6 values: {"values":[...], "labels":[...], "unit":".."}."""
+    """3D bar chart of up to 6 values: {"values":[...], "labels":[...], "unit":".."}; "hide_values": true for a
+    ranking where only the order matters (bars should then be in rising order left to right)."""
     vals = [float(v) for v in p.get("values", [1, 2, 3])][:6] or [1]
     labels = list(p.get("labels", []))[:6]
     n = len(vals)
@@ -629,7 +646,7 @@ def s_bars(R, t, dur, p):
             (ax, az), (bx, bz) = corners[k], corners[(k + 1) % 4]
             R.poly([(ax, y0, az), (bx, y0, bz), (bx, y1, bz), (ax, y1, az)], c, 0.95)
         R.poly([(cx_, y1, cz) for cx_, cz in corners], c, 0.95)
-        if h > 0.05:
+        if h > 0.05 and not p.get("hide_values"):
             unit = p.get("unit", "")
             txt = f"{vals[i]:g}{(' ' + unit) if unit else ''}"
             R.label((x, y1 + 0.3, 0), txt, c, 0.03)
@@ -898,39 +915,58 @@ def s_shells(R, t, dur, p):
         R.label((r * 0.7 * math.cos(math.radians(45)), 0.15 - 0.3 * i, r * 0.7 * math.sin(math.radians(45))), layers[i], c, 0.026)
 
 
-def s_robot(R, t, dur, p):
-    """Articulated robot arm reaching for targets; "targets": count, "label": text."""
-    orbit_cam(R, t, dur, dist=6.4, pitch=0.35, speed=0.1, target=(0, 0.7, 0))
-    n = int(p.get("targets", 3))
-    targets = [np.array([1.3 * math.cos(2 * math.pi * k / n), 0.2, 1.3 * math.sin(2 * math.pi * k / n)]) for k in range(n)]
-    seg = (1.1, 0.95, 0.5)
-    phase = (t / 2.2) % n
-    k = int(phase)
-    u = ease(phase - k)
-    tgt = targets[k] * u + targets[(k - 1) % n] * (1 - u)
-    yaw = math.atan2(tgt[2], tgt[0])
-    d = math.hypot(tgt[0], tgt[2])
+def _arm(R, base, tgt, seg=(1.1, 1.45)):
+    """Two-link arm from base (x,0,z) reaching tgt; returns the joints."""
+    rel = tgt - base
+    yaw = math.atan2(rel[2], rel[0])
+    d = math.hypot(rel[0], rel[2])
     h = tgt[1] - 0.4
-    L1, L2 = seg[0], seg[1] + seg[2]
+    L1, L2 = seg
     D = min(math.hypot(d, h), L1 + L2 - 1e-3)
     a2 = math.acos(max(-1, min(1, (D * D - L1 * L1 - L2 * L2) / (2 * L1 * L2))))
     a1 = math.atan2(h, d) + math.atan2(L2 * math.sin(a2), L1 + L2 * math.cos(a2))
     dirv = np.array([math.cos(yaw), 0, math.sin(yaw)])
-    j0 = np.array([0, 0.4, 0])
+    j0 = base + np.array([0, 0.4, 0])
     j1 = j0 + L1 * (dirv * math.cos(a1) + np.array([0, math.sin(a1), 0]))
     j2 = j1 + L2 * (dirv * math.cos(a1 - a2) + np.array([0, math.sin(a1 - a2), 0]))
-    R.poly([(-0.5, 0, -0.5), (0.5, 0, -0.5), (0.5, 0, 0.5), (-0.5, 0, 0.5)], "grey", 0.9)
-    R.line((0, 0, 0), j0, "grey", 0.18)
+    R.line(base, j0, "grey", 0.18)
     R.line(j0, j1, "amber", 0.14)
     R.line(j1, j2, "amber", 0.11)
     for j in (j0, j1, j2):
         R.sphere(j, 0.12, "white")
-    for q in targets:
-        R.sphere(q, 0.12, "green" if np.linalg.norm(q - j2) < 0.15 else "cyan", glow=True)
+    return j2
+
+
+def s_robot(R, t, dur, p):
+    """Robot arm(s) reaching for targets; "targets": count, "label": text, "arms": 1 or 2 (2 = a two-armed robot
+    passing an object between its hands, for bimanual tasks)."""
+    two = int(p.get("arms", 1)) >= 2
+    if two:  # face the robot so both arms are always in view
+        R.set_camera(yaw=0.35 * math.sin(0.25 * t), pitch=0.38, dist=6.2, target=(0, 0.8, 0.4))
+    else:
+        orbit_cam(R, t, dur, dist=6.4, pitch=0.35, speed=0.1, target=(0, 0.7, 0))
     R.poly([(-2.2, 0, -2.2), (2.2, 0, -2.2), (2.2, 0, 2.2), (-2.2, 0, 2.2)], (0.1, 0.14, 0.22), 0.5, shade=False)
+    if two:
+        R.poly([(-1.45, 0, -0.4), (1.45, 0, -0.4), (1.45, 0, 0.4), (-1.45, 0, 0.4)], "grey", 0.9)
+        # an object moves in an arc in front; both hands hold it from either side
+        a = 0.6 * math.sin(t * 0.8)
+        obj = np.array([0.55 * math.sin(a), 1.0 + 0.25 * math.sin(t * 1.1), 1.0 + 0.2 * math.cos(a)])
+        R.sphere(obj, 0.2, "green", glow=True)
+        for sx in (-1, 1):
+            _arm(R, np.array([1.1 * sx, 0, 0]), obj + np.array([0.22 * sx, 0, 0]), seg=(1.1, 1.1))
+    else:
+        n = int(p.get("targets", 3))
+        targets = [np.array([1.3 * math.cos(2 * math.pi * k / n), 0.2, 1.3 * math.sin(2 * math.pi * k / n)]) for k in range(n)]
+        phase = (t / 2.2) % n
+        k = int(phase)
+        u = ease(phase - k)
+        tgt = targets[k] * u + targets[(k - 1) % n] * (1 - u)
+        R.poly([(-0.5, 0, -0.5), (0.5, 0, -0.5), (0.5, 0, 0.5), (-0.5, 0, 0.5)], "grey", 0.9)
+        j2 = _arm(R, np.array([0.0, 0, 0]), tgt)
+        for q in targets:
+            R.sphere(q, 0.12, "green" if np.linalg.norm(q - j2) < 0.15 else "cyan", glow=True)
     if p.get("label"):
         R.label((0, 2.4, 0), p["label"], "white", 0.03)
-
 
 def s_chip(R, t, dur, p):
     """Microchip / computer: grid of blocks with signal pulses along traces; "label", "blocks": labels for 4 blocks."""

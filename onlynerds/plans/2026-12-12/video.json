@@ -3,13 +3,13 @@
  "field": "Robotics",
  "url": "https://globalnewsflix.com/f/d0025291d1821e32/teaching-a-robot-a-new-task-in-under-an-hour",
  "title": "This Robot Learns a New Skill in Under an Hour, From Scratch",
- "hook": "Teaching a robot a new job usually takes days. This one learns from scratch in less than an hour.",
+ "hook": "Teaching a robot a new job usually means a long preparation stage first. This one learns from scratch, and most tasks take under forty minutes.",
  "summary": "Robot learning explained in 3D: live imitation trains a two-armed robot from random settings while a person corrects it in real time. Seven of nine real tasks reached 88 to 100 percent success in 17 to 40 minutes, with no offline demonstrations or reward model.",
  "scenes": [
   {
    "type": "robot",
    "params": {
-    "targets": 3,
+    "arms": 2,
     "label": "new task"
    },
    "say": "Picture a robot with two arms that has never seen a task before. Maybe it's folding something, or fitting two parts together. The usual way to teach it takes a long time. First people record lots of demonstrations. Then the robot trains on them offline. Only after that does it start practicing for real.",
@@ -63,11 +63,14 @@
   {
    "type": "curve",
    "params": {
-    "kind": "exp",
+    "kind": "logistic",
+    "kind2": "early",
+    "label1": "random start",
+    "label2": "trained start",
     "markers": [
      {
       "x": 0.3,
-      "label": "random start pulls ahead"
+      "label": "overtakes"
      }
     ]
    },
@@ -75,15 +78,21 @@
    "chapter": "Why live corrections win"
   },
   {
-   "type": "versus",
+   "type": "bars",
    "params": {
-    "left": "saved in batches",
-    "right": "used instantly",
-    "mode": "size",
-    "left_value": 2,
-    "right_value": 1
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "labels": [
+     "offline demos",
+     "saved in batches",
+     "used instantly"
+    ],
+    "hide_values": true
    },
-   "say": "The second question was about timing. How fast does a correction need to reach the robot? They compared three options. Corrections used instantly beat corrections saved up in batches, and both beat offline demonstrations, with the same amount of data. Fully online learning also took half the clock time of the batch approach.",
+   "say": "The second question was about timing. How fast does a correction need to reach the robot? They compared three options. Corrections used instantly beat corrections saved up in batches, and both beat offline demonstrations, with the same amount of data. And instant corrections took half the clock time of the batch approach.",
    "chapter": "When corrections arrive"
   },
   {
@@ -101,43 +110,47 @@
    "chapter": "How live imitation works"
   },
   {
-   "type": "network",
-   "params": {
-    "count": 40
-   },
-   "say": "There's no offline stage at all. No critic judging each move, and no reward model scoring the results. Just the robot, a person, and a loop of trying and correcting.",
-   "chapter": "No offline stage"
-  },
-  {
    "type": "robot",
    "params": {
-    "targets": 5,
+    "arms": 2,
     "label": "precise fix"
    },
    "say": "Some jobs need very precise final touches. For those, the team adds an extra layer of reinforcement learning on top, a small correction that learns by trial and error. It reuses the data already collected, so it still needs nothing recorded in advance.",
    "chapter": "Extra precision"
   },
   {
-   "type": "bars",
+   "type": "chip",
    "params": {
-    "values": [
-     100,
-     88
-    ],
-    "labels": [
-     "best of the 7",
-     "lowest of the 7"
-    ],
-    "unit": "% success"
+    "label": "all it needs",
+    "blocks": [
+     "robot",
+     "person",
+     "try",
+     "correct"
+    ]
+   },
+   "say": "So there's no offline stage at all. No critic judging each move, and no reward model scoring the results. Just the robot, a person, and a loop of trying and correcting.",
+   "chapter": "No offline stage"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "88-100%",
+    "label": "7 of 9 tasks, 17-40 min"
    },
    "say": "Then the real test. Nine everyday two-armed tasks on a real robot. Seven of them reached between eighty eight and one hundred percent success, within seventeen to forty minutes of switching the robot on.",
    "chapter": "The results"
   },
   {
-   "type": "stat",
+   "type": "curve",
    "params": {
-    "value": "63-69%",
-    "label": "hardest 2 tasks, 1 hour"
+    "kind": "logistic",
+    "markers": [
+     {
+      "x": 0.9,
+      "label": "63-69% after 1 hour"
+     }
+    ]
    },
    "say": "The two hardest tasks were tougher. They reached sixty three to sixty nine percent success within an hour. Good progress, but not finished.",
    "chapter": "The two hardest tasks"
@@ -159,14 +172,14 @@
    "chapter": "Against older methods"
   },
   {
-   "type": "curve",
+   "type": "chip",
    "params": {
-    "kind": "decay",
-    "markers": [
-     {
-      "x": 0.8,
-      "label": "under an hour"
-     }
+    "label": "limits",
+    "blocks": [
+     "4 of 9 compared",
+     "hardest: 63-69%",
+     "",
+     ""
     ]
    },
    "say": "There are limits. Only four tasks were compared with older methods, and the two hardest tasks still have a way to go. But the big idea is clear. Skip the long preparation, and let the robot learn while someone guides it.",
@@ -177,7 +190,7 @@
    "params": {
     "points": 30
    },
-   "say": "If that holds up, setting up a robot for a new job could drop from days to well under an hour. And that could bring useful robots into a lot more workplaces.",
+   "say": "If that holds up, setting up a robot for a new job could shrink to tens of minutes. And that could bring useful robots into a lot more workplaces.",
    "chapter": "Why it matters"
   }
  ],
@@ -192,5 +205,5 @@
   "robotics explained",
   "machine learning"
  ],
- "rev": 5
+ "rev": 6
 }

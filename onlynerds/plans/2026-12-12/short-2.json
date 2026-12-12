@@ -7,16 +7,20 @@
  "summary": "Meditation and the brain, explained in 3D: after six weeks, Hare Krishna and Sa Ta Na Ma mantra meditation pushed front-to-top brain synchrony in opposite directions in EEG alpha waves, and short time windows told the groups apart 78.2 percent of the time.",
  "scenes": [
   {
-   "type": "network",
+   "type": "versus",
    "params": {
-    "count": 36
+    "left": "Sa Ta Na Ma",
+    "right": "Hare Krishna",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 2
    },
    "say": "Researchers followed people new to meditation for six weeks. One group repeated a short four syllable mantra, Sa Ta Na Ma. The other repeated the longer, rhythmic Hare Krishna mantra."
   },
   {
    "type": "wave",
    "params": {
-    "mode": "standing"
+    "mode": "interference"
    },
    "say": "They recorded brain waves with twelve electrodes over the front and top of the head, focusing on alpha waves. And they measured how well pairs of brain areas stayed in step with each other over time."
   },
@@ -32,19 +36,12 @@
    "say": "Here's the twist. After Hare Krishna practice, the front and top of the brain became more in sync. After Sa Ta Na Ma practice, they became less in sync. Same kind of meditation, opposite effects."
   },
   {
-   "type": "bars",
+   "type": "wave",
    "params": {
-    "values": [
-     10,
-     12
-    ],
-    "labels": [
-     "10 Hz",
-     "12 Hz"
-    ],
-    "unit": "upper alpha"
+    "mode": "packet",
+    "label": "10-12 Hz: upper alpha"
    },
-   "say": "The difference was strongest in the upper alpha range, between ten and twelve beats per second."
+   "say": "The difference was strongest in the upper alpha range, between ten and twelve cycles per second."
   },
   {
    "type": "stat",
@@ -52,7 +49,7 @@
     "value": "78.2%",
     "label": "accuracy from short windows"
    },
-   "say": "Averaging over a whole session hid most of it. But a computer looking at short slices of time could tell the two groups apart up to seventy eight point two percent of the time. The study was small and early, but it suggests the way brain teamwork changes moment to moment carries real information."
+   "say": "Averaging over a whole session hid most of it. But a computer looking at short slices of time could tell the two groups apart up to seventy eight point two percent of the time. This was an early study, but it suggests the way brain teamwork changes moment to moment carries real information."
   }
  ],
  "seo_title": "Two Mantra Meditations Changed the Brain in Opposite Ways: EEG Alpha Waves Explained",
@@ -66,5 +63,5 @@
   "Sa Ta Na Ma",
   "meditation research"
  ],
- "rev": 5
+ "rev": 6
 }
