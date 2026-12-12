@@ -25,13 +25,14 @@
    "say": "Now shine light on it, so that energy piles up in the electrons. At first, the electrons boost both directions of spin by exactly the same amount. It's a perfect tie."
   },
   {
-   "type": "versus",
+   "type": "curve",
    "params": {
-    "left": "clockwise",
-    "right": "counterclockwise",
-    "mode": "grow",
-    "left_value": 2,
-    "right_value": 1
+    "kind": "logistic",
+    "kind2": "loser",
+    "label1": "clockwise wins",
+    "label2": "counterclockwise",
+    "color": "cyan",
+    "color2": "amber"
    },
    "say": "But the two spins feed on the same supply of energy, and each one starves the other about twice as hard as it starves itself. So a tiny random nudge decides the winner, and one direction takes over completely."
   },
@@ -80,5 +81,5 @@
   "light-controlled materials",
   "2D materials"
  ],
- "rev": 6
+ "rev": 7
 }

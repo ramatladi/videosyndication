@@ -571,7 +571,7 @@ def s_surface(R, t, dur, p):
 
 def s_curve(R, t, dur, p):
     """A growing curve on 3D axes: 'exp', 'logistic', 'decay', 'sine', 'linear', 'step'. Markers: [{"x":0..1,"label":".."}].
-    Compare two curves: "kind2" ('slow', 'early', 'logistic', 'linear', 'exp', 'decay'), "label1", "label2", "color2"."""
+    Compare two curves: "kind2" ('slow', 'early', 'logistic', 'linear', 'exp', 'decay', 'loser' = rises with the first then dies away: a competition one side wins), "label1", "label2", "color2"."""
     R.set_camera(yaw=0.35 + 0.12 * math.sin(t * 0.4), pitch=0.22, dist=6.2, target=(0, 0.3, 0))
     kind = p.get("kind", "logistic")
     xs = np.linspace(0, 1, 120)
@@ -595,7 +595,8 @@ def s_curve(R, t, dur, p):
     if p.get("kind2"):  # a second curve to compare against (e.g. "trained start" vs "random start")
         f2 = {"exp": lambda x: (np.exp(3.2 * x) - 1) / (math.exp(3.2) - 1), "logistic": lambda x: 1 / (1 + np.exp(-10 * (x - 0.45))),
               "slow": lambda x: 0.55 * x + 0.25, "early": lambda x: 0.35 + 0.3 * x, "linear": lambda x: x,
-              "decay": lambda x: np.exp(-4 * x)}.get(p["kind2"], lambda x: x)
+              "decay": lambda x: np.exp(-4 * x),
+              "loser": lambda x: 0.6 / (1 + np.exp(-12 * (x - 0.3))) * np.exp(-5 * np.clip(x - 0.42, 0, None))}.get(p["kind2"], lambda x: x)
         ys2 = f2(xs)
         pts2 = [(ox + x * Wd, oy + y * Ht, 0.02) for x, y in zip(xs[:m], ys2[:m])]
         c2 = p.get("color2", "amber")
