@@ -570,12 +570,60 @@ def angle_scenes(ang, f, p, it, sp, intro, how, ben, desc, pics, short, size):
     return sc
 
 
+def review_for_day(date, section='products'):
+    path = os.path.join(HERE, 'reviews', date + '.json')
+    if not os.path.isfile(path):
+        return {}
+    with open(path) as fp:
+        records = json.load(fp)
+    if records['date'] != date:
+        raise ValueError('Image review belongs to a different release')
+    return records.get(section, {})
+
+
+def review_selection(entries, approved, skip=()):
+    """Match the exact source hashes for this SKU, regardless of the order of the store's images."""
+    if not approved:
+        return entries
+    by_hash = {x['sha256']: x for x in entries if x['file'] not in skip}
+    if approved[0] not in by_hash:
+        return []
+    return [by_hash[digest] for digest in approved if digest in by_hash]
+
+
+def apply_reviewed_copy(item, selection, listing, copy, images):
+    """Match the release, variant, source and format before using a reviewed script."""
+    if not copy or (copy['domain'], copy['format'], copy['variant_id']) != (
+            item['domain'], item['format'], selection['variant_id']):
+        return False
+    if copy['body_sha256'] != hashlib.sha256(listing['body'].encode()).hexdigest():
+        raise ValueError('Product listing changed since editorial review')
+    scenes = []
+    for n, (chapter, narration) in enumerate(copy['segments']):
+        kind = 'cover' if n == 0 else 'end' if n == len(copy['segments']) - 1 else 'figure'
+        row = dict(type=kind, say=narration, chapter=chapter)
+        if kind == 'figure':
+            row['image'] = images[(n - 1) % len(images)]
+        scenes.append(row)
+    item.update(scenes=scenes, title=copy['title'], lead=copy['lead'], facts=copy['facts'])
+    item['thumb']['text'] = copy['cover']
+    return True
+
+
 def write(date):
     os.makedirs(STORE, exist_ok=True)
-    pl = json.load(open(f'{WORK}/{date}/plan.json')); cat = {p['handle']: p for p in json.load(open(pl['catalog']))['products']}
+    pl = json.load(open(f'{WORK}/{date}/plan.json'))
+    catalog = json.load(open(pl['catalog']))
+    cat = {p['handle']: p for p in catalog['products']}
+    checked = date
+    if catalog.get('fetched'):
+        fetched = dt.datetime.fromisoformat(catalog['fetched'].replace('Z', '+00:00'))
+        checked = fetched.astimezone(dt.timezone(dt.timedelta(hours=2))).date().isoformat()
     imgs = json.load(open(f'{WORK}/{date}/images.json')); H = history(os.environ.get('SK_MEDIA', '/tmp/launch-media'))
     used_titles = {h['title'].lower() for h in H}; base = json.load(open(f'{LAUNCH}/features.json'))
     prev_says, prev_urls = prior_scripts(os.environ.get('SK_MEDIA', '/tmp/launch-media'), date)
+    reviewed = review_for_day(date)
+    editorial = review_for_day(date, 'editorial')
     vids, problems, k = [], [], 0
     for n, it in enumerate(pl['items']):
         if it.get('existing'): continue  # heal: already staged on that day
@@ -583,8 +631,12 @@ def write(date):
         name = clean(p['title']); N = tcase(name); sp = spoken(name)
         L = imgs.get(it['sku'], [])
         if len(L) < 2: problems.append((it, 'fewer than 2 store images')); continue
-        for x in L: shutil.copy(f"{WORK}/{date}/img/{x['file']}", f"{STORE}/{x['file']}")
         skip = json.load(open(f'{WORK}/{date}/skip.json')) if os.path.exists(f'{WORK}/{date}/skip.json') else []
+        L = review_selection(L, reviewed.get(it['sku']), skip)
+        if not L or L[0]['file'] in skip:
+            problems.append((it, 'reviewed packshot unavailable or rejected')); continue
+        for x in L:
+            shutil.copy(f"{WORK}/{date}/img/{x['file']}", f"{STORE}/{x['file']}")
         ok = [x for x in L[1:] if not NOPE.search(x['url']) and x['file'] not in skip]
         seen = set().union(*[u for s_, u in prev_urls.items() if s_ and any(s_ == y['sku'] for y in pl['items'] if y['title'] == p['title'])] or [set()]) | prev_urls.get(it['sku'], set())
         pics = [x['file'] for x in ok if x['url'].split('?')[0] not in seen] + [x['file'] for x in ok if x['url'].split('?')[0] in seen] or [L[0]['file']]
@@ -688,8 +740,13 @@ def write(date):
         chprev = [t for dom_, d_, t in PRIOR_BY_DOMAIN.get(key, []) if dom_ == it['domain'] and abs((D - dt.date.fromisoformat(d_)).days) < WINDOW]
         ov = lambda sc_: (round(max((overlap(' '.join(x['say'] for x in sc_), q, name) for q in allprev), default=0), 2),
                           round(max((overlap(' '.join(x['say'] for x in sc_), q, name) for q in chprev), default=0), 2))
-        item['angle'] = 'standard'; g, c = ov(item['scenes'])
-        if g > 0.6 and allprev:
+        try:
+            edited = apply_reviewed_copy(item, it, p, editorial.get(it['sku']), pics)
+        except ValueError as exc:
+            problems.append((it, str(exc))); continue
+        item['angle'] = 'reviewed' if edited else 'standard'
+        g, c = ov(item['scenes'])
+        if g > 0.6 and allprev and not edited:
             cands = [(g, 'standard', item['scenes'], c)]
             for ang in rot(['ingredients', 'routine', 'sizes'], kprev + n):
                 alt = angle_scenes(ang, f, p, it, sp, intro, how, ben, desc, pics, short, size)
@@ -716,7 +773,7 @@ def write(date):
         ke = kit_check(f, item)
         if ke: problems.append((it, 'kit: ' + '; '.join(ke))); continue
         vids.append(item)
-    spec = {'checked': date, 'note': f'{date} daily batch (skincare-daily/sk.py)', 'channels': base['channels'], 'videos': vids}
+    spec = {'checked': checked, 'note': f'{date} daily batch (skincare-daily/sk.py)', 'channels': base['channels'], 'videos': vids}
     json.dump(spec, open(f'{WORK}/{date}/features.json', 'w'), indent=1, ensure_ascii=False)
     json.dump([{'item': {k: v for k, v in a.items()}, 'problem': b} for a, b in problems], open(f'{WORK}/{date}/write_problems.json', 'w'), indent=1)
     sys.path.insert(0, LAUNCH); sys.argv = ['x']
@@ -773,10 +830,11 @@ def thumbs(date, only=()):
         # more candidates (29 Nov): the SKU's other listing images that passed the image review (skip.json) and the NOPE filter
         skip_ = json.load(open(f'{w}/skip.json')) if os.path.exists(f'{w}/skip.json') else []
         allimg = json.load(open(f'{w}/images.json')) if os.path.exists(f'{w}/images.json') else {}
-        photos += [x['file'] for x in allimg.get(v['sku'], [])[1:] if x['file'] not in skip_ and not NOPE.search(x['url'])
+        candidates = review_selection(allimg.get(v['sku'], []), review_for_day(date).get(v['sku']), skip_)
+        photos += [x['file'] for x in candidates[1:] if x['file'] not in skip_ and not NOPE.search(x['url'])
                    and x['file'] not in photos and os.path.exists(f"{STORE}/{x['file']}")]
         best = None
-        texts = list(dict.fromkeys([v['thumb']['text'], THUMB_FALLBACK[CH[v['domain']][1]], 'How to use it'] + [t for L in ANGLE_THUMB.values() for t in L]))
+        texts = [v['thumb']['text']] if v.get('angle') == 'reviewed' else list(dict.fromkeys([v['thumb']['text'], THUMB_FALLBACK[CH[v['domain']][1]], 'How to use it'] + [t for L in ANGLE_THUMB.values() for t in L]))
         for lay, txt in [(l, t) for t in texts for l in ['right', 'left', 'center', 'split'] + [('photo', p, c) for p in photos for c in ((0.5, 0.4), (0.5, 0.1), (0.5, 0.9))]]:
             if best and best[0] >= 48: break
             th = {'text': txt, 'kicker': v['thumb']['kicker']}
@@ -814,6 +872,7 @@ def stage(date, media):
     src = {x['file']: dict(file=x['file'], sku=s, source=x['url'], sha256=x['sha256'], role='packshot (variant image)' if i == 0 else 'listing image')
            for s, L in imgs.items() for i, x in enumerate(L)}
     os.makedirs(f'{dst}/images', exist_ok=True)
+    reviewed = review_for_day(date)
     old = json.load(open(f'{dst}/manifest.json')) if os.path.exists(f'{dst}/manifest.json') else {'items': []}
     items = {i['slug']: i for i in old['items']}; failed = []
     for v in spec['videos']:
@@ -831,6 +890,16 @@ def stage(date, media):
             failed.append((v['domain'], v['slot_sast'], v['slug'], 'retired/occupied slot, duplicate or invalid media'))
             continue
         if not (r['pass'] and c['ok']): failed.append((v['domain'], v['slot_sast'], v['slug'], 'qa' if not r['pass'] else 'too similar to an earlier thumbnail')); continue
+        approved = reviewed.get(v['sku'])
+        if approved:
+            used = {v['packshot']} | {s['image'] for s in v['scenes'] if s.get('image')}
+            if v.get('thumb', {}).get('photo'):
+                used.add(v['thumb']['photo'])
+            if (src[v['packshot']]['sha256'] != approved[0] or
+                    any(src[name]['sku'] != v['sku'] or src[name]['sha256'] not in approved for name in used)):
+                failed.append((v['domain'], v['slot_sast'], v['slug'], 'images do not match release review'))
+                continue
+            src[v['packshot']]['role'] = 'packshot (reviewed variant image)'
         d = f"{dst}/renders/{v['domain']}"; os.makedirs(d, exist_ok=True); files = {}
         for ext, nm in (('.mp4', '.mp4'), ('.jpg', '.jpg')):
             shutil.copy2(f"{out}/{v['slug']}{ext}", f"{d}/{v['slug']}{nm}"); files[nm] = f"{base}/renders/{v['domain']}/{v['slug']}{nm}"
@@ -840,7 +909,7 @@ def stage(date, media):
         meta = json.load(open(f"{out}/{v['slug']}.json"))
         items[v['slug']] = {'domain': v['domain'], 'handle': CH[v['domain']][0], 'slot_sast': f"{date} {v['slot_sast']}", 'format': v['format'],
             'slug': v['slug'], 'sku': v['sku'], 'variant': v['variant'], 'selection': {'tier': v['tier'], 'why': v['tier_why']},
-            'product': {'name': v['product_name'], 'listing_url': v['product_url'], 'checked': date, 'packshot': f"{base}/images/{v['packshot']}",
+            'product': {'name': v['product_name'], 'listing_url': v['product_url'], 'checked': spec['checked'], 'packshot': f"{base}/images/{v['packshot']}",
                         'packshot_sha256': src[v['packshot']]['sha256'], 'packshot_source': src[v['packshot']]['source']},
             'title': meta['title'], 'description': meta['description'], 'tags': meta['tags'], 'category': 'Howto & Style',
             'default_language': 'en', 'audio_language': 'en', 'made_for_kids': False, 'paid_promotion': True, 'altered_or_synthetic_content': False,

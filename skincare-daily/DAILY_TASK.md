@@ -92,7 +92,14 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    `python3 skincare-daily/sk.py ingest DATE <bundle paths>` (SHA-256 checked per image).
 5. **Look at the images**: build a labelled contact sheet per 6 products from `skwork/DATE/img` and view it. Add any
    before/after, clinical-claim, percentage, review/quote, award or person-of-note image to `skwork/DATE/skip.json`
-   (file names). Packshots (index 00) must show the exact product and size.
+   (file names). The packshot must show the exact product and size. Use index 00 unless the dated
+   review in `skincare-daily/reviews/` specifies a verified plain shot from that exact listing. For the 13 December
+   2026 batch the approved clear 30 mL bottle for SKU 111508 replaces a default image containing promotional text.
+   The review selects source images by SKU and SHA-256 for scenes and thumbnails. Reject any outdated packshot,
+   inspect any new product separately and still check every final render. The 13 December review corresponds to
+   the `skincare-inputs` artifact from run 48952775011. Use it only while fresh and while the ledger still matches.
+   The same review includes edited narration and metadata for those 12 specific variants, channels and formats.
+   Check the latest listing and final video before staging. A changed product description needs fresh review.
 6. **Write + render**: `SK_MEDIA=/tmp/launch-media python3 skincare-daily/sk.py write DATE` (prints kit/text/overlap
    problems; a slot with a problem is replanned with the next product). If a replanned product has no images yet
    ("fewer than 2 store images"), run `fetchjs` again (it queues only the missing SKUs), ingest, and `write` again.
