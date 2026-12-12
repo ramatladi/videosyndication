@@ -92,3 +92,9 @@ out.length+' products'
   dermalogica.co.za or cdn.shopify.com, so no catalog or images could be brought in and 12 Dec was not produced. Heal refreshed
   the ledgers only (no missing renders; 50 `no_row` gaps over 13 Nov-8 Dec, unchanged). Needs a download path that saves
   without a dialog (or the store/CDN allowed in the workspace network settings) before the next run.
+- 12 Dec 2026 run (for 13 Dec): store reachable in the built-in browser and the catalog snapshot built in the page (138 products),
+  but the download again opened a save dialog and no file reached ~/Downloads. The `skincare-inputs` artifact of run 48952775011
+  (the one the 13 Dec review matches) could not be fetched either: its blob-storage URL is blocked from the workspace, and fetching
+  it from the Mac shell was refused. 13 Dec not produced; heal found 12 Dec never staged (12 expired slots), ledgers unchanged.
+  Needs one of: blob storage (productionresultssa12.blob.core.windows.net) or dermalogica.co.za + cdn.shopify.com allowed in the
+  workspace network settings, or a built-in-browser download that saves without a dialog.
