@@ -41,8 +41,8 @@ published again; earlier staged items in the old format must never be uploaded.
 3. Anything that fails is fixed and rebuilt; never staged.
 
 ## Publishing hand-off
-The old publishers (`skincare-upload.yml`, `acne-upload.yml`, `hiphoprnb-build.yml`) were **disabled** on
-11 Dec 2026 and the queued Acne Medicine jobs were **held**, so no old-format item goes out. They stay disabled
-until Sello (or a session he is working in) has looked at a channel's first 4K batch and switches its publisher
-back on. Scheduled runs never re-enable a publisher themselves: they stage the 4K batch, report it as
-"staged, waiting for the publisher to be re-enabled", and never stage or upload an old-format item.
+Sello (12 Dec 2026) asked for the publishers to run again without waiting for his review. They do so behind an
+upload-time guard: `standard_guard.py` probes every file just before upload, and anything that is not 4K in the
+right orientation, runs over its limit or has no audio is marked `WITHDRAWN_OLD_FORMAT` and never uploaded.
+Caption files are never uploaded. The five old-format Acne Medicine jobs held in the Cloudflare worker on
+11 Dec 2026 stay held.

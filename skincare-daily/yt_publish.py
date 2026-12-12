@@ -64,6 +64,10 @@ class WrongVideo(Fail):
     pass
 
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from standard_guard import check as standard_check  # noqa: E402
+
+
 def sanitize(text):
     text = str(text)
     for k, v in os.environ.items():
@@ -424,6 +428,8 @@ def main(argv):
                 json.dump(LL, open(ledger_path + '.tmp', 'w'), indent=2); os.replace(ledger_path + '.tmp', ledger_path)
             media.push(rel, f'yt: {day} {it["handle"]} {it["slug"]} {r["status"]}')
 
+        if r.get('status') == 'WITHDRAWN_OLD_FORMAT':
+            continue
         if r.get('status') in ('FAILED', 'NEEDS_REVIEW'):
             needs_person.append(f'{day} {it["handle"]} {it["slug"]}: {r["status"]} {r.get("error", "")}')
             continue
@@ -462,6 +468,12 @@ def main(argv):
                     fetch(it['media_url'], it.get('sha256'), tmp)
                 except (urllib.error.URLError, TimeoutError) as e:
                     raise NoSession(f'video download failed: {type(e).__name__}') from None
+                reason = standard_check(tmp, it.get('format', 'video'))
+                if reason:   # Sello's 4K narrator-only standard: never upload an old-format file
+                    os.remove(tmp)
+                    persist(status='WITHDRAWN_OLD_FORMAT', error=reason)
+                    summary.append(f'{it["handle"]} {it["slot_sast"]} withdrawn: {reason}')
+                    continue
                 marker = 'skref' + secrets.token_hex(6)
                 persist(status='UPLOADING', upload_marker=marker, publish_at=publish_at, overdue=overdue,
                         upload_started=iso(dt.datetime.now(dt.timezone.utc)), error=None)
@@ -490,6 +502,8 @@ def main(argv):
                         ('captions', 'captions_url', 'captions_sha256', '.srt',
                          lambda p: add_captions(ch, r['video_id'], p, it.get('default_language', 'en')))):
                     if r.get(kind) == 'done' or not it.get(url_k) or quota_hit:
+                        continue
+                    if kind == 'captions':   # standard: no caption files
                         continue
                     if kind == 'captions' and os.environ.get('YT_SK_CAPTIONS') != '1':   # 400 quota units each
                         continue

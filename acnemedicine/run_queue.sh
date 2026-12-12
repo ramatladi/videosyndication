@@ -30,6 +30,7 @@ for q in acnemedicine/queue/*.json; do
   res="acnemedicine/results/$id.json"; st=$(status_of "$res")
   case "$st" in
     VERIFIED) cleanup "$id" || rc=1; continue ;;
+    WITHDRAWN_OLD_FORMAT) continue ;;
     FAILED|NEEDS_REVIEW) echo "$id: $st - needs a person"; rc=1; continue ;;
   esac
   video="$work/$id.mp4"; : > "$video"
