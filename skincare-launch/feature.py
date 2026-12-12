@@ -158,15 +158,25 @@ def scene_frame(v, index):
     with Image.open(logo_file) as source:
         logo = source.convert('RGBA')
     logo.thumbnail((1120, 370) if bookend else (650, 160), Image.Resampling.LANCZOS)
+    # A side-by-side composition gives landscape product portraits their full safe height.
+    # Keep opening marks and all portrait layouts centered on their original safe area.
+    align = v.get('product_alignment') if not (bookend or short) else None
     x = cx - logo.width // 2 if bookend else x0 + 34
+    if align == 'left':
+        x = x1 - 34 - logo.width
     y = y0 + 28
     ImageDraw.Draw(frame).rounded_rectangle((x-34, y0, x+logo.width+34, y+logo.height+28),
                                            radius=36, fill='white')
     frame.paste(logo, (x, y), logo)
     top = y + logo.height + 28 + (110 if short else 55)
-    # The subject always fits entirely below the logo, including on end frames.
-    subject = ImageOps.contain(photo, (x1-x0, y1-top), Image.Resampling.LANCZOS)
-    frame.paste(subject, (cx - subject.width//2, top + (y1-top-subject.height)//2))
+    if align in ('left', 'right'):
+        # The product and mark occupy disjoint halves. Preserve every edge of the original photo.
+        subject = ImageOps.contain(photo, (cx-x0-64, y1-y0), Image.Resampling.LANCZOS)
+        center = (x0+cx)//2 if align == 'left' else (cx+x1)//2
+        frame.paste(subject, (center-subject.width//2, y0+(y1-y0-subject.height)//2))
+    else:
+        subject = ImageOps.contain(photo, (x1-x0, y1-top), Image.Resampling.LANCZOS)
+        frame.paste(subject, (cx - subject.width//2, top + (y1-top-subject.height)//2))
     return frame
 
 
