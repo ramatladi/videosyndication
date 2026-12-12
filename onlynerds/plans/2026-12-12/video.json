@@ -26,7 +26,7 @@
      "deploy"
     ]
    },
-   "say": "Most research tries to squeeze more learning out of every example. That's called sample efficiency. But this team asked a different question. How much actual clock time does a person spend waiting before the robot is useful?",
+   "say": "Most robot learning research tries to squeeze more learning out of every example. But this team asked a different question. How much actual clock time does a person spend waiting before the robot is useful?",
    "chapter": "Why clock time matters"
   },
   {
@@ -138,17 +138,19 @@
     "value": "88-100%",
     "label": "7 of 9 tasks, 17-40 min"
    },
-   "say": "Then the real test. Nine everyday two-armed tasks on a real robot. Seven of them reached between eighty eight and one hundred percent success, within seventeen to forty minutes of switching the robot on.",
+   "say": "Then the real test. Nine real two-armed tasks on a real robot. Seven of them reached between eighty eight and one hundred percent success, within seventeen to forty minutes of switching the robot on.",
    "chapter": "The results"
   },
   {
    "type": "curve",
    "params": {
     "kind": "logistic",
+    "level": 0.66,
+    "y_label": "% success",
     "markers": [
      {
-      "x": 0.9,
-      "label": "63-69% after 1 hour"
+      "x": 0.92,
+      "label": "hardest 2: 63-69% within 1 hour"
      }
     ]
    },
@@ -205,5 +207,5 @@
   "robotics explained",
   "machine learning"
  ],
- "rev": 6
+ "rev": 7
 }

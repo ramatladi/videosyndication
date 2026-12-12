@@ -395,7 +395,10 @@ def rot_x(a):
 
 def orbit_cam(R, t, dur, dist=6.0, pitch=0.38, speed=0.12, yaw0=0.5, target=(0, 0, 0), push=0.12):
     u = t / max(dur, 0.01)
-    R.set_camera(yaw=yaw0 + speed * t, pitch=pitch + 0.05 * math.sin(t * 0.3), dist=dist * (1 - push * ease(u)), target=target)
+    # swing gently instead of spinning round, so flat subjects (networks, lattices, boards) never turn edge-on
+    swing = 0.42
+    R.set_camera(yaw=yaw0 + swing * math.sin(speed * t / swing), pitch=pitch + 0.05 * math.sin(t * 0.3),
+                 dist=dist * (1 - push * ease(u)), target=target)
 
 
 def grow(t, start=0.0, length=1.2):
@@ -571,6 +574,7 @@ def s_surface(R, t, dur, p):
 
 def s_curve(R, t, dur, p):
     """A growing curve on 3D axes: 'exp', 'logistic', 'decay', 'sine', 'linear', 'step'. Markers: [{"x":0..1,"label":".."}].
+    "level": 0..1 caps the main curve (e.g. 0.66 for 66% on a 0-100% axis; add "y_label").
     Compare two curves: "kind2" ('slow', 'early', 'logistic', 'linear', 'exp', 'decay', 'loser' = rises with the first then dies away: a competition one side wins), "label1", "label2", "color2"."""
     R.set_camera(yaw=0.35 + 0.12 * math.sin(t * 0.4), pitch=0.22, dist=6.2, target=(0, 0.3, 0))
     kind = p.get("kind", "logistic")
@@ -578,7 +582,7 @@ def s_curve(R, t, dur, p):
     f = {"exp": lambda x: (np.exp(3.2 * x) - 1) / (math.exp(3.2) - 1), "logistic": lambda x: 1 / (1 + np.exp(-10 * (x - 0.45))),
          "decay": lambda x: np.exp(-4 * x), "sine": lambda x: 0.5 + 0.45 * np.sin(4 * math.pi * x), "linear": lambda x: x,
          "step": lambda x: (x > 0.5).astype(float) * 0.85 + 0.05}.get(kind, lambda x: x)
-    ys = f(xs)
+    ys = f(xs) * float(p.get("level", 1.0))  # "level": where the main curve levels off, as a share of the axis
     Wd, Ht = 3.6, 2.2
     ox, oy = -Wd / 2, -0.9
     R.arrow((ox, oy, 0), (ox + Wd + 0.3, oy, 0), "grey", 0.018, 0.9, 0.12)
@@ -620,7 +624,7 @@ def s_curve(R, t, dur, p):
     for mk in p.get("markers", [])[:3]:
         x = float(mk.get("x", 0.5))
         if xs[max(m - 1, 0)] >= x:
-            y = float(f(np.array([x]))[0])
+            y = float(f(np.array([x]))[0]) * float(p.get("level", 1.0))
             P = np.array((ox + x * Wd, oy + y * Ht, 0))
             R.line((P[0], oy, 0), P, "amber", 0.012, 0.8)
             R.sphere(P, 0.07, "amber")
@@ -634,7 +638,7 @@ def s_bars(R, t, dur, p):
     labels = list(p.get("labels", []))[:6]
     n = len(vals)
     vmax = max(abs(v) for v in vals) or 1
-    R.set_camera(yaw=0.55 + 0.06 * t, pitch=0.38, dist=6.4, target=(0, 0.6, 0))
+    R.set_camera(yaw=0.4 + 0.15 * math.sin(0.2 * t), pitch=0.38, dist=6.4, target=(0, 0.6, 0))  # all bars stay in view
     gap = 3.4 / n
     for i, v in enumerate(vals):
         h = 2.2 * abs(v) / vmax * grow(t, 0.3 + 0.25 * i, 1.2)
@@ -794,9 +798,9 @@ def s_helix(R, t, dur, p):
 def s_network(R, t, dur, p):
     """3D network of nodes and links with signals travelling along links (neurons, internet, social or ML models).
     {"layers": [3,5,5,2]} draws a layered neural network instead of a random cloud; "labels": per layer."""
-    orbit_cam(R, t, dur, dist=6.4, pitch=0.25, speed=0.12)
-    rng = np.random.default_rng(int(p.get("seed", 5)))
     layers = p.get("layers")
+    orbit_cam(R, t, dur, dist=6.4, pitch=0.25, speed=0.12, yaw0=0.15 if layers else 0.5)
+    rng = np.random.default_rng(int(p.get("seed", 5)))
     nodes, edges = [], []
     if layers:
         layers = [max(1, min(8, int(x))) for x in layers][:6]
@@ -827,8 +831,8 @@ def s_network(R, t, dur, p):
     for n_, q in enumerate(nodes):
         R.sphere(q * k, 0.1, SEQ[(n_ * 3) % 4])
     if layers and p.get("labels"):
-        for li, lab in enumerate(p["labels"][: len(layers)]):
-            R.label((-1.9 + 3.8 * li / max(len(layers) - 1, 1), -1.9, 0), lab, "white", 0.024)
+        for li, lab in enumerate(p["labels"][: len(layers)]):  # directly under its own layer
+            R.label((-1.9 + 3.8 * li / max(len(layers) - 1, 1), -(layers[li] - 1) / 2 * 0.55 - 0.45, 0), lab, "white", 0.024)
     if p.get("label"):
         R.label((0, 2.1, 0), p["label"], "white", 0.03)
 
@@ -1088,7 +1092,33 @@ def s_cells(R, t, dur, p):
         R.label((0, 1.6, 0), p["label"], "white", 0.03)
 
 
-SCENES = {
+
+def s_signals(R, t, dur, p):
+    """Two signals (brain regions, clocks, oscillators) drawn as glowing traces that drift into step ("lock": true,
+    phase difference shrinks over the scene) or out of step ("lock": false). {"top": "frontal", "bottom":
+    "parietal", "lock": true, "label": "in step"}. For synchrony, phase locking, coupling, resonance."""
+    R.set_camera(yaw=0.12 * math.sin(0.3 * t), pitch=0.18, dist=5.6, target=(0, 0, 0))
+    lock = bool(p.get("lock", True))
+    u = ease(min(1.0, t / max(dur * 0.7, 0.1)))
+    lag = (1.6 * (1 - u)) if lock else (1.6 * u)
+    xs = np.linspace(-2.0, 2.0, 140)
+    for row, (name, c, extra) in enumerate(((p.get("top", "signal A"), "cyan", 0.0), (p.get("bottom", "signal B"), "amber", lag))):
+        y0 = 0.75 - 1.5 * row
+        pts = [(x, y0 + 0.42 * math.sin(4.2 * x - 2.4 * t + extra), 0) for x in xs]
+        for a, b in zip(pts, pts[1:]):
+            R.line(a, b, c, 0.03)
+        R.sphere(pts[-1], 0.07, c, glow=True)
+        R.label((-2.0, y0 + 0.75, 0), name, c, 0.028)
+    # dashed guides at the peaks of the top trace show whether the bottom one is in step
+    for k in range(4):
+        x = -1.5 + k
+        R.line((x, -1.25, 0), (x, 1.25, 0), "grey", 0.008, 0.35)
+    in_step = lag < 0.35
+    tag = p.get("label") or ("in step" if lock else "out of step")
+    R.label((0, -1.75, 0), tag if (in_step == lock) else ("drifting into step" if lock else "drifting apart"),
+            "green" if in_step else "white", 0.03)
+
+SCENES = {"signals": s_signals, 
     "title": s_title, "outro": s_outro, "lattice": s_lattice, "cone": s_cone, "surface": s_surface, "curve": s_curve,
     "bars": s_bars, "stat": s_stat, "versus": s_versus, "molecule": s_molecule, "orbits": s_orbits, "helix": s_helix,
     "network": s_network, "particles": s_particles, "globe": s_globe, "shells": s_shells, "robot": s_robot,

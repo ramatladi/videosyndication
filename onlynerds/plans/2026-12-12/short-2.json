@@ -18,20 +18,23 @@
    "say": "Researchers followed people new to meditation for six weeks. One group repeated a short four syllable mantra, Sa Ta Na Ma. The other repeated the longer, rhythmic Hare Krishna mantra."
   },
   {
-   "type": "wave",
+   "type": "signals",
    "params": {
-    "mode": "interference"
+    "top": "frontal",
+    "bottom": "parietal",
+    "lock": true,
+    "label": "in step"
    },
-   "say": "They recorded brain waves with twelve electrodes over the front and top of the head, focusing on alpha waves. And they measured how well pairs of brain areas stayed in step with each other over time."
+   "say": "They recorded brain waves with twelve electrodes over the front and top of the head. And they measured how well pairs of brain areas stayed in step with each other over time."
   },
   {
    "type": "versus",
    "params": {
-    "left": "Hare Krishna",
-    "right": "Sa Ta Na Ma",
+    "left": "Sa Ta Na Ma: less in sync",
+    "right": "Hare Krishna: more in sync",
     "mode": "size",
-    "left_value": 2,
-    "right_value": 1
+    "left_value": 1,
+    "right_value": 2
    },
    "say": "Here's the twist. After Hare Krishna practice, the front and top of the brain became more in sync. After Sa Ta Na Ma practice, they became less in sync. Same kind of meditation, opposite effects."
   },
@@ -49,7 +52,7 @@
     "value": "78.2%",
     "label": "accuracy from short windows"
    },
-   "say": "Averaging over a whole session hid most of it. But a computer looking at short slices of time could tell the two groups apart up to seventy eight point two percent of the time. This was an early study, but it suggests the way brain teamwork changes moment to moment carries real information."
+   "say": "Averaging over a whole session hid most of it. But a computer looking at short slices of time could tell the two groups apart up to seventy eight point two percent of the time. It suggests the way brain teamwork changes moment to moment carries real information."
   }
  ],
  "seo_title": "Two Mantra Meditations Changed the Brain in Opposite Ways: EEG Alpha Waves Explained",
@@ -63,5 +66,5 @@
   "Sa Ta Na Ma",
   "meditation research"
  ],
- "rev": 6
+ "rev": 7
 }
