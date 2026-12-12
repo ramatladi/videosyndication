@@ -57,7 +57,12 @@ def timed_lyrics(spec_path, base):
     if not spec.get('lyric_timing'):
         from faster_whisper import WhisperModel
         model = WhisperModel('small', device='cpu', compute_type='int8')
-        segments, _ = model.transcribe(base + '.gen.mp3', language='en', word_timestamps=True, vad_filter=False)
+        # Decode with ffmpeg (16 kHz mono float) so faster-whisper never calls PyAV, whose versions drift apart.
+        import numpy as np
+        pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', base + '.gen.mp3', '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'],
+                             check=True, capture_output=True).stdout
+        audio = np.frombuffer(pcm, dtype=np.float32)
+        segments, _ = model.transcribe(audio, language='en', word_timestamps=True, vad_filter=False)
         words = [{'text': w.word.strip(), 'start': w.start, 'end': w.end, 'type': 'word'}
                  for seg in segments for w in (seg.words or []) if w.word.strip()]
         wpath = base + '.words.json'
