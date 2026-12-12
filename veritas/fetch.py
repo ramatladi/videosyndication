@@ -2,7 +2,8 @@
 
 usage: python3 veritas/fetch.py veritas/queue/YYYY-MM-DD.json
 Writes veritas/fetched/YYYY-MM-DD/<safe id>.json: {source_id, url, http, ok, text}, and for the queue's "logos" entries
-every logo candidate the employer's own pages name (veritas/fetched/YYYY-MM-DD/logos/<slug>/NN.ext + index.json). The text is the posting as the
+every logo candidate the employer's own pages name; for its "photos" entries ({"slug", "article": English Wikipedia
+article of the job's city}) the article's freely licensed lead photo and its credit (veritas/fetched/YYYY-MM-DD/photos/); (veritas/fetched/YYYY-MM-DD/logos/<slug>/NN.ext + index.json). The text is the posting as the
 employer publishes it (Workday and Greenhouse through their public job APIs, everything else from the page itself:
 its schema.org JobPosting when it has one, else its visible text). Standard library only; one request at a time.
 """
@@ -137,6 +138,36 @@ def fetch_logos(entry):
         time.sleep(2)
     json.dump({"employer": entry["employer"], "candidates": index}, open(os.path.join(folder, "index.json"), "w"), indent=1)
     print("logos", entry["slug"], len([x for x in index if x.get("file")]), "candidates")
+
+def fetch_photo(entry):
+    """A freely licensed photo of the job's city: the lead image of its English Wikipedia article (Wikimedia Commons),
+    with the licence, author and file page recorded so the description can credit it."""
+    slug = re.sub(r"[^a-z0-9-]+", "-", entry["slug"].lower())
+    folder = os.path.join(OUT, "photos"); os.makedirs(folder, exist_ok=True)
+    title = urllib.parse.quote(entry["article"].replace(" ", "_"), safe="")
+    _, body = get(f"https://en.wikipedia.org/api/rest_v1/page/summary/{title}", "application/json")
+    image = (json.loads(body).get("originalimage") or {}).get("source", "")
+    if not image: raise ValueError("the article has no lead image")
+    name = urllib.parse.unquote(image.rsplit("/", 1)[-1])
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata",
+                                "iiurlwidth": 3840, "titles": "File:" + name})
+    _, body = get("https://commons.wikimedia.org/w/api.php?" + q, "application/json")
+    info = list(json.loads(body)["query"]["pages"].values())[0]["imageinfo"][0]
+    meta = {k: re.sub(r"<[^>]+>", "", (v or {}).get("value", "")).strip() for k, v in info.get("extmetadata", {}).items()}
+    licence = meta.get("LicenseShortName", "")
+    if not re.match(r"(?i)(cc[ -]by|cc0|public domain|pd)", licence):
+        raise ValueError(f"licence {licence!r} is not a free licence")
+    ext = os.path.splitext(info.get("thumburl") or info["url"])[1].lower() or ".jpg"
+    path = os.path.join(folder, slug + ext)
+    download(info.get("thumburl") or info["url"], path, limit=15_000_000)
+    credit = {"slug": slug, "file": os.path.basename(path), "article": entry["article"], "page": info.get("descriptionurl", ""),
+              "author": html.unescape(meta.get("Artist", ""))[:120], "licence": licence, "licence_url": meta.get("LicenseUrl", "")}
+    json.dump(credit, open(os.path.join(folder, slug + ".json"), "w"), indent=1)
+    print("photo", slug, licence, credit["author"])
+
+for entry in Q.get("photos", []):
+    try: fetch_photo(entry)
+    except Exception as e: print("photo", entry.get("slug"), "failed", e)
 
 for entry in Q.get("logos", []):
     try: fetch_logos(entry)

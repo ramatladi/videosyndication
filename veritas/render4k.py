@@ -4,7 +4,8 @@ usage: python3 veritas/render4k.py veritas/jobs/vraNNN.json out.mp4
 "short" = 2160x3840, "video" = 3840x2160, 25 fps, H.264 High yuv420p, AAC 48 kHz.
 Narrator only: no captions, cards, bullets, pay chips or titles on screen (all of that is in the description).
 The channel's official logo (its YouTube avatar, veritas/assets/channel_logo.jpg) opens and closes each item and
-sits small in the corner in between; the employer is shown by its official logo (veritas/logos/), shown whole,
+sits small in the corner in between; when the job names a city photo (job.photo, freely licensed, credited in the
+description) it is shown whole with a slow pan; the employer is shown by its official logo (veritas/logos/), shown whole,
 with a gold voice meter and one dot per part of the read. Everything stays inside the safe area:
 Shorts clear of the top 8%, right 15% and bottom 20%; videos clear of the bottom 12%.
 Needs $WORK/lines.json from tts.py.
@@ -109,22 +110,60 @@ IDENT_POS = (CX - IDENT.width // 2, (SAFE[1] + SAFE[3]) // 2 - IDENT.height // 2
 MARK = avatar(300 if SHORT else 250)
 MARK_POS = (SAFE[0] + 90, SAFE[1] + 70) if SHORT else (110, 90)
 
+# ---------- optional city photo (job.photo: veritas/photos/<slug>.jpg, freely licensed, credited in the description) ----------
+PHOTO = None
+if J.get("photo"):
+    src = J["photo"] if os.path.isabs(J["photo"]) else os.path.join(os.path.dirname(D), J["photo"])
+    if os.path.exists(src): PHOTO = Image.open(src).convert("RGB")
+    else: print("photo not found, rendering without it:", src)
+if PHOTO is not None:   # the photo gets the top (Short) or left (video) of the frame; logo, meter and dots sit beside it
+    if SHORT: PBOX = (130, SAFE[1] + 450, SAFE[2] - 60, SAFE[1] + 450 + 1150); COLX = CX
+    else:     PBOX = (190, 470, 2090, 1820);                             COLX = 2980
+else:
+    PBOX, COLX = None, CX
+if PBOX:
+    bw_, bh_ = PBOX[2] - PBOX[0], PBOX[3] - PBOX[1]
+    k = min(bw_ / PHOTO.width, bh_ / PHOTO.height)          # shown whole, never cropped
+    pw, ph = int(PHOTO.width * k) // 2 * 2, int(PHOTO.height * k) // 2 * 2
+    DRIFT = 1.06                                                 # a slow push across the photo while the job is read
+    BIG = PHOTO.resize((int(pw * DRIFT), int(ph * DRIFT)), Image.LANCZOS)
+    PMASK = Image.new("L", (pw * 2, ph * 2), 0); ImageDraw.Draw(PMASK).rounded_rectangle((0, 0, pw * 2 - 1, ph * 2 - 1), radius=56, fill=255)
+    PMASK = PMASK.resize((pw, ph), Image.LANCZOS)
+    PPOS = (PBOX[0] + (bw_ - pw) // 2, PBOX[1] + (bh_ - ph) // 2)
+    PSHADOW = Image.new("RGBA", (pw + 240, ph + 240), (0, 0, 0, 0))
+    m = Image.new("L", PSHADOW.size, 0); ImageDraw.Draw(m).rounded_rectangle((120, 150, 120 + pw, 150 + ph), radius=56, fill=150)
+    PSHADOW.putalpha(m.filter(ImageFilter.GaussianBlur(50)))
+    PRING = Image.new("RGBA", (pw, ph), (0, 0, 0, 0)); ImageDraw.Draw(PRING).rounded_rectangle((2, 2, pw - 3, ph - 3), radius=56, outline=GOLD + (200,), width=6)
+
+def photo_layer(t):
+    """The photo at time t, panned slowly from one side of its slightly larger copy to the other."""
+    u = ramp((t - IDENT_IN) / max(1.0, OUT_START - IDENT_IN))
+    ox = int((BIG.width - pw) * (0.5 + 0.5 * math.cos(math.pi * (1 + u)) if (pw >= ph) else 0.5))
+    oy = int((BIG.height - ph) * (0.5 if (pw >= ph) else 0.5 + 0.5 * math.cos(math.pi * (1 + u))))
+    im = BIG.crop((ox, oy, ox + pw, oy + ph)).convert("RGBA"); im.putalpha(PMASK); im.alpha_composite(PRING)
+    return im
+
 # ---------- body layer: employer logo, meter frame (static parts) ----------
 body = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-tile = logo_tile(J.get("logo"), 560 if SHORT else 600, 1560 if SHORT else 2300, 90 if SHORT else 100)
+if PBOX: body.alpha_composite(PSHADOW, (PPOS[0] - 120, PPOS[1] - 120))
+if not PBOX: tile = logo_tile(J.get("logo"), 560 if SHORT else 600, 1560 if SHORT else 2300, 90 if SHORT else 100)
+elif SHORT:  tile = logo_tile(J.get("logo"), 400, 1400, 70)
+else:        tile = logo_tile(J.get("logo"), 420, 1400, 80)
 if tile is None:  # no official logo: a plain white tile with nothing on it would mislead; keep the channel mark only
     sys.exit("NO EMPLOYER LOGO: job.logo must name a logo in veritas/logos/logos.json for the 4K format")
 mid = (SAFE[1] + SAFE[3]) // 2
-TILE_Y = mid - tile.height // 2 - (120 if SHORT else 160)
+if not PBOX: TILE_Y = mid - tile.height // 2 - (120 if SHORT else 160)
+elif SHORT:  TILE_Y = PBOX[3] + 170
+else:        TILE_Y = (PBOX[1] + PBOX[3]) // 2 - tile.height // 2 - 230
 shadow = Image.new("RGBA", (tile.width + 200, tile.height + 200), (0, 0, 0, 0))
 sm = Image.new("L", shadow.size, 0); ImageDraw.Draw(sm).rounded_rectangle((100, 120, 100 + tile.width, 120 + tile.height), radius=int(tile.height * 0.18), fill=140)
 shadow.putalpha(sm.filter(ImageFilter.GaussianBlur(40)))
-body.alpha_composite(shadow, (CX - tile.width // 2 - 100, TILE_Y - 100))
-body.alpha_composite(tile, (CX - tile.width // 2, TILE_Y))
+body.alpha_composite(shadow, (COLX - tile.width // 2 - 100, TILE_Y - 100))
+body.alpha_composite(tile, (COLX - tile.width // 2, TILE_Y))
 body.alpha_composite(MARK, MARK_POS)
 NB = 37
-METER_W = 1300 if SHORT else 1700
-METER_Y = TILE_Y + tile.height + (330 if SHORT else 300)   # centre line of the meter
+METER_W = (1300 if SHORT else 1700) if not PBOX else (1200 if SHORT else 1300)
+METER_Y = TILE_Y + tile.height + ((330 if SHORT else 300) if not PBOX else (250 if SHORT else 280))   # centre line of the meter
 METER_HMAX = 200 if SHORT else 190
 DOT_Y = METER_Y + METER_HMAX // 2 + (170 if SHORT else 130)
 assert DOT_Y + 30 < SAFE[3], "layout leaves the safe area"
@@ -143,14 +182,14 @@ def scene_at(t):
 def draw_dynamic(img, fi, t, alpha):
     d = ImageDraw.Draw(img, "RGBA")
     v = float(lvl[min(fi, len(lvl) - 1)])
-    x0 = CX - METER_W / 2
+    x0 = COLX - METER_W / 2
     for b in range(NB):
         wob = 0.65 + 0.35 * math.sin(t * 7.0 + PH[b])
         h = max(14, METER_HMAX * SHAPE[b] * min(1.0, v * wob))
         x = x0 + b * BAR_W + BAR_W * 0.22
         d.rounded_rectangle((x, METER_Y - h / 2, x + BAR_W * 0.56, METER_Y + h / 2), radius=int(BAR_W * 0.28), fill=GOLD + (int(235 * alpha),))
     si = scene_at(t); gap = 74 if SHORT else 64; r = 15 if SHORT else 13
-    dx0 = CX - (NS - 1) * gap / 2
+    dx0 = COLX - (NS - 1) * gap / 2
     for k in range(NS):
         x = dx0 + k * gap
         if k <= si: d.ellipse((x - r, DOT_Y - r, x + r, DOT_Y + r), fill=GOLD + (int(255 * alpha),))
@@ -172,6 +211,7 @@ for fi in range(NFR):
     frame = background(t).convert("RGBA")
     if a_body > 0:
         frame.alpha_composite(with_alpha(body, a_body))
+        if PBOX: frame.alpha_composite(with_alpha(photo_layer(t), a_body), PPOS)
         draw_dynamic(frame, fi, t, a_body)
     if a_ident > 0:
         s = 0.96 + 0.04 * a_ident

@@ -47,7 +47,9 @@ everything below for the slots still missing.
 
 4. Fetch the postings (GitHub Actions reads the employers' sites). `git fetch origin main && git checkout -B veritas-data
    origin/main`; write veritas/queue/TODAY.json as {"date": "TODAY", "jobs": [{"source_id": <id>, "src": <src>, "url":
-   <url>}, ...], "logos": [...]} for the chosen jobs and spares, where "logos" has one entry per employer among them that
+   <url>}, ...], "logos": [...], "photos": [...]} for the chosen jobs and spares, where "photos" has one entry per job
+   city not yet in veritas/photos/ on main: {"slug": <lower-case-hyphen city, e.g. "new-york-city">, "article": <its
+   English Wikipedia article title, e.g. "New York City">}, and where "logos" has one entry per employer among them that
    has no logo yet in veritas/logos/logos.json on main: {"slug": <lower-case-hyphen name>, "employer": <name>, "pages":
    [the employer's homepage, its careers site], "files": [for a Workday job URL
    https://<tenant>.wdN.myworkdayjobs.com/<site>/...: "https://<tenant>.wdN.myworkdayjobs.com/<site>/assets/logo"]} (GUIDE
@@ -66,11 +68,15 @@ everything below for the slots still missing.
    veritas/logos/<slug>.png. Never recolour, redraw or crop a logo, never take one from a third-party logo site, and never
    work around a site that blocks the fetch; with no usable official logo set "logo": "" and the name is set in type.
    Commit new logos (veritas/logos/) to main.
+   City photos: copy each fetched veritas/fetched/TODAY/photos/<slug>.{jpg,png} and its <slug>.json credit to
+   veritas/photos/ on main (look at the photo with Read first: it must actually show the city, with no people as the
+   subject and no watermark; if not, leave it out). A job whose city has no usable photo renders without one.
 
 5. Write one job file per slot, veritas/jobs/vraNNN.json (`git pull --rebase origin main` first; NNN continues from the
    highest id in veritas/ledger.json and veritas/jobs/; if a push shows another run already used that number, renumber
    yours to the next free number), "format" "short" or "video" by slot, exactly in the structure of the examples
-   (including job.logo = the employer's slug or "", and job.short_title = the role in a few words for the thumbnail):
+   (including job.logo = the employer's slug or "", job.photo = "veritas/photos/<city slug>.<ext>" when the city has a
+   photo there (else leave it out; describe.py adds its credit to the description), and job.short_title = the role in a few words for the thumbnail):
    everything only from that job's fetched posting text; summarised in your own words (pay, requirements and benefits
    exact); no invented facts; "apply_url" = the job's URL; lines written for the voice (numbers as words, "A W S", "C plus
    plus", "four-oh-one-k") with "show" captions where the written form differs; voices alternate af_heart / am_michael;
