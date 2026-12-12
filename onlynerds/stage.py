@@ -194,11 +194,14 @@ def speech(mp4, meta, work):
         from faster_whisper import WhisperModel
     except ImportError:
         return ['speech check could not run (faster-whisper missing)']
-    wav = work / 'listen.wav'
-    run(['ffmpeg', '-v', 'error', '-y', '-i', str(mp4), '-ac', '1', '-ar', '16000', str(wav)])
+    import numpy as np
+    # decode with ffmpeg ourselves (16 kHz mono float) so the check does not depend on PyAV's file API
+    pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(mp4), '-ac', '1', '-ar', '16000', '-f', 's16le', '-'],
+                         capture_output=True).stdout
+    audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
     try:
         model = WhisperModel(os.environ.get('WHISPER_MODEL', 'base.en'), device='cpu', compute_type='int8')
-        heard = ' '.join(x.text for x in model.transcribe(str(wav), beam_size=1, language='en')[0])
+        heard = ' '.join(x.text for x in model.transcribe(audio, beam_size=1, language='en')[0])
     except Exception as e:  # noqa: BLE001 - the model download can fail; that must not pass silently
         return [f'speech check could not run ({type(e).__name__}: {str(e)[:160]})']
     rate = word_error(' '.join(x['say'] for x in meta.get('scenes', [])), heard)
