@@ -1,0 +1,59 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import sk
+import yt_auth
+import yt_publish
+
+
+class ChannelRules(unittest.TestCase):
+    def test_legacy_music_only_in_correct_series(self):
+        item = {'handle': '@AmericanHipHopandRB', 'standard': '4k', 'slug': 'ahr-mtr069'}
+        canonical = yt_publish.manifest_item('hiphoprnb', item)
+        self.assertEqual(canonical['handle'], '@AmericanHipHopAndRandB')
+        self.assertEqual(yt_publish.CHANNELS[canonical['handle']]['key'], 'HIPHOPRNB')
+        self.assertNotIn(item['handle'], yt_auth.CHANNELS)
+        self.assertIsNone(yt_publish.manifest_item('hiphoprnb', dict(item, standard='old')))
+        self.assertIsNone(yt_publish.manifest_item('hiphoprnb', dict(item, handle='@unrelated')))
+        self.assertEqual(yt_publish.manifest_item('veritas', item), item)
+
+    def test_selected_channel_does_not_overwrite_shared_client(self):
+        with patch.object(yt_auth, 'client', return_value=('test', 'mock', 'localhost')), \
+                patch.object(yt_auth, 'sign_in', return_value=('fixture', 'fake_id')) as signin, \
+                patch.object(yt_auth, 'gh_secret') as store:
+            yt_auth.main(['fixture.json', 'HIPHOPRNB'])
+            self.assertEqual(signin.call_args.args[-1], '@AmericanHipHopAndRandB')
+            self.assertEqual([c.args[0] for c in store.call_args_list],
+                             ['YT_SK_REFRESH_HIPHOPRNB', 'YT_SK_CHANNEL_HIPHOPRNB'])
+
+    def test_two_slots_per_channel_and_expired_days(self):
+        self.assertEqual(len(sk.CH), 6)
+        self.assertEqual(sk.SHORT_SLOTS, ['12:00'])
+        self.assertEqual(sk.VIDEO_SLOTS, ['18:00'])
+        day = '2026-12-13'
+        for slot, kind, allow in [('12:00', 'short', True), ('18:00', 'regular', True),
+                                  ('18:00', 'video', True), ('20:00', 'short', False),
+                                  ('12:00', 'video', False), ('18:00', 'short', False)]:
+            item = {'slot_sast': day + ' ' + slot, 'format': kind}
+            self.assertEqual(yt_publish.allowed_slot('skincare-daily', item, day, day), allow)
+            self.assertFalse(yt_publish.allowed_slot('skincare-daily', item, day, '2026-12-14'))
+            self.assertTrue(yt_publish.allowed_slot('veritas', item, day, day))
+
+    def test_twelve_unique_scheduled_products(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(sk, 'WORK', temp), \
+                patch.object(sk, 'eligible', return_value=True), patch.object(sk, 'desk_fit', return_value=1), \
+                patch.object(sk, 'history', return_value=[]):
+            path = Path(temp) / 'catalog.json'
+            products = [{'title': f'Product {i}', 'handle': str(i), 'images': [],
+                         'variants': [{'title': str(i), 'sku': str(i), 'available': True, 'id': i}]}
+                        for i in range(14)]
+            path.write_text(json.dumps({'products': products}))
+            rows = sk.plan('2026-12-13', str(path), temp)
+            self.assertEqual(len(rows), 12)
+            self.assertEqual(len({r['sku'] for r in rows}), 12)
+            for channel in sk.CH:
+                self.assertEqual([(r['slot'], r['format']) for r in rows if r['domain'] == channel],
+                                 [('12:00', 'short'), ('18:00', 'video')])

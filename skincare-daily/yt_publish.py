@@ -7,7 +7,7 @@ Runs in GitHub Actions (.github/workflows/skincare-upload.yml), hourly. Standard
     python3 skincare-daily/yt_publish.py MEDIA_CHECKOUT --publish-veritas-now vra175,vra176
 
 MEDIA_CHECKOUT is a checkout of the media branch holding skincare-daily/<DATE>/manifest.json and receipt-ledger.json
-(sparse is fine: videos, thumbnails and captions are downloaded from their raw.githubusercontent.com URLs and checked
+(sparse is fine: videos and thumbnails are downloaded from their raw.githubusercontent.com URLs and checked
 against the manifest's SHA-256).
 
 For every `ready` manifest item whose ledger row has no youtube_id:
@@ -16,8 +16,7 @@ For every `ready` manifest item whose ledger row has no youtube_id:
   2. Otherwise it is uploaded. A slot still in the future is scheduled for its own SAST slot time (private + publishAt).
      An overdue slot is posted now; further overdue items on the same channel are spaced an hour apart so a backlog
      never lands as a burst.
-  3. The thumbnail is set (and English captions when YT_SK_CAPTIONS=1: 400 quota units each, and the token must
-     include the youtube.force-ssl scope). A failure there is logged and never blocks the video.
+  3. Set the thumbnail without uploading any caption files.
   4. The video ID goes into the ledger row (youtube_id, youtube_status, publish_at) and a result file
      skincare-daily/<DATE>/yt/<slug>.json, committed and pushed to media after every state change.
 
@@ -41,11 +40,31 @@ TOKEN_RE = re.compile(r'(ya29\.[\w.-]+|1//[\w.-]+|GOCSPX-[\w-]+|Bearer\s+\S+)')
 _secrets_seen = set()
 
 
-# Slots each series still publishes (time of day of slot_sast). Sello, 10 Dec 2026: the skincare channels were cut from
-# 4 Shorts + 2 videos to 2 Shorts (12:00, 20:00) + 1 video (18:00) a day; items staged earlier for the retired slots are
-# never uploaded, so the backlog also follows the new three-a-day plan. A series not listed here publishes every ready item.
-KEEP_SLOTS = {k: set(v) for k, v in json.loads(os.environ['YT_KEEP_SLOTS']).items()} if os.environ.get('YT_KEEP_SLOTS') \
-    else {'skincare-daily': {'12:00', '18:00', '20:00'}}
+# Local wall-clock slots. Validate the format too, even for older manifests.
+SKINCARE_SLOTS = {'12:00': 'short', '18:00': 'video'}
+
+
+def manifest_item(series, item):
+    """Translate the legacy spelling only for the original series' 4K queue.
+    OAuth and the stored immutable channel ID are still verified normally.
+    """
+    if series != 'hiphoprnb':
+        return item
+    if item.get('standard') != '4k':
+        return None
+    actual = '@AmericanHipHopAndRandB'
+    if item.get('handle') not in (actual, '@AmericanHipHopandRB'):
+        return None
+    return dict(item, handle=actual)
+
+
+def allowed_slot(series, item, day, today):
+    if series != 'skincare-daily' or (TEST and os.environ.get('YT_KEEP_SLOTS') == '{}'):
+        return True
+    stamp = item.get('slot_sast', '')
+    kind = {'short': 'short', 'video': 'video', 'regular': 'video'}.get(item.get('format'))
+    return bool(kind and day >= today and stamp[:11] == day + ' '
+                and SKINCARE_SLOTS.get(stamp[11:]) == kind)
 
 
 class Fail(Exception):
@@ -367,17 +386,25 @@ def main(argv):
         sbase = os.path.join(root, series)
         if not os.path.isdir(sbase):
             continue
-        keep = KEEP_SLOTS.get(series)
+        occupied = set()
         for day in sorted(d for d in os.listdir(sbase) if re.fullmatch(r'\d{4}-\d\d-\d\d', d) and d >= since
                           and os.path.exists(os.path.join(sbase, d, 'manifest.json'))):
             m = json.load(open(os.path.join(sbase, day, 'manifest.json')))
-            for it in m.get('items', []):
+            for raw in m.get('items', []):
+                it = manifest_item(series, raw)
+                if it is None:
+                    continue
                 if immediate_slugs and it.get('slug') not in immediate_slugs:
                     continue
                 if not immediate_slugs and it.get('manual_only'):
                     continue
                 if it.get('status') == 'ready' and it.get('handle') in chans and \
-                        (keep is None or it['slot_sast'][11:16] in keep):
+                        allowed_slot(series, it, day, now.astimezone(SAST).date().isoformat()):
+                    if series == 'skincare-daily':
+                        key = (it['handle'], it['slot_sast'])
+                        if key in occupied:
+                            sys.exit(f'Duplicate skincare slot: {key}')
+                        occupied.add(key)
                     work.append((slot_utc(it['slot_sast']), os.path.join(series, day), it))
     if immediate_slugs:
         missing_slugs = immediate_slugs - {it['slug'] for _, _, it in work}
@@ -403,6 +430,10 @@ def main(argv):
         row = next((r for r in L['items'] if r.get('manifest_slug') == it['slug']), None)
         if row is None or row.get('youtube_id'):
             continue
+        if it['handle'] == '@AmericanHipHopAndRandB' and (
+                not it.get('sha256') or row.get('media_sha256') != it['sha256']):
+            needs_person.append(f'{day} {it["slug"]}: music manifest/ledger checksum mismatch')
+            continue
         if not ch.ready():
             continue
         rdir = os.path.join(root, day, 'yt'); os.makedirs(rdir, exist_ok=True)
@@ -420,6 +451,8 @@ def main(argv):
                 LL = json.load(open(ledger_path))
                 for x in LL['items']:
                     if x.get('manifest_slug') == it['slug']:
+                        if it['handle'] == '@AmericanHipHopAndRandB':
+                            x['channel'] = it['handle']
                         x['youtube_id'] = r['video_id']
                         x['status'] = 'youtube_adopted' if r['status'] == 'ADOPTED' else (
                             'youtube_scheduled' if r.get('publish_at') else 'youtube_published')

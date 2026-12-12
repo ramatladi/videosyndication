@@ -319,7 +319,7 @@ Media is hosted temporarily on the repo's `media` branch (`mtrNNN.mp4`) and remo
 
 ### American Hip Hop and R&B channel (Sello, 11 Dec 2026)
 Every Mirage `hiphop` and `rnb` (R&B/pop) release also goes to the separate YouTube channel **American Hip Hop and R&B**
-(@AmericanHipHopandRB), never through Metricool. Mirage runs do nothing extra: `.github/workflows/hiphoprnb-build.yml`
+(@AmericanHipHopAndRandB), never through Metricool. Mirage runs do nothing extra: `.github/workflows/hiphoprnb-build.yml`
 (02:23 and 20:23 SAST) reads `mirage/ledger.json`, rebuilds each new Hip Hop / R&B release with `mirage/hiphoprnb.py`
 (its own design, starting on a different photo, and its own title and description, never Mirage's wording or a title
 used before on the channel) and stages it on the media branch under `hiphoprnb/<DATE>/`; the hourly

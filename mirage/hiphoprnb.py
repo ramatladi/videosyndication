@@ -1,4 +1,4 @@
-"""American Hip Hop and R&B (@AmericanHipHopandRB): re-release Mirage Tropical Records' Hip Hop and R&B/pop songs
+"""American Hip Hop and R&B (@AmericanHipHopAndRandB): re-release Mirage Tropical Records' Hip Hop and R&B/pop songs
 on their own YouTube channel, published with the YouTube Data API (no Metricool).
 
 Sello, 11 Dec 2026: "create a channel called American Hip Hop and R&B ... get videos from Mirage Tropical Records,
@@ -18,7 +18,7 @@ Nothing here may mention AI. No AI label is set on the upload (Sello's standing 
 import argparse, datetime as dt, hashlib, json, os, random, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
-HANDLE = '@AmericanHipHopandRB'
+HANDLE = '@AmericanHipHopAndRandB'
 SERIES = 'hiphoprnb'
 RAW = 'https://raw.githubusercontent.com/ramatladi/videosyndication/media/'
 SAST = dt.timezone(dt.timedelta(hours=2))

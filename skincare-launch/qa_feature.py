@@ -1,6 +1,6 @@
 """QA for the product-feature renders: python3 skincare-launch/qa_feature.py <features.json> <outdir>  -> <outdir>/qa.json
 
-Checks per render: container/codec/size, Short <= 60 s, integrated loudness, SRT present and cue count = scenes,
+Checks per render: container/codec/size, Short <= 179 s, video <= 300 s, integrated loudness, SRT present and cue count = scenes,
 banned words in title/description/SRT, product named in title + narration, commission line only in the description,
 thumbnail contains the store packshot (template match), first frame of each Short is the clean cover,
 and cross-batch similarity (perceptual hashes of thumbnails and sampled frames; no pair may be near-identical).
@@ -22,11 +22,12 @@ def probe(p):
     j = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', p], capture_output=True, text=True).stdout)
     v = next(s for s in j['streams'] if s['codec_type'] == 'video'); a = next(s for s in j['streams'] if s['codec_type'] == 'audio')
     return {'w': v['width'], 'h': v['height'], 'vcodec': v['codec_name'], 'acodec': a['codec_name'], 'fps': v['r_frame_rate'],
-            'duration': round(float(j['format']['duration']), 2)}
+            'duration': float(j['format']['duration']), 'audio_rate': a.get('sample_rate'),
+            'profile': v.get('profile'), 'pix_fmt': v.get('pix_fmt'), 'streams': len(j['streams'])}
 
 
 def loudness(p):
-    r = subprocess.run(['ffmpeg', '-i', p, '-af', 'loudnorm=I=-14:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    r = subprocess.run(['ffmpeg', '-i', p, '-vn', '-af', 'loudnorm=I=-14:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     j = json.loads(r[r.rindex('{'):r.rindex('}') + 1]); return float(j['input_i']), float(j['input_tp'])
 
 
@@ -66,8 +67,10 @@ def main():
         o = f"{out}/{v['slug']}"; r = {'slug': v['slug'], 'domain': v['domain'], 'format': v['format'], 'product': v['product_name']}
         meta = json.load(open(o + '.json')); pr = probe(o + '.mp4'); r.update(pr)
         short = v['format'] == 'short'
-        r['size_ok'] = (pr['w'], pr['h']) == ((1080, 1920) if short else (1920, 1080)) and pr['vcodec'] == 'h264' and pr['acodec'] == 'aac'
-        r['duration_ok'] = pr['duration'] <= 59.5 if short else 45 <= pr['duration'] <= 600
+        r['size_ok'] = (pr['w'], pr['h']) == ((2160, 3840) if short else (3840, 2160)) and pr['vcodec'] == 'h264' and pr['acodec'] == 'aac'
+        r['streams_ok'] = (pr['streams'] == 2 and pr['audio_rate'] == '48000' and pr['profile'] == 'High'
+                           and pr['pix_fmt'] == 'yuv420p' and pr['fps'] == '30/1')
+        r['duration_ok'] = 0 < pr['duration'] <= 179 if short else 45 <= pr['duration'] <= 300
         r['lufs'], r['true_peak'] = loudness(o + '.mp4'); r['loudness_ok'] = -15.0 <= r['lufs'] <= -13.0 and r['true_peak'] <= -0.5
         srt = open(o + '.srt').read(); cues = len(re.findall(r'^\d+\s*$', srt, re.M)); r['srt_cues'] = cues
         ends = re.findall(r'--> (\d+):(\d+):(\d+),(\d+)', srt); last = int(ends[-1][0]) * 3600 + int(ends[-1][1]) * 60 + int(ends[-1][2]) + int(ends[-1][3]) / 1000

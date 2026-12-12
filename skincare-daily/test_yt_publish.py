@@ -6,7 +6,14 @@ import datetime as dt, hashlib, http.server, json, os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = {'videos': {}, 'uploads': 0, 'thumbs': 0, 'captions': 0, 'existing': {}}
 CH = {'ROSEBANK': 'UCrosebank000000000000000', 'MIDRAND': 'UCmidrand0000000000000000', 'VERITAS': 'UCveritas0000000000000000'}
-MP4 = b'\x00\x00\x00\x18ftypmp42' + b'\x00' * 20000
+def fixture(size):
+    return subprocess.check_output(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=s=' + size,
+                                    '-f', 'lavfi', '-i', 'sine=frequency=440', '-t', '0.12', '-c:v', 'libx264',
+                                    '-preset', 'ultrafast', '-c:a', 'aac', '-movflags', 'frag_keyframe+empty_moov',
+                                    '-f', 'mp4', 'pipe:1'])
+
+
+MP4, WIDE = fixture('2160x3840'), fixture('3840x2160')
 JPG = b'\xff\xd8' + b'j' * 100
 SRT = b'1\n00:00:00,000 --> 00:00:01,000\nhi\n'
 
@@ -29,7 +36,7 @@ class Fake(http.server.BaseHTTPRequestHandler):
         p, _, q = self.path.partition('?')
         q = dict(x.split('=', 1) for x in q.split('&') if x)
         if p.startswith('/files/'):
-            body = {'v.mp4': MP4, 't.jpg': JPG, 'c.srt': SRT}[p[7:]]
+            body = {'v.mp4': MP4, 'wide.mp4': WIDE, 't.jpg': JPG, 'c.srt': SRT}[p[7:]]
             self.send_response(200); self.send_header('Content-Length', str(len(body))); self.end_headers()
             self.wfile.write(body); return
         who = self._who()
@@ -99,7 +106,8 @@ def main():
     def item(handle, slot, slug, title, fmt='short'):
         return {'handle': handle, 'slot_sast': slot, 'format': fmt, 'slug': slug, 'title': title, 'status': 'ready',
                 'description': 'desc', 'tags': ['a', 'b'], 'paid_promotion': True, 'made_for_kids': False,
-                'altered_or_synthetic_content': False, 'media_url': base + '/files/v.mp4', 'sha256': sha(MP4),
+                'altered_or_synthetic_content': False, 'media_url': base + ('/files/v.mp4' if fmt == 'short' else '/files/wide.mp4'),
+                'sha256': sha(MP4 if fmt == 'short' else WIDE),
                 'thumbnail_url': base + '/files/t.jpg', 'thumbnail_sha256': sha(JPG),
                 'captions_url': base + '/files/c.srt', 'captions_sha256': sha(SRT)}
     items = [item('@SkincareJoburgRosebank', past, 'r1', 'Rosebank one #shorts'),
@@ -133,7 +141,7 @@ def main():
     exp = dt.datetime.strptime(future, '%Y-%m-%d %H:%M').replace(tzinfo=dt.timezone(dt.timedelta(hours=2)))
     assert v['Rosebank three']['publishAt'] == exp.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     assert L['r3']['status'] == 'youtube_scheduled' and L['r1']['status'] == 'youtube_published'
-    assert STATE['thumbs'] == 3 and STATE['captions'] == 3
+    assert STATE['thumbs'] == 3 and STATE['captions'] == 0
     # Origin holds the ledger; no secret leaked into any committed file.
     sh('git', 'fetch', '-q', 'origin', cwd=media)
     blob = subprocess.run(['git', 'log', '-p', 'origin/media'], cwd=media, capture_output=True, text=True).stdout
@@ -142,11 +150,13 @@ def main():
     out2 = subprocess.run(cmd, env=env, capture_output=True, text=True)
     assert out2.returncode == 0 and STATE['uploads'] == 3, out2.stdout
 
-    # Three-a-day plan (Sello, 10 Dec 2026): skincare items in retired slots are never uploaded; Veritas items under
+    # Two-a-day plan: skincare items in retired slots are never uploaded; Veritas items under
     # veritas/<DATE>/ are published with --dirs, on the Veritas channel.
     tomorrow = (now + dt.timedelta(days=1)).strftime('%Y-%m-%d')
     d2 = os.path.join(media, 'skincare-daily', tomorrow); os.makedirs(d2)
     its2 = [item('@SkincareJoburgRosebank', tomorrow + ' 08:00', 'r4', 'Rosebank retired slot #shorts'),
+            item('@SkincareJoburgRosebank', tomorrow + ' 20:00', 'r6', 'Retired evening Short'),
+            item('@SkincareJoburgRosebank', tomorrow + ' 18:00', 'r7', 'Wrong format for regular slot'),
             item('@SkincareJoburgRosebank', tomorrow + ' 12:00', 'r5', 'Rosebank kept slot #shorts')]
     dv = os.path.join(media, 'veritas', tomorrow); os.makedirs(dv)
     vit = item('@VeritasRecruitmentAgency', tomorrow + ' 15:15', 'vra900', 'Veritas job #shorts')

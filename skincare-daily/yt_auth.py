@@ -2,7 +2,8 @@
 
     python3 skincare-daily/yt_auth.py path/to/client_secret_XXXX.json            # all channels, one after another
     python3 skincare-daily/yt_auth.py path/to/client_secret_XXXX.json MIDRAND    # just one channel (key or @handle)
-    python3 skincare-daily/yt_auth.py path/to/client_secret_XXXX.json VERITAS --keep-shared-client
+    python3 skincare-daily/yt_auth.py path/to/client_secret_XXXX.json HIPHOPRNB --keep-shared-client
+    python3 skincare-daily/yt_auth.py --choose-client HIPHOPRNB   # macOS file picker, preserves shared client
     ... add  --port 8765  for a "Web application" client (http://localhost:8765/ must be a registered redirect URI)
 
 Needs Python 3 and the GitHub CLI signed in (`gh auth login`) with access to ramatladi/videosyndication.
@@ -108,8 +109,20 @@ def main(args):
         i = args.index('--port'); port = int(args[i + 1]); del args[i:i + 2]
     if not args:
         sys.exit(__doc__)
+    if args[0] == '--choose-client':
+        if sys.platform != 'darwin' or len(args) < 2:
+            sys.exit('Use --choose-client with an explicit channel on macOS.')
+        picker = 'POSIX path of (choose file with prompt "Select the existing YouTube upload app client JSON" of type {"json"})'
+        selection = subprocess.run(['osascript', '-e', picker], text=True, capture_output=True)
+        if selection.returncode or not selection.stdout.strip():
+            sys.exit('No client selected. Nothing saved.')
+        args[0] = selection.stdout.strip()
+        keep_shared_client = True
     cid, csec, host = client(args[0], port)
     want = args[1:] or list(CHANNELS)
+    if args[1:]:
+        # Adding one Brand Account must never change the client used by the other channels.
+        keep_shared_client = True
     todo = []
     for w in want:
         h = next((h for h, v in CHANNELS.items() if w.lower() in (h.lower(), v['key'].lower())), None)
