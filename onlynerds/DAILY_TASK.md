@@ -11,12 +11,21 @@ Read onlynerds/GUIDE.md first; its identity rules are binding.
    field used in the last two days where possible. WebFetch each chosen article for its full facts.
 3. Write the plans per GUIDE.md "Plan format": short-1 and short-2 with "format": "short" (4-7 scenes, 60-150 s of
    narration, about 150-330 words), video with "format": "long" (9-16 scenes, 3-4.5 min, about 450-650 words).
-   Only facts the article states; say "a model shows" for theory and name limits honestly. Check every scene type
+   Fill seo_title, summary and keywords for search (GUIDE.md "SEO and description") and give every video scene a
+   chapter name. Only facts the article states; say "a model shows" for theory and name limits honestly. Check every scene type
    and param against nerd3d.py (`python3 -c "import nerd3d as N; print(N.SCENE_GUIDE)"` in onlynerds/). Never
    mention or link the news site, never mention AI.
 4. Preview one frame sheet per plan: `PREVIEW=1 python3 onlynerds/make.py <plan> /tmp/<role>` (needs
    `pip install --break-system-packages cairocffi kokoro-onnx soundfile` and the Kokoro files from setup.sh), take
    frames with ffmpeg and look at them with Read: the picture must match the narration, labels readable and not
    overlapping, nothing cut off. Fix the plan and re-preview if not. Check the length is inside the limits.
+   Run the layout check on each plan: `python3 onlynerds/layout_check.py <plan> /tmp/<role>-layout.jpg` (both
+   phone and desktop safe areas outlined, every scene at three moments) and look at it with Read: nothing may cross
+   the red box, overlap, or be too small to read; change scene params or scene types until it is clean.
 5. Commit onlynerds/plans/<today>/ to main and push (pull --rebase and retry if rejected). The push starts
-   .github/workflows/onlynerds-build.yml.
+   .github/workflows/onlynerds-build.yml (render + quality gate, about 20-30 minutes).
+6. Wait for the build: poll the media branch every 5 minutes (up to 45 min) for onlynerds/<today>/manifest.json with
+   all three slugs. If onlynerds/<today>/qc-failures.json appears, read why, fix those plans (shorten, change scenes,
+   fix the title) and push again; repeat at most twice. Download each <slug>-review.jpg from the release
+   (https://github.com/ramatladi/videosyndication/releases/download/onlynerds-<today>/<slug>-review.jpg) and check
+   it with Read; if a real 4K frame shows a problem, fix the plan, delete nothing, and report it.

@@ -35,14 +35,65 @@ def validate(plan):
         if not say:
             continue
         params = s.get("params") if isinstance(s.get("params"), dict) else {}
-        scenes.append({"type": s["type"], "params": params, "say": say})
+        scenes.append({"type": s["type"], "params": params, "say": say,
+                       "chapter": " ".join(str(s.get("chapter", "")).split())[:60]})
     if not scenes:
         raise SystemExit("plan has no usable scenes")
     title = " ".join(str(plan.get("title", "")).split())[:110]
     intro = {"type": "title", "params": {"title": title, "field": str(plan.get("field", ""))[:40]},
-             "say": " ".join(str(plan.get("hook") or title).split())[:300]}
-    outro = {"type": "outro", "params": {}, "say": str(plan.get("outro_say") or "Follow Only Nerds for a new discovery explained every day.")[:200]}
+             "say": " ".join(str(plan.get("hook") or title).split())[:300], "chapter": "Intro"}
+    outro = {"type": "outro", "params": {}, "say": str(plan.get("outro_say") or "Follow Only Nerds for a new discovery explained every day.")[:200],
+             "chapter": "Follow Only Nerds"}
     return fmt, title, [intro] + scenes + [outro]
+
+
+def stamp(sec):
+    sec = int(sec)
+    return f"{sec // 60}:{sec % 60:02d}"
+
+
+def describe(plan, fmt, title, scenes, total):
+    """SEO title, description (summary, chapters, full narration, hashtags) and tags (Sello, 12 Dec 2026)."""
+    field = str(plan.get("field") or "Science")
+    keywords = [str(k).strip() for k in plan.get("keywords") or plan.get("tags") or [] if str(k).strip()]
+    seo_title = " ".join(str(plan.get("seo_title") or title).split())
+    yt_title = (seo_title[:90] + (" #shorts" if fmt == "short" else ""))[:100]
+    summary = " ".join(str(plan.get("summary") or title).split())
+    parts = [summary]
+    if keywords:
+        parts.append("In this " + ("Short" if fmt == "short" else "video") + ": " + ", ".join(keywords[:8]) + ".")
+    if fmt == "long":  # YouTube chapters: first at 0:00, at least three, each 10 s or longer
+        ch, last = [], -99
+        for s in scenes:
+            if s["start"] - last >= 10 or not ch:
+                name = s.get("chapter") or " ".join(s["say"].split()[:6]).rstrip(",.;:") + "…"
+                ch.append(f"{stamp(s['start'])} {name}"); last = s["start"]
+        if len(ch) >= 3:
+            parts.append("Chapters\n" + "\n".join(ch))
+    parts.append("Full narration\n" + "\n\n".join(s["say"] for s in scenes))
+    parts.append(f"Only Nerds explains new discoveries and inventions in {field.lower()}, science and technology, drawn in 3D. "
+                 "Subscribe for a new discovery explained every day: https://www.youtube.com/@OnlyNerdsHQ")
+    tags_h = ["#" + "".join(x.title().split()) for x in [field] + keywords[:2] if x] + ["#Science", "#OnlyNerds"]
+    if fmt == "short":
+        tags_h.append("#Shorts")
+    seen, uniq = set(), []
+    for h in tags_h:
+        h = "".join(ch for ch in h if ch.isalnum() or ch == "#")
+        if h.lower() not in seen and len(h) > 2:
+            seen.add(h.lower()); uniq.append(h)
+    parts.append(" ".join(uniq[:6]))
+    desc = "\n\n".join(parts)
+    if len(desc) > 4900:  # keep the narration whole: trim the keyword line and chapters first
+        desc = desc[:4899].rsplit("\n", 1)[0]
+    desc = desc.replace("<", "").replace(">", "")  # YouTube rejects angle brackets
+    tags, seen = [], set()
+    for t in keywords + [field, "science explained", "3D explainer", "science news", "new discovery", "Only Nerds"]:
+        t = t.replace("<", "").replace(">", "")
+        if t.lower() not in seen:
+            seen.add(t.lower()); tags.append(t)
+    return {"title": yt_title.replace("<", "").replace(">", ""), "description": desc, "tags": tags,
+            "format": fmt, "feature_id": plan.get("feature_id"), "seconds": round(total, 1),
+            "transcript": [s["say"] for s in scenes]}
 
 
 _kokoro = None
@@ -93,9 +144,16 @@ def main():
                            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-shortest", str(OUT / "video.mp4")],
                           stdin=subprocess.PIPE)
     frames = 0
+    qc = []
+    start = 0.0
     for s in scenes:
         n = int(round(s["dur"] * FPS))
         fn = N.SCENES[s["type"]]
+        R.auto_fit(fn, s["dur"], s["params"])  # keep the whole scene inside the safe area on phones and desktops
+        s["start"] = start; start += n / FPS
+        if R.fit_s < 0.5:
+            qc.append(f"{s['type']} scene had to shrink to {R.fit_s:.0%} to fit the screen (too small on phones)")
+        R.qc = set()
         for i in range(n):
             t = i / FPS
             fade = min(1.0, t / FADE, (s["dur"] - t) / FADE)
@@ -104,7 +162,8 @@ def main():
                 R.screen_logo("onlynerds/onlynerds-wordmark-white.png", 0.5, 0.045 if W >= H else 0.06, 0.035, 0.85)
             ff.stdin.write(R.frame(fade))
             frames += 1
-        print(f"  {s['type']:<11} {s['dur']:5.1f}s", flush=True)
+        qc += [f"{s['type']} scene: {x}" for x in sorted(R.qc)]
+        print(f"  {s['type']:<11} {s['dur']:5.1f}s  fit {R.fit_s:.2f}", flush=True)
     ff.stdin.close()
     if ff.wait():
         raise SystemExit("ffmpeg failed")
@@ -112,19 +171,14 @@ def main():
     # thumbnail: the opening card at full brightness, 1280 px on the long side (YouTube's 2 MB limit)
     tw, th = (1280, 720) if W >= H else (720, 1280)
     T = N.Renderer(tw, th)
+    T.auto_fit(N.SCENES["title"], 6, scenes[0]["params"])
     N.SCENES["title"](T, 3.0, 6, scenes[0]["params"])
     buf = np.frombuffer(T.frame(), np.uint8).reshape(th, -1)[:, : tw * 4].reshape(th, tw, 4)
     from PIL import Image
     Image.fromarray(buf[..., [2, 1, 0]]).save(OUT / "thumbnail.jpg", quality=90)
 
-    field = plan.get("field", "Science")
-    desc = (f"{plan.get('summary') or title}\n\n"
-            f"Only Nerds explains new discoveries and inventions in {field.lower()} and every other field, drawn in 3D.\n"
-            f"Subscribe: https://www.youtube.com/@OnlyNerdsHQ\n\n"
-            f"#{''.join(field.split())} #science #OnlyNerds" + (" #shorts" if fmt == "short" else ""))
-    meta = {"title": (title[:90] + (" #shorts" if fmt == "short" else ""))[:100], "description": desc[:4900],
-            "tags": ["Only Nerds", field, "science explained", "3D explainer"] + [str(x) for x in plan.get("tags", [])][:8],
-            "format": fmt, "feature_id": plan.get("feature_id"), "seconds": round(total, 1)}
+    meta = describe(plan, fmt, title, scenes, total)
+    meta["qc"] = qc
     (OUT / "meta.json").write_text(json.dumps(meta, indent=1))
     print("done", frames, "frames")
 

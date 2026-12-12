@@ -116,10 +116,22 @@ class Renderer:
         self.surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
         self.ctx = cairo.Context(self.surface)
         self.unit = min(W, H)  # scenes are laid out for a square that fits the frame's short side
-        self.cx, self.cy = W / 2, H * (0.5 if W >= H else 0.46)
+        # Safe areas (12 Dec 2026, Sello: must fit and never overlap on mobile and desktop). Shorts: YouTube's
+        # buttons cover the right ~15% and the title/channel block the bottom ~22% on phones, the top bar ~10%.
+        # Videos: keep clear of the player edges and the control bar.
+        self.wide = W >= H
+        self.safe = (0.05, 0.10, 0.95, 0.88) if self.wide else (0.06, 0.12, 0.84, 0.76)
+        # labels read on a phone held upright too (a 16:9 video is then only ~220 pt tall): larger in videos
+        self.label_k = 1.3 if self.wide else 1.0
+        self.fit_box = None  # a scene may narrow the box its 3D content must stay in (to keep clear of its text)
+        self.fit_s, self.fit_dx, self.fit_dy = 1.0, 0.0, 0.0
+        self.cx = W * (0.5 if self.wide else (self.safe[0] + self.safe[2]) / 2)
+        self.cy = H * (0.5 if self.wide else 0.44)
         self.bg = self._background()
         self.items = []
         self.overlays = []
+        self._lab_shift = {}
+        self.qc = set()  # layout problems seen while drawing (checked before upload)
         self.set_camera()
 
     def _background(self):
@@ -151,7 +163,7 @@ class Renderer:
         right = norm(np.cross(fwd, [0, 1, 0]))
         up = np.cross(right, fwd)
         self.cam_pos, self.R = pos, np.stack([right, up, fwd])
-        self.f = zoom * (1.0 if self.W >= self.H else 1.22) * (self.unit * 0.5) / math.tan(math.radians(fov) / 2)
+        self.f = self.fit_s * zoom * (1.0 if self.W >= self.H else 1.22) * (self.unit * 0.5) / math.tan(math.radians(fov) / 2)
         self.cam_dist = dist
         self.light = norm(np.array([-0.45, 0.8, 0.55]))
         self.view_dir = -fwd
@@ -160,7 +172,7 @@ class Renderer:
         P = np.atleast_2d(np.asarray(P, float))
         v = (P - self.cam_pos) @ self.R.T
         z = np.maximum(v[:, 2], 0.05)
-        return np.stack([self.cx + self.f * v[:, 0] / z, self.cy - self.f * v[:, 1] / z], 1), z
+        return np.stack([self.cx + self.fit_dx + self.f * v[:, 0] / z, self.cy + self.fit_dy - self.f * v[:, 1] / z], 1), z
 
     def fog(self, z):
         return float(np.clip(1.25 - 0.32 * (z - self.cam_dist), 0.25, 1.0))
@@ -206,6 +218,52 @@ class Renderer:
     def screen_logo(self, name, x, y, height, alpha=1.0):
         self.overlays.append(("logo", name, x, y, height, alpha))
 
+    # ---------------- fitting
+    def measure(self):
+        """Pixel bounding box of the 3D items queued for this frame (labels included, faint backdrops ignored);
+        clears the queue without drawing."""
+        xs, ys = [], []
+        for it in self.items:
+            kind = it[0]
+            if kind == "sphere":
+                (xy,), (z,) = self.project(it[1]); rr = self.f * it[2] / z
+                xs += [xy[0] - rr, xy[0] + rr]; ys += [xy[1] - rr, xy[1] + rr]
+            elif kind == "line":
+                xy, _ = self.project(np.stack([it[1], it[2]])); xs += list(xy[:, 0]); ys += list(xy[:, 1])
+            elif kind == "poly":
+                if it[3] < 0.3 or max(it[2]) < 0.25:  # faint or very dark backdrop planes may run off-frame
+                    continue
+                xy, _ = self.project(it[1]); xs += list(xy[:, 0]); ys += list(xy[:, 1])
+            elif kind == "label":
+                (xy,), _ = self.project(it[1]); w = len(it[2]) * self.unit * it[4] * self.label_k * 0.32; h = self.unit * it[4] * self.label_k * 0.8
+                xs += [xy[0] - w, xy[0] + w]; ys += [xy[1] - h, xy[1] + h]
+        box = self.fit_box
+        self.items, self.overlays, self.fit_box = [], [], None
+        return (min(xs), min(ys), max(xs), max(ys), box) if xs else None
+
+    def auto_fit(self, fn, dur, p, samples=14):
+        """Scale (never enlarge) and nudge a whole scene once so every frame of it stays inside the safe area."""
+        self.fit_s, self.fit_dx, self.fit_dy = 1.0, 0.0, 0.0
+        boxes = []
+        for i in range(samples):
+            fn(self, dur * (i + 0.5) / samples, dur, p)
+            b = self.measure()
+            if b:
+                boxes.append(b)
+        if not boxes:
+            return
+        x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
+        x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
+        fb = next((b[4] for b in boxes if b[4]), None) or self.safe
+        sx0, sy0, sx1, sy1 = fb[0] * self.W, fb[1] * self.H, fb[2] * self.W, fb[3] * self.H
+        k = min(1.0, (sx1 - sx0) / max(1.0, x1 - x0), (sy1 - sy0) / max(1.0, y1 - y0))
+        cx, cy = self.cx, self.cy
+        nx0, nx1 = cx + (x0 - cx) * k, cx + (x1 - cx) * k
+        ny0, ny1 = cy + (y0 - cy) * k, cy + (y1 - cy) * k
+        dx = (sx0 - nx0) if nx0 < sx0 else (sx1 - nx1) if nx1 > sx1 else 0.0
+        dy = (sy0 - ny0) if ny0 < sy0 else (sy1 - ny1) if ny1 > sy1 else 0.0
+        self.fit_s, self.fit_dx, self.fit_dy = k, dx, dy
+
     # ---------------- draw
     def frame(self, fade=1.0):
         c = self.ctx
@@ -227,6 +285,7 @@ class Renderer:
                 (xy,), (z,) = self.project(it[1])
                 drawn.append((-1e9, it, xy, z))  # labels on top
         drawn.sort(key=lambda d: -d[0])
+        placed = []
         for z, it, xy, zz in drawn:
             kind = it[0]
             if kind == "sphere":
@@ -283,23 +342,37 @@ class Renderer:
                     c.fill()
             elif kind == "label":
                 _, p, text, color, size, alpha, offset = it
-                s = text_surface(text, int(self.unit * size), color)
+                s = text_surface(text, int(self.unit * size * self.label_k), color)
                 x = xy[0] - s.get_width() / 2 + offset[0] * self.unit
                 y = xy[1] - s.get_height() / 2 + offset[1] * self.unit
-                x = min(max(x, self.W * 0.03), self.W * 0.97 - s.get_width())
-                y = min(max(y, self.H * 0.03), self.H * 0.97 - s.get_height())
+                x0, y0, x1, y1 = self.safe
+                w, h = s.get_width(), s.get_height()
+                x = min(max(x, self.W * x0), self.W * x1 - w)
+                base = y
+                # never let two labels overlap: try the label's last shift first (no jitter), then step away
+                key = text
+                tries = [self._lab_shift.get(key, 0)] + [k * sgn for k in range(0, 7) for sgn in (1, -1)]
+                for k in tries:
+                    y = min(max(base + k * h * 1.1, self.H * y0), self.H * y1 - h)
+                    if not any(x < px1 and px < x + w and y < py1 and py < y + h for px, py, px1, py1 in placed):
+                        self._lab_shift[key] = k
+                        break
+                else:
+                    self.qc.add(f"label '{text}' overlaps another label")
+                placed.append((x - 2, y - 2, x + w + 2, y + h + 2))
                 c.set_source_surface(s, x, y)
                 c.paint_with_alpha(alpha)
         for ov in self.overlays:
             if ov[0] == "text":
                 _, text, x, y, size, color, alpha, pill, weight, mw = ov
-                s = text_surface(text, int(self.unit * size), color, weight, pill, int(self.W * mw))
-                c.set_source_surface(s, self.W * x - s.get_width() / 2, self.H * y - s.get_height() / 2)
+                s = text_surface(text, int(self.unit * size), color, weight, pill,
+                                 int(self.W * min(mw, self.safe[2] - self.safe[0])))
+                c.set_source_surface(s, self.cx + self.W * (x - 0.5) - s.get_width() / 2, self.H * y - s.get_height() / 2)
                 c.paint_with_alpha(alpha)
             else:
                 _, name, x, y, height, alpha = ov
                 s = logo_surface(name, int(self.unit * height))
-                c.set_source_surface(s, self.W * x - s.get_width() / 2, self.H * y - s.get_height() / 2)
+                c.set_source_surface(s, self.cx + self.W * (x - 0.5) - s.get_width() / 2, self.H * y - s.get_height() / 2)
                 c.paint_with_alpha(alpha)
         if fade < 1.0:
             c.set_source_surface(self.bg, 0, 0)
@@ -351,9 +424,10 @@ def s_title(R, t, dur, p):
         R.sphere((rr * math.cos(a), 0.12 * math.sin(3 * a + t), rr * math.sin(a)), 0.028, SEQ[i % 4], 0.9 * k)
     wide = R.W >= R.H
     R.screen_logo("onlynerds/onlynerds-wordmark-white.png", 0.5, 0.11 if wide else 0.1, 0.07 if wide else 0.065, grow(t, 0.2, 0.8))
-    R.screen_text(p.get("field", "").upper(), 0.5, 0.76 if wide else 0.7, 0.03, "red", grow(t, 0.6), pill=False, weight="Bold")
-    R.screen_text(p.get("title", ""), 0.5, 0.85 if wide else 0.78, 0.052 if wide else 0.058, "white", grow(t, 0.8), weight="Bold",
-                  max_width=0.8 if wide else 0.86)
+    R.fit_box = (0.05, 0.17, 0.95, 0.65) if wide else (0.06, 0.14, 0.84, 0.53)
+    R.screen_text(p.get("field", "").upper(), 0.5, 0.71 if wide else 0.585, 0.03, "red", grow(t, 0.6), pill=False, weight="Bold")
+    R.screen_text(p.get("title", ""), 0.5, 0.80 if wide else 0.665, 0.052 if wide else 0.058, "white", grow(t, 0.8), weight="Bold",
+                  max_width=0.8 if wide else 0.78)
 
 
 def s_outro(R, t, dur, p):
@@ -362,9 +436,13 @@ def s_outro(R, t, dur, p):
         a = 2 * math.pi * i / 60 + 0.3 * t
         y = 1.4 * math.sin(2 * a + t * 0.5) * 0.3
         R.sphere((1.6 * math.cos(a), y, 1.6 * math.sin(a)), 0.035, SEQ[i % 3], 0.8)
-    R.screen_logo("onlynerds/onlynerds-mark-512.png", 0.5, 0.42 if R.W >= R.H else 0.4, 0.24, grow(t, 0, 0.8))
-    R.screen_logo("onlynerds/onlynerds-wordmark-white.png", 0.5, 0.68 if R.W >= R.H else 0.6, 0.07, grow(t, 0.3, 0.8))
-    R.screen_text("@OnlyNerdsHQ", 0.5, 0.76 if R.W >= R.H else 0.65, 0.032, "grey", grow(t, 0.6), weight="SemiBold")
+    wide = R.W >= R.H
+    y = R.cy / R.H  # the mark sits in the middle of the particle ring
+    R.screen_logo("onlynerds/onlynerds-mark-512.png", 0.5, y, 0.24, grow(t, 0, 0.8))
+    R.screen_logo("onlynerds/onlynerds-wordmark-white.png", 0.5, y + (0.25 if wide else 0.17), 0.07, grow(t, 0.3, 0.8))
+    R.screen_text("@OnlyNerdsHQ", 0.5, y + (0.33 if wide else 0.215), 0.032, "grey", grow(t, 0.6), weight="SemiBold")
+    h = 0.18 if wide else 0.11  # keep the ring clear of the wordmark below it
+    R.fit_box = (0.05 if wide else 0.06, y - h, 0.95 if wide else 0.84, y + h)
 
 
 def s_lattice(R, t, dur, p):
@@ -568,8 +646,10 @@ def s_stat(R, t, dur, p):
             R.polyline(ring, c, 0.02, 0.8)
             R.sphere(ring[-1], 0.06, c, glow=True)
     wide = R.W >= R.H
-    R.screen_text(p.get("value", ""), 0.5, 0.47 if wide else 0.44, 0.13, "white", grow(t, 0.3, 0.6), weight="Bold")
-    R.screen_text(p.get("label", ""), 0.5, 0.62 if wide else 0.55, 0.04, "amber", grow(t, 0.6, 0.6), weight="SemiBold", max_width=0.7)
+    # the number and its label sit on their own dark panels so the rings never run through the text
+    R.screen_text(p.get("value", ""), 0.5, 0.47 if wide else 0.44, 0.13, "white", grow(t, 0.3, 0.6), pill=True, weight="Bold")
+    R.screen_text(p.get("label", ""), 0.5, 0.64 if wide else 0.535, 0.04, "amber", grow(t, 0.6, 0.6), pill=True, weight="SemiBold",
+                  max_width=0.7)
 
 
 def s_versus(R, t, dur, p):
@@ -912,7 +992,8 @@ def s_dimensions(R, t, dur, p):
             R.sphere(q, 0.1, "red", glow=True)
         lab = f"{step}D"
     if p.get("labels", True):
-        R.screen_text(lab, 0.5, 0.83 if R.W >= R.H else 0.72, 0.07, "amber", 1.0, weight="Bold")
+        R.screen_text(lab, 0.5, 0.81 if R.W >= R.H else 0.71, 0.07, "amber", 1.0, weight="Bold")
+    R.fit_box = (0.05, 0.10, 0.95, 0.74) if R.W >= R.H else (0.06, 0.12, 0.84, 0.65)
 
 
 def s_wave(R, t, dur, p):

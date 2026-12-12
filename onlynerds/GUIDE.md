@@ -38,11 +38,13 @@ branch (the upload run reports "not signed in yet") and post once the sign-in ex
  "format": "short" | "long",
  "field": "Physics",
  "url": "<source article URL (kept out of every public text)>",
- "title": "<= 90 chars, plain, curiosity-led, no clickbait lies>",
+ "title": "on-screen title card: short, plain (<= 70 chars)",
+ "seo_title": "YouTube title: descriptive, main search phrase first, 45-90 chars, honest (no clickbait)",
  "hook": "first spoken line: a question or surprising fact",
- "summary": "1-2 sentence YouTube description in your own words",
- "tags": ["4-8 topic tags"],
- "scenes": [{"type": "<scene>", "params": {...}, "say": "narration for this scene"}]
+ "summary": "first lines of the description: 1-2 sentences that say what it is, with the main search phrase",
+ "keywords": ["6-10 search phrases people type, most important first (become tags + hashtags)"],
+ "scenes": [{"type": "<scene>", "params": {...}, "say": "narration for this scene",
+             "chapter": "video only: 2-5 word chapter name"}]
 }
 ```
 Scenes (`python3 -c "import nerd3d as N; print(N.SCENE_GUIDE)"` from this folder lists the parameters):
@@ -55,5 +57,22 @@ robot, chip, dimensions, wave, cells. The title card and outro are added automat
   `stat` for one key number, `versus` for comparisons, `curve`/`bars` for data.
 - Plain, warm, accurate English (American spelling, global audience). Explain jargon at once. Numbers said the way
   a person reads them aloud. Never invent facts beyond the article.
+
+## SEO and description (Sello, 12 Dec 2026)
+`make.py` builds the YouTube text from the plan: title = `seo_title` (+ `#shorts` for Shorts); description = summary,
+an "In this video" keyword line, **chapters** (videos: from each scene's `chapter` and its real start time), the
+**full narration** word for word, a channel line with the subscribe link, and 3-6 hashtags; tags = keywords + topic
+tags. Write `seo_title`, `summary` and `keywords` for search: the exact phrase a curious person would type
+(e.g. "graphene phonons explained", "robot learns new task fast"), not jargon only experts use.
+
+## Quality gate (Sello, 12 Dec 2026: must render well on phones and desktops, nothing overlapping or cut off)
+- Every scene is auto-fitted inside the safe area: Shorts (6-84% wide, 12-76% high: clear of YouTube's side
+  buttons, top bar and bottom title block on phones), videos (5-95%, 10-88%: clear of the player edges and controls).
+  Labels never overlap each other and are larger in 16:9 videos so they read on a phone held upright.
+- `stage.py` refuses to stage (so nothing uploads) if: a scene had to shrink below 50%, labels could not be kept
+  apart, it is not 4K or too long, there is a black stretch >= 1.5 s or a silent gap >= 4 s, loudness is outside
+  -26..-8 LUFS, the title is not 20-100 chars, any narration line is missing from the description, or anything
+  mentions the news site. Refusals are written to the media branch as `onlynerds/<DATE>/qc-failures.json`.
+- Each staged item also gets `<slug>-review.jpg` on its release: 12 frames with the safe area outlined.
 
 Preview locally: `PREVIEW=1 python3 onlynerds/make.py onlynerds/examples/short.json /tmp/on` (one-third size).

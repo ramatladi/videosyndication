@@ -64,7 +64,7 @@ jobs:
           status=0
           python onlynerds/stage.py media "${args[@]}" || status=$?
           cd media
-          git add --sparse onlynerds
+          git add -A --sparse onlynerds
           if ! git diff --cached --quiet; then
             git commit -q -m "onlynerds: stage new 4K explainers"
             for i in 1 2 3 4 5; do git pull -q --rebase origin media && git push -q origin HEAD:media && break; sleep 10; done

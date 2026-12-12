@@ -4,13 +4,68 @@
  "url": "https://globalnewsflix.com/f/510516beaeda3752/two-mantra-meditations-change-brain-wave-teamwork-in-opposite-directions",
  "title": "Two mantras pushed the brain in opposite directions",
  "hook": "Two kinds of mantra meditation. Six weeks of practice. And they changed the brain in opposite ways.",
- "summary": "After six weeks of practice, two mantra meditations shifted how in sync frontal and parietal brain regions were, in opposite directions, and short time windows revealed changes that session averages hid.",
- "tags": ["meditation", "neuroscience", "EEG", "alpha waves", "brain connectivity", "mantra"],
+ "summary": "Meditation and the brain, explained in 3D: after six weeks, Hare Krishna and Sa Ta Na Ma mantra meditation pushed front-to-top brain synchrony in opposite directions in EEG alpha waves, and short time windows told the groups apart 78.2 percent of the time.",
  "scenes": [
-  {"type": "network", "params": {"count": 36}, "say": "Researchers followed people new to meditation for six weeks. One group repeated a short four syllable mantra, Sa Ta Na Ma. The other repeated the longer, rhythmic Hare Krishna mantra."},
-  {"type": "wave", "params": {"mode": "standing"}, "say": "They recorded brain waves with twelve electrodes over the front and top of the head, focusing on alpha waves. And they measured how well pairs of brain areas stayed in step with each other over time."},
-  {"type": "versus", "params": {"left": "Hare Krishna", "right": "Sa Ta Na Ma", "mode": "size", "left_value": 2, "right_value": 1}, "say": "Here's the twist. After Hare Krishna practice, the front and top of the brain became more in sync. After Sa Ta Na Ma practice, they became less in sync. Same kind of meditation, opposite effects."},
-  {"type": "bars", "params": {"values": [10, 12], "labels": ["10 Hz", "12 Hz"], "unit": "upper alpha"}, "say": "The difference was strongest in the upper alpha range, between ten and twelve beats per second."},
-  {"type": "stat", "params": {"value": "78.2%", "label": "accuracy from short windows"}, "say": "Averaging over a whole session hid most of it. But a computer looking at short slices of time could tell the two groups apart up to seventy eight point two percent of the time. The study was small and early, but it suggests the way brain teamwork changes moment to moment carries real information."}
- ]
+  {
+   "type": "network",
+   "params": {
+    "count": 36
+   },
+   "say": "Researchers followed people new to meditation for six weeks. One group repeated a short four syllable mantra, Sa Ta Na Ma. The other repeated the longer, rhythmic Hare Krishna mantra."
+  },
+  {
+   "type": "wave",
+   "params": {
+    "mode": "standing"
+   },
+   "say": "They recorded brain waves with twelve electrodes over the front and top of the head, focusing on alpha waves. And they measured how well pairs of brain areas stayed in step with each other over time."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "Hare Krishna",
+    "right": "Sa Ta Na Ma",
+    "mode": "size",
+    "left_value": 2,
+    "right_value": 1
+   },
+   "say": "Here's the twist. After Hare Krishna practice, the front and top of the brain became more in sync. After Sa Ta Na Ma practice, they became less in sync. Same kind of meditation, opposite effects."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     10,
+     12
+    ],
+    "labels": [
+     "10 Hz",
+     "12 Hz"
+    ],
+    "unit": "upper alpha"
+   },
+   "say": "The difference was strongest in the upper alpha range, between ten and twelve beats per second."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "78.2%",
+    "label": "accuracy from short windows"
+   },
+   "say": "Averaging over a whole session hid most of it. But a computer looking at short slices of time could tell the two groups apart up to seventy eight point two percent of the time. The study was small and early, but it suggests the way brain teamwork changes moment to moment carries real information."
+  }
+ ],
+ "seo_title": "Two Mantra Meditations Changed the Brain in Opposite Ways: EEG Alpha Waves Explained",
+ "keywords": [
+  "meditation brain",
+  "mantra meditation",
+  "EEG alpha waves",
+  "brain connectivity",
+  "neuroscience explained",
+  "Hare Krishna mantra",
+  "Sa Ta Na Ma",
+  "meditation research"
+ ],
+ "rev": 2,
+ "hold": true
 }
