@@ -1,0 +1,91 @@
+name: Verify staged 4K music and channel setup
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: Music release date in South Africa (YYYY-MM-DD)
+        type: string
+        required: true
+  pull_request:
+    paths:
+      - skincare-daily/check_music.py
+      - skincare-daily/yt_auth.py
+      - .github/workflows/music-check.yml
+
+permissions:
+  contents: read
+jobs:
+  media:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: skincare-daily
+      - name: Test selection and consent rules
+        run: python3 -m unittest discover -s skincare-daily -p 'test_channel_rules.py'
+      - name: Select the requested release or the first native 4K release for regression tests
+        id: release
+        env:
+          DAY: ${{ inputs.day || '2026-12-12' }}
+        run: |
+          [[ "$DAY" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || exit 1
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: media
+          path: release
+          persist-credentials: false
+          sparse-checkout: hiphoprnb/${{ steps.release.outputs.day }}
+      - name: Probe the complete staged release without YouTube access
+        env:
+          DAY: ${{ steps.release.outputs.day }}
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg >/dev/null
+          fi
+          python3 skincare-daily/check_music.py release "$DAY"
+  connections:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: skincare-daily
+      - name: Verify the two selected channel identities without uploading
+        working-directory: skincare-daily
+        env:
+          YT_SK_CLIENT_ID: ${{ secrets.YT_SK_CLIENT_ID }}
+          YT_SK_CLIENT_SECRET: ${{ secrets.YT_SK_CLIENT_SECRET }}
+          YT_SK_REFRESH_HIPHOPRNB: ${{ secrets.YT_SK_REFRESH_HIPHOPRNB }}
+          YT_SK_CHANNEL_HIPHOPRNB: ${{ secrets.YT_SK_CHANNEL_HIPHOPRNB }}
+          YT_SK_REFRESH_EVERYTHING: ${{ secrets.YT_SK_REFRESH_EVERYTHING }}
+          YT_SK_CHANNEL_EVERYTHING: ${{ secrets.YT_SK_CHANNEL_EVERYTHING }}
+        run: |
+          python3 - <<'PY'
+          import sys
+          from yt_publish import Channel
+          ok = True
+          for handle, key in [('@AmericanHipHopAndRandB', 'HIPHOPRNB'), ('@EverythingYouWantGlobal', 'EVERYTHING')]:
+              channel = Channel(handle, key)
+              if not channel.ready():
+                  print(f'{handle} registration incomplete in Actions')
+                  ok = False
+                  continue
+              try:
+                  result = channel.get('/youtube/v3/channels', {'mine': 'true', 'part': 'id,snippet'})
+                  item, = result['items']
+                  if item['id'] != channel.channel_id or item['snippet']['customUrl'].lower() != handle.lower():
+                      raise ValueError('Unexpected channel')
+              except Exception:
+                  print(f'{handle} identity could not be verified')
+                  ok = False
+                  continue
+              print(f'{handle} verified by YouTube')
+          sys.exit(0 if ok else 1)
+          PY

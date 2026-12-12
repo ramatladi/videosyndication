@@ -103,6 +103,24 @@ def gh_secret(name, value):
                    stdout=subprocess.DEVNULL)
 
 
+def confirm_registration(key):
+    """Read names only from the same repository that supplies the publisher."""
+    expected = {'YT_SK_CLIENT_ID', 'YT_SK_CLIENT_SECRET', f'YT_SK_REFRESH_{key}', f'YT_SK_CHANNEL_{key}'}
+    for delay in (0, 2, 5):
+        time.sleep(delay)
+        listing = subprocess.run(['gh', 'secret', 'list', '-R', REPO, '--app', 'actions',
+                                  '--json', 'name'], text=True, capture_output=True)
+        if listing.returncode:
+            return False
+        try:
+            names = {row['name'] for row in json.loads(listing.stdout)}
+        except (ValueError, KeyError, TypeError):
+            return False
+        if expected.issubset(names):
+            return True
+    return False
+
+
 def main(args):
     port = 0
     keep_shared_client = '--keep-shared-client' in args
@@ -142,7 +160,10 @@ def main(args):
                 gh_secret('YT_SK_CLIENT_SECRET', csec)
             key = known[h]['key']
             gh_secret(f'YT_SK_REFRESH_{key}', res[0]); gh_secret(f'YT_SK_CHANNEL_{key}', res[1])
-            print(f'{h}: saved'); ok.append(h)
+            if not confirm_registration(key):
+                print(f'{h}: could not confirm Actions registration on {REPO}. Check repository access and the registration names.')
+                continue
+            print(f'{h}: saved on {REPO} and registration names confirmed'); ok.append(h)
     missed = [h for h in todo if h not in ok]
     print(f'\nSaved {len(ok)} of {len(todo)} channels.' + (' Run again for: ' + ', '.join(
         known[h]['key'] for h in missed) if missed else ''))
@@ -150,7 +171,8 @@ def main(args):
         print('Everything You Want has no publishing job. No content will be uploaded for it.')
     if any(h in CHANNELS for h in ok):
         print('Registered publishers will check their queue on their next run.')
-    print('Delete the downloaded client JSON once you no longer need it.')
+    if missed:
+        sys.exit(1)
 
 
 if __name__ == '__main__':
