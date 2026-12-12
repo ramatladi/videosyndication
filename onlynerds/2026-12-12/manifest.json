@@ -377,9 +377,11 @@
    "source_url": "https://globalnewsflix.com/f/510516beaeda3752/two-mantra-meditations-change-brain-wave-teamwork-in-opposite-directions",
    "field": "Neuroscience",
    "seconds": 75.7,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.025
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.025,
+   "review_notes": "row 2: interference surface did not show phase locking; fixed with signals scene in rev 7",
+   "reviewed_at": "2026-12-12T06:27+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -417,9 +419,11 @@
    "source_url": "https://globalnewsflix.com/f/d0025291d1821e32/teaching-a-robot-a-new-task-in-under-an-hour",
    "field": "Robotics",
    "seconds": 225.3,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.0
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.0,
+   "review_notes": "rows 3,6,11: edge-on network, hidden bars, curve implied near-full success; fixed in rev 7",
+   "reviewed_at": "2026-12-12T06:27+02:00"
   }
  ]
 }
