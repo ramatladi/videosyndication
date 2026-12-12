@@ -1,8 +1,10 @@
 import json
+import io
+from contextlib import redirect_stdout
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import patch, Mock
 
 import sk
 import yt_auth
@@ -10,6 +12,18 @@ import yt_publish
 
 
 class ChannelRules(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(redirect_stdout(io.StringIO()))
+
+    def test_two_matching_registrations_without_changing_shared_client(self):
+        with patch.object(yt_auth, 'client', return_value=('test', 'mock', 'localhost')), \
+                patch.object(yt_auth, 'sign_in', return_value=('fixture', 'fake_id')), \
+                patch.object(yt_auth, 'gh_secret') as saved, patch.object(yt_auth, 'confirm_registration', return_value=True):
+            yt_auth.main(['fixture.json', 'HIPHOPRNB', 'EVERYTHING'])
+            self.assertEqual([call.args[0] for call in saved.call_args_list], [
+                'YT_SK_REFRESH_HIPHOPRNB', 'YT_SK_CHANNEL_HIPHOPRNB',
+                'YT_SK_REFRESH_EVERYTHING', 'YT_SK_CHANNEL_EVERYTHING'])
+
     def test_legacy_music_only_in_correct_series(self):
         item = {'handle': '@AmericanHipHopandRB', 'standard': '4k', 'slug': 'ahr-mtr069'}
         canonical = yt_publish.manifest_item('hiphoprnb', item)
@@ -20,7 +34,19 @@ class ChannelRules(unittest.TestCase):
         self.assertIsNone(yt_publish.manifest_item('hiphoprnb', dict(item, handle='@unrelated')))
         self.assertEqual(yt_publish.manifest_item('veritas', item), item)
 
-    def test_selected_channel_does_not_overwrite_shared_client(self):
+    def test_confirmation_requires_the_right_pair_and_existing_app(self):
+        names = ['YT_SK_CLIENT_ID', 'YT_SK_CLIENT_SECRET', 'YT_SK_REFRESH_HIPHOPRNB',
+                 'YT_SK_CHANNEL_HIPHOPRNB']
+        response = Mock(returncode=0, stdout=json.dumps([{'name': n} for n in names]))
+        with patch.object(yt_auth.subprocess, 'run', return_value=response) as call, patch.object(yt_auth.time, 'sleep'):
+            self.assertTrue(yt_auth.confirm_registration('HIPHOPRNB'))
+            self.assertFalse(yt_auth.confirm_registration('EVERYTHING'))
+            self.assertEqual(call.call_args.args[0][-2:], ['--json', 'name'])
+            response.returncode = 1
+            self.assertFalse(yt_auth.confirm_registration('HIPHOPRNB'))
+
+    @patch.object(yt_auth, 'confirm_registration', return_value=True)
+    def test_selected_channel_does_not_overwrite_shared_client(self, confirm):
         with patch.object(yt_auth, 'client', return_value=('test', 'mock', 'localhost')), \
                 patch.object(yt_auth, 'sign_in', return_value=('fixture', 'fake_id')) as signin, \
                 patch.object(yt_auth, 'gh_secret') as store:
@@ -36,9 +62,17 @@ class ChannelRules(unittest.TestCase):
         with patch.object(yt_auth, 'client', return_value=('test', 'mock', 'localhost')), \
                 patch.object(yt_auth, 'sign_in', return_value=None) as sign_in, \
                 patch.object(yt_auth, 'gh_secret') as save:
-            yt_auth.main(['fixture.json', 'EVERYTHING'])
+            with self.assertRaises(SystemExit):
+                yt_auth.main(['fixture.json', 'EVERYTHING'])
             self.assertEqual(sign_in.call_args.args[-1], handle)
             save.assert_not_called()
+
+    def test_does_not_report_success_when_actions_has_no_registration(self):
+        with patch.object(yt_auth, 'client', return_value=('test', 'mock', 'localhost')), \
+                patch.object(yt_auth, 'sign_in', return_value=('fixture', 'fake_id')), \
+                patch.object(yt_auth, 'gh_secret'), patch.object(yt_auth, 'confirm_registration', return_value=False):
+            with self.assertRaises(SystemExit):
+                yt_auth.main(['fixture.json', 'HIPHOPRNB', 'EVERYTHING'])
 
     def test_two_slots_per_channel_and_expired_days(self):
         self.assertEqual(len(sk.CH), 6)

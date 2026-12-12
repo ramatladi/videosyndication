@@ -1,5 +1,21 @@
 # Channel setup on macOS
 
+## Check the two requested channels
+
+In the latest checkout, use this single command for the two Brand Accounts on the existing application.
+It opens a Google sign-in on this Mac for each account. It does not enable an additional publisher.
+
+```sh
+python3 skincare-daily/yt_auth.py --choose-client HIPHOPRNB EVERYTHING
+```
+
+Select **@AmericanHipHopAndRandB**, then **@EverythingYouWantGlobal**. The helper now confirms the registration
+names in the Actions settings of `ramatladi/videosyndication` before counting a channel as saved. If a previous
+attempt said it saved both, first run the **Verify staged 4K music and channel setup** workflow on main
+with release date `2026-12-12`. Its connections job makes read-only channel checks. Its media job verifies the
+full song and both Shorts without releasing anything. No account data needs to be pasted into a conversation.
+Only retry a missing registration. If using a web client, use the exact registered localhost port as described below.
+
 ## Music channel
 
 Use the existing upload app's Google client JSON on the Mac. The client must match the one already configured

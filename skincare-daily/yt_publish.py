@@ -507,8 +507,19 @@ def main(argv):
                     persist(status='WITHDRAWN_OLD_FORMAT', error=reason)
                     summary.append(f'{it["handle"]} {it["slot_sast"]} withdrawn: {reason}')
                     continue
+                upload_hash = it.get('sha256')
+                if it['handle'] == '@AmericanHipHopAndRandB':
+                    from music_media import prepare_copy
+                    try:
+                        upload_hash = prepare_copy(tmp, it['format'])
+                    except (ValueError, OSError, KeyError, subprocess.SubprocessError, ArithmeticError) as exc:
+                        if os.path.exists(tmp):
+                            os.remove(tmp)
+                        persist(status='NEEDS_REVIEW', error=f'Music stream verification failed ({type(exc).__name__})')
+                        needs_person.append(f'{day} {it["slug"]}: check music format')
+                        continue
                 marker = 'skref' + secrets.token_hex(6)
-                persist(status='UPLOADING', upload_marker=marker, publish_at=publish_at, overdue=overdue,
+                persist(status='UPLOADING', upload_sha256=upload_hash, upload_marker=marker, publish_at=publish_at, overdue=overdue,
                         upload_started=iso(dt.datetime.now(dt.timezone.utc)), error=None)
                 try:
                     vid = upload_video(ch, tmp, it, marker, publish_at)
