@@ -17,7 +17,26 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-BRAND = os.path.join(REPO, 'assets', 'brand', 'americanhiphoprnb')
+# The channel's own official logo (its YouTube avatar, the maroon-and-gold "HIP-HOP & R&B / AMERICAN" seal),
+# downloaded at build time so the videos always carry the logo the channel actually shows.
+LOGO_URL = ('https://yt3.ggpht.com/2D2H0RgZ9mN3j7xprg5xNWPaLyeSWHcY33UJD5bU6hpOgpJ3SwX-KssiM5H7G6ecOoI5HUKcw-o'
+            '=s2048-no-rj')
+_LOGO = None
+
+
+def official_logo():
+    """The seal as a circular RGBA image (YouTube avatars are shown as circles)."""
+    global _LOGO
+    if _LOGO is None:
+        path = os.path.join(tempfile.gettempdir(), 'ahr-logo.png')
+        if not os.path.exists(path):
+            subprocess.run(['curl', '-sSLf', '--retry', '3', '-o', path, LOGO_URL], check=True)
+        im = Image.open(path).convert('RGBA')
+        mask = Image.new('L', im.size, 0)
+        ImageDraw.Draw(mask).ellipse((0, 0, im.width - 1, im.height - 1), fill=255)
+        im.putalpha(mask)
+        _LOGO = im
+    return _LOGO
 FONT = os.path.join(REPO, 'assets', 'fonts', 'ArchivoBlack-Regular.ttf')
 SIZE = {'video': (3840, 2160), 'short': (2160, 3840)}
 INK = (12, 12, 16)
@@ -119,9 +138,8 @@ def lyric_strip(kind, words, sung, out):
 def ident_png(kind, out):
     W, H = SIZE[kind]
     card = Image.new('RGBA', (W, H), INK + (255,))
-    mark = Image.open(os.path.join(BRAND, 'wordmark.png')).convert('RGBA')
-    mw = int(W * (0.62 if kind == 'video' else 0.80))
-    mark = mark.resize((mw, round(mark.height * mw / mark.width)), Image.LANCZOS)
+    mw = int(min(W, H) * 0.62)
+    mark = official_logo().resize((mw, mw), Image.LANCZOS)
     card.alpha_composite(mark, ((W - mark.width) // 2, (H - mark.height) // 2))
     card.save(out)
 
@@ -130,7 +148,7 @@ def bug_png(kind, out):
     W, H = SIZE[kind]
     layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     size = 220 if kind == 'video' else 250
-    mark = Image.open(os.path.join(BRAND, 'mark-512.png')).convert('RGBA').resize((size, size), Image.LANCZOS)
+    mark = official_logo().resize((size, size), Image.LANCZOS)
     layer.alpha_composite(mark, (90, 80) if kind == 'video' else (110, 330))
     layer.save(out)
 
