@@ -47,6 +47,9 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y -qq ffmpeg >/dev/null
           fi
+          for source in release/hiphoprnb/"$DAY"/*.mp4; do
+            ffprobe -v error -show_entries stream=codec_type,width,height,codec_name,profile,pix_fmt,color_range,avg_frame_rate,sample_rate:format=duration -of compact "$source"
+          done
           python3 skincare-daily/check_music.py release "$DAY"
   connections:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
