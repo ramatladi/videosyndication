@@ -606,6 +606,8 @@ def apply_reviewed_copy(item, selection, listing, copy, images):
             row['image'] = images[(n - 1) % len(images)]
         scenes.append(row)
     item.update(scenes=scenes, title=copy['title'], lead=copy['lead'], facts=copy['facts'])
+    if copy.get('product_alignment') in ('left', 'right') and item['format'] == 'video':
+        item['product_alignment'] = copy['product_alignment']
     item['thumb']['text'] = copy['cover']
     return True
 
