@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: ./veritas/make.sh veritas/jobs/vraNNN.json  ->  out/vraNNN.mp4 (Short 1080x1920 under 60 s, or video 1920x1080)
+# Usage: ./veritas/make.sh veritas/jobs/vraNNN.json  ->  out/vraNNN.mp4 (4K: Short 2160x3840, or video 3840x2160; VIDEO_STANDARD.md)
 #        and out/vraNNN_thumb.jpg (thumbnail with the employer's official logo)
 set -e
 JOB="$1"; [ -f "$JOB" ] || { echo "usage: $0 veritas/jobs/vraNNN.json"; exit 1; }
@@ -18,7 +18,7 @@ for w in Bold SemiBold Medium Regular; do
 done
 python3 "$HERE/describe.py" "$JOB" > "$WORK/describe.json"
 echo "== voice"; python3 "$HERE/tts.py" "$JOB"
-echo "== render"; python3 "$HERE/render.py" "$JOB" "$ROOT/out/$NAME.mp4" | grep -v " frame "
+echo "== render"; python3 "$HERE/render4k.py" "$JOB" "$ROOT/out/$NAME.mp4" | grep -v " frame "
 echo "== thumbnail"; python3 "$HERE/thumb.py" "$JOB" "$ROOT/out/${NAME}_thumb.jpg"
 f="$ROOT/out/$NAME.mp4"
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
