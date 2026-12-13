@@ -1,0 +1,304 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9005,
+ "slug": "bem005",
+ "format": "video",
+ "title": "The Fifty-Fifty Couple",
+ "scene": "food_truck",
+ "target_seconds": 110,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.6,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr016.master.wav",
+ "music_offset": 12,
+ "music_bpm": 124,
+ "dilemma": "fairness (split every cent 50/50) vs generosity ('my treat')",
+ "youtube_title": "We split everything 50/50. She billed me 11 cents for one french fry 🍟",
+ "description": "Nadia splits everything fifty-fifty. Theo just wants to say \"my treat.\" A thumping laundromat dryer settles it. Almost.\nMoral: fair keeps the score, generous keeps the friends.\nMusic: \"Sunlit Ferry\" by DJ Saltwater (Mirage Tropical Records)\n\n#memes #comedy #cartoon #couples #money",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "couples",
+  "splitting the bill",
+  "money memes",
+  "relationship humor",
+  "animation",
+  "comedy"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "nadia",
+   "name": "Nadia",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "bun",
+    "color": "#2b1a10"
+   },
+   "top": {
+    "color": "#7e57c2",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "glasses:#d84315"
+   ],
+   "brows": "raised",
+   "eye": "round"
+  },
+  {
+   "id": "theo",
+   "name": "Theo",
+   "kind": "human",
+   "color": "#f2d0b1",
+   "hair": {
+    "style": "curly",
+    "color": "#e0a526"
+   },
+   "top": {
+    "color": "#26a69a",
+    "pattern": "hoodie"
+   },
+   "bottom": "#5d4037",
+   "accessories": [
+    "beanie:#ef6c00"
+   ],
+   "eye": "happy"
+  },
+  {
+   "id": "gus",
+   "name": "Gus",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "bald",
+    "color": "#cfcfcf"
+   },
+   "scale": 1.05,
+   "top": {
+    "color": "#fdd835",
+    "pattern": "apron",
+    "pattern_color": "#1565c0"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "mustache",
+    "sunglasses"
+   ],
+   "eye": "round"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Nadia and Theo split everything fifty fifty. Everything.",
+   "scene": "food_truck",
+   "cast": [
+    "nadia",
+    "theo"
+   ],
+   "shot": "W",
+   "acts": {
+    "nadia": "point"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So when Theo stole one french fry, she sent him a bill. Eleven cents.",
+   "shot": "theo",
+   "acts": {
+    "theo": "shrug",
+    "nadia": "hips"
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Nadia believes love is fair. Every penny. Every fry. Every napkin.",
+   "shot": "nadia",
+   "acts": {
+    "nadia": "cross"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Theo believes love is four little words. Don't worry, my treat.",
+   "shot": "theo",
+   "acts": {
+    "theo": "arms_up"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Nadia hates those words. My treat is how people end up owing each other forever.",
+   "shot": "TWO",
+   "who": [
+    "nadia",
+    "theo"
+   ],
+   "acts": {
+    "nadia": "facepalm"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Saturday. The laundromat. Nadia counted the socks.",
+   "scene": "laundromat",
+   "cast": [
+    "nadia",
+    "theo",
+    "gus"
+   ],
+   "shot": "W",
+   "acts": {
+    "nadia": "think"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Theo owned fourteen. She owned six. So Theo owed seventy percent of the soap.",
+   "shot": "nadia",
+   "acts": {
+    "nadia": "point",
+    "theo": "shrug"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Theo paid. In quarters. From the jar he was saving for a vacation.",
+   "shot": "theo",
+   "acts": {
+    "theo": "facepalm"
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Then Gus, who owns the place and every cassette from nineteen eighty five, turned up the radio.",
+   "shot": "gus",
+   "acts": {
+    "gus": "hips"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "And dryer number four started thumping like a drum.",
+   "shot": "W",
+   "dance": 14,
+   "after": "whoosh"
+  },
+  {
+   "spk": "nar",
+   "text": "Strangers clapped. Strangers tossed coins into Theo's laundry basket. Twelve dollars in tips.",
+   "shot": "W",
+   "jump": [
+    "theo"
+   ],
+   "after": "applause"
+  },
+  {
+   "spk": "nar",
+   "text": "Nadia did the math. Six for her. Six for him. Perfectly fair.",
+   "shot": "nadia",
+   "acts": {
+    "nadia": "think"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Theo pushed the whole basket over. Keep it. My treat.",
+   "shot": "theo",
+   "acts": {
+    "theo": "point"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Nadia froze. She had never lost an argument by winning money before.",
+   "shot": "nadia",
+   "acts": {
+    "nadia": "facepalm"
+   },
+   "after": "record_scratch"
+  },
+  {
+   "spk": "nar",
+   "text": "That night, on the roof, she tried to buy him dinner. He refused. She insisted.",
+   "scene": "rooftop_night",
+   "cast": [
+    "nadia",
+    "theo"
+   ],
+   "shot": "TWO",
+   "who": [
+    "nadia",
+    "theo"
+   ],
+   "acts": {
+    "nadia": "point",
+    "theo": "cross"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "They argued for an hour about who got to pay.",
+   "shot": "W",
+   "acts": {
+    "nadia": "arms_up",
+    "theo": "arms_up"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then Gus walked up and charged them both five dollars for using his roof.",
+   "cast": [
+    "nadia",
+    "gus",
+    "theo"
+   ],
+   "shot": "gus",
+   "acts": {
+    "gus": "point"
+   },
+   "laugh": [
+    "gus"
+   ],
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Fifty fifty. Finally, something they both agreed on.",
+   "shot": "W",
+   "laugh": [
+    "nadia",
+    "theo"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "Fair keeps the score. Generous keeps the friends. And Gus keeps the five dollars.",
+   "shot": "W",
+   "acts": {
+    "gus": "hips"
+   }
+  }
+ ]
+}

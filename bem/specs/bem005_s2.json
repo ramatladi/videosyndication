@@ -1,0 +1,205 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9007,
+ "slug": "bem005_s2",
+ "format": "short",
+ "title": "The Nap Gym",
+ "scene": "gym",
+ "target_seconds": 52,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr025.master.wav",
+ "music_offset": 44,
+ "music_bpm": 126,
+ "dilemma": "honesty (it's just a bed) vs kindness (it's genius)",
+ "youtube_title": "My friend opened a gym where you pay to nap. I said genius. She said it's a bed 😴 #shorts",
+ "description": "Zoe opens a gym where you pay to nap. Rosa tells the truth. Dev is nice about it. Only one of them gets a bill.\nMoral: the truth was cheaper.\nMusic: \"Lilac Promenade\" by Les Nuits Pastel (Mirage Tropical Records)\n\n#memes #comedy #cartoon #friends #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "friends",
+  "startup idea",
+  "side hustle",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "zoe",
+   "name": "Zoe",
+   "kind": "human",
+   "color": "#a0673c",
+   "hair": {
+    "style": "afro",
+    "color": "#5b2c83"
+   },
+   "top": {
+    "color": "#ff7043",
+    "pattern": "plain"
+   },
+   "bottom": "#00695c",
+   "accessories": [
+    "headphones:#00bcd4"
+   ],
+   "eye": "happy"
+  },
+  {
+   "id": "rosa",
+   "name": "Rosa",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "long",
+    "color": "#7b1f1f"
+   },
+   "top": {
+    "color": "#424242",
+    "pattern": "suit",
+    "pattern_color": "#e53935"
+   },
+   "bottom": "#212121",
+   "accessories": [
+    "glasses:#212121"
+   ],
+   "brows": "angry",
+   "eye": "round"
+  },
+  {
+   "id": "dev",
+   "name": "Dev",
+   "kind": "human",
+   "color": "#c98b5b",
+   "hair": {
+    "style": "mohawk",
+    "color": "#111111"
+   },
+   "top": {
+    "color": "#81d4fa",
+    "pattern": "stripes",
+    "pattern_color": "#0277bd"
+   },
+   "bottom": "#ffb300",
+   "accessories": [
+    "cap:#7cb342"
+   ],
+   "eye": "big",
+   "blush": true
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Zoe quit her job to open a gym. A gym where you pay to take a nap.",
+   "scene": "gym",
+   "cast": [
+    "zoe"
+   ],
+   "shot": "W",
+   "jump": [
+    "zoe"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "Rosa is honest. She said, that is a bed with a membership fee.",
+   "cast": [
+    "rosa",
+    "zoe"
+   ],
+   "shot": "rosa",
+   "acts": {
+    "rosa": "cross"
+   },
+   "after": "record_scratch"
+  },
+  {
+   "spk": "nar",
+   "text": "Dev is kind. He said it was the future of fitness.",
+   "cast": [
+    "zoe",
+    "dev"
+   ],
+   "shot": "dev",
+   "acts": {
+    "dev": "arms_up"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So Zoe moved the nap gym to her grandpa's barn. Rent, one bucket of feed a week.",
+   "scene": "barn",
+   "shot": "W",
+   "acts": {
+    "zoe": "point"
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Every nap ends with a wake up dance.",
+   "shot": "W",
+   "dance": 10,
+   "after": "whoosh"
+  },
+  {
+   "spk": "nar",
+   "text": "Rosa came to prove it was silly. She signed up for a whole year.",
+   "cast": [
+    "rosa",
+    "zoe"
+   ],
+   "shot": "rosa",
+   "acts": {
+    "rosa": "facepalm"
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Dev, the kind one, fell asleep in the hay and got charged for overtime.",
+   "cast": [
+    "zoe",
+    "dev"
+   ],
+   "shot": "dev",
+   "acts": {
+    "dev": "shrug"
+   },
+   "laugh": [
+    "zoe"
+   ],
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Honesty got a member discount. Kindness got a bill. Turns out the truth was cheaper.",
+   "cast": [
+    "rosa",
+    "dev"
+   ],
+   "shot": "W",
+   "acts": {
+    "rosa": "hips",
+    "dev": "facepalm"
+   }
+  }
+ ]
+}
