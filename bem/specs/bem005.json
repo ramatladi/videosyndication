@@ -109,7 +109,7 @@
  "lines": [
   {
    "spk": "nar",
-   "text": "Nadia and Theo split everything fifty fifty. Everything.",
+   "text": "Theo stole one of Nadia's french fries. She sent him a bill. Eleven cents.",
    "scene": "food_truck",
    "cast": [
     "nadia",
@@ -117,18 +117,18 @@
    ],
    "shot": "W",
    "acts": {
-    "nadia": "point"
-   }
+    "nadia": "point",
+    "theo": "shrug"
+   },
+   "after": "ding"
   },
   {
    "spk": "nar",
-   "text": "So when Theo stole one french fry, she sent him a bill. Eleven cents.",
-   "shot": "theo",
+   "text": "Because Nadia and Theo split everything fifty fifty. Everything.",
+   "shot": "nadia",
    "acts": {
-    "theo": "shrug",
     "nadia": "hips"
-   },
-   "after": "ding"
+   }
   },
   {
    "spk": "nar",
@@ -183,7 +183,7 @@
   },
   {
    "spk": "nar",
-   "text": "Theo paid. In quarters. From the jar he was saving for a vacation.",
+   "text": "Theo paid. In quarters. Very, very slowly.",
    "shot": "theo",
    "acts": {
     "theo": "facepalm"
@@ -192,7 +192,7 @@
   },
   {
    "spk": "nar",
-   "text": "Then Gus, who owns the place and every cassette from nineteen eighty five, turned up the radio.",
+   "text": "Then Gus, the owner, turned up his radio.",
    "shot": "gus",
    "acts": {
     "gus": "hips"
@@ -207,7 +207,7 @@
   },
   {
    "spk": "nar",
-   "text": "Strangers clapped. Strangers tossed coins into Theo's laundry basket. Twelve dollars in tips.",
+   "text": "Strangers clapped. Strangers tossed coins into Theo's laundry basket. Fourteen dollars in tips.",
    "shot": "W",
    "jump": [
     "theo"
@@ -216,7 +216,7 @@
   },
   {
    "spk": "nar",
-   "text": "Nadia did the math. Six for her. Six for him. Perfectly fair.",
+   "text": "Nadia did the math. Seven for her. Seven for him. Perfectly fair.",
    "shot": "nadia",
    "acts": {
     "nadia": "think"

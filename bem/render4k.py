@@ -47,7 +47,7 @@ def present(k):
 
 def xs_for(m):
     if LANDSCAPE: return {1: [540], 2: [240, 840], 3: [40, 540, 1040], 4: [-150, 310, 770, 1230]}[min(4, m)]
-    return {1: [540], 2: [330, 750], 3: [215, 540, 865], 4: [150, 400, 680, 930]}[min(4, m)]
+    return {1: [540], 2: [270, 810], 3: [80, 540, 1000], 4: [-60, 330, 750, 1140]}[min(4, m)]
 
 
 def base_scale(m):
@@ -273,7 +273,7 @@ def draw_world(t):
             bob += 18 * abs(math.sin(t * 10)); look = 1.0 if walk_lay[cid][0] < (layout(k + 1).get(cid, 1500)) else -1.0
         if dz and cid in dz[2]:   # dance: bounce on the beat, sway, slide, arm moves, jumps on the downbeat
             b = (t - dz[0]) * BPM / 60 + ki * 0.5
-            bob = 30 * abs(math.sin(math.pi * b)); x = x + 60 * math.sin(math.pi * (t - dz[0]) * BPM / 120)   # everyone slides the same way: no collisions
+            bob = 30 * abs(math.sin(math.pi * b)); x = x + (60 if LANDSCAPE else 30) * math.sin(math.pi * (t - dz[0]) * BPM / 120)   # everyone slides the same way: no collisions
             rot = 0.13 * math.sin(math.pi * b / 2 + ki)
             jump = 100 * max(0.0, math.sin(math.pi * (b % 4))) if int(b) % 4 == 0 else 0.0
             gest = ['arms_up', 'point', 'arms_up', 'shrug', 'cross', 'arms_up', 'hips', 'point'][(int(b) + ki) % 8]

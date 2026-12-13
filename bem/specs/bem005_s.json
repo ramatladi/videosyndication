@@ -20,8 +20,8 @@
  "music_offset": 40,
  "music_bpm": 123,
  "dilemma": "saving for later (security) vs spending for joy now",
- "youtube_title": "We both got $100. I saved mine. My brother bought a speaker the size of a fridge 🔊 #shorts",
- "description": "Kiko saves her holiday bonus for later. Benji spends his in eleven minutes. Guess who ends up paying whom.\nMoral: save for later, just don't make later wait outside the party.\nMusic: \"Amber Porchlight\" by Ellis Honeywell (Mirage Tropical Records)\n\n#memes #comedy #cartoon #siblings #shorts",
+ "youtube_title": "I saved my $100. My brother blew his on a huge speaker. Then everyone got hungry 🔊 #shorts",
+ "description": "Kiko saves her holiday money for later. Benji spends his in eleven minutes on a speaker the size of a fridge. Then the party gets hungry.\nMoral: save for later. Later is when everyone gets hungry.\nMusic: \"Amber Porchlight\" by Ellis Honeywell (Mirage Tropical Records)\n\n#memes #comedy #cartoon #siblings #shorts",
  "tags": [
   "memes",
   "funny cartoon",
@@ -88,7 +88,7 @@
  "lines": [
   {
    "spk": "nar",
-   "text": "Kiko and her brother Benji each got a one hundred dollar holiday bonus.",
+   "text": "Kiko and her brother Benji each got a hundred dollars of holiday money. Benji's lasted eleven minutes.",
    "scene": "bedroom",
    "cast": [
     "kiko",
@@ -109,7 +109,7 @@
   },
   {
    "spk": "nar",
-   "text": "Benji spent his in eleven minutes. On headphones, sunglasses, and a speaker the size of a fridge.",
+   "text": "He spent it on headphones, sunglasses, and a speaker the size of a fridge.",
    "shot": "benji",
    "acts": {
     "benji": "arms_up"
@@ -135,7 +135,7 @@
   },
   {
    "spk": "nar",
-   "text": "By sunset, the neighbors were paying Benji to keep the party going.",
+   "text": "By sunset, the whole street was dancing in their backyard.",
    "shot": "benji",
    "acts": {
     "benji": "hips"
@@ -144,7 +144,7 @@
   },
   {
    "spk": "nar",
-   "text": "Kiko did the math. Then she opened her jar, and rented his speaker for her own party.",
+   "text": "Kiko did the math. Then she opened her jar, and bought every snack at the corner store.",
    "shot": "kiko",
    "acts": {
     "kiko": "think"
@@ -152,19 +152,22 @@
   },
   {
    "spk": "nar",
-   "text": "Forty dollars an hour. Family discount.",
+   "text": "Benji had the music. Kiko had the only chips on the street. Guess who got the hugs.",
    "shot": "W",
    "laugh": [
-    "benji"
+    "kiko"
+   ],
+   "jump": [
+    "kiko"
    ],
    "acts": {
-    "kiko": "facepalm"
+    "benji": "facepalm"
    },
    "after": "rimshot"
   },
   {
    "spk": "nar",
-   "text": "Save for later. Just don't make later wait outside the party.",
+   "text": "Save for later. Later is when everyone gets hungry.",
    "shot": "W"
   }
  ]

@@ -119,6 +119,11 @@ def draw(ctx, name, t):
         ctx.save(); ctx.translate(540, 210); ctx.rotate(sw)
         ctx.move_to(0, 0); ctx.line_to(0, 160); src(ctx, '#616161'); ctx.set_line_width(8); ctx.stroke()
         rrect(ctx, -70, 160, 140, 360, 60); fs(ctx, '#c62828', lw=6); ctx.restore()
+        for bx in (60, 420, 780):   # the nap gym: a row of cosy beds along the mirrors
+            rrect(ctx, bx, 1070, 300, 70, 14); fs(ctx, '#90caf9', lw=5)
+            rrect(ctx, bx, 1130, 300, 60, 10); fs(ctx, '#5d4037', lw=5)
+            ellipse(ctx, bx + 60, 1060, 50, 26); fs(ctx, '#ffffff', lw=4)
+            rrect(ctx, bx + 110, 1040, 190, 60, 20); fs(ctx, '#f48fb1', lw=4)
         vgrad(ctx, FLOOR_Y, Y1, '#424242', '#212121')
         for y in range(FLOOR_Y, Y1, 160):
             ctx.rectangle(X0, y, X1 - X0, 6); ctx.set_source_rgba(1, 1, 1, 0.05); ctx.fill()
@@ -139,11 +144,11 @@ def draw(ctx, name, t):
         _string_lights(ctx, t, 640, 30)
         vgrad(ctx, FLOOR_Y, Y1, '#7cb342', '#33691e')
         # a speaker the size of a fridge, cones pulsing
-        rrect(ctx, 455, 760, 170, 500, 14); fs(ctx, '#212121', '#000000', 6)
-        for cy_, r_ in ((860, 48), (1080, 72)):
+        rrect(ctx, 420, 560, 240, 700, 16); fs(ctx, '#212121', '#000000', 7)
+        for cy_, r_ in ((680, 62), (900, 90), (1130, 90)):
             pr = r_ * (1 + 0.06 * abs(math.sin(t * 13)))
             ctx.arc(540, cy_, pr, 0, 6.3); fs(ctx, '#424242', '#757575', 5); ctx.arc(540, cy_, pr * 0.35, 0, 6.3); src(ctx, '#9e9e9e'); ctx.fill()
-        ctx.arc(600, 790, 8, 0, 6.3); src(ctx, '#00e676'); ctx.fill()
+        ctx.arc(625, 595, 9, 0, 6.3); src(ctx, '#00e676'); ctx.fill()
         for i in range(120):
             gx = rng.uniform(X0, X1); gy = rng.uniform(FLOOR_Y + 10, FLOOR_Y + 600)
             ctx.move_to(gx, gy); ctx.line_to(gx + 6, gy - 22); src(ctx, '#558b2f'); ctx.set_line_width(4); ctx.stroke()
