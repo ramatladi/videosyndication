@@ -132,7 +132,7 @@ def cats(p):
     return [x[9:] for x in p.get('tags', []) if x.startswith('category:')]
 
 
-EXCLUDE = re.compile(r'sample|gwp|gift|scrunchie|gua sha|free |headband|mixing bowl', re.I)
+EXCLUDE = re.compile(r'sample|gwp|gift|scrunchie|gua sha|(?<!oil )free |headband|mixing bowl', re.I)
 
 
 def eligible(p):
@@ -240,12 +240,48 @@ def plan(date, catalog, media, fixed=None, banned=None):
                       'variant': v['title'], 'variant_id': v['id'], 'tier': tier, 'why': why,
                       'last_used_days_ago': None if last_any.get(clean(p['title']).lower(), 99) == 99 else last_any[clean(p['title']).lower()]})
         log.append({k: picks[-1][k] for k in ('domain', 'slot', 'format', 'title', 'sku', 'tier', 'why')})
+    ct_plan(date, picks, P, H, since, media)
     os.makedirs(f'{WORK}/{date}', exist_ok=True)
     with open(f'{WORK}/{date}/plan.json', 'w') as output:
         json.dump({'date': date, 'catalog': os.path.abspath(catalog), 'window_days': WINDOW, 'items': picks}, output, indent=1)
     from collections import Counter
     print(json.dumps({'items': len(picks), 'tiers': Counter(p['tier'] for p in picks)}, default=str))
     return picks
+
+
+def ct_plan(date, picks, P, H, since, media):
+    """Dermatology Cape Town (Sello, 13 Dec 2026): each slot gets a format (compare, buy, routine, qa, feature) and the
+    companion products that format needs. See capetown.py."""
+    import capetown as CTM
+    recent = {}
+    for h in H:
+        if h['domain'] == CTM.CT: recent[h['product']] = min(recent.get(h['product'], 99), since(h))
+    for f in glob.glob(f'{media}/skincare-daily/*/manifest.json'):
+        for it_ in json.load(open(f)).get('items', []):
+            for c in it_.get('companions', []):
+                nm = clean(c.get('product_name') or c.get('title', '')).lower(); d_ = (it_.get('slot_sast') or '')[:10]
+                if nm and d_ and d_ != date: recent[nm] = min(recent.get(nm, 99), abs((dt.date.fromisoformat(date) - dt.date.fromisoformat(d_)).days))
+    names = {'soft': {clean(i['title']).lower() for i in picks},
+             'hard': {clean(i['title']).lower() for i in picks if i['domain'] == CTM.CT}}
+    skus = set(); used_fmt = set()  # a companion may share another channel's SKU (its images are fetched once)
+    for it_ in sorted(picks, key=lambda i: i['format'] != 'video'):  # the regular video picks first (the longer formats need it most)
+        if it_['domain'] != CTM.CT or it_.get('existing') or not it_.get('handle'): continue
+        it_['ct_format'] = CTM.fmt_for(date, it_['format'])
+        if it_['format'] == 'video' and it_['ct_format'] == 'feature' and clean(it_['title']).lower() in VIDEO_THIN_BAN: it_['ct_format'] = 'buy'
+        fmt, comps = CTM.companions(sys.modules[__name__], it_, P, names, skus, recent, used_fmt)
+        it_['ct_format'] = fmt; it_['companions'] = comps; used_fmt.add(fmt)
+        it_['ct_market'] = CTM.market_for(date) if fmt == 'buy' else 'za'
+        for c in comps: names['hard'].add(clean(c['title']).lower()); names['soft'].add(clean(c['title']).lower()); skus.add(c['sku'])
+
+
+def needed(items):
+    """(handle, sku) of every product a day needs images for: the slot products and Cape Town companions."""
+    out, seen = [], set()
+    for it in items:
+        if it.get('existing'): continue
+        for x in [it] + it.get('companions', []):
+            if x['sku'] not in seen: seen.add(x['sku']); out.append({'handle': x['handle'], 'sku': x['sku']})
+    return out
 
 
 def planheal(date, catalog, media):
@@ -291,7 +327,7 @@ def fetchjs(date, media, per=12):
     """Write the image queue to the media branch (raw GitHub allows cross-origin reads) and return one short JS per chunk."""
     pl = json.load(open(f'{WORK}/{date}/plan.json')); cat = {p['handle']: p for p in json.load(open(pl['catalog']))['products']}
     have = json.load(open(f'{WORK}/{date}/images.json')) if os.path.exists(f'{WORK}/{date}/images.json') else {}
-    q = {it['sku']: image_list(cat[it['handle']], it['sku']) for it in pl['items'] if it['sku'] not in have and not it.get('existing')}  # only what's missing
+    q = {it['sku']: image_list(cat[it['handle']], it['sku']) for it in needed(pl['items']) if it['sku'] not in have}  # only what's missing
     keys = list(q); d = f'{media}/skincare-daily/{date}/fetch'; os.makedirs(d, exist_ok=True); js = []
     tag = '' if not have else f'-{len(glob.glob(f"{d}/queue-*.json"))}'
     for n in range(0, len(keys), per):
@@ -767,6 +803,13 @@ def write(date):
                     if at.lower() in used_titles: at = at.replace(' #shorts', '') + f' ({DESK_TITLE[desk]})' + (' #shorts' if short else '')
                     used_titles.discard(item['title'].lower()); item['title'] = fit100(at); used_titles.add(item['title'].lower())
                     item['thumb']['text'] = ANGLE_THUMB[ang][ANGLE_USED[ang] % len(ANGLE_THUMB[ang])]
+        if it['domain'] == 'dermatology.capetown':  # Sello, 13 Dec 2026: formats, store links and search metadata (capetown.py)
+            import capetown as CTM
+            item, prob = CTM.adapt(sys.modules[__name__], item, it, p, cat, imgs, pics, date, used_titles, n, reviewed, skip)
+            if prob: problems.append((it, prob)); continue
+            for x_ in item.get('companions', []):
+                for fl in x_['images']: shutil.copy(f"{WORK}/{date}/img/{fl}", f"{STORE}/{fl}")
+            if item['ct_format'] != 'feature': g, c = ov(item['scenes'])
         item['script_overlap_max'] = g; item['script_overlap_channel_7d'] = c
         if not any(x['type'] in ('figure', 'steps', 'bullets', 'photo') or x.get('kicker') == 'RECOMMENDED FOR' for x in item['scenes']):
             problems.append((it, 'no listing content left for this product (cover and end card only)')); continue
@@ -782,7 +825,7 @@ def write(date):
     import feature as Fe
     bad = []
     for v in vids:
-        vv = dict(v); vv['channel'] = base['channels'][v['domain']]; vv.update({x: vv['channel'][x] for x in ('locality', 'desk', 'credential_line', 'voice')})
+        vv = dict(v); vv['channel'] = base['channels'][v['domain']]; vv.update({x: vv['channel'][x] for x in ('locality', 'desk', 'credential_line', 'voice') if x not in v})
         try: Fe.check_text(vv)
         except AssertionError as e: bad.append((v['slug'], str(e)))
     print(json.dumps({'written': len(vids), 'problems': [(a['domain'], a['slot'], b) for a, b in problems], 'text_check_fail': bad}, indent=1))
@@ -827,7 +870,7 @@ def thumbs(date, only=()):
         if only and v['slug'] not in only:
             if os.path.exists(f"{w}/out/{v['slug']}.jpg"): done[v['slug']] = Q.dhash(Image.open(f"{w}/out/{v['slug']}.jpg"))
             continue
-        vv = dict(v); vv['channel'] = spec['channels'][v['domain']]; vv.update({x: vv['channel'][x] for x in ('locality', 'desk', 'credential_line', 'voice')})
+        vv = dict(v); vv['channel'] = spec['channels'][v['domain']]; vv.update({x: vv['channel'][x] for x in ('locality', 'desk', 'credential_line', 'voice') if x not in v})
         photos = list(dict.fromkeys(x['image'] for x in v['scenes'] if x.get('image') and x['image'] != v['packshot']))
         # more candidates (29 Nov): the SKU's other listing images that passed the image review (skip.json) and the NOPE filter
         skip_ = json.load(open(f'{w}/skip.json')) if os.path.exists(f'{w}/skip.json') else []
@@ -836,7 +879,7 @@ def thumbs(date, only=()):
         photos += [x['file'] for x in candidates[1:] if x['file'] not in skip_ and not NOPE.search(x['url'])
                    and x['file'] not in photos and os.path.exists(f"{STORE}/{x['file']}")]
         best = None
-        texts = [v['thumb']['text']] if v.get('angle') == 'reviewed' else list(dict.fromkeys([v['thumb']['text'], THUMB_FALLBACK[CH[v['domain']][1]], 'How to use it'] + [t for L in ANGLE_THUMB.values() for t in L]))
+        texts = [v['thumb']['text']] if v.get('angle') == 'reviewed' else list(dict.fromkeys([v['thumb']['text']] + v['thumb']['texts'])) if v['thumb'].get('texts') else list(dict.fromkeys([v['thumb']['text'], THUMB_FALLBACK[CH[v['domain']][1]], 'How to use it'] + [t for L in ANGLE_THUMB.values() for t in L]))
         for lay, txt in [(l, t) for t in texts for l in ['right', 'left', 'center', 'split'] + [('photo', p, c) for p in photos for c in ((0.5, 0.4), (0.5, 0.1), (0.5, 0.9))]]:
             if best and best[0] >= 48: break
             th = {'text': txt, 'kicker': v['thumb']['kicker']}
@@ -893,12 +936,14 @@ def stage(date, media):
             continue
         if not (r['pass'] and c['ok']): failed.append((v['domain'], v['slot_sast'], v['slug'], 'qa' if not r['pass'] else 'too similar to an earlier thumbnail')); continue
         approved = reviewed.get(v['sku'])
+        comp = {c['sku']: c for c in v.get('companions', [])}
         if approved:
-            used = {v['packshot']} | {s['image'] for s in v['scenes'] if s.get('image')}
+            used = {v['packshot']} | {s['image'] for s in v['scenes'] if s.get('image')} | {x for s in v['scenes'] for x in s.get('images', [])}
             if v.get('thumb', {}).get('photo'):
                 used.add(v['thumb']['photo'])
-            if (src[v['packshot']]['sha256'] != approved[0] or
-                    any(src[name]['sku'] != v['sku'] or src[name]['sha256'] not in approved for name in used)):
+            ok_sha = lambda name: (src[name]['sha256'] in approved if src[name]['sku'] == v['sku'] else
+                                   src[name]['sku'] in comp and src[name]['sha256'] in (reviewed.get(src[name]['sku']) or [src[name]['sha256']]))
+            if (src[v['packshot']]['sha256'] != approved[0] or not all(ok_sha(name) for name in used)):
                 failed.append((v['domain'], v['slot_sast'], v['slug'], 'images do not match release review'))
                 continue
             src[v['packshot']]['role'] = 'packshot (reviewed variant image)'
@@ -906,7 +951,8 @@ def stage(date, media):
         for ext, nm in (('.mp4', '.mp4'), ('.jpg', '.jpg')):
             shutil.copy2(f"{out}/{v['slug']}{ext}", f"{d}/{v['slug']}{nm}"); files[nm] = f"{base}/renders/{v['domain']}/{v['slug']}{nm}"
         assert sha(f"{d}/{v['slug']}.mp4") == r['mp4_sha256']
-        ims = sorted({v['packshot']} | {s['image'] for s in v['scenes'] if s.get('image')} | ({v['thumb']['photo']} if v.get('thumb', {}).get('photo') else set()))
+        ims = sorted({v['packshot']} | {s['image'] for s in v['scenes'] if s.get('image')} | {x for s in v['scenes'] for x in s.get('images', [])}
+                     | {c['packshot'] for c in v.get('companions', [])} | ({v['thumb']['photo']} if v.get('thumb', {}).get('photo') else set()))
         for i in ims: shutil.copy2(f'{STORE}/{i}', f'{dst}/images/{i}')
         meta = json.load(open(f"{out}/{v['slug']}.json"))
         items[v['slug']] = {'domain': v['domain'], 'handle': CH[v['domain']][0], 'slot_sast': f"{date} {v['slot_sast']}", 'format': v['format'],
@@ -921,6 +967,11 @@ def stage(date, media):
             'listing_images': [f'{base}/images/{i}' for i in ims], 'narration': f"Kokoro text-to-speech, voice {spec['channels'][v['domain']]['voice']} (American English, female)",
             'music': None, 'qa': {k: r[k] for k in ('lufs', 'true_peak', 'packshot_match', 'srt_cues', 'pass')},
             'crossday_min_thumb_dist': c.get('min_thumb_dist_vs_last_14_days'), 'status': 'ready'}
+        if v.get('ct_format'):  # Dermatology Cape Town: format, store link, companions (capetown.py)
+            items[v['slug']].update(ct_format=v['ct_format'], market=v.get('market', 'za'), store_url=v['product_url'],
+                                    companions=[{k_: c_[k_] for k_ in ('role', 'handle', 'title', 'product_name', 'sku', 'variant', 'store_url', 'listing_url')}
+                                                for c_ in v.get('companions', [])])
+            items[v['slug']]['product']['listing_url'] = v.get('listing_url', v['product_url'])
     if os.path.exists(f'{dst}/images/sources.json'): S = json.load(open(f'{dst}/images/sources.json'))
     else:  # 6 Dec 2026: the sparse media checkout has no images/sources.json; start from the committed one, never from [] (that dropped earlier rows)
         r = subprocess.run(['git', '-C', media, 'show', f'HEAD:{base}/images/sources.json'], capture_output=True, text=True)

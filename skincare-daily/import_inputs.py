@@ -36,9 +36,10 @@ def restore(day, source, media):
             if plan['items'] != planned or not planned:
                 raise ValueError('Plan differs from current ledger. Request a fresh run.')
             payload = json.loads(pictures.read_text())
-            if set(payload) != {item['sku'] for item in planned}:
+            wanted = sk.needed(planned)  # slot products plus Cape Town companions
+            if set(payload) != {item['sku'] for item in wanted}:
                 raise ValueError('SKU mismatch')
-            for item in planned:
+            for item in wanted:
                 if not re.fullmatch(r'[A-Za-z0-9_.-]{1,80}', item['sku']):
                     raise ValueError('Invalid product code')
                 entries = payload[item['sku']]

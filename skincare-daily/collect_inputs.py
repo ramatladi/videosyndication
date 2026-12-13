@@ -158,8 +158,9 @@ def collect(date, media, directory):
     if not picks:
         raise ValueError('No eligible products. Keep existing quality rules.')
     with ThreadPoolExecutor(max_workers=3) as pool:
-        pictures = dict(pool.map(lambda it: images(it, products[it['handle']]), picks))
-    if len(pictures) != len(picks):
+        wanted = sk.needed(picks)  # slot products plus Cape Town companions (compare / routine)
+        pictures = dict(pool.map(lambda it: images(it, products[it['handle']]), wanted))
+    if len(pictures) != len(wanted):
         raise ValueError('Duplicate SKU in daily plan')
     bundle = directory / 'images.json'
     bundle.write_text(json.dumps(pictures))

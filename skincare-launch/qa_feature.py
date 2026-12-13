@@ -86,7 +86,10 @@ def main():
             if nm: blob = re.sub(re.escape(nm), '', blob, flags=re.I)
         r['american_english_ok'] = not BANNED.search(blob)
         onscreen = ' '.join(' '.join(str(s.get(k, '')) for k in ('headline', 'sub', 'kicker', 'label', 'stat')) + ' '.join(s.get('items', [])) for s in v['scenes'])
-        r['commission_description_only'] = bool(COMM.search(meta['description'])) and not COMM.search(say + onscreen + srt + meta['title'])
+        if v.get('store') == 'own':  # Dermatology Cape Town sells through its own checkout: no commission wording anywhere
+            r['commission_description_only'] = not COMM.search(meta['description'] + say + onscreen + srt + meta['title']) and 'not Dermalogica' in meta['description']
+        else:
+            r['commission_description_only'] = bool(COMM.search(meta['description'])) and not COMM.search(say + onscreen + srt + meta['title'])
         r['title_len'] = len(meta['title']); r['desc_bytes'] = len(meta['description'].encode())
         r['meta_ok'] = r['title_len'] <= 100 and r['desc_bytes'] <= 5000 and len(','.join(meta['tags'])) <= 500
         th = Image.open(o + '.jpg'); r['thumb_size'] = th.size
