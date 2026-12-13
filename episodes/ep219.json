@@ -1,0 +1,676 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "format": "short",
+ "id": 219,
+ "slug": "simple-advice",
+ "title": "Simple Advice",
+ "trend": "TikTok simple advice vs my reaction overreaction skit (calm simple advice in on-screen text, answered by a huge crying 'I can't' reaction; virlo.ai/trends Dec 2026, examples 3.2M and 2.1M views, US) told without the audio or quotes as a real-life roommates story",
+ "length_reason": "YouTube Short",
+ "scene": "kitchen_home",
+ "music": "cinematic",
+ "target_seconds": 175,
+ "intro_seconds": 3.0,
+ "intro": [
+  "my roommate asked for",
+  "simple advice",
+  "then he heard it"
+ ],
+ "youtube_title": "My roommate wanted simple advice. He cried at every answer. Then the dog guy said hi 🐶",
+ "description": "Mateo needs simple advice about a loud radiator, a sweater with the wrong name on it and the man he has waved at for six months. Priya gives the same answer every time. Then the man with the dog says hi to her first.\n\n#cartoon #animation #funny #roommates #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "roommates",
+  "friends",
+  "advice",
+  "dog",
+  "crush"
+ ],
+ "tiktok_caption": "simple advice. he simply could not 😭 #cartoon #animation #funny #roommates",
+ "cast": [
+  {
+   "id": "mateo",
+   "name": "Mateo",
+   "kind": "person",
+   "age": "adult",
+   "build": "broad",
+   "skin": "#c68e63",
+   "eyes": "#3a2414",
+   "jaw": "soft",
+   "hair": {
+    "style": "curls",
+    "color": "#2a1a12"
+   },
+   "glasses": "#2a2a2a",
+   "facial_hair": "beard",
+   "facial_hair_color": "#2a1a12",
+   "outfit": {
+    "top": "#c0392b",
+    "top_style": "sweater",
+    "pattern": "stripes",
+    "accent": "#f4efe6",
+    "bottom": "#3a3f4a"
+   },
+   "shoes": "#5a3a2a",
+   "label_color": "#ff8a7a",
+   "voice": {
+    "id": "am_puck",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "priya",
+   "name": "Priya",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#a8714a",
+   "eyes": "#2b1a10",
+   "lashes": true,
+   "hair": {
+    "style": "bob",
+    "color": "#141010"
+   },
+   "earrings": "#e8c547",
+   "lipstick": "#9a3a4a",
+   "outfit": {
+    "top": "#5b4b8a",
+    "top_style": "coat",
+    "inner": "#f2c14e",
+    "bottom": "#2a2a35"
+   },
+   "shoes": "#2a2a2a",
+   "label_color": "#c3b3ff",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "theo",
+   "name": "Theo",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#f0cfb0",
+   "eyes": "#3d6b9a",
+   "jaw": "square",
+   "hair": {
+    "style": "swept",
+    "color": "#c99a4a"
+   },
+   "hat": "beanie:#2f7a5a",
+   "outfit": {
+    "top": "#e8a23a",
+    "top_style": "jacket",
+    "inner": "#3a3a3a",
+    "bottom": "#2f3a55"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#ffd08a",
+   "voice": {
+    "id": "am_michael",
+    "pitch": -1,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "biscuit",
+   "name": "Biscuit",
+   "kind": "dog",
+   "fur": "#e8d2a8",
+   "collar": "#c0392b",
+   "eyes": "#2b1a10",
+   "label_color": "#f5e0b0"
+  }
+ ],
+ "lines": [
+  {
+   "scene": "kitchen_home",
+   "spk": "mateo",
+   "text": "Priya. I need advice. Simple advice.",
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "reach",
+   "cast": [
+    "mateo",
+    "priya"
+   ],
+   "react": {
+    "priya": "happy"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "priya",
+   "text": "Simple advice. My favorite. Go.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "mateo",
+   "text": "The radiator in my room clanks all night. Like a little man with a spoon.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "talk"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "priya",
+   "text": "Simple advice. Text the landlord.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk",
+   "pre": 0.3
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "mateo",
+   "text": "I can't! He calls me buddy! What if he stops calling me buddy?",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "priya",
+   "text": "Mateo. It's a radiator.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "mateo",
+   "text": "It's a relationship.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "after": "boing"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "priya",
+   "text": "I'm texting him for you. There. Sent.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "hold"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "mateo",
+   "text": "You can't just text people! That's so brave!",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "heart"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "priya",
+   "text": "He says, sure buddy, I'll fix it Tuesday.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold",
+   "after": "ding"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "mateo",
+   "text": "He said buddy. We're okay. We're okay.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wipe"
+  },
+  {
+   "scene": "city_street",
+   "spk": "priya",
+   "text": "Why are we downtown on a Sunday?",
+   "shot": "EST",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "cast": [
+    "mateo",
+    "priya"
+   ]
+  },
+  {
+   "scene": "city_street",
+   "spk": "mateo",
+   "text": "Aunt Rosa sent me a sweater for Christmas. It says Marco. I'm Mateo.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "hold"
+  },
+  {
+   "scene": "city_street",
+   "spk": "priya",
+   "text": "Simple advice. Exchange it.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "mateo",
+   "text": "I can't! If I return it, the store tells her!",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "city_street",
+   "spk": "priya",
+   "text": "She lives in Ohio.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "city_street",
+   "spk": "mateo",
+   "text": "Ohio is very connected!",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "point",
+   "after": "rimshot"
+  },
+  {
+   "scene": "city_street",
+   "spk": "priya",
+   "text": "Then keep it. Wear it to her house once. Be Marco for one dinner.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "mateo",
+   "text": "I can't be Marco! Marco is confident! Marco has a boat!",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "city_street",
+   "spk": "priya",
+   "text": "Marco does not have a boat.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk"
+  },
+  {
+   "scene": "city_street",
+   "spk": "mateo",
+   "text": "He looks like he has a boat.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "hold"
+  },
+  {
+   "scene": "city_street",
+   "spk": "priya",
+   "text": "Is there anything you can do?",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hips",
+   "pre": 0.4
+  },
+  {
+   "scene": "city_street",
+   "spk": "mateo",
+   "text": "I can wave. I'm a great waver.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "scene": "city_street",
+   "spk": "priya",
+   "text": "Who are you waving at?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "think",
+   "after": "car_horn"
+  },
+  {
+   "scene": "park",
+   "spk": "mateo",
+   "text": "Him. Theo. With the dog. Every morning for six months.",
+   "shot": "EST",
+   "emotion": "love",
+   "gesture": "point",
+   "cast": [
+    "mateo",
+    "priya"
+   ]
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "And then?",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "park",
+   "spk": "mateo",
+   "text": "That's it. That's the whole relationship. I wave. He waves. I go home and lie down.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "Simple advice. Walk over. Say hi. Ask him to get coffee.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "park",
+   "spk": "mateo",
+   "text": "I can't! Coffee is a whole hour! What if I talk for the whole hour?",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "You've been talking for the whole hour right now.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "park",
+   "spk": "mateo",
+   "text": "He's coming. Act natural. Do I look natural?",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "hold",
+   "cast": [
+    "mateo",
+    "priya",
+    "theo",
+    "biscuit"
+   ]
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "You're hiding behind me. I'm a foot shorter than you.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "bark": "biscuit"
+  },
+  {
+   "scene": "park",
+   "spk": "theo",
+   "text": "Oh, hey Priya! Hi, Biscuit, sit. Good girl.",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "wave",
+   "react": {
+    "mateo": "surprised"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "mateo",
+   "text": "Hey Priya? You know him?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "scene": "park",
+   "spk": "theo",
+   "text": "We take the same yoga class on Tuesdays. She gives great advice.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "Okay. This is fine. Everything is fine.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "talk"
+  },
+  {
+   "scene": "park",
+   "spk": "theo",
+   "text": "For months I've asked her how to talk to the guy who waves at me every morning.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "pre": 0.4
+  },
+  {
+   "scene": "park",
+   "spk": "mateo",
+   "text": "What did she tell you?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "think"
+  },
+  {
+   "scene": "park",
+   "spk": "theo",
+   "text": "Simple advice. Walk over. Say hi. Ask him to get coffee.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk",
+   "after": "record_scratch"
+  },
+  {
+   "scene": "park",
+   "spk": "mateo",
+   "text": "You gave us both the same advice for six months?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "arms_up",
+   "react": {
+    "priya": "worried"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "It was simple advice! You both ignored it!",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "park",
+   "spk": "theo",
+   "text": "I couldn't! He has such a nice wave!",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe"
+  },
+  {
+   "scene": "park",
+   "spk": "mateo",
+   "text": "You like my wave? I can't. I can't!",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "heart"
+  },
+  {
+   "scene": "park",
+   "spk": "theo",
+   "text": "I practice mine in the mirror. Biscuit thinks I'm weird.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "wave",
+   "bark": "biscuit"
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "She's not wrong.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "park",
+   "spk": "theo",
+   "text": "So. Coffee?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "reach",
+   "pre": 0.6
+  },
+  {
+   "scene": "park",
+   "spk": "mateo",
+   "text": "Coffee. Yes. One coffee. A medium coffee.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "park",
+   "spk": "mateo",
+   "text": "I can't believe I said that.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "park",
+   "spk": "theo",
+   "text": "I also can't believe I said that.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "Simple advice. Stop talking and walk.",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "park",
+   "spk": "mateo",
+   "text": "Priya, if he asks about the radiator, I'm out.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "talk"
+  },
+  {
+   "scene": "park",
+   "spk": "theo",
+   "text": "What radiator?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "Go!",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "wave",
+   "cast": [
+    "priya",
+    "biscuit"
+   ],
+   "react": {
+    "biscuit": "happy"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "priya",
+   "text": "Six months, Biscuit. Six months of the same sentence.",
+   "shot": "biscuit",
+   "emotion": "laugh",
+   "gesture": "facepalm",
+   "bark": "biscuit"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "mateo",
+   "text": "Priya. I need advice. Simple advice.",
+   "shot": "EST",
+   "emotion": "love",
+   "gesture": "reach",
+   "cast": [
+    "mateo",
+    "priya"
+   ]
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "priya",
+   "text": "How was coffee?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "think"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "mateo",
+   "text": "Three hours. He texted me four minutes after. What does that mean?",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "hold"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "priya",
+   "text": "Simple advice. Text him back.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "mateo",
+   "text": "I can't!",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "arms_up",
+   "after": "ding"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "priya",
+   "text": "Oh look. Theo is texting me. He's asking how to text you back.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "hold",
+   "pre": 0.4
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "priya",
+   "text": "Simple advice. I'm charging both of you twenty dollars an hour.",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "point",
+   "after": "applause"
+  }
+ ]
+}
