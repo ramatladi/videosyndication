@@ -150,14 +150,6 @@
   },
   {
    "scene": "kitchen_home",
-   "spk": "walt",
-   "text": "Good morning to you too, honey.",
-   "shot": "TWO",
-   "emotion": "worried",
-   "gesture": "shrug"
-  },
-  {
-   "scene": "kitchen_home",
    "spk": "carla",
    "text": "There's a tunnel in it. Somebody dug a tunnel in my dessert.",
    "shot": "CU",
@@ -219,17 +211,8 @@
    "emotion": "neutral",
    "gesture": "facepalm",
    "react": {
-    "waffles": "happy"
-   }
-  },
-  {
-   "scene": "kitchen_home",
-   "spk": "walt",
-   "text": "He tried once. He just sat and stared at it until I helped.",
-   "shot": "TWO",
-   "emotion": "laugh",
-   "gesture": "talk",
-   "react": {
+    "waffles": "happy",
+    "walt": "laugh",
     "zoe": "laugh"
    }
   },
