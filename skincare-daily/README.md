@@ -98,3 +98,10 @@ out.length+' products'
   it from the Mac shell was refused. 13 Dec not produced; heal found 12 Dec never staged (12 expired slots), ledgers unchanged.
   Needs one of: blob storage (productionresultssa12.blob.core.windows.net) or dermalogica.co.za + cdn.shopify.com allowed in the
   workspace network settings, or a built-in-browser download that saves without a dialog.
+- 13 Dec 2026 run (for 14 Dec): dispatched `skincare-inputs.yml` (run 49142360963, success, inputs for 14 Dec), but its artifact
+  could not be fetched: the blob-storage redirect (productionresultssa32.blob.core.windows.net) is refused by the workspace proxy,
+  and the same signed URL fetched from the Mac shell returned 403. Direct store fallback: the catalog snapshot built in the
+  built-in browser (138 products, ~0.9 MB), but the download again raised a save dialog and nothing reached ~/Downloads.
+  dermalogica.co.za and cdn.shopify.com still refused from the workspace. 14 Dec not produced; heal: 12 and 13 Dec never staged
+  (24 expired slots). No files were left on the Mac. Still needs one of: *.blob.core.windows.net, or dermalogica.co.za +
+  cdn.shopify.com, allowed in the workspace network settings, or a built-in-browser download that saves without a dialog.
