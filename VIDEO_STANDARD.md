@@ -20,6 +20,11 @@ published again; earlier staged items in the old format must never be uploaded.
   sung words gold) plus the channel's official logo. Built by `mirage/hiphoprnb_4k.py`, 4K, 1 video + 2 Shorts a day.
 - **Best Earthly Memes (cartoon comedy):** narrator only; the characters do not speak lines and nothing is written
   on screen.
+- **Veritas Recruitment Agency (Sello, 13 Dec 2026):** shows the job's **key content on screen**: employer's
+  official logo, role, city, pay, and each scene's short points (`scenes[].bullets`), animated in as the narrator
+  reaches them, with the pay counted up. These are short facts, never the narration word for word (no captions,
+  no subtitles, no caption files). Every upload must look and sound different: `veritas/render4k.py` picks the
+  palette, animated background, layout, card style, motion, fonts and music per job (see its header).
 - **Global Newsflix:** every edition is narrated in English, including the non-English editions.
 
 ## Picture
