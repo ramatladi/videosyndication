@@ -404,7 +404,10 @@ def cine_captions(ctx, t):
         ctx.rectangle(0, y - 140, W, 280 + 60 * len(it)); ctx.set_source(g); ctx.fill()
         for i, row in enumerate(it):
             sz = (66 if LANDSCAPE else 70) if i == 0 else (44 if LANDSCAPE else 48)
-            ctx.set_font_size(sz); e = ctx.text_extents(row); x = (W - e.x_advance) / 2
+            ctx.set_font_size(sz); e = ctx.text_extents(row)
+            if e.x_advance > W * 0.9:  # shrink a long intro line so it never runs off the frame
+                sz = sz * W * 0.9 / e.x_advance; ctx.set_font_size(sz); e = ctx.text_extents(row)
+            x = (W - e.x_advance) / 2
             for d in range(10, 0, -2):
                 ctx.move_to(x + 2, y + 3); ctx.text_path(row); ctx.set_source_rgba(0, 0, 0, 0.08 * a); ctx.set_line_width(d); ctx.stroke()
             ctx.move_to(x, y); ctx.text_path(row); ctx.set_source_rgba(1, 0.96, 0.88, a) if i == 0 else ctx.set_source_rgba(1, 0.8, 0.45, a); ctx.fill()
