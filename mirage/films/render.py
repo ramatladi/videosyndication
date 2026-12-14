@@ -14,7 +14,7 @@ FONTS='/usr/share/fonts/truetype/dejavu/'
 COLORS={
  'night':'eq=contrast=1.035:brightness=-0.015:saturation=0.91:gamma=1.03,curves=r=0/0.01 0.50/0.441 1/0.94:g=0/0.024 0.5/0.486 1/0.99:b=0/0.092 0.5/0.55 1/1',
  'blue':'eq=contrast=1.035:brightness=0.02:gamma=1.05:saturation=1.12,curves=r=0/0.01 0.50/0.507 1/0.99:g=0/0.015 0.5/0.51 1/1:b=0/0.05 0.5/0.507 1/1',
- 'title':'eq=brightness=-0.15:contrast=0.87:saturation=1.10,curves=r=0/0 1/0.68:g=0/0.033 1/0.85:b=0/0.111 1/1',
+ 'title':'eq=brightness=-0.23:contrast=0.76:saturation=1.13,curves=r=0/0 1/0.54:g=0/0.033 1/0.67:b=0/0.111 1/0.91',
  'gold':'eq=contrast=1.04:saturation=1.08,curves=r=0/0.025 0.50/0.535 1/1:g=0/0.025 0.5/0.51 1/0.99:b=0/0.054 0.5/0.475 1/0.95',
  'past':'eq=contrast=1.02:brightness=0.02:saturation=0.66,curves=r=0/0.04 0.5/0.58 1/1:g=0/0.035 0.5/0.527 1/0.99:b=0/0.064 0.5/0.466 1/0.9',
  'pop':'eq=contrast=1.055:saturation=1.19,curves=r=0/0.013 0.50/0.534 1/1:g=0/0.022 0.5/0.51 1/0.99:b=0/0.053 0.5/0.49 1/0.965',
@@ -32,7 +32,7 @@ def retrieve(info,path,is_track=False):
     ensure(re.fullmatch(rule,url) and re.fullmatch('[0-9a-f]{64}',info["sha256"]),"Unrecognised source")
     if not path.exists():
         tmp=path.with_suffix('.part')
-        command(['curl','--fail','--silent','--show-error','--proto','=https','--retry','3','--connect-timeout','20','--max-time','120','--max-filesize','500000000','--output',tmp,url])
+        command(['curl','--fail','--silent','--show-error','--proto','=https','--location','--proto-redir','=https','--max-redirs','4','--retry','3','--connect-timeout','20','--max-time','120','--max-filesize','500000000','--output',tmp,url])
         ensure(digest(tmp)==info['sha256'],"Source changed. Review before continuing.")
         tmp.replace(path)
     ensure(digest(path)==info['sha256'],"Cached source has changed. Stop for review.")
@@ -158,7 +158,7 @@ def render(plan,out):
             data=[]
             for i,name in enumerate(pool.map(lambda t:encode(*t),tasks)):
                 if (i+1)%10==0: print(kind,i+1,'shots',flush=True)
-                data.append(f"file '{name}'\nduration {(ends[i+1]-ends[i])/FPS:.10f}\n")
+                data.append(f"file '{name}'\nduration {(round(ends[i+1]*1000000/FPS)-round(ends[i]*1000000/FPS))/1000000:.6f}\n")
         listing=tmp/(kind+'.txt')
         listing.write_text(''.join(data))
         n=cut['duration']
