@@ -1,4 +1,4 @@
-name: Mirage dance films
+name: Everything You Want dance films
 on:
   workflow_dispatch:
   push:
@@ -43,6 +43,9 @@ jobs:
         run: |
           /usr/bin/python3 mirage/films/render.py "mirage/films/queue/$DAY.json" export
           /usr/bin/python3 mirage/films/verify.py "mirage/films/queue/$DAY.json" export
+          for kind in full short; do
+            /usr/bin/python3 mirage/films/social_video.py "export/$kind.mp4" "export/social-$kind.mp4"
+          done
           (cd export && sha256sum -c SHA256SUMS)
           test "$(sha256sum mirage/films/queue/$DAY.json | cut -d' ' -f1)" = "$(cat export/plan.sha256)"
       - name: Transfer only reviewed media for Metricool
@@ -51,11 +54,11 @@ jobs:
           TAG: ${{ steps.req.outputs.tag }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$TAG" export/full.mp4 export/short.mp4 export/thumb.jpg \
+          gh release create "$TAG" export/full.mp4 export/short.mp4 export/social-full.mp4 export/social-short.mp4 export/thumb.jpg \
             -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false \
-            --title "Mirage Tropical Records | $TAG" --notes "Temporary Metricool delivery for $TAG"
+            --title "Everything You Want | $TAG" --notes "Temporary Metricool delivery for $TAG"
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | [.name,.size,.url] | @tsv'
-          for file in full.mp4 short.mp4 thumb.jpg; do
+          for file in full.mp4 short.mp4 social-full.mp4 social-short.mp4 thumb.jpg; do
             curl -fsSLI --proto '=https' --retry 4 --retry-all-errors -o /dev/null "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$file"
           done
       - name: Retire only this verified transfer
@@ -65,5 +68,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json body,isPrerelease,assets,author | \
-            jq -e --arg tag "$TAG" '.isPrerelease and (.author.login=="github-actions[bot]") and (.body|contains("Temporary Metricool delivery for "+$tag)) and ([.assets[].name]|sort==["full.mp4","short.mp4","thumb.jpg"])'
+            jq -e --arg tag "$TAG" '.isPrerelease and (.author.login=="github-actions[bot]") and (.body|contains("Temporary Metricool delivery for "+$tag)) and ([.assets[].name]|sort==["full.mp4","short.mp4","social-full.mp4","social-short.mp4","thumb.jpg"])'
           gh release delete "$TAG" -R "$GITHUB_REPOSITORY" --cleanup-tag --yes

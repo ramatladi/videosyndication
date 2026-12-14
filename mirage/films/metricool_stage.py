@@ -30,7 +30,7 @@ def validate(root, request):
         prior = json.loads(receipt.read_text())
         check(prior["id"] != rid and prior["date"] != day, "Existing direct upload")
     found = []
-    for receipt in (root/"metricool-receipts").glob("*.json"):
+    for receipt in list((root/"metricool-receipts").glob("*.json")) + list((root/"everything-receipts").glob("*.json")):
         prior = json.loads(receipt.read_text())
         if prior["id"] == rid or prior["date"] == day:
             found.append(prior)
@@ -40,19 +40,26 @@ def validate(root, request):
         check(len(found) == 1, "Missing or ambiguous Metricool receipt")
         r = found[0]
         check((r["id"], r["date"], r["tag"], str(r["brand"]), r["channel"]) ==
-              (rid, day, tag, "7593699", "UCnp_vLPmcwZu6NNAWSsOKmg"), "Different staging request")
-        ids = set()
-        for kind in ("full","short"):
+              (rid, day, tag, "7321327", "UCbAutdaZ5GSTxrA8i8-ayTA"), "Different staging request")
+        check(r.get("instagram") == "everythingyouwantglobal" and r.get("tiktok") == "everythingyouwant_tv",
+              "Incorrect social profiles")
+        used = {"youtube": set(), "instagram": set(), "tiktok": set()}
+        for kind, slot in (("full","12:00"),("short","18:00")):
             item = r[kind]
-            warning_confirmed = (item["status"] == "ERROR" and item.get("youtube_verified") is True and
-                                 item.get("warning") == "The YouTube post was published with some warnings: Could not upload video thumbnail." and
-                                 re.fullmatch(r"[A-Za-z0-9_-]{11}", item.get("video","")) and
-                                 item.get("url") in ("https://www.youtube.com/watch?v=" + item["video"],
-                                                     "https://www.youtube.com/shorts/" + item["video"]))
-            check((item["status"] in ("PUBLISHED","PENDING","SCHEDULED") or warning_confirmed) and
-                  item["copied"] is True and re.fullmatch(r"[1-9][0-9]+",str(item["post"])), "Check both posts first")
-            ids.add(str(item["post"]))
-        check(len(ids) == 2, "Missing second post")
+            for network in used:
+                post = item.get(network,{})
+                check(post.get("status") in ("PUBLISHED","PENDING","SCHEDULED") and
+                      post.get("copied") is True and post.get("disclosed") is True and
+                      post.get("scheduled") == f"{day}T{slot}:00+02:00", "Verify each post, time and disclosure")
+                if network == "youtube":
+                    value = post.get("video","")
+                    check(re.fullmatch(r"[a-zA-Z0-9_-]{11}",value) and post.get("youtube_verified") is True,
+                          "Unverified YouTube upload")
+                else:
+                    value = str(post.get("post",""))
+                    check(re.fullmatch(r"[1-9][0-9]+",value), "Missing social receipt")
+                check(value not in used[network], "Duplicate format")
+                used[network].add(value)
     return dict(action=action, day=day, tag=tag, rid=rid)
 
 if __name__ == "__main__":

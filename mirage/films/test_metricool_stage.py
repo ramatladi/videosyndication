@@ -19,9 +19,15 @@ class TestTransfers(unittest.TestCase):
         self.file.write_text(json.dumps(self.plan))
         song = dict(release="mtr073", artist="Act", title="Song", generated=dict(audio_url="recording"))
         (self.root.parent/"ledger.json").write_text(json.dumps({"releases":[song]}))
-        self.confirm = dict(date=self.req["day"], id="mtr073", tag=self.req["tag"], brand="7593699", channel="UCnp_vLPmcwZu6NNAWSsOKmg",
-                            full=dict(post=1234, status="PUBLISHED", copied=True), short=dict(post=1235, status="PENDING", copied=True))
-        self.receipt = self.root/"metricool-receipts"/"2026-12-14.json"
+        def record(hour,vid,num):
+            base=dict(status="PENDING", copied=True, disclosed=True, scheduled="2026-12-14T"+hour+":00:00+02:00")
+            return dict(youtube=dict(base, video=vid, youtube_verified=True, status="SCHEDULED"),
+                        instagram=dict(base, post=num), tiktok=dict(base, post=num))
+        self.confirm = dict(date=self.req["day"], id="mtr073", tag=self.req["tag"], brand="7321327",
+                            channel="UCbAutdaZ5GSTxrA8i8-ayTA",instagram="everythingyouwantglobal", tiktok="everythingyouwant_tv",
+                            full=record("12","abcdefghijk",1234),short=record("18","12345678901",1235))
+        (self.root/"everything-receipts").mkdir()
+        self.receipt = self.root/"everything-receipts"/"2026-12-14.json"
 
     def test_allow_reviewed_transfer_only(self):
         self.assertEqual(validate(self.root, self.req)["rid"], "mtr073")
@@ -45,22 +51,27 @@ class TestTransfers(unittest.TestCase):
         self.assertRaises(ValueError,validate,self.root,req)
         self.receipt.write_text(json.dumps(self.confirm))
         self.assertEqual(validate(self.root,req)["action"], "retire")
-        for change in [dict(channel="other"),dict(brand="other"),dict(tag="other"),dict(short=self.confirm["full"]),
-                       dict(short=dict(self.confirm["short"],copied=False)),dict(full=dict(self.confirm["full"],status="ERROR"))]:
+        for change in [dict(channel="UCog0c7ed2gre4xO1nzibhoA"),dict(channel="UCnp_vLPmcwZu6NNAWSsOKmg"),
+                       dict(brand="7593699"),dict(instagram="other"),dict(tiktok="other"),dict(tag="other"),
+                       dict(short=self.confirm["full"]),dict(short={})]:
             self.receipt.write_text(json.dumps(dict(self.confirm, **change)))
             self.assertRaises(ValueError,validate,self.root,req)
 
-
-    def test_thumbnail_warning_needs_verified_youtube_result(self):
+    def test_verify_six_receipts_and_protect_partial_transfers(self):
         req=dict(self.req, action="retire")
-        entry=self.confirm["full"]
-        entry.update(status="ERROR", warning="The YouTube post was published with some warnings: Could not upload video thumbnail.",
-                     video="abcdefghijk",url="https://www.youtube.com/watch?v=abcdefghijk")
+        for kind in ["full","short"]:
+            for network in ["instagram","tiktok","youtube"]:
+                for change in [dict(copied=False),dict(disclosed=False),dict(status="ERROR"),
+                               dict(scheduled="2026-12-14T01:00:00+02:00")]:
+                    data=json.loads(json.dumps(self.confirm))
+                    data[kind][network].update(change)
+                    self.receipt.write_text(json.dumps(data))
+                    self.assertRaises(ValueError,validate,self.root,req)
+        for network in ["instagram","tiktok","youtube"]:
+            data=json.loads(json.dumps(self.confirm))
+            field="video" if network=="youtube" else "post"
+            data["short"][network][field]=data["full"][network][field]
+            self.receipt.write_text(json.dumps(data))
+            self.assertRaises(ValueError,validate,self.root,req)
         self.receipt.write_text(json.dumps(self.confirm))
-        self.assertRaises(ValueError, validate, self.root, req)
-        entry.update(youtube_verified=True)
-        self.receipt.write_text(json.dumps(self.confirm))
-        self.assertEqual(validate(self.root, req)["action"], "retire")
-        entry.update(warning="Upload failed")
-        self.receipt.write_text(json.dumps(self.confirm))
-        self.assertRaises(ValueError, validate, self.root, req)
+        self.assertRaises(ValueError, validate, self.root, self.req)
