@@ -153,42 +153,12 @@
     "bottom": "#2d2a35"
    },
    "shoes": "#3a2a22"
-  },
-  {
-   "name": "Dolores",
-   "kind": "person",
-   "age": "elder",
-   "build": "slim",
-   "skin": "#c98e6a",
-   "eyes": "#3a2a1a",
-   "lashes": true,
-   "hair": {
-    "style": "silver_bun",
-    "color": "#cfcac4"
-   },
-   "lipstick": "#a8323f",
-   "earrings": "#d9d9e0",
-   "label_color": "#d7b3ff",
-   "voice": {
-    "id": "af_sarah",
-    "pitch": -1,
-    "tempo": 0.95
-   },
-   "id": "dolores_home",
-   "outfit": {
-    "top": "#4f7a4a",
-    "top_style": "sweater",
-    "accent": "#3d6038",
-    "inner": "#f2ead8",
-    "bottom": "#2d2a35"
-   },
-   "shoes": "#3a2a22"
   }
  ],
  "lines": [
   {
    "spk": "talia",
-   "text": "Grandpa. Your first date in forty years is in one hour. Show me the outfit.",
+   "text": "Grandpa. First date in forty years. Show me the outfit.",
    "shot": "EST",
    "emotion": "happy",
    "gesture": "point",
@@ -203,7 +173,7 @@
   },
   {
    "spk": "walter",
-   "text": "This is the outfit. The brown cardigan. Tested and approved.",
+   "text": "This is the outfit. The brown cardigan.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "hips",
@@ -238,7 +208,7 @@
   },
   {
    "spk": "walter",
-   "text": "I don't know what that means, and I already don't like it.",
+   "text": "I already don't like it.",
    "shot": "CU",
    "emotion": "worried",
    "gesture": "think",
@@ -246,7 +216,7 @@
   },
   {
    "spk": "talia",
-   "text": "Wearing is what you put on. Styling is what makes her text her sister about you.",
+   "text": "Wearing is what you put on. Styling makes her text her sister.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "talk",
@@ -273,7 +243,7 @@
   },
   {
    "spk": "walter",
-   "text": "My white lawn sneakers. The lawn has never complained.",
+   "text": "My lawn sneakers. The lawn never complained.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "point",
@@ -298,7 +268,7 @@
   },
   {
    "spk": "talia",
-   "text": "That was wearing. Now go upstairs and put on what's on your bed.",
+   "text": "That was wearing. Now put on what's on your bed.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "point",
@@ -306,7 +276,7 @@
   },
   {
    "spk": "walter",
-   "text": "There's a jacket on my bed that I didn't buy.",
+   "text": "There's a jacket on my bed I didn't buy.",
    "shot": "CU",
    "emotion": "worried",
    "gesture": "think",
@@ -321,14 +291,6 @@
    "cast": [
     "talia"
    ],
-   "scene": "cozy_home"
-  },
-  {
-   "spk": "talia",
-   "text": "Styling takes courage. And a receipt, just in case.",
-   "shot": "CU",
-   "emotion": "happy",
-   "gesture": "cross",
    "scene": "cozy_home"
   },
   {
@@ -349,7 +311,7 @@
   },
   {
    "spk": "talia",
-   "text": "You look like a man who calls back the same day.",
+   "text": "You look like a man who calls back.",
    "shot": "CU",
    "emotion": "love",
    "gesture": "clap",
@@ -365,7 +327,7 @@
   },
   {
    "spk": "talia",
-   "text": "You don't need to turn your head. You look straight at her.",
+   "text": "Don't turn your head. Turn your whole body. Like a lighthouse.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "point",
@@ -373,23 +335,7 @@
   },
   {
    "spk": "walter_styled",
-   "text": "What if she's standing on my left?",
-   "shot": "CU",
-   "emotion": "worried",
-   "gesture": "think",
-   "scene": "cozy_home"
-  },
-  {
-   "spk": "talia",
-   "text": "Then you turn your whole body. Like a lighthouse.",
-   "shot": "CU",
-   "emotion": "laugh",
-   "gesture": "shrug",
-   "scene": "cozy_home"
-  },
-  {
-   "spk": "walter_styled",
-   "text": "Your grandmother would have laughed until she cried.",
+   "text": "Your grandmother would have laughed so hard.",
    "shot": "CU",
    "emotion": "love",
    "gesture": "heart",
@@ -409,7 +355,7 @@
   },
   {
    "spk": "talia",
-   "text": "Okay, practice. What do you say when she gets off the train?",
+   "text": "Practice. What do you say when she arrives?",
    "shot": "EST",
    "emotion": "happy",
    "gesture": "talk",
@@ -421,7 +367,7 @@
   },
   {
    "spk": "walter_styled",
-   "text": "You look nice. The trains are very reliable this time of year.",
+   "text": "You look nice. The trains are very reliable lately.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "wave",
@@ -437,7 +383,7 @@
   },
   {
    "spk": "walter_styled",
-   "text": "Dolores, tell me about you. Briefly. My scarf is getting tight.",
+   "text": "Tell me about you. Briefly. My scarf is tight.",
    "shot": "CU",
    "emotion": "worried",
    "gesture": "talk",
@@ -446,7 +392,7 @@
   },
   {
    "spk": "talia",
-   "text": "Grandpa, that man just honked at you. That's styling.",
+   "text": "That man honked at you. That's styling.",
    "shot": "CU",
    "emotion": "laugh",
    "gesture": "point",
@@ -454,7 +400,7 @@
   },
   {
    "spk": "walter_styled",
-   "text": "He honked because I stepped into the street. I can't see my feet.",
+   "text": "I stepped into the street. I can't see my feet.",
    "shot": "CU",
    "emotion": "surprised",
    "gesture": "arms_up",
@@ -462,7 +408,7 @@
   },
   {
    "spk": "talia",
-   "text": "Small price. One more rule. Do not mention the cardigan.",
+   "text": "Small price. And don't mention the cardigan.",
    "shot": "CU",
    "emotion": "neutral",
    "gesture": "point",
@@ -478,7 +424,7 @@
   },
   {
    "spk": "talia",
-   "text": "The jacket squeaks because it's leather. Leather is confidence.",
+   "text": "It squeaks because it's leather. Leather is confidence.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "hips",
@@ -486,15 +432,7 @@
   },
   {
    "spk": "walter_styled",
-   "text": "Confidence is very loud when I walk.",
-   "shot": "CU",
-   "emotion": "worried",
-   "gesture": "shrug",
-   "scene": "city_street"
-  },
-  {
-   "spk": "walter_styled",
-   "text": "Her train is here. Talia, I can't feel my neck.",
+   "text": "Her train is here. I can't feel my neck.",
    "shot": "EST",
    "emotion": "worried",
    "gesture": "reach",
@@ -507,7 +445,7 @@
   },
   {
    "spk": "talia",
-   "text": "I'll be right behind the clock. For support. Go.",
+   "text": "I'll be behind the clock. Go.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "point",
@@ -515,7 +453,7 @@
   },
   {
    "spk": "dolores",
-   "text": "Walter? Is that you under all of that?",
+   "text": "Walter? Is that you under there?",
    "shot": "TWO",
    "emotion": "surprised",
    "gesture": "wave",
@@ -531,7 +469,7 @@
   },
   {
    "spk": "walter_styled",
-   "text": "Dolores. You look nice. The trains are very reliable this time of year.",
+   "text": "Dolores. You look nice. The trains are very reliable lately.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "wave",
@@ -547,7 +485,7 @@
   },
   {
    "spk": "dolores",
-   "text": "Walter, you're wearing a scarf the size of a blanket.",
+   "text": "Walter, your scarf is the size of a blanket.",
    "shot": "CU",
    "emotion": "laugh",
    "gesture": "point",
@@ -563,7 +501,7 @@
   },
   {
    "spk": "dolores",
-   "text": "My grandson did this. He said something about wearing versus styling.",
+   "text": "My grandson did this. Wearing versus styling.",
    "shot": "CU",
    "emotion": "worried",
    "gesture": "shrug",
@@ -572,7 +510,7 @@
   },
   {
    "spk": "walter_styled",
-   "text": "My granddaughter said the exact same words. She's behind the clock.",
+   "text": "My granddaughter too. She's behind the clock.",
    "shot": "CU",
    "emotion": "surprised",
    "gesture": "point",
@@ -588,7 +526,7 @@
   },
   {
    "spk": "dolores",
-   "text": "Walter, can I be honest? I can't turn my head.",
+   "text": "Honestly, Walter? I can't turn my head.",
    "shot": "CU",
    "emotion": "laugh",
    "gesture": "talk",
@@ -596,7 +534,7 @@
   },
   {
    "spk": "walter_styled",
-   "text": "Me neither. I've been walking like a lighthouse all day.",
+   "text": "Me neither. I've been a lighthouse all day.",
    "shot": "CU",
    "emotion": "laugh",
    "gesture": "arms_up",
@@ -607,7 +545,7 @@
   },
   {
    "spk": "dolores",
-   "text": "Under this coat, I'm wearing my old green cardigan.",
+   "text": "Under this coat is my old green cardigan.",
    "shot": "TWO",
    "emotion": "love",
    "gesture": "heart",
@@ -637,7 +575,7 @@
   },
   {
    "spk": "walter_styled",
-   "text": "Dolores, I think we're going to get along just fine.",
+   "text": "Dolores, we're going to get along fine.",
    "shot": "CU",
    "emotion": "love",
    "gesture": "heart",
@@ -645,7 +583,7 @@
   },
   {
    "spk": "talia",
-   "text": "I worked on that scarf for forty minutes.",
+   "text": "That scarf took me forty minutes.",
    "shot": "talia",
    "emotion": "sad",
    "gesture": "cross",
@@ -653,7 +591,7 @@
   },
   {
    "spk": "dolores",
-   "text": "And it's beautiful, honey. Now help an old lady find her neck.",
+   "text": "It's beautiful, honey. Now help me find my neck.",
    "shot": "CU",
    "emotion": "laugh",
    "gesture": "reach",
@@ -664,7 +602,7 @@
   },
   {
    "spk": "walter",
-   "text": "There. The cardigan is back. I can breathe again.",
+   "text": "The cardigan is back. I can breathe.",
    "shot": "EST",
    "emotion": "happy",
    "gesture": "arms_up",
@@ -672,15 +610,15 @@
    "cast": [
     "talia",
     "walter",
-    "dolores_home"
+    "dolores"
    ],
    "react": {
-    "dolores_home": "laugh"
+    "dolores": "laugh"
    }
   },
   {
-   "spk": "dolores_home",
-   "text": "Matching holes. Best first date I've had since nineteen seventy nine.",
+   "spk": "dolores",
+   "text": "Matching holes. Best date since nineteen seventy nine.",
    "shot": "CU",
    "emotion": "laugh",
    "gesture": "point",
@@ -696,7 +634,7 @@
   },
   {
    "spk": "walter",
-   "text": "Wearing. Styling is for people who can turn their heads.",
+   "text": "Wearing. Styling is for people with necks.",
    "shot": "TWO",
    "emotion": "laugh",
    "gesture": "hips",
@@ -704,7 +642,7 @@
   },
   {
    "spk": "talia",
-   "text": "Wait. I just got a text. From a number I don't know.",
+   "text": "Wait. A text from a number I don't know.",
    "shot": "CU",
    "emotion": "surprised",
    "gesture": "think",
@@ -712,8 +650,8 @@
    "scene": "cozy_home"
   },
   {
-   "spk": "dolores_home",
-   "text": "Oh, that's my grandson, Rafael. I gave him your number at the station.",
+   "spk": "dolores",
+   "text": "That's my grandson, Rafael. I gave him your number.",
    "shot": "CU",
    "emotion": "laugh",
    "gesture": "shrug",
@@ -721,7 +659,7 @@
   },
   {
    "spk": "talia",
-   "text": "He says, did your grandpa make my grandma take off the scarf too? Want to get coffee?",
+   "text": "He says, your grandpa freed my grandma from the scarf. Coffee?",
    "shot": "CU",
    "emotion": "surprised",
    "gesture": "talk",
@@ -748,7 +686,7 @@
    "scene": "cozy_home"
   },
   {
-   "spk": "dolores_home",
+   "spk": "dolores",
    "text": "You can borrow mine. It has ventilation.",
    "shot": "W",
    "emotion": "laugh",
