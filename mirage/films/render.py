@@ -12,6 +12,10 @@ FPS=30
 ROOT=P(__file__).resolve().parent
 FONTS='/usr/share/fonts/truetype/dejavu/'
 COLORS={
+ 'ash':'eq=contrast=1.06:saturation=0.44,curves=r=0/0.033 0.50/0.486 1/1:g=0/0.042 0.5/0.515 1/0.99:b=0/0.063 0.5/0.544 1/0.98',
+ 'silver':'eq=contrast=1.04:saturation=0.64:gamma=1.02,curves=r=0/0.015 0.50/0.506 1/1:g=0/0.026 0.5/0.512 1/0.988:b=0/0.04 0.5/0.522 1/0.94',
+ 'ember':'eq=contrast=1.041:saturation=0.88:gamma=1.02,curves=r=0/0.028 0.50/0.565 1/1:g=0/0.014 0.5/0.486 1/0.96:b=0/0.024 0.5/0.414 1/0.88',
+ 'dim':'eq=contrast=0.9:brightness=-0.168:saturation=0.43,curves=r=0/0.04 1/0.65:g=0/0.022 1/0.625:b=0/0.03 1/0.71',
  'night':'eq=contrast=1.035:brightness=-0.015:saturation=0.91:gamma=1.03,curves=r=0/0.01 0.50/0.441 1/0.94:g=0/0.024 0.5/0.486 1/0.99:b=0/0.092 0.5/0.55 1/1',
  'blue':'eq=contrast=1.035:brightness=0.02:gamma=1.05:saturation=1.12,curves=r=0/0.01 0.50/0.507 1/0.99:g=0/0.015 0.5/0.51 1/1:b=0/0.05 0.5/0.507 1/1',
  'title':'eq=brightness=-0.23:contrast=0.76:saturation=1.13,curves=r=0/0 1/0.54:g=0/0.033 1/0.67:b=0/0.111 1/0.91',
@@ -66,6 +70,33 @@ def type_art(key,plan,w,h):
             d.text((round(x),y+3),c,font=font,fill='#0A10294C')
             d.text((round(x),y),c,font=font,fill=ink)
             x+=dx
+    if design.get('theme')=='embers':
+        white='#FFF6ED'
+        if key=='cover':
+            for x in range(1110):
+                a=int(255*max(0.,min(1.,(1110-x)/663)))
+                d.line((x,0,x,h),fill=(22,18,24,a))
+            text(act,103,190,38,accent,'Sans-Bold',12,824,'left')
+            text(lines[0],93,411,155,white,'Serif',-8,892,'left')
+            text(lines[1],83,656,218,accent,'Serif-Italic',-13,890,'left')
+            d.line((105,882,254,882),fill=accent,width=4)
+            text('MIRAGE TROPICAL RECORDS',104,935,24,white,'Sans',4,780,'left')
+        elif key=='title':
+            text(act,960,307,32,accent,'Sans-Bold',14,1240)
+            text(lines[0],960,479,142,white,'Serif',9,1430)
+            text(lines[1],960,688,172,accent,'Serif-Italic',-9,1430)
+        elif key=='small':
+            for y in range(h):
+                a=int(160*max(0,min(1,(y-720)/450)))
+                d.line((0,y,w,y),fill=(21,12,19,a))
+            text(lines[0],482,1164,103,white,'Serif',5,820)
+            text(lines[1],482,1323,161,accent,'Serif-Italic',-9,824)
+            text(act,482,1464,32,white,'Sans-Bold',8,774)
+        elif key=='label':
+            text('MIRAGE',w*.5,511,93,white,'Serif',12)
+            text('TROPICAL RECORDS',w*.5,620,27,accent,'Sans',8)
+        else:raise ValueError("Unknown type treatment")
+        return art
     if key=='clock':
         x,y=(w*.5,h*.682) if w<h else (w*.777,h*.46)
         text('02:10',x,y,112 if w<h else 104,white,'Serif-Italic',-5)

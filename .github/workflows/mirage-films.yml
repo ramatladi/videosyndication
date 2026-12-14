@@ -44,12 +44,12 @@ jobs:
         id: pick
         run: python3 mirage/films/pick.py >> "$GITHUB_OUTPUT"
       - name: Install render tools
-        if: steps.pick.outputs.day != '' && (steps.check.outputs.ready == 'true' || github.event_name != 'schedule')
+        if: steps.pick.outputs.day != '' && (steps.check.outputs.ready == 'true' || github.event_name == 'workflow_dispatch')
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-dejavu-extra python3-pil
       - name: Render and check both masters
-        if: steps.pick.outputs.day != '' && (steps.check.outputs.ready == 'true' || github.event_name != 'schedule')
+        if: steps.pick.outputs.day != '' && (steps.check.outputs.ready == 'true' || github.event_name == 'workflow_dispatch')
         env:
           DAY: ${{ steps.pick.outputs.day }}
         run: |
