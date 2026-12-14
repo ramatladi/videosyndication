@@ -11,12 +11,17 @@
   "artist": "Chiamaka Glass",
   "full": {
     "youtube": {
-      "status": "TRANSFER_INCOMPLETE",
-      "copied": false,
-      "disclosed": false,
-      "youtube_verified": false,
-      "target": "2026-12-15T12:00:00+02:00",
-      "note": "The full video transfer timed out before submission. Check the exact channel in Studio for any existing full upload before recovering this slot. The AI disclosure must be enabled when submitting."
+      "copied": true,
+      "disclosed": true,
+      "scheduled": "2026-12-15T12:00:00+02:00",
+      "status": "SCHEDULED",
+      "video": "2xuFmzTVUJM",
+      "youtube_verified": true,
+      "url": "https://www.youtube.com/watch?v=2xuFmzTVUJM",
+      "category": "Music",
+      "checks": "No issues found",
+      "thumbnail": "YouTube frame 2",
+      "note": "YouTube Studio confirmed the public schedule for noon South African time. The verified compact 1080p transfer retained the original AAC stream."
     },
     "instagram": {
       "copied": true,
@@ -41,7 +46,8 @@
       "status": "SCHEDULED",
       "video": "j-K46jJhVOE",
       "youtube_verified": true,
-      "url": "https://www.youtube.com/shorts/j-K46jJhVOE"
+      "url": "https://www.youtube.com/shorts/j-K46jJhVOE",
+      "category": "Music"
     },
     "instagram": {
       "copied": true,
@@ -67,6 +73,7 @@
     "sha256": "a9856a606749c7d08c5de43809dead61c577714050a6001ca63b20c61470968b",
     "duration_seconds": 250.31,
     "frames": 7509,
-    "note": "Only the full YouTube video remains. The temporary private transfer draft must never be published. Remove this working draft after confirmed transfer. Keep both active social bookings and the scheduled YouTube Short."
+    "note": "Studio confirmed both schedules. The temporary Metricool working draft was removed after transfer. Metricool retained the two scheduled posts and their independent video copies.",
+    "draft_removed": true
   }
 }
