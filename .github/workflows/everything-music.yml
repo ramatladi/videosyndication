@@ -19,6 +19,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             skincare-daily
+            standard_guard.py
             mirage/films
             mirage/ledger.json
           sparse-checkout-cone-mode: false
