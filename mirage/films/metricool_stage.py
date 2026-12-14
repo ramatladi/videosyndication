@@ -44,7 +44,12 @@ def validate(root, request):
         ids = set()
         for kind in ("full","short"):
             item = r[kind]
-            check(item["status"] in ("PUBLISHED","PENDING","SCHEDULED") and
+            warning_confirmed = (item["status"] == "ERROR" and item.get("youtube_verified") is True and
+                                 item.get("warning") == "The YouTube post was published with some warnings: Could not upload video thumbnail." and
+                                 re.fullmatch(r"[A-Za-z0-9_-]{11}", item.get("video","")) and
+                                 item.get("url") in ("https://www.youtube.com/watch?v=" + item["video"],
+                                                     "https://www.youtube.com/shorts/" + item["video"]))
+            check((item["status"] in ("PUBLISHED","PENDING","SCHEDULED") or warning_confirmed) and
                   item["copied"] is True and re.fullmatch(r"[1-9][0-9]+",str(item["post"])), "Check both posts first")
             ids.add(str(item["post"]))
         check(len(ids) == 2, "Missing second post")

@@ -1,12 +1,8 @@
 # Mirage Tropical Records music films
 
-The series pairs an uncut stereo recording with a widescreen performance film and a separately directed vertical Short. Each date has room for one full video at 12:00 and one Short at 18:00 in Johannesburg. Other releases and existing uploads are left alone. The first date for this series is 15 December 2026. The previous pair for MTR071 was already published on 14 December.
+Metricool brand `7593699` publishes the films to **@MirageTropicalRecords** on YouTube. Confirm channel ID `UCnp_vLPmcwZu6NNAWSsOKmg` in brand settings each time. A daily run at 02:30 South African time prepares one full film for 12:00 and one independently edited vertical Short for 18:00. The two On The First Ring edits were brought forward to 14 December 2026 at the owner's request. The next reviewed pair is Still Set For Two on 15 December.
 
-## Connect the channel once
-
-Run `python3 mirage/films/connect.py` on the Mac with the existing YouTube desktop app and signed-in GitHub CLI. Choose the existing app JSON in the local picker. Select **@MirageTropicalRecords** on Google's consent page. The helper checks the handle and channel ID before registering that channel in Actions. It leaves the shared client and all other channels unchanged. Never put a token, client file or consent code in the repository or a message.
-
-The publisher restricts uploads to `UCnp_vLPmcwZu6NNAWSsOKmg`. It validates the owner, source video, title, artist, previously uploaded videos, date and saved receipts. If the selected video was posted elsewhere, stop. Both formats use the Music category. Generated music is disclosed. The Short includes the full film link.
+Use the Metricool planner and the receipts in `metricool-receipts/` together. Check pending, published and failed entries, the original song and previous performance edits before scheduling anything. The source lyric release may already exist. Leave unrelated series, older private uploads and other brands unchanged. The old local Google connection helper and direct uploader are inactive. The Actions workflow only stages approved media and retires the temporary transfer. It never submits YouTube posts.
 
 ## Make each film
 
@@ -22,6 +18,23 @@ python3 mirage/films/verify.py mirage/films/queue/2026-12-15.json export
 ```
 
 5. Watch both versions, examine shot boundaries and the thumbnail, and obtain an independent editorial review. Repair cuts that clip movements, obscure faces, show personal data, imply incorrect lip sync or cut off lyrics. Re-run both checks. Only after review, mark the dated plan approved and run verification again. Commit the approved plan to main. Keep downloads, export files, temporary frames and local sign-in material out of Git.
-6. The Actions workflow checks on each new queue commit, on manual dispatch and twice in the morning to recover any missed submission. It selects the earliest eligible date from today and tomorrow. It never backfills expired slots. Missing registration, mismatched footage, failed checks and ambiguous uploads stop publication. Unknown upload outcomes require reconciliation against the channel before further retries. The public confirmation for each upload is its actual YouTube ID, date and verified scheduling state in `receipts/`. A render or an approved plan alone does not confirm a YouTube booking.
 
-If a date is missed without any upload or receipt, the daily producer can prepare a revised plan for an open date. Partial receipts must be reconciled before any rebooking. Never replace or delete an existing public upload during recovery.
+## Prepare the transfer
+
+1. Check for an existing upload, a partially completed pair or a transfer still awaiting confirmation. Reuse an existing valid transfer when recovering a run. Resolve any uncertain result against the planner before retrying.
+2. Create a unique tag with `mirage-`, the release ID, a hyphen and 16 lowercase hex digits from `secrets.token_hex(8)`. In `mirage/films/metricool-request.json` set `action` to `stage`, `id` to the release ID, `day` to the approved local date (YYYY-MM-DD) and `tag` to that new value. Commit this request and the reviewed queue entry on main. This triggers `.github/workflows/mirage-films.yml`. A change to the plan alone cannot publish a video.
+3. Check the run against the actual commit. It verifies the catalogue and approval, renders and tests both cuts, validates the source and file hashes and stages just the approved MP4s and JPEG in a temporary public prerelease. Confirm the asset names, sizes and direct download checks in the run log before using the URLs. Never include credentials, source rushes or unreviewed material in a transfer.
+
+## Publish through Metricool
+
+Use `createScheduledPost` once for each open format, with brand 7593699, date including the Johannesburg offset, and a JSON string for `info`. Include only the YouTube provider. Use the matching local date and time in `publicationDate.dateTime` and `Africa/Johannesburg` in `publicationDate.timezone`. Set `autoPublish` and `saveExternalMediaFiles` true, `draft` and `shortener` false. Supply just one direct MP4 URL in `media`. Use the corresponding approved description in `text`.
+
+Set `youtubeData.type` to `video` or `short`, `privacy` to `public`, `category` to `MUSIC`, and `madeForKids` to false. Supply the matching title and tags. Set `isAiGeneratedContent` true for AI-generated music. YouTube Studio required phone verification for custom thumbnails on 14 December. While that restriction applies, save the designed cover separately and allow YouTube to use its own frame on the full video. When the channel is verified for custom covers, supply `videoThumbnailUrl` for the full video. Pick a strong vertical frame in milliseconds for `videoCoverMilliseconds` on the Short. Include the full film URL in the Short when YouTube has provided the ID. Never guess a video ID.
+
+## Confirm both posts
+
+1. Re-read the planner after each submission. Verify one correct post per format, public visibility, automatic publication, exact title, local time and the new hosted MP4 copy. Preserve a partial receipt if necessary. If a request times out, check again and reconcile the result before considering a retry. A pending post is scheduled. A published post needs a YouTube ID and a public URL. Verify those again on the next run.
+If Metricool flags an error but reports a published YouTube ID with a thumbnail warning, never re-upload. Verify the actual video title, channel and public visibility with YouTube. Preserve Metricool's original status and message in `status` and `warning`. Only after matching the public result, add `youtube_verified` set to true, the actual ID in `video` and link in `url`. Resolve all other errors before retiring the transfer.
+
+2. Save the brand, destination channel, release ID, date, tag and two post receipts in `metricool-receipts/YYYY-MM-DD.json`. For each of `full` and `short`, record `post` (Metricool ID), actual `status`, `copied`, verified time and the YouTube ID and URL when available. Record only confirmed data. Keep private account details out of the repository.
+3. After both videos have been copied, check the thumbnail. If it still relies on the source, wait until publishing has finished. Commit the receipt and change only the action in the same request to `retire`. Verify the successful removal of the matching temporary release and tag. No public YouTube video is removed. Reconcile any failed cleanup at the next run before starting another transfer.
