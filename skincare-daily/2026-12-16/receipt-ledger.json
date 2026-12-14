@@ -149,13 +149,14 @@
       "channel": "@SkincareJoburgRosebank",
       "time": "18:00",
       "format": "regular",
-      "status": "staged_awaiting_youtube_receipt",
-      "youtube_id": null,
+      "status": "youtube_scheduled",
+      "youtube_id": "mjcaMwdzBWk",
       "sku": "411476",
       "title": "Dermalogica Stabilizing Repair Cream: What It Does and How to Use It",
       "manifest_slug": "rosebank-stabilizing-repair-cream",
       "media_sha256": "e4ebedd1d0db9e66b37c82415d4e4ae2f2aa2516e9ce3bd04b0d4caff45de058",
-      "asset_checksums_verified": true
+      "asset_checksums_verified": true,
+      "publish_at": "2026-12-16T16:00:00Z"
     }
   ],
   "reconciliation": {
@@ -164,5 +165,5 @@
     "youtube_ids_recorded": 0,
     "producer_refreshed": "2026-12-15T01:12+02:00"
   },
-  "youtube_ids_recorded": 11
+  "youtube_ids_recorded": 12
 }
