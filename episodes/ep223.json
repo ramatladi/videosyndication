@@ -317,25 +317,6 @@
   {
    "scene": "city_street",
    "spk": "tanya",
-   "text": "Gary will think it's a message.",
-   "shot": "TWO",
-   "emotion": "worried",
-   "gesture": "shrug"
-  },
-  {
-   "scene": "city_street",
-   "spk": "ron",
-   "text": "Gary thinks everything is a message. That's his whole thing.",
-   "shot": "CU",
-   "emotion": "laugh",
-   "gesture": "point",
-   "react": {
-    "tanya": "laugh"
-   }
-  },
-  {
-   "scene": "city_street",
-   "spk": "tanya",
    "text": "Fine. And for the party I'm buying cookies and putting them on my own plate.",
    "shot": "CU",
    "emotion": "happy",
@@ -376,25 +357,6 @@
   },
   {
    "scene": "snowy_street",
-   "spk": "ron",
-   "text": "Just shuffle, sweetie. Trees shuffle.",
-   "shot": "TWO",
-   "emotion": "happy",
-   "gesture": "talk"
-  },
-  {
-   "scene": "snowy_street",
-   "spk": "lily",
-   "text": "Trees don't shuffle, Dad. Trees stay.",
-   "shot": "CU",
-   "emotion": "angry",
-   "gesture": "cross",
-   "react": {
-    "ron": "laugh"
-   }
-  },
-  {
-   "scene": "snowy_street",
    "spk": "tanya",
    "text": "Remember your line. Big breath, loud and proud.",
    "shot": "TWO",
@@ -413,14 +375,6 @@
     "tanya": "laugh",
     "ron": "laugh"
    }
-  },
-  {
-   "scene": "snowy_street",
-   "spk": "tanya",
-   "text": "Perfect. Broadway is shaking.",
-   "shot": "TWO",
-   "emotion": "laugh",
-   "gesture": "clap"
   },
   {
    "scene": "snowy_street",
@@ -507,30 +461,14 @@
   {
    "scene": "train_station",
    "spk": "tanya",
-   "text": "Oh no. Gary texted me. Per my last email, thank you for the mug.",
-   "shot": "CU",
-   "emotion": "surprised",
-   "gesture": "hold"
-  },
-  {
-   "scene": "train_station",
-   "spk": "ron",
-   "text": "Did Gary like it?",
-   "shot": "TWO",
-   "emotion": "happy",
-   "gesture": "talk"
-  },
-  {
-   "scene": "train_station",
-   "spk": "tanya",
-   "text": "He says it's on his desk and he feels seen.",
+   "text": "Gary texted me. Per my last email, thank you for the mug. He feels seen.",
    "shot": "CU",
    "emotion": "laugh",
-   "gesture": "heart",
+   "gesture": "hold",
+   "after": "ding",
    "react": {
     "ron": "laugh"
-   },
-   "after": "ding"
+   }
   },
   {
    "scene": "cozy_home",
@@ -708,23 +646,7 @@
   {
    "scene": "cozy_home",
    "spk": "tanya",
-   "text": "Tell her I'm busy Saturday.",
-   "shot": "CU",
-   "emotion": "happy",
-   "gesture": "cross"
-  },
-  {
-   "scene": "cozy_home",
-   "spk": "ron",
-   "text": "Busy doing what?",
-   "shot": "TWO",
-   "emotion": "happy",
-   "gesture": "shrug"
-  },
-  {
-   "scene": "cozy_home",
-   "spk": "tanya",
-   "text": "Nothing. December really said rest. And for once, I listened.",
+   "text": "Tell her I'm busy Saturday. Doing nothing. December really said rest.",
    "shot": "W",
    "emotion": "love",
    "gesture": "heart",
