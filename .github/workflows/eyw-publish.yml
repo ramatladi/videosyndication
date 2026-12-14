@@ -1,0 +1,111 @@
+name: Everything You Want YouTube delivery
+on:
+  push:
+    branches: [main]
+    paths: ['everything/request.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: eyw-youtube-production
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.repository == 'ramatladi/videosyndication' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    outputs:
+      mode: ${{ steps.gate.outputs.mode }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            everything
+            mirage/films
+            mirage/ledger.json
+          sparse-checkout-cone-mode: false
+      - name: Run offline safety checks
+        run: python3 -B -m unittest discover -s everything -v
+      - name: Determine whether this is a new request
+        id: gate
+        env:
+          EYW_RUNNER: ${{ runner.environment }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd everything
+          python3 -B - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, intake
+          intake.guard_runner()
+          if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+              mode = "inspect"
+          else:
+              intake.check_current()
+              req = json.loads(intake.REQUEST.read_bytes())
+              mode = req["action"]
+              if mode == "schedule":
+                  intake.jobs(req)
+          if mode not in ("schedule", "check", "inspect"):
+              raise SystemExit("Unsupported request")
+          print("mode="+mode)
+          PY
+      - name: Verify the channel before transferring any media
+        if: steps.gate.outputs.mode == 'schedule'
+        run: python3 -I everything/channel.py
+        env:
+          YT_SK_CLIENT_ID: ${{ secrets.YT_SK_CLIENT_ID }}
+          YT_SK_CLIENT_SECRET: ${{ secrets.YT_SK_CLIENT_SECRET }}
+          YT_SK_REFRESH_EVERYTHING: ${{ secrets.YT_SK_REFRESH_EVERYTHING }}
+          YT_SK_CHANNEL_EVERYTHING: ${{ secrets.YT_SK_CHANNEL_EVERYTHING }}
+          EYW_YOUTUBE_OAUTH: ${{ secrets.EYW_YOUTUBE_OAUTH }}
+      - name: Check real YouTube statuses without posting
+        if: steps.gate.outputs.mode == 'inspect'
+        run: python3 -B everything/publish.py inspect
+        env:
+          EYW_RUNNER: ${{ runner.environment }}
+          GH_TOKEN: ${{ github.token }}
+          YT_SK_CLIENT_ID: ${{ secrets.YT_SK_CLIENT_ID }}
+          YT_SK_CLIENT_SECRET: ${{ secrets.YT_SK_CLIENT_SECRET }}
+          YT_SK_REFRESH_EVERYTHING: ${{ secrets.YT_SK_REFRESH_EVERYTHING }}
+          YT_SK_CHANNEL_EVERYTHING: ${{ secrets.YT_SK_CHANNEL_EVERYTHING }}
+          EYW_YOUTUBE_OAUTH: ${{ secrets.EYW_YOUTUBE_OAUTH }}
+  deliver:
+    needs: review
+    if: needs.review.outputs.mode == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            everything
+            mirage/films
+            mirage/ledger.json
+          sparse-checkout-cone-mode: false
+      - name: Install the media probe
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y ffmpeg
+          fi
+      - name: Read verified cloud assets on the runner
+        run: python3 -B everything/intake.py
+        env:
+          EYW_RUNNER: ${{ runner.environment }}
+          GH_TOKEN: ${{ github.token }}
+      - name: Reserve slots and upload directly to the verified channel
+        run: python3 -B everything/publish.py schedule
+        env:
+          EYW_RUNNER: ${{ runner.environment }}
+          GH_TOKEN: ${{ github.token }}
+          YT_SK_CLIENT_ID: ${{ secrets.YT_SK_CLIENT_ID }}
+          YT_SK_CLIENT_SECRET: ${{ secrets.YT_SK_CLIENT_SECRET }}
+          YT_SK_REFRESH_EVERYTHING: ${{ secrets.YT_SK_REFRESH_EVERYTHING }}
+          YT_SK_CHANNEL_EVERYTHING: ${{ secrets.YT_SK_CHANNEL_EVERYTHING }}
+          EYW_YOUTUBE_OAUTH: ${{ secrets.EYW_YOUTUBE_OAUTH }}
+      - name: Clear this runner's temporary media
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/edits"
