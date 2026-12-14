@@ -1,0 +1,119 @@
+name: Mirage dance films
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'mirage/films/queue/*.json'
+      - '.github/workflows/mirage-films.yml'
+  schedule:
+    - cron: '27 3,6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: mirage-dance-films
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && github.repository == 'ramatladi/videosyndication'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    outputs:
+      day: ${{ steps.pick.outputs.day }}
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            mirage/films
+            mirage/ledger.json
+          sparse-checkout-cone-mode: false
+      - name: Check Google app registration
+        id: check
+        env:
+          READY: ${{ secrets.YT_SK_CLIENT_ID != '' && secrets.YT_SK_CLIENT_SECRET != '' && secrets.YT_SK_REFRESH_MIRAGE != '' && secrets.YT_SK_CHANNEL_MIRAGE != '' }}
+        run: |
+          echo "ready=$READY" >> "$GITHUB_OUTPUT"
+          if [ "$READY" != true ]; then
+            echo "::warning::Mirage needs its own Google sign-in. Run mirage/films/connect.py on the Mac with the YouTube app."
+          fi
+      - name: Test channel guard, deduplication and edit rules
+        run: python3 -m unittest discover -s mirage/films -p 'test_*.py' -v
+      - name: Select one reviewed pair
+        id: pick
+        run: python3 mirage/films/pick.py >> "$GITHUB_OUTPUT"
+      - name: Install render tools
+        if: steps.pick.outputs.day != '' && (steps.check.outputs.ready == 'true' || github.event_name != 'schedule')
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-dejavu-extra python3-pil
+      - name: Render and check both masters
+        if: steps.pick.outputs.day != '' && (steps.check.outputs.ready == 'true' || github.event_name != 'schedule')
+        env:
+          DAY: ${{ steps.pick.outputs.day }}
+        run: |
+          /usr/bin/python3 mirage/films/render.py "mirage/films/queue/$DAY.json" export
+          /usr/bin/python3 mirage/films/verify.py "mirage/films/queue/$DAY.json" export
+      - name: Transfer verified pair
+        if: steps.pick.outputs.day != '' && steps.check.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-pair
+          path: export/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Require the Google connection for a queued pair
+        if: steps.pick.outputs.day != '' && steps.check.outputs.ready != 'true'
+        run: |
+          echo "::error::No upload attempted. Authorize @MirageTropicalRecords and run this workflow again."
+          exit 1
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: prepare
+    if: needs.prepare.outputs.ready == 'true' && needs.prepare.outputs.day != ''
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            mirage/films
+            mirage/ledger.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-pair
+          path: export
+      - name: Check queued plan against the approved version
+        env:
+          DAY: ${{ needs.prepare.outputs.day }}
+        run: |
+          test "$(python3 mirage/films/pick.py)" = "day=$DAY"
+          (cd export && sha256sum -c SHA256SUMS)
+          test "$(sha256sum mirage/films/queue/$DAY.json | cut -d' ' -f1)" = "$(cat export/plan.sha256)"
+      - name: Schedule the two uploads on Mirage only
+        env:
+          DAY: ${{ needs.prepare.outputs.day }}
+          YT_SK_CLIENT_ID: ${{ secrets.YT_SK_CLIENT_ID }}
+          YT_SK_CLIENT_SECRET: ${{ secrets.YT_SK_CLIENT_SECRET }}
+          YT_SK_REFRESH_MIRAGE: ${{ secrets.YT_SK_REFRESH_MIRAGE }}
+          YT_SK_CHANNEL_MIRAGE: ${{ secrets.YT_SK_CHANNEL_MIRAGE }}
+        run: python3 mirage/films/publish.py export mirage/films/receipts "$DAY"
+      - name: Retain receipts including any partial results
+        if: always()
+        run: |
+          if [ ! -d mirage/films/receipts ]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse mirage/films/receipts/
+          git diff --cached --quiet && exit 0
+          git commit -m "Mirage dance films | record upload results"
+          for retry in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep 8
+          done
+          exit 1

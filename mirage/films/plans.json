@@ -1,0 +1,1089 @@
+{
+  "version": 1,
+  "repository": "ramatladi/videosyndication",
+  "timing": "Seconds from the decoded master. Each full or Short source interval includes start_s and excludes end_s. Scene at_s is relative to that edit. Each scene lasts to the next cue or the end. These are sections for shot selection, not single-shot durations.",
+  "evidence": "Title, artist, genre and tempo follow the release catalogue. The song JSON files supply keys, themes and phrase timings. Durations and approximate percussion offsets were measured from the decoded MP3s. Scenes and choreography are proposed editorial choices.",
+  "editing": [
+    "Keep the full master intact. Use the indicated continuous excerpt for the Short and choose fresh portrait takes or independent reframing. Check the first and final syllables by ear before export.",
+    "Use search terms as footage leads only. Verify reuse permission, keep source and release records for each selected clip, and use consistent adult subjects in each storyline. For missing literal details choose a related, story-specific insert.",
+    "Check every transition against the audible recording. Beat offsets estimate low percussion phase and can vary with syncopation. Give a clear dance phrase room to finish, and hold on quieter emotional moments.",
+    "Review full-resolution frames for intact hands and feet, visible brands, private information, legible credits and misleading mouth movement. Compare the two cuts and previous releases to avoid recycling an edit."
+  ],
+  "plans": [
+    {
+      "id": "mtr067",
+      "title": "Still Set For Two",
+      "artist": "Chiamaka Glass",
+      "style": "progressive",
+      "genre": "Progressive House",
+      "bpm": 128,
+      "key": "A",
+      "duration_s": 250.31,
+      "source_sha256": "674cb2827fc1c9a9a190b57b69aefd24062b166c0db3f87a8cbb59281d018d2f",
+      "song_file": "mirage/songs/mtr067.json",
+      "song_blob_sha": "9048fe3bd073fa2e1a6145286eeff14363de153c",
+      "beat_offset_estimate_s": 0.025,
+      "concept": "One person keeps laying two places. In a bare rehearsal room a dancer keeps leaving a space for someone else.",
+      "emotional_arc": [
+        "Routine",
+        "A rush of recognition",
+        "Grief in motion",
+        "Acceptance for one evening"
+      ],
+      "visual_direction": "Frame the apartment with cold window light. Reserve amber for the candle. Keep the empty place on camera right in both the home and rehearsal room.",
+      "dance": "A solo contemporary dancer offers an open palm, waits, then turns under an imaginary arm. The next pass breaks into travelling turns. Return to the open hand in the last bar.",
+      "thumbnail": "A face in warm profile on the left and the empty chair lit on the right.",
+      "full": {
+        "aspect": "16:9",
+        "start_s": 0,
+        "end_s": 250.31,
+        "scenes": [
+          {
+            "at_s": 0,
+            "kind": "dance",
+            "action": "A hand reaches off frame. Reveal the lone dancer paused mid-turn in a pool of light.",
+            "search": "solo contemporary dancer reaching side light"
+          },
+          {
+            "at_s": 7.5,
+            "kind": "place",
+            "action": "Cut from an overhead circle of light to two plates on an apartment table.",
+            "search": "dinner table two plates overhead"
+          },
+          {
+            "at_s": 16.64,
+            "kind": "detail",
+            "action": "A hand hesitates over a second toothbrush in a glass.",
+            "search": "toothbrush glass bathroom closeup"
+          },
+          {
+            "at_s": 23.44,
+            "kind": "detail",
+            "action": "Steam rises from a second coffee. Keep the other side of the table empty.",
+            "search": "two coffee mugs steam"
+          },
+          {
+            "at_s": 28.82,
+            "kind": "story",
+            "action": "A stranger lifts a phone in a public space. The lead turns hopefully, then looks down.",
+            "search": "woman looking back city street"
+          },
+          {
+            "at_s": 38.86,
+            "kind": "story",
+            "action": "A hand searches an empty pillow. Hold still through the first reassurance.",
+            "search": "hand empty bed at night"
+          },
+          {
+            "at_s": 54.12,
+            "kind": "dance",
+            "action": "A reaching gesture continues into a slow turn in the rehearsal room.",
+            "search": "solo expressive dancer hand reach"
+          },
+          {
+            "at_s": 60.42,
+            "kind": "story",
+            "action": "Reveal two settings in a clean wide. Pull out the vacant chair at 67.74.",
+            "search": "empty wooden chair dining room"
+          },
+          {
+            "at_s": 75.22,
+            "kind": "detail",
+            "action": "Follow the melting candle. Return to the lone figure at 82.90.",
+            "search": "candle melting dinner table"
+          },
+          {
+            "at_s": 91.18,
+            "kind": "dance",
+            "action": "On the stronger kick, let the dancer travel across the room in a wide shot and turn away from the open space.",
+            "search": "contemporary dance solo studio wide"
+          },
+          {
+            "at_s": 107.1,
+            "kind": "story",
+            "action": "Replay an old voice message. A birthday envelope appears at 121.62 and a pen hesitates at 129.14.",
+            "search": "person listening phone handwritten card"
+          },
+          {
+            "at_s": 136.92,
+            "kind": "dance",
+            "action": "Revisit the hand sequence with tense shoulders. Expand the turn into a diagonal run at 151.18.",
+            "search": "modern solo dance rehearsal running turn"
+          },
+          {
+            "at_s": 165.22,
+            "kind": "story",
+            "action": "Orbit the untouched plate, then find the dancer seated on the floor against the wall.",
+            "search": "woman sitting against wall empty studio"
+          },
+          {
+            "at_s": 189.34,
+            "kind": "detail",
+            "action": "Fingers grip the chair back and stop. Let the empty doorway occupy the quiet passage near 205.",
+            "search": "fingers wooden chair empty doorway"
+          },
+          {
+            "at_s": 212.1,
+            "kind": "story",
+            "action": "Set the chair down in its original place. Match the arc of the hand to a final sweeping gesture.",
+            "search": "empty chair low light apartment"
+          },
+          {
+            "at_s": 220.55,
+            "kind": "dance",
+            "action": "Show one uninterrupted turning phrase. Finish with the outstretched hand lowering.",
+            "search": "contemporary solo dancer pirouette silhouette"
+          },
+          {
+            "at_s": 243.39,
+            "kind": "place",
+            "action": "The flame gutters. Stay on the two settings until the final note.",
+            "search": "two place settings candlelight"
+          }
+        ]
+      },
+      "short": {
+        "aspect": "9:16",
+        "start_s": 60.25,
+        "end_s": 105,
+        "duration_s": 44.75,
+        "concept": "Use the vacant chair as an unseen partner. Intercut the domestic room and the solo in vertical compositions.",
+        "scenes": [
+          {
+            "at_s": 0,
+            "kind": "detail",
+            "action": "A chair slides sharply toward the camera.",
+            "search": "chair sliding dining table"
+          },
+          {
+            "at_s": 1.95,
+            "kind": "dance",
+            "action": "A dancer catches an imaginary hand above the chair back.",
+            "search": "contemporary dancer reaching hand"
+          },
+          {
+            "at_s": 7.49,
+            "kind": "story",
+            "action": "Reveal only one guest in a high angle on the two settings.",
+            "search": "lonely dinner overhead"
+          },
+          {
+            "at_s": 14.97,
+            "kind": "detail",
+            "action": "A candle shortens against a blurred plate.",
+            "search": "candle flame closeup"
+          },
+          {
+            "at_s": 22.65,
+            "kind": "dance",
+            "action": "An open palm turns into a solo pivot, with room for the missing partner.",
+            "search": "solo dance turn studio"
+          },
+          {
+            "at_s": 30.93,
+            "kind": "dance",
+            "action": "Switch to a full-height take for a travelling turn, then a breath.",
+            "search": "woman contemporary dancer full length"
+          },
+          {
+            "at_s": 42.45,
+            "kind": "detail",
+            "action": "Land on the edge of the chair, positioned for the opening slide.",
+            "search": "chair back closeup"
+          }
+        ]
+      },
+      "quality_checks": [
+        "The second place remains vacant, including the ending.",
+        "Confirm that the open hand and travelling turn are both readable in full and vertical frames."
+      ]
+    },
+    {
+      "id": "mtr073",
+      "title": "On The First Ring",
+      "artist": "Dr English Amapiano",
+      "style": "amapiano",
+      "genre": "Amapiano",
+      "bpm": 113,
+      "key": "G",
+      "duration_s": 233.71,
+      "source_sha256": "0052211d560666033f73fbc5f2cd42b6f07d1877924b9d540e216a691b9337f0",
+      "song_file": "mirage/songs/mtr073.json",
+      "song_blob_sha": "4ac20ec79a9af86c8ac1336d3d5d1d2fa372a273",
+      "beat_offset_estimate_s": 0.353,
+      "concept": "Two former lovers answer a late call with matching moves in different rooms. Their paths cross at a bookstore where they used to meet for tea.",
+      "emotional_arc": [
+        "Surprise",
+        "Recognition",
+        "Tentative reunion",
+        "Shared ease"
+      ],
+      "visual_direction": "Give one room teal window light and the other yellow lamplight. Bring both colours together outside a warm bookstore. Cut between matching gestures before using a two-shot.",
+      "dance": "Use grounded Amapiano footwork. One dancer starts a heel swivel and shoulder roll. The other answers from a separate room. At the reunion they complete the phrase side by side.",
+      "thumbnail": "Two smiling faces lit from opposite sides of a phone-shaped strip of light.",
+      "full": {
+        "aspect": "16:9",
+        "start_s": 0,
+        "end_s": 233.71,
+        "scenes": [
+          {
+            "at_s": 0,
+            "kind": "dance",
+            "action": "Two quick heel swivels in different rooms. Each lands on the other dancer’s beat.",
+            "search": "amapiano footwork close up"
+          },
+          {
+            "at_s": 11.74,
+            "kind": "detail",
+            "action": "A phone vibrates in the dark, reflecting a band of moving light.",
+            "search": "smartphone vibrating bedside night"
+          },
+          {
+            "at_s": 26.1,
+            "kind": "story",
+            "action": "A bleary face catches the screen glow. Suggest a clock reading 02:10 with a verified insert if available.",
+            "search": "woman answering phone in bed night"
+          },
+          {
+            "at_s": 30.3,
+            "kind": "place",
+            "action": "Cut to a brief sunlit memory of two people outside a café. Return to the hand hovering at 37.76.",
+            "search": "couple laughing sidewalk cafe summer"
+          },
+          {
+            "at_s": 43.1,
+            "kind": "story",
+            "action": "A familiar smile appears in the second room. Match the lifted shoulder in the first.",
+            "search": "man laughing phone at night"
+          },
+          {
+            "at_s": 50.4,
+            "kind": "dance",
+            "action": "Build an exchange of footwork and shoulder rolls. Keep both rooms distinct.",
+            "search": "south african amapiano dance solo"
+          },
+          {
+            "at_s": 68,
+            "kind": "dance",
+            "action": "Let two separate full-height takes finish the same grounded step. The phone returns at 80.48.",
+            "search": "amapiano dancer full body"
+          },
+          {
+            "at_s": 85.14,
+            "kind": "place",
+            "action": "Match a remembered café window to a present-day bookshop window at 89.28.",
+            "search": "bookstore street window shelves"
+          },
+          {
+            "at_s": 94.06,
+            "kind": "story",
+            "action": "A cup of tea passes between hands. Walk side by side at 97.28.",
+            "search": "couple drinking tea walking city"
+          },
+          {
+            "at_s": 109.88,
+            "kind": "dance",
+            "action": "Bring the dancers into the same frame for the first time, one step apart. Leave their feet in view.",
+            "search": "amapiano duo dancing street wide"
+          },
+          {
+            "at_s": 127.22,
+            "kind": "dance",
+            "action": "Follow alternating heel accents in an unbroken sideways tracking shot.",
+            "search": "two dancers synchronized footwork"
+          },
+          {
+            "at_s": 145.04,
+            "kind": "detail",
+            "action": "Let the beat subside over fingers folding a sweater, then a pause by an open door.",
+            "search": "folding sweater hands daylight"
+          },
+          {
+            "at_s": 163.22,
+            "kind": "place",
+            "action": "Street lights warm up. Follow two sets of footsteps into the same pool of light.",
+            "search": "city pedestrians feet golden hour"
+          },
+          {
+            "at_s": 179.96,
+            "kind": "dance",
+            "action": "Play the full response phrase as a smiling duet. Open the frame for friends joining at 202.12.",
+            "search": "amapiano dancers friends outdoors"
+          },
+          {
+            "at_s": 222,
+            "kind": "story",
+            "action": "The pair leaves together, phones tucked away. Hold the warm street after they pass.",
+            "search": "couple walking away city night"
+          }
+        ]
+      },
+      "short": {
+        "aspect": "9:16",
+        "start_s": 25.85,
+        "end_s": 68.32,
+        "duration_s": 42.47,
+        "concept": "An incoming call turns into two answering solos. Stack the rooms briefly, then let each dancer fill the vertical frame.",
+        "scenes": [
+          {
+            "at_s": 0,
+            "kind": "detail",
+            "action": "A phone lights up against the pillow.",
+            "search": "phone screen lights up dark room"
+          },
+          {
+            "at_s": 4.45,
+            "kind": "story",
+            "action": "Flash a warm laugh from an earlier summer, then return to the cool room.",
+            "search": "couple summer candid laugh"
+          },
+          {
+            "at_s": 11.91,
+            "kind": "detail",
+            "action": "A thumb answers. Match the motion to a shoulder dipping.",
+            "search": "hand answering smartphone"
+          },
+          {
+            "at_s": 17.25,
+            "kind": "story",
+            "action": "Stack two listening faces. Leave phone screens unreadable.",
+            "search": "young adult smiling on phone"
+          },
+          {
+            "at_s": 24.55,
+            "kind": "dance",
+            "action": "Make the shoulder dip grow into an Amapiano heel roll.",
+            "search": "amapiano shoulder foot dance"
+          },
+          {
+            "at_s": 31.09,
+            "kind": "dance",
+            "action": "The other room answers with the same footwork in a fresh angle.",
+            "search": "amapiano solo dance full body"
+          },
+          {
+            "at_s": 39.59,
+            "kind": "dance",
+            "action": "Stack both dancers on the last two responses. The heel lands like the phone vibration.",
+            "search": "synchronized dance heel tap"
+          }
+        ]
+      },
+      "quality_checks": [
+        "Keep the call in separate rooms until the in-person meeting.",
+        "Verify both sets of footwork and remove any visible personal phone details."
+      ]
+    },
+    {
+      "id": "mtr064",
+      "title": "Tell Me It's Nothing",
+      "artist": "Manon Reef",
+      "style": "vocal",
+      "genre": "Vocal House",
+      "bpm": 125,
+      "key": "D",
+      "duration_s": 262.55,
+      "source_sha256": "f08eb87b671865a432bc2d18083d2aeff46fc281430e19aec944b60c1fd33dd1",
+      "song_file": "mirage/songs/mtr064.json",
+      "song_blob_sha": "aee134cfeb9e6c0dfbf9500f6bdc74b6be6034c8",
+      "beat_offset_estimate_s": 0.415,
+      "concept": "A passing smile gives a woman two versions of a night out. Reflections turn each ordinary gesture into a question.",
+      "emotional_arc": [
+        "Curiosity",
+        "Suspicion",
+        "Self-doubt",
+        "An unanswered question"
+      ],
+      "visual_direction": "Use a mirrored lift, a crowded room and a quiet pavement. Glass divides faces in violet and silver. Save a neutral, unobstructed portrait for the vulnerable section.",
+      "dance": "Stage a mirrored house routine. The second performer trails the first by a count. Close the gap for a few bars, then let the reflection move out of time again.",
+      "thumbnail": "A face and its reflection looking in different directions across a narrow mirror seam.",
+      "full": {
+        "aspect": "16:9",
+        "start_s": 0,
+        "end_s": 262.55,
+        "scenes": [
+          {
+            "at_s": 0,
+            "kind": "dance",
+            "action": "A dancer glides past a vertical mirror seam and reappears on the opposite side.",
+            "search": "house dancer mirror studio"
+          },
+          {
+            "at_s": 14.74,
+            "kind": "story",
+            "action": "A single direct look into camera gives way to a room full of passing silhouettes.",
+            "search": "woman neon party candid glance"
+          },
+          {
+            "at_s": 26.8,
+            "kind": "detail",
+            "action": "A phone turns face down. Show the small movement once from the table and once in glass.",
+            "search": "phone face down on table"
+          },
+          {
+            "at_s": 34.68,
+            "kind": "story",
+            "action": "One partner speaks across a noisy room. Stay with the listening expression.",
+            "search": "woman listening crowded party"
+          },
+          {
+            "at_s": 54.24,
+            "kind": "place",
+            "action": "Step into a mirrored lift. Let the quieter beat stretch the pause between glances.",
+            "search": "woman elevator reflection at night"
+          },
+          {
+            "at_s": 68.56,
+            "kind": "dance",
+            "action": "A mirrored side glide begins. On the heavier pulse at 69.53, one dancer slips a count behind.",
+            "search": "house dance side glide two dancers"
+          },
+          {
+            "at_s": 83.88,
+            "kind": "dance",
+            "action": "Cross the performers near the mirror seam. Briefly show the same step in unison.",
+            "search": "street dance mirrored choreography"
+          },
+          {
+            "at_s": 101.98,
+            "kind": "dance",
+            "action": "Trade a close shoulder isolation for a wide heel-toe pattern. Keep the movement continuous.",
+            "search": "house dance freestyle footwork"
+          },
+          {
+            "at_s": 116.32,
+            "kind": "story",
+            "action": "A laugh on the edge of frame catches her eye. Cut to a watch at 131.66.",
+            "search": "night party friends laughing close up"
+          },
+          {
+            "at_s": 139.42,
+            "kind": "story",
+            "action": "The lead leaves the crowd. Hold her reflection in a dark window as the bass thins.",
+            "search": "woman city window reflection night"
+          },
+          {
+            "at_s": 160.68,
+            "kind": "dance",
+            "action": "Repeat the crossing sequence with the other performer leading. Break eye contact on the turn.",
+            "search": "duo urban dance crossing steps"
+          },
+          {
+            "at_s": 193.34,
+            "kind": "story",
+            "action": "Drop the reflective surfaces. Use a level, quiet portrait on the pavement.",
+            "search": "woman pensive street portrait night"
+          },
+          {
+            "at_s": 211.62,
+            "kind": "dance",
+            "action": "Let the two dancers sync for one phrase, then send one beyond the edge of the mirror.",
+            "search": "two house dancers in sync"
+          },
+          {
+            "at_s": 241.3,
+            "kind": "story",
+            "action": "Return to the table. She lifts her gaze from the phone to the person opposite.",
+            "search": "woman looking up restaurant night"
+          },
+          {
+            "at_s": 257.14,
+            "kind": "place",
+            "action": "Finish on a dark window that holds both reflections without settling the question.",
+            "search": "city night dark glass reflection"
+          }
+        ]
+      },
+      "short": {
+        "aspect": "9:16",
+        "start_s": 61.3,
+        "end_s": 99.1,
+        "duration_s": 37.8,
+        "concept": "Begin inside a reflection. Let the audience see a brief mistake in two otherwise matching dances.",
+        "scenes": [
+          {
+            "at_s": 0,
+            "kind": "story",
+            "action": "Fill the frame with two halves of the same face divided by glass.",
+            "search": "woman reflection mirror close up"
+          },
+          {
+            "at_s": 4.12,
+            "kind": "detail",
+            "action": "A phone goes dark. The black screen becomes the next mirror.",
+            "search": "phone screen dark reflection"
+          },
+          {
+            "at_s": 7.26,
+            "kind": "dance",
+            "action": "A dancer slides into the reflection and the answering movement arrives late.",
+            "search": "house dance mirror gliding"
+          },
+          {
+            "at_s": 14.9,
+            "kind": "story",
+            "action": "An eyeline match catches the other person looking away.",
+            "search": "night club looking away"
+          },
+          {
+            "at_s": 22.58,
+            "kind": "dance",
+            "action": "Turn through the vertical seam, briefly landing both figures in sync.",
+            "search": "two dancers synchronized steps"
+          },
+          {
+            "at_s": 30.42,
+            "kind": "dance",
+            "action": "One crosses behind the other, leaving one face alone.",
+            "search": "urban dance partner cross"
+          },
+          {
+            "at_s": 36.1,
+            "kind": "story",
+            "action": "Hold on her gaze as the mirror seam reappears.",
+            "search": "neon face glass reflection"
+          }
+        ]
+      },
+      "quality_checks": [
+        "Preserve ambiguity. An ambiguous smile is the only clue.",
+        "Check that reflection edits preserve screen direction and imply no third person."
+      ]
+    },
+    {
+      "id": "mtr059",
+      "title": "Say Goodnight Slower",
+      "artist": "Ana Lumen",
+      "style": "futurebass",
+      "genre": "Future Bass",
+      "bpm": 148,
+      "key": "F",
+      "duration_s": 223.75,
+      "source_sha256": "5d6b398f6128e0b8e5a4c90036b9ff8a566ed20f0adce65e6d04a579ad157944",
+      "song_file": "mirage/songs/mtr059.json",
+      "song_blob_sha": "687e7514640fb325a12dfdbc8c14b9f93c61ba3d",
+      "beat_offset_estimate_s": 0.159,
+      "concept": "A first date keeps finding reasons to last another minute. A set of keys traces the same little circle every time the pair nearly leaves.",
+      "emotional_arc": [
+        "Nerves",
+        "Playful delay",
+        "Open affection",
+        "Anticipation"
+      ],
+      "visual_direction": "Give the doorstep a blue street and peach porch light. Use a moving camera there. Make the dinner memory amber, intimate and steady.",
+      "dance": "Use a relaxed half-time sway against the 148 BPM track. A step away becomes an underarm turn back to the doorstep. On the final return both initiate the move.",
+      "thumbnail": "Two smiling profiles in the doorway and a raised hand holding keys in the foreground.",
+      "full": {
+        "aspect": "16:9",
+        "start_s": 0,
+        "end_s": 223.75,
+        "scenes": [
+          {
+            "at_s": 0,
+            "kind": "detail",
+            "action": "Keys circle one finger, then disappear into a coat pocket. The porch light flickers on.",
+            "search": "keys in hand front door night"
+          },
+          {
+            "at_s": 12.96,
+            "kind": "dance",
+            "action": "A tentative step off the porch comes straight back into a small turn.",
+            "search": "couple spinning street night"
+          },
+          {
+            "at_s": 26.06,
+            "kind": "story",
+            "action": "Establish the two people waiting at a front door long after arriving.",
+            "search": "couple at doorway evening date"
+          },
+          {
+            "at_s": 32.56,
+            "kind": "story",
+            "action": "A coat settles across shoulders. Catch the unguarded shared laugh at 39.08.",
+            "search": "couple jacket shoulders night laugh"
+          },
+          {
+            "at_s": 45.16,
+            "kind": "detail",
+            "action": "Return to the unused keys. At 52.24 the other person lowers a wrist instead of checking the time.",
+            "search": "keyring hand close up"
+          },
+          {
+            "at_s": 59.5,
+            "kind": "dance",
+            "action": "An attempted goodbye turns into a slow underarm turn, framed wide against the blue street.",
+            "search": "couple dancing twirl street lamps"
+          },
+          {
+            "at_s": 79.8,
+            "kind": "dance",
+            "action": "Circle the pair during the instrumental answer. Let the coat sweep across the lens.",
+            "search": "couple slow dance night city"
+          },
+          {
+            "at_s": 94,
+            "kind": "story",
+            "action": "The coat wipe reveals dinner earlier that evening. Laugh at the table as the last plates leave at 107.16.",
+            "search": "young couple restaurant date laughing"
+          },
+          {
+            "at_s": 113.26,
+            "kind": "detail",
+            "action": "Fingers adjust a radio dial. Match the circular motion to the keyring.",
+            "search": "car radio dial hand closeup"
+          },
+          {
+            "at_s": 127.6,
+            "kind": "dance",
+            "action": "Repeat the departure step farther from the front door. Use the widest street view so far.",
+            "search": "happy couple dancing empty street"
+          },
+          {
+            "at_s": 153.34,
+            "kind": "story",
+            "action": "A quiet exchange of looks interrupts the movement. Hold through the sparse musical break.",
+            "search": "couple tender close up porch light"
+          },
+          {
+            "at_s": 166.5,
+            "kind": "dance",
+            "action": "The return of the bass launches a quicker shared turn. By 176.04 settle back into a close half-time sway.",
+            "search": "couple swing turn night outdoors"
+          },
+          {
+            "at_s": 203.4,
+            "kind": "story",
+            "action": "One person finally takes a step away, turns around and smiles.",
+            "search": "couple waving goodbye night"
+          },
+          {
+            "at_s": 214.71,
+            "kind": "detail",
+            "action": "A hand reaches the lock at last. The porch light holds for the musical tail.",
+            "search": "hand key door lock at night"
+          }
+        ]
+      },
+      "short": {
+        "aspect": "9:16",
+        "start_s": 44.8,
+        "end_s": 83.72,
+        "duration_s": 38.92,
+        "concept": "Use keys as a visual countdown, then make the delay pay off in a single spinning take.",
+        "scenes": [
+          {
+            "at_s": 0,
+            "kind": "detail",
+            "action": "Start on keys poised at a lock.",
+            "search": "key lock close up night"
+          },
+          {
+            "at_s": 3.4,
+            "kind": "story",
+            "action": "A sideways look stops the hand.",
+            "search": "couple laughing night closeup"
+          },
+          {
+            "at_s": 7.44,
+            "kind": "detail",
+            "action": "Hide a watch under a sleeve.",
+            "search": "wristwatch sleeve hands closeup"
+          },
+          {
+            "at_s": 10.86,
+            "kind": "story",
+            "action": "Step apart into opposite corners of the vertical frame.",
+            "search": "couple hand in hand sidewalk"
+          },
+          {
+            "at_s": 14.7,
+            "kind": "dance",
+            "action": "The joined hands lift. A long unbroken twirl brings the pair together.",
+            "search": "couple full length twirl street"
+          },
+          {
+            "at_s": 27.68,
+            "kind": "dance",
+            "action": "Track a half-time sway, then one more turn back to the door.",
+            "search": "couple dance porch light"
+          },
+          {
+            "at_s": 36.6,
+            "kind": "detail",
+            "action": "A coat crosses the lens and reveals the same keys in a new take.",
+            "search": "key ring jacket pocket"
+          }
+        ]
+      },
+      "quality_checks": [
+        "A first date reads as playful hesitation. Both partners choose the return.",
+        "Check arm clearance through the turn and preserve the half-time feel in both cuts."
+      ]
+    },
+    {
+      "id": "mtr065",
+      "title": "Before We Say Too Much",
+      "artist": "Jesse Vanilla",
+      "style": "deep",
+      "genre": "Deep House",
+      "bpm": 119,
+      "key": "Am",
+      "duration_s": 224.11,
+      "source_sha256": "2dfadf85786042075eb0bed2317d00bcf0f6ca3db3281d4bff12922299d9f8a3",
+      "song_file": "mirage/songs/mtr065.json",
+      "song_blob_sha": "0232fc8ec3e1bc1b8f27b2a841effa94ed661ac5",
+      "beat_offset_estimate_s": 0.22,
+      "concept": "A doorway becomes a line neither partner wants to cross. Every exchange of weight in a contemporary duet replays their argument.",
+      "emotional_arc": [
+        "Irritation",
+        "Escalation",
+        "Restraint",
+        "An apology",
+        "Reconnection"
+      ],
+      "visual_direction": "Build the frame around straight architectural lines. Start with a rigid kitchen wide, narrow to a corridor, then move into a warm, open studio as the couple reconnects.",
+      "dance": "Two dancers retreat and advance without contact. One stops the cycle by offering an open hand. Finish with a slow shared counterbalance followed by an easy walk.",
+      "thumbnail": "Two people on opposite sides of a lit doorway, with their hands almost meeting.",
+      "full": {
+        "aspect": "16:9",
+        "start_s": 0,
+        "end_s": 224.11,
+        "scenes": [
+          {
+            "at_s": 0,
+            "kind": "dance",
+            "action": "Two dancers move away from the same line on the floor. Hold both in a symmetrical frame.",
+            "search": "contemporary duet separation dance studio"
+          },
+          {
+            "at_s": 11.44,
+            "kind": "place",
+            "action": "Match the line to the frame of a domestic doorway. Let the kitchen appear beyond.",
+            "search": "apartment doorway kitchen evening"
+          },
+          {
+            "at_s": 16.2,
+            "kind": "detail",
+            "action": "Keys strike the counter. At 20.14 show a meal sitting untouched.",
+            "search": "keys tossed kitchen counter"
+          },
+          {
+            "at_s": 24.02,
+            "kind": "story",
+            "action": "Use a small nod and tightened jaw. Keep both faces visible without implying sung dialogue.",
+            "search": "couple tense silence kitchen"
+          },
+          {
+            "at_s": 32.24,
+            "kind": "dance",
+            "action": "A dancer starts an abrupt movement and checks it at the shoulder.",
+            "search": "contemporary dance sharp shoulder isolation"
+          },
+          {
+            "at_s": 40.02,
+            "kind": "story",
+            "action": "One person pauses at the doorway and waits for an answer.",
+            "search": "person waiting in doorway apartment"
+          },
+          {
+            "at_s": 46.34,
+            "kind": "dance",
+            "action": "Alternate two steps forward with two back. At 54.38 leave hands a breath apart.",
+            "search": "contemporary dance duet reaching hands"
+          },
+          {
+            "at_s": 70.64,
+            "kind": "dance",
+            "action": "Show the entire pair moving across the width of the studio. Their spacing stays constant.",
+            "search": "two modern dancers wide choreography"
+          },
+          {
+            "at_s": 95.64,
+            "kind": "story",
+            "action": "Return to the hallway. Show a hurt reaction, then widen to both people talking past each other at 106.6.",
+            "search": "couple argument hallway reaction"
+          },
+          {
+            "at_s": 118.66,
+            "kind": "story",
+            "action": "The doorway appears from the opposite side. Keep it open.",
+            "search": "interior door frame two people"
+          },
+          {
+            "at_s": 125,
+            "kind": "dance",
+            "action": "Reverse the lead and repeat the retreat sequence. At 141.12 one person refuses the next step back.",
+            "search": "contemporary duet mirroring dancers"
+          },
+          {
+            "at_s": 159.22,
+            "kind": "story",
+            "action": "Hold a single face through the apology. Cut to a dish being set down gently at 166.32.",
+            "search": "quiet couple reconciliation kitchen"
+          },
+          {
+            "at_s": 173.4,
+            "kind": "dance",
+            "action": "Leave space for an offered hand and a considered response in the softer passage.",
+            "search": "dance partners hands meeting"
+          },
+          {
+            "at_s": 190.81,
+            "kind": "dance",
+            "action": "Match the returning bass with a slow supported counterbalance and a shared walk.",
+            "search": "contemporary partner dance counterbalance"
+          },
+          {
+            "at_s": 210.28,
+            "kind": "story",
+            "action": "Return to the original wide. Both cross the threshold in the same direction.",
+            "search": "couple walking through doorway home"
+          },
+          {
+            "at_s": 217.12,
+            "kind": "detail",
+            "action": "Rest on keys lying still beside two hands.",
+            "search": "hands kitchen counter closeup"
+          }
+        ]
+      },
+      "short": {
+        "aspect": "9:16",
+        "start_s": 156.5,
+        "end_s": 204.9,
+        "duration_s": 48.4,
+        "concept": "Begin with the decision to stop the argument. A hand that nearly pulls away becomes the pivot of a duet.",
+        "scenes": [
+          {
+            "at_s": 0,
+            "kind": "dance",
+            "action": "A dancer interrupts a sharp turn and lets the hand fall.",
+            "search": "dancer arm suspension contemporary"
+          },
+          {
+            "at_s": 2.72,
+            "kind": "story",
+            "action": "An apologetic look across the corridor. Let the other person decide whether to respond.",
+            "search": "couple quiet reconciliation close up"
+          },
+          {
+            "at_s": 9.82,
+            "kind": "detail",
+            "action": "A dish is placed softly on the worktop.",
+            "search": "plate on kitchen counter hands"
+          },
+          {
+            "at_s": 16.9,
+            "kind": "dance",
+            "action": "Frame two palms approaching across the vertical centre line.",
+            "search": "contemporary duet reaching hands"
+          },
+          {
+            "at_s": 24.94,
+            "kind": "dance",
+            "action": "Follow the first shared weight shift in a full-height portrait take.",
+            "search": "partner dance weight shift"
+          },
+          {
+            "at_s": 34.31,
+            "kind": "dance",
+            "action": "Use the beat return for a shared counterbalance and turn.",
+            "search": "couple modern dance duet full length"
+          },
+          {
+            "at_s": 41.12,
+            "kind": "story",
+            "action": "They take one step together across the threshold.",
+            "search": "couple doorway holding hands"
+          }
+        ]
+      },
+      "quality_checks": [
+        "The doorway stays passable and contact is mutual.",
+        "Show the change from opposing movement to shared weight. Preserve hands and faces in the vertical cut."
+      ]
+    },
+    {
+      "id": "mtr062",
+      "title": "Keep Your Side Warm",
+      "artist": "DJ Simone Clove",
+      "style": "tech",
+      "genre": "Tech House",
+      "bpm": 126,
+      "key": "Dm",
+      "duration_s": 217.03,
+      "source_sha256": "f9ae155d571225142ac09a3905c193a521dd85a0f463a07bb865566e585040e4",
+      "song_file": "mirage/songs/mtr062.json",
+      "song_blob_sha": "cc731eddd7d0d2e18af1f7894f8558c76a4ff2ef",
+      "beat_offset_estimate_s": 0.169,
+      "concept": "A late shift and a quiet home run on the same rhythm. Two different routines become one kitchen dance at the end of the night.",
+      "emotional_arc": [
+        "Patient routine",
+        "Longing",
+        "Reassurance",
+        "Homecoming"
+      ],
+      "visual_direction": "Alternate blue industrial light with a honey-coloured home. Match the movement of a passing street light to the hallway lamp. Let dawn soften both colours.",
+      "dance": "Make a work boot and slipper answer each other in tight cuts. Build a small heel-toe shuffle from ordinary tasks, then let both performers trade the lead at home.",
+      "thumbnail": "Work boots beside slippers in the light spilling from a half-open door.",
+      "full": {
+        "aspect": "16:9",
+        "start_s": 0,
+        "end_s": 217.03,
+        "scenes": [
+          {
+            "at_s": 0,
+            "kind": "place",
+            "action": "Pass dark shopfronts and one glowing upstairs window. A hallway lamp turns on.",
+            "search": "urban apartment window night street"
+          },
+          {
+            "at_s": 13.74,
+            "kind": "dance",
+            "action": "Cut between a boot tapping and a slipper answering. Reveal the home dancer at the stronger pulse around 15.41.",
+            "search": "house shuffle dancer kitchen footwork"
+          },
+          {
+            "at_s": 30.38,
+            "kind": "detail",
+            "action": "Follow boots by the entrance, a covered plate at 33.76 and the warm corridor lamp.",
+            "search": "boots front door dinner plate hallway lamp"
+          },
+          {
+            "at_s": 38.04,
+            "kind": "story",
+            "action": "A phone glows. The home partner settles in to wait.",
+            "search": "woman sofa phone evening home"
+          },
+          {
+            "at_s": 45.18,
+            "kind": "place",
+            "action": "Empty streets and an illuminated bus stop hold during the lighter passage.",
+            "search": "empty bus stop city night"
+          },
+          {
+            "at_s": 53.78,
+            "kind": "dance",
+            "action": "A kitchen shuffle alternates with work shoes moving through an empty corridor. Match heels across locations.",
+            "search": "shuffle dance home kitchen full body"
+          },
+          {
+            "at_s": 72.56,
+            "kind": "dance",
+            "action": "Expand from the hands to a whole-body side step. A pan across a dark wall introduces a memory.",
+            "search": "house dance kitchen freestyle"
+          },
+          {
+            "at_s": 91.34,
+            "kind": "story",
+            "action": "A warm memory of someone dozing while holding a hand. At 102.78 return to the cold road.",
+            "search": "couple sleeping holding hands couch"
+          },
+          {
+            "at_s": 106.38,
+            "kind": "place",
+            "action": "Look through a bus window at streaks of passing light.",
+            "search": "night bus window reflections"
+          },
+          {
+            "at_s": 114.7,
+            "kind": "dance",
+            "action": "Footfalls from the commute and a turn in the kitchen form a new answering phrase.",
+            "search": "dancing kitchen steps night"
+          },
+          {
+            "at_s": 137.54,
+            "kind": "story",
+            "action": "A calm face by the lamp and the saved plate give the promise a physical form.",
+            "search": "woman waiting window night warm light"
+          },
+          {
+            "at_s": 152.09,
+            "kind": "dance",
+            "action": "The home dancer doubles the heel pattern. Crosscut the approaching worker’s stride.",
+            "search": "shuffle heel toe dance indoors"
+          },
+          {
+            "at_s": 168.08,
+            "kind": "story",
+            "action": "As the heavy rhythm recedes, the door opens. A bag slides off a shoulder and both take a breath.",
+            "search": "couple greeting at door apartment"
+          },
+          {
+            "at_s": 186.39,
+            "kind": "dance",
+            "action": "Resolve the two foot patterns into a kitchen duet. Finish with a playful switch of leaders.",
+            "search": "couple dancing kitchen smiling"
+          },
+          {
+            "at_s": 202.08,
+            "kind": "story",
+            "action": "The pair settles beside the saved meal. Bring the warm window back at 209.32.",
+            "search": "couple sitting kitchen table late night"
+          },
+          {
+            "at_s": 212.5,
+            "kind": "detail",
+            "action": "Two pairs of shoes rest by the door as the lamp goes out.",
+            "search": "shoes by doorway evening"
+          }
+        ]
+      },
+      "short": {
+        "aspect": "9:16",
+        "start_s": 167.8,
+        "end_s": 210.0,
+        "duration_s": 42.2,
+        "concept": "A portrait homecoming told from floor level. Climb from two pairs of shoes to the first shared smile.",
+        "scenes": [
+          {
+            "at_s": 0,
+            "kind": "detail",
+            "action": "A line of light appears beneath the door.",
+            "search": "light under door opening"
+          },
+          {
+            "at_s": 3.4,
+            "kind": "story",
+            "action": "Boots cross the threshold. A bag comes off one shoulder.",
+            "search": "coming home work boots"
+          },
+          {
+            "at_s": 10.26,
+            "kind": "detail",
+            "action": "One person takes the bag. A hand reaches back.",
+            "search": "couple doorway holding hands"
+          },
+          {
+            "at_s": 13.04,
+            "kind": "dance",
+            "action": "A slipper taps twice and the other foot answers.",
+            "search": "couple feet dancing kitchen"
+          },
+          {
+            "at_s": 18.59,
+            "kind": "dance",
+            "action": "The first heavy pulse opens onto the whole duet in a vertical wide.",
+            "search": "couple shuffle dance full length at home"
+          },
+          {
+            "at_s": 25.42,
+            "kind": "dance",
+            "action": "The partners switch lead on a small turn. Tilt up into their smiles.",
+            "search": "couple dance kitchen laughing"
+          },
+          {
+            "at_s": 34.28,
+            "kind": "story",
+            "action": "Stay on a brief embrace and the two pairs of shoes left beside the door.",
+            "search": "couple embrace kitchen warm night"
+          }
+        ]
+      },
+      "quality_checks": [
+        "Use the plate and lamp to communicate devotion. The delay is a work shift.",
+        "Keep footwear and travel direction consistent in the parallel edits."
+      ]
+    }
+  ]
+}
