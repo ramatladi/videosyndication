@@ -1,4 +1,4 @@
-name: Everything You Want music channel
+name: Everything You Want Instagram delivery
 on:
   push:
     branches: [main]
@@ -9,43 +9,48 @@ concurrency:
   group: everything-music
   cancel-in-progress: false
 jobs:
-  channel:
+  transfer:
     if: github.ref == 'refs/heads/main' && github.repository == 'ramatladi/videosyndication'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      TAG: everything-mtr071-59475dae31597687
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          sparse-checkout: |
-            skincare-daily
-            standard_guard.py
-            mirage/films
-            mirage/ledger.json
-          sparse-checkout-cone-mode: false
-      - name: Check the exact Everything You Want channel
-        id: identity
-        env:
-          YT_SK_CLIENT_ID: ${{ secrets.YT_SK_CLIENT_ID }}
-          YT_SK_CLIENT_SECRET: ${{ secrets.YT_SK_CLIENT_SECRET }}
-          YT_SK_REFRESH_EVERYTHING: ${{ secrets.YT_SK_REFRESH_EVERYTHING }}
-          YT_SK_CHANNEL_EVERYTHING: ${{ secrets.YT_SK_CHANNEL_EVERYTHING }}
+          sparse-checkout: mirage/films
+      - name: Check the requested delivery
+        id: plan
         run: |
-          python3 - <<'PY'
-          import os, sys
-          sys.path.insert(0, 'skincare-daily')
-          from yt_publish import Channel
-          channel = Channel('@EverythingYouWantGlobal', 'EVERYTHING')
-          result = 'unavailable'
-          if channel.ready() and channel.channel_id == 'UCbAutdaZ5GSTxrA8i8-ayTA':
-              try:
-                  item, = channel.get('/youtube/v3/channels', {'mine': 'true', 'part': 'id,snippet'})['items']
-                  if (item['id'] == channel.channel_id and
-                      item['snippet']['customUrl'].lower() == '@everythingyouwantglobal'):
-                      result = 'verified'
-              except Exception:
-                  result = 'unverified'
-          print('YouTube destination status', result)
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-              print('channel=' + result, file=f)
-          PY
+          f=mirage/films/everything-request.json
+          jq -e --arg tag "$TAG" '.tag==$tag and .brand=="7321327" and .release=="mtr071" and (.action=="stage-reel" or .action=="retire-reel")' "$f"
+          echo "action=$(jq -r .action "$f")" >> "$GITHUB_OUTPUT"
+      - name: Prepare full-length Instagram audio and check all frames
+        if: steps.plan.outputs.action == 'stage-reel'
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg >/dev/null
+          fi
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-filesize 120000000 --retry 3 -o input.mp4 'https://static.metricool.com/planner/202612/7593699-file-11033591881794842669.mp4'
+          echo 'a63cc622f16e9862d18ac06c54ecfea866105cd9aa7e81190567cdc8a4fdeb8a  input.mp4' | sha256sum -c -
+          python3 mirage/films/social_video.py input.mp4 climbing-with-you.mp4
+          sha256sum climbing-with-you.mp4
+      - name: Transfer only the approved Instagram cut
+        if: steps.plan.outputs.action == 'stage-reel'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" climbing-with-you.mp4 -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title "Everything You Want | Climbing With You" --notes "Temporary Metricool delivery for $TAG"
+          curl -fsSLI --proto '=https' --retry 4 --retry-all-errors -o /dev/null "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/climbing-with-you.mp4"
+      - name: Retire this verified transfer
+        if: steps.plan.outputs.action == 'retire-reel'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jq -e '.copied==true and (.post|tostring|test("^[0-9]+$"))' mirage/films/everything-request.json
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json body,isPrerelease,assets,author | jq -e --arg tag "$TAG" '.isPrerelease and (.author.login=="github-actions[bot]") and (.body|contains("Temporary Metricool delivery for "+$tag)) and ([.assets[].name]==["climbing-with-you.mp4"])'
+          gh release delete "$TAG" -R "$GITHUB_REPOSITORY" --cleanup-tag --yes
