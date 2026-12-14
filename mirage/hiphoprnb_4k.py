@@ -83,16 +83,21 @@ LYRIC_BAND = {'video': (0.70, 0.86), 'short': (0.62, 0.79)}
 
 
 def fitted(photo, size, kind, scale=1.08):
-    """The whole photo inside its band, over a soft, darkened blur of itself (never crops a person)."""
+    """The photo fills the whole frame (Sello, 15 Dec 2026: the landscape video showed a small photo in the middle
+    of the 4K frame). It is cropped toward the upper part of the picture, where faces sit, and the lower part is
+    gently darkened so the lyric line under it stays easy to read. Each photo still gets its slow pan."""
     w, h = (round(v * scale) for v in size)
-    back = ImageOps.fit(photo, (w // 8, h // 8), Image.LANCZOS).filter(ImageFilter.GaussianBlur(6)).resize((w, h))
-    back = Image.blend(back, Image.new('RGB', (w, h), INK), 0.55)
-    top, bottom = PHOTO_BAND[kind]
-    band_h = (bottom - top) * h
-    k = min(w / scale * 0.96 / photo.width, band_h / photo.height)
-    front = photo.resize((round(photo.width * k), round(photo.height * k)), Image.LANCZOS)
-    back.paste(front, ((w - front.width) // 2, round(top * h + (band_h - front.height) / 2)))
-    return back
+    portrait_in_wide = photo.width / photo.height < (w / h) * 0.8
+    frame = ImageOps.fit(photo, (w, h), Image.LANCZOS, centering=(0.5, 0.3 if portrait_in_wide else 0.45))
+    if frame.width / max(1, min(photo.width, photo.height * w / h)) > 1.6:
+        frame = frame.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
+    shade = Image.new('L', (1, h))
+    top = LYRIC_BAND[kind][0] - 0.12
+    for y in range(h):
+        t = max(0.0, (y / h - top) / (1 - top))
+        shade.putpixel((0, y), round(150 * min(1.0, t * 1.6)))
+    frame.paste(Image.new('RGB', (w, h), INK), (0, 0), shade.resize((w, h)))
+    return frame
 
 
 def wrap(draw, words, font, max_w):
@@ -169,7 +174,7 @@ def render(spec_path, base, kind, photos, out):
     if not lines:
         raise SystemExit('REFUSED: no timed lyrics; the music channel shows lyrics only')
 
-    # background: each photo whole over its blur, slow pan, cross-fades
+    # background: each photo full-frame, slow pan, cross-fades
     imgs = [Image.open(p).convert('RGB') for p in photos][:6]
     seg = total / len(imgs)
     parts = []
