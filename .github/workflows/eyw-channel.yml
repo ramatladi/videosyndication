@@ -1,0 +1,29 @@
+name: Everything You Want channel verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/eyw-channel.yml'
+      - 'everything/channel.py'
+      - 'everything/check.json'
+permissions:
+  contents: read
+jobs:
+  identity:
+    if: github.repository == 'ramatladi/videosyndication' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: everything
+      - name: Check exact Google channel and permissions without posting
+        run: python3 -I everything/channel.py
+        env:
+          YT_SK_CLIENT_ID: ${{ secrets.YT_SK_CLIENT_ID }}
+          YT_SK_CLIENT_SECRET: ${{ secrets.YT_SK_CLIENT_SECRET }}
+          YT_SK_REFRESH_EVERYTHING: ${{ secrets.YT_SK_REFRESH_EVERYTHING }}
+          YT_SK_CHANNEL_EVERYTHING: ${{ secrets.YT_SK_CHANNEL_EVERYTHING }}
+          EYW_YOUTUBE_OAUTH: ${{ secrets.EYW_YOUTUBE_OAUTH }}
