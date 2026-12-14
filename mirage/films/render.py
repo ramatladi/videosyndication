@@ -95,6 +95,18 @@ def type_art(key,plan,w,h):
     else:raise ValueError("Unknown type treatment")
     return art
 
+def headroom(track):
+    """Use the same gain on both edits to preserve the dynamics of the recording."""
+    r=sp.run(['ffmpeg','-nostdin','-nostats','-hide_banner','-xerror','-i',str(track),
+              '-vn','-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,check=True)
+    summary=r.stderr.split('Summary:')[-1]
+    loudness=float(re.search(r'I:\s*(-?[0-9.]+) LUFS',summary)[1])
+    peak=float(re.search(r'Peak:\s*(-?[0-9.]+) dBFS',summary)[1])
+    gain=min(0.,-14.0-loudness,-1.6-peak)
+    ensure(gain>-6.0,'Master needs a separate level review')
+    print(f'Measured original {loudness} LUFS and {peak} dBTP. Applying {gain:.1f} dB to both versions.')
+    return f'{gain:.1f}'
+
 def render(plan,out):
     cache=out.parent/'.rushes'
     tmp=out.parent/'.timeline'
@@ -103,6 +115,7 @@ def render(plan,out):
     ensure(re.fullmatch('mtr[0-9]{3,6}',meta['id']),"Missing track ID")
     track=cache/(meta['id']+'.mp3')
     retrieve(plan['track'],track,True)
+    gain=headroom(track)
     def get(k):
         ensure(re.fullmatch('[0-9]+',k),"Unknown asset id")
         f=cache/(k+'.mp4')
@@ -162,7 +175,7 @@ def render(plan,out):
         listing=tmp/(kind+'.txt')
         listing.write_text(''.join(data))
         n=cut['duration']
-        af=f'atrim=start={cut["start"]}:duration={n},asetpts=PTS-STARTPTS,aresample=48000'
+        af=f'atrim=start={cut["start"]}:duration={n},asetpts=PTS-STARTPTS,aresample=48000,volume={gain}dB'
         if kind=='short':af+=f',afade=t=in:st=0:d=0.034,afade=t=out:st={n-.19}:d=0.19'
         command(FF+['-f','concat','-safe','1','-i',listing,'-i',track,'-map','0:v:0','-map','1:a:0','-map_metadata','-1','-c:v','copy','-af',af,'-c:a','aac','-ac','2','-ar','48000','-b:a','256k','-movflags','+faststart',out/(kind+'.mp4')])
         print('Mastered',kind,flush=True)

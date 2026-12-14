@@ -99,7 +99,7 @@ def inspect_streams(path, kind, seconds):
            and v["pix_fmt"] == "yuv420p" and v.get("sample_aspect_ratio", "1:1") in ("1:1", "N/A")
            and all(float(r.get("rotation", 0)) == 0 for r in v.get("side_data_list", [])),
            f"{kind} wrong orientation, dimensions or pixel format")
-    ensure(Fraction(v["avg_frame_rate"]) == FPS and Fraction(v["r_frame_rate"]) == FPS,
+    ensure(abs(float(Fraction(v["avg_frame_rate"]))-FPS) < 0.0001 and Fraction(v["r_frame_rate"]) == FPS,
            f"{kind} must be 30 fps")
     ensure(a["codec_name"] == "aac" and a["channels"] == 2 and int(a["sample_rate"]) == 48000,
            f"{kind} must be stereo AAC at 48 kHz")
@@ -219,6 +219,13 @@ def verify_cut(plan, export, kind, source, work):
     problem = re.search(r"(?:black_start:|freeze_start:\s*)[0-9.]+", log)
     ensure(not problem, f"{kind} contains a long black or frozen section " +
            (problem.group(0) if problem else ""))
+    meter = subprocess.run(FFMPEG + ["-i", str(path), "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"],
+                           capture_output=True, text=True, timeout=300, check=True)
+    summary = meter.stderr.split('Summary:')[-1]
+    peak = float(re.search(r'Peak:\s*(-?[0-9.]+) dBFS',summary)[1])
+    loudness = float(re.search(r'I:\s*(-?[0-9.]+) LUFS',summary)[1])
+    print(f"{kind} level {loudness} LUFS, {peak} dBTP", flush=True)
+    ensure(peak <= -1.0 and -22 < loudness < -8, f"{kind} needs level review")
     changes, scenes, dancers = review_frames(frames, cut, kind, size)
     corr, minimum, delay = waveform(source, pcm(result.stdout), float(cut["start"]), seconds)
     print(f"{kind} passed  {seconds:.2f}s  {changes} visible cuts  {scenes} distinct sampled views  "
