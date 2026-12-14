@@ -113,3 +113,7 @@ out.length+' products'
   (36 expired slots), no missing renders, no rows awaiting a youtube_id. No files were left on the Mac. Same fix still needed:
   *.blob.core.windows.net (or dermalogica.co.za + cdn.shopify.com) allowed in the workspace network settings, or a
   built-in-browser download that saves without a dialog.
+- 15 Dec 2026 run (for 16 Dec): `skincare-inputs.yml` gained a `hand-over` job that pushes the bundle to the `skincare-inputs`
+  branch, so the workspace reads it with git (the artifact blob was refused 11-14 Dec, so 12-15 Dec were never produced).
+  16 Dec produced in full: 12 of 12 rendered and passed QA; 34 listing images with percentages, before/after, clinical,
+  "#1"/best-seller, expert-quote or founder content put in skip.json.

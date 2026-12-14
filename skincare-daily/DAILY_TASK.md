@@ -82,7 +82,11 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    It prepares tomorrow's public store listings and variant images using the same plan and product history.
    It has read-only repository access, no YouTube connection, and no separate schedule. Use the inputs
    from the matching successful manual run only. A pull-request test does not retain the files.
-   - Download its `skincare-inputs` artifact into a clean, run-specific directory. Confirm the date matches
+   - Since 15 Dec 2026 the run's `hand-over` job also puts the same bundle on the `skincare-inputs` branch (replaced each
+     run; `FOR_DATE` and `RUN_ID` say which). Read it with git, which works from the workspace where the artifact's blob
+     storage does not: `git -C /home/claude/videosyndication fetch --depth 1 origin +refs/heads/skincare-inputs:refs/remotes/origin/skincare-inputs`
+     then `git -C /home/claude/videosyndication archive origin/skincare-inputs | tar -x -C INPUT_DIRECTORY`.
+   - Otherwise download its `skincare-inputs` artifact into a clean, run-specific directory. Confirm the date matches
      DATE and that it contains `catalog.json`, `DATE/plan.json` and `images.json`. Keep these files local.
    - Use `python3 skincare-daily/import_inputs.py DATE INPUT_DIRECTORY /tmp/launch-media` to check the plan
      against the current ledger, verify the image bytes and build the local image index. Proceed to step 5.
