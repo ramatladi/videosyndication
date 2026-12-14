@@ -1,0 +1,87 @@
+{
+ "format": "short",
+ "audience": "primary",
+ "title": "An octopus has three hearts",
+ "seo_title": "Did you know an octopus has three hearts? Fun facts for kids",
+ "hook": "Did you know an octopus has three hearts? Not one, not two, but three!",
+ "summary": "Did you know an octopus has three hearts and blue blood? A quick fun fact for kids, then a one-question quiz.",
+ "keywords": [
+  "octopus three hearts",
+  "fun facts for kids",
+  "octopus blue blood",
+  "did you know facts",
+  "kids science quiz",
+  "animal facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-14/",
+ "scenes": [
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     1,
+     1,
+     2
+    ],
+    "labels": [
+     "gill heart",
+     "gill heart",
+     "main heart"
+    ],
+    "hide_values": true
+   },
+   "say": "An octopus really does have three hearts. Each one has its own special job to do."
+  },
+  {
+   "type": "network",
+   "params": {},
+   "say": "Two small hearts push blood through the gills. The gills are where the octopus takes oxygen out of the sea water."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "small hearts",
+    "right": "big heart",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 2
+   },
+   "say": "Then the bigger heart sends that blood all the way round the rest of its body."
+  },
+  {
+   "type": "molecule",
+   "params": {
+    "preset": "random"
+   },
+   "say": "And here is a surprise. Octopus blood is blue! It carries oxygen using copper, while our red blood uses iron."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "How many legs does a spider have?",
+    "options": [
+     "Six",
+     "Eight",
+     "Ten",
+     "Four"
+    ],
+    "answer": 1
+   },
+   "say": "Quick quiz! How many legs does a spider have? Is it six, eight, ten or four?"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "How many legs does a spider have?",
+    "options": [
+     "Six",
+     "Eight",
+     "Ten",
+     "Four"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is eight. Spiders have eight legs, but insects, like ants and bees, have six."
+  }
+ ]
+}
