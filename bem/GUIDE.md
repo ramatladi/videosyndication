@@ -54,5 +54,6 @@ Rotate least-used first (see bem/LOG.md). Credit in the description: Music: "<Ti
 a 50 s Short about 10 min. Quality gate: ffprobe, frames every 3 s, separate reviewer agent.
 Posting: Metricool brand 7610311 (labelled "Veritas Recruitment Agency"; its YouTube is UCdiAZOiYYPik4tSSHzpdUEw).
 Short 1 09:00, video 12:00, Short 2 19:00 America/New_York; YouTube only, public, madeForKids false, isAiGeneratedContent false.
-Host on the media branch (raw.githubusercontent.com URL), remove the file once Metricool has published it.
+Host on the media branch (raw.githubusercontent.com URL; push with git from a sparse, blob-less clone of `media`: the
+GitHub contents API is write-blocked), remove the file once Metricool has published it.
 Old-format items (bem001-bem004: 1080p, dialogue, captions) are withdrawn and must never be uploaded.
