@@ -105,3 +105,11 @@ out.length+' products'
   dermalogica.co.za and cdn.shopify.com still refused from the workspace. 14 Dec not produced; heal: 12 and 13 Dec never staged
   (24 expired slots). No files were left on the Mac. Still needs one of: *.blob.core.windows.net, or dermalogica.co.za +
   cdn.shopify.com, allowed in the workspace network settings, or a built-in-browser download that saves without a dialog.
+- 14 Dec 2026 run (for 15 Dec): dispatched `skincare-inputs.yml` (run 49351444986, success), but its artifact blob
+  (productionresultssa31.blob.core.windows.net) is refused by the workspace proxy, and fetching the signed URL from the Mac
+  shell was refused by the session's permission guard. Direct store fallback: the store opened in the built-in browser, but a
+  test download again raised a save dialog and nothing reached ~/Downloads; printing data through the browser tool only returns
+  it inline (no file), so it can't carry a catalog or images. 15 Dec not produced; heal: 12, 13 and 14 Dec never staged
+  (36 expired slots), no missing renders, no rows awaiting a youtube_id. No files were left on the Mac. Same fix still needed:
+  *.blob.core.windows.net (or dermalogica.co.za + cdn.shopify.com) allowed in the workspace network settings, or a
+  built-in-browser download that saves without a dialog.
