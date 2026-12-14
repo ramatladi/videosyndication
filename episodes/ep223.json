@@ -1,0 +1,739 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "id": 223,
+ "slug": "december-really-said",
+ "title": "December Really Said",
+ "trend": "Instagram Reels 'December really said…' (text 'December really said…' opens a chaotic busy-month montage; SocialPilot Instagram Reels trends Dec 14 2026, Peak, 1.8M Reels, US) told without the audio as a real-life family story — the packed December calendar week",
+ "scene": "kitchen_home",
+ "music": "adventure",
+ "target_seconds": 180,
+ "length_reason": "Quick montage format whose originals run well under a minute, so the shortest film length (3:00) keeps it tight and still fits Instagram's three-minute limit",
+ "intro_seconds": 3.2,
+ "intro": [
+  "december really said",
+  "five days, nine plans, one mom"
+ ],
+ "youtube_title": "My December calendar ran out of squares. Then my daughter wrote Mom Day in crayon 🗓️",
+ "description": "Office party, a winter show where Lily plays a tree with one line, a gift for Gary from accounting and a sister on the early train. Tanya has no idea what Saturday is. Lily does.\n\n#cartoon #animation #funny #family #christmas",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "family",
+  "mom",
+  "christmas",
+  "december",
+  "holiday",
+  "family cartoon"
+ ],
+ "tiktok_caption": "my december calendar ran out of squares. then my daughter wrote mom day in crayon #cartoon #animation #funny #family",
+ "cast": [
+  {
+   "id": "tanya",
+   "name": "Tanya",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#b9805a",
+   "eyes": "#4a2e1a",
+   "lashes": true,
+   "hair": {
+    "style": "wavy_long",
+    "color": "#2b1810"
+   },
+   "earrings": "#e8c547",
+   "lipstick": "#9e3b4a",
+   "outfit": {
+    "top": "#d9a441",
+    "top_style": "coat",
+    "bottom": "#2d3047",
+    "inner": "#f4efe6"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#f2c14e",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "ron",
+   "name": "Ron",
+   "kind": "person",
+   "age": "adult",
+   "build": "broad",
+   "skin": "#e0b08e",
+   "eyes": "#4f7cac",
+   "jaw": "square",
+   "hair": {
+    "style": "short",
+    "color": "#6b4a2b"
+   },
+   "facial_hair": "beard",
+   "facial_hair_color": "#6b4a2b",
+   "outfit": {
+    "top": "#3f7a52",
+    "top_style": "sweater",
+    "pattern": "zigzag",
+    "accent": "#c94c4c",
+    "bottom": "#4a4a52"
+   },
+   "shoes": "#2a2a2a",
+   "label_color": "#9fd8a3",
+   "voice": {
+    "id": "am_eric",
+    "pitch": -1,
+    "tempo": 0.98
+   }
+  },
+  {
+   "id": "lily",
+   "name": "Lily",
+   "kind": "person",
+   "age": "kid",
+   "skin": "#7a4a2e",
+   "eyes": "#3a2412",
+   "lashes": true,
+   "freckles": true,
+   "hair": {
+    "style": "braids",
+    "color": "#1e120c"
+   },
+   "hat": "beanie:#e05a8a",
+   "outfit": {
+    "top": "#e86f9a",
+    "top_style": "coat",
+    "bottom": "#3d5a80",
+    "accent": "#ffffff"
+   },
+   "shoes": "#c0392b",
+   "label_color": "#ff9ec4",
+   "voice": {
+    "id": "af_nova",
+    "pitch": 2,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "pancake",
+   "name": "Pancake",
+   "kind": "dog",
+   "fur": "#e2b97a",
+   "collar": "#3d5a80",
+   "eyes": "#2a1a10",
+   "label_color": "#f5c27a"
+  }
+ ],
+ "lines": [
+  {
+   "scene": "kitchen_home",
+   "spk": "tanya",
+   "text": "Okay. It's Monday, it's December, and the calendar on the fridge is out of squares.",
+   "shot": "EST",
+   "cast": [
+    "tanya",
+    "ron",
+    "lily",
+    "pancake"
+   ],
+   "emotion": "worried",
+   "gesture": "point",
+   "react": {
+    "ron": "surprised",
+    "lily": "worried"
+   },
+   "after": "record_scratch"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "ron",
+   "text": "Babe, it's a calendar. It's paper. It can't hurt you.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "tanya",
+   "text": "Tonight is my office party. I have to bring a dish that says fun, but professional.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "hold"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "ron",
+   "text": "What dish says that?",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "tanya",
+   "text": "Nobody knows, Ron. That's why it's scary.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "facepalm",
+   "react": {
+    "lily": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "lily",
+   "text": "Tomorrow is my winter show. I'm a tree. I have one line.",
+   "shot": "lily",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "tanya",
+   "text": "What's the line, baby?",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "talk"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "lily",
+   "text": "Rustle.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave",
+   "pre": 0.6,
+   "react": {
+    "ron": "laugh",
+    "tanya": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "ron",
+   "text": "Strong choice. Very leafy.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "clap"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "tanya",
+   "text": "Wednesday is the gift exchange. Twenty dollar limit. I got Gary from accounting.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "hold"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "ron",
+   "text": "What do we know about Gary?",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "tanya",
+   "text": "Every email he sends starts with per my last email.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "ron",
+   "text": "So we know Gary is tired.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "tanya": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "tanya",
+   "text": "Thursday my sister lands. Friday is ugly sweater day at school. Saturday, I can't even read Saturday.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "tanya",
+   "text": "December really said, you thought you had weekends?",
+   "shot": "W",
+   "emotion": "angry",
+   "gesture": "arms_up",
+   "react": {
+    "ron": "surprised",
+    "lily": "surprised"
+   },
+   "bark": "pancake",
+   "after": "sting"
+  },
+  {
+   "scene": "city_street",
+   "spk": "tanya",
+   "text": "Okay. Twelve minutes. A dish for the party and a gift for Gary.",
+   "shot": "EST",
+   "cast": [
+    "tanya",
+    "ron"
+   ],
+   "emotion": "worried",
+   "gesture": "point",
+   "after": "car_horn"
+  },
+  {
+   "scene": "city_street",
+   "spk": "ron",
+   "text": "I parked two blocks away.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "talk"
+  },
+  {
+   "scene": "city_street",
+   "spk": "tanya",
+   "text": "December said three blocks, Ron.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "hips"
+  },
+  {
+   "scene": "city_street",
+   "spk": "ron",
+   "text": "How about a coffee mug for Gary? It says, world's okayest coworker.",
+   "shot": "ron",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "city_street",
+   "spk": "tanya",
+   "text": "Gary will think it's a message.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "ron",
+   "text": "Gary thinks everything is a message. That's his whole thing.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "tanya": "laugh"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "tanya",
+   "text": "Fine. And for the party I'm buying cookies and putting them on my own plate.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "city_street",
+   "spk": "ron",
+   "text": "So you're baking.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "city_street",
+   "spk": "tanya",
+   "text": "I'm plating. In December, plating is baking.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point",
+   "after": "ding"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "lily",
+   "text": "Mom, I can't walk. The tree costume has no knees.",
+   "shot": "EST",
+   "cast": [
+    "tanya",
+    "ron",
+    "lily"
+   ],
+   "emotion": "worried",
+   "gesture": "arms_up",
+   "react": {
+    "tanya": "surprised"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "ron",
+   "text": "Just shuffle, sweetie. Trees shuffle.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "lily",
+   "text": "Trees don't shuffle, Dad. Trees stay.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "cross",
+   "react": {
+    "ron": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "tanya",
+   "text": "Remember your line. Big breath, loud and proud.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "lily",
+   "text": "Rustle!",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "jump": true,
+   "react": {
+    "tanya": "laugh",
+    "ron": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "tanya",
+   "text": "Perfect. Broadway is shaking.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "clap"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "lily",
+   "text": "Mom, are you coming Saturday? You said you'd come Saturday.",
+   "shot": "lily",
+   "emotion": "worried",
+   "gesture": "talk"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "tanya",
+   "text": "Saturday? What's Saturday? Saturday is a blur, baby.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think",
+   "react": {
+    "lily": "sad"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "ron",
+   "text": "Saturday's covered. Don't worry about Saturday.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "shrug",
+   "react": {
+    "tanya": "surprised"
+   },
+   "after": "whoosh"
+  },
+  {
+   "scene": "train_station",
+   "spk": "tanya",
+   "text": "My sister's train comes in at seven. It is six fifty eight. I am ready.",
+   "shot": "EST",
+   "cast": [
+    "tanya",
+    "ron"
+   ],
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "after": "train_horn"
+  },
+  {
+   "scene": "train_station",
+   "spk": "ron",
+   "text": "Babe, your phone. She texted.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "point"
+  },
+  {
+   "scene": "train_station",
+   "spk": "tanya",
+   "text": "She took the early train. She's at our house. Pancake let her in.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "facepalm",
+   "react": {
+    "ron": "laugh"
+   }
+  },
+  {
+   "scene": "train_station",
+   "spk": "ron",
+   "text": "Pancake can't open doors.",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "train_station",
+   "spk": "tanya",
+   "text": "Pancake learned. December really said, even the dog has a side job.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "hips",
+   "react": {
+    "ron": "laugh"
+   }
+  },
+  {
+   "scene": "train_station",
+   "spk": "tanya",
+   "text": "Oh no. Gary texted me. Per my last email, thank you for the mug.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "hold"
+  },
+  {
+   "scene": "train_station",
+   "spk": "ron",
+   "text": "Did Gary like it?",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "train_station",
+   "spk": "tanya",
+   "text": "He says it's on his desk and he feels seen.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "heart",
+   "react": {
+    "ron": "laugh"
+   },
+   "after": "ding"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tanya",
+   "text": "Okay. Friday night. I survived. Now tell me what Saturday is.",
+   "shot": "EST",
+   "cast": [
+    "tanya",
+    "ron",
+    "lily",
+    "pancake"
+   ],
+   "emotion": "worried",
+   "gesture": "talk",
+   "react": {
+    "lily": "happy",
+    "ron": "happy"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tanya",
+   "text": "Somebody wrote on the calendar in green crayon. It says Mom Day.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tanya",
+   "text": "What is Mom Day? Is it a school thing? Do I bring a dish?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "arms_up",
+   "react": {
+    "lily": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lily",
+   "text": "No dish. Mom Day is the day you do nothing.",
+   "shot": "lily",
+   "emotion": "happy",
+   "gesture": "reach"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tanya",
+   "text": "Nothing? I don't know how to do nothing. Is there a list?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "think",
+   "pre": 0.8,
+   "react": {
+    "ron": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "ron",
+   "text": "We cancelled everything on Saturday. Your sister is taking Lily skating. I'm cooking.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "talk",
+   "react": {
+    "tanya": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tanya",
+   "text": "You cook?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug",
+   "pre": 0.6
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "ron",
+   "text": "I watched how to make soup. Twice. I'm basically a chef.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "hips",
+   "react": {
+    "tanya": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lily",
+   "text": "I made it because you said yes to everybody. You never said yes to you.",
+   "shot": "lily",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "tanya": "cry"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tanya",
+   "text": "Baby, you're going to make me cry on a Friday. I don't have time for that.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "ron",
+   "text": "You have time. Saturday's empty. You can cry all day if you want.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "reach",
+   "react": {
+    "tanya": "cry"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tanya",
+   "text": "Come here, both of you. And Pancake, my sister's assistant.",
+   "shot": "W",
+   "emotion": "cry",
+   "gesture": "hug",
+   "react": {
+    "lily": "love",
+    "ron": "love"
+   },
+   "bark": "pancake",
+   "after": "chime"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lily",
+   "text": "Mom, do you want to hear my line again?",
+   "shot": "lily",
+   "emotion": "happy",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tanya",
+   "text": "More than anything.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lily",
+   "text": "Rustle.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "wave",
+   "react": {
+    "tanya": "laugh",
+    "ron": "laugh"
+   },
+   "after": "doorbell"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "ron",
+   "text": "That's the doorbell. It's Mrs. Patel from next door with a cookie swap sign up sheet.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "point",
+   "pre": 0.5,
+   "react": {
+    "tanya": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tanya",
+   "text": "Tell her I'm busy Saturday.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "cross"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "ron",
+   "text": "Busy doing what?",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tanya",
+   "text": "Nothing. December really said rest. And for once, I listened.",
+   "shot": "W",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "lily": "happy",
+    "ron": "laugh"
+   },
+   "bark": "pancake",
+   "after": "chime"
+  }
+ ]
+}
