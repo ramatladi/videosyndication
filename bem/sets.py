@@ -6,7 +6,8 @@ import cairo
 from cast import hexc, src, ellipse, fs, rrect, shade
 from scenes import vgrad, glow, floor_boards, window, plant, FLOOR_Y, X0, X1, Y0, Y1
 
-NEW = ['food_truck', 'laundromat', 'rooftop_night', 'gym', 'backyard', 'arcade']
+NEW = ['food_truck', 'laundromat', 'rooftop_night', 'gym', 'backyard', 'arcade',
+       'snow_driveways', 'diner', 'ice_night', 'dog_park']   # last four added 14 Dec 2026
 
 
 def _string_lights(ctx, t, y0=380, amp=40, cols=('#ff5252', '#ffd740', '#69f0ae', '#40c4ff')):
@@ -168,5 +169,104 @@ def draw(ctx, name, t):
         for i in range(60):
             gx = rng.uniform(X0, X1); gy = rng.uniform(FLOOR_Y + 20, Y1)
             ctx.arc(gx, gy, 8, 0, 6.3); src(ctx, rng.choice(['#ff4081', '#00e5ff', '#ffea00', '#7c4dff']), 0.35); ctx.fill()
+
+    elif name in ('snow_driveways', 'ice_night'):   # suburban street of houses and driveways: snowy morning / frozen night
+        night = name == 'ice_night'
+        vgrad(ctx, Y0, FLOOR_Y, '#0d1b3d' if night else '#9fd3f5', '#27406e' if night else '#e8f6ff')
+        if night:
+            ctx.arc(1300, 200, 90, 0, 6.3); src(ctx, '#fff8e1'); ctx.fill(); glow(ctx, 1300, 200, 320, (1, 1, 0.85), 0.2)
+            for i in range(70): ctx.arc(rng.uniform(X0, X1), rng.uniform(Y0, 600), rng.uniform(2, 5), 0, 6.3); src(ctx, '#ffffff', 0.6 + 0.3 * math.sin(t * 2 + i)); ctx.fill()
+        else:
+            ctx.arc(-200, 160, 100, 0, 6.3); src(ctx, '#fffde7'); ctx.fill(); glow(ctx, -200, 160, 360, (1, 1, 0.8), 0.25)
+        cols = ['#e57373', '#64b5f6', '#ffd54f', '#81c784', '#ba68c8', '#ff8a65']
+        for k, hx in enumerate(range(-480, 1580, 420)):
+            body = cols[k % len(cols)] if not night else shade(cols[k % len(cols)], 0.55)
+            rrect(ctx, hx, 620, 340, 560, 6); fs(ctx, body, lw=6)
+            ctx.move_to(hx - 30, 640); ctx.line_to(hx + 170, 430); ctx.line_to(hx + 370, 640); ctx.close_path(); fs(ctx, '#ffffff' if not night else '#cfd8dc', lw=6)
+            for wx in (hx + 40, hx + 220):
+                rrect(ctx, wx, 720, 80, 90, 6); fs(ctx, '#ffe082' if night else '#b3e5fc', lw=4)
+                if night: glow(ctx, wx + 40, 765, 120, (1, 0.85, 0.4), 0.25)
+            rrect(ctx, hx + 130, 950, 80, 230, 6); fs(ctx, shade(body, 0.6), lw=4)
+            for j in range(8):   # holiday bulbs on the roof edge
+                bx = hx + j * 45; by = 640 - 0.0 * j
+                ctx.arc(bx, by + 8, 9, 0, 6.3); src(ctx, cols[(j + k) % len(cols)]); ctx.fill()
+                if night: glow(ctx, bx, by + 8, 40, (1, 0.9, 0.5), 0.3 + 0.15 * math.sin(t * 4 + j))
+        vgrad(ctx, FLOOR_Y, Y1, '#3a4f73' if night else '#cfd8e3', '#1d2b45' if night else '#a9b8c9')
+        for k, hx in enumerate(range(-480, 1580, 420)):   # driveways: snow-covered by day, shiny ice at night
+            ctx.move_to(hx + 90, FLOOR_Y); ctx.line_to(hx + 250, FLOOR_Y); ctx.line_to(hx + 330, Y1); ctx.line_to(hx + 10, Y1); ctx.close_path()
+            if night:
+                src(ctx, '#90caf9', 0.85); ctx.fill_preserve(); src(ctx, '#e3f2fd'); ctx.set_line_width(4); ctx.stroke()
+                for g in range(3):
+                    gx = hx + 90 + g * 60 + 40 * math.sin(t * 1.5 + g + k)
+                    ctx.move_to(gx, FLOOR_Y + 200 + g * 220); ctx.line_to(gx + 60, FLOOR_Y + 160 + g * 220); src(ctx, '#ffffff', 0.7); ctx.set_line_width(8); ctx.stroke()
+            else:
+                src(ctx, '#ffffff'); ctx.fill_preserve(); src(ctx, '#b0c4de'); ctx.set_line_width(4); ctx.stroke()
+                for g in range(4): ellipse(ctx, hx + 120 + 30 * (g % 2), FLOOR_Y + 180 + g * 230, 45, 22); src(ctx, '#e3edf7'); ctx.fill()
+            for sx in (hx - 40, hx + 330):   # snow banks
+                ellipse(ctx, sx, FLOOR_Y + 40, 70, 40); src(ctx, '#f5f9ff' if not night else '#b0bec5'); ctx.fill()
+            if not night and k % 2 == 0:   # a snow shovel stuck in the bank
+                ctx.save(); ctx.translate(hx + 330, FLOOR_Y + 10); ctx.rotate(0.25)
+                ctx.rectangle(-7, -230, 14, 230); src(ctx, '#8d6e63'); ctx.fill()
+                rrect(ctx, -45, -10, 90, 70, 8); fs(ctx, '#e53935', lw=4); ctx.restore()
+        if night:   # little skaters gliding over the frozen driveways (far behind the cast)
+            for j in range(7):
+                ph = t * (0.35 + 0.05 * j) + j * 1.7
+                kx = -420 + ((j * 330 + 260 * math.sin(ph)) % 2000); ky = FLOOR_Y - 10 + (j % 3) * 18
+                c = cols[j % len(cols)]
+                ctx.save(); ctx.translate(kx, ky); ctx.rotate(0.25 * math.sin(ph * 2)); ctx.scale(0.55, 0.55)
+                rrect(ctx, -30, -150, 60, 90, 20); fs(ctx, c, lw=3)
+                ctx.arc(0, -180, 34, 0, 6.3); fs(ctx, '#f1c79b', lw=3)
+                ctx.arc(0, -196, 30, math.pi, 0); src(ctx, shade(c, 0.6)); ctx.fill()
+                for lx in (-16, 16): ctx.rectangle(lx - 7, -60, 14, 55); src(ctx, '#37474f'); ctx.fill()
+                ctx.rectangle(-36, -6, 72, 6); src(ctx, '#eceff1'); ctx.fill()
+                for ax in (-1, 1):
+                    ctx.move_to(ax * 28, -130); ctx.line_to(ax * (62 + 10 * math.sin(ph * 3)), -100 + 15 * math.sin(ph * 3 + ax)); src(ctx, c); ctx.set_line_width(12); ctx.stroke()
+                ctx.restore()
+        for i in range(90):   # falling snow
+            sx = rng.uniform(X0, X1) + 25 * math.sin(t + i); sy = (rng.uniform(Y0, FLOOR_Y) + t * 80 * rng.uniform(0.6, 1.2)) % (FLOOR_Y - Y0) + Y0
+            ctx.arc(sx, sy, rng.uniform(4, 9), 0, 6.3); src(ctx, '#ffffff', 0.85); ctx.fill()
+    elif name == 'diner':   # retro diner: red booths, a long counter with round stools, a pie case, checkered floor
+        vgrad(ctx, Y0, FLOOR_Y, '#fff3e0', '#ffe0b2')
+        ctx.rectangle(X0, 300, X1 - X0, 40); src(ctx, '#d32f2f'); ctx.fill()
+        for i in range(6):   # windows with a snowy view
+            wx = -460 + i * 360; rrect(ctx, wx, 380, 280, 300, 20); fs(ctx, '#b3e5fc', '#90a4ae', 8)
+            ellipse(ctx, wx + 140, 680, 140, 40); src(ctx, '#ffffff'); ctx.fill()
+        for i in range(8):   # pendant lamps
+            lx = -420 + i * 280; ctx.move_to(lx, Y0); ctx.line_to(lx, 200); src(ctx, '#424242'); ctx.set_line_width(4); ctx.stroke()
+            ctx.arc(lx, 230, 40, math.pi, 0); src(ctx, '#ff7043'); ctx.fill(); glow(ctx, lx, 250, 160, (1, 0.85, 0.5), 0.2 + 0.05 * math.sin(t * 2 + i))
+        rrect(ctx, -500, 820, 2080, 90, 10); fs(ctx, '#eceff1', '#90a4ae', 5)   # counter top
+        ctx.rectangle(X0, 910, X1 - X0, 340); src(ctx, '#c62828'); ctx.fill()
+        for x in range(-480, 1580, 90): ctx.rectangle(x, 910, 12, 340); src(ctx, '#ffffff', 0.5); ctx.fill()
+        rrect(ctx, 1000, 640, 300, 180, 14); fs(ctx, '#e0f7fa', '#90a4ae', 5)   # pie case
+        for j in range(3):
+            ctx.arc(1060 + j * 90, 770, 36, math.pi, 0); src(ctx, ['#ffb74d', '#e57373', '#fff176'][j]); ctx.fill()
+        for j in range(4):   # coffee mugs and a milkshake
+            mx = -300 + j * 250; rrect(ctx, mx, 760, 50, 60, 8); fs(ctx, '#ffffff', lw=4)
+        for j in range(14):   # the tallest pancake stack in the building
+            ellipse(ctx, 540 + 6 * math.sin(j * 1.3 + t * 0.8) * (j / 14), 805 - j * 26, 95, 20); fs(ctx, '#e0a040', '#8d5a1e', 3)
+        rrect(ctx, 510, 430, 60, 30, 6); src(ctx, '#fff59d'); ctx.fill()
+        ellipse(ctx, 540, 805, 130, 18); src(ctx, '#ffffff', 0.9); ctx.fill_preserve(); src(ctx, '#90a4ae'); ctx.set_line_width(3); ctx.stroke()
+        rrect(ctx, 700, 700, 50, 120, 10); fs(ctx, '#f8bbd0', lw=4); ctx.arc(725, 700, 30, math.pi, 0); src(ctx, '#ffffff'); ctx.fill()
+        ctx.arc(725, 662, 10, 0, 6.3); src(ctx, '#d50000'); ctx.fill()
+        vgrad(ctx, FLOOR_Y, Y1, '#fafafa', '#e0e0e0')
+        for r in range(12):   # checkered floor
+            for c in range(-6, 18):
+                if (r + c) % 2: continue
+                ctx.rectangle(c * 120, FLOOR_Y + r * 100, 120, 100); src(ctx, '#212121'); ctx.fill()
+    elif name == 'dog_park':   # fenced dog park in late autumn: agility ramp, tyres, a water bowl, fire hydrant, leaves
+        vgrad(ctx, Y0, FLOOR_Y, '#ffcc80', '#fff3e0')
+        for i in range(6):
+            tx = -420 + i * 380; ctx.rectangle(tx - 18, 560, 36, 520); src(ctx, '#6d4c41'); ctx.fill()
+            for dx, dy, r in ((0, 500, 140), (-90, 560, 100), (90, 560, 100)): ctx.arc(tx + dx, dy, r, 0, 6.3); src(ctx, ['#ef6c00', '#f9a825', '#d84315'][i % 3]); ctx.fill()
+        for x in range(-500, 1580, 60):   # chain-link style fence
+            ctx.move_to(x, 900); ctx.line_to(x, 1250); src(ctx, '#90a4ae'); ctx.set_line_width(5); ctx.stroke()
+        for y in (900, 1060): ctx.rectangle(X0, y, X1 - X0, 10); src(ctx, '#78909c'); ctx.fill()
+        vgrad(ctx, FLOOR_Y, Y1, '#9ccc65', '#558b2f')
+        ctx.move_to(-300, 1250); ctx.line_to(-100, 1080); ctx.line_to(100, 1080); ctx.line_to(300, 1250); ctx.close_path(); fs(ctx, '#29b6f6', '#01579b', 6)   # ramp
+        for k in range(3): ellipse(ctx, 1150 + k * 140, 1200, 60, 60); src(ctx, '#263238'); ctx.set_line_width(22); ctx.stroke()
+        rrect(ctx, 820, 1120, 70, 130, 18); fs(ctx, '#e53935', lw=5); ctx.arc(855, 1115, 38, math.pi, 0); src(ctx, '#e53935'); ctx.fill()   # hydrant
+        for i in range(60):   # leaves drifting
+            lx = rng.uniform(X0, X1) + 40 * math.sin(t * 0.8 + i); ly = (rng.uniform(Y0, Y1) + t * 50) % (Y1 - Y0) + Y0
+            ellipse(ctx, lx, ly, 14, 8); src(ctx, rng.choice(['#ef6c00', '#f9a825', '#d84315', '#8d6e63']), 0.85); ctx.fill()
     else:
         raise ValueError(f'unknown bem set {name}')

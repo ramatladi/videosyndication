@@ -1,0 +1,215 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9008,
+ "slug": "bem006_s",
+ "format": "short",
+ "title": "The Credit Taker",
+ "scene": "office",
+ "target_seconds": 58,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr023.master.wav",
+ "music_offset": 40,
+ "music_bpm": 120,
+ "dilemma": "self-promotion (claim credit for everything) vs humility (let the work speak)",
+ "youtube_title": "He claims credit for everything. Then the boss asked who broke the printer 🖨️ #shorts",
+ "description": "Brent takes credit for everything at the office. Ines just does the work. Then the boss asks who broke the printer.\nMoral: take credit for everything, and some of it follows you home.\nMusic: \"Static Lagoon\" by Neon Tamarind (Mirage Tropical Records)\n\n#memes #comedy #cartoon #office #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "office humor",
+  "coworkers",
+  "work life",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "brent",
+   "name": "Brent",
+   "kind": "human",
+   "color": "#f0c8a0",
+   "hair": {
+    "style": "short",
+    "color": "#c49a3a"
+   },
+   "top": {
+    "color": "#1e88e5",
+    "pattern": "suit"
+   },
+   "bottom": "#212121",
+   "accessories": [
+    "tie:#e53935"
+   ],
+   "brows": "raised",
+   "eye": "happy"
+  },
+  {
+   "id": "ines",
+   "name": "Ines",
+   "kind": "human",
+   "color": "#7b4a2a",
+   "hair": {
+    "style": "curly",
+    "color": "#2a1a12"
+   },
+   "top": {
+    "color": "#fbc02d",
+    "pattern": "stripes",
+    "pattern_color": "#5d4037"
+   },
+   "bottom": "#455a64",
+   "accessories": [
+    "glasses:#6a1b9a"
+   ],
+   "eye": "round"
+  },
+  {
+   "id": "printer",
+   "name": "The Printer",
+   "kind": "mascot",
+   "shape": "printer",
+   "color": "#b0bec5",
+   "accessories": [],
+   "eye": "big"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Brent once took credit for the sunrise. In a meeting.",
+   "scene": "office",
+   "cast": [
+    "brent",
+    "ines"
+   ],
+   "shot": "W",
+   "jump": [
+    "brent"
+   ],
+   "acts": {
+    "brent": "arms_up"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The report? Brent. The coffee? Brent. The weekend? Somehow, also Brent.",
+   "shot": "brent",
+   "acts": {
+    "brent": "point"
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Ines does the actual work. Quietly. She thinks good work speaks for itself.",
+   "shot": "ines",
+   "acts": {
+    "ines": "think"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Brent thinks good work needs a megaphone.",
+   "shot": "TWO",
+   "who": [
+    "brent",
+    "ines"
+   ],
+   "acts": {
+    "brent": "hips",
+    "ines": "facepalm"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then the boss walked in and asked, who broke the printer?",
+   "shot": "W",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "nar",
+   "text": "Brent's hand shot up before the boss finished the sentence.",
+   "shot": "brent",
+   "acts": {
+    "brent": "arms_up"
+   },
+   "jump": [
+    "brent"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "So the printer became Brent's responsibility. He gave it one proud slap.",
+   "cast": [
+    "brent",
+    "printer"
+   ],
+   "shot": "W",
+   "acts": {
+    "brent": "point",
+    "printer": "shrug"
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "And it started jamming. To a beat.",
+   "shot": "W",
+   "dance": 10,
+   "after": "whoosh"
+  },
+  {
+   "spk": "nar",
+   "text": "Now the printer follows Brent everywhere. Even home.",
+   "scene": "street_night",
+   "cast": [
+    "brent",
+    "printer"
+   ],
+   "shot": "W",
+   "acts": {
+    "brent": "facepalm",
+    "printer": "wave"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Ines got promoted. Brent couldn't take credit. His hands were full of printer.",
+   "shot": "brent",
+   "acts": {
+    "brent": "shrug"
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Take credit for everything, and some of it follows you home.",
+   "shot": "W",
+   "jump": [
+    "printer"
+   ],
+   "acts": {
+    "brent": "facepalm"
+   }
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9009,
+ "slug": "bem006_s2",
+ "format": "short",
+ "title": "Paychecks With Ears",
+ "scene": "living_room",
+ "target_seconds": 62,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr015.master.wav",
+ "music_offset": 40,
+ "music_bpm": 121,
+ "dilemma": "transactional (every dog is a paycheck) vs relational (know their names and birthdays)",
+ "youtube_title": "She walks 12 dogs for cash. I know my 2 dogs' birthdays. Guess who they ran to 🐕 #shorts",
+ "description": "Tara walks twelve dogs because every dog is a paycheck. Her roommate Sam walks two and knows their birthdays. Then a squirrel shows up at the dog park.\nMoral: treat them like paychecks, and they run off like paychecks.\nMusic: \"Ember Savanna\" by Sahel Bloom (Mirage Tropical Records)\n\n#memes #comedy #cartoon #dogs #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "side hustle",
+  "dog walking",
+  "roommates",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "tara",
+   "name": "Tara",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "ponytail",
+    "color": "#6d2b9e"
+   },
+   "top": {
+    "color": "#00897b",
+    "pattern": "jersey",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#ff7043",
+   "accessories": [
+    "whistle",
+    "cap:#6a1b9a"
+   ],
+   "eye": "happy"
+  },
+  {
+   "id": "sam",
+   "name": "Sam",
+   "kind": "human",
+   "color": "#5c3a21",
+   "hair": {
+    "style": "curly",
+    "color": "#8d4b2a"
+   },
+   "top": {
+    "color": "#c0ca33",
+    "pattern": "hoodie"
+   },
+   "bottom": "#3e2723",
+   "accessories": [
+    "scarf:#d81b60"
+   ],
+   "brows": "neutral",
+   "eye": "round"
+  },
+  {
+   "id": "biscuit",
+   "name": "Biscuit",
+   "kind": "animal",
+   "color": "#c68e4e",
+   "eye": "happy",
+   "scale": 0.9,
+   "ears": "dog",
+   "inner": "#8d6e63"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Tara had two hands, twelve leashes, and no idea what the word no means.",
+   "scene": "living_room",
+   "cast": [
+    "tara",
+    "sam"
+   ],
+   "shot": "W",
+   "jump": [
+    "tara"
+   ],
+   "acts": {
+    "tara": "arms_up"
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "To Tara, every dog is a paycheck with ears. Twelve dogs, twelve paychecks.",
+   "shot": "tara",
+   "acts": {
+    "tara": "hips"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Her roommate Sam walks two dogs. He knows their names, their snacks, and their birthdays.",
+   "shot": "sam",
+   "acts": {
+    "sam": "think"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Tara asked why anyone would learn a paycheck's birthday.",
+   "shot": "TWO",
+   "who": [
+    "tara",
+    "sam"
+   ],
+   "acts": {
+    "tara": "shrug",
+    "sam": "facepalm"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "At the dog park, Biscuit, the biggest of the twelve, spotted a squirrel.",
+   "scene": "dog_park",
+   "cast": [
+    "tara",
+    "biscuit"
+   ],
+   "shot": "W",
+   "acts": {
+    "biscuit": "point"
+   },
+   "after": "whoosh"
+  },
+  {
+   "spk": "nar",
+   "text": "Tara went wherever Biscuit went. Left. Right. Spin. Honestly, it looked choreographed.",
+   "shot": "W",
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Then Sam walked in and whistled. Just once.",
+   "cast": [
+    "sam",
+    "biscuit"
+   ],
+   "shot": "sam",
+   "acts": {
+    "sam": "wave"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "All twelve dogs ran straight to him. Sam knew their names. Tara knew their prices.",
+   "shot": "W",
+   "jump": [
+    "biscuit"
+   ],
+   "laugh": [
+    "sam"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Tara got paid for twelve. Sam walked fourteen. Biscuit still doesn't know Tara's name either.",
+   "shot": "biscuit",
+   "acts": {
+    "biscuit": "shrug"
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Treat them like paychecks, and they run off like paychecks.",
+   "shot": "W",
+   "acts": {
+    "sam": "hips"
+   }
+  }
+ ]
+}

@@ -56,7 +56,7 @@ class Character:
         else:
             top, w = {'gumdrop': (-930, 400), 'box': (-880, 430), 'cup': (-900, 400), 'phone': (-1000, 380),
                       'ghost': (-980, 420), 'pumpkin': (-860, 470), 'egg': (-960, 380), 'ball': (-880, 440),
-                      'toast': (-930, 430), 'football': (-820, 470), 'cake': (-960, 480)}.get(sh, (-930, 400))
+                      'toast': (-930, 430), 'football': (-820, 470), 'cake': (-960, 480), 'printer': (-760, 560)}.get(sh, (-930, 400))
             self.top, self.width = top, w
             self.head = (0, top + 330, w / 2)
             self.face_y = top + 330
@@ -68,7 +68,7 @@ class Character:
 
     def draw(self, ctx, st):
         """st: t, talk (0-1), gesture, look (-1..1), bob, jump (px), scale"""
-        t = st['t']; talk = st.get('talk', 0.0)
+        t = st['t']; talk = st.get('talk', 0.0); self._t = t
         g = GESTURES.get(st.get('gesture') or ('talk' if talk > 0.15 else 'rest'), GESTURES['rest'])
         dom = -1 if st.get('look', 0.0) < -0.1 else 1
         for s in (-1, 1):
@@ -172,6 +172,15 @@ class Character:
                     x1 = -x + 2 * x * i / n; x0 = -x + 2 * x * (i - 1) / n
                     ctx.curve_to(x1, ty + 96, x0, ty + 96, x0, ty + 44)
                 ctx.close_path(); fs(ctx, frost, lw=6)
+        elif sh == 'printer':   # an office printer: a sheet of paper wagging out of the top slot, an output tray, buttons
+            wag = 0.12 * math.sin(getattr(self, '_t', 0.0) * 6)
+            ctx.save(); ctx.translate(0, top + 10); ctx.rotate(wag)
+            ctx.rectangle(-hw * 0.55, -150, hw * 1.1, 160); fs(ctx, '#ffffff', '#9e9e9e', 5); ctx.restore()
+            rrect(ctx, -hw, top, w, -90 - top, 36); fs(ctx, c, lw=8)
+            rrect(ctx, -hw * 0.8, top - 16, hw * 1.6, 40, 12); fs(ctx, shade(c, 0.7), lw=6)
+            rrect(ctx, -hw * 0.85, -200, hw * 1.7, 60, 14); fs(ctx, shade(c, 0.75), lw=6)
+            for k, bc in enumerate(('#43a047', '#fdd835', '#e53935')):
+                ctx.arc(hw - 50 - k * 45, -240, 15, 0, 6.3); src(ctx, bc); ctx.fill()
         elif sh == 'box':
             rrect(ctx, -hw, top, w, -90 - top, 50); fs(ctx, c, lw=8)
             ctx.move_to(-hw + 30, top + 110); ctx.line_to(hw - 30, top + 110); src(ctx, shade(c, 0.8)); ctx.set_line_width(10); ctx.stroke()

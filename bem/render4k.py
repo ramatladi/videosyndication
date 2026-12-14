@@ -46,8 +46,8 @@ def present(k):
 
 
 def xs_for(m):
-    if LANDSCAPE: return {1: [540], 2: [240, 840], 3: [40, 540, 1040], 4: [-150, 310, 770, 1230]}[min(4, m)]
-    return {1: [540], 2: [270, 810], 3: [80, 540, 1000], 4: [-60, 330, 750, 1140]}[min(4, m)]
+    if LANDSCAPE: return {1: [540], 2: [220, 860], 3: [0, 540, 1080], 4: [-180, 300, 780, 1260]}[min(4, m)]
+    return {1: [540], 2: [250, 830], 3: [80, 540, 1000], 4: [-60, 330, 750, 1140]}[min(4, m)]
 
 
 def base_scale(m):
@@ -61,7 +61,7 @@ def layout(k):
 
 
 WIDE_P = {1: (1.3, 540, FEET_Y - 560), 2: (1.15, 540, FEET_Y - 560), 3: (1.0, 540, FEET_Y - 560), 4: (0.92, 540, FEET_Y - 560)}
-WIDE_L = (0.75, 540, 1196)          # whole bodies, feet about 85% down (clear of the player controls)
+WIDE_L = (0.7, 540, 1180)           # whole bodies with jump room: heads ~14% down, feet ~84% down (clear of the player controls)
 
 
 def wide(k):
@@ -121,10 +121,10 @@ def shot_for(k):
     if not group or any(c not in lay for c in group): return wide(k)
     xs = [lay[c] for c in group]
     hy = FEET_Y + CAST[IDS.index(group[0])].head[1] * s
-    if LANDSCAPE:   # closer, but still the whole body: head top ~5% down, feet ~88% down
-        z = 0.86 if len(group) == 1 else 0.8
+    if LANDSCAPE:   # closer, but still the whole body with room for a jump: head top ~8% down, feet ~85% down
+        z = 0.78 if len(group) == 1 else 0.74
         top = FEET_Y - 1060 * s
-        return z, (min(xs) + max(xs)) / 2, top + 0.45 * H / z
+        return z, (min(xs) + max(xs)) / 2, top + 0.42 * H / z
     z, cx, cy = wide(k)          # Shorts keep everyone whole: a gentle push-in towards the subject
     z2 = z * 1.04
     return z2, cx, cy - 0.04 * H / z2
@@ -157,7 +157,8 @@ def camera(t):
     else:
         z, cx, cy = _camera(t)
     zs = max(z, W / 2040.0)
-    cy = min(cy, 2330 - (H / 2) / zs); cx = max(-490 + (W / 2) / zs, min(1570 - (W / 2) / zs, cx))
+    cy = max(-290 + (H / 2) / zs, min(cy, 2330 - (H / 2) / zs))   # the set always fills the frame top to bottom
+    cx = max(-490 + (W / 2) / zs, min(1570 - (W / 2) / zs, cx))
     return z, zs, cx, cy
 
 
@@ -274,7 +275,8 @@ def draw_world(t):
         if dz and cid in dz[2]:   # dance: bounce on the beat, sway, slide, arm moves, jumps on the downbeat
             b = (t - dz[0]) * BPM / 60 + ki * 0.5
             bob = 30 * abs(math.sin(math.pi * b)); x = x + (60 if LANDSCAPE else 30) * math.sin(math.pi * (t - dz[0]) * BPM / 120)   # everyone slides the same way: no collisions
-            rot = 0.13 * math.sin(math.pi * b / 2 + ki)
+            b0 = (t - dz[0]) * BPM / 60   # everyone leans the same way at once, so heads never meet
+            rot = (0.13 if LANDSCAPE else 0.08) * math.sin(math.pi * b0 / 2)
             jump = 100 * max(0.0, math.sin(math.pi * (b % 4))) if int(b) % 4 == 0 else 0.0
             gest = ['arms_up', 'point', 'arms_up', 'shrug', 'cross', 'arms_up', 'hips', 'point'][(int(b) + ki) % 8]
             look = math.sin(math.pi * b / 4 + ki)

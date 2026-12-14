@@ -1,0 +1,301 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9007,
+ "slug": "bem006",
+ "format": "video",
+ "title": "The Snow Day Hustle",
+ "scene": "snow_driveways",
+ "target_seconds": 118,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.6,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr014.master.wav",
+ "music_offset": 30,
+ "music_bpm": 121,
+ "dilemma": "speed and volume (twenty driveways by noon) vs care and craft (one perfect driveway)",
+ "youtube_title": "He shoveled 20 driveways by noon. I did one, perfectly. Then everything froze ❄️",
+ "description": "Otis shovels the whole street by noon for ten dollars a driveway. Wren does one driveway, perfectly. Then the night gets very cold.\nMoral: do it right and they invite you back; do it fast and you might accidentally open a theme park.\nMusic: \"Marina Embers\" by Northline Arc (Mirage Tropical Records)\n\n#memes #comedy #cartoon #sidehustle #snowday",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "side hustle",
+  "snow day",
+  "shoveling snow",
+  "neighbors",
+  "animation",
+  "comedy"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "otis",
+   "name": "Otis",
+   "kind": "human",
+   "color": "#a0673f",
+   "hair": {
+    "style": "curly",
+    "color": "#1b1b1b"
+   },
+   "top": {
+    "color": "#ff7043",
+    "pattern": "hoodie"
+   },
+   "bottom": "#283593",
+   "accessories": [
+    "cap:#fdd835",
+    "scarf:#1565c0"
+   ],
+   "eye": "happy"
+  },
+  {
+   "id": "wren",
+   "name": "Wren",
+   "kind": "human",
+   "color": "#f3d2b3",
+   "hair": {
+    "style": "long",
+    "color": "#1c1c1c"
+   },
+   "top": {
+    "color": "#2e7d32",
+    "pattern": "stripes",
+    "pattern_color": "#fff59d"
+   },
+   "bottom": "#4e342e",
+   "accessories": [
+    "beanie:#00acc1"
+   ],
+   "brows": "raised",
+   "eye": "round"
+  },
+  {
+   "id": "pim",
+   "name": "Mrs. Pim",
+   "kind": "human",
+   "color": "#d9a77e",
+   "hair": {
+    "style": "bun",
+    "color": "#eeeeee"
+   },
+   "scale": 0.95,
+   "top": {
+    "color": "#8e24aa",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "glasses:#c62828",
+    "scarf:#ffb300"
+   ],
+   "eye": "big"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Otis looked at twelve inches of snow and saw twelve inches of money.",
+   "scene": "snow_driveways",
+   "cast": [
+    "otis",
+    "wren"
+   ],
+   "shot": "W",
+   "jump": [
+    "otis"
+   ],
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "His plan: shovel every driveway on the street before lunch. Ten dollars each. Speed is money.",
+   "shot": "otis",
+   "acts": {
+    "otis": "arms_up"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "His neighbor Wren had a different plan. One driveway. Done perfectly. Edges so straight you could slice cake with them.",
+   "shot": "wren",
+   "acts": {
+    "wren": "cross"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Otis said, perfect doesn't pay. Wren said, sloppy doesn't get invited back.",
+   "shot": "TWO",
+   "who": [
+    "otis",
+    "wren"
+   ],
+   "acts": {
+    "otis": "point",
+    "wren": "shrug"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Mrs. Pim from the purple house hired Wren. Then watched Otis do four driveways while Wren finished one corner.",
+   "cast": [
+    "otis",
+    "pim",
+    "wren"
+   ],
+   "shot": "pim",
+   "acts": {
+    "pim": "think"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "By noon, Otis had done twenty driveways. Wren had done one. Beautifully.",
+   "shot": "W",
+   "jump": [
+    "otis"
+   ],
+   "acts": {
+    "wren": "hips"
+   },
+   "after": "whoosh"
+  },
+  {
+   "spk": "nar",
+   "text": "Otis walked to the diner to count his two hundred dollars. Twice. Out loud.",
+   "scene": "diner",
+   "cast": [
+    "otis",
+    "wren"
+   ],
+   "shot": "otis",
+   "acts": {
+    "otis": "arms_up"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Wren walked in at sunset. Fifteen dollars for one driveway, plus a mug of cocoa. Mrs. Pim tipped for the edges.",
+   "shot": "wren",
+   "acts": {
+    "wren": "wave"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Otis ordered the tallest pancake stack in the building. To celebrate speed.",
+   "shot": "otis",
+   "laugh": [
+    "otis"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Wren ordered toast. To celebrate patience.",
+   "shot": "TWO",
+   "who": [
+    "otis",
+    "wren"
+   ],
+   "acts": {
+    "wren": "shrug",
+    "otis": "facepalm"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "That night, the temperature dropped.",
+   "scene": "ice_night",
+   "cast": [
+    "otis",
+    "pim",
+    "wren"
+   ],
+   "shot": "W",
+   "after": "whoosh"
+  },
+  {
+   "spk": "nar",
+   "text": "Every pile of slush Otis left behind froze solid. Twenty driveways. Twenty ice rinks.",
+   "shot": "otis",
+   "acts": {
+    "otis": "facepalm"
+   },
+   "after": "record_scratch"
+  },
+  {
+   "spk": "nar",
+   "text": "Mrs. Pim's driveway? Dry. Clean. Perfect.",
+   "shot": "pim",
+   "acts": {
+    "pim": "hips"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then somebody on the street turned up the music, and the whole neighborhood went skating.",
+   "shot": "W",
+   "dance": 14,
+   "after": "whoosh"
+  },
+  {
+   "spk": "nar",
+   "text": "Otis did the math. Shoveling paid ten dollars a driveway. Skating paid two dollars a lap. Kids do a lot of laps.",
+   "shot": "otis",
+   "acts": {
+    "otis": "think"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Wren's phone rang at dawn. Twenty neighbors. All asking for edges.",
+   "shot": "wren",
+   "acts": {
+    "wren": "point"
+   },
+   "jump": [
+    "wren"
+   ],
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "So Otis got rich from his mistakes, and Wren got rich from fixing them.",
+   "shot": "W",
+   "laugh": [
+    "pim"
+   ],
+   "acts": {
+    "otis": "arms_up",
+    "wren": "cross"
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Do it right, and they invite you back. Do it fast, and you might accidentally open a theme park.",
+   "shot": "W",
+   "acts": {
+    "otis": "shrug",
+    "wren": "hips"
+   }
+  }
+ ]
+}
