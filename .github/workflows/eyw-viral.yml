@@ -1,0 +1,80 @@
+name: Everything You Want viral transfer
+on:
+  push:
+    branches: [main]
+    paths: ['everything/viral-transfer.json']
+permissions:
+  contents: read
+concurrency:
+  group: eyw-viral-media
+  cancel-in-progress: false
+jobs:
+  produce:
+    if: github.repository == 'ramatladi/videosyndication' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    outputs:
+      action: ${{ steps.gate.outputs.action }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            everything
+            mirage/films
+            mirage/ledger.json
+          sparse-checkout-cone-mode: false
+      - name: Check release request
+        id: gate
+        env:
+          EYW_RUNNER: ${{ runner.environment }}
+        run: python3 -B everything/viral_stage.py gate >> "$GITHUB_OUTPUT"
+      - name: Render approved recipe without publishing credentials
+        if: steps.gate.outputs.action == 'stage'
+        env:
+          PROJECT: ${{ steps.gate.outputs.project }}
+          EYW_RUNNER: ${{ runner.environment }}
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ffmpeg python3-pil fonts-dejavu-core fonts-dejavu-extra
+          mkdir export
+          /usr/bin/python3 -I "everything/viral/$PROJECT/render.py" "$PWD/export"
+          python3 -B everything/viral_stage.py verify
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: steps.gate.outputs.action == 'stage'
+        with:
+          name: verified-viral-edits
+          path: |
+            export/full.mp4
+            export/short.mp4
+            export/social-full.mp4
+            export/social-short.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+  transfer:
+    needs: produce
+    if: needs.produce.outputs.action == 'stage' || needs.produce.outputs.action == 'retire'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            everything
+            mirage/films
+            mirage/ledger.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: needs.produce.outputs.action == 'stage'
+        with:
+          name: verified-viral-edits
+          path: export
+      - name: Stage or retire the specific verified transfer
+        env:
+          EYW_RUNNER: ${{ runner.environment }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B everything/viral_stage.py release
