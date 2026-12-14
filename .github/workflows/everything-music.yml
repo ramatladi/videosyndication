@@ -1,0 +1,50 @@
+name: Everything You Want music channel
+on:
+  push:
+    branches: [main]
+    paths: ['mirage/films/everything-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: everything-music
+  cancel-in-progress: false
+jobs:
+  channel:
+    if: github.ref == 'refs/heads/main' && github.repository == 'ramatladi/videosyndication'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            skincare-daily
+            mirage/films
+            mirage/ledger.json
+          sparse-checkout-cone-mode: false
+      - name: Check the exact Everything You Want channel
+        id: identity
+        env:
+          YT_SK_CLIENT_ID: ${{ secrets.YT_SK_CLIENT_ID }}
+          YT_SK_CLIENT_SECRET: ${{ secrets.YT_SK_CLIENT_SECRET }}
+          YT_SK_REFRESH_EVERYTHING: ${{ secrets.YT_SK_REFRESH_EVERYTHING }}
+          YT_SK_CHANNEL_EVERYTHING: ${{ secrets.YT_SK_CHANNEL_EVERYTHING }}
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          sys.path.insert(0, 'skincare-daily')
+          from yt_publish import Channel
+          channel = Channel('@EverythingYouWantGlobal', 'EVERYTHING')
+          result = 'unavailable'
+          if channel.ready() and channel.channel_id == 'UCbAutdaZ5GSTxrA8i8-ayTA':
+              try:
+                  item, = channel.get('/youtube/v3/channels', {'mine': 'true', 'part': 'id,snippet'})['items']
+                  if (item['id'] == channel.channel_id and
+                      item['snippet']['customUrl'].lower() == '@everythingyouwantglobal'):
+                      result = 'verified'
+              except Exception:
+                  result = 'unverified'
+          print('YouTube destination status', result)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              print('channel=' + result, file=f)
+          PY
