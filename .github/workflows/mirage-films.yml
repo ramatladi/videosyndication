@@ -29,10 +29,10 @@ jobs:
         id: req
         run: python3 mirage/films/metricool_stage.py >> "$GITHUB_OUTPUT"
       - name: Test media and duplicate checks
-        if: steps.req.outputs.action == 'stage'
+        if: steps.req.outputs.action == 'stage' || steps.req.outputs.action == 'compact'
         run: python3 -m unittest discover -s mirage/films -p 'test_*.py' -v
       - name: Install render tools
-        if: steps.req.outputs.action == 'stage'
+        if: steps.req.outputs.action == 'stage' || steps.req.outputs.action == 'compact'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-dejavu-extra python3-pil
@@ -61,6 +61,27 @@ jobs:
           for file in full.mp4 short.mp4 social-full.mp4 social-short.mp4 thumb.jpg; do
             curl -fsSLI --proto '=https' --retry 4 --retry-all-errors -o /dev/null "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$file"
           done
+      - name: Verify original release and prepare compact Studio copy
+        if: steps.req.outputs.action == 'compact'
+        env:
+          TAG: ${{ steps.req.outputs.tag }}
+          DAY: ${{ steps.req.outputs.day }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json body,isPrerelease,assets,author > original.json
+          jq -e --arg tag "$TAG" '.isPrerelease and (.author.login=="github-actions[bot]") and (.body|contains("Temporary Metricool delivery for "+$tag)) and ([.assets[].name]|sort==["full.mp4","short.mp4","social-full.mp4","social-short.mp4","thumb.jpg"])' original.json
+          git fetch --depth 1 --no-tags origin "refs/tags/$TAG:refs/tags/$TAG"
+          git show "$TAG:mirage/films/metricool-request.json" | jq -e --arg tag "$TAG" --arg day "$DAY" '.tag==$tag and .day==$day and .action=="stage"'
+          git show "$TAG:mirage/films/queue/$DAY.json" | cmp - "mirage/films/queue/$DAY.json"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern 'full.mp4'
+          test "$(stat -c%s full.mp4)" = "$(jq -r '.assets[] | select(.name=="full.mp4") | .size' original.json)"
+          digest="$(jq -r '.assets[] | select(.name=="full.mp4") | .digest // empty' original.json)"
+          if [[ "$digest" == sha256:* ]]; then echo "${digest#sha256:}  full.mp4" | sha256sum -c -; fi
+          python3 mirage/films/compact_studio.py full.mp4 studio-full.mp4
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" studio-full.mp4
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | select(.name=="studio-full.mp4") | [.name,.size,.url] | @tsv'
+          curl -fsSLI --proto '=https' --retry 4 --retry-all-errors -o /dev/null "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/studio-full.mp4"
       - name: Retire only this verified transfer
         if: steps.req.outputs.action == 'retire'
         env:
@@ -68,5 +89,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json body,isPrerelease,assets,author | \
-            jq -e --arg tag "$TAG" '.isPrerelease and (.author.login=="github-actions[bot]") and (.body|contains("Temporary Metricool delivery for "+$tag)) and ([.assets[].name]|sort==["full.mp4","short.mp4","social-full.mp4","social-short.mp4","thumb.jpg"])'
+            jq -e --arg tag "$TAG" '.isPrerelease and (.author.login=="github-actions[bot]") and (.body|contains("Temporary Metricool delivery for "+$tag)) and ([.assets[].name]|sort|.==["full.mp4","short.mp4","social-full.mp4","social-short.mp4","thumb.jpg"] or .==["full.mp4","short.mp4","social-full.mp4","social-short.mp4","studio-full.mp4","thumb.jpg"])'
           gh release delete "$TAG" -R "$GITHUB_REPOSITORY" --cleanup-tag --yes

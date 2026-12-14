@@ -35,6 +35,13 @@ class TestTransfers(unittest.TestCase):
             self.file.write_text(json.dumps(dict(self.plan, **change)))
             self.assertRaises(ValueError, validate, self.root, self.req)
 
+    def test_compact_only_current_reviewed_release_before_retirement(self):
+        req=dict(self.req, action="compact")
+        self.assertEqual(validate(self.root,req)["action"],"compact")
+        self.assertRaises(ValueError,validate,self.root,dict(req,tag="unreviewed"))
+        self.receipt.write_text(json.dumps(self.confirm))
+        self.assertRaises(ValueError,validate,self.root,req)
+
     def test_forbid_tag_substitution_and_arbitrary_paths(self):
         for change in [dict(tag="main"),dict(tag="mirage-mtr067-f0a58957024a01bc"),dict(day="../queue"),dict(id="mtr073\n"),dict(action="post")]:
             self.assertRaises(ValueError, validate, self.root, dict(self.req, **change))

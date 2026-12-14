@@ -12,7 +12,7 @@ def check(condition, message):
 
 def validate(root, request):
     action, day, rid, tag = (request[k] for k in ("action", "day", "id", "tag"))
-    check(action in ("stage", "retire"), "Unexpected operation")
+    check(action in ("stage", "compact", "retire"), "Unexpected operation")
     check(date.fromisoformat(day).isoformat() == day, "Invalid queue date")
     check(re.fullmatch(r"mtr[0-9]{3,5}", rid), "Invalid release ID")
     check(re.fullmatch("mirage-" + rid + r"-[0-9a-f]{16}", tag), "Invalid staging tag")
@@ -34,7 +34,7 @@ def validate(root, request):
         prior = json.loads(receipt.read_text())
         if prior["id"] == rid or prior["date"] == day:
             found.append(prior)
-    if action == "stage":
+    if action in ("stage", "compact"):
         check(not found, "Already reserved or published through Metricool")
     else:
         check(len(found) == 1, "Missing or ambiguous Metricool receipt")
