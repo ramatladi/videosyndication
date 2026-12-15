@@ -179,6 +179,8 @@ def describe(plan, fmt, title, scenes, total):
     if fmt == "long":
         ch, last = [], -99
         for s in scenes:
+            if s["type"] == "reveal":  # a chapter must never open on the answer card (it would spoil the quiz)
+                continue
             if s["start"] - last >= 10 or not ch:
                 name = s.get("chapter") or " ".join(s["say"].split()[:6]).rstrip(",.;:") + "…"
                 ch.append(f"{M.stamp(s['start'])} {name}"); last = s["start"]
