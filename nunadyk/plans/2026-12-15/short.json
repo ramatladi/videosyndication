@@ -2,7 +2,7 @@
  "format": "short",
  "audience": "high-school",
  "date": "2026-12-15",
- "rev": 1,
+ "rev": 2,
  "title": "Your card shuffle has probably never existed before",
  "seo_title": "Is Every Shuffled Deck of Cards Unique? 52 Factorial Explained",
  "hook": "Shuffle a pack of cards well, and you have probably made an order that has never existed before.",
@@ -47,7 +47,15 @@
     "x_label": "cards",
     "y_label": "possible orders"
    },
-   "say": "Multiply all of those together, right down to one, and the number of possible orders explodes. It is called fifty-two factorial, and it is about eight, followed by sixty-seven zeros!"
+   "say": "Multiply all of those together, right down to one, and the number of possible orders explodes."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "52!",
+    "label": "about 8 followed by 67 zeros"
+   },
+   "say": "It is called fifty-two factorial, written with an exclamation mark. And it is about eight, followed by sixty-seven zeros!"
   },
   {
    "type": "versus",
@@ -59,17 +67,7 @@
     "right_value": 8,
     "middle": "<"
    },
-   "say": "That is far more than the number of atoms on the whole Earth. And the real gap is much bigger than this picture can show."
-  },
-  {
-   "type": "signals",
-   "params": {
-    "top": "your shuffle",
-    "bottom": "any other shuffle",
-    "lock": false,
-    "label": "no match"
-   },
-   "say": "So shuffle well, and your exact order has almost certainly never matched any shuffle before it."
+   "say": "That is far more than the number of atoms on the whole Earth. The real gap is much bigger than this picture can show. So shuffle well, and your exact order has almost certainly never existed before."
   },
   {
    "type": "quiz",
