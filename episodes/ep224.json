@@ -1,0 +1,717 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "format": "short",
+ "id": 224,
+ "slug": "driver-take-me",
+ "title": "Driver, Take Me To My Sister",
+ "trend": "TikTok 'Driver, take me to...' lip-sync (a glamorous order to a driver while being carried around in a funny, ironic way; virlo.ai/trends Dec 15 2026, Fresh, +1300% creators week on week, top examples 2.9M, 2.2M and 1.7M views, US) told without the audio or any brand name as a real-life family story + holiday visits",
+ "length_reason": "YouTube Short",
+ "scene": "train_station",
+ "music": "cinematic",
+ "target_seconds": 175,
+ "intro_seconds": 3.0,
+ "intro": [
+  "my aunt thinks",
+  "i'm her driver",
+  "i don't own a car"
+ ],
+ "youtube_title": "My aunt called me her driver all day. I don't own a car. We walked the whole way 🧥",
+ "description": "Robin is picking up her aunt from the train station, and Aunt Viv keeps calling her the driver. There is no car. There are rules about breaks, a lot of waving and one bakery they walk right past. Then Mom opens the door and explains everything.\n\n#cartoon #animation #funny #family #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "aunt",
+  "winter",
+  "holiday visit",
+  "walking"
+ ],
+ "tiktok_caption": "then drive slowly 🧥 #cartoon #animation #funny #family",
+ "cast": [
+  {
+   "id": "viv",
+   "name": "Aunt Viv",
+   "kind": "person",
+   "age": "elder",
+   "build": "average",
+   "skin": "#8a5a3c",
+   "eyes": "#3a2414",
+   "lashes": true,
+   "hair": {
+    "style": "bob",
+    "color": "#d8d5d0"
+   },
+   "glasses": "#7a3fa0",
+   "lipstick": "#b0203a",
+   "earrings": "#e8c547",
+   "scarf": "#e8c547",
+   "outfit": {
+    "top": "#0f7a5c",
+    "top_style": "coat",
+    "inner": "#f4efe6",
+    "bottom": "#2b2b33"
+   },
+   "shoes": "#7a1f2b",
+   "label_color": "#7fe0bd",
+   "voice": {
+    "id": "af_bella",
+    "pitch": -2,
+    "tempo": 0.95
+   }
+  },
+  {
+   "id": "robin",
+   "name": "Robin",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#a8714c",
+   "eyes": "#4a2d18",
+   "lashes": true,
+   "freckles": true,
+   "hair": {
+    "style": "bun",
+    "color": "#2a1710"
+   },
+   "outfit": {
+    "top": "#d9622b",
+    "top_style": "jacket",
+    "inner": "#f6e7c8",
+    "bottom": "#34506e"
+   },
+   "shoes": "#f1f1ec",
+   "label_color": "#ffb27a",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "angie",
+   "name": "Mom",
+   "kind": "person",
+   "age": "adult",
+   "build": "broad",
+   "skin": "#8f5f40",
+   "eyes": "#3a2414",
+   "lashes": true,
+   "hair": {
+    "style": "curls",
+    "color": "#5a2f1c"
+   },
+   "earrings": "#d9d9e0",
+   "outfit": {
+    "top": "#5568b8",
+    "top_style": "sweater",
+    "pattern": "stripes",
+    "accent": "#e9e4f5",
+    "bottom": "#3a3440"
+   },
+   "shoes": "#4a3426",
+   "label_color": "#b5c0ff",
+   "voice": {
+    "id": "af_river",
+    "pitch": 0,
+    "tempo": 1.02
+   }
+  }
+ ],
+ "lines": [
+  {
+   "scene": "train_station",
+   "spk": "viv",
+   "text": "Driver. Take me to my sister.",
+   "shot": "EST",
+   "emotion": "neutral",
+   "gesture": "point",
+   "cast": [
+    "robin",
+    "viv"
+   ],
+   "react": {
+    "robin": "surprised"
+   }
+  },
+  {
+   "scene": "train_station",
+   "spk": "robin",
+   "text": "Aunt Viv, hi! I'm Robin. I'm your niece.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "scene": "train_station",
+   "spk": "viv",
+   "text": "Wonderful. Where's the car?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "scene": "train_station",
+   "spk": "robin",
+   "text": "I don't have a car.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "train_station",
+   "spk": "viv",
+   "text": "Then drive slowly.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point",
+   "after": "train_horn"
+  },
+  {
+   "scene": "train_station",
+   "spk": "robin",
+   "text": "You haven't visited since I was six. Nobody warned me about this.",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "train_station",
+   "spk": "viv",
+   "text": "You've grown. You used to bite.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "think"
+  },
+  {
+   "scene": "train_station",
+   "spk": "robin",
+   "text": "Mom says you work in transportation. Like, airplanes?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "train_station",
+   "spk": "viv",
+   "text": "Something like that. Hold on, please.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "wave"
+  },
+  {
+   "scene": "train_station",
+   "spk": "robin",
+   "text": "Hold on to what? We're walking.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "viv",
+   "text": "Next stop, downtown. Watch your step.",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "cast": [
+    "robin",
+    "viv"
+   ]
+  },
+  {
+   "scene": "city_street",
+   "spk": "robin",
+   "text": "Who are you talking to?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "viv",
+   "text": "Everybody.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "robin",
+   "text": "Those are strangers.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "viv",
+   "text": "That's who usually shows up.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "robin",
+   "text": "Please stop waving at them.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "city_street",
+   "spk": "viv",
+   "text": "That light is eleven seconds. It should be fifteen.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "point",
+   "after": "car_horn"
+  },
+  {
+   "scene": "city_street",
+   "spk": "robin",
+   "text": "Did you just time the traffic light?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "think"
+  },
+  {
+   "scene": "city_street",
+   "spk": "viv",
+   "text": "I always time the light. Is that a bakery?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "robin",
+   "text": "We're not stopping. We could take the bus.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "viv",
+   "text": "Absolutely not. I'm on vacation.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "cross"
+  },
+  {
+   "scene": "city_street",
+   "spk": "robin",
+   "text": "Mom was right. You're fancy.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "viv",
+   "text": "This coat was forty percent off.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hips",
+   "after": "rimshot"
+  },
+  {
+   "scene": "park",
+   "spk": "robin",
+   "text": "Break. My feet hurt.",
+   "shot": "EST",
+   "emotion": "sad",
+   "gesture": "facepalm",
+   "cast": [
+    "robin",
+    "viv"
+   ]
+  },
+  {
+   "scene": "park",
+   "spk": "viv",
+   "text": "Driver gets nine minutes.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "park",
+   "spk": "robin",
+   "text": "Nine? Why nine?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "park",
+   "spk": "viv",
+   "text": "That's the rule. I didn't write it. I just loved it.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "heart"
+  },
+  {
+   "scene": "park",
+   "spk": "robin",
+   "text": "So who drives you around at home?",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "scene": "park",
+   "spk": "viv",
+   "text": "Nobody. I took a taxi once. I corrected him for six miles.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "park",
+   "spk": "robin",
+   "text": "What did he do?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "scene": "park",
+   "spk": "viv",
+   "text": "He got out.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "pre": 0.3,
+   "after": "boing",
+   "react": {
+    "robin": "laugh"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "robin",
+   "text": "Did you always want a driver?",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "park",
+   "spk": "viv",
+   "text": "For thirty one years. Somebody else watches the road. I look at the trees.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "reach",
+   "react": {
+    "robin": "love"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "robin",
+   "text": "Okay. Then where to, ma'am?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "reach"
+  },
+  {
+   "scene": "park",
+   "spk": "viv",
+   "text": "Oh. Now she's got it.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "clap",
+   "after": "ding"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "robin",
+   "text": "On your left, a house with way too many lights.",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "point",
+   "cast": [
+    "robin",
+    "viv"
+   ]
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "viv",
+   "text": "Beautiful. Slow down, driver.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "robin",
+   "text": "And there goes a car, driving too fast.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "viv",
+   "text": "Thirty eight in a twenty five.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "cross"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "robin",
+   "text": "How do you know that?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "viv",
+   "text": "My knees know.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "robin",
+   "text": "Last stop. My mom's house.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "viv",
+   "text": "Everybody off. Please check for your belongings.",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "wave",
+   "after": "doorbell"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "angie",
+   "text": "Viv! Thirty one years, and you're finally free!",
+   "shot": "EST",
+   "emotion": "laugh",
+   "gesture": "reach",
+   "cast": [
+    "angie",
+    "viv",
+    "robin"
+   ],
+   "jump": true,
+   "react": {
+    "viv": "laugh",
+    "robin": "surprised"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "robin",
+   "text": "Free from what?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "angie",
+   "text": "She retired on Friday! She didn't tell you?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "robin",
+   "text": "From the airplanes?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "angie",
+   "text": "What airplanes? Viv drove the number nine bus.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug",
+   "pre": 0.5,
+   "after": "record_scratch",
+   "react": {
+    "robin": "surprised"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "robin",
+   "text": "The bus. Nine minutes. Watch your step. It was the bus!",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "viv",
+   "text": "Thirty one years. Late twice. I apologized to everybody.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "heart"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "robin",
+   "text": "Why didn't you tell me?",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "viv",
+   "text": "You said airplanes. It sounded nice.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "angie",
+   "text": "All those years, and nobody ever drove her anywhere.",
+   "shot": "EST",
+   "emotion": "sad",
+   "gesture": "heart",
+   "cast": [
+    "viv",
+    "robin",
+    "angie"
+   ],
+   "react": {
+    "viv": "sad",
+    "robin": "sad"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "robin",
+   "text": "And then you got me. I don't even have a car.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "viv",
+   "text": "Honey, I had a forty foot bus. I didn't need the car.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "reach"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "viv",
+   "text": "I just wanted somebody to ask me where I'm going.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "react": {
+    "robin": "cry",
+    "angie": "cry"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "robin",
+   "text": "Where to tomorrow, ma'am?",
+   "shot": "TWO",
+   "emotion": "cry",
+   "gesture": "reach",
+   "pre": 0.4
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "angie",
+   "text": "Dinner's in nine minutes, you two.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wipe"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "viv",
+   "text": "Nine minutes? Driver, let's go.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point",
+   "after": "chime"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "robin",
+   "text": "Around the block. Watch your step.",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "reach",
+   "cast": [
+    "robin",
+    "viv"
+   ]
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "viv",
+   "text": "That's my line.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "robin",
+   "text": "So how did I do, as your driver?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "viv",
+   "text": "Four stars. You drove right past a bakery.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "robin",
+   "text": "Next stop, bakery.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "viv",
+   "text": "There's the fifth star.",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "clap",
+   "jump": true,
+   "react": {
+    "robin": "laugh"
+   },
+   "after": "car_horn"
+  }
+ ]
+}
