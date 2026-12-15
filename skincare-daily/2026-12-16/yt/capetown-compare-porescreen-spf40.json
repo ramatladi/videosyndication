@@ -7,16 +7,24 @@
     "qernlvLLis4"
   ],
   "replaced_at": "2026-12-15T14:17:19Z",
-  "status": "UPLOADED",
+  "status": "VERIFIED",
   "upload_sha256": "74a29bc0680cec5ed84d57447b6bb96e7f8f2afa15bbafd686b1ba4594296c60",
   "upload_marker": "skref824ba1b9340f",
   "publish_at": "2026-12-16T16:00:00Z",
   "overdue": false,
   "upload_started": "2026-12-15T14:23:00Z",
   "error": null,
-  "updated": "2026-12-15T14:23:06Z",
+  "updated": "2026-12-15T14:23:53Z",
   "video_id": "pyHR0ipQYsk",
   "published_now": null,
   "url": "https://www.youtube.com/watch?v=pyHR0ipQYsk",
-  "thumbnail": "failed: POST /upload/youtube/v3/thumbnails/set -> HTTP 403 forbidden"
+  "thumbnail": "failed: POST /upload/youtube/v3/thumbnails/set -> HTTP 403 forbidden",
+  "last_state": {
+    "channelId": "UC6IhnhkFRVu8tTc1FJbjb8Q",
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-16T16:00:00Z",
+    "rejectionReason": null,
+    "failureReason": null
+  }
 }
