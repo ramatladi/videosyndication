@@ -44,6 +44,17 @@ def _logo(self, name, x, y, height, alpha=1.0):
 
 N.Renderer.screen_logo = _logo
 
+_auto_fit = N.Renderer.auto_fit
+
+
+def _fresh_fit(self, fn, dur, p, samples=14):
+    """Forget the previous scene's fit box first: the title card's small box was squeezing the scene after it."""
+    self.fit_box = None
+    _auto_fit(self, fn, dur, p, samples)
+
+
+N.Renderer.auto_fit = _fresh_fit
+
 
 def s_title(R, t, dur, p):
     """Opening card: the Nuna Gaming badge, a ring of bright spheres, "Did you know?" and the title."""

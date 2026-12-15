@@ -1,0 +1,103 @@
+{
+ "format": "short",
+ "audience": "high-school",
+ "date": "2026-12-15",
+ "rev": 1,
+ "title": "Your card shuffle has probably never existed before",
+ "seo_title": "Is Every Shuffled Deck of Cards Unique? 52 Factorial Explained",
+ "hook": "Shuffle a pack of cards well, and you have probably made an order that has never existed before.",
+ "summary": "Is every shuffled deck of cards unique? Almost certainly! See why 52 cards have so many possible orders (52 factorial), then try a quick high school science quiz question.",
+ "keywords": [
+  "shuffled deck of cards unique",
+  "52 factorial",
+  "high school quiz",
+  "maths facts",
+  "card shuffle probability",
+  "did you know facts",
+  "general knowledge quiz"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-15/",
+ "sources": [
+  {
+   "name": "McGill University Office for Science and Society",
+   "url": "https://www.mcgill.ca/oss/node/7151"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     52,
+     51,
+     50
+    ],
+    "labels": [
+     "1st card",
+     "2nd card",
+     "3rd card"
+    ]
+   },
+   "say": "Here is why. A pack has fifty-two cards. So there are fifty-two choices for the first card, fifty-one for the next, then fifty, and so on."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "exp",
+    "x_label": "cards",
+    "y_label": "possible orders"
+   },
+   "say": "Multiply all of those together, right down to one, and the number of possible orders explodes. It is called fifty-two factorial, and it is about eight, followed by sixty-seven zeros!"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "atoms on Earth",
+    "right": "card orders",
+    "left_value": 1,
+    "right_value": 8,
+    "middle": "<"
+   },
+   "say": "That is far more than the number of atoms on the whole Earth. And the real gap is much bigger than this picture can show."
+  },
+  {
+   "type": "signals",
+   "params": {
+    "top": "your shuffle",
+    "bottom": "any other shuffle",
+    "lock": false,
+    "label": "no match"
+   },
+   "say": "So shuffle well, and your exact order has almost certainly never matched any shuffle before it."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "On the pH scale, which value is neutral?",
+    "options": [
+     "0",
+     "1",
+     "14",
+     "7"
+    ],
+    "answer": 3
+   },
+   "say": "Quick quiz! On the pH scale, which value is neutral? Is it zero, one, fourteen, or seven? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "On the pH scale, which value is neutral?",
+    "options": [
+     "0",
+     "1",
+     "14",
+     "7"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is 7. Values below seven are acidic, and values above seven are alkaline."
+  }
+ ]
+}
