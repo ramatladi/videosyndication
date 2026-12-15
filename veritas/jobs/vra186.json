@@ -8,8 +8,8 @@
   "employer": "MongoDB",
   "logo": "mongodb",
   "title": "Software Engineer, Cluster Scalability",
-  "short_title": "Software Engineer, C++",
-  "location": "New York City or Remote (North America)",
+  "short_title": "Software Engineer",
+  "location": "New York City or Remote",
   "workplace": "",
   "pay": "$106,000 – $209,000 a year",
   "pay_full": "$106,000 – $209,000 a year base salary in the U.S.",
@@ -39,7 +39,7 @@
   ],
   "benefits": "U.S. base salary $106,000 – $209,000 a year; the offer depends on skills, experience, qualifications and work location. Other benefits for eligible U.S. employees may include equity, an employee stock purchase program, flexible paid time off, 20 weeks of fully paid gender-neutral parental leave, fertility and adoption assistance, a 401(k) plan, mental health counseling, transgender-inclusive health insurance coverage and other health benefits.",
   "notes": [
-   "The listing's location field names British Columbia, Ontario and the United States",
+   "Remote means North America: the listing's location field names British Columbia, Ontario and the United States",
    "First month: learn MongoDB's high-level architecture, get up to speed on the team's components and fix initial bugs",
    "First three months: contribute to a project planned for an upcoming MongoDB release and take on regular code reviews",
    "First six months: own and deliver well-scoped features or sub-components from design review to rollout",
@@ -110,7 +110,7 @@
     "Build core C++ components",
     "Move data while online",
     "Fix concurrency & reliability",
-    "Month 6: own features end to end"
+    "Own features by month 6"
    ],
    "lines": [
     "You'll design, build, and test core C plus plus components that partition data, move it while the database stays online, and scale clusters up and down. You'll also track down performance, concurrency, and reliability problems across many nodes.",
@@ -173,5 +173,8 @@
     null
    ]
   }
- ]
+ ],
+ "style": {
+  "meter": "dots"
+ }
 }
