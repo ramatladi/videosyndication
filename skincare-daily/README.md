@@ -123,3 +123,8 @@ out.length+' products'
   clears the receipt and uploads the new file into the same slot. Used for 16 Dec (all 12 re-rendered full-frame and
   rescheduled 12:00/18:00) and American Hip Hop and R&B's ahr-mtr069 (2X8grIjosEA -> hSxLSH_bmag, rebuilt with
   `hiphoprnb-build.yml` input `rebuild`).
+- 15 Dec 2026 evening run (for 16 Dec): 16 Dec was already complete (12 of 12 staged, checksums re-verified, all 12 with a youtube_id),
+  so nothing was rendered. Heal: 12-15 Dec never staged (48 slots; 12-14 Dec expired). A same-day repair of 15 Dec was planned
+  (12 products) but had no images: `skincare-inputs.yml` only prepares tomorrow's date (`collect_inputs.py` already accepts
+  `--date`, the workflow doesn't pass it), `import_inputs.py` only accepts tomorrow, the workspace is refused by the store and
+  its CDN, and a built-in-browser download still stops at a save dialog.
