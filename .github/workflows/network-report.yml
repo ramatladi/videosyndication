@@ -1,0 +1,37 @@
+name: Syndication network report
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13 11,20 * * *'
+  push:
+    branches: [main, codex/network-syndication-27]
+    paths:
+      - '.github/workflows/network-report.yml'
+      - 'network/**'
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: network
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ramatladi/daily-brand-videos
+          ref: syndication-receipts
+          path: audit
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/channels.json
+            /receipts/
+          persist-credentials: false
+      - name: Check source identity, reporting windows and duplicate detection
+        run: python3 -m network.test_report audit/scripts/channels.json
+      - name: Report confirmed and outstanding deliveries
+        run: python3 -m network.report audit
