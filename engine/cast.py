@@ -56,11 +56,13 @@ class Character:
         else:
             top, w = {'gumdrop': (-930, 400), 'box': (-880, 430), 'cup': (-900, 400), 'phone': (-1000, 380),
                       'ghost': (-980, 420), 'pumpkin': (-860, 470), 'egg': (-960, 380), 'ball': (-880, 440),
-                      'toast': (-930, 430), 'football': (-820, 470), 'cake': (-960, 480), 'printer': (-760, 560)}.get(sh, (-930, 400))
+                      'toast': (-930, 430), 'football': (-820, 470), 'cake': (-960, 480), 'printer': (-760, 560),
+                      'gift': (-820, 440), 'robovac': (-560, 600)}.get(sh, (-930, 400))
             self.top, self.width = top, w
             self.head = (0, top + 330, w / 2)
             self.face_y = top + 330
             self.shoulder_y, self.arm_len = top + 520, (110, 100)
+            if sh == 'robovac': self.shoulder_y, self.arm_len = top + 300, (80, 70)
 
     # -------------------------------------------------------- public
     def head_world(self):
@@ -181,6 +183,23 @@ class Character:
             rrect(ctx, -hw * 0.85, -200, hw * 1.7, 60, 14); fs(ctx, shade(c, 0.75), lw=6)
             for k, bc in enumerate(('#43a047', '#fdd835', '#e53935')):
                 ctx.arc(hw - 50 - k * 45, -240, 15, 0, 6.3); src(ctx, bc); ctx.fill()
+        elif sh == 'gift':   # a wrapped present: ribbon cross and a floppy bow that wobbles
+            rib = self.s.get('ribbon', '#ffd54f'); wob = 0.15 * math.sin(getattr(self, '_t', 0.0) * 4)
+            rrect(ctx, -hw, top, w, -90 - top, 30); fs(ctx, c, lw=8)
+            ctx.rectangle(-hw + 50, top + 4, 50, -94 - top); src(ctx, rib); ctx.fill()
+            ctx.rectangle(-hw + 4, top + 560, w - 8, 50); src(ctx, rib); ctx.fill()
+            for sgn in (-1, 1):
+                ctx.save(); ctx.translate(0, top); ctx.rotate(sgn * (0.5 + wob)); ellipse(ctx, sgn * 75, -30, 80, 42); fs(ctx, rib, lw=6); ctx.restore()
+            ellipse(ctx, 0, top - 10, 30, 26); fs(ctx, shade(rib, 0.85), lw=5)
+        elif sh == 'robovac':   # a round robot vacuum: low dome, bumper ring, a little sensor turret, spinning side brushes
+            sp = getattr(self, '_t', 0.0) * 8
+            for sgn in (-1, 1):
+                for k in range(3):
+                    a = sp * sgn + k * 2.09; ctx.move_to(sgn * (hw - 40), -110); ctx.line_to(sgn * (hw - 40) + 70 * math.cos(a), -110 + 22 * math.sin(a))
+                    src(ctx, '#424242'); ctx.set_line_width(6); ctx.stroke()
+            ellipse(ctx, 0, (top - 90) / 2, hw, (-90 - top) / 2); fs(ctx, c, lw=8)
+            rrect(ctx, -60, top - 40, 120, 70, 30); fs(ctx, shade(c, 0.8), lw=6)
+            ctx.arc(0, top - 6, 14, 0, 6.3); src(ctx, '#00e5ff'); ctx.fill()
         elif sh == 'box':
             rrect(ctx, -hw, top, w, -90 - top, 50); fs(ctx, c, lw=8)
             ctx.move_to(-hw + 30, top + 110); ctx.line_to(hw - 30, top + 110); src(ctx, shade(c, 0.8)); ctx.set_line_width(10); ctx.stroke()

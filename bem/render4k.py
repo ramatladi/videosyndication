@@ -237,8 +237,9 @@ def draw_world(t):
             uu = ease((t - (LINES[k + 1]['start'] - 1.6)) / 1.6); walk_lay = {}
             for c in set(lay) | set(nl):
                 a = lay.get(c); b = nl.get(c)
-                if a is None: a = -420 if b < 540 else 1500; uc = ease(uu * 2 - 1)   # arrivals wait for departures
-                elif b is None: b = -420 if a < 540 else 1500; uc = ease(uu * 2)
+                # arrivals wait until departures are fully off screen, so nobody ever walks through anybody (15 Dec 2026)
+                if a is None: a = -1000 if b < 540 else 2100; uc = ease(max(0.0, (uu - 0.5) / 0.5))
+                elif b is None: b = -1000 if a < 540 else 2100; uc = ease(min(1.0, uu / 0.5))
                 else: uc = uu
                 walk_lay[c] = (lerp(a, b, uc), abs(a - b) > 5 and 0 < uc < 1)
     s_base = base_scale(len(lay))

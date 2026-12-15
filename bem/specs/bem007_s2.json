@@ -1,0 +1,228 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9012,
+ "slug": "bem007_s2",
+ "format": "short",
+ "title": "Eighty Dollars of Air",
+ "scene": "arcade",
+ "target_seconds": 68,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr026.master.wav",
+ "music_offset": 40,
+ "music_bpm": 121,
+ "dilemma": "pride (win it yourself, whatever it costs) vs practicality (just buy it for fifteen dollars)",
+ "youtube_title": "He promised to win me the giant teddy bear at the arcade. He won a rubber duck 🧸 #shorts",
+ "description": "Kai promises Lulu he'll win her the giant teddy bear from the claw machine. Eighty dollars later, Lulu just buys it at the counter for fifteen.\nMoral: some guys win the bear; some guys win the girl who buys the bear.\nMusic: \"Opaline Harbour\" by Aurelle Vane (Mirage Tropical Records)\n\n#memes #comedy #cartoon #dating #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "date night",
+  "arcade",
+  "claw machine",
+  "couples",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "kai",
+   "name": "Kai",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "short",
+    "color": "#c62828"
+   },
+   "top": {
+    "color": "#3949ab",
+    "pattern": "hoodie"
+   },
+   "bottom": "#1a237e",
+   "accessories": [
+    "glasses:#212121"
+   ],
+   "eye": "happy"
+  },
+  {
+   "id": "lulu",
+   "name": "Lulu",
+   "kind": "human",
+   "color": "#4a2c1a",
+   "hair": {
+    "style": "curly",
+    "color": "#2b1a10"
+   },
+   "top": {
+    "color": "#ffb300",
+    "pattern": "dots",
+    "pattern_color": "#6a1b9a"
+   },
+   "bottom": "#5d4037",
+   "accessories": [
+    "scarf:#26a69a"
+   ],
+   "brows": "neutral",
+   "eye": "round"
+  },
+  {
+   "id": "teddy",
+   "name": "Teddy",
+   "kind": "animal",
+   "color": "#a1887f",
+   "ears": "bear",
+   "inner": "#ffccbc",
+   "eye": "happy",
+   "scale": 0.8,
+   "accessories": [
+    "bow:#e91e63"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Kai promised Lulu he'd win her the giant teddy bear from the claw machine. One token. Easy.",
+   "scene": "arcade",
+   "cast": [
+    "kai",
+    "lulu"
+   ],
+   "shot": "W",
+   "jump": [
+    "kai"
+   ],
+   "acts": {
+    "kai": "arms_up"
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Forty minutes later, Kai had spent eighty dollars and won a lot of air.",
+   "shot": "kai",
+   "acts": {
+    "kai": "facepalm"
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Lulu pointed at the prize counter. Same bear. Fifteen dollars.",
+   "shot": "lulu",
+   "acts": {
+    "lulu": "point"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Kai said, buying it means nothing. Winning it means everything. Lulu said, it means eighty dollars.",
+   "shot": "TWO",
+   "who": [
+    "kai",
+    "lulu"
+   ],
+   "acts": {
+    "kai": "cross",
+    "lulu": "shrug"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So Lulu bought the bear, and Kai bought more tokens.",
+   "shot": "W",
+   "acts": {
+    "lulu": "hips",
+    "kai": "arms_up"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "At the bus stop, Lulu waited with the giant bear and two hot cocoas.",
+   "scene": "bus_stop",
+   "cast": [
+    "lulu",
+    "teddy"
+   ],
+   "shot": "W",
+   "after": "whoosh"
+  },
+  {
+   "spk": "nar",
+   "text": "Then Kai ran up, holding his prize high. A rubber duck. A small one.",
+   "cast": [
+    "kai",
+    "lulu"
+   ],
+   "shot": "kai",
+   "jump": [
+    "kai"
+   ],
+   "acts": {
+    "kai": "arms_up"
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "The bus was late. Kai danced for the bear, hoping it would agree he'd basically won it. The bear stayed neutral.",
+   "shot": "W",
+   "dance": 10,
+   "cast": [
+    "kai",
+    "teddy"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "Kai asked if the bear could at least tell people he won it. Lulu said, the bear doesn't lie.",
+   "shot": "TWO",
+   "who": [
+    "lulu",
+    "teddy"
+   ],
+   "laugh": [
+    "lulu"
+   ],
+   "acts": {
+    "teddy": "shrug"
+   },
+   "after": "rimshot",
+   "cast": [
+    "lulu",
+    "teddy"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "Some guys win the bear. Some guys win the girl who buys the bear.",
+   "shot": "W",
+   "acts": {
+    "kai": "facepalm",
+    "lulu": "hips"
+   },
+   "cast": [
+    "kai",
+    "lulu"
+   ]
+  }
+ ]
+}

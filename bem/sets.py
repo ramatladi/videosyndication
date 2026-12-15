@@ -7,7 +7,8 @@ from cast import hexc, src, ellipse, fs, rrect, shade
 from scenes import vgrad, glow, floor_boards, window, plant, FLOOR_Y, X0, X1, Y0, Y1
 
 NEW = ['food_truck', 'laundromat', 'rooftop_night', 'gym', 'backyard', 'arcade',
-       'snow_driveways', 'diner', 'ice_night', 'dog_park']   # last four added 14 Dec 2026
+       'snow_driveways', 'diner', 'ice_night', 'dog_park',   # these four added 14 Dec 2026
+       'attic', 'post_office', 'dining_room', 'appliance_store', 'bus_stop']   # added 15 Dec 2026
 
 
 def _string_lights(ctx, t, y0=380, amp=40, cols=('#ff5252', '#ffd740', '#69f0ae', '#40c4ff')):
@@ -268,5 +269,128 @@ def draw(ctx, name, t):
         for i in range(60):   # leaves drifting
             lx = rng.uniform(X0, X1) + 40 * math.sin(t * 0.8 + i); ly = (rng.uniform(Y0, Y1) + t * 50) % (Y1 - Y0) + Y0
             ellipse(ctx, lx, ly, 14, 8); src(ctx, rng.choice(['#ef6c00', '#f9a825', '#d84315', '#8d6e63']), 0.85); ctx.fill()
+
+    elif name == 'attic':   # cosy attic under sloped beams, a round window, towers of unopened gift boxes, a hanging bulb
+        vgrad(ctx, Y0, FLOOR_Y, '#a1887f', '#d7ccc8')
+        for k in range(-6, 14):   # wall planks
+            ctx.rectangle(k * 140, Y0, 6, FLOOR_Y - Y0); src(ctx, '#795548', 0.35); ctx.fill()
+        ctx.move_to(X0, 300); ctx.line_to(540, -300); ctx.line_to(X1, 300); ctx.line_to(X1, Y0); ctx.line_to(X0, Y0); ctx.close_path(); src(ctx, '#4e342e'); ctx.fill()
+        for k in range(7):   # sloped rafters
+            off = k * 120
+            ctx.move_to(X0, 300 + off * 0.2); ctx.line_to(540, -300 + off * 0.0); src(ctx, '#3e2723'); ctx.set_line_width(26); ctx.stroke()
+        ctx.move_to(X0, 300); ctx.line_to(540, -300); ctx.line_to(X1, 300); src(ctx, '#5d4037'); ctx.set_line_width(40); ctx.stroke()
+        ellipse(ctx, 540, 300, 130, 130); fs(ctx, '#bbdefb', '#5d4037', 18)   # round window
+        ctx.move_to(410, 300); ctx.line_to(670, 300); ctx.move_to(540, 170); ctx.line_to(540, 430); src(ctx, '#5d4037'); ctx.set_line_width(12); ctx.stroke()
+        ctx.move_to(540, -300); ctx.line_to(540, 520); src(ctx, '#212121'); ctx.set_line_width(4); ctx.stroke()
+        ellipse(ctx, 540, 545, 26, 34); src(ctx, '#fff59d'); ctx.fill(); glow(ctx, 540, 545, 320, (1, 0.95, 0.6), 0.25 + 0.04 * math.sin(t * 5))
+        cols = ['#e53935', '#43a047', '#1e88e5', '#fdd835', '#8e24aa', '#fb8c00', '#00acc1']
+        for tower, bx in enumerate((-460, -230, 1060, 1290)):   # towers of gifts he never opened
+            y = FLOOR_Y; n = 5 + tower % 2
+            for j in range(n):
+                w = rng.uniform(150, 210); h = rng.uniform(100, 150); c = rng.choice(cols); x = bx + rng.uniform(-15, 15)
+                rrect(ctx, x, y - h, w, h, 8); fs(ctx, c, lw=5)
+                ctx.rectangle(x + w / 2 - 10, y - h, 20, h); src(ctx, '#fff8e1'); ctx.fill()
+                ctx.rectangle(x, y - h / 2 - 9, w, 18); src(ctx, '#fff8e1'); ctx.fill()
+                y -= h
+            ellipse(ctx, bx + 70, y - 14, 34, 18); src(ctx, '#fff8e1'); ctx.fill(); ellipse(ctx, bx + 120, y - 14, 34, 18); src(ctx, '#fff8e1'); ctx.fill()
+        vgrad(ctx, FLOOR_Y, Y1, '#8d6e63', '#5d4037')
+        for x in range(-500, 1600, 180): ctx.rectangle(x, FLOOR_Y, 5, Y1 - FLOOR_Y); src(ctx, '#3e2723', 0.4); ctx.fill()
+        for i in range(30):   # dust motes in the window light
+            dx = rng.uniform(300, 800) + 30 * math.sin(t * 0.6 + i); dy = rng.uniform(300, 1100) + 20 * math.cos(t * 0.5 + i)
+            ctx.arc(dx, dy, 4, 0, 6.3); src(ctx, '#fffde7', 0.6); ctx.fill()
+    elif name == 'post_office':   # busy parcel counter in December: wall of little mail lockers, a scale, parcel piles, queue posts
+        vgrad(ctx, Y0, FLOOR_Y, '#cfd8dc', '#eceff1')
+        ctx.rectangle(X0, Y0, X1 - X0, 120); src(ctx, '#1565c0'); ctx.fill()
+        for r in range(6):   # wall of little lockers with round knobs
+            for c in range(-3, 13):
+                x = c * 110 - 60; y = 40 + r * 90
+                rrect(ctx, x, y, 96, 78, 6); fs(ctx, '#b0bec5', '#78909c', 4)
+                ctx.arc(x + 76, y + 40, 7, 0, 6.3); src(ctx, '#ffca28'); ctx.fill()
+        rrect(ctx, 380, -230, 320, 200, 20); fs(ctx, '#ffffff', '#1565c0', 8)   # envelope icon sign
+        ctx.move_to(400, -210); ctx.line_to(540, -110); ctx.line_to(680, -210); src(ctx, '#1565c0'); ctx.set_line_width(8); ctx.stroke()
+        rrect(ctx, X0, 700, X1 - X0, 90, 10); fs(ctx, '#1e88e5', lw=6)   # counter top
+        ctx.rectangle(X0, 790, X1 - X0, 460); src(ctx, '#1565c0'); ctx.fill()
+        rrect(ctx, 60, 640, 180, 60, 8); fs(ctx, '#e0e0e0', lw=5); ctx.arc(150, 630, 22, 3.14, 0); src(ctx, '#e53935'); ctx.fill()   # scale
+        for px, py, w, h, c in ((-420, 500, 200, 200, '#d7a86e'), (-260, 560, 150, 140, '#c49158'), (820, 520, 220, 180, '#d7a86e'),
+                                (1010, 580, 140, 120, '#e57373'), (1180, 540, 230, 160, '#c49158')):
+            rrect(ctx, px, py, w, h, 8); fs(ctx, c, lw=5); ctx.rectangle(px, py + h / 2 - 8, w, 16); src(ctx, '#8d6e63', 0.6); ctx.fill()
+        for qx in (-380, 300, 980, 1460):   # queue posts with a rope
+            ctx.rectangle(qx - 10, 1000, 20, 250); src(ctx, '#b0bec5'); ctx.fill(); ellipse(ctx, qx, 995, 22, 22); src(ctx, '#eceff1'); ctx.fill()
+        for a, b in ((-380, 300), (980, 1460)):
+            ctx.move_to(a, 1010); ctx.curve_to(a + 120, 1090, b - 120, 1090, b, 1010); src(ctx, '#c62828'); ctx.set_line_width(12); ctx.stroke()
+        vgrad(ctx, FLOOR_Y, Y1, '#b0bec5', '#90a4ae')
+        for r in range(10):
+            for c in range(-5, 16):
+                if (r + c) % 2: ctx.rectangle(c * 110, FLOOR_Y + r * 110, 110, 110); src(ctx, '#cfd8dc'); ctx.fill()
+    elif name == 'dining_room':   # family holiday dinner: striped wallpaper, a snowy window, garland, candles, a long laden table
+        vgrad(ctx, Y0, FLOOR_Y, '#7b1f2a', '#a33a3f')
+        for k in range(-6, 16): ctx.rectangle(k * 120, Y0, 40, FLOOR_Y - Y0); src(ctx, '#ffffff', 0.06); ctx.fill()
+        for wx in (-200, 980):
+            rrect(ctx, wx, 120, 300, 420, 14); fs(ctx, '#1a237e', '#f5f5f5', 14)
+            ctx.move_to(wx + 150, 120); ctx.line_to(wx + 150, 540); ctx.move_to(wx, 330); ctx.line_to(wx + 300, 330); src(ctx, '#f5f5f5'); ctx.set_line_width(10); ctx.stroke()
+            for i in range(14):
+                sx = wx + 20 + (i * 53) % 260; sy = 140 + ((i * 97 + t * 60) % 380); ctx.arc(sx, sy, 5, 0, 6.3); src(ctx, '#ffffff'); ctx.fill()
+        for i in range(30):   # garland swags
+            gx = -480 + i * 72; gy = 40 + 40 * abs(math.sin(i * 0.5))
+            ellipse(ctx, gx, gy, 46, 26); src(ctx, '#2e7d32'); ctx.fill()
+            if i % 3 == 0: ctx.arc(gx, gy + 20, 12, 0, 6.3); src(ctx, '#ffd54f'); ctx.fill(); glow(ctx, gx, gy + 20, 50, (1, 0.9, 0.5), 0.25 + 0.1 * math.sin(t * 2 + i))
+        ctx.rectangle(X0, 760, X1 - X0, 40); src(ctx, '#fafafa'); ctx.fill()   # tablecloth edge (table behind the cast)
+        ctx.rectangle(X0, 800, X1 - X0, 300); src(ctx, '#f5f5f5'); ctx.fill(); ctx.rectangle(X0, 1100, X1 - X0, 150); src(ctx, '#4e342e'); ctx.fill()
+        for k, dx in enumerate(range(-420, 1560, 260)):
+            ellipse(ctx, dx, 760, 90, 22); fs(ctx, '#ffffff', '#9e9e9e', 3)
+            if k % 2: ellipse(ctx, dx, 735, 55, 35); src(ctx, '#e0a040'); ctx.fill()   # roast potatoes / pies
+            else: ellipse(ctx, dx, 740, 50, 22); src(ctx, '#66bb6a'); ctx.fill()
+        for cx in (-290, 250, 830, 1350):   # candles
+            rrect(ctx, cx - 14, 620, 28, 130, 6); src(ctx, '#fff8e1'); ctx.fill()
+            ellipse(ctx, cx, 600 + 3 * math.sin(t * 9 + cx), 12, 22); src(ctx, '#ffb300'); ctx.fill(); glow(ctx, cx, 600, 90, (1, 0.8, 0.4), 0.35)
+        vgrad(ctx, FLOOR_Y, Y1, '#6d4c41', '#4e342e')
+        for x in range(-500, 1600, 200): ctx.rectangle(x, FLOOR_Y, 5, Y1 - FLOOR_Y); src(ctx, '#3e2723', 0.4); ctx.fill()
+    elif name == 'appliance_store':   # bright appliance store: fridges and washers in rows, glowing screens, a spot-lit display platform
+        vgrad(ctx, Y0, FLOOR_Y, '#e3f2fd', '#ffffff')
+        for i in range(10):
+            rrect(ctx, -460 + i * 220, -260, 150, 24, 10); src(ctx, '#ffffff'); ctx.fill(); glow(ctx, -385 + i * 220, -240, 180, (1, 1, 1), 0.25)
+        for k, x in enumerate(range(-480, 1580, 190)):   # back row: screens on the wall
+            rrect(ctx, x, 80, 170, 110, 8); src(ctx, '#212121'); ctx.fill()
+            ph = t * 0.7 + k
+            ctx.rectangle(x + 10, 90, 150, 90)
+            g = cairo.LinearGradient(x, 90, x + 150, 180)
+            g.add_color_stop_rgb(0, 0.3 + 0.3 * math.sin(ph), 0.5, 0.9); g.add_color_stop_rgb(1, 0.9, 0.4 + 0.3 * math.cos(ph), 0.6)
+            ctx.set_source(g); ctx.fill()
+        for k, x in enumerate(range(-480, 1580, 240)):   # fridges and washers
+            if k % 2:
+                rrect(ctx, x, 380, 200, 600, 22); fs(ctx, '#eceff1', '#90a4ae', 6); ctx.rectangle(x + 10, 600, 180, 6); src(ctx, '#90a4ae'); ctx.fill()
+                rrect(ctx, x + 165, 430, 14, 120, 6); src(ctx, '#78909c'); ctx.fill()
+            else:
+                rrect(ctx, x, 680, 200, 300, 18); fs(ctx, '#fafafa', '#90a4ae', 6)
+                ellipse(ctx, x + 100, 840, 70, 70); fs(ctx, '#b3e5fc', '#607d8b', 8)
+        ctx.rectangle(X0, 980, X1 - X0, 270); src(ctx, '#cfd8dc'); ctx.fill()   # shelf base
+        for k in range(8):   # little price-tag shapes (blank) on the shelf edge
+            rrect(ctx, -440 + k * 270, 1010, 80, 46, 6); src(ctx, '#ffeb3b'); ctx.fill()
+        vgrad(ctx, FLOOR_Y, Y1, '#f5f5f5', '#e0e0e0')
+        ellipse(ctx, 540, FLOOR_Y + 160, 520, 90); src(ctx, '#ffffff', 0.8); ctx.fill(); glow(ctx, 540, FLOOR_Y + 160, 600, (1, 1, 0.9), 0.15)
+    elif name == 'bus_stop':   # winter evening bus stop: glass shelter with a bench, a street lamp, lit windows, light snow
+        vgrad(ctx, Y0, FLOOR_Y, '#283593', '#7986cb')
+        x = -500
+        while x < 1580:   # buildings behind
+            w = rng.uniform(220, 340); h = rng.uniform(600, 1100)
+            ctx.rectangle(x, FLOOR_Y - h, w - 12, h); src(ctx, rng.choice(['#3949ab', '#303f9f', '#5c6bc0'])); ctx.fill()
+            for yy in range(int(FLOOR_Y - h + 40), FLOOR_Y - 260, 110):
+                for xx in range(int(x + 20), int(x + w - 70), 90):
+                    rrect(ctx, xx, yy, 50, 62, 4); src(ctx, '#ffe082' if rng.random() < 0.55 else '#1a237e'); ctx.fill()
+            x += w
+        ctx.rectangle(-60, 560, 1200, 30); src(ctx, '#455a64'); ctx.fill()   # shelter roof
+        for px in (-40, 1100): ctx.rectangle(px, 590, 24, 660); src(ctx, '#607d8b'); ctx.fill()
+        ctx.rectangle(-16, 600, 1116, 400); src(ctx, '#b3e5fc', 0.18); ctx.fill()   # glass
+        rrect(ctx, 150, 1000, 760, 40, 10); fs(ctx, '#8d6e63', lw=5)   # bench (behind the cast)
+        for lx in (190, 850): ctx.rectangle(lx, 1040, 22, 210); src(ctx, '#5d4037'); ctx.fill()
+        ctx.rectangle(1380, 300, 24, 950); src(ctx, '#263238'); ctx.fill()   # street lamp
+        rrect(ctx, 1340, 260, 104, 60, 14); src(ctx, '#263238'); ctx.fill(); glow(ctx, 1392, 330, 300, (1, 0.9, 0.6), 0.35)
+        rrect(ctx, -380, 420, 60, 60, 30); src(ctx, '#ffffff'); ctx.fill()   # round stop sign, a bus icon shape (no lettering)
+        rrect(ctx, -365, 438, 30, 22, 5); src(ctx, '#1e88e5'); ctx.fill(); ctx.rectangle(-353, 480, 8, 770); src(ctx, '#90a4ae'); ctx.fill()
+        vgrad(ctx, FLOOR_Y, Y1, '#cfd8dc', '#90a4ae')
+        ctx.rectangle(X0, FLOOR_Y, X1 - X0, 30); src(ctx, '#eceff1'); ctx.fill()
+        for i in range(90):
+            sx = (rng.uniform(X0, X1) + 30 * math.sin(t + i)); sy = (rng.uniform(Y0, FLOOR_Y) + t * 80 * rng.uniform(0.6, 1.2)) % (FLOOR_Y - Y0) + Y0
+            ctx.arc(sx, sy, rng.uniform(3, 7), 0, 6.3); src(ctx, '#ffffff', 0.85); ctx.fill()
     else:
         raise ValueError(f'unknown bem set {name}')

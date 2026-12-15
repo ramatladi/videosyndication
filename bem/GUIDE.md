@@ -33,11 +33,14 @@ Cast-engine JSON (see engine/audio.py) plus:
   screen; arrivals walk in after departures walk out), `"shot"`: `W` | `<char id>` | `TWO` + `"who"`, `"acts"` {id: gesture:
   wave, point, shrug, arms_up, cross, hips, facepalm, think}, `"jump"` [ids], `"laugh"` [ids], `"after"` (sfx), `"dance"` seconds.
 - Props the joke depends on should be on screen: draw them into the set (bem/sets.py) or cast them as a non-speaking mascot
-  (`"kind": "mascot", "shape": "printer"`, a box, a cup...) or an animal (`"kind": "animal", "ears": "dog"`).
-- Shorts: keep at most 2 characters on screen at a time (3 crowd the 9:16 frame); the camera fits everyone whole.
+  (`"kind": "mascot", "shape": "printer"`, `gift` (with `"ribbon"`), `robovac`, a box, a cup...) or an animal (`"kind": "animal", "ears": "dog"`).
+- Shorts: keep at most 2 characters on screen at a time (3 crowd the 9:16 frame and the zoomed-out camera shows a black band
+  below the set, seen 15 Dec 2026); the camera fits everyone whole. Swap who is on screen line by line instead.
+- Arrivals walk in only after departures are fully off screen (render4k.py, 15 Dec 2026), so nobody walks through anybody.
 Sets: engine/scenes.py (studio, kitchen, living_room, office, street_night, park_day, bedroom, barn, snowy_street,
 cozy_cabin, winter_market, halloween_porch) and bem/sets.py (food_truck, laundromat, rooftop_night, gym, backyard, arcade,
-added 13 Dec 2026; snow_driveways, diner, ice_night, dog_park, added 14 Dec 2026). Add new sets to bem/sets.py (no lettering)
+added 13 Dec 2026; snow_driveways, diner, ice_night, dog_park, added 14 Dec 2026; attic, post_office, dining_room, appliance_store,
+bus_stop, added 15 Dec 2026). Add new sets to bem/sets.py (no lettering)
 when these run out; preview one with a 0.5-scale cairo surface translated by (500, 300) before rendering.
 - `target_seconds` is a ceiling checked against the narration's natural length: a 10-line Short runs about 55-60 s and an
   18-line video about 115 s at tempo 1.06, so set it with headroom or the audio step stops with SCRIPT TOO LONG.
