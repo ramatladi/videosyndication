@@ -2,7 +2,7 @@
  "format": "short",
  "field": "Ecology & Wildlife",
  "url": "https://globalnewsflix.com/f/d300c425f5ca8ed4/mixing-two-ways-of-updating-a-population-lets-cooperation-evolve-on-star-shaped-",
- "title": "How helping can spread in a star-shaped group",
+ "title": "How helping can spread",
  "seo_title": "How Does Cooperation Evolve? Evolutionary Game Theory on a Star Network Explained",
  "hook": "Free riders take the benefits and pay nothing. So how can helping ever spread through a group?",
  "summary": "How cooperation evolves, explained in 3D: new mathematics shows that on a star-shaped network, two ways of renewing a population each fail to favor helpers alone, but mixing them can let cooperation evolve.",
@@ -44,7 +44,7 @@
    "params": {
     "mode": "updates",
     "leaves": 8,
-    "switch": 0.55
+    "switch": 0.6
    },
    "say": "Now the group renews itself, in one of two ways. Death first means a random member dies, and a neighbor's offspring fills the gap. An empty leaf always becomes a copy of the hub. Birth first means someone reproduces, and the offspring replaces a neighbor. A leaf's offspring always takes over the hub."
   },
@@ -54,22 +54,22 @@
     "kind": "valley",
     "color": "cyan",
     "y_label": "benefit needed",
-    "x_start": "death first",
+    "x_start": "all death first",
     "x_label": "more birth first",
     "markers": [
      {
-      "x": 0.5,
+      "x": 0.107,
       "label": "best mix"
      }
     ]
    },
-   "say": "Here's the surprise. On a star, neither rule on its own lets helping take hold. But mix them, and a window opens. This curve shows how many times bigger than the cost the benefit must be. Near either end, it shoots up. In between, it drops."
+   "say": "Here's the surprise. On a star, neither rule on its own lets helping take hold. But mix them, and a window opens. This curve shows how many times bigger than the cost the benefit must be. With death first alone, it shoots up out of reach. Add just a little birth first, and it drops to its lowest point. Add more, and it climbs again."
   },
   {
    "type": "stat",
    "params": {
     "value": "13.7×",
-    "label": "benefit vs cost, at best"
+    "label": "benefit needed vs cost"
    },
    "say": "At the best mix, in a very large group, the benefit needs to be about thirteen point seven times the cost. And that best mix is almost all death first, with just an occasional birth first step."
   },
@@ -90,5 +90,6 @@
    },
    "say": "This is pure math on a very simple shape. The effect is small, it fails in groups of six or fewer, and real networks are far messier. Still, it shows that the way a group renews itself can decide whether helping spreads."
   }
- ]
+ ],
+ "rev": 2
 }

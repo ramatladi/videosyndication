@@ -575,7 +575,7 @@ def s_surface(R, t, dur, p):
 
 def s_curve(R, t, dur, p):
     """A growing curve on 3D axes: 'exp', 'logistic', 'decay', 'sine', 'linear', 'step'. Markers: [{"x":0..1,"label":".."}].
-    'valley' = the critical benefit-to-cost ratio 8 + 2t + 4/t on a log scale (high at both ends, lowest in the middle).
+    'valley' = the critical benefit-to-cost ratio 8 + 2t + 4/t for t = 0.15..12 (steep fall, lowest at x = 0.107, slow climb).
     "x_label"/"x_start" name the right/left end of the axis.
     "level": 0..1 caps the main curve (e.g. 0.66 for 66% on a 0-100% axis; add "y_label").
     Compare two curves: "kind2" ('slow', 'flat', 'early', 'logistic', 'linear', 'exp', 'decay', 'loser' = rises with the first then dies away: a competition one side wins), "label1", "label2", "color2"."""
@@ -585,7 +585,7 @@ def s_curve(R, t, dur, p):
     f = {"exp": lambda x: (np.exp(3.2 * x) - 1) / (math.exp(3.2) - 1), "logistic": lambda x: 1 / (1 + np.exp(-10 * (x - 0.45))),
          "decay": lambda x: np.exp(-4 * x), "sine": lambda x: 0.5 + 0.45 * np.sin(4 * math.pi * x), "linear": lambda x: x,
          "step": lambda x: (x > 0.5).astype(float) * 0.85 + 0.05,
-         "valley": lambda x: (8 + 4 * math.sqrt(2) * np.cosh(4.4 * (x - 0.5))) / 35}.get(kind, lambda x: x)
+         "valley": lambda x: (8 + 2 * (0.15 + 11.85 * x) + 4 / (0.15 + 11.85 * x)) / 35}.get(kind, lambda x: x)
     ys = f(xs) * float(p.get("level", 1.0))  # "level": where the main curve levels off, as a share of the axis
     Wd, Ht = 3.6, 2.2
     ox, oy = -Wd / 2, -0.9
@@ -1219,11 +1219,11 @@ def s_star(R, t, dur, p):
         ev += [(sw + 0.2 + step2 * k, "bd", (2 * k + 5 if k % 2 == 0 else 2 * k) % n) for k in range(int((dur - sw - 0.4) / step2 + 0.01))]
         tag = "death first" if t < sw else "birth first"
     elif mode == "mix":
-        todo = [i for i in range(n) if not leaf[i]]
+        todo = [i for i in range(n) if not leaf[i]][:-2]  # two free riders are left for the second half
         step = max(1.0, (sw - 0.6) / max(1, len(todo)))
         ev = [(0.6 + step * k, "db", i) for k, i in enumerate(todo) if 0.6 + step * (k + 1) <= sw + 0.1]
         ev += [(sw + 0.3 + 0.75 * k, "out", (3 * k) % n) for k in range(max(0, int((dur - sw - 1.0) / 0.75)))]
-        tag = "leaves copy the hub" if t < sw else "the hub reproduces most"
+        tag = "leaves copy the hub" if t < sw else "the hub reproduces more often"
     if mode == "updates" and t >= sw:
         leaf = [i % 4 == 1 and 1 or 0 for i in range(n)]
         leaf[5 % n] = 1
@@ -1248,6 +1248,8 @@ def s_star(R, t, dur, p):
                 travel.append((at[i] * (1 - ease(u)), leaf[i]))
         elif u < 1:
             travel.append((at[i] * ease(u), hub))
+        else:
+            leaf[i] = hub
     for q in at:
         R.line((0, 0, 0), q, "grey", 0.025, 0.7)
     for i, q in enumerate(at):

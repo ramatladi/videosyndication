@@ -110,9 +110,10 @@
    "params": {
     "kind": "decay",
     "kind2": "flat",
-    "label1": "this pattern works",
+    "label1": "works",
     "label2": "equally likely: fails",
-    "y_label": "how common"
+    "y_label": "how common",
+    "x_label": "longer fuse"
    },
    "say": "And that pattern of lengths is special. With three or more outcomes, it's the only one that gives the right odds every time. Make every length equally likely instead, and the odds come out wrong."
   },
@@ -143,7 +144,8 @@
     ],
     "label": "a model, not a real device"
    },
-   "say": "The fuses aren't real parts inside a machine. This is a mathematical model, not a lab experiment. But it shows how quantum odds could come from tiny random differences in the measurement itself."
+   "say": "The fuses aren't real parts inside a machine. This is a mathematical model, not a lab experiment. But it shows how quantum odds could come from random differences in how each measurement plays out."
   }
- ]
+ ],
+ "rev": 2
 }
