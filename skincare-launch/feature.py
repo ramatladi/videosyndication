@@ -230,7 +230,7 @@ def scene_frame(v, index):
             ImageDraw.Draw(frame).rounded_rectangle((cx_, cy_, cx_ + cw, cy_ + ch), radius=48, fill='white')
             sub = ImageOps.contain(ph, (cw - 80, ch - 80), Image.Resampling.LANCZOS)
             frame.paste(sub, (cx_ + (cw - sub.width) // 2, cy_ + (ch - sub.height) // 2))
-    elif not bookend:
+    elif True:   # bookends too (15 Dec 2026 review: the opening/closing packshot was still a small white card)
         # Sello (15 Dec 2026): no small picture on a blurred backdrop. The store image is shown as large as the
         # frame allows (clear of the site mark), and the rest of the frame continues the image's own edges: a plain
         # studio background is extended in its own colour, a photo by a soft blur of itself. Nothing is cropped.
