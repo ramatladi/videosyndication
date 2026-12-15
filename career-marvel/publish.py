@@ -38,15 +38,15 @@ def stage(item):
     log('verified media',item['format'])
     return dest
 
-if not env.get('CHANNEL') or not env.get('REFRESH'):
-    log('missing',*[k for k in ['CHANNEL','REFRESH'] if not env.get(k)])
+if not env.get('REFRESH'):
+    log('missing Career Marvel refresh token')
     request=json.loads(Path('career-marvel/request.json').read_text())
     for entry in request.get('items',[]):
         stage(entry)
     require(False,'waiting for Career Marvel registration')
-for key in ['CLIENT','CLIENT_SECRET','CHANNEL','REFRESH']:
+for key in ['CLIENT','CLIENT_SECRET','REFRESH']:
     require(env.get(key),'missing '+key)
-require(env['CHANNEL']==cid,'channel secret mismatch')
+require(not env.get('CHANNEL') or env['CHANNEL']==cid,'channel secret mismatch')
 token=checked(requests.post('https://oauth2.googleapis.com/token',data=dict(client_id=env['CLIENT'],client_secret=env['CLIENT_SECRET'],refresh_token=env['REFRESH'],grant_type='refresh_token'),timeout=30)).json()['access_token']
 auth={'Authorization':'Bearer '+token}
 def get(endpoint,**params):
@@ -63,7 +63,7 @@ def existing():
     records=[]
     page=''
     while True:
-        p=get('playlistItems',playlistId=playlist,part='contentDetails',maxResults=50,pageToken=page)
+        p=get('playlistItems',playlistId=playlist,part='contentDetails',maxResults=50,**({'pageToken':page} if page else {}))
         ids=[x['contentDetails']['videoId'] for x in p['items']]
         records.extend(videos(ids))
         page=p.get('nextPageToken')
