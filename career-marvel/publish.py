@@ -24,6 +24,26 @@ def checked(r):
 
 cid='UCxb1uOQ2AHPrEx5QPzJHoyA'
 env=os.environ
+def stage(item):
+    dest=Path('/tmp')/('cm-'+item['format']+'.mp4')
+    digest=hashlib.sha256()
+    with dest.open('wb') as f:
+        for sha in item['blobs']:
+            require(re.fullmatch('[0-9a-f]{40}',sha),'invalid blob')
+            url='https://api.github.com/repos/ramatladi/videosyndication/git/blobs/'+sha
+            data=checked(requests.get(url,headers={'Authorization':'Bearer '+env['GH_READ'],'Accept':'application/vnd.github.raw+json'},timeout=60)).content
+            digest.update(data)
+            f.write(data)
+    require(digest.hexdigest()==item['sha256'],'checksum mismatch')
+    log('verified media',item['format'])
+    return dest
+
+if not env.get('CHANNEL') or not env.get('REFRESH'):
+    log('missing',*[k for k in ['CHANNEL','REFRESH'] if not env.get(k)])
+    request=json.loads(Path('career-marvel/request.json').read_text())
+    for entry in request.get('items',[]):
+        stage(entry)
+    require(False,'waiting for Career Marvel registration')
 for key in ['CLIENT','CLIENT_SECRET','CHANNEL','REFRESH']:
     require(env.get(key),'missing '+key)
 require(env['CHANNEL']==cid,'channel secret mismatch')
@@ -54,20 +74,6 @@ def existing():
 rows=existing()
 for v in rows[:5]:
     log(v['id'],v['status']['privacyStatus'],v['status']['uploadStatus'])
-
-def stage(item):
-    dest=Path('/tmp')/('cm-'+item['format']+'.mp4')
-    digest=hashlib.sha256()
-    with dest.open('wb') as f:
-        for sha in item['blobs']:
-            require(re.fullmatch('[0-9a-f]{40}',sha),'invalid blob')
-            url='https://api.github.com/repos/ramatladi/videosyndication/git/blobs/'+sha
-            data=checked(requests.get(url,headers={'Authorization':'Bearer '+env['GH_READ'],'Accept':'application/vnd.github.raw+json'},timeout=60)).content
-            digest.update(data)
-            f.write(data)
-    require(digest.hexdigest()==item['sha256'],'checksum mismatch')
-    log('verified media',item['format'])
-    return dest
 
 def upload(item,path):
     snippet=dict(title=item['title'],description=item['description'],tags=item['tags']+[item['marker']],categoryId='27',defaultLanguage='en-US',defaultAudioLanguage='en-US')
