@@ -54,3 +54,66 @@ def existing():
 rows=existing()
 for v in rows[:5]:
     log(v['id'],v['status']['privacyStatus'],v['status']['uploadStatus'])
+
+def stage(item):
+    dest=Path('/tmp')/('cm-'+item['format']+'.mp4')
+    digest=hashlib.sha256()
+    with dest.open('wb') as f:
+        for sha in item['blobs']:
+            require(re.fullmatch('[0-9a-f]{40}',sha),'invalid blob')
+            url='https://api.github.com/repos/ramatladi/videosyndication/git/blobs/'+sha
+            data=checked(requests.get(url,headers={'Authorization':'Bearer '+env['GH_READ'],'Accept':'application/vnd.github.raw+json'},timeout=60)).content
+            digest.update(data)
+            f.write(data)
+    require(digest.hexdigest()==item['sha256'],'checksum mismatch')
+    log('verified media',item['format'])
+    return dest
+
+def upload(item,path):
+    snippet=dict(title=item['title'],description=item['description'],tags=item['tags']+[item['marker']],categoryId='27',defaultLanguage='en-US',defaultAudioLanguage='en-US')
+    status=dict(privacyStatus='public',selfDeclaredMadeForKids=False,containsSyntheticMedia=True)
+    init=checked(requests.post('https://www.googleapis.com/upload/youtube/v3/videos',params=dict(uploadType='resumable',part='snippet,status'),json=dict(snippet=snippet,status=status),headers={**auth,'X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':str(path.stat().st_size)},timeout=45))
+    url=init.headers['Location']
+    require(urlparse(url).scheme=='https' and urlparse(url).hostname.endswith('.googleapis.com'),'invalid upload destination')
+    with path.open('rb') as f:
+        v=checked(requests.put(url,headers={**auth,'Content-Type':'video/mp4'},data=f,timeout=300,allow_redirects=False)).json()
+    log('insert',item['format'],v['id'],v['status']['privacyStatus'])
+    return v['id']
+
+def release():
+    req=json.loads(Path('career-marvel/request.json').read_text())
+    if req['mode']=='check':
+        return
+    require(req['mode']=='publish' and req['channel']==cid,'wrong request')
+    require([i['format'] for i in req['items']]==['full','short'],'invalid pair')
+    todo=[]
+    ids=[]
+    for i in req['items']:
+        matches=[v['id'] for v in rows if i['marker'] in v['snippet'].get('tags',[]) or v['snippet']['title']==i['title']]
+        if matches:
+            log('already on channel',matches[0])
+            ids.append(matches[0])
+        else:
+            todo.append((i,stage(i)))
+    for i,path in todo:
+        ids.append(upload(i,path))
+    for attempt in range(40):
+        results=videos(ids)
+        done=0
+        for v in results:
+            s=v['status']
+            require(v['snippet']['channelId']==cid,'unexpected channel')
+            log('result',v['id'],s['privacyStatus'],s['uploadStatus'],v['contentDetails']['duration'])
+            require(s['uploadStatus'] in ('uploaded','processed'),'processing failed')
+            if s['uploadStatus']=='processed' and s['privacyStatus']=='public':
+                done+=1
+        if done==2:
+            log('both public and processed')
+            return
+        time.sleep(12)
+    require(False,'verification pending')
+try:
+    release()
+except Exception as exc:
+    log('release error',type(exc).__name__)
+    sys.exit(1)
