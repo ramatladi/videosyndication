@@ -34,10 +34,9 @@ Each day has four audiences (primary, high-school, university, working), each wi
 3. Accuracy review (`REVIEW.md`) by a separate agent, then `review.py approve` releases each item.
 4. `.github/workflows/nunadyk-upload.yml` (hourly at :53) uploads approved items at their slot (channel key NUNAGAMING).
 
-## One-time sign-in (Sello, on his own computer)
-    python3 skincare-daily/yt_auth.py path/to/client_secret_XXXX.json NUNAGAMING --keep-shared-client
-Pick the **Nuna Gaming** channel (@NunaGamingOfficial) on Google's page and Allow. Until then approved videos wait
-on the media branch ("not signed in yet") and post once the sign-in exists.
+## Sign-in
+None needed here: the channel's sign-in already lives in daily-brand-videos (it also posts the game
+walkthroughs). To check an upload, see that repo's "Nuna Gaming Did you know publish" runs (NUNADYK_UPLOADED lines).
 
 ## Plan format
 ```json

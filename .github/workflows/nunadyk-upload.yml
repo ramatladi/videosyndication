@@ -1,11 +1,11 @@
 name: Nuna Gaming Did you know upload
+# RETIRED as the publisher (15 Dec 2026): uploads now run from ramatladi/daily-brand-videos
+# (.github/workflows/nunadyk-publish.yml), which holds the channel's working sign-in. Manual runs only.
 # Publishes approved Nuna Gaming Did you know? videos (media branch nunadyk/<DATE>/manifest.json) to @NunaGamingOfficial
 # with the Google upload app (YouTube Data API): Short at 15:00, video at 19:00 SAST; overdue ones post now, an hour apart.
 # Logic: skincare-daily/yt_publish.py. Secrets (written by skincare-daily/yt_auth.py ... NUNAGAMING --keep-shared-client):
 # YT_SK_CLIENT_ID, YT_SK_CLIENT_SECRET (shared app), YT_SK_REFRESH_NUNAGAMING, YT_SK_CHANNEL_NUNAGAMING.
 on:
-  schedule:
-    - cron: "53 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
