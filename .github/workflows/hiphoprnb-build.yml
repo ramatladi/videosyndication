@@ -13,6 +13,10 @@ on:
         description: Comma-separated Mirage release IDs (e.g. mtr071). Leave blank for every new one.
         required: false
         type: string
+      rebuild:
+        description: Comma-separated staged slugs to re-render in place (e.g. ahr-mtr069), then swap with skincare-upload replace.
+        required: false
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -45,9 +49,11 @@ jobs:
       - name: Build and stage
         env:
           ONLY: ${{ inputs.only }}
+          REBUILD: ${{ inputs.rebuild }}
         run: |
           args=()
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+          if [ -n "$REBUILD" ]; then args=(--rebuild "$REBUILD"); fi
           python mirage/hiphoprnb.py media "${args[@]}"
           cd media
           git add --sparse hiphoprnb
