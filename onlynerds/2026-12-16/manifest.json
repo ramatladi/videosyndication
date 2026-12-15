@@ -38,9 +38,11 @@
    "source_url": "https://globalnewsflix.com/f/f148b10a8a39c03a/a-fuse-race-models-quantum-measurement-probabilities",
    "field": "Quantum Technology",
    "seconds": 98.9,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.008
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.008,
+   "review_notes": "scene 7: 'tiny' random differences is not supported by the source; cut the word",
+   "reviewed_at": "2026-12-16T01:48+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -78,9 +80,11 @@
    "source_url": "https://globalnewsflix.com/f/d300c425f5ca8ed4/mixing-two-ways-of-updating-a-population-lets-cooperation-evolve-on-star-shaped-",
    "field": "Ecology & Wildlife",
    "seconds": 111.9,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.0
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.0,
+   "review_notes": "scene 4: best mix drawn mid-axis but it is almost all death first; redraw the valley with its minimum at the far left",
+   "reviewed_at": "2026-12-16T01:48+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -118,9 +122,11 @@
    "source_url": "https://globalnewsflix.com/f/f1c4dc36b998576b/a-learned-controller-blocks-regime-changes-in-two-weather-models",
    "field": "Earth Science",
    "seconds": 234.1,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.015
+   "status": "ready",
+   "review": "passed",
+   "speech_error_rate": 0.015,
+   "review_notes": "Independent review passed: every scene accurate >=4, clear >=3, helpful >=3. Facts checked against the source paper (arXiv 2612.06740) because the topic article could not be opened. 'Small set of rules' confirmed: the controller has 10-20 learned units.",
+   "reviewed_at": "2026-12-16T01:48+02:00"
   }
  ]
 }
