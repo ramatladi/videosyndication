@@ -49,7 +49,9 @@ branch (the upload run reports "not signed in yet") and post once the sign-in ex
 ```
 Scenes (`python3 -c "import nerd3d as N; print(N.SCENE_GUIDE)"` from this folder lists the parameters):
 lattice, cone, surface, curve, bars, stat, versus, molecule, orbits, helix, network, particles, globe, shells,
-robot, chip, dimensions, wave, cells. The title card and outro are added automatically.
+robot, chip, dimensions, wave, cells, signals, race (burning fuses), tally (repeated trials), star (hub-and-leaf
+network), lorenz (real chaotic 'butterfly'), trace (a value against a threshold), vortex (polar vortex), loop (a cycle of
+steps). The title card and outro are added automatically.
 
 - Short: 4-7 scenes, about 60-150 seconds of narration in total (each scene ~2-4 sentences).
 - Video: 9-16 scenes, about 3-4.5 minutes; it is trimmed to 5:00 if longer, so do not exceed ~4:40.

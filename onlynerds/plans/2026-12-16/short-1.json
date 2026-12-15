@@ -1,0 +1,149 @@
+{
+ "format": "short",
+ "field": "Quantum Technology",
+ "url": "https://globalnewsflix.com/f/f148b10a8a39c03a/a-fuse-race-models-quantum-measurement-probabilities",
+ "title": "Quantum odds as a race of burning fuses",
+ "seo_title": "Why Is Quantum Measurement Random? The Born Rule Explained as a Race of Fuses",
+ "hook": "Why does a quantum measurement give one answer and not another? A new model says, picture a race between burning fuses.",
+ "summary": "Quantum measurement explained in 3D: a new mathematical model pictures every possible outcome as a burning fuse. Faster fuses, cut to random lengths, reproduce the Born rule, the formula behind quantum probabilities.",
+ "keywords": [
+  "quantum measurement explained",
+  "Born rule explained",
+  "quantum probability",
+  "why is quantum mechanics random",
+  "quantum physics for beginners",
+  "quantum randomness",
+  "measurement problem",
+  "exponential distribution"
+ ],
+ "scenes": [
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     50,
+     30,
+     20
+    ],
+    "labels": [
+     "A",
+     "B",
+     "C"
+    ],
+    "unit": "%"
+   },
+   "say": "Quantum physics gives you odds, not certainties. Say a measurement has three possible outcomes, with chances of fifty, thirty and twenty percent. The theory sets those odds, but it can't tell you what will happen on any single try."
+  },
+  {
+   "type": "race",
+   "params": {
+    "labels": [
+     "A: 50%",
+     "B: 30%",
+     "C: 20%"
+    ],
+    "speeds": [
+     0.5,
+     0.3,
+     0.2
+    ],
+    "runs": [
+     [
+      0.6,
+      1.3,
+      0.9
+     ]
+    ]
+   },
+   "say": "Now give each outcome its own fuse, and light them all at the same instant. The likelier the outcome, the faster its fuse burns. The first one to burn out lights its lamp, and that's the result you get."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "decay",
+    "x_label": "longer fuse",
+    "y_label": "how common"
+   },
+   "say": "But speed isn't everything. For every run, the fuses are cut to fresh, random lengths. Short ones are common, and long ones are rare."
+  },
+  {
+   "type": "race",
+   "params": {
+    "labels": [
+     "A: 50%",
+     "B: 30%",
+     "C: 20%"
+    ],
+    "speeds": [
+     0.5,
+     0.3,
+     0.2
+    ],
+    "runs": [
+     [
+      1.4,
+      1.0,
+      0.25
+     ]
+    ]
+   },
+   "say": "So an unlikely outcome can still win. Here the slowest fuse finishes first, simply because it happened to be very short."
+  },
+  {
+   "type": "tally",
+   "params": {
+    "values": [
+     50,
+     30,
+     20
+    ],
+    "labels": [
+     "A wins",
+     "B wins",
+     "C wins"
+    ]
+   },
+   "say": "Run the race again and again, and on average the wins settle into exactly the right shares. Fifty, thirty, and twenty out of every hundred. That matches the quantum rule for probabilities, known as the Born rule."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "decay",
+    "kind2": "flat",
+    "label1": "this pattern works",
+    "label2": "equally likely: fails",
+    "y_label": "how common"
+   },
+   "say": "And that pattern of lengths is special. With three or more outcomes, it's the only one that gives the right odds every time. Make every length equally likely instead, and the odds come out wrong."
+  },
+  {
+   "type": "race",
+   "params": {
+    "labels": [
+     "A: 50%",
+     "B: 30%",
+     "C: 20%"
+    ],
+    "speeds": [
+     0.5,
+     0.3,
+     0.2
+    ],
+    "runs": [
+     [
+      1.5,
+      0.45,
+      1.1
+     ],
+     [
+      0.6,
+      1.3,
+      0.9
+     ]
+    ],
+    "label": "a model, not a real device"
+   },
+   "say": "The fuses aren't real parts inside a machine. This is a mathematical model, not a lab experiment. But it shows how quantum odds could come from tiny random differences in the measurement itself."
+  }
+ ]
+}
