@@ -32,7 +32,9 @@ Each day has four audiences (primary, high-school, university, working), each wi
    reveal says the right answer), attaches files to the release `nunadyk-<DATE>`, stages them on the media branch in
    `nunadyk/<DATE>/manifest.json` as "hold".
 3. Accuracy review (`REVIEW.md`) by a separate agent, then `review.py approve` releases each item.
-4. `.github/workflows/nunadyk-upload.yml` (hourly at :53) uploads approved items at their slot (channel key NUNAGAMING).
+4. ramatladi/daily-brand-videos `.github/workflows/nunadyk-publish.yml` (every 30 min) uploads approved items once
+   their slot has passed, with that repo's existing Nuna Gaming sign-in (environment youtube-brand-nunagaming).
+   Each upload is tagged nunadyk-<DATE>-<role>, so nothing posts twice. nunadyk-upload.yml here is retired.
 
 ## Sign-in
 None needed here: the channel's sign-in already lives in daily-brand-videos (it also posts the game
