@@ -82,14 +82,82 @@ PHOTO_BAND = {'video': (0.04, 0.68), 'short': (0.08, 0.60)}
 LYRIC_BAND = {'video': (0.70, 0.86), 'short': (0.62, 0.79)}
 
 
+def faces_box(photo):
+    """Every face in the photo as one box (photo pixels), or None. Same checks as the brand channels' shot planner
+    (daily-brand-videos scripts/v3/shots.py): two OpenCV face detectors, then skin tone and facial detail so walls
+    and window frames do not count. None when OpenCV is missing."""
+    try:
+        import cv2
+        import numpy
+    except ImportError:
+        return None
+    scale = min(1.0, 900 / max(photo.size))
+    size = (max(1, round(photo.width * scale)), max(1, round(photo.height * scale)))
+    rgb = numpy.asarray(photo.convert('RGB').resize(size), dtype=numpy.uint8)
+    gray = cv2.equalizeHist(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY))
+    skin = cv2.inRange(cv2.cvtColor(rgb, cv2.COLOR_RGB2YCrCb), (0, 133, 77), (255, 180, 135))
+    found = []
+    for name, flip in (('haarcascade_frontalface_alt2.xml', False), ('haarcascade_profileface.xml', False),
+                       ('haarcascade_profileface.xml', True)):
+        cascade = cv2.CascadeClassifier(cv2.data.haarcascades + name)
+        if cascade.empty():
+            continue
+        image = cv2.flip(gray, 1) if flip else gray
+        for (x, y, w, h) in cascade.detectMultiScale(image, 1.08, 6, minSize=(max(24, min(gray.shape) // 14),) * 2):
+            x = image.shape[1] - x - w if flip else x
+            inner = (slice(y + h // 5, y + h - h // 5), slice(x + w // 5, x + w - w // 5))
+            core = (slice(y + h // 4, y + 3 * h // 4), slice(x + w // 4, x + 3 * w // 4))
+            if skin[inner].mean() / 255 >= 0.3 and float(gray[core].std()) >= 22:
+                found.append((x, y, w, h))
+    if not found:
+        return None
+    big = max(w * h for (_x, _y, w, h) in found)
+    found = [f for f in found if f[2] * f[3] >= big * 0.12]
+    x0 = min(x - 0.15 * w for (x, y, w, h) in found)
+    y0 = min(y - 0.3 * h for (x, y, w, h) in found)
+    x1 = max(x + 1.15 * w for (x, y, w, h) in found)
+    y1 = max(y + 1.05 * h for (x, y, w, h) in found)
+    return tuple(max(0, v / scale) for v in (x0, y0)) + (min(photo.width, x1 / scale), min(photo.height, y1 / scale))
+
+
 def fitted(photo, size, kind, scale=1.08):
     """The photo fills the whole frame (Sello, 15 Dec 2026: the landscape video showed a small photo in the middle
-    of the 4K frame). It is cropped toward the upper part of the picture, where faces sit, and the lower part is
-    gently darkened so the lyric line under it stays easy to read. Each photo still gets its slow pan."""
+    of the 4K frame), cropped so every face stays on screen through the pan and above the lyric band. When no crop
+    of the frame's shape can hold the faces (Sello, same evening: faces were cut off), the whole photo is shown over
+    a soft blur of itself instead. The lower part is gently darkened so the lyric line stays easy to read."""
     w, h = (round(v * scale) for v in size)
-    portrait_in_wide = photo.width / photo.height < (w / h) * 0.8
-    frame = ImageOps.fit(photo, (w, h), Image.LANCZOS, centering=(0.5, 0.3 if portrait_in_wide else 0.45))
-    if frame.width / max(1, min(photo.width, photo.height * w / h)) > 1.6:
+    ratio = w / h
+    if photo.width / photo.height > ratio:
+        cw, ch = photo.height * ratio, photo.height
+    else:
+        cw, ch = photo.width, photo.width / ratio
+    faces = faces_box(photo)
+    frame = None
+    if faces:
+        pan = cw * (1 - 1 / scale) * 1.05          # the visible window slides across this much of the crop
+        lyric_top = LYRIC_BAND[kind][0] + 0.02     # faces stay above the lyric line
+        fx0, fy0, fx1, fy1 = faces
+        lo_x, hi_x = max(0.0, fx1 + pan - cw), min(photo.width - cw, fx0 - pan)
+        lo_y, hi_y = max(0.0, fy1 - ch * lyric_top), min(photo.height - ch, fy0 - ch * 0.02)
+        if fx0 - pan < 0:
+            hi_x = max(hi_x, 0.0)
+        if fx1 + pan > photo.width:
+            lo_x = min(lo_x, photo.width - cw)
+        if lo_x <= hi_x + 0.5 and lo_y <= hi_y + 0.5:
+            x = min(hi_x, max(lo_x, (fx0 + fx1) / 2 - cw / 2))
+            y = min(hi_y, max(lo_y, fy0 - ch * 0.18))
+            box = tuple(round(v) for v in (x, y, x + cw, y + ch))
+            frame = photo.crop(box).resize((w, h), Image.LANCZOS)
+        else:
+            back = ImageOps.fit(photo, (max(1, w // 8), max(1, h // 8)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(6))
+            frame = Image.blend(back.resize((w, h), Image.LANCZOS), Image.new('RGB', (w, h), INK), 0.35)
+            room = (w / scale * 0.9, h / scale * (LYRIC_BAND[kind][0] - 0.06))
+            front = ImageOps.contain(photo, tuple(round(v) for v in room), Image.LANCZOS)
+            frame.paste(front, ((w - front.width) // 2, round(h * 0.04)))
+    if frame is None:
+        portrait_in_wide = photo.width / photo.height < ratio * 0.8
+        frame = ImageOps.fit(photo, (w, h), Image.LANCZOS, centering=(0.5, 0.3 if portrait_in_wide else 0.45))
+    if frame.width / max(1, min(photo.width, photo.height * ratio)) > 1.6:
         frame = frame.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
     shade = Image.new('L', (1, h))
     top = LYRIC_BAND[kind][0] - 0.12
