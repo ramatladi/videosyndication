@@ -152,6 +152,28 @@ def master(path):
         run(f"aresample=192000,volume={gap + 0.2:.2f}dB,alimiter=limit=0.79:attack=2:release=60:level=false,aresample=48000")
 
 
+def edge_filled(frame, photo, short, mark_right, top):
+    W, H = frame.size
+    if short:
+        box = (W, min(H - top - 560, W * 1.45))
+        origin_y = top
+    else:
+        box = (W - 2 * (mark_right + 40), H)
+        origin_y = None
+    sub = ImageOps.contain(photo, (int(box[0]), int(box[1])), Image.Resampling.LANCZOS)
+    a = np.asarray(photo.convert('RGB'))
+    k = max(2, min(a.shape[:2]) // 100)
+    border = np.concatenate([a[:k].reshape(-1, 3), a[-k:].reshape(-1, 3), a[:, :k].reshape(-1, 3), a[:, -k:].reshape(-1, 3)])
+    if border.std(0).mean() < 14:   # studio background: extend it in its own colour
+        out = Image.new('RGB', (W, H), tuple(int(v) for v in np.median(border, 0)))
+    else:                            # photo: its own soft blur, lightly darkened
+        out = ImageOps.fit(photo.convert('RGB'), (W // 8, H // 8), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(9))
+        out = Image.blend(out, Image.new('RGB', out.size, (12, 15, 24)), .25).resize((W, H), Image.Resampling.BICUBIC)
+    y = origin_y if origin_y is not None else (H - sub.height) // 2
+    out.paste(sub.convert('RGB'), ((W - sub.width) // 2, y))
+    return out
+
+
 def scene_frame(v, index):
     """Compose at delivery size. Only the backdrop may be cropped."""
     short = v['format'] == 'short'
@@ -208,6 +230,13 @@ def scene_frame(v, index):
             ImageDraw.Draw(frame).rounded_rectangle((cx_, cy_, cx_ + cw, cy_ + ch), radius=48, fill='white')
             sub = ImageOps.contain(ph, (cw - 80, ch - 80), Image.Resampling.LANCZOS)
             frame.paste(sub, (cx_ + (cw - sub.width) // 2, cy_ + (ch - sub.height) // 2))
+    elif not bookend:
+        # Sello (15 Dec 2026): no small picture on a blurred backdrop. The store image is shown as large as the
+        # frame allows (clear of the site mark), and the rest of the frame continues the image's own edges: a plain
+        # studio background is extended in its own colour, a photo by a soft blur of itself. Nothing is cropped.
+        frame = edge_filled(frame, photo, short, x + logo.width + 34, top)
+        ImageDraw.Draw(frame).rounded_rectangle((x-34, y0, x+logo.width+34, y+logo.height+28), radius=36, fill='white')
+        frame.paste(logo, (x, y), logo)
     elif align in ('left', 'right'):
         # The product and mark occupy disjoint halves. Preserve every edge of the original photo.
         subject = ImageOps.contain(photo, (cx-x0-64, y1-y0), Image.Resampling.LANCZOS)
