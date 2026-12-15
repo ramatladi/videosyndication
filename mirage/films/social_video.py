@@ -17,6 +17,7 @@ def reel(source, output):
     subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-y","-i",str(source),
          "-map","0:v:0","-map","0:a:0","-map_metadata","-1","-c:v","copy",
          "-c:a","aac","-profile:a","aac_low","-ac","2","-ar","48000","-b:a","120k",
+         "-af","volume=-1dB",
          "-movflags","+faststart",str(output)],check=True)
     (picture,audio),dur = inspect(output)
     if abs(d-dur)>.08 or any(v[k]!=picture[k] for k in ("width","height","nb_frames","codec_name")):
