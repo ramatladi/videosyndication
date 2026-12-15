@@ -117,3 +117,9 @@ out.length+' products'
   branch, so the workspace reads it with git (the artifact blob was refused 11-14 Dec, so 12-15 Dec were never produced).
   16 Dec produced in full: 12 of 12 rendered and passed QA; 34 listing images with percentages, before/after, clinical,
   "#1"/best-seller, expert-quote or founder content put in skip.json.
+- 15 Dec 2026 (afternoon): `--replace` (skincare-upload.yml input `replace`) swaps a slot's upload for its restaged file.
+  The Google upload app's sign-ins only have upload permission, so YouTube refuses the API delete (403
+  insufficientPermissions): delete the old copy in YouTube Studio first, then run `replace`, which sees the video gone,
+  clears the receipt and uploads the new file into the same slot. Used for 16 Dec (all 12 re-rendered full-frame and
+  rescheduled 12:00/18:00) and American Hip Hop and R&B's ahr-mtr069 (2X8grIjosEA -> hSxLSH_bmag, rebuilt with
+  `hiphoprnb-build.yml` input `rebuild`).
