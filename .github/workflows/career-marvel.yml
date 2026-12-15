@@ -1,5 +1,6 @@
 name: Career Marvel
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ['.github/workflows/career-marvel.yml', 'career-marvel/request.json']
