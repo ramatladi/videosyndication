@@ -152,10 +152,13 @@ def master(path):
         run(f"aresample=192000,volume={gap + 0.2:.2f}dB,alimiter=limit=0.79:attack=2:release=60:level=false,aresample=48000")
 
 
-def edge_filled(frame, photo, short, mark_right, top):
+def edge_filled(frame, photo, short, mark_right, top, below_mark=False):
     W, H = frame.size
     if short:
         box = (W, min(H - top - 560, W * 1.45))
+        origin_y = top
+    elif below_mark:   # landscape opening/closing: the large centred mark sits on top, the product below it
+        box = (W * .8, H - top - 110)
         origin_y = top
     else:
         box = (W - 2 * (mark_right + 40), H)
@@ -165,11 +168,15 @@ def edge_filled(frame, photo, short, mark_right, top):
     k = max(2, min(a.shape[:2]) // 100)
     border = np.concatenate([a[:k].reshape(-1, 3), a[-k:].reshape(-1, 3), a[:, :k].reshape(-1, 3), a[:, -k:].reshape(-1, 3)])
     if border.std(0).mean() < 14:   # studio background: extend it in its own colour
-        out = Image.new('RGB', (W, H), tuple(int(v) for v in np.median(border, 0)))
+        bg = tuple(int(v) for v in np.median(border, 0))
+        out = Image.new('RGB', (W, H), bg)
+        if min(bg) > 235:            # white packshot: drop its empty margins so the product is shown large
+            sub = ImageOps.contain(trim(photo.convert('RGB'), .06), (int(box[0] * .82), int(box[1] * .82)),
+                                   Image.Resampling.LANCZOS)
     else:                            # photo: its own soft blur, lightly darkened
         out = ImageOps.fit(photo.convert('RGB'), (W // 8, H // 8), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(9))
         out = Image.blend(out, Image.new('RGB', out.size, (12, 15, 24)), .25).resize((W, H), Image.Resampling.BICUBIC)
-    y = origin_y if origin_y is not None else (H - sub.height) // 2
+    y = (origin_y + max(0, (int(box[1]) - sub.height) // 2)) if origin_y is not None else (H - sub.height) // 2
     out.paste(sub.convert('RGB'), ((W - sub.width) // 2, y))
     return out
 
@@ -234,7 +241,7 @@ def scene_frame(v, index):
         # Sello (15 Dec 2026): no small picture on a blurred backdrop. The store image is shown as large as the
         # frame allows (clear of the site mark), and the rest of the frame continues the image's own edges: a plain
         # studio background is extended in its own colour, a photo by a soft blur of itself. Nothing is cropped.
-        frame = edge_filled(frame, photo, short, x + logo.width + 34, top)
+        frame = edge_filled(frame, photo, short, x + logo.width + 34, top, below_mark=bookend)
         ImageDraw.Draw(frame).rounded_rectangle((x-34, y0, x+logo.width+34, y+logo.height+28), radius=36, fill='white')
         frame.paste(logo, (x, y), logo)
     elif align in ('left', 'right'):
