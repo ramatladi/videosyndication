@@ -7,7 +7,13 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-PLATFORMS = ("facebook", "vimeo", "dailymotion", "peertube", "rumble", "odysee")
+GROUPS = (
+    ("Video channels and Pages", ("facebook", "vimeo", "dailymotion", "peertube", "rumble", "odysee")),
+    ("Social profiles and boards", ("instagram", "threads", "linkedin", "pinterest", "snapchat")),
+    ("Channels, feeds and blogs", ("telegram", "bluesky", "mastodon", "tumblr")),
+)
+PLATFORMS = tuple(name for _, group in GROUPS for name in group)
+LABELS = {"peertube": "PeerTube", "linkedin": "LinkedIn"}
 STATES = {"reserved", "accepted", "verified", "processed", "review", "title-match", "watching"}
 
 
@@ -44,22 +50,24 @@ def report(root, now):
         raise ValueError("Invalid channel registry")
     lines = ["# Daily network delivery", "", "Last seven days through " + now.strftime("%d %b %Y %H:%M UTC"),
              "", "Each cell shows verified videos out of recorded deliveries. A dash means no receipt.",
-             "A partner acknowledgement or a matching title still needs confirmation.", "",
-             "| Source | " + " | ".join("PeerTube" if k == "peertube" else k.title() for k in PLATFORMS) + " | Review |",
-             "|" + " --- |" * 8]
-    total = Counter()
-    for key, youtube in sources.items():
-        rows = list(load(root, key, youtube, now - timedelta(days=7)))
-        cells = []
-        for name in PLATFORMS:
-            states = [r["state"] for r in rows if r["platform"] == name]
-            cells.append(f"{states.count('verified')}/{len(states)}" if states else "—")
-            total.update(states)
-        reviews = sum(r["state"] in {"reserved", "review"} for r in rows)
-        lines.append(f"| [{key}](https://www.youtube.com/channel/{youtube}) | " + " | ".join(cells) + f" | {reviews} |")
+             "An acknowledgement or matching title still needs confirmation."]
+    history = {k: list(load(root, k, yt, now - timedelta(days=7))) for k, yt in sources.items()}
+    total = Counter(r["state"] for rows in history.values() for r in rows)
+    for title, group in GROUPS:
+        lines += ["", "## " + title, "",
+                  "| Source | " + " | ".join(LABELS.get(k, k.title()) for k in group) + " | Review |",
+                  "|" + " --- |" * (len(group) + 2)]
+        for key, youtube in sources.items():
+            cells, reviews = [], 0
+            for name in group:
+                states = Counter(row["state"] for row in history[key] if row["platform"] == name)
+                cells.append(f"{states['verified']}/{sum(states.values())}" if states else "—")
+                reviews += states["reserved"] + states["review"]
+            link = f"[{key}](https://www.youtube.com/channel/{youtube})"
+            lines.append(f"| {link} | " + " | ".join(cells) + f" | {reviews} |")
     summary = f"{len(sources)} sources, {sum(total.values())} receipts, {total['verified']} verified."
-    lines += ["", summary, "", " | ".join(f"{k} {v}" for k, v in sorted(total.items())),
-              "", "Review includes unresolved reservations. Check the provider before retrying.",
+    lines += ["", "## Network totals", "", summary, "", " | ".join(f"{k} {v}" for k, v in sorted(total.items())),
+              "", "Review counts unresolved reservations and submissions needing review within each table. Check the provider before retrying.",
               "", "[Account configuration](https://github.com/ramatladi/daily-brand-videos/actions/workflows/syndication-reconcile.yml)"
               " · [Delivery records](https://github.com/ramatladi/daily-brand-videos/tree/syndication-receipts)"]
     return "\n".join(lines)
