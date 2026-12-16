@@ -13,6 +13,9 @@ published again; earlier staged items in the old format must never be uploaded.
   (12 items across all six channels each day). This overrides every other skincare count, including any count in the scheduled task's
   own prompt (e.g. "36 items" or "4 Shorts + 2 videos"). Stage only these two slots per channel; extra items are
   never staged.
+- **Exception, the 21 Global Newsflix news editions (Sello, 16 Dec 2026): 1 Short + 1 regular video per edition per
+  day**, each covering several stories and long enough to fill most of its limit. Built by `scripts/v3/news.py` in
+  `daily-brand-videos`, once a day. The brand channels keep 2 Shorts + 1 video.
 - Shorts at most **2 min 59 s**; regular videos at most **5 min**.
 
 ## Channel-specific (Sello, 12 Dec 2026)
