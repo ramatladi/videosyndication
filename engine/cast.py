@@ -57,7 +57,7 @@ class Character:
             top, w = {'gumdrop': (-930, 400), 'box': (-880, 430), 'cup': (-900, 400), 'phone': (-1000, 380),
                       'ghost': (-980, 420), 'pumpkin': (-860, 470), 'egg': (-960, 380), 'ball': (-880, 440),
                       'toast': (-930, 430), 'football': (-820, 470), 'cake': (-960, 480), 'printer': (-760, 560),
-                      'gift': (-820, 440), 'robovac': (-560, 600)}.get(sh, (-930, 400))
+                      'gift': (-820, 440), 'jar': (-860, 480), 'robovac': (-560, 600)}.get(sh, (-930, 400))
             self.top, self.width = top, w
             self.head = (0, top + 330, w / 2)
             self.face_y = top + 330
@@ -200,6 +200,16 @@ class Character:
             ellipse(ctx, 0, (top - 90) / 2, hw, (-90 - top) / 2); fs(ctx, c, lw=8)
             rrect(ctx, -60, top - 40, 120, 70, 30); fs(ctx, shade(c, 0.8), lw=6)
             ctx.arc(0, top - 6, 14, 0, 6.3); src(ctx, '#00e5ff'); ctx.fill()
+        elif sh == 'jar':   # a big glass jar stuffed with banknotes (blank notes, no lettering)
+            rng = __import__('random').Random(7)
+            rrect(ctx, -hw, top + 60, w, -150 - top, 70); fs(ctx, '#d8f3f0', lw=8)
+            ctx.save(); rrect(ctx, -hw + 16, top + 76, w - 32, -182 - top, 58); ctx.clip()
+            for k in range(60):
+                ctx.save(); ctx.translate(rng.uniform(-hw, hw), rng.uniform(top + 330, -100)); ctx.rotate(rng.uniform(-0.9, 0.9) + 0.03 * math.sin(getattr(self, '_t', 0.0) * 5 + k))
+                rrect(ctx, -75, -36, 150, 72, 8); fs(ctx, rng.choice(['#66bb6a', '#81c784', '#4caf50']), '#2e7d32', 4)
+                ellipse(ctx, 0, 0, 22, 22); src(ctx, '#c8e6c9'); ctx.fill(); ctx.restore()
+            ctx.restore()
+            rrect(ctx, -hw * 0.86, top - 10, hw * 1.72, 84, 24); fs(ctx, c, lw=8)
         elif sh == 'box':
             rrect(ctx, -hw, top, w, -90 - top, 50); fs(ctx, c, lw=8)
             ctx.move_to(-hw + 30, top + 110); ctx.line_to(hw - 30, top + 110); src(ctx, shade(c, 0.8)); ctx.set_line_width(10); ctx.stroke()
@@ -302,8 +312,8 @@ class Character:
         lift = 10 * sc * talk
         for s in (-1, 1):
             x = s * ex; by = ey - ry - 26 * sc - lift
-            if brows == 'angry': a, b = (x - s * 40 * sc, by - 16 * sc), (x + s * 40 * sc, by + 14 * sc)
-            elif brows == 'worried': a, b = (x - s * 40 * sc, by + 12 * sc), (x + s * 40 * sc, by - 14 * sc)
+            if brows == 'worried': a, b = (x - s * 40 * sc, by - 16 * sc), (x + s * 40 * sc, by + 14 * sc)
+            elif brows == 'angry': a, b = (x - s * 40 * sc, by + 12 * sc), (x + s * 40 * sc, by - 14 * sc)
             elif brows == 'raised': a, b = (x - s * 40 * sc, by - 14 * sc), (x + s * 40 * sc, by - 14 * sc)
             else: a, b = (x - s * 40 * sc, by), (x + s * 40 * sc, by - 6 * sc)
             ctx.move_to(*a); ctx.line_to(*b); src(ctx, self.s.get('hair', {}).get('color', OUT) if isinstance(self.s.get('hair'), dict) else OUT)
@@ -320,6 +330,11 @@ class Character:
         if self.s.get('blush', True):
             for s in (-1, 1):
                 ellipse(ctx, s * 120 * sc, cy + 55 * sc, 30 * sc, 18 * sc); ctx.set_source_rgba(1, 0.45, 0.45, 0.35); ctx.fill()
+        if getattr(self, '_tears', False):   # cartoon tears running down both cheeks
+            for s in (-1, 1):
+                for q in range(3):
+                    u = (t * 1.1 + q / 3 + (0.17 if s > 0 else 0)) % 1
+                    ellipse(ctx, s * (ex + 22 * sc), ey + ry + 110 * sc * u, 13 * sc, 20 * sc); fs(ctx, '#4fc3f7', '#0277bd', 3)
         # mouth
         if talk > 0.06:
             w = (38 + 18 * talk) * sc; h = (10 + 48 * talk) * sc
@@ -469,4 +484,35 @@ class Character:
             Hn = (E[0] + s * math.sin(a2) * L2, E[1] + math.cos(a2) * L2)
             ctx.move_to(*S); ctx.line_to(*E); ctx.line_to(*Hn); src(ctx, OUT); ctx.set_line_width(thick + 12); ctx.stroke()
             ctx.move_to(*S); ctx.line_to(*E); ctx.line_to(*Hn); src(ctx, sleeve); ctx.set_line_width(thick); ctx.stroke()
+            if s == getattr(self, '_prop_side', 1) and getattr(self, '_prop', None): self._hand_prop(ctx, self._prop, Hn[0], Hn[1], t)
             ctx.arc(Hn[0], Hn[1], 30 if self.kind in ('human', 'animal') else 26, 0, 6.3); fs(ctx, hand, lw=6)
+
+    def _hand_prop(self, ctx, prop, x, y, t):
+        """something held in the right hand, drawn behind the fingers (Best Earthly Memes, 16 Dec 2026): never any lettering"""
+        ctx.save(); ctx.translate(x, y); ctx.rotate(0.06 * math.sin(t * 4))
+        if prop in ('envelope', 'cash'):
+            if prop == 'cash':
+                for k in (-1, 0, 1):
+                    ctx.save(); ctx.rotate(k * 0.28); rrect(ctx, -52, -190, 104, 190, 10); fs(ctx, '#81c784', '#2e7d32', 5)
+                    ellipse(ctx, 0, -100, 26, 30); src(ctx, '#c8e6c9'); ctx.fill(); ctx.restore()
+            else:
+                rrect(ctx, -110, -130, 220, 140, 10); fs(ctx, '#fff3e0', lw=6)
+                ctx.move_to(-106, -126); ctx.line_to(0, -50); ctx.line_to(106, -126); src(ctx, OUT); ctx.set_line_width(6); ctx.stroke()
+                ctx.arc(0, -52, 15, 0, 6.3); src(ctx, '#e53935'); ctx.fill()
+        elif prop == 'ball':
+            ctx.arc(0, -70, 82, 0, 6.3); fs(ctx, '#5e35b1', lw=7)
+            for dx, dy in ((-22, -100), (8, -112), (-4, -78)): ctx.arc(dx, dy, 11, 0, 6.3); src(ctx, '#1b1418'); ctx.fill()
+        elif prop == 'slice':   # a slice of cake on a plate with a lit candle
+            ellipse(ctx, 0, -8, 110, 22); fs(ctx, '#ffffff', lw=6)
+            ctx.move_to(-70, -14); ctx.line_to(70, -14); ctx.line_to(70, -84); ctx.line_to(-70, -104); ctx.close_path(); fs(ctx, '#ffe0b2', lw=6)
+            ctx.move_to(-70, -104); ctx.line_to(70, -84); ctx.line_to(70, -62); ctx.line_to(-70, -78); ctx.close_path(); src(ctx, '#ec407a'); ctx.fill()
+            rrect(ctx, -7, -150, 14, 56, 4); fs(ctx, '#4fc3f7', lw=4)
+            ellipse(ctx, 0, -166 + 2 * math.sin(t * 9), 9, 17); src(ctx, '#ffb300'); ctx.fill()
+        elif prop == 'houseplant':
+            for i in range(7):
+                a = -math.pi / 2 + (i - 3) * 0.34
+                ellipse(ctx, math.cos(a) * 60, -90 + math.sin(a) * 60, 18, 54, a + math.pi / 2); fs(ctx, '#2ecc71' if i % 2 else '#27ae60', lw=4)
+            ctx.move_to(-48, -70); ctx.line_to(48, -70); ctx.line_to(34, 14); ctx.line_to(-34, 14); ctx.close_path(); fs(ctx, '#d35400', lw=6)
+        elif prop == 'pillow':
+            rrect(ctx, -120, -120, 240, 140, 46); fs(ctx, '#e1bee7', lw=7)
+        ctx.restore()

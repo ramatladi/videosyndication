@@ -33,7 +33,7 @@ IDS = [c['id'] for c in SPECS]; SPEC = {c['id']: c for c in SPECS}
 n = len(CAST)
 for l in LINES:   # extra per-line fields from the spec
     src_ = EP['lines'][l['i']]
-    for k in ('acts', 'laugh', 'who'): l[k] = src_.get(k)
+    for k in ('acts', 'laugh', 'who', 'props', 'at', 'frame', 'face'): l[k] = src_.get(k)
     l['jumpers'] = src_.get('jump') if isinstance(src_.get('jump'), list) else []
     l['shot'] = src_.get('shot', 'W')
 FEET_Y = 1700
@@ -46,18 +46,19 @@ def present(k):
 
 
 def xs_for(m):
-    if LANDSCAPE: return {1: [540], 2: [220, 860], 3: [0, 540, 1080], 4: [-180, 300, 780, 1260]}[min(4, m)]
-    return {1: [540], 2: [250, 830], 3: [80, 540, 1000], 4: [-60, 330, 750, 1140]}[min(4, m)]
+    if LANDSCAPE: return {1: [540], 2: [150, 930], 3: [-140, 540, 1220], 4: [-180, 300, 780, 1260]}[min(4, m)]
+    return {1: [540], 2: [235, 845], 3: [80, 540, 1000], 4: [-60, 330, 750, 1140]}[min(4, m)]
 
 
 def base_scale(m):
-    b = {1: 1.0, 2: 0.9, 3: 0.78, 4: 0.66}[min(4, m)]
+    b = {1: 1.0, 2: 0.9 if LANDSCAPE else 0.84, 3: 0.78, 4: 0.66}[min(4, m)]
     return b * 1.12 if LANDSCAPE else b
 
 
 def layout(k):
     pr = present(k); xs = xs_for(len(pr))
-    return {c: xs[i] for i, c in enumerate(pr[:4])}
+    at = LINES[k].get('at') or {}     # "at": {id: x} stands someone elsewhere for this line (next to a prop in the set)
+    return {c: at.get(c, xs[i]) for i, c in enumerate(pr[:4])}
 
 
 WIDE_P = {1: (1.3, 540, FEET_Y - 560), 2: (1.15, 540, FEET_Y - 560), 3: (1.0, 540, FEET_Y - 560), 4: (0.92, 540, FEET_Y - 560)}
@@ -67,10 +68,10 @@ WIDE_L = (0.7, 540, 1180)           # whole bodies with jump room: heads ~14% do
 def wide(k):
     if LANDSCAPE: return WIDE_L
     # Shorts: fit every character whole into the left 84% of the frame (the right 15% belongs to the Shorts buttons)
-    lay = layout(k); s = base_scale(len(lay)); xs = list(lay.values()) or [540]
+    lay = layout(k); s = base_scale(len(lay)); xs = list(LINES[k].get('frame') or lay.values()) or [540]   # "frame": [x0, x1] widens the shot to show a prop
     span = max(xs) - min(xs) + 2 * 265 * s + 120   # arms out, plus the dance slide
     z = min(1.05, 0.8 * W / span)
-    cx = (min(xs) + max(xs)) / 2 + (0.5 - 0.44) * W / z
+    cx = (min(xs) + max(xs)) / 2 + (0.5 - 0.46) * W / z
     top = FEET_Y - 1080 * s                       # head top (with hair/hats) about 12% down
     return z, cx, top + (0.5 - 0.12) * H / z
 
@@ -124,9 +125,11 @@ def shot_for(k):
     if LANDSCAPE:   # closer, but still the whole body with room for a jump: head top ~8% down, feet ~85% down
         z = 0.78 if len(group) == 1 else 0.74
         top = FEET_Y - 1060 * s
-        return z, (min(xs) + max(xs)) / 2, top + 0.42 * H / z
+        half = W / 2 / (z * 1.05); lo, hi = max(lay.values()) + 300 - half, min(lay.values()) - 300 + half   # everyone stays whole
+        cx = (min(xs) + max(xs)) / 2
+        return z, (clamp(cx, lo, hi) if lo < hi else (lo + hi) / 2), top + 0.42 * H / z
     z, cx, cy = wide(k)          # Shorts keep everyone whole: a gentle push-in towards the subject
-    z2 = z * 1.04
+    z2 = z * 1.02
     return z2, cx, cy - 0.04 * H / z2
 
 
@@ -146,7 +149,7 @@ def _camera(t):
     nxt = LINES[k + 1]['start'] if k + 1 < len(LINES) else TOTAL
     u = clamp((t - LINES[k]['start']) / max(0.6, nxt - LINES[k]['start']))
     if t > END: u2 = ease((t - END) / 2.0); wz, wx, wy = wide(k); z, cx, cy = lerp(z, wz, u2), lerp(cx, wx, u2), lerp(cy, wy, u2)
-    return z * (1 + 0.03 * u), cx, cy
+    return z * (1 + (0.03 if LANDSCAPE else 0.015) * u), cx, cy
 
 
 def camera(t):
@@ -156,7 +159,7 @@ def camera(t):
         z, cx, cy = wide(kk if u > 0.5 else kk - 1)
     else:
         z, cx, cy = _camera(t)
-    zs = max(z, W / 2040.0)
+    zs = max(z, W / 2040.0, H / 2610.0)
     cy = max(-290 + (H / 2) / zs, min(cy, 2330 - (H / 2) / zs))   # the set always fills the frame top to bottom
     cx = max(-490 + (W / 2) / zs, min(1570 - (W / 2) / zs, cx))
     return z, zs, cx, cy
@@ -206,7 +209,9 @@ def compose(z):
 
 def _cam(c, t, layer):
     z, zs, cx, cy = camera(t)
-    if layer != 'cast': z = zs
+    if layer != 'cast':
+        z = zs
+        if LANDSCAPE: cy = max(-290 + (H / 2) / zs, cy - 170)   # show more of the place and less floor (16 Dec 2026)
     c.save(); c.scale(SC, SC); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-cx, -cy)
 
 
@@ -253,6 +258,8 @@ def draw_world(t):
             x = lay[cid]
         s = s_base * float(SPEC[cid].get('scale', 1.0))
         gest = None; jump = 0.0; talk = 0.0
+        ch._prop = (LINES[k_use].get('props') or {}).get(cid)   # held for this line: right hand, or the outer (left) hand of the left one of a Short's pair
+        ch._prop_side = -1 if not LANDSCAPE and len(lay) > 1 and lay.get(cid, 540) < 540 else 1
         if l and t < (LINES[k + 1]['start'] if k + 1 < len(LINES) else TOTAL):
             gest = (l.get('acts') or {}).get(cid)
             if cid in (l.get('jumpers') or []):
@@ -283,7 +290,11 @@ def draw_world(t):
             look = math.sin(math.pi * b / 4 + ki)
             talk = 0.3   # a big open grin while dancing (no lip-sync)
         ctx.save(); ctx.translate(x, FEET_Y); ctx.rotate(rot); ctx.scale(s, s)
+        # "face": {id: {"eye","brows","mouth","tears"}} changes an expression for this line only
+        fo = (LINES[k_use].get('face') or {}).get(cid) or {}; ch._tears = bool(fo.get('tears')) and not (dz and cid in dz[2])
+        base_s = ch.s; ch.s = {**base_s, **{q: v for q, v in fo.items() if q != 'tears'}}
         ch.draw(ctx, dict(t=t, talk=talk, gesture=gest, look=look, bob=bob, jump=jump))
+        ch.s = base_s
         ctx.restore()
     if nxt_sc:
         cfront.save(); cfront.translate(-u * span, 0); draw_front(cfront, sc, t); cfront.restore()
@@ -329,7 +340,7 @@ def corner_mark(ctx, a):
     # Shorts: below the top 8%, away from the right 15% and the bottom 20%; video: top-left, far above the controls
     cx, cy, r = (78, 78, 46) if LANDSCAPE else (90, 250, 52)
     ctx.save(); ctx.scale(SC, SC)
-    ctx.arc(cx, cy, r * 1.08, 0, 2 * math.pi); ctx.set_source_rgba(*GREEN, 0.55 * a); ctx.fill()
+    ctx.arc(cx, cy, r * 1.08, 0, 2 * math.pi); ctx.set_source_rgba(*GREEN, 0.82 * a); ctx.fill()
     ctx.push_group(); logo(ctx, cx, cy, r * 0.82); ctx.pop_group_to_source(); ctx.paint_with_alpha(0.95 * a)
     ctx.restore()
 
