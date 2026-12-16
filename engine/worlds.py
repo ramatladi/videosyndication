@@ -78,6 +78,21 @@ def car(ctx, x, y, s, c, d=1, lights=False, t=0.0):
         ctx.save(); ctx.set_operator(cairo.OPERATOR_ADD); ctx.set_source(g); ctx.fill(); ctx.restore()
         glow(ctx, x - d * 205 * s, y - 70 * s, 50 * s, (1, 0.2, 0.2), 0.5)
 
+def parked_car(ctx, x, c, sign=None):
+    """the family car standing at the near kerb of city_street, with an optional street sign next to it
+    (c None = the space is empty, only the sign and the painted bay lines are drawn)."""
+    for bx in (x - 225, x + 225):
+        ctx.move_to(bx, 1208); ctx.line_to(bx - 14, 1250); src(ctx, '#f4f4f4', 0.9); ctx.set_line_width(7); ctx.stroke()
+    if c: car(ctx, x, 1262, 0.95, c, 1, t=0.0)
+    if sign:
+        sx = x + 262
+        ctx.rectangle(sx - 5, 830, 10, 440); fillc(ctx, '#8b9199')
+        h = 34 + 30 * len(sign); rrect(ctx, sx - 66, 830, 132, h, 10); fillc(ctx, '#c0392b')
+        rrect(ctx, sx - 60, 836, 120, h - 12, 7); fillc(ctx, '#fdfdfd')
+        ctx.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(19)
+        for k, w in enumerate(sign):
+            e = ctx.text_extents(w); ctx.move_to(sx - e.x_advance / 2, 870 + 30 * k); src(ctx, '#c0392b'); ctx.show_text(w); ctx.new_path()
+
 def plane(ctx, x, y, s, ang=0.0, livery='#2f6db3', gear=True):
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s)
     ctx.new_path(); ctx.move_to(-330, -30); ctx.line_to(-400, -150); ctx.line_to(-350, -150); ctx.line_to(-260, -40); ctx.close_path(); fillc(ctx, livery)

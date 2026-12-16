@@ -12,7 +12,7 @@ from scenes import draw_scene, draw_front, FLOOR_Y
 _EP0 = json.load(open(sys.argv[1])); CINEMA = _EP0.get('style') == 'cinema'
 if CINEMA:
     from hero import Hero
-    from worlds import draw_world, draw_world_front, GRADE
+    from worlds import draw_world, draw_world_front, parked_car, GRADE
 
 # ASPECT=landscape renders a 16:9 1920x1080 version (long-form YouTube); default is 9:16 1080x1920
 LANDSCAPE = os.environ.get('ASPECT', 'portrait') == 'landscape'
@@ -309,6 +309,11 @@ def _draw_world(cset, ccast, cfront, t):
         cset.save(); cset.translate((1 - u) * span, 0); draw_scene(cset, nxt_sc, t); cset.restore()
     else:
         (draw_world if CINEMA else draw_scene)(cset, sc, t)
+        if CINEMA and sc == 'city_street' and EP.get('parking'):   # "parking": {"x", "color", "sign": [words]}; a line's "parked": false/true empties or fills the space from then on
+            pk = EP['parking']; kk = current_line(t); kk = 0 if kk is None else kk
+            if kk + 1 < len(LINES) and LINES[kk + 1]['scene'] == sc and (LINES[kk]['scene'] != sc or t >= LINES[kk + 1]['start'] - 0.45): kk += 1
+            full = next((EP['lines'][j]['parked'] for j in range(min(kk, len(EP['lines']) - 1), -1, -1) if 'parked' in EP['lines'][j]), True)
+            parked_car(cset, pk.get('x', 540), pk['color'] if full else None, pk.get('sign'))
     dz = dance_at(t)
     k = current_line(t); l = LINES[k] if k is not None else None
     speaking = l['spk'] if l and l['start'] <= t < l['end'] else []
@@ -399,7 +404,7 @@ def cine_captions(ctx, t):
         it = EP.get('intro') or ['']
         a = clamp((t - 0.4) / 0.5) * clamp((INTRO + 0.2 - t) / 0.4)
         ctx.select_font_face('DejaVu Serif', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-        y = H * 0.42 if LANDSCAPE else H * 0.3
+        y = H * 0.78 if LANDSCAPE else H * 0.3
         g = cairo.LinearGradient(0, y - 140, 0, y + 140 + 60 * len(it)); g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(0.5, 0.05, 0.03, 0.02, 0.45 * a); g.add_color_stop_rgba(1, 0, 0, 0, 0)
         ctx.rectangle(0, y - 140, W, 280 + 60 * len(it)); ctx.set_source(g); ctx.fill()
         for i, row in enumerate(it):
