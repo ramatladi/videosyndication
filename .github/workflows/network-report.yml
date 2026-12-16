@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '13 11,20 * * *'
   push:
-    branches: [main, codex/network-syndication-27]
+    branches: [main, 'codex/network-syndication-*']
     paths:
       - '.github/workflows/network-report.yml'
       - 'network/**'

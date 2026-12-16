@@ -21,9 +21,11 @@ free-license nature photo. See `djvelvetgrey/GUIDE.md`; build with `./djvelvetgr
 ## Daily network distribution
 
 The [27-channel publisher](https://github.com/ramatladi/daily-brand-videos/tree/main/scripts/syndication)
-runs in the repository that renders the 21 Global Newsflix editions and six brands. It sends new uploads
-to authorised Facebook Pages, Vimeo channels, Dailymotion profiles, PeerTube channels and approved
-Rumble channels. Odysee uses native YouTube sync where eligible.
+runs in the repository that renders the 21 Global Newsflix editions and six brands. It supports
+optional destinations on Facebook, Vimeo, Dailymotion, PeerTube and Rumble, and can monitor Odysee
+native YouTube sync. Direct social integrations cover Instagram, Threads, LinkedIn, Pinterest,
+Snapchat, Telegram, Bluesky, Mastodon and Tumblr. Only authorised destinations with a confirmed
+free allowance should be configured. A Rumble registration alone does not grant upload access.
 
 The [network report](https://github.com/ramatladi/videosyndication/actions/workflows/network-report.yml)
 reads the delivery receipts twice daily. Its job summary separates confirmed results, outstanding checks

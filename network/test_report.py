@@ -6,7 +6,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from network.report import report
+from network.report import PLATFORMS, report
 
 
 class ReportTest(unittest.TestCase):
@@ -33,6 +33,22 @@ class ReportTest(unittest.TestCase):
                                                                     ("odysee", "title-match"), ("vimeo", "review")]]}
             path.write_text(json.dumps(data))
             self.assertIn("4 receipts, 1 verified", report(root, now))
+            new = {"instagram", "threads", "linkedin", "pinterest", "snapchat", "telegram",
+                   "bluesky", "mastodon", "tumblr"}
+            self.assertEqual(len(PLATFORMS), 15)
+            self.assertEqual(set(PLATFORMS), new | {"facebook", "vimeo", "dailymotion", "peertube",
+                                                    "rumble", "odysee"})
+            for name in sorted(new):
+                data["items"].append({**data["items"][0], "platform": name,
+                                      "state": "reserved" if name == "telegram" else "verified"})
+            path.write_text(json.dumps(data))
+            text = report(root, now)
+            self.assertIn("13 receipts, 9 verified.", text)
+            self.assertIn("LinkedIn", text)
+            lines = [ln for ln in text.splitlines() if ln.startswith("| [GB]")]
+            self.assertEqual([line.count("|") for line in lines], [9, 8, 7])
+            self.assertEqual([line.split("|")[-2].strip() for line in lines], ["1", "0", "1"])
+            self.assertEqual(sum(line.count("1/1") for line in lines), 9)
             data["items"].append(data["items"][0])
             path.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, "Duplicate"):
