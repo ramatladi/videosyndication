@@ -14,28 +14,34 @@
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-15T12:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "video": "2xuFmzTVUJM",
       "youtube_verified": true,
       "url": "https://www.youtube.com/watch?v=2xuFmzTVUJM",
       "category": "Music",
       "checks": "No issues found",
       "thumbnail": "YouTube frame 2",
-      "note": "YouTube Studio confirmed the public schedule for noon South African time. The verified compact 1080p transfer retained the original AAC stream."
+      "note": "YouTube Studio confirmed the public schedule for noon South African time. The verified compact 1080p transfer retained the original AAC stream.",
+      "published_at": "2026-12-15T12:00:37+02:00",
+      "privacy": "public"
     },
     "instagram": {
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-15T12:00:00+02:00",
-      "status": "PENDING",
-      "post": 466957737
+      "status": "PUBLISHED",
+      "post": 466957737,
+      "provider_id": "Dg9xXU4Tn9i",
+      "url": "https://www.instagram.com/reel/Dg9xXU4Tn9i/"
     },
     "tiktok": {
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-15T12:00:00+02:00",
-      "status": "PENDING",
-      "post": 466957737
+      "status": "PUBLISHED",
+      "post": 466957737,
+      "provider_id": "7719469556443532562",
+      "url": "https://www.tiktok.com/@everythingyouwant_tv/video/7719469556443532562"
     }
   },
   "short": {
@@ -43,25 +49,31 @@
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-15T18:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "video": "j-K46jJhVOE",
       "youtube_verified": true,
       "url": "https://www.youtube.com/shorts/j-K46jJhVOE",
-      "category": "Music"
+      "category": "Music",
+      "published_at": "2026-12-15T18:00:38+02:00",
+      "privacy": "public"
     },
     "instagram": {
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-15T18:00:00+02:00",
-      "status": "PENDING",
-      "post": 466957865
+      "status": "PUBLISHED",
+      "post": 466957865,
+      "provider_id": "Dg-bKOxh6yl",
+      "url": "https://www.instagram.com/reel/Dg-bKOxh6yl/"
     },
     "tiktok": {
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-15T18:00:00+02:00",
-      "status": "PENDING",
-      "post": 466957865
+      "status": "PUBLISHED",
+      "post": 466957865,
+      "provider_id": "7719563657327201557",
+      "url": "https://www.tiktok.com/@everythingyouwant_tv/video/7719563657327201557"
     }
   },
   "transfer": {
@@ -75,5 +87,6 @@
     "frames": 7509,
     "note": "Studio confirmed both schedules. The temporary Metricool working draft was removed after transfer. Metricool retained the two scheduled posts and their independent video copies.",
     "draft_removed": true
-  }
+  },
+  "last_reconciled_at": "2026-12-16T10:55:47+02:00"
 }
