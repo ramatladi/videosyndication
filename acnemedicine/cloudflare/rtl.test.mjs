@@ -6,11 +6,18 @@ const db=new DatabaseSync(':memory:');
 db.exec("CREATE TABLE vault(name TEXT PRIMARY KEY,value TEXT);CREATE TABLE IF NOT EXISTS rtl_jobs(id TEXT PRIMARY KEY,kind TEXT NOT NULL CHECK(kind IN ('film','short')),title TEXT NOT NULL UNIQUE,description TEXT NOT NULL,prefix TEXT NOT NULL UNIQUE CHECK(prefix LIKE 'rtl-%'),parts INTEGER NOT NULL CHECK(parts BETWEEN 1 AND 45),size INTEGER NOT NULL CHECK(size BETWEEN 1 AND 25000000),sha TEXT NOT NULL UNIQUE,synthetic INTEGER NOT NULL DEFAULT 0,due INTEGER NOT NULL,status TEXT NOT NULL DEFAULT 'queued',day TEXT,video_id TEXT,UNIQUE(kind,day))");
 const env={VAULT_KEY:Buffer.alloc(32,9).toString('base64url'),DB:{prepare(sql){return {bind(...args){const stmt=db.prepare(sql);return {first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>({meta:stmt.run(...args)})}}}}},MEDIA:{get:async()=>({arrayBuffer:async()=>Buffer.from('abc')})}};
 db.prepare('INSERT INTO vault VALUES(?,?)').run('config',await seal(env,{client_id:'fixture',client_secret:'fixture'}));
-const origin='https://publish.acnemedicine.co.za';
+const origin='https://acne-youtube-automation.ramatladi-mphela.workers.dev';
+for(const path of ['/rtl','/rtl/connect']){
+  const legacy=await worker.fetch(new Request('https://publish.acnemedicine.co.za'+path+'?unsafe=drop'),env);
+  assert.equal(legacy.status,303);
+  assert.equal(legacy.headers.get('location'),origin+path);
+  assert.equal(legacy.headers.get('set-cookie'),null);
+}
 const landing=await worker.fetch(new Request(origin+'/rtl'),env);
 assert.match(await landing.text(),/method="get" action="\/rtl\/connect"/);
 const direct=await worker.fetch(new Request(origin+'/rtl/connect'),env);
 assert.equal(direct.status,303);
+assert.equal(new URL(direct.headers.get('location')).searchParams.get('redirect_uri'),origin+'/oauth/callback');
 assert.equal(new URL(direct.headers.get('location')).origin,'https://accounts.google.com');
 assert.match(direct.headers.get('set-cookie'),/HttpOnly; Secure; SameSite=Lax/);
 const stale=await worker.fetch(new Request(origin+'/rtl/connect',{method:'POST',headers:{Origin:'null'}}),env);
@@ -23,6 +30,7 @@ assert.equal((await callback('rtl.bad')).status,400);
 let id='wrong',uploads=0,items=[],sha=createHash('sha256').update('abc').digest('hex');
 globalThis.fetch=async(url,opts)=>{
  const u=new URL(url);
+ if(opts.body?.get?.('grant_type')==='authorization_code')assert.equal(opts.body.get('redirect_uri'),origin+'/oauth/callback');
  if(u.pathname.endsWith('/token'))return Response.json({scope:'https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.upload',refresh_token:'test',access_token:'test'});
  if(u.pathname.endsWith('/channels'))return Response.json({items:[{id,snippet:{customUrl:'@RealTrillionaireLuxuryTV'},contentDetails:{relatedPlaylists:{uploads:'test'}}}]});
  if(u.pathname.endsWith('/playlistItems'))return Response.json({items});

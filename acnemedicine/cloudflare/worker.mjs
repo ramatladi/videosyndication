@@ -253,7 +253,7 @@ async function scheduleLaunch2(env,state,token) {
 }
 
 /* Real Trillionaire Luxury uses the registered web client, never a different channel's grant. */
-const RTL='UCtGNlPxqPtkqjW24AUkkxWQ', RTL_HANDLE='@RealTrillionaireLuxuryTV', RTL_ORIGIN='https://publish.acnemedicine.co.za';
+const RTL='UCtGNlPxqPtkqjW24AUkkxWQ', RTL_HANDLE='@RealTrillionaireLuxuryTV', RTL_ORIGIN='https://acne-youtube-automation.ramatladi-mphela.workers.dev';
 const rtlDay=(now=Date.now())=>new Date(now+7200000).toISOString().slice(0,10);
 const rtlQuery=(env,sql,...args)=>env.DB.prepare(sql).bind(...args);
 async function rtlIdentity(access_token){
@@ -268,6 +268,9 @@ function rtlPage(message,button=false){
   return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Real Trillionaire Luxury | YouTube</title><style>body{background:#10151b;color:#faf6ef;font:17px/1.6 system-ui;max-width:36em;margin:10vh auto;padding:24px}h1{font:42px Georgia}small,a{color:#e3c596}button{background:#e3c596;color:#161b20;padding:16px 24px;border:0;border-radius:6px;font:bold 16px system-ui;cursor:pointer}</style><small>YOUTUBE &nbsp; / &nbsp; CHANNEL PUBLISHING</small><h1>Real Trillionaire Luxury</h1><p>'+message+'</p>'+(button?'<form method="get" action="/rtl/connect"><button>Continue with Google</button></form>':'')+'<p><a href="https://www.youtube.com/@RealTrillionaireLuxuryTV">View channel</a></p></html>',{headers:{...headers,'Content-Type':'text/html;charset=utf-8','X-Robots-Tag':'noindex','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"}});
 }
 async function rtlConnect(r,env,u){
+  // Start on the registered callback host, so its host-only PKCE cookie returns.
+  if(u.origin==='https://publish.acnemedicine.co.za' && (u.pathname==='/rtl'||u.pathname==='/rtl/connect'))
+    return new Response(null,{status:303,headers:{...headers,Location:RTL_ORIGIN+u.pathname}});
   if(u.origin!==RTL_ORIGIN)throw new SafeError('Wrong host',403);
   const c=await readVault(env,'config');
   if(!c?.client_id||!c.client_secret)throw new SafeError('Web client unavailable',503);
