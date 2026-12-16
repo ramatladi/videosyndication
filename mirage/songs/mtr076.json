@@ -5,7 +5,7 @@
  "style": "rnb",
  "theme": "first date and new romance",
  "vocals": true,
- "status": "pending",
+ "status": "dropped",
  "source": {
   "generator": "creative-claw",
   "model": "music/mureka-v9.5",
@@ -1749,5 +1749,11 @@
    ],
    "written": true
   }
- ]
+ ],
+ "bpm": 170,
+ "key": "A",
+ "dropped": {
+  "on": "2026-12-16",
+  "reason": "QC click suspects on both takes (132.478 s on take 1, 18.037 s on take 2)"
+ }
 }
