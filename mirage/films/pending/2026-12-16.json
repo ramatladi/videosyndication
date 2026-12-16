@@ -84,14 +84,14 @@
     }
   },
   "youtube_check": {
-    "nonce": "music-20261216-694ab68abd3e46beba6b8af3",
-    "commit": "789b336e9a82cbf005068716f6c3a0a5234da4ea",
-    "workflow_run": 49783589657,
+    "nonce": "music-20261216-17e9967c17e9f225667907d5",
+    "commit": "58f96e1903ef75d176d6b14780205ec6248f06c2",
+    "workflow_run": 49788869588,
     "status": "failure",
     "channel_refresh_grant": "missing",
     "metricool_youtube_excluded": true,
     "metricool_connected_channel": "UCog0c7ed2gre4xO1nzibhoA",
-    "checked_at": "2026-12-16T13:15:04+02:00",
+    "checked_at": "2026-12-16T13:45:00+02:00",
     "history": [
       {
         "nonce": "mtr064-20261215-0107-ee51805f4fc3fe84",
@@ -139,6 +139,16 @@
         "metricool_youtube_excluded": true,
         "metricool_connected_channel": "UCog0c7ed2gre4xO1nzibhoA",
         "checked_at": "2026-12-16T12:04:19+02:00"
+      },
+      {
+        "nonce": "music-20261216-694ab68abd3e46beba6b8af3",
+        "commit": "789b336e9a82cbf005068716f6c3a0a5234da4ea",
+        "workflow_run": 49783589657,
+        "status": "failure",
+        "channel_refresh_grant": "missing",
+        "metricool_youtube_excluded": true,
+        "metricool_connected_channel": "UCog0c7ed2gre4xO1nzibhoA",
+        "checked_at": "2026-12-16T13:15:04+02:00"
       }
     ]
   },
@@ -152,14 +162,14 @@
     "social_short_sha256": "66f87f7a2317cee38e7fb884e3b2027e82da50d6fbc809e6f6417bae9b44d175",
     "thumbnail_sha256": "d8b99a0e3e28b962136c1bb0ebd6304132f0bec60ce7135b7afc84e9efd618b5"
   },
-  "last_reconciled_at": "2026-12-16T13:16:16+02:00",
+  "last_reconciled_at": "2026-12-16T13:46:21+02:00",
   "youtube_inspection": {
     "action": "inspect",
-    "nonce": "music-status-c750d1b3c4aea7b5fc697935",
-    "commit": "0867e7d3628c5d1b144ac5695bc6062cd945a8f0",
-    "workflow_run": 49783678930,
+    "nonce": "music-status-92938b10b4672a6c78268317",
+    "commit": "d58093df851e9146a2ca181401bbce9cb63d0ad2",
+    "workflow_run": 49789017403,
     "status": "failure",
-    "checked_at": "2026-12-16T13:15:41+02:00",
+    "checked_at": "2026-12-16T13:45:50+02:00",
     "channel_refresh_grant": "missing",
     "delivery_job": "skipped",
     "journal_entries": 0,
@@ -182,6 +192,17 @@
         "workflow_run": 49770808746,
         "status": "failure",
         "checked_at": "2026-12-16T12:04:49+02:00",
+        "channel_refresh_grant": "missing",
+        "delivery_job": "skipped",
+        "journal_entries": 0
+      },
+      {
+        "action": "inspect",
+        "nonce": "music-status-c750d1b3c4aea7b5fc697935",
+        "commit": "0867e7d3628c5d1b144ac5695bc6062cd945a8f0",
+        "workflow_run": 49783678930,
+        "status": "failure",
+        "checked_at": "2026-12-16T13:15:41+02:00",
         "channel_refresh_grant": "missing",
         "delivery_job": "skipped",
         "journal_entries": 0
