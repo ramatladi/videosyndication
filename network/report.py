@@ -10,7 +10,7 @@ from pathlib import Path
 GROUPS = (
     ("Video channels and Pages", ("facebook", "vimeo", "dailymotion", "peertube", "rumble", "odysee")),
     ("Social profiles and boards", ("instagram", "threads", "linkedin", "pinterest", "snapchat")),
-    ("Channels, feeds and blogs", ("telegram", "bluesky", "mastodon", "tumblr")),
+    ("Feeds and blogs", ("bluesky", "mastodon", "tumblr")),
 )
 PLATFORMS = tuple(name for _, group in GROUPS for name in group)
 LABELS = {"peertube": "PeerTube", "linkedin": "LinkedIn"}

@@ -24,7 +24,7 @@ The [27-channel publisher](https://github.com/ramatladi/daily-brand-videos/tree/
 runs in the repository that renders the 21 Global Newsflix editions and six brands. It supports
 optional destinations on Facebook, Vimeo, Dailymotion, PeerTube and Rumble, and can monitor Odysee
 native YouTube sync. Direct social integrations cover Instagram, Threads, LinkedIn, Pinterest,
-Snapchat, Telegram, Bluesky, Mastodon and Tumblr. Only authorised destinations with a confirmed
+Snapchat, Bluesky, Mastodon and Tumblr. Only authorised destinations with a confirmed
 free allowance should be configured. A Rumble registration alone does not grant upload access.
 
 The [network report](https://github.com/ramatladi/videosyndication/actions/workflows/network-report.yml)
