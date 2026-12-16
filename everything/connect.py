@@ -2,7 +2,7 @@
 import base64
 import getpass
 import hashlib
-import http.server
+from http import server as http_server
 import json
 import os
 from pathlib import Path
@@ -59,7 +59,7 @@ def consent(base, cid, secret):
     destination = link(cid,redirect,state,verifier)
     result = {}
 
-    class Handler(http.server.BaseHTTPRequestHandler):
+    class Handler(http_server.BaseHTTPRequestHandler):
         def log_message(self,*args):
             pass
 
@@ -85,7 +85,7 @@ def consent(base, cid, secret):
             result["code"] = q["code"][0] if len(q.get("code",[]))==1 and "error" not in q else ""
             self.reply(200,"Return to the Google Cloud Shell terminal for verification. Close this tab.")
 
-    class Server(http.server.HTTPServer):
+    class Server(http_server.HTTPServer):
         def handle_error(self,*args):
             pass
 
@@ -93,6 +93,7 @@ def consent(base, cid, secret):
         server.timeout = 2
         print(f"\nOpen the private sign-in link below and choose Everything You Want ({HANDLE}).")
         print(base+start,flush=True)
+        print("Complete Google consent within 10 minutes. Check this terminal for confirmation.",flush=True)
         deadline = time.monotonic()+600
         while not result and time.monotonic() < deadline:
             server.handle_request()
@@ -119,6 +120,9 @@ def github(temp):
 
 
 def register(run,bundle):
+    existing = run("api",f"repos/{REPO}/actions/secrets?per_page=100","--paginate",
+                   "--jq",f'.secrets[] | select(.name == "{NAME}") | .name')
+    require(not existing.strip(), "A dedicated registration already exists. Verify it without replacing it.")
     run("secret","set",NAME,"--repo",REPO,data=bundle.encode())
     print("Saved the channel-specific Actions secret. Shared application settings are unchanged.")
     run("api",f"repos/{REPO}/actions/secrets/{NAME}","--jq",".name")

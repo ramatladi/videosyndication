@@ -34,14 +34,31 @@ class Registration(unittest.TestCase):
                 connect.exchange("id","secret","redirect","code","verifier")
 
     def test_one_dedicated_secret_via_stdin(self):
-        gh = Mock()
+        gh = Mock(return_value=b"")
         with patch.object(connect,"http",return_value=(200,{},b'{"refresh_token":"demo"}')), \
              patch.object(connect,"authorize") as auth, patch("builtins.print"):
             bundle = connect.exchange("id","secret","redirect","code","verifier")
             auth.assert_called_once_with({connect.NAME:bundle})
             self.assertEqual(json.loads(bundle)["channel_id"],channel.CHANNEL)
             connect.register(gh,bundle)
-            first = gh.call_args_list[0]
+            first = gh.call_args_list[1]
             self.assertEqual(first.args,("secret","set","EYW_YOUTUBE_OAUTH","--repo",connect.REPO))
             self.assertEqual(first.kwargs["data"],bundle.encode())
             self.assertEqual(gh.call_args_list[-1].args[:3],("workflow","run","eyw-channel.yml"))
+
+    def test_no_overwrite(self):
+        gh = Mock(return_value=connect.NAME.encode()+b"\n")
+        with self.assertRaisesRegex(channel.Blocked,"already exists"):
+            connect.register(gh,"not-a-credential")
+        self.assertEqual(gh.call_count,1)
+        self.assertEqual(gh.call_args.args[0],"api")
+        self.assertIn("--paginate",gh.call_args.args)
+
+    def test_callback_listener_timeout(self):
+        # Build a real loopback listener on a free port, with no external I/O.
+        with patch.object(connect,"PORT",0), patch("builtins.print"), \
+             patch.object(connect.time,"monotonic",side_effect=[0,601]), \
+             patch.object(connect,"exchange") as exchange:
+            with self.assertRaisesRegex(channel.Blocked,"Consent expired"):
+                connect.consent("https://example.invalid","demo","demo")
+            exchange.assert_not_called()
