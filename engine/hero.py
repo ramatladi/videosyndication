@@ -543,7 +543,7 @@ class Hero:
         # cap of hair shared by most styles, with a parting and bangs per style
         ctx.new_path()
         ctx.move_to(-rx * 1.04, cy + ry * 0.05)
-        ctx.curve_to(-rx * 1.12, cy - ry * 1.12, rx * 1.12, cy - ry * 1.18, rx * 1.04, cy + ry * 0.05)
+        ctx.curve_to(-rx * 1.16, cy - ry * 1.46, rx * 1.16, cy - ry * 1.5, rx * 1.04, cy + ry * 0.05)   # peak sits above the skull (no scalp showing)
         if st in ('swept', 'short'):
             ctx.curve_to(rx * 0.95, cy - ry * 0.35, rx * 0.6, cy - ry * 0.62, rx * 0.1, cy - ry * 0.58)
             ctx.curve_to(-rx * 0.3, cy - ry * 0.55, -rx * 0.75, cy - ry * 0.4, -rx * 0.92, cy - ry * 0.1)
