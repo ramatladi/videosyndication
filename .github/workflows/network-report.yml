@@ -35,3 +35,6 @@ jobs:
         run: python3 -m network.test_report audit/scripts/channels.json
       - name: Report confirmed and outstanding deliveries
         run: python3 -m network.report audit
+      - name: Check public YouTube feeds for the South African calendar day
+        timeout-minutes: 3
+        run: python3 -m network.youtube audit/scripts/channels.json

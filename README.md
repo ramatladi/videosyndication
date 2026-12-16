@@ -31,3 +31,6 @@ The [network report](https://github.com/ramatladi/videosyndication/actions/workf
 reads the delivery receipts twice daily. Its job summary separates confirmed results, outstanding checks
 and cases needing review. An empty row means no receipt for that channel in the reporting window.
 This report has no publishing credentials and does not affect the other series or their schedules.
+It also lists uploads found in the official public YouTube feeds for the current South African day.
+A feed entry is independent evidence of a listing. Delays and unavailable feeds are possible. The
+feed can include other uploads on the same channel, so these totals are separate from delivery receipts.

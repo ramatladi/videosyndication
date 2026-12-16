@@ -7,6 +7,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from network.report import PLATFORMS, report
+from network.youtube import entries, public_report
+from urllib.error import HTTPError
+from unittest.mock import Mock
 
 
 class ReportTest(unittest.TestCase):
@@ -56,6 +59,29 @@ class ReportTest(unittest.TestCase):
             path.write_text(json.dumps({**data, "source": "swapped"}))
             with self.assertRaisesRegex(ValueError, "different"):
                 report(root, now)
+
+    def test_feed_matches_account_id_and_local_day(self):
+        channel = "UC" + "g" * 22
+        day = datetime(2026, 12, 16).date()
+        data = (f'<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">'
+                f'<entry><yt:channelId>{channel}</yt:channelId><yt:videoId>abc_DEF-123</yt:videoId>'
+                f'<published>2026-12-15T22:01:00Z</published></entry></feed>').encode()
+        self.assertEqual(entries(data, channel, day), ["abc_DEF-123"])
+        self.assertEqual(entries(data.replace(b"22:01", b"21:59"), channel, day), [])
+        for bad in [data.replace(channel.encode(), b"other"), data.replace(b"abc_DEF-123", b"../invalid"),
+                    b"<!DOCTYPE root>" + data, b"<html/>"]:
+            with self.assertRaises(ValueError):
+                entries(bad, channel, day)
+
+    def test_quota_response_stops_future_reads_without_reporting_zero_uploads(self):
+        registry = {"editions": {f"E{i}": "UC" + str(i).zfill(22) for i in range(21)},
+                    "brands": {f"B{i}": "UC" + str(i).zfill(22) for i in range(21, 27)}}
+        read = Mock(side_effect=HTTPError("", 429, "Slow down", {}, None))
+        text = public_report(registry, datetime.now().date(), read=read, pause=lambda _: None)
+        read.assert_called_once()
+        self.assertEqual(text.count("Not checked"), 26)
+        self.assertIn("Unavailable (HTTP 429)", text)
+        self.assertNotIn("0 listed", text)
 
 
 if __name__ == "__main__":
