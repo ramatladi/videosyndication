@@ -36,22 +36,23 @@ class ReportTest(unittest.TestCase):
                                                                     ("odysee", "title-match"), ("vimeo", "review")]]}
             path.write_text(json.dumps(data))
             self.assertIn("4 receipts, 1 verified", report(root, now))
-            new = {"instagram", "threads", "linkedin", "pinterest", "snapchat", "telegram",
+            new = {"instagram", "threads", "linkedin", "pinterest", "snapchat",
                    "bluesky", "mastodon", "tumblr"}
-            self.assertEqual(len(PLATFORMS), 15)
+            self.assertEqual(len(PLATFORMS), 14)
             self.assertEqual(set(PLATFORMS), new | {"facebook", "vimeo", "dailymotion", "peertube",
                                                     "rumble", "odysee"})
             for name in sorted(new):
                 data["items"].append({**data["items"][0], "platform": name,
-                                      "state": "reserved" if name == "telegram" else "verified"})
+                                      "state": "reserved" if name == "mastodon" else "verified"})
             path.write_text(json.dumps(data))
             text = report(root, now)
-            self.assertIn("13 receipts, 9 verified.", text)
+            self.assertIn("12 receipts, 8 verified.", text)
             self.assertIn("LinkedIn", text)
+            self.assertNotIn("Telegram", text)
             lines = [ln for ln in text.splitlines() if ln.startswith("| [GB]")]
-            self.assertEqual([line.count("|") for line in lines], [9, 8, 7])
+            self.assertEqual([line.count("|") for line in lines], [9, 8, 6])
             self.assertEqual([line.split("|")[-2].strip() for line in lines], ["1", "0", "1"])
-            self.assertEqual(sum(line.count("1/1") for line in lines), 9)
+            self.assertEqual(sum(line.count("1/1") for line in lines), 8)
             data["items"].append(data["items"][0])
             path.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, "Duplicate"):
