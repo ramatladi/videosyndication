@@ -29,7 +29,8 @@ SLUGP = {'skincare.joburg': 'rosebank', 'skincare.durban': 'westville', 'dermato
          'dermatology.joburg': 'bedfordview', 'dermatology.durban': 'umhlanga', 'dermatology.capetown': 'capetown'}
 WINDOW = 7  # rolling no-repeat window, days (per channel, per product)
 # store packshots that carry an award badge or printed claims (runs of 23 Nov-6 Dec banned these by hand every day): never planned
-PACKSHOT_BAN = {'special cleansing gel', 'liquid peelfoliant', 'daily milkfoliant', 'daily microfoliant', 'skin transformation duo'}
+PACKSHOT_BAN = {'special cleansing gel', 'liquid peelfoliant', 'daily milkfoliant', 'daily microfoliant', 'skin transformation duo',
+                'get + keep your glow kit (2 full-size)'}  # box prints "3x more vitamin C" and "more luminous after 1 day" (16 Dec 2026)
 # listings too thin for a 45 s regular video (renders fail duration_ok); still allowed in Shorts
 VIDEO_THIN_BAN = {'biolumin-c gel moisturiser'}
 
@@ -191,6 +192,15 @@ def history(media):
     return rows
 
 
+def shown_companions(media):
+    """(domain, product name, day) of every companion product in earlier compare/routine videos (7-day window per channel)."""
+    out = []
+    for f in sorted(glob.glob(f'{media}/skincare-daily/*/manifest.json')):
+        for it in json.load(open(f))['items']:
+            out += [(it['domain'], clean(c.get('product_name') or c.get('title', '')).lower(), it['slot_sast'][:10]) for c in it.get('companions', [])]
+    return out
+
+
 # ---------------------------------------------------------------- plan with fallback tiers
 def plan(date, catalog, media, fixed=None, banned=None):
     """fixed: picks to keep as they are (replanning only some slots); banned: {(domain, slot): {sku or product name}}."""
@@ -205,6 +215,8 @@ def plan(date, catalog, media, fixed=None, banned=None):
         last_any[h['product']] = min(last_any.get(h['product'], 99), since(h))
         last_ch[(h['domain'], h['product'])] = min(last_ch.get((h['domain'], h['product']), 99), since(h))
         if h['sku']: sku_used[h['sku']] = min(sku_used.get(h['sku'], 99), since(h))
+    for dom, name, day in shown_companions(media):  # 16 Dec 2026: a compare/routine companion was shown on that channel too
+        if day != date: last_ch[(dom, name)] = min(last_ch.get((dom, name), 99), since({'date': day}))
     today, picks, log = {clean(f['title']).lower() for f in fixed}, list(fixed), []
     taken = {(f['domain'], f['slot']) for f in fixed}
     order = ['dermatology.capetown', 'skincare.durban', 'skincare.joburg', 'dermatologist.joburg', 'dermatology.joburg', 'dermatology.durban']  # thinnest desks first
