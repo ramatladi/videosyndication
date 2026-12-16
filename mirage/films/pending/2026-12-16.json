@@ -25,7 +25,7 @@
       "disclosure_authorized": true,
       "scheduled": "2026-12-16T12:00:00+02:00",
       "status": "MISSED",
-      "reason": "The noon slot passed without Google consent. No YouTube upload was submitted.",
+      "reason": "Google verified access at 18:48 SAST after this slot expired. No YouTube upload was submitted.",
       "slot_expired": true,
       "backfill": false
     },
@@ -59,17 +59,21 @@
       "copied": false,
       "disclosure_authorized": true,
       "scheduled": "2026-12-16T18:00:00+02:00",
-      "status": "BLOCKED",
-      "reason": "GitHub Actions could not find the Google grant for Everything You Want. No YouTube upload was submitted."
+      "status": "MISSED",
+      "reason": "Google verified access at 18:48 SAST after this slot expired. No YouTube upload was submitted.",
+      "slot_expired": true,
+      "backfill": false
     },
     "instagram": {
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-16T18:00:00+02:00",
-      "status": "PENDING",
+      "status": "PUBLISHED",
       "post": 468717741,
       "uuid": "6850902616507368956",
-      "media": "https://static.metricool.com/planner/202612/7321327-file-3309449196131438858.mp4"
+      "media": "https://static.metricool.com/planner/202612/7321327-file-3309449196131438858.mp4",
+      "url": "https://www.instagram.com/reel/DhA_SPBIolu/",
+      "provider_id": "DhA_SPBIolu"
     },
     "tiktok": {
       "copied": true,
@@ -77,21 +81,23 @@
       "auto_add_music": false,
       "privacy": "PUBLIC_TO_EVERYONE",
       "scheduled": "2026-12-16T18:00:00+02:00",
-      "status": "PENDING",
+      "status": "PUBLISHED",
       "post": 468717741,
       "uuid": "6850902616507368956",
-      "media": "https://static.metricool.com/planner/202612/7321327-file-3309449196131438858.mp4"
+      "media": "https://static.metricool.com/planner/202612/7321327-file-3309449196131438858.mp4",
+      "url": "https://www.tiktok.com/@everythingyouwant_tv/video/7719933131238722837",
+      "provider_id": "7719933131238722837"
     }
   },
   "youtube_check": {
-    "nonce": "music-20261216-17e9967c17e9f225667907d5",
-    "commit": "58f96e1903ef75d176d6b14780205ec6248f06c2",
-    "workflow_run": 49788869588,
-    "status": "failure",
-    "channel_refresh_grant": "missing",
+    "nonce": "music-20261216-3bbfb35630b03b9a257ff096",
+    "commit": "992ca62e7589267d44da0c53cbc3d7ce08788ce4",
+    "workflow_run": 49853381706,
+    "status": "success",
+    "channel_refresh_grant": "verified",
     "metricool_youtube_excluded": true,
     "metricool_connected_channel": "UCog0c7ed2gre4xO1nzibhoA",
-    "checked_at": "2026-12-16T13:45:00+02:00",
+    "checked_at": "2026-12-16T19:00:38+02:00",
     "history": [
       {
         "nonce": "mtr064-20261215-0107-ee51805f4fc3fe84",
@@ -149,8 +155,28 @@
         "metricool_youtube_excluded": true,
         "metricool_connected_channel": "UCog0c7ed2gre4xO1nzibhoA",
         "checked_at": "2026-12-16T13:15:04+02:00"
+      },
+      {
+        "nonce": "music-20261216-17e9967c17e9f225667907d5",
+        "commit": "58f96e1903ef75d176d6b14780205ec6248f06c2",
+        "workflow_run": 49788869588,
+        "status": "failure",
+        "channel_refresh_grant": "missing",
+        "metricool_youtube_excluded": true,
+        "metricool_connected_channel": "UCog0c7ed2gre4xO1nzibhoA",
+        "checked_at": "2026-12-16T13:45:00+02:00"
       }
-    ]
+    ],
+    "upload_permission": true,
+    "channel_verified": "UCbAutdaZ5GSTxrA8i8-ayTA",
+    "handle": "@EverythingYouWantGlobal",
+    "upload_performed": false,
+    "registration_verification": {
+      "workflow_run": 49850901616,
+      "commit": "16a14fcfa4faca71007dabd429ff92f1b521cb70",
+      "verified_at": "2026-12-16T18:48:55+02:00",
+      "status": "success"
+    }
   },
   "transfer": {
     "preserved": true,
@@ -162,15 +188,15 @@
     "social_short_sha256": "66f87f7a2317cee38e7fb884e3b2027e82da50d6fbc809e6f6417bae9b44d175",
     "thumbnail_sha256": "d8b99a0e3e28b962136c1bb0ebd6304132f0bec60ce7135b7afc84e9efd618b5"
   },
-  "last_reconciled_at": "2026-12-16T13:46:21+02:00",
+  "last_reconciled_at": "2026-12-16T19:04:13+02:00",
   "youtube_inspection": {
     "action": "inspect",
-    "nonce": "music-status-92938b10b4672a6c78268317",
-    "commit": "d58093df851e9146a2ca181401bbce9cb63d0ad2",
-    "workflow_run": 49789017403,
-    "status": "failure",
-    "checked_at": "2026-12-16T13:45:50+02:00",
-    "channel_refresh_grant": "missing",
+    "nonce": "music-status-1717a3500c3cb8cf5a2fbef1",
+    "commit": "e44f958f63316171ca8bbb42b5fdd3adb5ebf9eb",
+    "workflow_run": 49854002077,
+    "status": "success",
+    "checked_at": "2026-12-16T19:03:29+02:00",
+    "channel_refresh_grant": "verified",
     "delivery_job": "skipped",
     "journal_entries": 0,
     "history": [
@@ -206,7 +232,19 @@
         "channel_refresh_grant": "missing",
         "delivery_job": "skipped",
         "journal_entries": 0
+      },
+      {
+        "action": "inspect",
+        "nonce": "music-status-92938b10b4672a6c78268317",
+        "commit": "d58093df851e9146a2ca181401bbce9cb63d0ad2",
+        "workflow_run": 49789017403,
+        "status": "failure",
+        "checked_at": "2026-12-16T13:45:50+02:00",
+        "channel_refresh_grant": "missing",
+        "delivery_job": "skipped",
+        "journal_entries": 0
       }
-    ]
+    ],
+    "upload_performed": false
   }
 }
