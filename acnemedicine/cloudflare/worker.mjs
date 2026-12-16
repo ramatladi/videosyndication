@@ -265,7 +265,7 @@ async function rtlIdentity(access_token){
   return {auth,uploads:ch.contentDetails.relatedPlaylists.uploads};
 }
 function rtlPage(message,button=false){
-  return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Real Trillionaire Luxury | YouTube</title><style>body{background:#10151b;color:#faf6ef;font:17px/1.6 system-ui;max-width:36em;margin:10vh auto;padding:24px}h1{font:42px Georgia}small,a{color:#e3c596}button{background:#e3c596;color:#161b20;padding:16px 24px;border:0;border-radius:6px;font:bold 16px system-ui;cursor:pointer}</style><small>YOUTUBE &nbsp; / &nbsp; CHANNEL PUBLISHING</small><h1>Real Trillionaire Luxury</h1><p>'+message+'</p>'+(button?'<form method="post" action="/rtl/connect"><button>Continue with Google</button></form>':'')+'<p><a href="https://www.youtube.com/@RealTrillionaireLuxuryTV">View channel</a></p></html>',{headers:{...headers,'Content-Type':'text/html;charset=utf-8','X-Robots-Tag':'noindex','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"}});
+  return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Real Trillionaire Luxury | YouTube</title><style>body{background:#10151b;color:#faf6ef;font:17px/1.6 system-ui;max-width:36em;margin:10vh auto;padding:24px}h1{font:42px Georgia}small,a{color:#e3c596}button{background:#e3c596;color:#161b20;padding:16px 24px;border:0;border-radius:6px;font:bold 16px system-ui;cursor:pointer}</style><small>YOUTUBE &nbsp; / &nbsp; CHANNEL PUBLISHING</small><h1>Real Trillionaire Luxury</h1><p>'+message+'</p>'+(button?'<form method="get" action="/rtl/connect"><button>Continue with Google</button></form>':'')+'<p><a href="https://www.youtube.com/@RealTrillionaireLuxuryTV">View channel</a></p></html>',{headers:{...headers,'Content-Type':'text/html;charset=utf-8','X-Robots-Tag':'noindex','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"}});
 }
 async function rtlConnect(r,env,u){
   if(u.origin!==RTL_ORIGIN)throw new SafeError('Wrong host',403);
@@ -276,7 +276,11 @@ async function rtlConnect(r,env,u){
     if(connected)return rtlPage('Channel connected. The cloud publisher checks the queue every five minutes.');
     return rtlPage('Select <strong>@RealTrillionaireLuxuryTV</strong> in Google. Allow YouTube read and upload access for scheduled publishing. The first public releases are <em>The Light in the Room</em> and <em>Red in Motion</em>. Only this channel can be connected.',true);
   }
-  if(u.pathname==='/rtl/connect'&&r.method==='POST'&&r.headers.get('origin')===RTL_ORIGIN){
+  // Only start a PKCE challenge on navigation. The verified callback alone stores a grant.
+  if(u.pathname==='/rtl/connect'&&r.method==='POST'&&r.headers.get('origin')!==RTL_ORIGIN)
+    return new Response(null,{status:303,headers:{...headers,Location:'/rtl'}});
+  if(u.pathname==='/rtl/connect'&&(r.method==='GET'||r.method==='POST')){
+    if(connected)return new Response(null,{status:303,headers:{...headers,Location:'/rtl'}});
     const state='rtl.'+random(),verifier=random();
     const params=new URLSearchParams({client_id:c.client_id,redirect_uri:RTL_ORIGIN+'/oauth/callback',response_type:'code',scope:SCOPES.join(' '),state,code_challenge:await hash(verifier),code_challenge_method:'S256',access_type:'offline',prompt:'select_account consent'});
     const value=await seal(env,{state,verifier,expires:Date.now()+900000});

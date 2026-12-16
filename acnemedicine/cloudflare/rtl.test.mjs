@@ -7,6 +7,14 @@ db.exec("CREATE TABLE vault(name TEXT PRIMARY KEY,value TEXT);CREATE TABLE IF NO
 const env={VAULT_KEY:Buffer.alloc(32,9).toString('base64url'),DB:{prepare(sql){return {bind(...args){const stmt=db.prepare(sql);return {first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>({meta:stmt.run(...args)})}}}}},MEDIA:{get:async()=>({arrayBuffer:async()=>Buffer.from('abc')})}};
 db.prepare('INSERT INTO vault VALUES(?,?)').run('config',await seal(env,{client_id:'fixture',client_secret:'fixture'}));
 const origin='https://publish.acnemedicine.co.za';
+const landing=await worker.fetch(new Request(origin+'/rtl'),env);
+assert.match(await landing.text(),/method="get" action="\/rtl\/connect"/);
+const direct=await worker.fetch(new Request(origin+'/rtl/connect'),env);
+assert.equal(direct.status,303);
+assert.equal(new URL(direct.headers.get('location')).origin,'https://accounts.google.com');
+assert.match(direct.headers.get('set-cookie'),/HttpOnly; Secure; SameSite=Lax/);
+const stale=await worker.fetch(new Request(origin+'/rtl/connect',{method:'POST',headers:{Origin:'null'}}),env);
+assert.equal(stale.headers.get('location'),'/rtl');
 const start=await worker.fetch(new Request(origin+'/rtl/connect',{method:'POST',headers:{Origin:origin}}),env);
 assert.equal(start.status,303);
 const state=new URL(start.headers.get('location')).searchParams.get('state');
