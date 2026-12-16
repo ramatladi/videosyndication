@@ -115,7 +115,9 @@ def _cards(R, t, p, reveal):
     wide = R.W >= R.H
     opts = [str(x) for x in (p.get("options") or [])][:4]
     ans = int(p.get("answer", -1))
-    R.screen_text(p.get("question", ""), 0.5 if wide else 0.45, 0.35 if wide else 0.275, 0.058 if wide else 0.062,
+    # a long question on a phone card wraps to four lines: slightly smaller, so it never touches the countdown ring
+    q_size = 0.058 if wide else (0.062 if len(p.get("question", "")) <= 42 else 0.050)
+    R.screen_text(p.get("question", ""), 0.5 if wide else 0.45, 0.35 if wide else 0.275, q_size,
                   "white", N.grow(t, 0.1, 0.5), pill=False, weight="Bold", max_width=0.84 if wide else 0.62)
     for i, o in enumerate(opts):
         if wide:
