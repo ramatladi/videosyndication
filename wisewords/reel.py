@@ -111,9 +111,13 @@ class Reel:
         while t < total - 0.5:
             si = max(i for i, s in enumerate(seg_starts) if s <= t + 0.01)
             name = None
+            cut = None
             for a, b, who in fam_lines:                       # a family member speaks during this shot
-                if a < t + SHOT and b > t and who in self.clips and who != last: name = who; break
-            if name is None and seg_scene[si] in self.clips and t - seg_starts[si] < SHOT and seg_scene[si] != last:
+                if a < t + SHOT + 1.0 and b > t and who in self.clips and who != last:
+                    if a - t > 2.5: cut = a - 0.5             # too early: show something else, then cut to them as they speak
+                    else: name = who
+                    break
+            if name is None and cut is None and seg_scene[si] in self.clips and t - seg_starts[si] < SHOT and seg_scene[si] != last:
                 name = seg_scene[si]                          # the segment opens on its family scene
             # never the same scene twice in a row (a cross-fade into its own mirror ghosts)
             if name is None:
@@ -130,6 +134,7 @@ class Reel:
             # snap a shot boundary to the next segment start when it is close, so chapters change scene
             nxt = min([e for e in seg_ends if e > t + 3.0] or [total])
             if 0 < nxt - t < length + 2.0 and nxt - t > 3.0: length = min(length, nxt - t + XFADE)
+            if cut is not None: length = min(length, cut - t + XFADE)
             shots.append({"name": key, "start": t, "len": length, "offset": offset,
                           "mirror": n % 2 == 1 and not clip.branded, "zoom": 1.0 + 0.08 * (n % 3)})
             last = name
