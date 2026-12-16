@@ -25,7 +25,10 @@ def F(size, w='SemiBold'):
 
 def img(path):
     p = path if os.path.isabs(path) else (f'{HERE}/store/{path}' if os.path.exists(f'{HERE}/store/{path}') else f'{HERE}/photos/{path}')
-    return ImageOps.exif_transpose(Image.open(p)).convert('RGB')
+    im = ImageOps.exif_transpose(Image.open(p))
+    if im.mode in ('RGBA', 'LA', 'PA') or 'transparency' in im.info:  # cut-out packshots go on white (17 Dec 2026: 111520INT opened on black)
+        im = im.convert('RGBA'); flat = Image.new('RGBA', im.size, (255, 255, 255, 255)); flat.alpha_composite(im); im = flat
+    return im.convert('RGB')
 
 
 def trim(im, pad=0.08):

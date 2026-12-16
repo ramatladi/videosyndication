@@ -128,3 +128,12 @@ out.length+' products'
   (12 products) but had no images: `skincare-inputs.yml` only prepares tomorrow's date (`collect_inputs.py` already accepts
   `--date`, the workflow doesn't pass it), `import_inputs.py` only accepts tomorrow, the workspace is refused by the store and
   its CDN, and a built-in-browser download still stops at a save dialog.
+- 16 Dec 2026 run (for 17 Dec): 12 of 12 staged through the GitHub route (inputs run 49863053173). Fixes: (1) `plan()` counts Cape Town
+  compare/routine companions in that channel's 7-day window (`shown_companions`): the first plan picked biolumin-c heat aging
+  protector for Cape Town a day after it was the compare companion; (2) "get + keep your glow kit (2 full-size)" joined `PACKSHOT_BAN` (its
+  box prints "3x more vitamin C" and "more luminous after 1 day"); (3) `feature.img()` flattens transparent packshots onto white
+  (111520INT opened on black; QA's `cover_ok` caught it) and QA compares with the same flattened image. Image review and
+  hand-edited scripts for the ten non-Cape Town items are in `reviews/2026-12-17.json` (44 of 110 images excluded; 111331's packshot
+  is the tube marked 50 mL, not the unmarked default). `thumbs()` had put headlines over store tiles that carry their own
+  text on five thumbnails; those were re-picked by hand with plain layouts. Cape Town narration and some scene images were also polished by
+  hand in features.json after `write`.
