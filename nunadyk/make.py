@@ -117,7 +117,10 @@ def _cards(R, t, p, reveal):
     ans = int(p.get("answer", -1))
     # a long question on a phone card wraps to four lines: slightly smaller, so it never touches the countdown ring
     q_size = 0.058 if wide else (0.062 if len(p.get("question", "")) <= 42 else 0.050)
-    R.screen_text(p.get("question", ""), 0.5 if wide else 0.45, 0.35 if wide else 0.275, q_size,
+    # extra lines grow upwards too: sit a long question a little lower for a clear gap under the ring
+    tall = len(p.get("question", "")) > (80 if wide else 42)
+    q_y = (0.36 if tall else 0.35) if wide else (0.284 if tall else 0.275)
+    R.screen_text(p.get("question", ""), 0.5 if wide else 0.45, q_y, q_size,
                   "white", N.grow(t, 0.1, 0.5), pill=False, weight="Bold", max_width=0.84 if wide else 0.62)
     for i, o in enumerate(opts):
         if wide:
