@@ -134,19 +134,27 @@ def shot_for(k):
     return z2, cx, cy - 0.04 * H / z2
 
 
+def cast_change(k):
+    """Shorts: someone walks in or out before line k + 1, in the same place (17 Dec 2026)."""
+    return not LANDSCAPE and k + 1 < len(LINES) and LINES[k]['scene'] == LINES[k + 1]['scene'] and layout(k) != layout(k + 1)
+
+
 def _camera(t):
     if t < INTRO: z, cx, cy = wide(0); return z * (1 + 0.05 * t / max(0.1, INTRO)), cx, cy
     d = dance_at(t); k = current_line(t)
     if d:
         z, cx, cy = wide(k if k is not None else 0); b = (t - d[0]) * BPM / 60
         if LANDSCAPE: cy -= 60
+        else: z *= 1 - 0.08 * ease((t - d[0]) / 0.5) * ease((d[1] - t) / 0.5)   # room for outstretched arms on the slide (17 Dec 2026)
         return z * (1.0 + 0.03 * abs(math.sin(math.pi * b))), cx, cy
     if k is None: return wide(0)
     z, cx, cy = shot_for(k)
     if k > 0:   # glide from the previous framing instead of cutting
         u0 = ease((t - LINES[k]['start'] + 0.25) / 0.9); z0, cx0, cy0 = shot_for(k - 1)
-        if LINES[k - 1]['scene'] != LINES[k]['scene']: z0, cx0, cy0 = wide(k)
+        if LINES[k - 1]['scene'] != LINES[k]['scene'] or cast_change(k - 1): z0, cx0, cy0 = wide(k) if LINES[k - 1]['scene'] != LINES[k]['scene'] else (z, cx, cy)
         z, cx, cy = lerp(z0, z, u0), lerp(cx0, cx, u0), lerp(cy0, cy, u0)
+    if cast_change(k) and t >= LINES[k + 1]['start'] - 1.6:   # reframe before the arrivals walk in, so nobody already there slides out of the frame
+        u1 = ease((t - LINES[k + 1]['start'] + 1.6) / 0.9); z1, cx1, cy1 = shot_for(k + 1); z, cx, cy = lerp(z, z1, u1), lerp(cx, cx1, u1), lerp(cy, cy1, u1)
     nxt = LINES[k + 1]['start'] if k + 1 < len(LINES) else TOTAL
     u = clamp((t - LINES[k]['start']) / max(0.6, nxt - LINES[k]['start']))
     if t > END: u2 = ease((t - END) / 2.0); wz, wx, wy = wide(k); z, cx, cy = lerp(z, wz, u2), lerp(cx, wx, u2), lerp(cy, wy, u2)

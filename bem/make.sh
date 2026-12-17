@@ -14,4 +14,9 @@ SPEC="$1"; NAME=$(basename "$SPEC" .json); WD="work/$NAME"; mkdir -p "$WD" out
 python3 bem/lint.py "$SPEC"
 python3 engine/audio.py "$SPEC" "$WD"
 python3 bem/render4k.py "$SPEC" "$WD" video "out/$NAME.mp4" "${WORKERS:-2}"
+# GitHub (the media branch) refuses files over 100 MiB: squeeze the picture a little when a busy video is bigger (17 Dec 2026)
+if [ "$(stat -c %s "out/$NAME.mp4")" -gt 103000000 ]; then
+  ffmpeg -y -v error -i "out/$NAME.mp4" -c:v libx264 -preset veryfast -crf 20 -profile:v high -pix_fmt yuv420p -c:a copy -movflags +faststart "out/$NAME.small.mp4"
+  mv "out/$NAME.small.mp4" "out/$NAME.mp4"
+fi
 ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration -of compact "out/$NAME.mp4"
