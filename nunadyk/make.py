@@ -213,7 +213,18 @@ def describe(plan, fmt, title, scenes, total):
             "format": fmt, "seconds": round(total, 1), "transcript": [s["say"] for s in scenes]}
 
 
-M.validate, M.describe = validate, describe
+# How the narrator must say a few names; only the voice uses these, all written text keeps the right spelling
+SPOKEN = {"García Márquez": "Garcia Marquez", "Allende": "a yenday"}
+_tts = M.tts
+
+
+def tts(text):
+    for name, said in SPOKEN.items():
+        text = text.replace(name, said)
+    return _tts(text)
+
+
+M.validate, M.describe, M.tts = validate, describe, tts
 
 if __name__ == "__main__":
     M.main()
