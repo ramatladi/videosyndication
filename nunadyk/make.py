@@ -105,9 +105,9 @@ def _timer(R, t, dur, p, frac):
         on = i / m <= frac
         # running lights: a swell travels round the ring, so a long card never looks (or measures) frozen
         swell = max(0.0, math.sin(4 * a - 4.0 * t))
-        R.sphere((0.9 * math.sin(a), 0.9 * math.cos(a), 0), (0.065 + 0.055 * swell) if on else 0.05 + 0.03 * swell,
-                 acc if on else "grey", 1.0 if on else 0.4, glow=on and swell > 0.8)
-    R.sphere((0, 0, 0), 0.3 + 0.04 * math.sin(3 * t), p.get("center", "blue"), glow=True)
+        R.sphere((0.9 * math.sin(a), 0.9 * math.cos(a), 0), (0.065 + 0.055 * swell) if on else 0.05 + 0.055 * swell,
+                 acc if on else "grey", 1.0 if on else 0.4 + 0.5 * swell, glow=on and swell > 0.8)
+    R.sphere((0, 0, 0), 0.34 + 0.12 * math.sin(3 * t), p.get("center", "blue"), glow=True)
     R.fit_box = (0.40, 0.09, 0.60, 0.25) if wide else (0.27, 0.12, 0.63, 0.215)
 
 
