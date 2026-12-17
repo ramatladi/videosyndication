@@ -1,0 +1,747 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "format": "short",
+ "id": 230,
+ "slug": "size-eight-the-blue-ones",
+ "title": "Size Eight, The Blue Ones",
+ "trend": "Instagram 'Christmas list' format (opens on 'idk what to get you for Christmas', then the hints start; later.com Reels trends, Dec 4 2026 entry, page updated Dec 11 2026, US), told with an all-new cast as a real-life family story about a mom who says she wants nothing",
+ "scene": "kitchen_home",
+ "music": "upbeat",
+ "intro": [
+  "mom said",
+  "don't get me anything",
+  "then she told us her shoe size"
+ ],
+ "youtube_title": "Mom said don't get me anything. Then she told us her shoe size, the color and the shelf 🎁",
+ "description": "Marlene doesn't want a thing for Christmas. She just happens to mention the blue slippers, the size, the shelf and the lady holding them until Friday. Then Miles and Dana find out who has really been doing their shopping.\n\n#cartoon #animation #funny #family #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "mom",
+  "christmas gifts",
+  "siblings",
+  "holiday"
+ ],
+ "tiktok_caption": "she doesn't want anything. the blue ones. size eight. #cartoon #animation #funny #mom",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "intro_seconds": 3.0,
+ "cast": [
+  {
+   "id": "marlene",
+   "name": "Mom Marlene",
+   "kind": "person",
+   "age": "adult",
+   "build": "broad",
+   "skin": "#e0ab86",
+   "eyes": "#4b6b3f",
+   "lashes": true,
+   "hair": {
+    "style": "curls",
+    "color": "#8a3f22"
+   },
+   "lipstick": "#b8404a",
+   "earrings": "#e8c547",
+   "glasses": "#7a2e3e",
+   "outfit": {
+    "top": "#2f8f83",
+    "top_style": "sweater",
+    "pattern": "zigzag",
+    "accent": "#f4e3c0",
+    "bottom": "#3a3550"
+   },
+   "shoes": "#4a3426",
+   "label_color": "#86e0d2",
+   "voice": {
+    "id": "af_bella",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "miles",
+   "name": "Miles",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#d59d78",
+   "eyes": "#5a3a1a",
+   "hair": {
+    "style": "swept",
+    "color": "#5a2a18"
+   },
+   "facial_hair": "beard",
+   "facial_hair_color": "#5a2a18",
+   "outfit": {
+    "top": "#d9822b",
+    "top_style": "jacket",
+    "inner": "#f4efe6",
+    "accent": "#f4efe6",
+    "bottom": "#34435e"
+   },
+   "shoes": "#5a3a26",
+   "label_color": "#ffb46b",
+   "voice": {
+    "id": "am_eric",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "dana",
+   "name": "Dana",
+   "kind": "person",
+   "age": "teen",
+   "build": "average",
+   "skin": "#e3b08c",
+   "eyes": "#4b6b3f",
+   "lashes": true,
+   "freckles": true,
+   "hair": {
+    "style": "ponytail",
+    "color": "#a3512b"
+   },
+   "outfit": {
+    "top": "#7a5bb5",
+    "top_style": "hoodie",
+    "bottom": "#39455c",
+    "accent": "#ffffff"
+   },
+   "shoes": "#f0f0f0",
+   "label_color": "#c9b0ff",
+   "voice": {
+    "id": "af_nova",
+    "pitch": 1,
+    "tempo": 1.05
+   }
+  }
+ ],
+ "lines": [
+  {
+   "scene": "kitchen_home",
+   "spk": "miles",
+   "text": "Mom, I don't know what to get you for Christmas.",
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "shrug",
+   "cast": [
+    "marlene",
+    "miles",
+    "dana"
+   ],
+   "react": {
+    "marlene": "happy",
+    "dana": "neutral"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "marlene",
+   "text": "Don't get me anything. I don't need a thing.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "miles",
+   "text": "Great! That was easy.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "clap",
+   "react": {
+    "dana": "surprised"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "marlene",
+   "text": "My feet are a little cold, that's all.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "think",
+   "pre": 0.8
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "dana",
+   "text": "Miles. That was a hint.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "point",
+   "react": {
+    "miles": "neutral"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "miles",
+   "text": "That was weather.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "marlene",
+   "text": "Size eight. No reason.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "shrug",
+   "after": "sting"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "dana",
+   "text": "Last year she said nothing, and he got her nothing.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "facepalm",
+   "react": {
+    "miles": "surprised"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "miles",
+   "text": "She said nothing! I listened!",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "marlene",
+   "text": "And it was fine.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "dana",
+   "text": "She said it was fine every day until March.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "marlene",
+   "text": "Forget about me. Who wants to take a walk past some shops?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "scene": "city_street",
+   "spk": "marlene",
+   "text": "Oh, look at that. A shop. What a surprise.",
+   "shot": "EST",
+   "emotion": "surprised",
+   "gesture": "point",
+   "cast": [
+    "marlene",
+    "miles",
+    "dana"
+   ],
+   "react": {
+    "miles": "neutral",
+    "dana": "worried"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "dana",
+   "text": "You walked us here in a straight line.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "city_street",
+   "spk": "marlene",
+   "text": "See those blue slippers? I don't want them.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "city_street",
+   "spk": "miles",
+   "text": "Okay. She doesn't want them.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "marlene",
+   "text": "Second shelf, on the left. Not the gray ones.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "dana",
+   "text": "Mom, how do you know what's on the second shelf?",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "scene": "city_street",
+   "spk": "marlene",
+   "text": "I don't. Carol told me.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "miles",
+   "text": "Who is Carol?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "marlene",
+   "text": "She works there. She's holding them until Friday.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave",
+   "react": {
+    "miles": "surprised",
+    "dana": "surprised"
+   },
+   "after": "boing",
+   "pre": 0.5
+  },
+  {
+   "scene": "city_street",
+   "spk": "dana",
+   "text": "Under whose name?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "city_street",
+   "spk": "marlene",
+   "text": "Yours, honey. You're very thoughtful.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point",
+   "react": {
+    "miles": "surprised"
+   },
+   "after": "rimshot"
+  },
+  {
+   "scene": "park",
+   "spk": "miles",
+   "text": "All right. Slippers. Is that everything she doesn't want?",
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "talk",
+   "cast": [
+    "miles",
+    "dana"
+   ],
+   "react": {
+    "dana": "worried"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "dana",
+   "text": "Last night she sent me a picture of a robe. By accident.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "scene": "park",
+   "spk": "miles",
+   "text": "That happens.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "park",
+   "spk": "dana",
+   "text": "Then the price. By accident. Then a coupon.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "point"
+  },
+  {
+   "scene": "park",
+   "spk": "miles",
+   "text": "How good was the coupon?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "think",
+   "after": "ding"
+  },
+  {
+   "scene": "park",
+   "spk": "dana",
+   "text": "Twenty percent. It ends tonight. She reminded me. By accident.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hips"
+  },
+  {
+   "scene": "park",
+   "spk": "miles",
+   "text": "This morning she yelled, \"I wish somebody would buy me a teapot!\"",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "park",
+   "spk": "dana",
+   "text": "Who was she talking to?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "scene": "park",
+   "spk": "miles",
+   "text": "The old teapot.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "react": {
+    "dana": "laugh"
+   },
+   "pre": 0.5
+  },
+  {
+   "scene": "park",
+   "spk": "dana",
+   "text": "So we get the slippers, the robe and the teapot. Run!",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "park",
+   "spk": "miles",
+   "text": "Hold on, Carol! We're coming!",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "react": {
+    "dana": "laugh"
+   },
+   "after": "whoosh"
+  },
+  {
+   "scene": "city_street",
+   "spk": "dana",
+   "text": "What do you mean, they're gone?",
+   "shot": "EST",
+   "emotion": "sad",
+   "gesture": "arms_up",
+   "cast": [
+    "miles",
+    "dana"
+   ],
+   "react": {
+    "miles": "sad"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "miles",
+   "text": "Carol said somebody picked up everything on Tuesday.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "dana",
+   "text": "Who?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "think"
+  },
+  {
+   "scene": "city_street",
+   "spk": "miles",
+   "text": "She said it was me.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think",
+   "react": {
+    "dana": "surprised"
+   },
+   "after": "record_scratch",
+   "pre": 0.7
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marlene",
+   "text": "There you are! Look under the tree. You two did so well this year.",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "clap",
+   "cast": [
+    "marlene",
+    "miles",
+    "dana"
+   ],
+   "react": {
+    "miles": "worried",
+    "dana": "worried"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "miles",
+   "text": "Mom. Did you buy your own presents?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marlene",
+   "text": "No! You did. I just went and paid.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "dana",
+   "text": "Wait. The scarf last winter? The one I gave you?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "think"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marlene",
+   "text": "I cried, Dana. It was exactly what I wanted.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "miles",
+   "text": "How long have you been doing this?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marlene",
+   "text": "Since you gave me the car wash coupon. Eleven years ago.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "react": {
+    "miles": "surprised",
+    "dana": "surprised"
+   },
+   "after": "sting"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "miles",
+   "text": "You said you loved that coupon!",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marlene",
+   "text": "Miles. We didn't have a car.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "react": {
+    "dana": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "dana",
+   "text": "Okay. But there's one present you didn't pick.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "reach",
+   "react": {
+    "miles": "happy"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marlene",
+   "text": "That can't be right. I wrapped everything.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "miles",
+   "text": "In June you were washing the dishes, and a plane went over.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "miles",
+   "text": "You said, \"I've never once sat by the window.\"",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "marlene": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marlene",
+   "text": "That wasn't a hint. I was only talking.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "talk",
+   "pre": 0.5
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "dana",
+   "text": "We know. That's why we wrote it down.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "marlene": "cry"
+   },
+   "after": "heartbeat"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marlene",
+   "text": "I didn't even tell Carol about that one.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "react": {
+    "miles": "love",
+    "dana": "love"
+   }
+  },
+  {
+   "scene": "plane_cabin",
+   "spk": "marlene",
+   "text": "Look at that! The whole town fits under my thumb!",
+   "shot": "EST",
+   "emotion": "surprised",
+   "gesture": "point",
+   "cast": [
+    "marlene",
+    "miles",
+    "dana"
+   ],
+   "react": {
+    "miles": "happy",
+    "dana": "happy"
+   },
+   "after": "chime"
+  },
+  {
+   "scene": "plane_cabin",
+   "spk": "miles",
+   "text": "So, Mom. Is there anything else you want?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "plane_cabin",
+   "spk": "marlene",
+   "text": "Not a thing, sweetheart. I mean it this time.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "plane_cabin",
+   "spk": "dana",
+   "text": "Really?",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "reach"
+  },
+  {
+   "scene": "plane_cabin",
+   "spk": "marlene",
+   "text": "Really. I have the window, and I have you two.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "wipe",
+   "react": {
+    "miles": "love",
+    "dana": "love"
+   }
+  },
+  {
+   "scene": "plane_cabin",
+   "spk": "marlene",
+   "text": "That lady in row six has a very nice blanket.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "think",
+   "pre": 1.0
+  },
+  {
+   "scene": "plane_cabin",
+   "spk": [
+    "miles",
+    "dana"
+   ],
+   "text": "Mom!",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "facepalm",
+   "react": {
+    "marlene": "happy"
+   }
+  },
+  {
+   "scene": "plane_cabin",
+   "spk": "marlene",
+   "text": "I'm just saying. It comes in blue.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "shrug",
+   "react": {
+    "miles": "laugh",
+    "dana": "laugh"
+   },
+   "pre": 0.3
+  }
+ ]
+}
