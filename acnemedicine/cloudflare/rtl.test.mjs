@@ -27,12 +27,18 @@ assert.equal(start.status,303);
 const state=new URL(start.headers.get('location')).searchParams.get('state');
 const callback=s=>worker.fetch(new Request(origin+'/oauth/callback?code=example&state='+s,{headers:{Cookie:start.headers.get('set-cookie').split(';')[0]}}),env);
 assert.equal((await callback('rtl.bad')).status,400);
-let id='wrong',uploads=0,items=[],sha=createHash('sha256').update('abc').digest('hex');
+let mode='normal',id='wrong',uploads=0,items=[],sha=createHash('sha256').update('abc').digest('hex');
 globalThis.fetch=async(url,opts)=>{
  const u=new URL(url);
  if(opts.body?.get?.('grant_type')==='authorization_code')assert.equal(opts.body.get('redirect_uri'),origin+'/oauth/callback');
  if(u.pathname.endsWith('/token'))return Response.json({scope:'https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.upload',refresh_token:'test',access_token:'test'});
- if(u.pathname.endsWith('/channels'))return Response.json({items:[{id,snippet:{customUrl:'@RealTrillionaireLuxuryTV'},contentDetails:{relatedPlaylists:{uploads:'test'}}}]});
+ if(u.searchParams.has('forHandle')){
+   assert.equal(u.searchParams.get('forHandle'),'@RealTrillionaireLuxuryTV');
+   return Response.json({items:[{id:mode==='legacy'?id:'wrong'}]});
+ }
+ if(u.pathname.endsWith('/channels')&&mode==='empty')return Response.json({items:[]});
+ if(u.pathname.endsWith('/channels')&&mode==='multiple')return Response.json({items:[{id},{id:'other'}]});
+ if(u.pathname.endsWith('/channels'))return Response.json({items:[{id,snippet:{customUrl:mode==='normal'?'@RealTrillionaireLuxuryTV':undefined},contentDetails:{relatedPlaylists:{uploads:'test'}}}]});
  if(u.pathname.endsWith('/playlistItems'))return Response.json({items});
  if(u.pathname.startsWith('/upload/'))return new Response('',{headers:{location:'https://www.googleapis.com/session'}});
  if(u.pathname==='/session'){uploads++;return Response.json({id:'testvideo',snippet:{channelId:id}})}
@@ -41,9 +47,19 @@ globalThis.fetch=async(url,opts)=>{
 };
 const status=()=>db.prepare('SELECT status FROM rtl_jobs').get().status;
 db.prepare("INSERT INTO rtl_jobs(id,kind,title,description,prefix,parts,size,sha,due) VALUES('test','film','New film','description','rtl-test',1,3,?,0)").run(sha);
-assert.equal((await callback(state)).status,403);await rtlTick(env);assert.equal(uploads,0);assert.equal(status(),'queued');
+const mismatch=await callback(state);
+assert.equal(mismatch.status,403);
+const reason=(await mismatch.json()).error;
+assert.ok(reason.includes('(wrong)')&&!reason.includes('fixture'));
+await rtlTick(env);assert.equal(uploads,0);assert.equal(status(),'queued');
 id='UCtGNlPxqPtkqjW24AUkkxWQ';
+for(mode of ['empty','multiple','unverified']){
+  assert.equal((await callback(state)).status,403);
+  assert.equal(db.prepare("SELECT count(*) n FROM vault WHERE name='rtl_youtube'").get().n,0);
+}
+mode='legacy';
 assert.equal((await callback(state)).status,303);
+mode='normal';
 items=[{snippet:{title:'New film'},contentDetails:{videoId:'exists'}}];
 await rtlTick(env);assert.equal(status(),'review');assert.equal(uploads,0);
 items=[];db.exec("UPDATE rtl_jobs SET status='queued',video_id=NULL");

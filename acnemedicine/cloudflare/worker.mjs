@@ -260,8 +260,20 @@ async function rtlIdentity(access_token){
   const auth={Authorization:'Bearer '+access_token};
   const d=await google('https://www.googleapis.com/youtube/v3/channels?part=id,snippet,contentDetails&mine=true',{headers:auth});
   const ch=d.items?.[0];
-  if(d.items?.length!==1||ch.id!==RTL||ch.snippet?.customUrl?.toLowerCase()!==RTL_HANDLE.toLowerCase())
-    throw new SafeError('Choose Real Trillionaire Luxury (@RealTrillionaireLuxuryTV). No connection saved.',403);
+  const count=d.items?.length||0;
+  if(!count)throw new SafeError('Google returned no owned YouTube channel. Check the owner account in YouTube Studio. No connection saved.',403);
+  if(count!==1||d.nextPageToken)throw new SafeError('Google returned multiple channels. Select only '+RTL_HANDLE+'. No connection saved.',403);
+  if(!ch.id||ch.id!==RTL){
+    const label=String(ch.snippet?.customUrl||ch.snippet?.title||'unnamed channel').slice(0,100);
+    throw new SafeError('Google returned '+label+' ('+ch.id+'). Expected '+RTL_HANDLE+' ('+RTL+'). No connection saved.',403);
+  }
+  // A missing or legacy custom URL cannot establish handle ownership. Cross-check it by ID.
+  if(ch.snippet?.customUrl?.toLowerCase()!==RTL_HANDLE.toLowerCase()){
+    const byHandle=await google('https://www.googleapis.com/youtube/v3/channels?part=id&forHandle='+encodeURIComponent(RTL_HANDLE),{headers:auth});
+    if(byHandle.items?.length!==1||byHandle.items[0].id!==RTL)
+      throw new SafeError('The channel ID matched, but YouTube could not confirm '+RTL_HANDLE+'. No connection saved.',403);
+  }
+  if(!ch.contentDetails?.relatedPlaylists?.uploads)throw new SafeError('Channel matched but the uploads playlist is unavailable. No connection saved.',403);
   return {auth,uploads:ch.contentDetails.relatedPlaylists.uploads};
 }
 function rtlPage(message,button=false){
