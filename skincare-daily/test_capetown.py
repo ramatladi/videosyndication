@@ -21,6 +21,13 @@ class CapeTownFormats(unittest.TestCase):
         self.assertGreater(len(looks), 10)
         self.assertTrue(all(CT.style_for(f's{i}', True)['product_alignment'] is None for i in range(10)))
 
+    def test_night_products_stay_out_of_morning_routines(self):
+        import sk
+        def p(title, how): return {'title': title, 'body': '', 'text': f'View full details benefits Smooths skin how to use {how} ingredients Water'}
+        self.assertTrue(CT.night_only(sk, p('dynamic skin retinol serum', 'Apply nightly.')))
+        self.assertTrue(CT.night_only(sk, p('plain serum', 'Use nightly, before bed.')))
+        self.assertFalse(CT.night_only(sk, p('circular hydration serum', 'Smooth over face and neck morning and night.')))
+
 
 if __name__ == '__main__':
     unittest.main()

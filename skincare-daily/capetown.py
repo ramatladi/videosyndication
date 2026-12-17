@@ -85,6 +85,13 @@ KIND_WORD = {'spf': 'sunscreens', 'cleanser': 'cleansers', 'exfoliant': 'exfolia
              'mask': 'masques', 'serum': 'serums', 'moisturizer': 'moisturizers', 'body': 'body products', 'kit': 'kits', 'other': 'products'}
 
 
+def night_only(sk, p):
+    """True when the product's own directions (or name) keep it to the evening, so it never enters a morning routine."""
+    how = ' '.join(sk.parse(p)['how']).lower()
+    return bool(re.search(r'\b(?:night|retinol|overnight)\b', p['title'].lower())
+                or (re.search(r'\bnightly\b|\bovernight\b|before (?:going to )?bed|at night\b|\bevenings?\b', how) and not re.search(r'\bmorning\b|twice daily|\bdaytime\b', how)))
+
+
 def _variant(p):
     return next((v for v in p['variants'] if v['sku'] and v['available']), None)
 
@@ -130,9 +137,9 @@ def _companions(sk, item, P, taken_names, taken_skus, recent):
         _, _, p, v = c[0]
         return fmt, [_companion(sk, p, v, 'versus')]
     if fmt == 'routine':
-        if mk in ('kit', 'body', 'cleanser', 'exfoliant', 'mask'): return None
+        if mk in ('kit', 'body', 'cleanser', 'exfoliant', 'mask') or night_only(sk, main): return None  # the script is a morning routine
         step1 = pool({'cleanser'}, lambda p: bool(sk.parse(p)['how']))
-        last = pool({'serum', 'toner'} if mk == 'spf' else {'spf'}, lambda p: bool(sk.parse(p)['how']))
+        last = pool({'serum', 'toner'} if mk == 'spf' else {'spf'}, lambda p: bool(sk.parse(p)['how']) and not night_only(sk, p))
         if not step1 or not last: return None
         a, b = step1[0], next((x for x in last if x[1] != step1[0][1]), None)
         if not b: return None

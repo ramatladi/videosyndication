@@ -30,7 +30,8 @@ SLUGP = {'skincare.joburg': 'rosebank', 'skincare.durban': 'westville', 'dermato
 WINDOW = 7  # rolling no-repeat window, days (per channel, per product)
 # store packshots that carry an award badge or printed claims (runs of 23 Nov-6 Dec banned these by hand every day): never planned
 PACKSHOT_BAN = {'special cleansing gel', 'liquid peelfoliant', 'daily milkfoliant', 'daily microfoliant', 'skin transformation duo',
-                'get + keep your glow kit (2 full-size)'}  # box prints "3x more vitamin C" and "more luminous after 1 day" (16 Dec 2026)
+                'get + keep your glow kit (2 full-size)',  # box prints "3x more vitamin C" and "more luminous after 1 day" (16 Dec 2026)
+                'hydration you can feel kit (2 full-size)'}  # box prints "deeply hydrates skin for 10+ hours*" and its clinical-study footnote (17 Dec 2026)
 # listings too thin for a 45 s regular video (renders fail duration_ok); still allowed in Shorts
 VIDEO_THIN_BAN = {'biolumin-c gel moisturiser'}
 
