@@ -32,10 +32,13 @@ Cast-engine JSON (see engine/audio.py) plus:
 - Every line: `"spk": "nar"`, `"text"`; optional `"scene"` (a new place: the set slides and the cast walks), `"cast"` (who is on
   screen; arrivals walk in after departures walk out), `"shot"`: `W` | `<char id>` | `TWO` + `"who"`, `"acts"` {id: gesture:
   wave, point, shrug, arms_up, cross, hips, facepalm, think}, `"jump"` [ids], `"laugh"` [ids], `"after"` (sfx), `"dance"` seconds.
-- Acting (16 Dec 2026): `"props"` {id: envelope | cash | ball | slice | houseplant | pillow} puts something in a hand for that line;
+- Acting (16 Dec 2026): `"props"` {id: envelope | cash | ball | slice | houseplant | pillow | sponge | papers | phone | phone_gnome | paddle} puts something in a hand for that line;
   `"face"` {id: {"eye","brows","mouth","tears"}} changes an expression for that line; `"at"` {id: x} and `"frame"` [x0, x1] stand someone next
   to a prop in the set and frame both. In Shorts the left character holds props in the outer hand: do not combine with arms_up/point/shrug.
 - In the 16:9 video only set heights of about y 430-1250 are visible behind the cast: put windows, clocks and boards there.
+- A change of state (before/after, day/rain, a new outfit) works best as a second set or a second cast member (e.g. `bruno2` in sequins):
+  the picture must match each line, and a prop that is the reveal must not be visible before its line.
+- Avoid `"laugh"`: the open mouth reads as talking in stills (reviewer, 17 Dec 2026); use a happy `face` instead.
 - Render draft frames of every line first (`render4k.py SPEC WORKDIR frames t1,t2,...`), get the reviewer's notes on those, then do the full render once.
 - Props the joke depends on should be on screen: draw them into the set (bem/sets.py) or cast them as a non-speaking mascot
   (`"kind": "mascot", "shape": "printer"`, `gift` (with `"ribbon"`), `robovac`, `jar` (full of banknotes), `cake`, a box, a cup...) or an animal (`"kind": "animal", "ears": "dog"`).
@@ -46,7 +49,9 @@ Sets: engine/scenes.py (studio, kitchen, living_room, office, street_night, park
 cozy_cabin, winter_market, halloween_porch) and bem/sets.py (food_truck, laundromat, rooftop_night, gym, backyard, arcade,
 added 13 Dec 2026; snow_driveways, diner, ice_night, dog_park, added 14 Dec 2026; attic, post_office, dining_room, appliance_store,
 bus_stop, added 15 Dec 2026; break_room, quiet_flat, bowling, trattoria, noodle_bar, loft, loft_empty, rented_bed, stoop, added
-16 Dec 2026). Add new sets to bem/sets.py (no lettering)
+16 Dec 2026; wash_drive, wash_drive_rain, wash_drive_clean, wash_street, branch, treehouse, flat_kitchen, flat_kitchen_full, mega_aisle,
+mega_store, boat_lawn, boat_evening, dance_studio, dance_queue, added 17 Dec 2026). Sets in `sets.FRONT` also draw something in front of
+the cast (`draw_front`: rain, soap bubbles, a boat's hull to stand in). Add new sets to bem/sets.py (no lettering)
 when these run out; preview one with a 0.5-scale cairo surface translated by (500, 300) before rendering.
 - `target_seconds` is a ceiling checked against the narration's natural length: a 10-line Short runs about 55-60 s and an
   18-line video about 115 s at tempo 1.06, so set it with headroom or the audio step stops with SCRIPT TOO LONG.
@@ -55,7 +60,9 @@ when these run out; preview one with a 0.5-scale cairo surface translated by (50
 Only Mirage's own HAND-WRITTEN song specs, rendered in code (never Creative Claw/Mureka tracks, never Looperman loops):
 `python3 mirage/loopkit/song.py render mirage/songs/mtrNNN.json --out out/mtrNNN.master.wav` (needs the studio pack and
 FluidSynth: `apt-get update && apt-get install -y fluidsynth libfluidsynth3 fluid-soundfont-gm`, `pip install pyfluidsynth pyloudnorm`).
-Rotate least-used first (see bem/LOG.md). Credit in the description: Music: "<Title>" by <Act> (Mirage Tropical Records)
+Rotate least-used first (see bem/LOG.md). Usable specs are mtr012-mtr017 and mtr021-mtr029 only: mtr018-mtr020 use Looperman loops and
+mtr030 onwards are not hand-written. All 15 have been used once since the restart as of 17 Dec 2026 (mtr012, mtr013 and mtr017 first played in
+withdrawn items); start again from mtr014, mtr015, mtr016, mtr021. Credit in the description: Music: "<Title>" by <Act> (Mirage Tropical Records)
 
 ## Render, check, post
 `./bem/make.sh bem/specs/<name>.json` -> lint (bem/lint.py, fail-closed), narration + music (engine/audio.py), 4K render in

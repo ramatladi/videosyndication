@@ -1,0 +1,346 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9017,
+ "slug": "bem009_s2",
+ "format": "short",
+ "title": "The Fishing Boat",
+ "scene": "boat_lawn",
+ "target_seconds": 65,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr013.master.wav",
+ "music_offset": 30,
+ "music_bpm": 120,
+ "dilemma": "give what you love vs give what they love",
+ "youtube_title": "He gave me a fishing boat for my birthday. I get seasick looking at soup 🚤 #shorts",
+ "description": "Bruno only gives gifts that Bruno would like. So this year Tess gives him one back: ballroom lessons. Nobody expected the hips.\nMoral: the perfect gift isn't what you love, or what they love. It's getting them out of the house till nine.\nMusic: \"Sunbird Valley\" by Aurelle Vane (Mirage Tropical Records)\n\n#memes #comedy #cartoon #married #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "birthday gift",
+  "married life",
+  "couples",
+  "ballroom dancing",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "tess",
+   "name": "Tess",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "bun",
+    "color": "#ffb300"
+   },
+   "top": {
+    "color": "#00838f",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#6a1b9a",
+   "accessories": [
+    "scarf:#ff7043"
+   ]
+  },
+  {
+   "id": "bruno",
+   "name": "Bruno",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "bald",
+    "color": "#3e2723"
+   },
+   "top": {
+    "color": "#fbc02d",
+    "pattern": "apron",
+    "pattern_color": "#558b2f"
+   },
+   "bottom": "#33691e",
+   "accessories": [
+    "cap:#33691e",
+    "mustache:#3e2723"
+   ],
+   "shoes": "#f57f17",
+   "scale": 1.04
+  },
+  {
+   "id": "bruno2",
+   "name": "Bruno in sequins",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "bald",
+    "color": "#3e2723"
+   },
+   "top": {
+    "color": "#d500f9",
+    "pattern": "dots",
+    "pattern_color": "#fff59d"
+   },
+   "bottom": "#4a148c",
+   "accessories": [
+    "mustache:#3e2723",
+    "scarf:#ffd600"
+   ],
+   "shoes": "#ffd600",
+   "scale": 1.04
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "For her birthday, Bruno gave his wife a fishing boat. Tess gets seasick looking at soup.",
+   "scene": "boat_lawn",
+   "cast": [
+    "tess",
+    "bruno"
+   ],
+   "shot": "W",
+   "acts": {
+    "bruno": "arms_up",
+    "tess": "hips"
+   },
+   "face": {
+    "tess": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "bruno": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Last year, it was a ticket to the big game. One ticket.",
+   "shot": "tess",
+   "acts": {
+    "tess": "cross",
+    "bruno": "shrug"
+   },
+   "face": {
+    "tess": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "bruno": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Bruno said, always give a gift you love. Tess said, a gift they love. Bruno said, who's they?",
+   "shot": "TWO",
+   "who": [
+    "tess",
+    "bruno"
+   ],
+   "acts": {
+    "bruno": "think",
+    "tess": "facepalm"
+   },
+   "face": {
+    "tess": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "bruno": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "So for his birthday, Tess gave him ballroom lessons. She'd wanted them for years.",
+   "shot": "tess",
+   "acts": {
+    "bruno": "shrug"
+   },
+   "props": {
+    "tess": "envelope"
+   },
+   "face": {
+    "tess": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "bruno": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Bruno turned up in his fishing cap, like a man on his way to the dentist.",
+   "scene": "dance_studio",
+   "cast": [
+    "tess",
+    "bruno"
+   ],
+   "shot": "bruno",
+   "acts": {
+    "tess": "arms_up",
+    "bruno": "cross"
+   },
+   "face": {
+    "bruno": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "tess": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then the music started, and his hips made a decision without him.",
+   "shot": "W",
+   "jump": [
+    "bruno"
+   ],
+   "face": {
+    "bruno": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "tess": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "He was magnificent. Three grandmothers formed a line.",
+   "scene": "dance_queue",
+   "shot": "W",
+   "at": {
+    "bruno": 250
+   },
+   "frame": [
+    180,
+    900
+   ],
+   "cast": [
+    "bruno"
+   ],
+   "acts": {
+    "bruno": "arms_up"
+   },
+   "face": {
+    "bruno": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "applause"
+  },
+  {
+   "spk": "nar",
+   "text": "Now he goes every night, in sequins. Tess retired after one.",
+   "at": {
+    "bruno2": 250
+   },
+   "frame": [
+    180,
+    900
+   ],
+   "cast": [
+    "bruno2"
+   ],
+   "shot": "W",
+   "acts": {
+    "bruno2": "arms_up"
+   },
+   "jump": [
+    "bruno2"
+   ],
+   "face": {
+    "bruno2": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "And Tess? Tess is at home. In the boat.",
+   "scene": "boat_evening",
+   "cast": [
+    "tess"
+   ],
+   "shot": "W",
+   "face": {
+    "tess": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "It's never left the lawn. No husband, no phone, no fish. She's never been happier.",
+   "shot": "tess",
+   "acts": {
+    "tess": "arms_up"
+   },
+   "face": {
+    "tess": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The perfect gift isn't what you love, or what they love. It's getting them out of the house till nine.",
+   "shot": "W",
+   "acts": {
+    "tess": "wave"
+   },
+   "face": {
+    "tess": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}

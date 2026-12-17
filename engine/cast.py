@@ -312,6 +312,7 @@ class Character:
         lift = 10 * sc * talk
         for s in (-1, 1):
             x = s * ex; by = ey - ry - 26 * sc - lift
+            if self.kind == 'human' and (self.s.get('hair') or {}).get('style') == 'afro': by = max(by, cy - (78 if brows == 'raised' else 90) * sc)   # below the hairline
             if brows == 'worried': a, b = (x - s * 40 * sc, by - 16 * sc), (x + s * 40 * sc, by + 14 * sc)
             elif brows == 'angry': a, b = (x - s * 40 * sc, by + 12 * sc), (x + s * 40 * sc, by - 14 * sc)
             elif brows == 'raised': a, b = (x - s * 40 * sc, by - 14 * sc), (x + s * 40 * sc, by - 14 * sc)
@@ -515,4 +516,20 @@ class Character:
             ctx.move_to(-48, -70); ctx.line_to(48, -70); ctx.line_to(34, 14); ctx.line_to(-34, 14); ctx.close_path(); fs(ctx, '#d35400', lw=6)
         elif prop == 'pillow':
             rrect(ctx, -120, -120, 240, 140, 46); fs(ctx, '#e1bee7', lw=7)
+        elif prop == 'sponge':   # 17 Dec 2026: sponge, papers, phone, gnome, paddle
+            rrect(ctx, -80, -80, 160, 90, 22); fs(ctx, '#ffee58', lw=7)
+            for k in range(7): ctx.arc(-66 + k * 22, -84 + 5 * math.sin(t * 5 + k), 22, 0, 6.3); src(ctx, '#ffffff'); ctx.fill_preserve(); src(ctx, '#90caf9'); ctx.set_line_width(3); ctx.stroke()
+        elif prop == 'papers':   # a thick stack of paper (blank)
+            for k in range(6): rrect(ctx, -100 + 5 * (k % 2), -40 - k * 24, 200, 30, 4); fs(ctx, '#ffffff' if k % 2 else '#eceff1', lw=4)
+        elif prop == 'phone':
+            rrect(ctx, -48, -160, 96, 176, 18); fs(ctx, '#263238', lw=6); rrect(ctx, -37, -144, 74, 138, 8); src(ctx, '#80d8ff'); ctx.fill()
+            rrect(ctx, -22, -100, 44, 36, 5); src(ctx, '#ff7043'); ctx.fill(); ctx.arc(-14, -54, 6, 0, 6.3); ctx.arc(14, -54, 6, 0, 6.3); ctx.fill()
+        elif prop == 'phone_gnome':   # a tablet showing the garden gnome
+            rrect(ctx, -90, -250, 180, 266, 20); fs(ctx, '#263238', lw=6); rrect(ctx, -76, -234, 152, 224, 8); src(ctx, '#b2ff59'); ctx.fill()
+            ctx.move_to(-38, -130); ctx.line_to(0, -222); ctx.line_to(38, -130); ctx.close_path(); fs(ctx, '#e53935', lw=4)
+            ctx.arc(0, -118, 32, 0, 6.3); fs(ctx, '#f1c27d', lw=4); ctx.move_to(-34, -112); ctx.curve_to(-30, -30, 30, -30, 34, -112); ctx.close_path(); fs(ctx, '#ffffff', lw=4)
+            for s_ in (-1, 1): ctx.arc(s_ * 13, -126, 4, 0, 6.3); src(ctx, '#1b1418'); ctx.fill()
+        elif prop == 'paddle':
+            rrect(ctx, -11, -330, 22, 420, 10); fs(ctx, '#8d6e63', lw=6)
+            for yy in (-400, 70): ellipse(ctx, 0, yy, 56, 96); fs(ctx, '#ffca28', lw=7)
         ctx.restore()

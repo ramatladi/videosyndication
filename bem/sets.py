@@ -9,7 +9,83 @@ from scenes import vgrad, glow, floor_boards, window, plant, FLOOR_Y, X0, X1, Y0
 NEW = ['food_truck', 'laundromat', 'rooftop_night', 'gym', 'backyard', 'arcade',
        'snow_driveways', 'diner', 'ice_night', 'dog_park',   # these four added 14 Dec 2026
        'attic', 'post_office', 'dining_room', 'appliance_store', 'bus_stop',   # added 15 Dec 2026
-       'break_room', 'quiet_flat', 'bowling', 'trattoria', 'noodle_bar', 'loft', 'loft_empty', 'rented_bed', 'stoop']   # added 16 Dec 2026
+       'break_room', 'quiet_flat', 'bowling', 'trattoria', 'noodle_bar', 'loft', 'loft_empty', 'rented_bed', 'stoop',   # added 16 Dec 2026
+       'wash_drive', 'wash_drive_rain', 'wash_drive_clean', 'wash_street', 'branch', 'treehouse', 'flat_kitchen', 'flat_kitchen_full', 'mega_aisle', 'mega_store',
+       'boat_lawn', 'boat_evening', 'dance_studio', 'dance_queue']   # added 17 Dec 2026
+FRONT = ['wash_drive_rain', 'wash_street', 'boat_evening']   # sets with something in front of the cast (draw_front below)
+
+
+def _car(ctx, x, y, s, col, t, suds=True, mud=False):
+    """a small side-on family car, wheels resting at y, with soap suds (or mud) on it"""
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.move_to(-190, -190); ctx.curve_to(-150, -330, -110, -340, -40, -340); ctx.line_to(70, -340); ctx.curve_to(140, -340, 170, -290, 215, -190); ctx.close_path(); fs(ctx, shade(col, 1.1), lw=8)
+    for x0, x1, x2, x3 in ((-150, -112, 0, 0), (25, 25, 108, 165)):
+        ctx.move_to(x0, -200); ctx.line_to(x1 if x0 < 0 else x0, -305); ctx.line_to(x2, -305); ctx.line_to(x3, -200); ctx.close_path(); fs(ctx, '#b3e5fc', lw=6)
+    rrect(ctx, -320, -205, 640, 160, 60); fs(ctx, col, lw=8)
+    ctx.move_to(12, -195); ctx.line_to(12, -60); src(ctx, shade(col, 0.7)); ctx.set_line_width(5); ctx.stroke()
+    rrect(ctx, 34, -165, 46, 14, 7); src(ctx, shade(col, 0.6)); ctx.fill()
+    ellipse(ctx, 300, -140, 18, 26); fs(ctx, '#fff59d', lw=5); ellipse(ctx, -304, -140, 14, 24); fs(ctx, '#ef5350', lw=5)
+    for wx in (-190, 190): ctx.arc(wx, -50, 62, 0, 6.3); fs(ctx, '#263238', lw=7); ctx.arc(wx, -50, 28, 0, 6.3); fs(ctx, '#cfd8dc', lw=5)
+    r = random.Random(int(x) + 7)
+    for k in range(26 if suds else 0):
+        a = r.random(); bx = -290 + 570 * a; top = -330 if -110 < bx < 110 else -200
+        ctx.arc(bx, top + 18 * r.random() + 6 * math.sin(t * 2 + k) + (90 * r.random() if k % 3 == 0 else 0), r.uniform(18, 40), 0, 6.3); src(ctx, '#ffffff', 0.92); ctx.fill_preserve(); src(ctx, '#b3e5fc'); ctx.set_line_width(3); ctx.stroke()
+    for k in range(16 if mud else 0):
+        ellipse(ctx, -280 + 560 * r.random(), -70 - 110 * r.random(), r.uniform(14, 42), r.uniform(10, 24)); src(ctx, '#6d4c41'); ctx.fill()
+    ctx.restore()
+
+
+def _kid(ctx, x, y, t, k, act='scrub'):
+    """a small background kid scrubbing (no lettering)"""
+    sk = ['#8d5524', '#f1c27d', '#c68642', '#ffdbac'][k % 4]; hop = 10 * abs(math.sin(t * 5 + k))
+    ctx.save(); ctx.translate(x, y - hop); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for s_ in (-1, 1): rrect(ctx, s_ * 22 - 14, -110, 28, 110, 12); fs(ctx, '#37474f', lw=4)
+    rrect(ctx, -46, -250, 92, 150, 34); fs(ctx, ['#29b6f6', '#ffca28', '#ef5350', '#66bb6a'][k % 4], lw=5)
+    hx = 80 + 26 * math.sin(t * 8 + k); ctx.move_to(34, -215); ctx.line_to(hx, -190); src(ctx, sk); ctx.set_line_width(18); ctx.stroke()
+    rrect(ctx, hx - 10, -215, 52, 36, 10); fs(ctx, '#ffee58', lw=4)
+    ctx.arc(0, -296, 50, 0, 6.3); fs(ctx, sk, lw=5); ctx.arc(0, -306, 50, math.pi * 1.02, math.pi * 1.98); ctx.close_path(); fs(ctx, ['#3e2723', '#bf360c', '#212121', '#f9a825'][k % 4], lw=4)
+    for s_ in (-1, 1): ctx.arc(s_ * 17, -292, 6, 0, 6.3); src(ctx, '#1b1418'); ctx.fill()
+    ctx.arc(0, -278, 14, 0.1, 3.04); src(ctx, '#1b1418'); ctx.set_line_width(5); ctx.stroke(); ctx.restore()
+
+
+def _leaves(ctx, pts, t, cols=('#43a047', '#66bb6a', '#2e7d32', '#81c784')):
+    for k, (x, y, r) in enumerate(pts): ctx.arc(x + 6 * math.sin(t * 1.2 + k), y, r, 0, 6.3); src(ctx, cols[k % len(cols)]); ctx.fill()
+
+
+def _kayak(ctx, x, y, rot, col, L=520):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot)
+    ctx.move_to(-L, 0); ctx.curve_to(-L * 0.5, -95, L * 0.5, -95, L, 0); ctx.curve_to(L * 0.5, 95, -L * 0.5, 95, -L, 0); ctx.close_path(); fs(ctx, col, lw=8)
+    ctx.move_to(-L * 0.86, 0); ctx.line_to(L * 0.86, 0); src(ctx, '#ffffff', 0.75); ctx.set_line_width(9); ctx.stroke()
+    ellipse(ctx, 0, 0, L * 0.2, 42); fs(ctx, '#37474f', lw=7); ctx.restore()
+
+
+def _boat(ctx, x, y, bow=True, hull_only=False):
+    """a little fishing boat on blocks; y is the bottom of the keel"""
+    ctx.save(); ctx.translate(x, y)
+    if not hull_only:
+        rrect(ctx, 190, -560, 220, 190, 16); fs(ctx, '#fafafa', lw=8); rrect(ctx, 216, -530, 168, 90, 10); fs(ctx, '#81d4fa', lw=6); rrect(ctx, 170, -590, 260, 36, 12); fs(ctx, '#e53935', lw=7)
+        ctx.move_to(-250, -380); ctx.line_to(-420, -700); src(ctx, '#6d4c41'); ctx.set_line_width(12); ctx.stroke(); ctx.move_to(-420, -700); ctx.line_to(-440, -470); src(ctx, '#eceff1'); ctx.set_line_width(4); ctx.stroke()
+    ctx.move_to(-470, -390); ctx.line_to(520, -430); ctx.curve_to(480, -250, 380, -110, 270, -70); ctx.line_to(-380, -70); ctx.curve_to(-440, -170, -460, -280, -470, -390); ctx.close_path(); fs(ctx, '#1e88e5', lw=9)
+    ctx.move_to(-458, -300); ctx.line_to(490, -330); src(ctx, '#ffffff'); ctx.set_line_width(26); ctx.stroke()
+    for bx in (-260, 160): rrect(ctx, bx - 60, -80, 120, 80, 8); fs(ctx, '#8d6e63', lw=6)
+    if bow:
+        for s_ in (-1, 1): ctx.save(); ctx.translate(0, -300); ctx.rotate(s_ * 0.35); ellipse(ctx, s_ * 110, -10, 115, 58); fs(ctx, '#ec407a', lw=8); ctx.restore()
+        for s_ in (-1, 1): ctx.move_to(0, -290); ctx.line_to(s_ * 70, -130); src(ctx, '#ec407a'); ctx.set_line_width(40); ctx.stroke()
+        ellipse(ctx, 0, -300, 44, 40); fs(ctx, '#c2185b', lw=7)
+    ctx.restore()
+
+
+def draw_front(ctx, name, t):
+    if name == 'wash_drive_rain':
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for k in range(110):
+            x = -500 + (k * 197) % 2080; y = -290 + ((k * 331 + t * 1500) % 2640); ctx.move_to(x, y); ctx.line_to(x - 14, y + 64); src(ctx, '#e1f5fe', 0.55); ctx.set_line_width(5); ctx.stroke()
+    elif name == 'wash_street':
+        for k in range(22):   # soap bubbles drifting up
+            u = (t * 0.12 + k * 0.137) % 1; x = -460 + (k * 389) % 2000 + 40 * math.sin(t + k); y = 2000 - 2200 * u; r = 14 + (k * 7) % 26
+            ctx.arc(x, y, r, 0, 6.3); src(ctx, '#e1f5fe', 0.35); ctx.fill_preserve(); src(ctx, '#ffffff', 0.9); ctx.set_line_width(4); ctx.stroke(); ctx.arc(x - r * 0.35, y - r * 0.35, r * 0.2, 0, 6.3); src(ctx, '#ffffff'); ctx.fill()
+    elif name == 'boat_evening':
+        ctx.save(); ctx.translate(530, 1830); ctx.scale(0.88, 0.88); _boat(ctx, 0, 0, bow=False); ctx.restore()
 
 
 def _string_lights(ctx, t, y0=380, amp=40, cols=('#ff5252', '#ffd740', '#69f0ae', '#40c4ff')):
@@ -614,5 +690,182 @@ def draw(ctx, name, t):
         for px in (-400, -230, 1076, 1330): ctx.save(); ctx.translate(px, 1005); ctx.rotate(0.12 * math.sin(t * 2 + px)); rrect(ctx, -26, 0, 52, 66, 8); fs(ctx, '#ffee58', lw=4); ctx.restore()   # blank tags
         vgrad(ctx, FLOOR_Y, Y1, '#cfd8dc', '#90a4ae')
         for xb in range(-480, 1600, 260): ctx.rectangle(xb, FLOOR_Y, 6, Y1 - FLOOR_Y); src(ctx, '#607d8b', 0.5); ctx.fill()
+    elif name in ('wash_drive', 'wash_drive_rain', 'wash_drive_clean'):   # a suburban driveway with the family car: sunny and soapy, or pouring and muddy, or just after the rain with a rainbow and a gleaming car
+        rain = name.endswith('rain'); clean = name.endswith('clean')
+        vgrad(ctx, Y0, FLOOR_Y, *(('#607d8b', '#b0bec5') if rain else ('#4fc3f7', '#e1f5fe')))
+        for k in range(5):
+            cx = -450 + k * 480 + 20 * math.sin(t * 0.3 + k)
+            for dx, r in ((0, 60), (70, 80), (145, 55)): ctx.arc(cx + dx, 60 + (k % 2) * 90, r, 0, 6.3); src(ctx, '#78909c' if rain else '#ffffff', 0.95); ctx.fill()
+        if clean:
+            for k, col in enumerate(('#ef5350', '#ffa726', '#ffee58', '#66bb6a', '#42a5f5', '#ab47bc')): ctx.arc(1180, 1150, 760 - k * 34, math.pi, 2 * math.pi); src(ctx, col, 0.75); ctx.set_line_width(34); ctx.stroke()
+        for k in range(12): ctx.arc(-480 + k * 190, 1130, 120, 0, 6.3); src(ctx, ['#558b2f', '#689f38'][k % 2]); ctx.fill()
+        rrect(ctx, -300, 480, 620, 780, 8); fs(ctx, '#ffcc80', lw=8)   # house, roof, garage
+        ctx.move_to(-380, 490); ctx.line_to(10, 210); ctx.line_to(400, 490); ctx.close_path(); fs(ctx, '#8e3b46', lw=8)
+        for wx in (-230, 60): rrect(ctx, wx, 570, 170, 170, 8); fs(ctx, '#81d4fa', '#ffffff', 14); ctx.rectangle(wx + 80, 570, 10, 170); src(ctx, '#ffffff'); ctx.fill()
+        rrect(ctx, -70, 860, 160, 400, 10); fs(ctx, '#00796b', '#ffffff', 12); ctx.arc(64, 1070, 10, 0, 6.3); src(ctx, '#ffd54f'); ctx.fill()
+        rrect(ctx, 320, 640, 560, 620, 8); fs(ctx, '#ffe0b2', lw=8); ctx.rectangle(290, 600, 620, 50); fs(ctx, '#8e3b46', lw=8)
+        rrect(ctx, 380, 760, 440, 500, 8); fs(ctx, '#eceff1', lw=6)
+        for q in range(1, 5): ctx.rectangle(380, 760 + q * 98, 440, 7); src(ctx, '#b0bec5'); ctx.fill()
+        ctx.rectangle(1330, 700, 60, 560); src(ctx, '#5d4037'); ctx.fill(); _leaves(ctx, [(1360, 560, 150), (1250, 640, 110), (1470, 640, 120), (1360, 440, 110)], t)
+        vgrad(ctx, FLOOR_Y, Y1, *(('#78909c', '#546e7a') if rain else ('#cfd8dc', '#9fb0b8')))
+        for xx, w in ((X0, 380), (1290, 300)): ctx.rectangle(xx, FLOOR_Y, w, Y1 - FLOOR_Y); src(ctx, '#7cb342' if not rain else '#558b2f'); ctx.fill()
+        _car(ctx, 640, 1330, 1.25, '#e53935', t, suds=not (rain or clean), mud=rain)
+        if clean:   # sparkles
+            for k in range(9): px = 290 + (k * 173) % 720; py = 950 + (k * 97) % 290; s_ = 34 * abs(math.sin(t * 2.2 + k * 1.3)); ctx.move_to(px - s_, py); ctx.line_to(px + s_, py); ctx.move_to(px, py - s_); ctx.line_to(px, py + s_); src(ctx, '#ffffff'); ctx.set_line_width(9); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+        for px, col in ((-60, '#42a5f5'), (1180, '#fdd835')):   # buckets of suds
+            ctx.move_to(px - 60, 1260); ctx.line_to(px + 60, 1260); ctx.line_to(px + 46, 1390); ctx.line_to(px - 46, 1390); ctx.close_path(); fs(ctx, col, lw=6)
+            for q in range(6): ctx.arc(px - 50 + q * 20, 1252 + 5 * math.sin(t * 3 + q), 20, 0, 6.3); src(ctx, '#ffffff'); ctx.fill()
+        if rain:
+            for k in range(14):
+                u = (t * 0.9 + k * 0.31) % 1; ellipse(ctx, -420 + (k * 317) % 1900, 1400 + (k * 83) % 700, 20 + 60 * u, 6 + 16 * u); src(ctx, '#e1f5fe', 0.7 * (1 - u)); ctx.set_line_width(5); ctx.stroke()
+    elif name == 'wash_street':   # the whole street washing cars: a row of soapy cars, bunting, kids scrubbing, a hose arc
+        vgrad(ctx, Y0, FLOOR_Y, '#29b6f6', '#fff9c4')
+        ctx.arc(1200, 60, 100, 0, 6.3); src(ctx, '#ffeb3b'); ctx.fill(); glow(ctx, 1200, 60, 420, (1, 0.95, 0.5), 0.4)
+        for k, col in enumerate(('#ef9a9a', '#ce93d8', '#80cbc4', '#ffe082', '#9fa8da')):
+            x = -500 + k * 420; rrect(ctx, x + 20, 470, 370, 700, 6); fs(ctx, col, lw=7); ctx.move_to(x, 480); ctx.line_to(x + 205, 270); ctx.line_to(x + 410, 480); ctx.close_path(); fs(ctx, shade(col, 0.6), lw=7)
+            for wx in (70, 240): rrect(ctx, x + wx, 560, 100, 130, 6); fs(ctx, '#e1f5fe', '#ffffff', 10)
+        for i in range(24):
+            gx = -490 + i * 90; gy = 400 + 46 * math.sin(i * 0.55); ctx.move_to(gx, gy); ctx.line_to(gx + 70, gy); ctx.line_to(gx + 35, gy + 74 + 6 * math.sin(t * 4 + i)); ctx.close_path(); fs(ctx, ['#ff5252', '#ffd740', '#69f0ae', '#40c4ff'][i % 4], lw=3)
+        vgrad(ctx, FLOOR_Y, Y1, '#90a4ae', '#607d8b'); ctx.rectangle(X0, 1130, X1 - X0, 130); src(ctx, '#aed581'); ctx.fill()
+        for k in range(9): ctx.rectangle(-480 + k * 240, 1800, 130, 26); src(ctx, '#ffffff', 0.7); ctx.fill()
+        for k, (cx, col) in enumerate(((-270, '#ab47bc'), (540, '#ffa726'), (1330, '#26a69a'))): _car(ctx, cx, 1300, 1.0, col, t)
+        for k, kx in enumerate((-410, -200, 1400)): _kid(ctx, kx, 1300, t, k)
+        for q in range(26):   # hose water
+            u = (q / 26 + t * 0.9) % 1; ctx.arc(960 - 620 * u, 900 - 900 * u * (1 - u) + 120 * u, 12, 0, 6.3); src(ctx, '#e1f5fe', 0.9); ctx.fill()
+    elif name == 'branch':   # up in the big oak: a fat branch to stand on, the treehouse above, a rope ladder
+        vgrad(ctx, Y0, Y1, '#81d4fa', '#dcedc8')
+        for k in range(46): ctx.arc(-500 + (k * 233) % 2100, -260 + (k * 157) % 1500, 90 + (k * 37) % 80, 0, 6.3); src(ctx, ['#9ccc65', '#aed581', '#8bc34a'][k % 3], 0.75); ctx.fill()
+        ctx.move_to(1080, Y1); ctx.curve_to(1130, 1500, 1100, 800, 1060, Y0); ctx.line_to(1400, Y0); ctx.curve_to(1380, 800, 1400, 1500, 1500, Y1); ctx.close_path(); fs(ctx, '#795548', lw=9)
+        for k in range(9): ctx.move_to(1150 + (k * 47) % 200, -200 + k * 270); ctx.curve_to(1140 + (k * 47) % 200, -100 + k * 270, 1170 + (k * 47) % 200, -60 + k * 270, 1150 + (k * 47) % 200, 20 + k * 270); src(ctx, '#5d4037'); ctx.set_line_width(8); ctx.stroke()
+        rrect(ctx, 300, 440, 660, 360, 10); fs(ctx, '#d7a45c', lw=8)   # treehouse
+        for q in range(1, 6): ctx.rectangle(300, 440 + q * 60, 660, 5); src(ctx, '#8d5a34'); ctx.fill()
+        ctx.move_to(250, 450); ctx.line_to(630, 300); ctx.line_to(1010, 450); ctx.close_path(); fs(ctx, '#c62828', lw=8)
+        rrect(ctx, 400, 540, 170, 260, 10); fs(ctx, '#5d4037', lw=7); rrect(ctx, 680, 560, 190, 140, 8); fs(ctx, '#fff59d', '#ffffff', 10)
+        ctx.rectangle(250, 800, 900, 40); fs(ctx, '#8d5a34', lw=7)
+        sw = 8 * math.sin(t * 1.5)
+        for lx in (430, 540): ctx.move_to(lx, 840); ctx.line_to(lx + sw, 1300); src(ctx, '#ffcc80'); ctx.set_line_width(10); ctx.stroke()
+        for q in range(6): ctx.move_to(430 + sw * q / 6, 890 + q * 75); ctx.line_to(540 + sw * q / 6, 890 + q * 75); src(ctx, '#8d5a34'); ctx.set_line_width(16); ctx.stroke()
+        ctx.move_to(1300, 1320); ctx.curve_to(800, 1240, 100, 1300, X0, 1400); ctx.line_to(X0, 1800); ctx.curve_to(100, 1860, 900, 1840, 1400, 1980); ctx.close_path(); fs(ctx, '#8d6e63', lw=9)
+        for k in range(7): ctx.move_to(-420 + k * 240, 1440 + 20 * math.sin(k)); ctx.curve_to(-340 + k * 240, 1425, -300 + k * 240, 1470, -230 + k * 240, 1450); src(ctx, '#6d4c41'); ctx.set_line_width(8); ctx.stroke()
+        by = 1010 + 6 * math.sin(t * 5); ellipse(ctx, -230, by, 62, 46); fs(ctx, '#ef5350', lw=6); ctx.arc(-180, by - 44, 32, 0, 6.3); fs(ctx, '#ef5350', lw=6); ctx.arc(-170, by - 50, 7, 0, 6.3); src(ctx, '#1b1418'); ctx.fill()   # an unimpressed bird
+        ctx.move_to(-150, by - 50); ctx.line_to(-118, by - 40); ctx.line_to(-150, by - 30); ctx.close_path(); fs(ctx, '#ffca28', lw=4); ctx.move_to(X0, 1070); ctx.line_to(-60, 1062); src(ctx, '#795548'); ctx.set_line_width(26); ctx.stroke()
+        _leaves(ctx, [(-440, 440, 120), (-330, 380, 130), (-200, 430, 90), (1500, 560, 140), (1420, 440, 120), (-460, 2000, 170), (-250, 2080, 190), (0, 2120, 190), (300, 2150, 200), (620, 2160, 200), (930, 2170, 190), (1500, 2130, 200)], t)
+    elif name == 'treehouse':   # the boss's office inside the treehouse: plank walls, crate desk with a bell, piggy banks, a chart of stars
+        vgrad(ctx, Y0, FLOOR_Y, '#c98f5a', '#e0b07a')
+        for k in range(17): ctx.rectangle(X0, -290 + k * 92, X1 - X0, 6); src(ctx, '#8d5a34'); ctx.fill()
+        for k in range(26): ctx.arc(-480 + (k * 331) % 2050, -240 + (k * 92) % 1460, 6, 0, 6.3); src(ctx, '#6d4c41'); ctx.fill()
+        rrect(ctx, 330, 440, 420, 360, 12); src(ctx, '#ffffff'); ctx.fill(); ctx.rectangle(354, 464, 372, 312); src(ctx, '#81d4fa'); ctx.fill()   # window full of leaves
+        ctx.save(); ctx.rectangle(354, 464, 372, 312); ctx.clip(); _leaves(ctx, [(380, 760, 90), (500, 800, 90), (640, 770, 100), (730, 640, 70), (350, 560, 60)], t); ctx.restore(); ctx.rectangle(532, 440, 14, 360); src(ctx, '#ffffff'); ctx.fill()
+        rrect(ctx, 850, 470, 330, 320, 8); fs(ctx, '#fffde7', '#5d4037', 10)   # a chore chart: blank rows with stars
+        for r_ in range(4):
+            ctx.arc(895, 520 + r_ * 72, 20, 0, 6.3); src(ctx, ['#ef5350', '#42a5f5', '#66bb6a', '#ab47bc'][r_]); ctx.fill()
+            for c_ in range(r_ + 1 if r_ < 3 else 4):
+                cx, cy = 950 + c_ * 56, 520 + r_ * 72
+                for q in range(10): a = -math.pi / 2 + q * math.pi / 5; rr = 22 if q % 2 == 0 else 10; (ctx.move_to if q == 0 else ctx.line_to)(cx + rr * math.cos(a), cy + rr * math.sin(a))
+                ctx.close_path(); src(ctx, '#ffb300'); ctx.fill()
+        for yy in (640, 860):
+            ctx.rectangle(-330, yy, 560, 22); fs(ctx, '#8d5a34', lw=5)
+        for k, col in enumerate(('#f48fb1', '#ce93d8', '#f48fb1')):   # piggy banks
+            px = -240 + k * 190; ellipse(ctx, px, 580, 72, 54); fs(ctx, col, lw=6); ellipse(ctx, px + 70, 580, 20, 24); fs(ctx, shade(col, 0.85), lw=5); ctx.arc(px + 40, 562, 7, 0, 6.3); src(ctx, '#1b1418'); ctx.fill()
+            rrect(ctx, px - 22, 524, 44, 9, 4); src(ctx, '#1b1418'); ctx.fill()
+            for s_ in (-34, 34): rrect(ctx, px + s_ - 12, 618, 24, 26, 6); fs(ctx, col, lw=4)
+        for k in range(5): rrect(ctx, -300 + k * 100, 800 - 20 * (k % 2), 70, 60 + 20 * (k % 2), 8); fs(ctx, ['#ffee58', '#4fc3f7', '#ff8a65', '#aed581', '#ba68c8'][k], lw=5)   # sponges
+        rrect(ctx, 250, 960, 580, 46, 10); fs(ctx, '#a1683a', lw=8)   # crate desk, bell, lemonade
+        for dx in (270, 590): rrect(ctx, dx, 1006, 220, 250, 8); fs(ctx, '#d7a45c', lw=7); [(ctx.rectangle(dx, 1060 + q * 64, 220, 7), src(ctx, '#8d5a34'), ctx.fill()) for q in range(3)]
+        ctx.arc(700, 950, 48, math.pi, 2 * math.pi); ctx.close_path(); fs(ctx, '#ffd54f', lw=6); ctx.arc(700, 898, 10, 0, 6.3); fs(ctx, '#ffd54f', lw=4)
+        rrect(ctx, 340, 870, 66, 90, 10); fs(ctx, '#fff59d', lw=6); ctx.move_to(380, 870); ctx.line_to(410, 810); src(ctx, '#e53935'); ctx.set_line_width(9); ctx.stroke()
+        rrect(ctx, 1290, 520, 250, 740, 20); fs(ctx, '#795548', lw=8); _leaves(ctx, [(1300, 500, 80), (1420, 460, 100), (1530, 520, 80)], t)   # the trunk comes through the wall
+        _string_lights(ctx, t, 430, 16)
+        floor_boards(ctx, '#b9794a', '#7d4f2c')
+    elif name in ('flat_kitchen', 'flat_kitchen_full'):   # a small city kitchen high up; '_full' is the same kitchen after the deliveries: boxes, gnome, rope, two kayaks
+        full = name.endswith('full'); rng = random.Random('flat')
+        vgrad(ctx, Y0, FLOOR_Y, '#ffd54f', '#fff3c4')
+        for r_ in range(6):
+            for c_ in range(21): rrect(ctx, -498 + c_ * 100, 560 + r_ * 70, 92, 62, 6); src(ctx, ['#ffffff', '#b2ebf2'][(r_ + c_) % 2], 0.9); ctx.fill()
+        rrect(ctx, 330, -60, 470, 520, 10); src(ctx, '#ffffff'); ctx.fill(); ctx.rectangle(354, -36, 422, 472); src(ctx, '#90caf9'); ctx.fill()   # window: rooftops far below
+        for k in range(6): h = rng.uniform(60, 200); ctx.rectangle(354 + k * 71, 436 - h, 66, h); src(ctx, ['#5c6bc0', '#7986cb', '#3f51b5'][k % 3]); ctx.fill()
+        ctx.rectangle(558, -60, 14, 520); src(ctx, '#ffffff'); ctx.fill()
+        for k in range(3): rrect(ctx, -470 + k * 250, 60, 230, 380, 12); fs(ctx, '#26a69a', lw=7); ctx.arc(-290 + k * 250, 380, 11, 0, 6.3); src(ctx, '#ffd54f'); ctx.fill()
+        for k in range(2): rrect(ctx, 860 + k * 250, 60, 230, 380, 12); fs(ctx, '#26a69a', lw=7); ctx.arc(900 + k * 250, 380, 11, 0, 6.3); src(ctx, '#ffd54f'); ctx.fill()
+        ctx.rectangle(X0, 900, X1 - X0, 40); fs(ctx, '#8d6e63', lw=6); ctx.rectangle(X0, 940, X1 - X0, 310); src(ctx, '#00897b'); ctx.fill()
+        for k in range(9): rrect(ctx, -480 + k * 230, 965, 205, 270, 10); fs(ctx, '#26a69a', '#00695c', 6); rrect(ctx, -420 + k * 230, 990, 84, 14, 7); src(ctx, '#ffd54f'); ctx.fill()
+        rrect(ctx, 380, 890, 320, 350, 10); fs(ctx, '#eceff1', lw=7); rrect(ctx, 415, 1000, 250, 190, 12); fs(ctx, '#37474f', lw=6); glow(ctx, 540, 1095, 120, (1, 0.6, 0.2), 0.4)   # stove, pan, two eggs
+        ellipse(ctx, 540, 880, 130, 26); fs(ctx, '#37474f', lw=7); ctx.move_to(660, 876); ctx.line_to(800, 850); src(ctx, '#37474f'); ctx.set_line_width(22); ctx.stroke()
+        for ex in (500, 580): ellipse(ctx, ex, 874, 42, 13); src(ctx, '#ffffff'); ctx.fill(); ellipse(ctx, ex, 868, 16, 8); src(ctx, '#ffb300'); ctx.fill()
+        for k in range(3): u = (t * 0.35 + k / 3) % 1; ellipse(ctx, 520 + k * 22 + 18 * math.sin(t * 2 + k), 840 - 220 * u, 18 + 20 * u, 24 + 20 * u); src(ctx, '#ffffff', 0.5 * (1 - u)); ctx.fill()
+        for x in range(-500, 1600, 130):
+            for j, y in enumerate(range(FLOOR_Y, int(Y1), 110)): ctx.rectangle(x, y, 130, 110); src(ctx, '#ffab91' if (x // 130 + j) % 2 else '#fff3e0'); ctx.fill()
+        if full:
+            _kayak(ctx, 520, 575, -0.05, '#ff5722', 640); _kayak(ctx, 540, 728, 0.03, '#00bcd4', 680)
+            for bx, by, bw, bh in ((-330, 980, 300, 270), (-290, 760, 230, 220), (1130, 1000, 320, 250), (1180, 800, 240, 200), (1290, 1250, 250, 200), (-480, 1240, 300, 230), (430, 1060, 260, 210)):   # plain parcels
+                rrect(ctx, bx, by, bw, bh, 8); fs(ctx, '#d7a45c', lw=7); ctx.rectangle(bx + bw / 2 - 20, by + 4, 40, bh - 8); src(ctx, '#f3d9a8'); ctx.fill()
+            ctx.save(); ctx.translate(560, 1060); ctx.move_to(-62, -80); ctx.line_to(0, -270); ctx.line_to(62, -80); ctx.close_path(); fs(ctx, '#e53935', lw=6)   # the gnome
+            ctx.arc(0, -70, 52, 0, 6.3); fs(ctx, '#f1c27d', lw=6); ctx.move_to(-56, -60); ctx.curve_to(-50, 60, 50, 60, 56, -60); ctx.close_path(); fs(ctx, '#ffffff', lw=6); ellipse(ctx, 0, -62, 16, 12); fs(ctx, '#ef9a9a', lw=4)
+            for s_ in (-1, 1): ctx.arc(s_ * 22, -86, 6, 0, 6.3); src(ctx, '#1b1418'); ctx.fill()
+            ctx.restore()
+            for q in range(5): ellipse(ctx, 800, 1330 - q * 26, 130, 40); src(ctx, '#e0c48c'); ctx.fill_preserve(); src(ctx, '#8d6e63'); ctx.set_line_width(6); ctx.stroke()   # forty feet of rope
+    elif name in ('mega_store', 'mega_aisle'):   # an enormous store: tall racks of everything, hanging lamps, two kayaks on a podium with a spotlight
+        vgrad(ctx, Y0, FLOOR_Y, '#e3f2fd', '#bbdefb')
+        for k in range(8): ctx.move_to(-450 + k * 290, Y0); ctx.line_to(-450 + k * 290, 120); src(ctx, '#78909c'); ctx.set_line_width(5); ctx.stroke(); ctx.arc(-450 + k * 290, 150, 50, math.pi, 0); ctx.close_path(); fs(ctx, '#546e7a', lw=5); glow(ctx, -450 + k * 290, 165, 170, (1, 1, 0.8), 0.4)
+        rr = random.Random('rack')
+        for rx in (-490, 1010):
+            for q in range(5):
+                yy = 330 + q * 185; x = rx + 14
+                while x < rx + 500: w = rr.uniform(44, 96); h = rr.uniform(70, 150); rrect(ctx, x, yy + 170 - h, w, h, 8); fs(ctx, rr.choice(['#ef5350', '#42a5f5', '#66bb6a', '#ffa726', '#ab47bc', '#ffee58']), lw=4); x += w + 8
+                ctx.rectangle(rx, yy + 170, 530, 18); fs(ctx, '#f57c00', lw=4)
+            for px in (rx, rx + 512): ctx.rectangle(px, 300, 20, 950); fs(ctx, '#1565c0', lw=4)
+        if name == 'mega_aisle':   # an ordinary aisle, before he sees the kayaks: more racks, no spotlight
+            for q in range(5):
+                yy = 330 + q * 185; x = 110
+                while x < 930: w = rr.uniform(44, 96); h = rr.uniform(70, 150); rrect(ctx, x, yy + 170 - h, w, h, 8); fs(ctx, rr.choice(['#ef5350', '#42a5f5', '#66bb6a', '#ffa726', '#ab47bc', '#ffee58']), lw=4); x += w + 8
+                ctx.rectangle(96, yy + 170, 900, 18); fs(ctx, '#f57c00', lw=4)
+            vgrad(ctx, FLOOR_Y, Y1, '#eceff1', '#cfd8dc'); return
+        ctx.save(); ctx.translate(130, 0)
+        ctx.move_to(500, 150); ctx.line_to(580, 150); ctx.line_to(980, 1120); ctx.line_to(80, 1120); ctx.close_path(); src(ctx, '#fff59d', 0.55); ctx.fill()   # the spotlight
+        _kayak(ctx, 400, 660, -1.35, '#ff5722', 470); _kayak(ctx, 680, 660, 1.35, '#00bcd4', 470)
+        rrect(ctx, 130, 1090, 820, 160, 20); fs(ctx, '#e53935', lw=8); ctx.rectangle(140, 1110, 800, 22); src(ctx, '#ffffff', 0.8); ctx.fill()
+        for k in range(14): a = t * 2 + k * 0.9; px = 130 + (k * 211) % 820; py = 380 + (k * 137) % 650; s_ = 14 * abs(math.sin(a)); ctx.move_to(px - s_, py); ctx.line_to(px + s_, py); ctx.move_to(px, py - s_); ctx.line_to(px, py + s_); src(ctx, '#ffffff'); ctx.set_line_width(6); ctx.stroke()
+        ctx.restore()
+        vgrad(ctx, FLOOR_Y, Y1, '#eceff1', '#cfd8dc')
+        for x in range(-500, 1600, 260): ctx.rectangle(x, FLOOR_Y, 6, Y1 - FLOOR_Y); src(ctx, '#b0bec5'); ctx.fill()
+    elif name in ('boat_lawn', 'boat_evening'):   # a front lawn with a fishing boat parked on it (a giant bow on day one); '_evening' has the boat's hull in front of the cast
+        ev = name.endswith('evening')
+        vgrad(ctx, Y0, FLOOR_Y, *(('#4a148c', '#ff8a65') if ev else ('#4dd0e1', '#e0f7fa')))
+        if ev:
+            for k in range(24): ctx.arc(-480 + (k * 173) % 2050, -260 + (k * 97) % 560, 5, 0, 6.3); src(ctx, '#ffffff', 0.5 + 0.5 * math.sin(t * 2 + k)); ctx.fill()
+            ctx.arc(360, 510, 60, 0, 6.3); src(ctx, '#fff8e1'); ctx.fill(); glow(ctx, 360, 510, 240, (1, 0.95, 0.8), 0.35)
+        else:
+            for k in range(3): cx = -380 + k * 720 + 14 * math.sin(t * 0.4 + k); [(ctx.arc(cx + dx, 110 + 60 * (k % 2), r, 0, 6.3), src(ctx, '#ffffff'), ctx.fill()) for dx, r in ((0, 56), (66, 74), (135, 50))]
+        wall = '#7e57c2' if ev else '#b39ddb'
+        rrect(ctx, 820, 420, 700, 840, 8); fs(ctx, wall, lw=8); ctx.move_to(740, 430); ctx.line_to(1170, 130); ctx.line_to(1600, 430); ctx.close_path(); fs(ctx, '#4e342e', lw=8)
+        for wx in (890, 1260): rrect(ctx, wx, 520, 200, 200, 8); fs(ctx, '#ffe082' if ev else '#b3e5fc', '#ffffff', 14); ctx.rectangle(wx + 95, 520, 10, 200); src(ctx, '#ffffff'); ctx.fill()
+        rrect(ctx, 1110, 830, 170, 430, 10); fs(ctx, '#d84315', '#ffffff', 12)
+        for k in range(22): rrect(ctx, -496 + k * 62, 960, 44, 290, 10); fs(ctx, '#fafafa' if not ev else '#d1c4e9', '#90a4ae', 4)   # picket fence
+        ctx.rectangle(X0, 1030, 1330, 24); src(ctx, '#eceff1' if not ev else '#b39ddb'); ctx.fill()
+        vgrad(ctx, FLOOR_Y, Y1, *(('#33691e', '#1b3d12') if ev else ('#8bc34a', '#558b2f')))
+        for k in range(40): gx = -490 + (k * 211) % 2060; gy = FLOOR_Y + 40 + (k * 149) % 900; ctx.move_to(gx, gy); ctx.line_to(gx + 8, gy - 30); ctx.line_to(gx + 16, gy); src(ctx, '#aed581', 0.6); ctx.set_line_width(5); ctx.stroke()
+        if not ev: _boat(ctx, 520, 1290)
+        else:
+            for k in range(14): a = t * 0.8 + k; px = -300 + (k * 277) % 1700 + 40 * math.sin(a); py = 700 + (k * 91) % 480 + 30 * math.cos(a * 1.3); glow(ctx, px, py, 46, (1, 1, 0.4), 0.5 + 0.4 * math.sin(t * 3 + k)); ctx.arc(px, py, 6, 0, 6.3); src(ctx, '#fff59d'); ctx.fill()   # fireflies
+            rrect(ctx, 800, 820, 26, 440, 6); fs(ctx, '#6d4c41', lw=5)
+    elif name in ('dance_studio', 'dance_queue'):   # a ballroom class: tall mirrors, a rail, warm lamps, three glamorous grandmothers waltzing at the back
+        vgrad(ctx, Y0, FLOOR_Y, '#ad1457', '#f48fb1')
+        for k in range(5):
+            x = -470 + k * 415; rrect(ctx, x, 60, 370, 1030, 180); fs(ctx, '#e1f5fe', '#ffd54f', 16); ctx.move_to(x + 70, 800); ctx.line_to(x + 270, 330); src(ctx, '#ffffff', 0.8); ctx.set_line_width(26); ctx.stroke(); ctx.move_to(x + 130, 850); ctx.line_to(x + 310, 420); ctx.set_line_width(12); ctx.stroke()
+        ctx.rectangle(X0, 1010, X1 - X0, 22); fs(ctx, '#8d5a34', lw=5)
+        for k in range(6):
+            lx = -420 + k * 380; ctx.move_to(lx, Y0); ctx.line_to(lx, -40); src(ctx, '#5d4037'); ctx.set_line_width(5); ctx.stroke()
+            for q in range(5): ctx.arc(lx - 60 + q * 30, -20 + 14 * math.sin(q * 1.57), 14, 0, 6.3); src(ctx, '#fff59d'); ctx.fill()
+            glow(ctx, lx, -10, 220, (1, 0.9, 0.6), 0.4)
+        for k, gx in enumerate((620, 850, 1080) if name == 'dance_queue' else (-330, 540, 1190)):
+            gx += (14 if name == 'dance_queue' else 60) * math.sin(t * 1.4 + k * 2); sw = 0.1 * math.sin(t * 2.8 + k); sk = ['#ffdbac', '#8d5524', '#e0ac69'][k]
+            ctx.save(); ctx.translate(gx, 1300); ctx.rotate(sw); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            ctx.move_to(-50, -330); ctx.line_to(50, -330); ctx.curve_to(70, -200, 130 + 14 * math.sin(t * 3 + k), -90, 150, -10); ctx.line_to(-150, -10); ctx.curve_to(-130, -90, -70, -200, -50, -330); ctx.close_path(); fs(ctx, ['#7e57c2', '#26c6da', '#ffa726'][k], lw=6)
+            for s_ in (-1, 1): ctx.move_to(s_ * 44, -310); ctx.line_to(s_ * 110, -390 - 24 * math.sin(t * 3 + k + s_)); src(ctx, sk); ctx.set_line_width(20); ctx.stroke()
+            ctx.arc(0, -390, 60, 0, 6.3); fs(ctx, sk, lw=5); ctx.arc(0, -402, 62, math.pi, 2 * math.pi); ctx.close_path(); fs(ctx, '#eceff1', lw=5); ctx.arc(0, -478, 30, 0, 6.3); fs(ctx, '#eceff1', lw=5)
+            for s_ in (-1, 1): ctx.arc(s_ * 22, -384, 16, 0, 6.3); src(ctx, '#1b1418'); ctx.set_line_width(4); ctx.stroke(); ctx.arc(s_ * 22, -384, 6, 0, 6.3); ctx.fill()
+            ctx.arc(0, -364, 18, 0.2, 2.94); src(ctx, '#b71c1c'); ctx.set_line_width(6); ctx.stroke(); ctx.restore()
+        floor_boards(ctx, '#d9944f', '#a5652e')
+        for k in range(8): ellipse(ctx, (k * 271 + t * 60) % 2080 - 500, FLOOR_Y + 120 + (k * 137) % 620, 90, 26); src(ctx, '#fff59d', 0.2); ctx.fill()
     else:
         raise ValueError(f'unknown bem set {name}')

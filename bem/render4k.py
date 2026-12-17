@@ -47,7 +47,7 @@ def present(k):
 
 def xs_for(m):
     if LANDSCAPE: return {1: [540], 2: [150, 930], 3: [-140, 540, 1220], 4: [-180, 300, 780, 1260]}[min(4, m)]
-    return {1: [540], 2: [235, 845], 3: [80, 540, 1000], 4: [-60, 330, 750, 1140]}[min(4, m)]
+    return {1: [540], 2: [205, 875], 3: [80, 540, 1000], 4: [-60, 330, 750, 1140]}[min(4, m)]
 
 
 def base_scale(m):
@@ -107,7 +107,8 @@ def draw_set(ctx, name, t):
 
 
 def draw_front(ctx, name, t):
-    if name not in bemsets.NEW: _draw_front(ctx, name, t, False)
+    if name in bemsets.FRONT: bemsets.draw_front(ctx, name, t)
+    elif name not in bemsets.NEW: _draw_front(ctx, name, t, False)
 
 
 def char_x(cid, k):
