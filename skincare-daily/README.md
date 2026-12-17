@@ -137,3 +137,11 @@ out.length+' products'
   is the tube marked 50 mL, not the unmarked default). `thumbs()` had put headlines over store tiles that carry their own
   text on five thumbnails; those were re-picked by hand with plain layouts. Cape Town narration and some scene images were also polished by
   hand in features.json after `write`.
+- 17 Dec 2026 run (for 18 Dec): 12 of 12 staged, all tier (a), through the GitHub route (inputs run 50117496952; the first run, 50116858782, was
+  replaced: its plan had a kit with a clinical claim on the box and a night-only retinol serum in a morning routine, and 45 listings were
+  lost to HTTP errors). Fixes: (1) "hydration you can feel kit (2 full-size)" joined `PACKSHOT_BAN`; (2) `capetown.night_only()` keeps night
+  products out of morning routines; (3) `collect_inputs.read()` waits and retries on 429/503 and logs the HTTP code (not yet run against the
+  store); (4) `feature.py`: `product_alignment: left` no longer stops the render, three products on a Short's cover are shown large,
+  compare/routine thumbnails have four arrangements, and a photo thumbnail takes an optional `bleed`. Image review and scripts:
+  `reviews/2026-12-18.json`; scene images, the Cape Town routine narration and four thumbnails were set by hand after `write`. Short and video
+  products were exchanged within three channels (the plan's `swapped` note) so the product with more photos carries the video.

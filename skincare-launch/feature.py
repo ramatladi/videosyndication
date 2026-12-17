@@ -74,16 +74,19 @@ def thumbnail(v, path):
     words = v['thumb']['text']; kicker = v['thumb']['kicker']
     packs = [pack] + [img(c['packshot']) for c in v.get('companions', [])]
     if len(packs) > 1:  # compare / routine: every product on its own card, in a row under the headline
-        n = len(packs); cw = 360 if n == 2 else 300; gap = 40
-        x = W - 50 - n * cw - (n - 1) * gap; y = H - cw - 50
+        n = len(packs); cw = 360 if n == 2 else 300; gap = 40; row = n * cw + (n - 1) * gap
+        # four arrangements, so consecutive compare/routine thumbnails differ (18 Dec 2026: every one had the same layout)
+        x = {'left': 50, 'center': (W - row) // 2}.get(lay, W - 50 - row); y = 50 if lay == 'center' else H - cw - 50
+        if lay == 'split': d.rectangle([0, 0, W, H], fill=acc)
         for i, pk in enumerate(packs):  # main product first (QA template-matches it)
             card, m = product_card(pk, cw, cw, 30); im.paste(card, (x + i * (cw + gap) - m, y - m), card)
         if n == 2:
-            d.ellipse((x + cw + gap // 2 - 46, y + cw // 2 - 46, x + cw + gap // 2 + 46, y + cw // 2 + 46), fill=acc)
+            d.ellipse((x + cw + gap // 2 - 46, y + cw // 2 - 46, x + cw + gap // 2 + 46, y + cw // 2 + 46), fill=(20, 20, 22) if lay == 'split' else acc)
             d.text((x + cw + gap // 2, y + cw // 2), 'vs', font=F(44, 'Bold'), fill=(255, 255, 255), anchor='mm')
-        d.text((60, 56), kicker, font=F(34, 'Bold'), fill=acc)
-        d.text((60, 104), words, font=F(78, 'Bold'), fill=(20, 20, 22))
-        d.text((60, 214), v['domain'], font=F(30, 'SemiBold'), fill=(70, 70, 74))  # above the cards, never behind them
+        white = (255, 255, 255); tx, ty, an = (W // 2, y + cw + 60, 'ma') if lay == 'center' else (60, 56, 'la')
+        d.text((tx, ty), kicker, font=F(34, 'Bold'), fill=white if lay == 'split' else acc, anchor=an)
+        d.text((tx, ty + 48), words, font=F(78, 'Bold'), fill=white if lay == 'split' else (20, 20, 22), anchor=an)
+        d.text((tx, ty + 158), v['domain'], font=F(30, 'SemiBold'), fill=white if lay == 'split' else (70, 70, 74), anchor=an)  # clear of the cards
         d.rectangle([0, 0, W, 12], fill=acc)
         im.save(path, quality=92); return
     if lay in ('right', 'left'):
@@ -98,7 +101,7 @@ def thumbnail(v, path):
         cw = 430; card, m = product_card(pack, cw, cw, 34); im.paste(card, ((W - cw) // 2 - m, 230 - m), card)
         tx, width = None, W - 120
     else:  # photo: store lifestyle photo behind, product card bottom-right
-        bg = ImageOps.fit(img(v['thumb']['photo']), (W, H), Image.LANCZOS, centering=tuple(v['thumb'].get('centering') or (0.5, 0.4)))
+        bg = ImageOps.fit(img(v['thumb']['photo']), (W, H), Image.LANCZOS, bleed=v['thumb'].get('bleed', 0), centering=tuple(v['thumb'].get('centering') or (0.5, 0.4)))
         im.paste(bg); xs = np.clip((0.78 - np.arange(W) / W) / 0.33, 0, 1) ** 0.9 * 215
         a = Image.fromarray(np.tile(xs.astype(np.uint8), (H, 1)), 'L')
         im.paste(Image.new('RGB', (W, H), (10, 10, 12)), (0, 0), a)
@@ -234,17 +237,22 @@ def scene_frame(v, index):
             cw, ch = x1 - x0, (y1 - top - gap) // 2
             cells = [(x0, top + i * (ch + gap)) for i in range(n)]
         else:
-            cw, ch = (x1 - x0 - gap * (n - 1)) // n, y1 - top
+            cw, ch = (x1 - x0 - gap * (n - 1)) // n, min(y1 - top, 1640 if short else y1 - top)
+            top += (y1 - top - ch) // 3
             cells = [(x0 + i * (cw + gap), top) for i in range(n)]
         for (cx_, cy_), ph in zip(cells, group):
             ImageDraw.Draw(frame).rounded_rectangle((cx_, cy_, cx_ + cw, cy_ + ch), radius=48, fill='white')
+            k = np.asarray(ph); edge = np.concatenate([k[:4].reshape(-1, 3), k[-4:].reshape(-1, 3), k[:, :4].reshape(-1, 3), k[:, -4:].reshape(-1, 3)])
+            if np.median(edge, 0).min() > 250: ph = trim(ph, .02)  # white packshot: drop its empty margins so the product reads on a phone
             sub = ImageOps.contain(ph, (cw - 80, ch - 80), Image.Resampling.LANCZOS)
             frame.paste(sub, (cx_ + (cw - sub.width) // 2, cy_ + (ch - sub.height) // 2))
     elif True:   # bookends too (15 Dec 2026 review: the opening/closing packshot was still a small white card)
         # Sello (15 Dec 2026): no small picture on a blurred backdrop. The store image is shown as large as the
         # frame allows (clear of the site mark), and the rest of the frame continues the image's own edges: a plain
         # studio background is extended in its own colour, a photo by a soft blur of itself. Nothing is cropped.
-        frame = edge_filled(frame, photo, short, x + logo.width + 34, top, below_mark=bookend)
+        # product_alignment 'left' puts the mark on the right: keep the same clear width measured from that edge (18 Dec 2026)
+        mark = x + logo.width + 34 if x < W // 2 else W - x + 34
+        frame = edge_filled(frame, photo, short, mark, top, below_mark=bookend)
         ImageDraw.Draw(frame).rounded_rectangle((x-34, y0, x+logo.width+34, y+logo.height+28), radius=36, fill='white')
         frame.paste(logo, (x, y), logo)
     elif align in ('left', 'right'):
