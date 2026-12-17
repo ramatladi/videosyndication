@@ -365,8 +365,13 @@ def _draw_world(cset, ccast, cfront, t):
             bob = 10 * abs(math.sin(t * 9)); look = 1.0 if (cpos[cid][0] < POS[cid][0]) else -1.0
         if CINEMA and pan == 0 and l and l.get('cast') and cid in l['cast'] and k > 0 and cid not in present(k - 1) and t < l['start'] + 0.6 and LINES[k - 1]['scene'] == l['scene']:
             walking = True
+        prop = None
+        if CINEMA and l:   # "props" on a line: what each person carries from that line on, until the next "props" in the same place
+            for j in range(k, -1, -1):
+                if LINES[j]['scene'] != l['scene']: break
+                if 'props' in EP['lines'][j]: prop = EP['lines'][j]['props'].get(cid); break
         ctx.save(); ctx.translate(x, fy); ctx.rotate(rot); ctx.scale(s, s)
-        ch.draw(ctx, dict(t=t, talk=talk, gesture=gest, look=look, bob=bob, jump=jump, emotion=emo, walk=1.0 if walking else 0.0))
+        ch.draw(ctx, dict(prop=prop, t=t, talk=talk, gesture=gest, look=look, bob=bob, jump=jump, emotion=emo, walk=1.0 if walking else 0.0))
         ctx.restore()
     if nxt_sc:
         cfront.save(); cfront.translate(-u * 2080, 0); draw_front(cfront, sc, t, DESK); cfront.restore()
