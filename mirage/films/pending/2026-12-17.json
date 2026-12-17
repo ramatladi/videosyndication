@@ -23,7 +23,7 @@
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-17T12:00:00+02:00",
-      "status": "PROCESSING",
+      "status": "SCHEDULED",
       "video": "UrDms0a5Hco",
       "url": "https://www.youtube.com/watch?v=UrDms0a5Hco",
       "youtube_verified": true,
@@ -59,13 +59,13 @@
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-17T18:00:00+02:00",
-      "status": "PROCESSING",
+      "status": "SCHEDULED",
       "video": "yxfEryRwYbM",
       "url": "https://www.youtube.com/shorts/yxfEryRwYbM",
       "youtube_verified": true,
       "privacy": "private",
       "publish_at": "2026-12-17T16:00:00Z",
-      "upload_status": "uploaded",
+      "upload_status": "processed",
       "sha256": "2df870235a53938b9586fd4845ec415cd284cb3a3b603e7775259261463680c4"
     },
     "instagram": {
@@ -104,9 +104,9 @@
     "status": "success"
   },
   "youtube_inspection": {
-    "nonce": "music-status-205bb279dfe44597638cdc39",
-    "commit": "b7dcd848a460ca79a3b38a5e83aeb7a979d46ede",
-    "workflow_run": 49947203041,
+    "nonce": "music-status-59fb0866ef8978857e537c6e",
+    "commit": "f590c75e6ca6e5d5220e38e4d8b843f235ad9581",
+    "workflow_run": 49947527757,
     "status": "success",
     "delivery_job": "skipped",
     "upload_performed": false
@@ -143,5 +143,5 @@
       }
     ]
   },
-  "last_reconciled_at": "2026-12-17T03:04:09+02:00"
+  "last_reconciled_at": "2026-12-17T03:06:11+02:00"
 }
