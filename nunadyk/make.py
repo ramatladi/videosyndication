@@ -126,7 +126,7 @@ def _cards(R, t, p, reveal):
     one_col = wide and max((len(o) for o in opts), default=0) > 28
     for i, o in enumerate(opts):
         if one_col:
-            x, y, mw = 0.5, 0.49 + 0.105 * i, 0.8
+            x, y, mw = 0.5, 0.535 + 0.098 * i, 0.86
         elif wide:
             x, y, mw = (0.29 if i % 2 == 0 else 0.71), (0.56 if i < 2 else 0.73), 0.4
         else:
@@ -134,7 +134,7 @@ def _cards(R, t, p, reveal):
         color = "white"
         if reveal:
             color = "green" if i == ans else "grey"
-        R.screen_text(f"{'ABCD'[i]}.  {o}", x, y, 0.052 if wide else 0.058, color,
+        R.screen_text(f"{'ABCD'[i]}.  {o}", x, y, 0.046 if one_col else (0.052 if wide else 0.058), color,
                       N.grow(t, 0.4 + 0.25 * i, 0.4) * (1.0 if not reveal or i == ans else 0.55),
                       pill=True, weight="Bold" if reveal and i == ans else "SemiBold", max_width=mw)
 
