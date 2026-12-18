@@ -72,34 +72,25 @@
    "say": "To compare them, the two sites were linked by a five hundred seventy four kilometer optical fiber, stabilized so the light arriving at the far end keeps exactly in step."
   },
   {
-   "type": "stat",
-   "params": {
-    "value": "dead time",
-    "label": "when a clock is not measuring"
-   },
-   "say": "But there's a catch. Between measurements, a clock's atoms must be prepared and then detected. During that dead time the clock isn't measuring, and noise from its laser slips into the result."
-  },
-  {
    "type": "loop",
    "params": {
     "steps": [
-     "clock one measures",
-     "clock two prepares",
-     "clock two measures",
-     "clock one prepares"
+     "prepare",
+     "measure",
+     "detect"
     ],
-    "label": "taking turns"
+    "label": "repeat"
    },
-   "chapter": "No dead time",
-   "say": "So each pair took turns. While one clock was measuring, the other was being prepared and detected, and then they swapped. With no dead time left over, much of the laser noise dropped out."
+   "say": "But there's a catch. Between measurements, a clock's atoms must be prepared and then detected. During that dead time the clock isn't measuring, and noise from its laser slips into the result."
   },
   {
    "type": "stat",
    "params": {
     "value": "5 parts in 10^19",
-    "label": "stability at 10,000 seconds"
+    "label": "stability with no dead time"
    },
-   "say": "The result was remarkably steady. Averaged over ten thousand seconds, just under three hours, the comparison was stable to about five parts in ten to the nineteenth. That's precise enough to follow the tide over a few hours."
+   "chapter": "No dead time",
+   "say": "So each pair took turns: while one clock measured, the other was prepared and detected, then they swapped. With no dead time, much of the laser noise dropped out. Averaged over ten thousand seconds, the comparison was stable to about five parts in ten to the nineteenth, precise enough to follow the tide over a few hours."
   },
   {
    "type": "curve",
@@ -113,23 +104,13 @@
    "say": "And there it was. The clocks' rates rose and fell twice a day, the semidiurnal tide, over all three days. The biggest shift was only about two parts in a billion billion."
   },
   {
-   "type": "signals",
-   "params": {
-    "top": "prediction",
-    "bottom": "clocks",
-    "lock": true,
-    "label": "they agree"
-   },
-   "chapter": "Checking the prediction",
-   "say": "The team compared this with a prediction built from models of the solid Earth and ocean tides, plus local gravity measurements. They didn't stretch or shift that prediction to make it fit."
-  },
-  {
    "type": "stat",
    "params": {
     "value": "8.4 mm",
-    "label": "left over vs the prediction"
+    "label": "left over vs an unadjusted prediction"
    },
-   "say": "Even so, what was left over matched a height difference of just eight point four millimeters, for ten thousand second averages."
+   "chapter": "Checking the prediction",
+   "say": "The team compared this with a prediction built from models of the solid Earth and ocean tides, plus local gravity measurements. They didn't stretch or shift that prediction to make it fit. Even so, what was left over matched a height difference of just eight point four millimeters, for ten thousand second averages."
   },
   {
    "type": "globe",
@@ -141,5 +122,5 @@
    "say": "It's a reminder that time and gravity are linked. Clocks hundreds of kilometers apart, joined by light, can now feel the rock beneath them shift with the tides, twice a day, simply by keeping time."
   }
  ],
- "rev": 2
+ "rev": 3
 }

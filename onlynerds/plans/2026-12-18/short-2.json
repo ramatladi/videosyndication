@@ -76,16 +76,21 @@
    "say": "Generally, barred galaxies had longer bars, relative to their size, in a cluster's inner parts. But the trend differed between the simulated and the real clusters."
   },
   {
-   "type": "versus",
+   "type": "bars",
    "params": {
-    "left": "star-forming",
-    "right": "quenched",
-    "mode": "size",
-    "left_value": 1,
-    "right_value": 2
+    "values": [
+     1,
+     2
+    ],
+    "labels": [
+     "star-forming: shorter bar",
+     "quenched: longer bar"
+    ],
+    "unit": "",
+    "hide_values": true
    },
    "say": "Galaxies still forming stars tended to have shorter bars than ones that had slowed or stopped. With just four clusters, it's early evidence, but a cluster's crowd seems to shape its galaxies' bars."
   }
  ],
- "rev": 2
+ "rev": 3
 }
