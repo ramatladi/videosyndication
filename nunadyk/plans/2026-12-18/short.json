@@ -1,0 +1,100 @@
+{
+ "format": "short",
+ "audience": "primary",
+ "date": "2026-12-18",
+ "rev": 1,
+ "title": "Saturn could float in a giant bath",
+ "seo_title": "Could Saturn Float in Water? Space Facts for Kids and a Quick Quiz",
+ "hook": "Did you know that the giant planet Saturn could float in a bath?",
+ "summary": "Fun facts for kids: Saturn could float in a giant bath! Find out why the planet Saturn is less dense than water, then try a quick space quiz question for primary school.",
+ "keywords": [
+  "fun facts for kids",
+  "Saturn facts for kids",
+  "can Saturn float on water",
+  "space facts for kids",
+  "planets for kids",
+  "kids science quiz",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-18/",
+ "sources": [
+  {
+   "name": "Cool Cosmos, Caltech IPAC",
+   "url": "https://coolcosmos.ipac.caltech.edu/ask/113-Can-Saturn-really-float-on-water-"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "Earth",
+    "right": "Saturn",
+    "left_value": 1,
+    "right_value": 9.4
+   },
+   "say": "Saturn is a giant planet. It is much, much bigger than our Earth. So you might think it would be very heavy."
+  },
+  {
+   "type": "shells",
+   "params": {
+    "layers": [
+     "Saturn's light gases"
+    ]
+   },
+   "say": "But Saturn is mostly made of light gases. Its matter is spread out a lot, and not packed tightly together like rock."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     0.69,
+     1
+    ],
+    "labels": [
+     "Saturn",
+     "water"
+    ],
+    "hide_values": true
+   },
+   "say": "In fact, Saturn is less dense than water. That means a chunk of Saturn would be lighter than the same sized chunk of water."
+  },
+  {
+   "type": "wave",
+   "params": {
+    "mode": "standing",
+    "label": "a bath big enough for Saturn"
+   },
+   "say": "So if you could find a bath big enough to hold it, Saturn would bob on top, instead of sinking! Splash!"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which star is closest to planet Earth?",
+    "options": [
+     "The North Star",
+     "Sirius",
+     "The Sun",
+     "Betelgeuse"
+    ],
+    "answer": 2
+   },
+   "say": "Now, a space question for you! Which star is closest to planet Earth? Is it the North Star, Sirius, the Sun, or Betelgeuse? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which star is closest to planet Earth?",
+    "options": [
+     "The North Star",
+     "Sirius",
+     "The Sun",
+     "Betelgeuse"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is the Sun! The Sun is a star, and it is much closer to us than any star we see at night."
+  }
+ ]
+}

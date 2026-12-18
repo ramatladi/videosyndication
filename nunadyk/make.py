@@ -217,7 +217,7 @@ def describe(plan, fmt, title, scenes, total):
 
 
 # How the narrator must say a few names; only the voice uses these, all written text keeps the right spelling
-SPOKEN = {"García Márquez": "Garcia Marquez", "Allende": "a yenday"}
+SPOKEN = {"García Márquez": "Garcia Marquez", "Allende": "a yenday", "Betelgeuse": "Beetle juice"}
 _tts = M.tts
 
 
