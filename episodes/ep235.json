@@ -203,7 +203,7 @@
   {
    "scene": "kitchen_home",
    "spk": "nia",
-   "text": "The judge is Grandma. She hears nothing. She turns her hearing aid off at dinner.",
+   "text": "The judge is Grandma. She turns her hearing aid off at dinner.",
    "shot": "TWO",
    "emotion": "neutral",
    "gesture": "shrug",
@@ -214,7 +214,7 @@
   {
    "scene": "kitchen_home",
    "spk": "gloria",
-   "text": "Then she will feel me coming. Look at it. Be honest. Is it ugly?",
+   "text": "Then she'll feel me coming. Be honest. Is it ugly?",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "reach"
@@ -240,7 +240,7 @@
   {
    "scene": "kitchen_home",
    "spk": "nia",
-   "text": "The stitches are perfect. The colors match. It looks like it costs money.",
+   "text": "The stitches are perfect. It looks like it costs money.",
    "shot": "TWO",
    "emotion": "worried",
    "gesture": "point",
@@ -267,30 +267,14 @@
   {
    "scene": "kitchen_home",
    "spk": "gloria",
-   "text": "Even Waffles likes it. Look at his face.",
-   "shot": "waffles",
-   "emotion": "sad",
-   "gesture": "point",
-   "bark": "waffles"
-  },
-  {
-   "scene": "kitchen_home",
-   "spk": "nia",
-   "text": "He barks at the vacuum like that too.",
-   "shot": "CU",
-   "emotion": "laugh",
-   "gesture": "talk"
-  },
-  {
-   "scene": "kitchen_home",
-   "spk": "gloria",
    "text": "Get your coat. We are going to make this sweater worse.",
    "shot": "W",
    "emotion": "angry",
    "gesture": "point",
    "props": {
     "gloria": "receipt"
-   }
+   },
+   "bark": "waffles"
   },
   {
    "scene": "city_street",
@@ -310,7 +294,7 @@
   {
    "scene": "city_street",
    "spk": "gloria",
-   "text": "And something that blinks. Uncle Dale had a sweater that blinked in two thousand nineteen.",
+   "text": "And something that blinks. Dale's sweater blinked once.",
    "shot": "CU",
    "emotion": "angry",
    "gesture": "point"
@@ -323,22 +307,6 @@
    "emotion": "surprised",
    "gesture": "point",
    "after": "car_horn"
-  },
-  {
-   "scene": "city_street",
-   "spk": "gloria",
-   "text": "And that man in the car honked at me.",
-   "shot": "CU",
-   "emotion": "happy",
-   "gesture": "wave"
-  },
-  {
-   "scene": "city_street",
-   "spk": "nia",
-   "text": "He honked because you walked into the road to show her the sleeves.",
-   "shot": "TWO",
-   "emotion": "laugh",
-   "gesture": "facepalm"
   },
   {
    "scene": "city_street",
@@ -374,16 +342,8 @@
   },
   {
    "scene": "city_street",
-   "spk": "gloria",
-   "text": "Every year he walks in, every year Grandma points at him, every year I go home.",
-   "shot": "CU",
-   "emotion": "sad",
-   "gesture": "think"
-  },
-  {
-   "scene": "city_street",
    "spk": "nia",
-   "text": "Then we glue everything on it. All of it. In the park, so the glitter is outside.",
+   "text": "Then we glue everything on it. In the park, so the glitter stays outside.",
    "shot": "TWO",
    "emotion": "happy",
    "gesture": "point",
@@ -409,14 +369,6 @@
    "shot": "TWO",
    "emotion": "laugh",
    "gesture": "point"
-  },
-  {
-   "scene": "park",
-   "spk": "gloria",
-   "text": "Good. Worried is ugly. Is it ugly yet?",
-   "shot": "CU",
-   "emotion": "happy",
-   "gesture": "hips"
   },
   {
    "scene": "park",
@@ -473,16 +425,8 @@
   },
   {
    "scene": "park",
-   "spk": "nia",
-   "text": "You can win. You just have to stop caring how it looks.",
-   "shot": "TWO",
-   "emotion": "love",
-   "gesture": "heart"
-  },
-  {
-   "scene": "park",
    "spk": "gloria",
-   "text": "I don't know how to do that. I care how the dishwasher looks.",
+   "text": "I can't help it. I care how the dishwasher looks.",
    "shot": "CU",
    "emotion": "sad",
    "gesture": "shrug"
@@ -536,7 +480,7 @@
   {
    "scene": "cozy_home",
    "spk": "ruth",
-   "text": "Line up. Line up. The judge is very old and the cocoa is getting cold.",
+   "text": "Line up. The judge is old and the cocoa is cold.",
    "shot": "EST",
    "emotion": "happy",
    "gesture": "clap",
@@ -544,8 +488,7 @@
     "gloria",
     "nia",
     "dale",
-    "ruth",
-    "waffles"
+    "ruth"
    ],
    "props": {
     "ruth": "cup"
@@ -554,7 +497,7 @@
   {
    "scene": "cozy_home",
    "spk": "gloria",
-   "text": "Mama, before you vote. I knitted this one since July. Forty googly eyes. Dog damage.",
+   "text": "Mama, before you vote. Forty googly eyes. Dog damage.",
    "shot": "CU",
    "emotion": "worried",
    "gesture": "reach",
@@ -719,7 +662,7 @@
    "shot": "TWO",
    "emotion": "laugh",
    "gesture": "point",
-   "bark": "waffles"
+   "after": "boing"
   },
   {
    "scene": "cozy_home",

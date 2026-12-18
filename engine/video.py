@@ -41,7 +41,7 @@ if CINEMA:
     EST = (0.96, 540, 1205) if LANDSCAPE else (1.0, 540, 1150)
 for k, (cid, ch) in enumerate(zip(IDS, CAST)):
     s = BASE * float(EP['cast'][k].get('scale', 1.0))
-    POS[cid] = (XS[k], FEET_Y, s)
+    POS[cid] = (XS[min(k, len(XS) - 1)], FEET_Y, s)   # cinema casts may have 5+ members; at most 4 share a place
 SPEC = {c['id']: c for c in EP['cast']}
 # per-line "cast" in the cartoon (non-cinema) style: only the listed characters are on screen, re-spaced across the frame
 ROSTER = (not CINEMA) and any(l.get('cast') for l in EP.get('lines', []))
