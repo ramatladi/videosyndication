@@ -2,10 +2,10 @@
  "format": "short",
  "field": "Astronomy & Space",
  "url": "https://globalnewsflix.com/f/5871d3696f95b9a1/how-galaxy-clusters-may-shape-the-bars-in-spiral-galaxies",
- "title": "Do crowds shape a galaxy's bar?",
- "seo_title": "What Is a Barred Spiral Galaxy? How Galaxy Clusters May Shape Galactic Bars",
+ "title": "How crowds may shape galaxy bars",
+ "seo_title": "How Galaxy Clusters May Shape Galactic Bars: Coma, Virgo and Abell 2199 Explained",
  "hook": "Many spiral galaxies have a straight bar of stars across the middle. Does living in a crowded cluster change it?",
- "summary": "Barred spiral galaxies explained in 3D: a study of the Coma, Virgo and Abell 2199 clusters and a TNG50 simulation finds barred galaxies tend to have longer bars closer to a cluster's center.",
+ "summary": "How galaxy clusters may shape galactic bars, explained in 3D: a study of the Coma, Virgo and Abell 2199 clusters and a TNG50 simulation finds barred galaxies tend to have longer bars closer to a cluster's center.",
  "keywords": [
   "barred spiral galaxy explained",
   "galaxy bars",
@@ -18,26 +18,32 @@
  ],
  "scenes": [
   {
-   "type": "versus",
+   "type": "bars",
    "params": {
-    "left": "short bar",
-    "right": "long bar",
-    "mode": "size",
-    "left_value": 1,
-    "right_value": 2
+    "values": [
+     1,
+     2
+    ],
+    "labels": [
+     "short bar",
+     "long bar"
+    ],
+    "unit": "",
+    "hide_values": true
    },
-   "say": "Many spiral galaxies have a straight bar of stars across the middle. Does living in a crowded cluster change it?"
+   "say": "Some of these bars are short, and some are long. They matter, because a bar can move gas toward a galaxy's center, which shapes how it forms stars and changes over time."
   },
   {
-   "type": "particles",
+   "type": "orbits",
    "params": {
-    "mode": "flow"
+    "count": 3,
+    "center_label": "cluster",
+    "labels": [
+     "galaxy",
+     "galaxy",
+     "galaxy"
+    ]
    },
-   "say": "Bars matter, because they can move gas toward a galaxy's center. That affects star formation and how the galaxy changes over time."
-  },
-  {
-   "type": "network",
-   "params": {},
    "say": "In a cluster, galaxies meet more often and more strongly than out on their own. Those encounters can help a bar grow, or shake up the disc and stop it."
   },
   {
@@ -78,7 +84,8 @@
     "left_value": 1,
     "right_value": 2
    },
-   "say": "Galaxies still forming stars tended to have shorter bars than ones that had stopped. With just four clusters, it's early evidence, but a cluster's crowd seems to shape its galaxies' bars."
+   "say": "Galaxies still forming stars tended to have shorter bars than ones that had slowed or stopped. With just four clusters, it's early evidence, but a cluster's crowd seems to shape its galaxies' bars."
   }
- ]
+ ],
+ "rev": 2
 }

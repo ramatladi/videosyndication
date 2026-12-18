@@ -574,16 +574,17 @@ def s_surface(R, t, dur, p):
 
 
 def s_curve(R, t, dur, p):
-    """A growing curve on 3D axes: 'exp', 'logistic', 'decay', 'sine', 'linear', 'step'. Markers: [{"x":0..1,"label":".."}].
+    """A growing curve on 3D axes: 'exp', 'logistic', 'decay', 'sine' ("cycles": 1-8, default 2), 'linear', 'step'. Markers: [{"x":0..1,"label":".."}].
     'valley' = the critical benefit-to-cost ratio 8 + 2t + 4/t for t = 0.15..12 (steep fall, lowest at x = 0.107, slow climb).
     "x_label"/"x_start" name the right/left end of the axis.
     "level": 0..1 caps the main curve (e.g. 0.66 for 66% on a 0-100% axis; add "y_label").
     Compare two curves: "kind2" ('slow', 'flat', 'early', 'logistic', 'linear', 'exp', 'decay', 'loser' = rises with the first then dies away: a competition one side wins), "label1", "label2", "color2"."""
     R.set_camera(yaw=0.35 + 0.12 * math.sin(t * 0.4), pitch=0.22, dist=6.2, target=(0, 0.3, 0))
     kind = p.get("kind", "logistic")
-    xs = np.linspace(0, 1, 120)
+    xs = np.linspace(0, 1, 240)
+    cyc = max(1.0, min(8.0, float(p.get("cycles", 2))))  # sine: full waves across the axis (default 2)
     f = {"exp": lambda x: (np.exp(3.2 * x) - 1) / (math.exp(3.2) - 1), "logistic": lambda x: 1 / (1 + np.exp(-10 * (x - 0.45))),
-         "decay": lambda x: np.exp(-4 * x), "sine": lambda x: 0.5 + 0.45 * np.sin(4 * math.pi * x), "linear": lambda x: x,
+         "decay": lambda x: np.exp(-4 * x), "sine": lambda x: 0.5 + 0.45 * np.sin(2 * cyc * math.pi * x), "linear": lambda x: x,
          "step": lambda x: (x > 0.5).astype(float) * 0.85 + 0.05,
          "valley": lambda x: (8 + 2 * (0.15 + 11.85 * x) + 4 / (0.15 + 11.85 * x)) / 35}.get(kind, lambda x: x)
     ys = f(xs) * float(p.get("level", 1.0))  # "level": where the main curve levels off, as a share of the axis
