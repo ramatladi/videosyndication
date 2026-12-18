@@ -38,9 +38,11 @@
    "source_url": "https://globalnewsflix.com/f/0f1128e99cc59c09/swimming-algae-form-different-rings-in-rotating-water",
    "field": "Engineering",
    "seconds": 81.5,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.021
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.021,
+   "review_notes": "FAIL r1: hook spoken twice; split/flow scenes did not show rings or vortices (superseded by r2)",
+   "reviewed_at": "2026-12-18T17:28+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -78,9 +80,11 @@
    "source_url": "https://globalnewsflix.com/f/5871d3696f95b9a1/how-galaxy-clusters-may-shape-the-bars-in-spiral-galaxies",
    "field": "Astronomy & Space",
    "seconds": 78.4,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.031
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.031,
+   "review_notes": "FAIL r1: hook twice; spheres/generic visuals for galaxy bars (superseded)",
+   "reviewed_at": "2026-12-18T17:28+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -118,9 +122,11 @@
    "source_url": "https://globalnewsflix.com/f/625508596efb7f1a/atomic-clocks-400-km-apart-sense-tiny-tidal-changes-in-earth-s-gravity",
    "field": "Earth Science",
    "seconds": 194.5,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.02
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.02,
+   "review_notes": "FAIL r1: hook twice; shells labels, taking-turns and stat mismatch (superseded)",
+   "reviewed_at": "2026-12-18T17:28+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -158,9 +164,11 @@
    "source_url": "https://globalnewsflix.com/f/0f1128e99cc59c09/swimming-algae-form-different-rings-in-rotating-water",
    "field": "Engineering",
    "seconds": 89.2,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.019
+   "status": "ready",
+   "review": "passed",
+   "speech_error_rate": 0.019,
+   "review_notes": "PASS r2: algae rings; spin directions opposite, slower=narrower correct; labels small but readable",
+   "reviewed_at": "2026-12-18T17:28+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -198,9 +206,11 @@
    "source_url": "https://globalnewsflix.com/f/5871d3696f95b9a1/how-galaxy-clusters-may-shape-the-bars-in-spiral-galaxies",
    "field": "Astronomy & Space",
    "seconds": 73.4,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.032
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.032,
+   "review_notes": "FAIL r2 s5: versus-size spheres imply galaxy size, not bar length (fixed in rev 3)",
+   "reviewed_at": "2026-12-18T17:28+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -238,9 +248,11 @@
    "source_url": "https://globalnewsflix.com/f/625508596efb7f1a/atomic-clocks-400-km-apart-sense-tiny-tidal-changes-in-earth-s-gravity",
    "field": "Earth Science",
    "seconds": 188.7,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.016
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.016,
+   "review_notes": "FAIL r2 s8 loop implied dead time; s11 traces drifted into step (fixed in rev 3)",
+   "reviewed_at": "2026-12-18T17:28+02:00"
   }
  ]
 }
