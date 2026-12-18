@@ -122,8 +122,12 @@ def _cards(R, t, p, reveal):
     q_y = (0.36 if tall else 0.35) if wide else (0.284 if tall else 0.275)
     R.screen_text(p.get("question", ""), 0.5 if wide else 0.45, q_y, q_size,
                   "white", N.grow(t, 0.1, 0.5), pill=False, weight="Bold", max_width=0.84 if wide else 0.62)
+    # long answers would wrap to three lines in the 2x2 grid and run into the row below: one column instead
+    one_col = wide and max((len(o) for o in opts), default=0) > 28
     for i, o in enumerate(opts):
-        if wide:
+        if one_col:
+            x, y, mw = 0.5, 0.49 + 0.105 * i, 0.8
+        elif wide:
             x, y, mw = (0.29 if i % 2 == 0 else 0.71), (0.56 if i < 2 else 0.73), 0.4
         else:
             x, y, mw = 0.45, 0.41 + 0.088 * i, 0.74
