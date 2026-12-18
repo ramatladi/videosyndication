@@ -62,7 +62,9 @@ def fetch(job):
         return st, f"{j.get('title')}\nLocation: {(j.get('location') or {}).get('name')}\n\n" + text_of(html.unescape(j.get("content", "")))
     st, page = get(url)
     jp = jobposting(page)
-    if jp and not re.search(r"(?i)qualification|requirement|salary|pay range", jp.split("[posting fields]")[0]):
+    body = jp.split("[posting fields]")[0] if jp else ""
+    if jp and not (re.search(r"(?i)qualifications\s*[:\n]|requirements\s*[:\n]|what you need|you have", body)
+                   and re.search(r"\$\s?\d", body)):
         jp += "\n\n[page text]\n" + text_of(page)  # the schema.org copy left out requirements and pay; keep the page too
     return st, jp or text_of(page)
 
