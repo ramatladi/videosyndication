@@ -13,6 +13,11 @@ Plan: {"date": "2026-11-07", "items": [ {
 Photos come from acnemedicine/photos/pool.json (free Pexels photos, plus Unsplash/Pixabay entries with "src", "page"
 and "img"; each credited to its own site in the description only).
 Staged on the media branch under acnemedicine/<date>/: <id>.mp4, <id>.jpg, <id>.json, manifest.json.
+
+VIDEO_STANDARD.md (binding since 11 Dec 2026): 4K only, narrator only, no on-screen narration text and NO caption
+(.srt) files, official logo. `build` runs the blocking quality gate (ffprobe + frames at 10/50/90% and the first and
+last second, written to out/<date>/gate/ for viewing at phone and desktop size); `stage` refuses any item whose gate
+did not pass, and any item a person has not marked viewed with `day.py viewed <plan> <id>...`.
 """
 import datetime as dt, hashlib, json, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -32,9 +37,9 @@ def photo_path(pid):
 
 
 def metadata(plan, it, P, timing=None):
-    """Title, description, tags and caption text for one post. Search-first: the product name and what it does lead
-    the description's first line, the first three hashtags are the ones YouTube shows above the title, full videos get
-    chapters from the real scene timings, and every video gets a caption file from the exact narration."""
+    """Title, description and tags for one post. Search-first: the product name and what it does lead the
+    description's first line, the first three hashtags are the ones YouTube shows above the title, and full videos get
+    chapters from the real scene timings. No caption file (VIDEO_STANDARD.md)."""
     import discover as D
     ids = [s['photo'] for s in it['scenes']] + [it['thumb']['photo']]
     SITES = {'pexels': 'Pexels', 'unsplash': 'Unsplash', 'pixabay': 'Pixabay'}
@@ -70,12 +75,49 @@ def metadata(plan, it, P, timing=None):
             'privacy': 'public', 'paid_promotion': True, 'contains_synthetic_media': False,
             'made_for_kids': False, 'category_id': '26', 'language': 'en', 'audio_language': 'en',
             'product': product, 'product_source': it['source'], 'video': f"{it['id']}.mp4",
-            'thumbnail': f"{it['id']}.jpg", 'captions': f"{it['id']}.en.srt" if timing else None}
+            'thumbnail': f"{it['id']}.jpg", 'captions': None,
+            'standard': 'VIDEO_STANDARD 2026-12-11 (4K, narrator only, no captions)'}
 
 
-def write_captions(it, timing, path):
-    import discover as D
-    open(path, 'w').write(D.srt([s['say'] for s in it['scenes']], timing))
+SIZES = {'short': (2160, 3840), 'video': (3840, 2160)}
+LIMITS = {'short': 179.0, 'video': 300.0}
+
+
+def gate(it, mp4, out):
+    """Blocking quality gate, part 1 (automatic): ffprobe size/length/audio/codec, then frames for the visual check
+    (part 2: a person or the run looks at them at phone and desktop size and records it with `day.py viewed`)."""
+    pr = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries',
+                                    'stream=codec_type,codec_name,profile,pix_fmt,width,height,sample_rate:format=duration',
+                                    '-of', 'json', mp4], capture_output=True, text=True).stdout)
+    v = [x for x in pr['streams'] if x['codec_type'] == 'video'][0]
+    a = [x for x in pr['streams'] if x['codec_type'] == 'audio']
+    dur = float(pr['format']['duration'])
+    errs = []
+    if (v['width'], v['height']) != SIZES[it['format']]:
+        errs.append(f"size {v['width']}x{v['height']}")
+    if dur > LIMITS[it['format']]:
+        errs.append(f'length {dur:.1f}s')
+    if not a or a[0].get('sample_rate') != '48000':
+        errs.append('audio missing or not 48 kHz')
+    if v.get('codec_name') != 'h264' or v.get('pix_fmt') != 'yuv420p':
+        errs.append('not H.264 yuv420p')
+    gd = f"{out}/gate/{it['id']}"; os.makedirs(gd, exist_ok=True)
+    for name, t in (('first', 0.5), ('p10', dur * 0.1), ('p50', dur * 0.5), ('p90', dur * 0.9), ('last', dur - 0.5)):
+        for label, scale in (('phone', '360:-2' if it['format'] == 'short' else '640:-2'), ('desktop', '1920:-2')):
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{t:.2f}', '-i', mp4, '-frames:v', '1',
+                            '-vf', f'scale={scale}', f'{gd}/{name}_{label}.jpg'], check=True)
+    res = {'id': it['id'], 'duration': round(dur, 2), 'size': [v['width'], v['height']], 'errors': errs,
+           'probe_pass': not errs, 'viewed': False, 'video_sha256': sha(mp4)}
+    json.dump(res, open(f"{out}/{it['id']}.gate.json", 'w'), indent=1)
+    return res
+
+
+def viewed(plan_path, *ids):
+    """Record that the gate frames of these items were looked at and passed the visual check."""
+    plan = json.load(open(plan_path)); out = f"{ROOT}/out/{plan['date']}"
+    for i in ids:
+        g = json.load(open(f'{out}/{i}.gate.json')); g['viewed'] = True
+        json.dump(g, open(f'{out}/{i}.gate.json', 'w'), indent=1); print(i, 'viewed')
 
 
 def build(plan_path):
@@ -87,7 +129,7 @@ def build(plan_path):
         spec = {'id': it['id'], 'format': it['format'], 'voice': 'af_heart', 'product': it['product'],
                 'thumbnail': {'image': photo_path(it['thumb']['photo']), 'title': it['thumb']['title'],
                               'kicker': it['thumb'].get('kicker', '')},
-                'scenes': [{'image': photo_path(s['photo']), 'caption': s['caption'], 'say': s['say'],
+                'scenes': [{'image': photo_path(s['photo']), 'say': s['say'],
                             'fit': s.get('fit', 'auto'), 'cx': P[s['photo']].get('cx', 0.5)} for s in it['scenes']]}
         sp = f"{out}/{it['id']}.spec.json"; json.dump(spec, open(sp, 'w'), indent=1)
         mp4, jpg = f"{out}/{it['id']}.mp4", f"{out}/{it['id']}.jpg"
@@ -95,14 +137,13 @@ def build(plan_path):
             subprocess.run([sys.executable, f'{HERE}/build_video.py', sp, mp4, jpg], check=True)
         import discover as D
         timing = D.read_timing(f"{out}/{it['id']}.timing.json")
-        if timing:
-            write_captions(it, timing, f"{out}/{it['id']}.en.srt")
+        if timing:   # chapters start after the opening logo card
+            off = json.load(open(f"{out}/{it['id']}.timing.json")).get('offset', 0)
+            timing = [(0 if n == 0 else t[0] + off, t[1] + off, *t[2:]) for n, t in enumerate(timing)]
         json.dump(metadata(plan, it, P, timing), open(f"{out}/{it['id']}.json", 'w'), indent=1, ensure_ascii=False)
-        dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4],
-                                   capture_output=True, text=True).stdout)
-        if it['format'] == 'short':
-            assert dur < 60, f"{it['id']} is {dur:.1f}s; Shorts must be under 60 s"
-        print(f"{it['id']}: {dur:.1f}s")
+        g = gate(it, mp4, out)
+        print(f"{it['id']}: {g['duration']:.1f}s {g['size']} probe {'PASS' if g['probe_pass'] else 'FAIL ' + str(g['errors'])}"
+              f"; view frames in out/{plan['date']}/gate/{it['id']}/")
 
 
 def sha(p):
@@ -132,6 +173,10 @@ def stage(plan_path):
     dest = f'{tmp}/acnemedicine/{d}'; os.makedirs(dest, exist_ok=True)
     man = {'date': d, 'channel_id': open(f'{HERE}/CHANNEL_ID').read().strip(), 'items': []}
     for it in plan['items']:
+        g = json.load(open(f"{out}/{it['id']}.gate.json"))
+        if not (g['probe_pass'] and g['viewed'] and g['video_sha256'] == sha(f"{out}/{it['id']}.mp4")):
+            sys.exit(f"{it['id']}: quality gate not passed (probe {g['probe_pass']}, viewed {g['viewed']}); not staging anything")
+    for it in plan['items']:
         meta = json.load(open(f"{out}/{it['id']}.json"))
         for f in (meta['video'], meta['thumbnail'], f"{it['id']}.json", *([meta['captions']] if meta.get('captions') else [])):
             shutil.copy(f'{out}/{f}', f'{dest}/{f}')
@@ -156,4 +201,4 @@ def stage(plan_path):
 
 
 if __name__ == '__main__':
-    {'build': build, 'stage': stage, 'fetch': fetch}[sys.argv[1]](*sys.argv[2:3])
+    {'build': build, 'stage': stage, 'fetch': fetch, 'viewed': viewed}[sys.argv[1]](*sys.argv[2:])

@@ -1,6 +1,8 @@
 # Acne Medicine Johannesburg — daily task
 
 > **Binding since 11 Dec 2026: read [VIDEO_STANDARD.md](../VIDEO_STANDARD.md) first.** 4K only (Shorts 2160x3840, videos 3840x2160), 2 Shorts + 1 video per channel per day, narrator only with NO on-screen text or captions, the channel's official logo, nothing overlapping. It overrides any resolution, caption, cadence or on-screen-text rule below. Old-format items are never staged or uploaded, and the publishers stay off until the first 4K batch is reviewed.
+>
+> **4K build (12 Dec 2026):** `build_video.py` now renders natively at 4K, narrator only, no captions and no .srt files, photos whole over a blur of themselves, and the official logo (opening card, closing card, small corner mark in the safe area). It needs the official logo at `acnemedicine/brand/logo.png` (a transparent export of the logo on acnemedicine.co.za / the YouTube avatar) and stops if it is missing: never improvise one. `day.py build` runs the ffprobe part of the quality gate and writes frames to `out/DATE/gate/<id>/` (phone and desktop size); look at every one, then `python3 acnemedicine/day.py viewed <plan> <id> ...`. `day.py stage` refuses anything not probed and viewed. 4K encoding takes about 5 s of wall time per second of video, so a 3-minute video takes ~15 minutes: start builds early.
 
 Scheduled run: build and stage the **next day's** 2 Shorts + 1 full video (Sello cut it from 4 Shorts + 2 videos on 10 Dec 2026) for the YouTube channel Acne Medicine
 Johannesburg (`UCtwhnWNVzoS6MR0SkvZIDHQ`). Sello's Cloudflare connection does the YouTube upload from the media branch;
