@@ -37,9 +37,11 @@
    "source_url": "https://nunagaming.com/did-you-know/2026-12-18/",
    "field": "primary",
    "seconds": 58.8,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.023
+   "status": "ready",
+   "review": "passed",
+   "speech_error_rate": 0.023,
+   "review_notes": "independent review: all 8 scenes accurate 4-5, clear 3-5, helpful 3-5; Saturn fact and quiz match the site, reveal The Sun correct",
+   "reviewed_at": "2026-12-18T06:49+02:00"
   },
   {
    "handle": "@NunaGamingOfficial",
@@ -75,9 +77,11 @@
    "source_url": "https://nunagaming.com/did-you-know/2026-12-18/",
    "field": "working",
    "seconds": 230.4,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.049
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.049,
+   "review_notes": "scene 18-19: fixed-interest quiz/reveal option A box (3-line wrap) overlaps option C box",
+   "reviewed_at": "2026-12-18T06:49+02:00"
   }
  ]
 }
