@@ -1,0 +1,84 @@
+{
+ "format": "short",
+ "field": "Astronomy & Space",
+ "url": "https://globalnewsflix.com/f/5871d3696f95b9a1/how-galaxy-clusters-may-shape-the-bars-in-spiral-galaxies",
+ "title": "Do crowds shape a galaxy's bar?",
+ "seo_title": "What Is a Barred Spiral Galaxy? How Galaxy Clusters May Shape Galactic Bars",
+ "hook": "Many spiral galaxies have a straight bar of stars across the middle. Does living in a crowded cluster change it?",
+ "summary": "Barred spiral galaxies explained in 3D: a study of the Coma, Virgo and Abell 2199 clusters and a TNG50 simulation finds barred galaxies tend to have longer bars closer to a cluster's center.",
+ "keywords": [
+  "barred spiral galaxy explained",
+  "galaxy bars",
+  "galaxy clusters",
+  "Coma cluster",
+  "Virgo cluster",
+  "galaxy evolution",
+  "astronomy explained",
+  "spiral galaxies"
+ ],
+ "scenes": [
+  {
+   "type": "versus",
+   "params": {
+    "left": "short bar",
+    "right": "long bar",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 2
+   },
+   "say": "Many spiral galaxies have a straight bar of stars across the middle. Does living in a crowded cluster change it?"
+  },
+  {
+   "type": "particles",
+   "params": {
+    "mode": "flow"
+   },
+   "say": "Bars matter, because they can move gas toward a galaxy's center. That affects star formation and how the galaxy changes over time."
+  },
+  {
+   "type": "network",
+   "params": {},
+   "say": "In a cluster, galaxies meet more often and more strongly than out on their own. Those encounters can help a bar grow, or shake up the disc and stop it."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     39,
+     53,
+     55,
+     92
+    ],
+    "labels": [
+     "A2199",
+     "TNG50",
+     "Virgo",
+     "Coma"
+    ],
+    "unit": ""
+   },
+   "say": "Researchers measured bars in three real clusters, Coma, Virgo and Abell two one nine nine, plus the biggest cluster in a simulation called TNG fifty. That's from thirty nine to ninety two barred galaxies each."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "decay",
+    "x_start": "center",
+    "x_label": "outskirts",
+    "y_label": "bar length"
+   },
+   "say": "Generally, barred galaxies had longer bars, relative to their size, in a cluster's inner parts. But the trend differed between the simulated and the real clusters."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "star-forming",
+    "right": "quenched",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 2
+   },
+   "say": "Galaxies still forming stars tended to have shorter bars than ones that had stopped. With just four clusters, it's early evidence, but a cluster's crowd seems to shape its galaxies' bars."
+  }
+ ]
+}

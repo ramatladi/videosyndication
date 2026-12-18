@@ -1,0 +1,152 @@
+{
+ "format": "long",
+ "field": "Earth Science",
+ "url": "https://globalnewsflix.com/f/625508596efb7f1a/atomic-clocks-400-km-apart-sense-tiny-tidal-changes-in-earth-s-gravity",
+ "title": "Clocks That Feel the Earth Breathe",
+ "seo_title": "How Atomic Clocks Measure Gravity: Optical Clocks 400 km Apart Sense Earth Tides",
+ "hook": "Can a clock feel the solid ground under it rise and fall? Two pairs of clocks in Japan, about four hundred kilometers apart, just did.",
+ "summary": "How atomic clocks measure gravity, explained in 3D: strontium optical lattice clocks at two sites in Japan, about 400 km apart, tracked twice-daily tidal changes in Earth's gravitational potential over three days.",
+ "keywords": [
+  "how atomic clocks measure gravity",
+  "optical atomic clock explained",
+  "gravitational redshift explained",
+  "earth tides",
+  "strontium lattice clock",
+  "clock geodesy",
+  "relativity and clocks",
+  "measuring gravity with clocks"
+ ],
+ "scenes": [
+  {
+   "type": "globe",
+   "params": {
+    "points": 2,
+    "atmosphere": true
+   },
+   "chapter": "Clocks that feel tides",
+   "say": "Can a clock feel the solid ground under it rise and fall? Two pairs of clocks in Japan, about four hundred kilometers apart, just did. Over three days, they tracked tiny tidal changes in Earth's gravity."
+  },
+  {
+   "type": "shells",
+   "params": {
+    "layers": [
+     "core",
+     "mantle",
+     "crust"
+    ]
+   },
+   "chapter": "A planet that flexes",
+   "say": "Earth isn't perfectly rigid. Its crust and mantle flex with the tides, and as that rock shifts, mass moves around. Moving mass changes the gravitational potential, the pull of gravity at each spot. That's a separate signal from the surface simply moving up and down. Tides don't only move the oceans. They stretch the rock beneath our feet too."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "deeper in gravity",
+    "right": "higher up",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 2
+   },
+   "chapter": "Why gravity slows clocks",
+   "say": "Here's the trick. Einstein showed that gravity changes the pace of time. A clock deeper in gravity ticks a little slower than one higher up. This is called gravitational redshift. So a precise enough clock can sense a change in gravity just by how fast it ticks."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "400 km",
+    "label": "between the two clock sites"
+   },
+   "chapter": "Two sites in Japan",
+   "say": "The team put a pair of clocks at Wako and another pair at Mizusawa, about four hundred kilometers apart. Comparing their ticking shows how gravity changes at one site relative to the other."
+  },
+  {
+   "type": "lattice",
+   "params": {
+    "kind": "cubic",
+    "vibration": "none"
+   },
+   "say": "These are strontium optical lattice clocks. Strontium atoms are held in a grid made of laser light, and a laser tuned to the atoms counts their extremely fast ticks. Because these ticks are so fast and so regular, the clocks can notice a change in their rate far smaller than any ordinary clock could."
+  },
+  {
+   "type": "signals",
+   "params": {
+    "top": "Wako",
+    "bottom": "Mizusawa",
+    "lock": true,
+    "label": "linked by fiber"
+   },
+   "chapter": "Comparing distant clocks",
+   "say": "To compare them, the two sites were linked by a five hundred seventy four kilometer optical fiber, stabilized so the light arriving at the far end keeps exactly in step."
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "prepare",
+     "measure",
+     "detect"
+    ],
+    "label": "repeat"
+   },
+   "say": "But there's a catch. Between measurements, a clock's atoms must be prepared and then detected. During that dead time the clock isn't measuring, and noise from its laser slips into the result."
+  },
+  {
+   "type": "signals",
+   "params": {
+    "top": "clock one",
+    "bottom": "clock two",
+    "lock": true,
+    "label": "taking turns"
+   },
+   "chapter": "No dead time",
+   "say": "So each pair took turns. While one clock was measuring, the other was being prepared and detected. With no dead time left over, much of the laser noise dropped out."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "3 days",
+    "label": "of tidal tracking"
+   },
+   "say": "The result was remarkably steady. Averaged over ten thousand seconds, under three hours, the comparison was stable to about five parts in ten to the nineteenth. That's precise enough to follow the tide hour by hour."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "sine",
+    "x_label": "three days",
+    "y_label": "clock rate shift"
+   },
+   "chapter": "The twice-daily tide",
+   "say": "And there it was. The clocks' rates rose and fell twice a day, the semidiurnal tide, over all three days. The biggest shift was only about two parts in a billion billion."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "prediction",
+    "right": "clocks",
+    "mode": "grow",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "chapter": "Checking the prediction",
+   "say": "The team compared this with a prediction built from models of the solid Earth and ocean tides, plus local gravity measurements. They didn't stretch or shift that prediction to make it fit."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "8.4 mm",
+    "label": "left over vs the prediction"
+   },
+   "say": "Even so, what was left over matched a height difference of just eight point four millimeters, for ten thousand second averages."
+  },
+  {
+   "type": "globe",
+   "params": {
+    "points": 2,
+    "atmosphere": false
+   },
+   "chapter": "What it means",
+   "say": "It's a reminder that time and gravity are linked. Clocks hundreds of kilometers apart, joined by light, can now feel the ground breathe with the tides, twice a day, simply by keeping time."
+  }
+ ]
+}
