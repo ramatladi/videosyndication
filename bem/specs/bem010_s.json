@@ -11,7 +11,7 @@
  "format": "short",
  "title": "Nana's Recipe",
  "scene": "cozy_cabin",
- "target_seconds": 62,
+ "target_seconds": 65,
  "intro_seconds": 0.6,
  "outro_seconds": 2.4,
  "ident_seconds": 0.9,
@@ -236,7 +236,7 @@
   },
   {
    "spk": "nar",
-   "text": "Nana tasted Lena's, and nodded.",
+   "text": "Nana tasted Lena's cookies. Slowly. Then she nodded, very proud.",
    "cast": [
     "lena",
     "nana"
@@ -263,7 +263,7 @@
   },
   {
    "spk": "nar",
-   "text": "Then she tasted Dario's, and went very quiet.",
+   "text": "Then she tasted Dario's, and went very, very quiet.",
    "cast": [
     "nana",
     "dario"
@@ -297,12 +297,12 @@
    ],
    "shot": "W",
    "at": {
-    "nana": 380,
-    "tin2": 680
+    "nana": 300,
+    "tin2": 780
    },
    "frame": [
-    200,
-    880
+    140,
+    940
    ],
    "acts": {
     "nana": "shrug"

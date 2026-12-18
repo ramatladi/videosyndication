@@ -21,7 +21,7 @@ clem = {"id": "clem", "name": "Clem", "kind": "human", "color": "#ffdbac", "hair
 clem2 = dict(clem, id="clem2", name="Clem the guru", top={"color": "#fafafa", "pattern": "apron", "pattern_color": "#ffb74d"}, bottom="#fafafa",
              accessories=["beanie:#ffca28", "scarf:#ff8f00"], shoes="#8d6e63")
 V = [
- L("Hank made forty-seven New Year's resolutions. His roommate Clem made one, from the couch, without sitting up.", scene="new_year_flat", cast=["hank", "clem"], shot="W",
+ L("Hank made forty-seven New Year's resolutions. His roommate Clem made one, and it was already done.", scene="new_year_flat", cast=["hank", "clem"], shot="W",
    acts={"hank": "arms_up", "clem": "shrug"}, face={"hank": SMUG, "clem": HAPPY}, after="boing"),
  L("Hank's list said: run every morning, learn three languages, start a business, and become a morning person. That one had to go first.",
    shot="hank", acts={"hank": "point"}, props={"hank": "papers"}, face={"hank": SMUG, "clem": SHOCK}),
@@ -87,18 +87,18 @@ S1 = [
  L("He was done three days early, so he spent them dancing.", shot="W", acts={"dario": "arms_up"}, face={"dario": HAPPY}, dance=10),
  L("Lena said Nana's recipe is about patience. Dario said it's about cookies.", scene="cozy_cabin", cast=["lena", "dario"], shot="TWO",
    who=["lena", "dario"], acts={"lena": "point", "dario": "shrug"}, face={"lena": CROSS, "dario": SMUG}, after="rimshot"),
- L("Nana tasted Lena's, and nodded.", cast=["lena", "nana"], shot="TWO", who=["lena", "nana"], props={"lena": "cookies"},
+ L("Nana tasted Lena's cookies. Slowly. Then she nodded, very proud.", cast=["lena", "nana"], shot="TWO", who=["lena", "nana"], props={"lena": "cookies"},
    face={"nana": HAPPY, "lena": SMUG}),
- L("Then she tasted Dario's, and went very quiet.", cast=["nana", "dario"], shot="TWO", who=["nana", "dario"], props={"dario": "cookies"},
+ L("Then she tasted Dario's, and went very, very quiet.", cast=["nana", "dario"], shot="TWO", who=["nana", "dario"], props={"dario": "cookies"},
    face={"nana": SHOCK, "dario": WORRY}),
  L("They tasted exactly like hers. Because for forty years, hers came out of the very same tin.", cast=["nana", "tin2"], shot="W",
-   at={"nana": 380, "tin2": 680}, frame=[200, 880], acts={"nana": "shrug"}, face={"nana": {"eye": "happy", "brows": "worried", "mouth": "smile"}}, after="boing"),
+   at={"nana": 300, "tin2": 780}, frame=[140, 940], acts={"nana": "shrug"}, face={"nana": {"eye": "happy", "brows": "worried", "mouth": "smile"}}, after="boing"),
  L("The three-day recipe? Two days to hide the tin. One day to look tired.", shot="nana", acts={"nana": "facepalm"},
    face={"nana": HAPPY}),
  L("Some traditions are just shortcuts with seniority.", cast=["lena", "nana"], shot="W", acts={"nana": "wave", "lena": "facepalm"},
    face={"nana": SMUG, "lena": SHOCK}),
 ]
-s1 = base("bem010_s", 9019, "short", "Nana's Recipe", "cozy_cabin", 62, "mtr021", 40, 123,
+s1 = base("bem010_s", 9019, "short", "Nana's Recipe", "cozy_cabin", 65, "mtr021", 40, 123,
   "patience and effort (follow the three-day family recipe) vs the shortcut (just buy the cookies)",
   "Nana's cookies take 3 days. My cousin bought a tin. Then Nana tasted both 🍪 #shorts",
   "Lena spends three days on Nana's famous cookie recipe. Her cousin spends three minutes at the market. Nana tastes both.\n"
