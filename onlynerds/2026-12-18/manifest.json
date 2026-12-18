@@ -290,9 +290,11 @@
    "source_url": "https://globalnewsflix.com/f/5871d3696f95b9a1/how-galaxy-clusters-may-shape-the-bars-in-spiral-galaxies",
    "field": "Astronomy & Space",
    "seconds": 73.4,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.027
+   "status": "ready",
+   "review": "passed",
+   "speech_error_rate": 0.027,
+   "review_notes": "PASS r3: s5 now star-forming shorter / quenched longer bar chart; all counts match article",
+   "reviewed_at": "2026-12-18T17:51+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -330,9 +332,11 @@
    "source_url": "https://globalnewsflix.com/f/625508596efb7f1a/atomic-clocks-400-km-apart-sense-tiny-tidal-changes-in-earth-s-gravity",
    "field": "Earth Science",
    "seconds": 181.5,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.021
+   "status": "ready",
+   "review": "passed",
+   "speech_error_rate": 0.021,
+   "review_notes": "PASS r3: dead-time loop now prepare/measure/detect; drifting signals cut; 8.4 mm vs unadjusted prediction",
+   "reviewed_at": "2026-12-18T17:51+02:00"
   }
  ]
 }
