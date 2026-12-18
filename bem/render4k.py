@@ -297,7 +297,7 @@ def draw_world(t):
             jump = 100 * max(0.0, math.sin(math.pi * (b % 4))) if int(b) % 4 == 0 else 0.0
             gest = ['arms_up', 'point', 'arms_up', 'shrug', 'cross', 'arms_up', 'hips', 'point'][(int(b) + ki) % 8]
             look = math.sin(math.pi * b / 4 + ki)
-            talk = 0.3   # a big open grin while dancing (no lip-sync)
+            talk = 0.0   # a closed smile while dancing: an open mouth reads as talking in stills (reviewer, 18 Dec 2026)
         ctx.save(); ctx.translate(x, FEET_Y); ctx.rotate(rot); ctx.scale(s, s)
         # "face": {id: {"eye","brows","mouth","tears"}} changes an expression for this line only
         fo = (LINES[k_use].get('face') or {}).get(cid) or {}; ch._tears = bool(fo.get('tears')) and not (dz and cid in dz[2])

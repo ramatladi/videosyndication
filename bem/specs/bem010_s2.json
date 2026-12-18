@@ -1,0 +1,278 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9020,
+ "slug": "bem010_s2",
+ "format": "short",
+ "title": "One Bulb",
+ "scene": "lights_day",
+ "target_seconds": 66,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr014.master.wav",
+ "music_offset": 30,
+ "music_bpm": 121,
+ "dilemma": "winning (out-shine the neighbors) vs community (lights are for the neighbors)",
+ "youtube_title": "My neighbor put up 10,000 lights to beat my one bulb. Then the street went dark 💡 #shorts",
+ "description": "Mae hangs one bulb over her door. Rex decides it's a contest and lights up the whole sky. Then night eleven happens.\nMoral: the brightest house isn't the one with the most lights.\nMusic: \"Marina Embers\" by Northline Arc (Mirage Tropical Records)\n\n#memes #comedy #cartoon #neighbors #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "christmas lights",
+  "neighbors",
+  "holidays",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "rex",
+   "name": "Rex",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "spiky",
+    "color": "#fdd835"
+   },
+   "top": {
+    "color": "#d32f2f",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#1b5e20",
+   "accessories": [
+    "beanie:#2e7d32"
+   ]
+  },
+  {
+   "id": "mae",
+   "name": "Mae",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "long",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#5e35b1",
+    "pattern": "hoodie"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "scarf:#ffb300"
+   ],
+   "eye": "happy"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Mae hung one light bulb over her front door. Her neighbor Rex took it personally.",
+   "scene": "lights_day",
+   "cast": [
+    "mae",
+    "rex"
+   ],
+   "shot": "W",
+   "acts": {
+    "mae": "wave",
+    "rex": "cross"
+   },
+   "face": {
+    "mae": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "rex": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Mae said Christmas lights are for the neighbors. Rex said they're for beating the neighbors.",
+   "shot": "TWO",
+   "who": [
+    "mae",
+    "rex"
+   ],
+   "acts": {
+    "rex": "point",
+    "mae": "shrug"
+   },
+   "face": {
+    "rex": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "mae": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "That night, Rex had a thousand lights. Mae said, lovely. Rex heard, I surrender. He added nine thousand more.",
+   "scene": "lights_night",
+   "cast": [
+    "rex",
+    "mae"
+   ],
+   "shot": "W",
+   "acts": {
+    "rex": "arms_up"
+   },
+   "face": {
+    "rex": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "mae": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "His house was so bright, planes started asking him for directions.",
+   "shot": "rex",
+   "acts": {
+    "rex": "hips"
+   },
+   "face": {
+    "rex": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Every night at six, the lights blinked to music, and Rex danced on the lawn like he'd won something.",
+   "shot": "W",
+   "acts": {
+    "rex": "arms_up"
+   },
+   "face": {
+    "rex": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "mae": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "On night eleven, Rex plugged in one more reindeer. The whole street went dark.",
+   "scene": "lights_dark",
+   "cast": [
+    "rex"
+   ],
+   "shot": "W",
+   "face": {
+    "rex": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "rex"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Every house, except one. Mae's bulb ran on a battery. Rex's ran on spite.",
+   "cast": [
+    "rex",
+    "mae"
+   ],
+   "shot": "mae",
+   "face": {
+    "mae": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "rex": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So the whole street came and sat under one bulb. Rex brought cocoa, and a very small chair.",
+   "shot": "TWO",
+   "who": [
+    "rex",
+    "mae"
+   ],
+   "acts": {
+    "rex": "shrug"
+   },
+   "face": {
+    "rex": {
+     "eye": "happy",
+     "brows": "worried",
+     "mouth": "smile"
+    },
+    "mae": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Rex had the brightest house on the street for eleven days. Mae's had it ever since.",
+   "shot": "W",
+   "acts": {
+    "mae": "wave",
+    "rex": "facepalm"
+   },
+   "face": {
+    "mae": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "rex": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}

@@ -32,16 +32,18 @@ Cast-engine JSON (see engine/audio.py) plus:
 - Every line: `"spk": "nar"`, `"text"`; optional `"scene"` (a new place: the set slides and the cast walks), `"cast"` (who is on
   screen; arrivals walk in after departures walk out), `"shot"`: `W` | `<char id>` | `TWO` + `"who"`, `"acts"` {id: gesture:
   wave, point, shrug, arms_up, cross, hips, facepalm, think}, `"jump"` [ids], `"laugh"` [ids], `"after"` (sfx), `"dance"` seconds.
-- Acting (16 Dec 2026): `"props"` {id: envelope | cash | ball | slice | houseplant | pillow | sponge | papers | phone | phone_gnome | paddle} puts something in a hand for that line;
+- Acting (16 Dec 2026): `"props"` {id: envelope | cash | ball | slice | cookies | houseplant | pillow | sponge | papers | phone | phone_gnome | paddle} puts something in a hand for that line;
   `"face"` {id: {"eye","brows","mouth","tears"}} changes an expression for that line; `"at"` {id: x} and `"frame"` [x0, x1] stand someone next
   to a prop in the set and frame both. In Shorts the left character holds props in the outer hand: do not combine with arms_up/point/shrug.
 - In the 16:9 video only set heights of about y 430-1250 are visible behind the cast: put windows, clocks and boards there.
 - A change of state (before/after, day/rain, a new outfit) works best as a second set or a second cast member (e.g. `bruno2` in sequins):
   the picture must match each line, and a prop that is the reveal must not be visible before its line.
-- Avoid `"laugh"`: the open mouth reads as talking in stills (reviewer, 17 Dec 2026); use a happy `face` instead.
+- Avoid `"laugh"`: the open mouth reads as talking in stills (reviewer, 17 Dec 2026); use a happy `face` instead. Dancers keep a closed smile
+  too (render4k.py, 18 Dec 2026).
+- A reveal of a returning character in a new outfit keeps one signature item (hat, scarf) so viewers recognise them (reviewer, 18 Dec 2026).
 - Render draft frames of every line first (`render4k.py SPEC WORKDIR frames t1,t2,...`), get the reviewer's notes on those, then do the full render once.
 - Props the joke depends on should be on screen: draw them into the set (bem/sets.py) or cast them as a non-speaking mascot
-  (`"kind": "mascot", "shape": "printer"`, `gift` (with `"ribbon"`), `robovac`, `jar` (full of banknotes), `cake`, a box, a cup...) or an animal (`"kind": "animal", "ears": "dog"`).
+  (`"kind": "mascot", "shape": "printer"`, `gift` (with `"ribbon"`), `robovac`, `jar` (full of banknotes), `cake`, `tin` (a wide blue cookie tin, 18 Dec 2026), a box, a cup...) or an animal (`"kind": "animal", "ears": "dog"`).
 - Shorts: keep at most 2 characters on screen at a time (3 crowd the 9:16 frame and the zoomed-out camera shows a black band
   below the set, seen 15 Dec 2026); the camera fits everyone whole. Swap who is on screen line by line instead.
 - Arrivals walk in only after departures are fully off screen (render4k.py, 15 Dec 2026), so nobody walks through anybody.
@@ -50,7 +52,8 @@ cozy_cabin, winter_market, halloween_porch) and bem/sets.py (food_truck, laundro
 added 13 Dec 2026; snow_driveways, diner, ice_night, dog_park, added 14 Dec 2026; attic, post_office, dining_room, appliance_store,
 bus_stop, added 15 Dec 2026; break_room, quiet_flat, bowling, trattoria, noodle_bar, loft, loft_empty, rented_bed, stoop, added
 16 Dec 2026; wash_drive, wash_drive_rain, wash_drive_clean, wash_street, branch, treehouse, flat_kitchen, flat_kitchen_full, mega_aisle,
-mega_store, boat_lawn, boat_evening, dance_studio, dance_queue, added 17 Dec 2026). Sets in `sets.FRONT` also draw something in front of
+mega_store, boat_lawn, boat_evening, dance_studio, dance_queue, added 17 Dec 2026; new_year_flat (wall of 47 blank sticky notes, couch),
+lights_day, lights_night, lights_dark (Rex's house covered in lights and Mae's house with one door bulb; day, blinking night, blackout), added 18 Dec 2026). Sets in `sets.FRONT` also draw something in front of
 the cast (`draw_front`: rain, soap bubbles, a boat's hull to stand in). Add new sets to bem/sets.py (no lettering)
 when these run out; preview one with a 0.5-scale cairo surface translated by (500, 300) before rendering.
 - `target_seconds` is a ceiling checked against the narration's natural length: a 10-line Short runs about 55-60 s and an
@@ -61,8 +64,8 @@ Only Mirage's own HAND-WRITTEN song specs, rendered in code (never Creative Claw
 `python3 mirage/loopkit/song.py render mirage/songs/mtrNNN.json --out out/mtrNNN.master.wav` (needs the studio pack and
 FluidSynth: `apt-get update && apt-get install -y fluidsynth libfluidsynth3 fluid-soundfont-gm`, `pip install pyfluidsynth pyloudnorm`).
 Rotate least-used first (see bem/LOG.md). Usable specs are mtr012-mtr017 and mtr021-mtr029 only: mtr018-mtr020 use Looperman loops and
-mtr030 onwards are not hand-written. All 15 have been used once since the restart as of 17 Dec 2026 (mtr012, mtr013 and mtr017 first played in
-withdrawn items); start again from mtr014, mtr015, mtr016, mtr021. Credit in the description: Music: "<Title>" by <Act> (Mirage Tropical Records)
+mtr030 onwards are not hand-written. All 15 have been used once since the restart as of 17 Dec 2026; second round: mtr016, mtr021, mtr014 on 18 Dec 2026;
+next mtr015, mtr022, mtr023, mtr024 (least used, oldest first). Credit in the description: Music: "<Title>" by <Act> (Mirage Tropical Records)
 
 ## Render, check, post
 `./bem/make.sh bem/specs/<name>.json` -> lint (bem/lint.py, fail-closed), narration + music (engine/audio.py), 4K render in

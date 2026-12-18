@@ -1,0 +1,520 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9018,
+ "slug": "bem010",
+ "format": "video",
+ "title": "Forty-Seven Resolutions",
+ "scene": "new_year_flat",
+ "target_seconds": 139,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr016.master.wav",
+ "music_offset": 12,
+ "music_bpm": 124,
+ "dilemma": "ambition (47 resolutions, hustle at everything) vs contentment (one resolution: stay exactly like this)",
+ "youtube_title": "My roommate made 47 New Year's resolutions. I made one. By March he was paying me 🛋️",
+ "description": "Hank wants to improve everything this year. Clem wants to stay exactly the same. By March, one of them is running a retreat.\nMoral: you can't hustle your way to calm. But somebody calm can hustle you.\nMusic: \"Sunlit Ferry\" by DJ Saltwater (Mirage Tropical Records)\n\n#memes #comedy #cartoon #roommates #newyear",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "new year resolutions",
+  "roommates",
+  "side hustle",
+  "self improvement",
+  "animation"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "hank",
+   "name": "Hank",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "short",
+    "color": "#2b1a10"
+   },
+   "top": {
+    "color": "#43a047",
+    "pattern": "hoodie"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "mic_headset:#212121"
+   ],
+   "shoes": "#ff5252"
+  },
+  {
+   "id": "clem",
+   "name": "Clem",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "curly",
+    "color": "#ef6c00"
+   },
+   "top": {
+    "color": "#8e24aa",
+    "pattern": "stripes",
+    "pattern_color": "#ce93d8"
+   },
+   "bottom": "#5d4037",
+   "accessories": [
+    "beanie:#ffca28"
+   ],
+   "eye": "happy"
+  },
+  {
+   "id": "clem2",
+   "name": "Clem the guru",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "curly",
+    "color": "#ef6c00"
+   },
+   "top": {
+    "color": "#fafafa",
+    "pattern": "apron",
+    "pattern_color": "#ffb74d"
+   },
+   "bottom": "#fafafa",
+   "accessories": [
+    "beanie:#ffca28",
+    "scarf:#ff8f00"
+   ],
+   "eye": "happy",
+   "shoes": "#8d6e63"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Hank made forty-seven New Year's resolutions. His roommate Clem made one, from the couch, without sitting up.",
+   "scene": "new_year_flat",
+   "cast": [
+    "hank",
+    "clem"
+   ],
+   "shot": "W",
+   "acts": {
+    "hank": "arms_up",
+    "clem": "shrug"
+   },
+   "face": {
+    "hank": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "clem": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Hank's list said: run every morning, learn three languages, start a business, and become a morning person. That one had to go first.",
+   "shot": "hank",
+   "acts": {
+    "hank": "point"
+   },
+   "props": {
+    "hank": "papers"
+   },
+   "face": {
+    "hank": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "clem": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Clem's resolution was: stay exactly like this. So far, he was nailing it.",
+   "shot": "clem",
+   "acts": {
+    "clem": "hips"
+   },
+   "face": {
+    "clem": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "hank": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Hank said, that's not a goal, that's a nap. Clem said, then it's a goal I can reach.",
+   "shot": "TWO",
+   "who": [
+    "hank",
+    "clem"
+   ],
+   "acts": {
+    "hank": "facepalm",
+    "clem": "shrug"
+   },
+   "face": {
+    "hank": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "clem": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Day one. Five in the morning. Hank went running in the snow.",
+   "scene": "snowy_street",
+   "cast": [
+    "hank"
+   ],
+   "shot": "W",
+   "acts": {
+    "hank": "arms_up"
+   },
+   "face": {
+    "hank": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "By the first corner, he had learned one word in three languages. The word was ow.",
+   "shot": "hank",
+   "acts": {
+    "hank": "facepalm"
+   },
+   "face": {
+    "hank": {
+     "eye": "big",
+     "brows": "worried",
+     "mouth": "frown",
+     "tears": true
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Clem shuffled past in his slippers, heading back to bed. It was his third lap of the day.",
+   "cast": [
+    "hank",
+    "clem"
+   ],
+   "shot": "W",
+   "acts": {
+    "clem": "wave",
+    "hank": "cross"
+   },
+   "face": {
+    "clem": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "hank": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Week two. Hank launched a podcast about getting things done. It had one listener.",
+   "scene": "studio",
+   "cast": [
+    "hank"
+   ],
+   "shot": "W",
+   "acts": {
+    "hank": "point"
+   },
+   "face": {
+    "hank": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The listener was Clem. He used it to fall asleep.",
+   "cast": [
+    "hank",
+    "clem"
+   ],
+   "shot": "TWO",
+   "who": [
+    "hank",
+    "clem"
+   ],
+   "acts": {
+    "hank": "shrug"
+   },
+   "face": {
+    "clem": {
+     "eye": "sleepy",
+     "mouth": "smile"
+    },
+    "hank": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Week three. Hank started a candle business, a smoothie business, and a business that gives advice on starting businesses.",
+   "cast": [
+    "hank"
+   ],
+   "shot": "hank",
+   "acts": {
+    "hank": "arms_up"
+   },
+   "face": {
+    "hank": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "jump": [
+    "hank"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "By March, Hank had one resolution left. Number forty-seven: find inner peace.",
+   "shot": "hank",
+   "acts": {
+    "hank": "facepalm"
+   },
+   "face": {
+    "hank": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So he booked a weekend retreat. Four hundred dollars. Calm guaranteed, or double your stress back.",
+   "shot": "hank",
+   "props": {
+    "hank": "cash"
+   },
+   "face": {
+    "hank": {
+     "eye": "big",
+     "brows": "worried",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The retreat was in the park. The guru sat perfectly still, smiling, doing absolutely nothing.",
+   "scene": "park_day",
+   "cast": [
+    "clem2",
+    "hank"
+   ],
+   "shot": "W",
+   "acts": {
+    "clem2": "think"
+   },
+   "face": {
+    "clem2": {
+     "eye": "sleepy",
+     "mouth": "smile"
+    },
+    "hank": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "It was Clem.",
+   "shot": "TWO",
+   "who": [
+    "clem2",
+    "hank"
+   ],
+   "jump": [
+    "hank"
+   ],
+   "face": {
+    "hank": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "clem2": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Turns out people pay good money to watch a man who isn't trying. Clem had forty students and a waiting list.",
+   "shot": "clem2",
+   "acts": {
+    "clem2": "shrug"
+   },
+   "face": {
+    "clem2": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "hank": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Lesson one was: stop. Hank lasted four seconds.",
+   "shot": "hank",
+   "acts": {
+    "hank": "cross"
+   },
+   "face": {
+    "hank": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So Clem moved on to lesson two. Dance like nobody's paying.",
+   "shot": "W",
+   "acts": {
+    "clem2": "arms_up"
+   },
+   "face": {
+    "clem2": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "hank": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 15
+  },
+  {
+   "spk": "nar",
+   "text": "And for the first time all year, Hank wasn't improving anything. He loved it.",
+   "shot": "hank",
+   "face": {
+    "hank": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "acts": {
+    "hank": "arms_up"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Hank finally found inner peace. It cost four hundred dollars, and it lived on his couch.",
+   "scene": "new_year_flat",
+   "cast": [
+    "hank",
+    "clem"
+   ],
+   "shot": "TWO",
+   "who": [
+    "hank",
+    "clem"
+   ],
+   "acts": {
+    "hank": "facepalm"
+   },
+   "face": {
+    "hank": {
+     "eye": "happy",
+     "brows": "worried",
+     "mouth": "smile"
+    },
+    "clem": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "props": {
+    "clem": "cash"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "You can't hustle your way to calm. But somebody calm can hustle you.",
+   "shot": "W",
+   "acts": {
+    "hank": "shrug"
+   },
+   "face": {
+    "clem": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "hank": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}

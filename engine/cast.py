@@ -57,7 +57,7 @@ class Character:
             top, w = {'gumdrop': (-930, 400), 'box': (-880, 430), 'cup': (-900, 400), 'phone': (-1000, 380),
                       'ghost': (-980, 420), 'pumpkin': (-860, 470), 'egg': (-960, 380), 'ball': (-880, 440),
                       'toast': (-930, 430), 'football': (-820, 470), 'cake': (-960, 480), 'printer': (-760, 560),
-                      'gift': (-820, 440), 'jar': (-860, 480), 'robovac': (-560, 600)}.get(sh, (-930, 400))
+                      'gift': (-820, 440), 'jar': (-860, 480), 'robovac': (-560, 600), 'tin': (-600, 620)}.get(sh, (-930, 400))
             self.top, self.width = top, w
             self.head = (0, top + 330, w / 2)
             self.face_y = top + 330
@@ -210,6 +210,14 @@ class Character:
                 ellipse(ctx, 0, 0, 22, 22); src(ctx, '#c8e6c9'); ctx.fill(); ctx.restore()
             ctx.restore()
             rrect(ctx, -hw * 0.86, top - 10, hw * 1.72, 84, 24); fs(ctx, c, lw=8)
+        elif sh == 'tin':   # a round blue cookie tin with a lid (no lettering): a scalloped band and a cookie pattern
+            rrect(ctx, -hw, top + 70, w, -160 - top, 40); fs(ctx, c, lw=8)
+            for k in range(7):
+                ctx.arc(-hw + w * (k + 0.5) / 7, top + (-90 - top) * 0.55, w / 18, 0, 6.3); fs(ctx, '#f6c26b', '#8d5a2b', 5)
+            ctx.move_to(-hw + 20, top + 170); ctx.line_to(hw - 20, top + 170); src(ctx, '#ffffff', 0.85); ctx.set_line_width(10); ctx.stroke()
+            ctx.move_to(-hw + 20, -140); ctx.line_to(hw - 20, -140); ctx.stroke()
+            lift = 30 * max(0, math.sin(getattr(self, '_t', 0.0) * 1.6))
+            rrect(ctx, -hw - 20, top - lift, w + 40, 90, 34); fs(ctx, shade(c, 1.15), lw=8)
         elif sh == 'box':
             rrect(ctx, -hw, top, w, -90 - top, 50); fs(ctx, c, lw=8)
             ctx.move_to(-hw + 30, top + 110); ctx.line_to(hw - 30, top + 110); src(ctx, shade(c, 0.8)); ctx.set_line_width(10); ctx.stroke()
@@ -503,6 +511,11 @@ class Character:
         elif prop == 'ball':
             ctx.arc(0, -70, 82, 0, 6.3); fs(ctx, '#5e35b1', lw=7)
             for dx, dy in ((-22, -100), (8, -112), (-4, -78)): ctx.arc(dx, dy, 11, 0, 6.3); src(ctx, '#1b1418'); ctx.fill()
+        elif prop == 'cookies':   # a plate of round cookies with chocolate chips
+            ellipse(ctx, 0, -8, 120, 24); fs(ctx, '#ffffff', lw=6)
+            for k, (dx, dy) in enumerate(((-55, -40), (55, -40), (0, -60), (-28, -100), (30, -105))):
+                ctx.arc(dx, dy, 42, 0, 6.3); fs(ctx, '#f6c26b', '#8d5a2b', 5)
+                for cx_, cy_ in ((-12, -8), (14, 6), (4, -18)): ctx.arc(dx + cx_, dy + cy_, 6, 0, 6.3); src(ctx, '#4e342e'); ctx.fill()
         elif prop == 'slice':   # a slice of cake on a plate with a lit candle
             ellipse(ctx, 0, -8, 110, 22); fs(ctx, '#ffffff', lw=6)
             ctx.move_to(-70, -14); ctx.line_to(70, -14); ctx.line_to(70, -84); ctx.line_to(-70, -104); ctx.close_path(); fs(ctx, '#ffe0b2', lw=6)

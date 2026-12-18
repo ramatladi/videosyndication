@@ -11,7 +11,8 @@ NEW = ['food_truck', 'laundromat', 'rooftop_night', 'gym', 'backyard', 'arcade',
        'attic', 'post_office', 'dining_room', 'appliance_store', 'bus_stop',   # added 15 Dec 2026
        'break_room', 'quiet_flat', 'bowling', 'trattoria', 'noodle_bar', 'loft', 'loft_empty', 'rented_bed', 'stoop',   # added 16 Dec 2026
        'wash_drive', 'wash_drive_rain', 'wash_drive_clean', 'wash_street', 'branch', 'treehouse', 'flat_kitchen', 'flat_kitchen_full', 'mega_aisle', 'mega_store',
-       'boat_lawn', 'boat_evening', 'dance_studio', 'dance_queue']   # added 17 Dec 2026
+       'boat_lawn', 'boat_evening', 'dance_studio', 'dance_queue',   # added 17 Dec 2026
+       'new_year_flat', 'lights_day', 'lights_night', 'lights_dark']   # added 18 Dec 2026
 FRONT = ['wash_drive_rain', 'wash_street', 'boat_evening']   # sets with something in front of the cast (draw_front below)
 
 
@@ -867,5 +868,64 @@ def draw(ctx, name, t):
             ctx.arc(0, -364, 18, 0.2, 2.94); src(ctx, '#b71c1c'); ctx.set_line_width(6); ctx.stroke(); ctx.restore()
         floor_boards(ctx, '#d9944f', '#a5652e')
         for k in range(8): ellipse(ctx, (k * 271 + t * 60) % 2080 - 500, FLOOR_Y + 120 + (k * 137) % 620, 90, 26); src(ctx, '#fff59d', 0.2); ctx.fill()
+    elif name == 'new_year_flat':   # a roommates' flat on New Year's Day: a wall of blank sticky notes, a saggy couch, balloons, snowy night window
+        vgrad(ctx, Y0, FLOOR_Y, '#26a69a', '#b2dfdb')
+        rrect(ctx, 820, 420, 560, 520, 14); fs(ctx, '#0d1b3e', '#ffffff', 18)
+        for k in range(30): ctx.arc(840 + (k * 137) % 520, 440 + ((k * 89) + t * 60 * (1 + k % 3)) % 480, 7, 0, 6.3); src(ctx, '#ffffff', 0.85); ctx.fill()
+        ctx.rectangle(1095, 420, 14, 520); src(ctx, '#ffffff'); ctx.fill()
+        rng = random.Random(47); cols = ['#fff176', '#ff8a80', '#80d8ff', '#ccff90', '#ffd180', '#ea80fc']
+        for k in range(47):   # forty-seven resolutions, one blank note each
+            x = -440 + (k % 12) * 92 + rng.uniform(-10, 10); y = 440 + (k // 12) * 112 + rng.uniform(-8, 8)
+            ctx.save(); ctx.translate(x + 38, y + 38); ctx.rotate(rng.uniform(-0.2, 0.2) + 0.03 * math.sin(t * 2 + k)); rrect(ctx, -38, -38, 76, 76, 6); fs(ctx, cols[k % 6], '#5d4037', 3)
+            for q in range(3): ctx.move_to(-24, -18 + q * 18); ctx.line_to(14 - (q % 2) * 16, -18 + q * 18); src(ctx, '#5d4037', 0.5); ctx.set_line_width(5); ctx.stroke()
+            ctx.restore()
+        for k, (bx, bc) in enumerate(((-380, '#ff5252'), (-250, '#ffd740'), (1450, '#7c4dff'), (1530, '#40c4ff'))):
+            by = 160 + 30 * math.sin(t * 1.3 + k); ctx.move_to(bx, by + 90); ctx.curve_to(bx + 20, by + 200, bx - 20, by + 300, bx, by + 400); src(ctx, '#eceff1'); ctx.set_line_width(4); ctx.stroke()
+            ellipse(ctx, bx, by, 64, 82); fs(ctx, bc, lw=6); ellipse(ctx, bx - 20, by - 30, 12, 20); src(ctx, '#ffffff', 0.6); ctx.fill()
+        rrect(ctx, 760, 1010, 760, 200, 60); fs(ctx, '#ff7043', lw=8); rrect(ctx, 720, 900, 840, 150, 60); fs(ctx, '#f4511e', lw=8)
+        for cx in (900, 1140, 1380): ellipse(ctx, cx, 1010, 110, 40); src(ctx, shade('#ff7043', 1.1)); ctx.fill()
+        floor_boards(ctx, '#bc8a5f', '#8d6e47')
+        for k in range(12): ctx.save(); ctx.translate(-400 + (k * 163) % 1900, FLOOR_Y + 120 + (k * 97) % 600); ctx.rotate(k); ctx.rectangle(-12, -6, 24, 12); src(ctx, cols[k % 6]); ctx.fill(); ctx.restore()   # confetti
+    elif name in ('lights_day', 'lights_night', 'lights_dark'):   # two snowy front yards: Rex's house (left) and Mae's (right, one bulb over the door)
+        day, night, dark = name == 'lights_day', name == 'lights_night', name == 'lights_dark'
+        vgrad(ctx, Y0, FLOOR_Y, *(('#81d4fa', '#e1f5fe') if day else ('#0d1033', '#283593') if night else ('#02030d', '#0b0f2a')))
+        if not day:
+            for k in range(60 if dark else 26): ctx.arc(-480 + (k * 173) % 2060, -280 + (k * 97) % 640, 4 + k % 3, 0, 6.3); src(ctx, '#ffffff', 0.4 + 0.5 * abs(math.sin(t * 1.5 + k))); ctx.fill()
+        rng = random.Random(10000); bulbs = ['#ff1744', '#ffea00', '#00e676', '#2979ff', '#ff9100', '#f50057']
+        for hx, w_, wall, roof in ((-40, 560, '#90a4ae', '#37474f'), (600, 460, '#ffccbc', '#6d4c41')):
+            wc = wall if day else shade(wall, 0.45 if night else 0.22); rc = roof if day else shade(roof, 0.5 if night else 0.3)
+            rrect(ctx, hx, 430, w_, 830, 8); fs(ctx, wc, lw=8); ctx.move_to(hx - 40, 440); ctx.line_to(hx + w_ / 2, 150); ctx.line_to(hx + w_ + 40, 440); ctx.close_path(); fs(ctx, rc, lw=8)
+            ctx.move_to(hx - 20, 420); ctx.line_to(hx + w_ / 2, 175); ctx.line_to(hx + w_ + 20, 420); src(ctx, '#ffffff', 0.9 if day else 0.4); ctx.set_line_width(22); ctx.stroke()   # snow on the roof
+            for wx in (hx + 50, hx + w_ - 230):
+                lit = (night and hx < 0) or (not dark and not day and hx > 0)
+                rrect(ctx, wx, 540, 180, 180, 8); fs(ctx, '#ffe082' if lit else ('#b3e5fc' if day else '#1a237e'), '#ffffff' if day else '#9fa8da', 10)
+            rrect(ctx, hx + w_ / 2 - 85, 860, 170, 400, 10); fs(ctx, '#c62828' if hx > 0 else '#455a64', lw=8)
+        # Mae's single bulb over her door: lit at night and in the blackout
+        bx, by = 830, 800; ctx.move_to(bx, 760); ctx.line_to(bx, by - 20); src(ctx, '#212121'); ctx.set_line_width(5); ctx.stroke()
+        if not day: glow(ctx, bx, by, 300 if dark else 160, (1, 0.85, 0.5), 0.7 if dark else 0.4)
+        ellipse(ctx, bx, by, 24, 30); fs(ctx, '#fff59d' if not day else '#fffde7', lw=5)
+        # Rex's lights: strings all over the house, the roof and the trees; lit and blinking at night, dark in the blackout
+        def bulb(x, y, k):
+            on = night and (math.sin(t * 6 + k * 0.7) > -0.3)
+            c = bulbs[k % 6]
+            if on: glow(ctx, x, y, 46, tuple(int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)), 0.55)
+            ellipse(ctx, x, y, 13, 17); src(ctx, c if (on or day) else '#37474f'); ctx.fill()
+        k = 0
+        for row in range(8 if not day else 3):
+            y0 = 460 + row * 100
+            for q in range(14): x = -20 + q * 40; bulb(x, y0 + 18 * math.sin(q * 0.8), k); k += 1
+        for q in range(20): f = q / 19; bulb(-60 + f * 300, 440 - f * 290, k); bulb(240 + f * 300, 150 + f * 290, k + 1); k += 2
+        for tx in (-300, 70):   # two little pines wrapped in lights
+            ctx.move_to(tx, 1250); ctx.line_to(tx - 110, 1250); ctx.line_to(tx, 900); ctx.line_to(tx + 110, 1250); ctx.close_path(); fs(ctx, '#2e7d32' if day else '#1b3d20', lw=6)
+            for q in range(14): f = q / 13; bulb(tx + (f * 180 - 90) * (0.3 + f) * 0.9, 930 + f * 300, k); k += 1
+        if day:   # a ladder and boxes of lights waiting to go up
+            ctx.move_to(180, 1260); ctx.line_to(260, 560); ctx.move_to(280, 1260); ctx.line_to(360, 560); src(ctx, '#8d6e63'); ctx.set_line_width(14); ctx.stroke()
+            for q in range(8): yy = 1200 - q * 85; ctx.move_to(187 + q * 9.5, yy); ctx.line_to(287 + q * 9.5, yy); ctx.set_line_width(10); ctx.stroke()
+        vgrad(ctx, FLOOR_Y, Y1, *(('#ffffff', '#cfd8dc') if day else ('#9fa8da', '#3949ab') if night else ('#303552', '#141726')))
+        for k2 in range(36): ellipse(ctx, -490 + (k2 * 211) % 2060, FLOOR_Y + 60 + (k2 * 149) % 880, 60, 14); src(ctx, '#ffffff', 0.35 if day else 0.15); ctx.fill()
+        if not day:   # Rex's lawn too: a carpet of lights
+            for q in range(36): bulb(-420 + (q * 97) % 900, FLOOR_Y + 30 + (q * 53) % 150, k); k += 1
+        if not day:
+            for k2 in range(30): ctx.arc(-480 + (k2 * 131) % 2060, ((k2 * 211) + t * 70 * (1 + k2 % 3)) % 2200 - 300, 6, 0, 6.3); src(ctx, '#ffffff', 0.6); ctx.fill()
     else:
         raise ValueError(f'unknown bem set {name}')
