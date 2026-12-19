@@ -532,6 +532,11 @@ class Character:
         elif prop == 'sponge':   # 17 Dec 2026: sponge, papers, phone, gnome, paddle
             rrect(ctx, -80, -80, 160, 90, 22); fs(ctx, '#ffee58', lw=7)
             for k in range(7): ctx.arc(-66 + k * 22, -84 + 5 * math.sin(t * 5 + k), 22, 0, 6.3); src(ctx, '#ffffff'); ctx.fill_preserve(); src(ctx, '#90caf9'); ctx.set_line_width(3); ctx.stroke()
+        elif prop == 'socks':   # 19 Dec 2026: a pair of sensible grey socks dangling from the hand
+            for k, dx in enumerate((-34, 30)):
+                ctx.save(); ctx.translate(dx, -20); ctx.rotate(0.12 * math.sin(t * 5 + k) + (k - 0.5) * 0.2)
+                ctx.move_to(-26, 0); ctx.line_to(26, 0); ctx.line_to(26, 150); ctx.curve_to(26, 190, 90, 190, 90, 220); ctx.curve_to(90, 250, -26, 250, -26, 200); ctx.close_path(); fs(ctx, '#9e9e9e', lw=6)
+                ctx.rectangle(-26, 0, 52, 26); src(ctx, '#757575'); ctx.fill(); ctx.restore()
         elif prop == 'papers':   # a thick stack of paper (blank)
             for k in range(6): rrect(ctx, -100 + 5 * (k % 2), -40 - k * 24, 200, 30, 4); fs(ctx, '#ffffff' if k % 2 else '#eceff1', lw=4)
         elif prop == 'phone':

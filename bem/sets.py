@@ -1060,8 +1060,10 @@ def draw(ctx, name, t):
         for k, (tx, s) in enumerate(((-380, 1.0), (-180, 0.8), (1250, 0.9), (1450, 1.1))):
             for q in range(3): w = (150 - q * 40) * s; ty = FLOOR_Y - q * 120 * s; ctx.move_to(tx - w, ty); ctx.line_to(tx, ty - 200 * s); ctx.line_to(tx + w, ty); ctx.close_path(); fs(ctx, '#2e7d32', lw=5); ctx.move_to(tx - w * 0.5, ty - 100 * s); ctx.line_to(tx, ty - 200 * s); ctx.line_to(tx + w * 0.5, ty - 100 * s); ctx.close_path(); src(ctx, '#ffffff'); ctx.fill()
         vgrad(ctx, FLOOR_Y, Y1, '#ffffff', '#e3f2fd')
-        for k in range(60):
-            x = (-500 + (k * 173) + t * 400 * (1 + k % 3)) % 2080 - 500; y = -280 + (k * 211) % 2600 + 30 * math.sin(t + k)
+        fr = random.Random(11)
+        for k in range(70):
+            x0, y0, v = fr.uniform(0, 2080), fr.uniform(-300, 2300), fr.uniform(300, 600)
+            x = (x0 + t * v) % 2080 - 500; y = (y0 + t * v * 0.35) % 2600 - 300
             ellipse(ctx, x, y, 10 + (k % 3) * 4, 6); src(ctx, '#ffffff', 0.85); ctx.fill()
     else:
         raise ValueError(f'unknown bem set {name}')

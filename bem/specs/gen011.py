@@ -55,7 +55,7 @@ V = [
  L("Brand new comes with a warranty. Second-hand comes with interest.", shot="W", acts={"mom2": "wave", "fern": "wave"},
    face={"ingrid": HAPPY, "fern": HAPPY, "mom2": HAPPY}),
 ]
-vid = base("bem011", 9021, "video", "Forty Dollars for Mom", "xmas_lounge", 140, "mtr015", 30, 121,
+vid = base("bem011", 9021, "video", "Forty Dollars for Mom", "xmas_lounge", 124, "mtr015", 30, 121,
   "brand new (status, no history, a guarantee) vs second-hand (value, things with a story)",
   "My sister only buys new. I spent $8 at a thrift shop. Mom's gift had $50 inside 🧥",
   "Two sisters, forty dollars each, one gift for Mom. Ingrid buys the fanciest thing in the fanciest shop. Fern goes thrifting. Mom opens both.\n"
@@ -70,7 +70,7 @@ omar = {"id": "omar", "name": "Omar", "kind": "human", "color": "#e0ac69", "hair
 bea = {"id": "bea", "name": "Bea", "kind": "human", "color": "#ffdbac", "hair": {"style": "ponytail", "color": "#6d4c41"},
        "top": {"color": "#26a69a", "pattern": "dots", "pattern_color": "#ffffff"}, "bottom": "#880e4f", "accessories": ["bow:#ec407a"]}
 bea2 = dict(bea, id="bea2", name="Bea with headphones", accessories=["bow:#ec407a", "headphones:#212121"])
-box = {"id": "box", "name": "The Gift", "kind": "mascot", "shape": "gift", "color": "#7e57c2", "ribbon": "#ffd54f", "eye": "big", "scale": 0.5}
+box = {"id": "box", "name": "The Gift", "kind": "mascot", "shape": "gift", "color": "#7e57c2", "ribbon": "#ffd54f", "eye": "big", "scale": 0.72}
 S1 = [
  L("Omar bought himself three-hundred-dollar headphones, wrapped them, and signed the tag: to Omar, from Santa.", scene="wrap_den", cast=["omar", "box"], shot="W",
    acts={"omar": "arms_up"}, face={"omar": SMUG}, after="ding"),
@@ -79,7 +79,7 @@ S1 = [
  L("He even rehearsed his surprised face for a week.", shot="omar", face={"omar": SHOCK}, jump=["omar"], after="boing"),
  L("Christmas morning. Omar tore open the box with his very best surprised face.", scene="fireplace_room", cast=["omar", "bea"], shot="omar",
    acts={"omar": "arms_up"}, face={"omar": SHOCK}),
- L("Inside: socks. Sensible grey socks. Suddenly, his surprised face was excellent.", shot="omar", acts={"omar": "facepalm"},
+ L("Inside: socks. Sensible grey socks. Suddenly, his surprised face was excellent.", shot="omar", props={"omar": "socks"},
    face={"omar": {"eye": "big", "brows": "worried", "mouth": "frown"}}, after="rimshot"),
  L("Because Bea believes gifts are for other people. So she gave his headphones to another person.", cast=["omar", "bea2"], shot="TWO", who=["omar", "bea2"],
    acts={"omar": "shrug"}, face={"omar": WORRY, "bea2": SMUG}),
