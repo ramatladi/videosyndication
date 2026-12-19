@@ -11,7 +11,7 @@
  "format": "video",
  "title": "Forty Dollars for Mom",
  "scene": "xmas_lounge",
- "target_seconds": 124,
+ "target_seconds": 132,
  "intro_seconds": 1.0,
  "outro_seconds": 2.8,
  "ident_seconds": 1.1,
@@ -20,8 +20,8 @@
  "music_offset": 30,
  "music_bpm": 121,
  "dilemma": "brand new (status, no history, a guarantee) vs second-hand (value, things with a story)",
- "youtube_title": "My sister only buys new. I spent $8 at a thrift shop. Mom's gift had $50 inside 🧥",
- "description": "Two sisters, forty dollars each, one gift for Mom. Ingrid buys the fanciest thing in the fanciest shop. Fern goes thrifting. Mom opens both.\nMoral: brand new comes with a warranty. Second-hand comes with interest.\nMusic: \"Ember Savanna\" by Sahel Bloom (Mirage Tropical Records)\n\n#memes #comedy #cartoon #sisters #christmas",
+ "youtube_title": "My sister only buys new. I spent $8 at a thrift shop. Then Mom tried it on 🧥",
+ "description": "Two sisters, forty dollars each, one gift for Mom. Ingrid buys the fanciest thing in the fanciest shop. Fern goes thrifting. Mom opens both.\nMoral: brand new comes with a warranty. Second-hand comes with a story.\nMusic: \"Ember Savanna\" by Sahel Bloom (Mirage Tropical Records)\n\n#memes #comedy #cartoon #sisters #christmas",
  "tags": [
   "memes",
   "funny cartoon",
@@ -92,13 +92,13 @@
     "color": "#9e9e9e"
    },
    "top": {
-    "color": "#00897b",
-    "pattern": "dots",
-    "pattern_color": "#ffffff"
+    "color": "#ffb300",
+    "pattern": "stripes",
+    "pattern_color": "#fff8e1"
    },
    "bottom": "#4e342e",
    "accessories": [
-    "scarf:#e53935"
+    "scarf:#1e88e5"
    ],
    "scale": 0.94
   },
@@ -117,7 +117,7 @@
    },
    "bottom": "#4e342e",
    "accessories": [
-    "scarf:#e53935"
+    "scarf:#1e88e5"
    ],
    "scale": 0.94
   }
@@ -125,7 +125,7 @@
  "lines": [
   {
    "spk": "nar",
-   "text": "Two sisters. Forty dollars each. One Christmas gift for Mom. Ingrid only buys things brand new. Fern's last new purchase was a toothbrush, and she still feels weird about it.",
+   "text": "Two sisters. Forty dollars each. One Christmas gift for Mom. Ingrid only buys brand new. Fern only buys used.",
    "scene": "xmas_lounge",
    "cast": [
     "ingrid",
@@ -151,7 +151,7 @@
   },
   {
    "spk": "nar",
-   "text": "Ingrid said, used stuff comes with somebody else's problems. Fern said, new stuff comes with a receipt, and that's the only story it has.",
+   "text": "Fern's last new purchase was a toothbrush, and she still feels weird about it. Ingrid said, used stuff comes with somebody else's problems. Fern said, new stuff comes with a receipt, and that's the only story it has.",
    "shot": "TWO",
    "who": [
     "ingrid",
@@ -224,8 +224,8 @@
    "spk": "nar",
    "text": "Forty dollars bought her one very small candle. It smelled like a hotel that doesn't like you.",
    "shot": "ingrid",
-   "acts": {
-    "ingrid": "think"
+   "props": {
+    "ingrid": "candle"
    },
    "face": {
     "ingrid": {
@@ -237,7 +237,7 @@
   },
   {
    "spk": "nar",
-   "text": "She paid ten more for the box, and five more for the bag the box goes in.",
+   "text": "She paid ten more for the box, and five more for the bag the box goes in. The bag was bigger than the candle.",
    "shot": "ingrid",
    "props": {
     "ingrid": "cash"
@@ -272,8 +272,8 @@
    "spk": "nar",
    "text": "But she found one thing she couldn't believe. A red jacket from the nineties, exactly like the one in Mom's old photos.",
    "shot": "fern",
-   "acts": {
-    "fern": "point"
+   "props": {
+    "fern": "jacket"
    },
    "face": {
     "fern": {
@@ -347,14 +347,14 @@
     "ingrid",
     "mom"
    ],
-   "acts": {
-    "mom": "shrug"
+   "props": {
+    "mom": "candle"
    },
    "face": {
     "mom": {
-     "eye": "happy",
+     "eye": "sleepy",
      "brows": "worried",
-     "mouth": "smile"
+     "mouth": "flat"
     },
     "ingrid": {
      "brows": "worried",
@@ -364,7 +364,7 @@
   },
   {
    "spk": "nar",
-   "text": "Then she tried on the jacket, and went completely silent.",
+   "text": "Then she tried on the jacket, and didn't say a word for a full minute. In this family, that's a record.",
    "cast": [
     "mom2",
     "fern"
@@ -405,13 +405,10 @@
   },
   {
    "spk": "nar",
-   "text": "And in the inside pocket was the fifty-dollar bill she'd been looking for ever since.",
+   "text": "And in the inside pocket was half a concert ticket. The night she met Dad. He's kept the other half in his wallet for thirty years.",
    "shot": "mom2",
    "props": {
-    "mom2": "cash"
-   },
-   "acts": {
-    "mom2": "arms_up"
+    "mom2": "ticket"
    },
    "face": {
     "mom2": {
@@ -422,15 +419,17 @@
   },
   {
    "spk": "nar",
-   "text": "So Fern's eight-dollar gift came with a fifty-dollar refund. Ingrid's candle had already gone out.",
+   "text": "Mom wore that jacket all day, and all night. Ingrid's candle had already gone out.",
    "cast": [
     "ingrid",
     "mom2",
     "fern"
    ],
    "shot": "W",
+   "props": {
+    "ingrid": "candle_out"
+   },
    "acts": {
-    "ingrid": "facepalm",
     "fern": "hips"
    },
    "face": {
@@ -452,7 +451,7 @@
   },
   {
    "spk": "nar",
-   "text": "Brand new comes with a warranty. Second-hand comes with interest.",
+   "text": "Brand new comes with a warranty. Second-hand comes with a story.",
    "shot": "W",
    "acts": {
     "mom2": "wave",

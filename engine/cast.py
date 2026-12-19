@@ -532,6 +532,21 @@ class Character:
         elif prop == 'sponge':   # 17 Dec 2026: sponge, papers, phone, gnome, paddle
             rrect(ctx, -80, -80, 160, 90, 22); fs(ctx, '#ffee58', lw=7)
             for k in range(7): ctx.arc(-66 + k * 22, -84 + 5 * math.sin(t * 5 + k), 22, 0, 6.3); src(ctx, '#ffffff'); ctx.fill_preserve(); src(ctx, '#90caf9'); ctx.set_line_width(3); ctx.stroke()
+        elif prop == 'candle':   # 19 Dec 2026: one very small fancy candle, flame flickering
+            rrect(ctx, -20, -70, 40, 56, 8); fs(ctx, '#ffe0b2', '#8d6e63', 4); ctx.move_to(0, -70); ctx.line_to(0, -82); src(ctx, '#3e2723'); ctx.set_line_width(3); ctx.stroke()
+            ellipse(ctx, 0, -94 + 3 * math.sin(t * 9), 7, 14); src(ctx, '#ff9800'); ctx.fill()
+        elif prop == 'candle_out':   # the same small candle, gone out: a wisp of smoke
+            rrect(ctx, -20, -70, 40, 56, 8); fs(ctx, '#ffe0b2', '#8d6e63', 4); ctx.move_to(0, -70); ctx.line_to(0, -82); src(ctx, '#3e2723'); ctx.set_line_width(3); ctx.stroke()
+            ctx.move_to(0, -86); ctx.curve_to(16, -110, -16, -130, 6 + 6 * math.sin(t * 3), -160); src(ctx, '#9e9e9e', 0.7); ctx.set_line_width(6); ctx.stroke()
+        elif prop == 'jacket':   # 19 Dec 2026: a red jacket on a hanger, held up
+            ctx.move_to(0, -250); ctx.line_to(0, -220); src(ctx, '#616161'); ctx.set_line_width(6); ctx.stroke(); ctx.move_to(-70, -190); ctx.line_to(0, -220); ctx.line_to(70, -190); ctx.stroke()
+            ctx.move_to(-60, -200); ctx.line_to(-110, -150); ctx.line_to(-100, 10); ctx.line_to(100, 10); ctx.line_to(110, -150); ctx.line_to(60, -200); ctx.line_to(20, -170); ctx.line_to(-20, -170); ctx.close_path(); fs(ctx, '#c62828', lw=6)
+            ctx.move_to(0, -170); ctx.line_to(0, 10); src(ctx, '#8e0000'); ctx.set_line_width(5); ctx.stroke()
+            for k in range(4): ctx.arc(14, -140 + k * 40, 7, 0, 6.3); src(ctx, '#ffd54f'); ctx.fill()
+        elif prop == 'ticket':   # an old ticket stub, torn edge (no writing)
+            ctx.rotate(-0.15); rrect(ctx, -70, -130, 140, 80, 8); fs(ctx, '#ffe082', '#6d4c41', 5)
+            for k in range(5): ctx.arc(70, -122 + k * 16, 5, 0, 6.3); src(ctx, '#6d4c41'); ctx.fill()
+            ctx.arc(-20, -90, 22, 0, 6.3); src(ctx, '#ef5350'); ctx.fill()
         elif prop == 'socks':   # 19 Dec 2026: a pair of sensible grey socks dangling from the hand
             for k, dx in enumerate((-34, 30)):
                 ctx.save(); ctx.translate(dx, -20); ctx.rotate(0.12 * math.sin(t * 5 + k) + (k - 0.5) * 0.2)
