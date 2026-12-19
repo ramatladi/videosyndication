@@ -1,0 +1,299 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9022,
+ "slug": "bem011_s",
+ "format": "short",
+ "title": "From Santa",
+ "scene": "wrap_den",
+ "target_seconds": 62,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr022.master.wav",
+ "music_offset": 40,
+ "music_bpm": 123,
+ "dilemma": "treat yourself (self-gifting: nobody knows what you want better than you) vs gifts are for other people",
+ "youtube_title": "I bought myself $300 headphones 'from Santa'. My sister had other plans 🎧 #shorts",
+ "description": "Omar buys himself the gift he really wants and signs it from Santa. His sister Bea thinks gifts are for other people. She means it.\nMoral: treat yourself. Just don't leave it under a tree with your sister.\nMusic: \"Silver Tideline\" by Northline Arc (Mirage Tropical Records)\n\n#memes #comedy #cartoon #siblings #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "christmas",
+  "siblings",
+  "treat yourself",
+  "gifts",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "omar",
+   "name": "Omar",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "mohawk",
+    "color": "#212121"
+   },
+   "top": {
+    "color": "#fdd835",
+    "pattern": "hoodie"
+   },
+   "bottom": "#1565c0",
+   "accessories": [
+    "beard:#212121"
+   ],
+   "shoes": "#e53935"
+  },
+  {
+   "id": "bea",
+   "name": "Bea",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "ponytail",
+    "color": "#6d4c41"
+   },
+   "top": {
+    "color": "#26a69a",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#880e4f",
+   "accessories": [
+    "bow:#ec407a"
+   ]
+  },
+  {
+   "id": "bea2",
+   "name": "Bea with headphones",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "ponytail",
+    "color": "#6d4c41"
+   },
+   "top": {
+    "color": "#26a69a",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#880e4f",
+   "accessories": [
+    "bow:#ec407a",
+    "headphones:#212121"
+   ]
+  },
+  {
+   "id": "box",
+   "name": "The Gift",
+   "kind": "mascot",
+   "shape": "gift",
+   "color": "#7e57c2",
+   "ribbon": "#ffd54f",
+   "eye": "big",
+   "scale": 0.5
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Omar bought himself three-hundred-dollar headphones, wrapped them, and signed the tag: to Omar, from Santa.",
+   "scene": "wrap_den",
+   "cast": [
+    "omar",
+    "box"
+   ],
+   "shot": "W",
+   "acts": {
+    "omar": "arms_up"
+   },
+   "face": {
+    "omar": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "His sister Bea said gifts are for other people. Omar said, nobody knows what I want better than me.",
+   "cast": [
+    "omar",
+    "bea"
+   ],
+   "shot": "TWO",
+   "who": [
+    "omar",
+    "bea"
+   ],
+   "acts": {
+    "bea": "cross",
+    "omar": "hips"
+   },
+   "face": {
+    "bea": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "omar": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He even rehearsed his surprised face for a week.",
+   "shot": "omar",
+   "face": {
+    "omar": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "omar"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Christmas morning. Omar tore open the box with his very best surprised face.",
+   "scene": "fireplace_room",
+   "cast": [
+    "omar",
+    "bea"
+   ],
+   "shot": "omar",
+   "acts": {
+    "omar": "arms_up"
+   },
+   "face": {
+    "omar": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Inside: socks. Sensible grey socks. Suddenly, his surprised face was excellent.",
+   "shot": "omar",
+   "acts": {
+    "omar": "facepalm"
+   },
+   "face": {
+    "omar": {
+     "eye": "big",
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Because Bea believes gifts are for other people. So she gave his headphones to another person.",
+   "cast": [
+    "omar",
+    "bea2"
+   ],
+   "shot": "TWO",
+   "who": [
+    "omar",
+    "bea2"
+   ],
+   "acts": {
+    "omar": "shrug"
+   },
+   "face": {
+    "omar": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "bea2": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Herself.",
+   "shot": "bea2",
+   "acts": {
+    "bea2": "hips"
+   },
+   "face": {
+    "bea2": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Bea danced to music only she could hear. Omar danced too, mostly to break in the socks.",
+   "shot": "W",
+   "acts": {
+    "bea2": "arms_up",
+    "omar": "arms_up"
+   },
+   "face": {
+    "bea2": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "omar": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Treat yourself. Just don't leave it under a tree with your sister.",
+   "shot": "W",
+   "acts": {
+    "bea2": "wave",
+    "omar": "facepalm"
+   },
+   "face": {
+    "bea2": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "omar": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}
