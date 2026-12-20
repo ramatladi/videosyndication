@@ -190,14 +190,6 @@
   },
   {
    "scene": "kitchen_home",
-   "spk": "hank",
-   "text": "Okay. Got it. Help me.",
-   "shot": "TWO",
-   "emotion": "happy",
-   "gesture": "point"
-  },
-  {
-   "scene": "kitchen_home",
    "spk": "renata",
    "text": "And this one is, that's so cute.",
    "shot": "CU",
@@ -295,7 +287,7 @@
   {
    "scene": "kitchen_home",
    "spk": "hank",
-   "text": "Fake a phone call. Help me. Easy. I was born for this.",
+   "text": "Fake a phone call. Easy. I was born for this.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "hold"
@@ -338,15 +330,6 @@
   },
   {
    "scene": "snowy_street",
-   "spk": "renata",
-   "text": "Oh. The gutter.",
-   "shot": "CU",
-   "emotion": "worried",
-   "gesture": "neutral",
-   "pre": 0.6
-  },
-  {
-   "scene": "snowy_street",
    "spk": "phyllis",
    "text": "It started in March. Do you know what a downspout is?",
    "shot": "TWO",
@@ -355,17 +338,6 @@
    "react": {
     "renata": "worried",
     "hank": "neutral"
-   }
-  },
-  {
-   "scene": "snowy_street",
-   "spk": "zoe",
-   "text": "It's minus two out here. Mom is doing a look.",
-   "shot": "renata",
-   "emotion": "worried",
-   "gesture": "talk",
-   "react": {
-    "renata": "worried"
    }
   },
   {
@@ -419,7 +391,7 @@
   {
    "scene": "city_street",
    "spk": "phyllis",
-   "text": "This city is so loud. At home, all I hear is my kitchen clock.",
+   "text": "This city is so loud. At home, all I hear is my kitchen clock. I named him Gerald.",
    "shot": "EST",
    "emotion": "neutral",
    "gesture": "talk",
@@ -429,17 +401,6 @@
     "zoe",
     "phyllis"
    ]
-  },
-  {
-   "scene": "city_street",
-   "spk": "phyllis",
-   "text": "Tick. Tick. Tick. All day. I named him Gerald.",
-   "shot": "CU",
-   "emotion": "happy",
-   "gesture": "think",
-   "react": {
-    "zoe": "surprised"
-   }
   },
   {
    "scene": "city_street",
@@ -590,14 +551,6 @@
   },
   {
    "scene": "cozy_home",
-   "spk": "phyllis",
-   "text": "Take your coat. It's freezing out there.",
-   "shot": "TWO",
-   "emotion": "love",
-   "gesture": "talk"
-  },
-  {
-   "scene": "cozy_home",
    "spk": "zoe",
    "text": "Mom, he was supposed to get you out.",
    "shot": "CU",
@@ -703,11 +656,15 @@
   },
   {
    "scene": "cozy_home",
-   "spk": "renata",
-   "text": "So. How was your very important call?",
+   "spk": "phyllis",
+   "text": "The airline says I can stay until the seventh!",
    "shot": "EST",
-   "emotion": "neutral",
-   "gesture": "hips",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "jump": true,
+   "react": {
+    "renata": "surprised"
+   },
    "cast": [
     "renata",
     "hank",
@@ -715,26 +672,6 @@
     "phyllis"
    ],
    "props": {}
-  },
-  {
-   "scene": "cozy_home",
-   "spk": "hank",
-   "text": "Great. It was me, telling me to come back inside.",
-   "shot": "TWO",
-   "emotion": "happy",
-   "gesture": "shrug"
-  },
-  {
-   "scene": "cozy_home",
-   "spk": "phyllis",
-   "text": "The airline says I can stay until the seventh!",
-   "shot": "CU",
-   "emotion": "laugh",
-   "gesture": "arms_up",
-   "jump": true,
-   "react": {
-    "renata": "surprised"
-   }
   },
   {
    "scene": "cozy_home",
@@ -755,14 +692,6 @@
    "react": {
     "renata": "cry"
    }
-  },
-  {
-   "scene": "cozy_home",
-   "spk": "renata",
-   "text": "And?",
-   "shot": "CU",
-   "emotion": "love",
-   "gesture": "think"
   },
   {
    "scene": "cozy_home",
