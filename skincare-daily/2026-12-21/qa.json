@@ -1,0 +1,923 @@
+{
+ "summary": {
+  "renders": 12,
+  "passed": 12,
+  "fails": [],
+  "unique_products": true,
+  "free_photos_unique": true,
+  "store_images_shared_between_videos": [],
+  "min_thumb_dist": 56,
+  "min_frame_dist": 44,
+  "similarity_fails": []
+ },
+ "renders": [
+  {
+   "slug": "capetown-buy-powerbright-moisturiser-spf50-short",
+   "domain": "dermatology.capetown",
+   "format": "short",
+   "product": "powerbright moisturiser spf50",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 41.237,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.2,
+   "true_peak": -1.38,
+   "loudness_ok": true,
+   "srt_cues": 11,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 83,
+   "desc_bytes": 2081,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.959,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.994,
+   "cover_ok": true,
+   "mp4_sha256": "afebcf4beaa0ce706c88e5270a930ab213a436a3ee69f2e8e0e74c5676da5af1",
+   "jpg_sha256": "0a255636542ce404eba1bc6cb476470db21c58626434cff55510923adbc0b2f3",
+   "srt_sha256": "80872dd4da4f7a544e118216f5c52209f74d77ee77369a413868af517d10b3c5",
+   "pass": true
+  },
+  {
+   "slug": "westville-expert-protect-renew-set-2-full-size-1-travel-short",
+   "domain": "skincare.durban",
+   "format": "short",
+   "product": "expert protect + renew set (2 full-size + 1 travel)",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 47.0,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.14,
+   "true_peak": -1.39,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 90,
+   "desc_bytes": 1303,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.887,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.833,
+   "cover_ok": true,
+   "mp4_sha256": "2453211c7680f763b3d200c27db6552df2434925d36fb33833d4e87872209598",
+   "jpg_sha256": "cd03107280e8536caa6e5728bee6fb6d8cccbe95d4144b11597def21562a7cc5",
+   "srt_sha256": "855baf74e2b1fd9e1046eeddab1aa33106f32c891f02941b73ab7449b3ae0099",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-skin-smoothing-cream-short",
+   "domain": "skincare.joburg",
+   "format": "short",
+   "product": "skin smoothing cream",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 28.433333,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.23,
+   "true_peak": -1.46,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 90,
+   "desc_bytes": 935,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.966,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.991,
+   "cover_ok": true,
+   "mp4_sha256": "45b845e9f0fdf587861a26f316812121a2d37176fc17fa935c2799ce0b624c71",
+   "jpg_sha256": "dda516b8f695419c2a318bc1ef33bc17d5620fd186fb3b2abc9fe777079b5414",
+   "srt_sha256": "8a118d56d9bfcf08c5e881b022f90100c3ab5c6e2432f3b5321ffa9f43a02754",
+   "pass": true
+  },
+  {
+   "slug": "midrand-daily-superfoliant-short",
+   "domain": "dermatologist.joburg",
+   "format": "short",
+   "product": "daily superfoliant",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 30.905,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.43,
+   "true_peak": -1.94,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 73,
+   "desc_bytes": 1222,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.943,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.91,
+   "cover_ok": true,
+   "mp4_sha256": "99268ae6f98a4b613cfc439f2b7d24f5a506ddad104993eebd003ff7c437948b",
+   "jpg_sha256": "24bd8ed715a8b155414f6b2bac5f99dce7b630230460fad9a516443a9665725c",
+   "srt_sha256": "9de0f058641262e95a6dee3c4d6270f38fae45b354d581564e49c0e0cfd1df71",
+   "pass": true
+  },
+  {
+   "slug": "bedfordview-neurotouch-symmetry-serum-short",
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "product": "neurotouch symmetry serum",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 46.905,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.47,
+   "true_peak": -1.76,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 61,
+   "desc_bytes": 1092,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.929,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.975,
+   "cover_ok": true,
+   "mp4_sha256": "d3748e1890d98db2befd700b836c572dc2b9e82d39be1e63ed58377b63797f05",
+   "jpg_sha256": "0fd0738ac95640e905e2b0c7e7d28d015478f1f6397b86a419e441618fffb788",
+   "srt_sha256": "6e4bf1db0b54ecf7a74e4aa6370903cd7a6097e9e7389cf58c8ab418511223c9",
+   "pass": true
+  },
+  {
+   "slug": "umhlanga-multi-active-toner-short",
+   "domain": "dermatology.durban",
+   "format": "short",
+   "product": "multi active toner",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 28.114,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.42,
+   "true_peak": -1.42,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 86,
+   "desc_bytes": 978,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.96,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.977,
+   "cover_ok": true,
+   "mp4_sha256": "7973106656d4f6c95a3597439e2f813108ebb45832e0742cb064337265351103",
+   "jpg_sha256": "85a03cf65b8efcb671779fcced331be6cfb51150f4f88d839309ad063f201607",
+   "srt_sha256": "9157aaa98765e5cad5111669e4c08fca9de3643395aa6d88a99ac9b5e4668f85",
+   "pass": true
+  },
+  {
+   "slug": "capetown-compare-protection-50-sport-spf50",
+   "domain": "dermatology.capetown",
+   "format": "video",
+   "product": "protection 50 sport spf50",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 145.5,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.27,
+   "true_peak": -1.4,
+   "loudness_ok": true,
+   "srt_cues": 36,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 78,
+   "desc_bytes": 2780,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.99,
+   "packshot_ok": true,
+   "mp4_sha256": "abe46ecbd4ae4c5c4fa8c5719f029e7f74fa09f7e167091fa602a6ea67591227",
+   "jpg_sha256": "d97e957a662242a58de9089b422eaab249437b71524f0a877e2cf3ff7cd2ff09",
+   "srt_sha256": "b0560b5048fc6185108f4c6f242f4d19568ccf4e532f77ba8a32d2050b368a4f",
+   "pass": true
+  },
+  {
+   "slug": "westville-multivitamin-power-recovery-cream",
+   "domain": "skincare.durban",
+   "format": "video",
+   "product": "multivitamin power recovery cream",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 70.246,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.15,
+   "true_peak": -1.46,
+   "loudness_ok": true,
+   "srt_cues": 17,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 77,
+   "desc_bytes": 1106,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.97,
+   "packshot_ok": true,
+   "mp4_sha256": "097b336992794e9ea25e78708943403ec80ce14087a6714631f6ddd72d020650",
+   "jpg_sha256": "a596cb41dc3ee7b878901057cc6062bd13ff80eaac925bdd76fb0a5e421db539",
+   "srt_sha256": "d86c8755b5a96840867cdc96f6848523a03b5fddc9663aa7dcc14e14f0680812",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-intensive-moisture-balance",
+   "domain": "skincare.joburg",
+   "format": "video",
+   "product": "intensive moisture balance",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 66.235,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.19,
+   "true_peak": -1.47,
+   "loudness_ok": true,
+   "srt_cues": 17,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 70,
+   "desc_bytes": 946,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.95,
+   "packshot_ok": true,
+   "mp4_sha256": "d188225600d317efe02576a5e85e0cc1e83223ce428642a9b774ae94c734cb26",
+   "jpg_sha256": "db63ded4419af7d8418fa5ef6a04de4fbbdde3b93545908e5f46ec303d901e3b",
+   "srt_sha256": "2bf140032f62597b0c4c00d58dcde998428a122a0f36eb9c75b31c03fcadfd00",
+   "pass": true
+  },
+  {
+   "slug": "midrand-clearing-skin-wash",
+   "domain": "dermatologist.joburg",
+   "format": "video",
+   "product": "clearing skin wash",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 58.714,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.38,
+   "true_peak": -1.87,
+   "loudness_ok": true,
+   "srt_cues": 18,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 41,
+   "desc_bytes": 1186,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.952,
+   "packshot_ok": true,
+   "mp4_sha256": "e12327cd04c7f3ae81364b8fb9708a9a39f9ec8ede48b09917af783f915a00bf",
+   "jpg_sha256": "3a715766ff89147b4b957f82fcb679e72acf229cfe688221002f2fdcaa72cdd3",
+   "srt_sha256": "c9007beb189babf7f1add8072f0f5d9309bc9f7448ba2de0305cdf730659c783",
+   "pass": true
+  },
+  {
+   "slug": "bedfordview-biolumin-c-eye-serum",
+   "domain": "dermatology.joburg",
+   "format": "video",
+   "product": "biolumin-c eye serum",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 96.633333,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.47,
+   "true_peak": -1.96,
+   "loudness_ok": true,
+   "srt_cues": 17,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 47,
+   "desc_bytes": 1128,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.962,
+   "packshot_ok": true,
+   "mp4_sha256": "492c6a695918a31a14bd3b716d50fe0d672bfbcc5a28cd2832ec0dbb53eab3ff",
+   "jpg_sha256": "804e36dc4fdf7b97a48b6a98a0bb08abae10041832c45d74b942cd72a372a50c",
+   "srt_sha256": "8acf88223a1484ecdbc61f0aa54a6f1f2e3cb7d799271e6faa5136f865a20628",
+   "pass": true
+  },
+  {
+   "slug": "umhlanga-micro-pore-mist-118ml",
+   "domain": "dermatology.durban",
+   "format": "video",
+   "product": "micro-pore mist 118ml",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 70.146,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.38,
+   "true_peak": -1.45,
+   "loudness_ok": true,
+   "srt_cues": 16,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 63,
+   "desc_bytes": 1213,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.951,
+   "packshot_ok": true,
+   "mp4_sha256": "ed5cc3b1d2b3c02be5861cf238a39806309f46ce7cc3d2351718c6c7216e937d",
+   "jpg_sha256": "21827e877f06f269582d6609deb47ef2a855c3fa42f2976285c30bfee28f480c",
+   "srt_sha256": "a6140bfc58f9425dd168cc403caffa523f35e3124a64dd2275ec1111fd49cb80",
+   "pass": true
+  }
+ ],
+ "pairs": [
+  {
+   "a": "capetown-buy-powerbright-moisturiser-spf50-short",
+   "b": "westville-expert-protect-renew-set-2-full-size-1-travel-short",
+   "thumb_dist": 157,
+   "frame_dist": 72
+  },
+  {
+   "a": "capetown-buy-powerbright-moisturiser-spf50-short",
+   "b": "rosebank-skin-smoothing-cream-short",
+   "thumb_dist": 63,
+   "frame_dist": 67
+  },
+  {
+   "a": "capetown-buy-powerbright-moisturiser-spf50-short",
+   "b": "midrand-daily-superfoliant-short",
+   "thumb_dist": 87,
+   "frame_dist": 117
+  },
+  {
+   "a": "capetown-buy-powerbright-moisturiser-spf50-short",
+   "b": "bedfordview-neurotouch-symmetry-serum-short",
+   "thumb_dist": 124,
+   "frame_dist": 91
+  },
+  {
+   "a": "capetown-buy-powerbright-moisturiser-spf50-short",
+   "b": "umhlanga-multi-active-toner-short",
+   "thumb_dist": 60,
+   "frame_dist": 81
+  },
+  {
+   "a": "capetown-buy-powerbright-moisturiser-spf50-short",
+   "b": "capetown-compare-protection-50-sport-spf50",
+   "thumb_dist": 121,
+   "frame_dist": 107
+  },
+  {
+   "a": "capetown-buy-powerbright-moisturiser-spf50-short",
+   "b": "westville-multivitamin-power-recovery-cream",
+   "thumb_dist": 83,
+   "frame_dist": 129
+  },
+  {
+   "a": "capetown-buy-powerbright-moisturiser-spf50-short",
+   "b": "rosebank-intensive-moisture-balance",
+   "thumb_dist": 126,
+   "frame_dist": 66
+  },
+  {
+   "a": "capetown-buy-powerbright-moisturiser-spf50-short",
+   "b": "midrand-clearing-skin-wash",
+   "thumb_dist": 73,
+   "frame_dist": 120
+  },
+  {
+   "a": "capetown-buy-powerbright-moisturiser-spf50-short",
+   "b": "bedfordview-biolumin-c-eye-serum",
+   "thumb_dist": 56,
+   "frame_dist": 71
+  },
+  {
+   "a": "capetown-buy-powerbright-moisturiser-spf50-short",
+   "b": "umhlanga-micro-pore-mist-118ml",
+   "thumb_dist": 73,
+   "frame_dist": 98
+  },
+  {
+   "a": "westville-expert-protect-renew-set-2-full-size-1-travel-short",
+   "b": "rosebank-skin-smoothing-cream-short",
+   "thumb_dist": 152,
+   "frame_dist": 59
+  },
+  {
+   "a": "westville-expert-protect-renew-set-2-full-size-1-travel-short",
+   "b": "midrand-daily-superfoliant-short",
+   "thumb_dist": 164,
+   "frame_dist": 119
+  },
+  {
+   "a": "westville-expert-protect-renew-set-2-full-size-1-travel-short",
+   "b": "bedfordview-neurotouch-symmetry-serum-short",
+   "thumb_dist": 119,
+   "frame_dist": 101
+  },
+  {
+   "a": "westville-expert-protect-renew-set-2-full-size-1-travel-short",
+   "b": "umhlanga-multi-active-toner-short",
+   "thumb_dist": 169,
+   "frame_dist": 79
+  },
+  {
+   "a": "westville-expert-protect-renew-set-2-full-size-1-travel-short",
+   "b": "capetown-compare-protection-50-sport-spf50",
+   "thumb_dist": 136,
+   "frame_dist": 113
+  },
+  {
+   "a": "westville-expert-protect-renew-set-2-full-size-1-travel-short",
+   "b": "westville-multivitamin-power-recovery-cream",
+   "thumb_dist": 160,
+   "frame_dist": 138
+  },
+  {
+   "a": "westville-expert-protect-renew-set-2-full-size-1-travel-short",
+   "b": "rosebank-intensive-moisture-balance",
+   "thumb_dist": 117,
+   "frame_dist": 74
+  },
+  {
+   "a": "westville-expert-protect-renew-set-2-full-size-1-travel-short",
+   "b": "midrand-clearing-skin-wash",
+   "thumb_dist": 162,
+   "frame_dist": 112
+  },
+  {
+   "a": "westville-expert-protect-renew-set-2-full-size-1-travel-short",
+   "b": "bedfordview-biolumin-c-eye-serum",
+   "thumb_dist": 171,
+   "frame_dist": 71
+  },
+  {
+   "a": "westville-expert-protect-renew-set-2-full-size-1-travel-short",
+   "b": "umhlanga-micro-pore-mist-118ml",
+   "thumb_dist": 144,
+   "frame_dist": 98
+  },
+  {
+   "a": "rosebank-skin-smoothing-cream-short",
+   "b": "midrand-daily-superfoliant-short",
+   "thumb_dist": 94,
+   "frame_dist": 129
+  },
+  {
+   "a": "rosebank-skin-smoothing-cream-short",
+   "b": "bedfordview-neurotouch-symmetry-serum-short",
+   "thumb_dist": 117,
+   "frame_dist": 94
+  },
+  {
+   "a": "rosebank-skin-smoothing-cream-short",
+   "b": "umhlanga-multi-active-toner-short",
+   "thumb_dist": 67,
+   "frame_dist": 72
+  },
+  {
+   "a": "rosebank-skin-smoothing-cream-short",
+   "b": "capetown-compare-protection-50-sport-spf50",
+   "thumb_dist": 126,
+   "frame_dist": 110
+  },
+  {
+   "a": "rosebank-skin-smoothing-cream-short",
+   "b": "westville-multivitamin-power-recovery-cream",
+   "thumb_dist": 86,
+   "frame_dist": 88
+  },
+  {
+   "a": "rosebank-skin-smoothing-cream-short",
+   "b": "rosebank-intensive-moisture-balance",
+   "thumb_dist": 135,
+   "frame_dist": 59
+  },
+  {
+   "a": "rosebank-skin-smoothing-cream-short",
+   "b": "midrand-clearing-skin-wash",
+   "thumb_dist": 80,
+   "frame_dist": 117
+  },
+  {
+   "a": "rosebank-skin-smoothing-cream-short",
+   "b": "bedfordview-biolumin-c-eye-serum",
+   "thumb_dist": 67,
+   "frame_dist": 70
+  },
+  {
+   "a": "rosebank-skin-smoothing-cream-short",
+   "b": "umhlanga-micro-pore-mist-118ml",
+   "thumb_dist": 74,
+   "frame_dist": 105
+  },
+  {
+   "a": "midrand-daily-superfoliant-short",
+   "b": "bedfordview-neurotouch-symmetry-serum-short",
+   "thumb_dist": 129,
+   "frame_dist": 108
+  },
+  {
+   "a": "midrand-daily-superfoliant-short",
+   "b": "umhlanga-multi-active-toner-short",
+   "thumb_dist": 87,
+   "frame_dist": 115
+  },
+  {
+   "a": "midrand-daily-superfoliant-short",
+   "b": "capetown-compare-protection-50-sport-spf50",
+   "thumb_dist": 118,
+   "frame_dist": 113
+  },
+  {
+   "a": "midrand-daily-superfoliant-short",
+   "b": "westville-multivitamin-power-recovery-cream",
+   "thumb_dist": 98,
+   "frame_dist": 118
+  },
+  {
+   "a": "midrand-daily-superfoliant-short",
+   "b": "rosebank-intensive-moisture-balance",
+   "thumb_dist": 127,
+   "frame_dist": 123
+  },
+  {
+   "a": "midrand-daily-superfoliant-short",
+   "b": "midrand-clearing-skin-wash",
+   "thumb_dist": 102,
+   "frame_dist": 125
+  },
+  {
+   "a": "midrand-daily-superfoliant-short",
+   "b": "bedfordview-biolumin-c-eye-serum",
+   "thumb_dist": 79,
+   "frame_dist": 121
+  },
+  {
+   "a": "midrand-daily-superfoliant-short",
+   "b": "umhlanga-micro-pore-mist-118ml",
+   "thumb_dist": 96,
+   "frame_dist": 114
+  },
+  {
+   "a": "bedfordview-neurotouch-symmetry-serum-short",
+   "b": "umhlanga-multi-active-toner-short",
+   "thumb_dist": 120,
+   "frame_dist": 80
+  },
+  {
+   "a": "bedfordview-neurotouch-symmetry-serum-short",
+   "b": "capetown-compare-protection-50-sport-spf50",
+   "thumb_dist": 111,
+   "frame_dist": 116
+  },
+  {
+   "a": "bedfordview-neurotouch-symmetry-serum-short",
+   "b": "westville-multivitamin-power-recovery-cream",
+   "thumb_dist": 129,
+   "frame_dist": 138
+  },
+  {
+   "a": "bedfordview-neurotouch-symmetry-serum-short",
+   "b": "rosebank-intensive-moisture-balance",
+   "thumb_dist": 78,
+   "frame_dist": 91
+  },
+  {
+   "a": "bedfordview-neurotouch-symmetry-serum-short",
+   "b": "midrand-clearing-skin-wash",
+   "thumb_dist": 125,
+   "frame_dist": 122
+  },
+  {
+   "a": "bedfordview-neurotouch-symmetry-serum-short",
+   "b": "bedfordview-biolumin-c-eye-serum",
+   "thumb_dist": 114,
+   "frame_dist": 102
+  },
+  {
+   "a": "bedfordview-neurotouch-symmetry-serum-short",
+   "b": "umhlanga-micro-pore-mist-118ml",
+   "thumb_dist": 115,
+   "frame_dist": 99
+  },
+  {
+   "a": "umhlanga-multi-active-toner-short",
+   "b": "capetown-compare-protection-50-sport-spf50",
+   "thumb_dist": 121,
+   "frame_dist": 110
+  },
+  {
+   "a": "umhlanga-multi-active-toner-short",
+   "b": "westville-multivitamin-power-recovery-cream",
+   "thumb_dist": 77,
+   "frame_dist": 149
+  },
+  {
+   "a": "umhlanga-multi-active-toner-short",
+   "b": "rosebank-intensive-moisture-balance",
+   "thumb_dist": 126,
+   "frame_dist": 69
+  },
+  {
+   "a": "umhlanga-multi-active-toner-short",
+   "b": "midrand-clearing-skin-wash",
+   "thumb_dist": 73,
+   "frame_dist": 122
+  },
+  {
+   "a": "umhlanga-multi-active-toner-short",
+   "b": "bedfordview-biolumin-c-eye-serum",
+   "thumb_dist": 66,
+   "frame_dist": 78
+  },
+  {
+   "a": "umhlanga-multi-active-toner-short",
+   "b": "umhlanga-micro-pore-mist-118ml",
+   "thumb_dist": 63,
+   "frame_dist": 89
+  },
+  {
+   "a": "capetown-compare-protection-50-sport-spf50",
+   "b": "westville-multivitamin-power-recovery-cream",
+   "thumb_dist": 142,
+   "frame_dist": 89
+  },
+  {
+   "a": "capetown-compare-protection-50-sport-spf50",
+   "b": "rosebank-intensive-moisture-balance",
+   "thumb_dist": 113,
+   "frame_dist": 96
+  },
+  {
+   "a": "capetown-compare-protection-50-sport-spf50",
+   "b": "midrand-clearing-skin-wash",
+   "thumb_dist": 136,
+   "frame_dist": 122
+  },
+  {
+   "a": "capetown-compare-protection-50-sport-spf50",
+   "b": "bedfordview-biolumin-c-eye-serum",
+   "thumb_dist": 107,
+   "frame_dist": 98
+  },
+  {
+   "a": "capetown-compare-protection-50-sport-spf50",
+   "b": "umhlanga-micro-pore-mist-118ml",
+   "thumb_dist": 122,
+   "frame_dist": 121
+  },
+  {
+   "a": "westville-multivitamin-power-recovery-cream",
+   "b": "rosebank-intensive-moisture-balance",
+   "thumb_dist": 129,
+   "frame_dist": 44
+  },
+  {
+   "a": "westville-multivitamin-power-recovery-cream",
+   "b": "midrand-clearing-skin-wash",
+   "thumb_dist": 62,
+   "frame_dist": 75
+  },
+  {
+   "a": "westville-multivitamin-power-recovery-cream",
+   "b": "bedfordview-biolumin-c-eye-serum",
+   "thumb_dist": 87,
+   "frame_dist": 118
+  },
+  {
+   "a": "westville-multivitamin-power-recovery-cream",
+   "b": "umhlanga-micro-pore-mist-118ml",
+   "thumb_dist": 78,
+   "frame_dist": 104
+  },
+  {
+   "a": "rosebank-intensive-moisture-balance",
+   "b": "midrand-clearing-skin-wash",
+   "thumb_dist": 123,
+   "frame_dist": 97
+  },
+  {
+   "a": "rosebank-intensive-moisture-balance",
+   "b": "bedfordview-biolumin-c-eye-serum",
+   "thumb_dist": 132,
+   "frame_dist": 61
+  },
+  {
+   "a": "rosebank-intensive-moisture-balance",
+   "b": "umhlanga-micro-pore-mist-118ml",
+   "thumb_dist": 123,
+   "frame_dist": 104
+  },
+  {
+   "a": "midrand-clearing-skin-wash",
+   "b": "bedfordview-biolumin-c-eye-serum",
+   "thumb_dist": 67,
+   "frame_dist": 104
+  },
+  {
+   "a": "midrand-clearing-skin-wash",
+   "b": "umhlanga-micro-pore-mist-118ml",
+   "thumb_dist": 74,
+   "frame_dist": 110
+  },
+  {
+   "a": "bedfordview-biolumin-c-eye-serum",
+   "b": "umhlanga-micro-pore-mist-118ml",
+   "thumb_dist": 79,
+   "frame_dist": 97
+  }
+ ]
+}
