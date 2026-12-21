@@ -562,6 +562,27 @@ class Character:
             ctx.move_to(-38, -130); ctx.line_to(0, -222); ctx.line_to(38, -130); ctx.close_path(); fs(ctx, '#e53935', lw=4)
             ctx.arc(0, -118, 32, 0, 6.3); fs(ctx, '#f1c27d', lw=4); ctx.move_to(-34, -112); ctx.curve_to(-30, -30, 30, -30, 34, -112); ctx.close_path(); fs(ctx, '#ffffff', lw=4)
             for s_ in (-1, 1): ctx.arc(s_ * 13, -126, 4, 0, 6.3); src(ctx, '#1b1418'); ctx.fill()
+        elif prop == 'mug':   # 21 Dec 2026: a mug of hot cocoa, steam rising
+            rrect(ctx, -46, -110, 92, 104, 14); fs(ctx, '#ef5350', lw=6); ellipse(ctx, 0, -108, 40, 10); src(ctx, '#6d4c41'); ctx.fill()
+            ctx.arc(52, -60, 26, -1.6, 1.6); src(ctx, OUT); ctx.set_line_width(12); ctx.stroke()
+            for k in range(2): ph = (t * 0.8 + k / 2) % 1; ctx.arc(-12 + k * 24, -130 - ph * 70, 10 + ph * 10, 0, 6.3); src(ctx, '#ffffff', 0.6 * (1 - ph)); ctx.fill()
+        elif prop == 'mini_tree':   # 21 Dec 2026: a Christmas tree the size of a broccoli, in a little pot, held up like a trophy
+            ctx.scale(1.7, 1.7)
+            rrect(ctx, -30, -40, 60, 46, 6); fs(ctx, '#d84315', lw=4)
+            for q in range(2): w = 46 - q * 14; ty = -40 - q * 36; ctx.move_to(-w, ty); ctx.line_to(0, ty - 60); ctx.line_to(w, ty); ctx.close_path(); fs(ctx, '#2e7d32', lw=4)
+            ctx.arc(0, -142, 9, 0, 6.3); src(ctx, '#ffd54f'); ctx.fill()
+        elif prop == 'laptop':   # 21 Dec 2026: an open laptop held out, screen glowing (blank)
+            ctx.rotate(-0.1); rrect(ctx, -110, -200, 220, 150, 12); fs(ctx, '#455a64', lw=6); rrect(ctx, -96, -186, 192, 122, 6); src(ctx, '#80d8ff'); ctx.fill()
+            rrect(ctx, -130, -50, 260, 34, 8); fs(ctx, '#90a4ae', lw=6)
+        elif prop == 'laptops':   # 21 Dec 2026: two laptops stacked, carried flat
+            for k in range(2): rrect(ctx, -120, -40 - k * 40, 240, 34, 8); fs(ctx, ['#90a4ae', '#607d8b'][k], lw=6)
+        elif prop == 'sunscreen':   # 21 Dec 2026: a plain orange sunscreen bottle (no lettering)
+            rrect(ctx, -32, -150, 64, 140, 16); fs(ctx, '#ffb74d', lw=6); rrect(ctx, -18, -178, 36, 32, 6); fs(ctx, '#ffffff', lw=5); ctx.arc(0, -90, 18, 0, 6.3); src(ctx, '#fff59d'); ctx.fill()
+        elif prop == 'phone_elbow':   # 21 Dec 2026: the soft-launch photo on a phone: a latte, and the very edge of a green sleeve with an elbow
+            rrect(ctx, -70, -250, 140, 260, 20); fs(ctx, '#263238', lw=6); rrect(ctx, -58, -236, 116, 230, 8); src(ctx, '#fff3e0'); ctx.fill()
+            rrect(ctx, -46, -110, 48, 56, 10); fs(ctx, '#ffffff', lw=3); ellipse(ctx, -22, -108, 20, 6); src(ctx, '#d7a86e'); ctx.fill()
+            ctx.move_to(58, -200); ctx.line_to(14, -150); ctx.line_to(58, -100); src(ctx, '#43a047'); ctx.set_line_width(34); ctx.stroke()
+            ctx.arc(14, -150, 18, 0, 6.3); src(ctx, '#ffdbac'); ctx.fill()
         elif prop == 'paddle':
             rrect(ctx, -11, -330, 22, 420, 10); fs(ctx, '#8d6e63', lw=6)
             for yy in (-400, 70): ellipse(ctx, 0, yy, 56, 96); fs(ctx, '#ffca28', lw=7)
