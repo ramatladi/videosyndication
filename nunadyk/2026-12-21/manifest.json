@@ -36,9 +36,11 @@
    "source_url": "https://nunagaming.com/did-you-know/2026-12-21/",
    "field": "working",
    "seconds": 70.8,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.12
+   "status": "ready",
+   "review": "passed",
+   "speech_error_rate": 0.12,
+   "review_notes": "independent review: all 8 scenes accurate 5, clear 3-5, helpful 4-5; Luhn check digit fact and CC quiz match the site, reveal Carbon copy correct",
+   "reviewed_at": "2026-12-21T06:46+02:00"
   },
   {
    "handle": "@NunaGamingOfficial",
@@ -75,9 +77,11 @@
    "source_url": "https://nunagaming.com/did-you-know/2026-12-21/",
    "field": "university",
    "seconds": 223.7,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.091
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.091,
+   "review_notes": "scene 3: versus colours contradict narration (warm mixture drawn icy blue, cooler mixture gold, warm drawn bigger)",
+   "reviewed_at": "2026-12-21T06:46+02:00"
   }
  ]
 }
