@@ -124,6 +124,9 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    the report. (Heal will see it as a `no_row` gap next day and try again.) `stage` now writes `unfilled_slots` itself.
    `replan` bans a product with a script-overlap or kit problem for every slot of the day (it's the product, not the
    slot), and never bans a product only because its images haven't been fetched yet (run `fetchjs` again instead).
+   `write` also rejects a script that repeats an earlier video of the product nearly word for word (similarity >= 0.9,
+   22 Dec 2026): when every built-in angle is used up, add fresh listing-based copy for that variant under `editorial` in
+   `skincare-daily/reviews/DATE.json`, or let the slot be replanned.
    Tip: to avoid fetching images for products that will fail the overlap guard, dry-run `write` with placeholder images
    first (13 Nov run) and fetch only the picks that pass.
    Then `python3 skincare-daily/sk.py render DATE` as a background job of this session (about 1.5 min per item, so

@@ -804,8 +804,11 @@ def write(date):
                 if alt:
                     g2, c2 = ov(alt)
                     cands.append((g2, ang, alt, c2))
-            ok_ = [x for x in cands if x[0] <= 0.7] or [min(cands, key=lambda x: x[0])]
-            g2, ang, alt, c2 = min(ok_, key=lambda x: (ANGLE_USED.get(x[1], 0), x[0]))  # spread the angles across the day
+            ok_ = [x for x in cands if x[0] <= 0.7]
+            # spread the angles across the day among the ones that pass; when none passes, the least overlap wins
+            # (22 Dec 2026: the spread tie-break used to keep an identical 'standard' script over a fresher angle)
+            g2, ang, alt, c2 = (min(ok_, key=lambda x: (ANGLE_USED.get(x[1], 0), x[0])) if ok_
+                                else min(cands, key=lambda x: (x[0], ANGLE_USED.get(x[1], 0))))
             ANGLE_USED[ang] = ANGLE_USED.get(ang, 0) + 1
             if ang != 'standard':
                 if True:
@@ -828,6 +831,13 @@ def write(date):
             problems.append((it, 'no listing content left for this product (cover and end card only)')); continue
         if c > 0.85:
             problems.append((it, f"script overlaps this channel's video of this product within 7 days ({c})")); continue
+        # 22 Dec 2026: unique scripts. A script that repeats an earlier video of the product almost word for word
+        # (every built-in angle used up) is a relabel; replan it or add fresh copy in reviews/<date>.json 'editorial'.
+        import difflib
+        mine = ' '.join(x['say'] for x in item['scenes'])
+        rep = max((difflib.SequenceMatcher(None, mine, q).ratio() for q in allprev), default=0)
+        if rep >= 0.9:
+            problems.append((it, f'script repeats an earlier video of this product nearly word for word ({rep:.2f})')); continue
         ke = kit_check(f, item)
         if ke: problems.append((it, 'kit: ' + '; '.join(ke))); continue
         vids.append(item)
