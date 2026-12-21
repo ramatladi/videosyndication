@@ -1,0 +1,714 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "id": 239,
+ "slug": "everybody-lands-today",
+ "title": "Everybody Lands Today",
+ "trend": "Instagram Reels 'Please Stop Asking Santa' (you are the job or person everyone keeps asking Santa for, shown at work or in transit; newengen.com Instagram trends updated Dec 18 2026, US) + the week before Christmas, the busiest holiday travel days (Dec 21 2026), told without the song as a real-life family story with an all-new cast — Theo has the only minivan, so the whole family group chat asks Santa for a ride: Mom at nine with four suitcases and a blue one nobody shakes, sister Jess who took the early flight and hid from Mom behind a pretzel stand for two hours, Grandpa Walt at the train who would walk six miles in nineteen degrees; twist: there is a second group chat that planned all the arrivals on the same day so each of them got Theo alone in the car for forty minutes (last Christmas he answered work for three days); Grandpa thanks him for what nobody said to his own father; the blue suitcase holds a warm trip for Theo; button: Grandpa will drive him (first time since 1958) — taxi; Danny lands at six, Santa.",
+ "scene": "kitchen_home",
+ "music": "cinematic",
+ "target_seconds": 180,
+ "length_reason": "Quick one-clip format (the originals run five to eight seconds), so it sits at the bottom of the 175-240 range: 3:00, which also keeps Instagram (3-minute limit) and TikTok.",
+ "intro_seconds": 3.2,
+ "intro": [
+  "pov:",
+  "everybody asks santa",
+  "for a ride from the airport"
+ ],
+ "youtube_title": "Mom lands at nine. My sister at 11:40. Grandpa at two. I'm the only one with a car 🚗",
+ "description": "Theo has the only minivan in the family, so the whole group chat wants a ride: Mom with four suitcases, his sister who hid at the airport, and Grandpa who would rather walk six miles in the snow. Then he finds out about the other group chat.\n\n#cartoon #animation #funny #family #christmas",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "airport pickup",
+  "holiday travel",
+  "christmas",
+  "grandpa"
+ ],
+ "tiktok_caption": "the only one in the family with a car. then i found the other group chat #cartoon #animation #funny #family #christmas",
+ "cast": [
+  {
+   "id": "theo",
+   "name": "Theo",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#a86f4c",
+   "eyes": "#3a2414",
+   "jaw": "narrow",
+   "hair": {
+    "style": "swept",
+    "color": "#1e140e"
+   },
+   "hat": "beanie:#e0a526",
+   "outfit": {
+    "top": "#3f7d5a",
+    "top_style": "jacket",
+    "inner": "#f1ece2",
+    "bottom": "#3a4252"
+   },
+   "shoes": "#2b2420",
+   "label_color": "#9fe0b4",
+   "voice": {
+    "id": "am_eric",
+    "pitch": 0,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "lorna",
+   "name": "Mom Lorna",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#b9805c",
+   "eyes": "#4a2e1a",
+   "lashes": true,
+   "hair": {
+    "style": "bob",
+    "color": "#9c948c"
+   },
+   "glasses": "#7a2a3a",
+   "earrings": "#e8c547",
+   "lipstick": "#9e2f40",
+   "outfit": {
+    "top": "#c0392b",
+    "top_style": "coat",
+    "bottom": "#2d3047",
+    "inner": "#f4efe6"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#ff8f8f",
+   "voice": {
+    "id": "af_kore",
+    "pitch": -1,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "jess",
+   "name": "Jess",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#f0c8a8",
+   "eyes": "#3f6e4a",
+   "lashes": true,
+   "freckles": true,
+   "hair": {
+    "style": "wavy_long",
+    "color": "#b5482a"
+   },
+   "scarf": "#f2d16b",
+   "outfit": {
+    "top": "#8e7cc3",
+    "top_style": "coat",
+    "bottom": "#2e2a3a"
+   },
+   "shoes": "#5a3a2a",
+   "label_color": "#c9b8ff",
+   "voice": {
+    "id": "af_river",
+    "pitch": 1,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "walt",
+   "name": "Grandpa Walt",
+   "kind": "person",
+   "age": "elder",
+   "build": "broad",
+   "skin": "#c99a7a",
+   "eyes": "#4f7cac",
+   "jaw": "square",
+   "hair": {
+    "style": "bald_fringe",
+    "color": "#e6e1d8"
+   },
+   "facial_hair": "beard",
+   "facial_hair_color": "#ece8e0",
+   "hat": "cap",
+   "outfit": {
+    "top": "#7a4a2a",
+    "top_style": "jacket",
+    "pattern": "plaid",
+    "accent": "#d9c7a0",
+    "bottom": "#4a4a4a"
+   },
+   "shoes": "#2a2420",
+   "label_color": "#f5c27a",
+   "voice": {
+    "id": "am_fenrir",
+    "pitch": -1,
+    "tempo": 0.92
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "theo",
+   "text": "Family group chat. Six in the morning. Forty one new messages.",
+   "scene": "kitchen_home",
+   "cast": [
+    "theo"
+   ],
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "hold",
+   "props": {
+    "theo": "phone"
+   },
+   "after": "chime"
+  },
+  {
+   "spk": "theo",
+   "text": "Mom lands at nine. My sister Jess lands at eleven forty. Other terminal.",
+   "scene": "kitchen_home",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "hold"
+  },
+  {
+   "spk": "theo",
+   "text": "Grandpa's train gets in at two. And every single one of them wrote the same thing.",
+   "scene": "kitchen_home",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hold"
+  },
+  {
+   "spk": "theo",
+   "text": "Santa, can you pick me up?",
+   "scene": "kitchen_home",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "point",
+   "pre": 0.5
+  },
+  {
+   "spk": "theo",
+   "text": "I am not Santa. I am the only person in this family with a minivan.",
+   "scene": "kitchen_home",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "facepalm",
+   "after": "boing"
+  },
+  {
+   "spk": "lorna",
+   "text": "Theodore! My baby! Grab the bags, the car is probably being towed.",
+   "scene": "airport",
+   "cast": [
+    "theo",
+    "lorna"
+   ],
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "reach",
+   "react": {
+    "theo": "happy"
+   },
+   "after": "plane",
+   "props": {}
+  },
+  {
+   "spk": "theo",
+   "text": "Mom, you're staying five days. Why are there four suitcases?",
+   "scene": "airport",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "spk": "lorna",
+   "text": "One is clothes. Three are presents. Don't shake the blue one.",
+   "scene": "airport",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "spk": "theo",
+   "text": "What's in the blue one?",
+   "scene": "airport",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "lorna",
+   "text": "Something you don't shake.",
+   "scene": "airport",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hips",
+   "react": {
+    "theo": "worried"
+   }
+  },
+  {
+   "spk": "lorna",
+   "text": "So. Are you eating? Are you sleeping? Are you seeing anybody? Is it serious?",
+   "scene": "airport",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "spk": "theo",
+   "text": "That's four questions, Mom.",
+   "scene": "airport",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "spk": "lorna",
+   "text": "It's a long walk to the car. I brought more.",
+   "scene": "airport",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug",
+   "react": {
+    "theo": "worried"
+   }
+  },
+  {
+   "spk": "theo",
+   "text": "Okay. Mom's bags are in the car. Now Jess. Same airport, other terminal. Different planet.",
+   "scene": "city_street",
+   "cast": [
+    "theo",
+    "lorna"
+   ],
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "point",
+   "after": "car_horn"
+  },
+  {
+   "spk": "lorna",
+   "text": "Honey, that man in the vest is waving at you. Wave back.",
+   "scene": "city_street",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "spk": "theo",
+   "text": "He's not waving, Mom. He's telling me to move the car.",
+   "scene": "city_street",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "lorna",
+   "text": "Well, he has a very friendly face for it.",
+   "scene": "city_street",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave",
+   "react": {
+    "theo": "neutral"
+   }
+  },
+  {
+   "spk": "jess",
+   "text": "Surprise! I took the early flight. I've been here since nine.",
+   "scene": "airport",
+   "cast": [
+    "theo",
+    "jess"
+   ],
+   "shot": "EST",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "jump": true,
+   "react": {
+    "theo": "surprised"
+   }
+  },
+  {
+   "spk": "theo",
+   "text": "Mom landed at nine. You were in the same building as Mom.",
+   "scene": "airport",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "spk": "jess",
+   "text": "I saw her. She had four suitcases and a look in her eye. I hid behind a pretzel stand.",
+   "scene": "airport",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "theo",
+   "text": "You hid from our mother. For two hours.",
+   "scene": "airport",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "cross"
+  },
+  {
+   "spk": "jess",
+   "text": "She asks four questions, Theo. I had one answer and it was no.",
+   "scene": "airport",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "react": {
+    "theo": "laugh"
+   }
+  },
+  {
+   "spk": "theo",
+   "text": "Where's your bag?",
+   "scene": "airport",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk"
+  },
+  {
+   "spk": "jess",
+   "text": "My bag went on vacation without me. It will call me when it lands.",
+   "scene": "airport",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "spk": "walt",
+   "text": "Theodore. I told your mother I'd walk. It's only six miles.",
+   "scene": "train_station",
+   "cast": [
+    "theo",
+    "walt"
+   ],
+   "shot": "EST",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "after": "train_horn"
+  },
+  {
+   "spk": "theo",
+   "text": "Grandpa, it's nineteen degrees.",
+   "scene": "train_station",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "point"
+  },
+  {
+   "spk": "walt",
+   "text": "I've walked in worse. Winter of nineteen fifty eight.",
+   "scene": "train_station",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "spk": "theo",
+   "text": "Grandpa, you told me that story. Your father drove you everywhere that winter.",
+   "scene": "train_station",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "walt",
+   "text": "He did. Every aunt, every cousin, every holiday. Very quiet man.",
+   "scene": "train_station",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "think"
+  },
+  {
+   "spk": "walt",
+   "text": "That's how it goes with the one who has the car. Nobody asks how he's doing.",
+   "scene": "train_station",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "heart",
+   "react": {
+    "theo": "sad"
+   }
+  },
+  {
+   "spk": "theo",
+   "text": "Well, I'm doing three airport trips and a train before lunch.",
+   "scene": "train_station",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "hips"
+  },
+  {
+   "spk": "walt",
+   "text": "Good. Then you're warmed up. Grab my bag, it's the heavy one.",
+   "scene": "train_station",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point",
+   "after": "rimshot"
+  },
+  {
+   "spk": "theo",
+   "text": "Everybody out. Everybody's home. Nobody else lands, and nobody else asks Santa for anything.",
+   "scene": "snowy_street",
+   "cast": [
+    "theo",
+    "lorna",
+    "jess",
+    "walt"
+   ],
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "after": "car_horn"
+  },
+  {
+   "spk": "jess",
+   "text": "Cousin Danny lands at six.",
+   "scene": "snowy_street",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point",
+   "react": {
+    "theo": "surprised"
+   }
+  },
+  {
+   "spk": "theo",
+   "text": "Danny is not in the group chat.",
+   "scene": "snowy_street",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "jess",
+   "text": "He's in the other group chat.",
+   "scene": "snowy_street",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk",
+   "pre": 0.6
+  },
+  {
+   "spk": "theo",
+   "text": "There's another group chat?",
+   "scene": "snowy_street",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up",
+   "after": "sting"
+  },
+  {
+   "spk": "lorna",
+   "text": "The one without you, sweetheart. For planning.",
+   "scene": "snowy_street",
+   "shot": "lorna",
+   "emotion": "happy",
+   "gesture": "heart",
+   "react": {
+    "theo": "surprised"
+   }
+  },
+  {
+   "spk": "theo",
+   "text": "Okay, Mom. What does the other group chat plan?",
+   "scene": "cozy_home",
+   "cast": [
+    "theo",
+    "lorna",
+    "jess",
+    "walt"
+   ],
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "cross"
+  },
+  {
+   "spk": "lorna",
+   "text": "Today. We all picked today. On purpose.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "theo": "surprised",
+    "jess": "happy",
+    "walt": "happy"
+   }
+  },
+  {
+   "spk": "theo",
+   "text": "Why would you do that to me?",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "lorna",
+   "text": "Last Christmas you sat at that table and answered work on your phone for three days.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "point"
+  },
+  {
+   "spk": "lorna",
+   "text": "You can't answer your phone while you drive. So each of us got you alone. Forty minutes each.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "reach",
+   "react": {
+    "theo": "sad"
+   }
+  },
+  {
+   "spk": "jess",
+   "text": "I got two hours. Because I hid. Best planning in the whole chat.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "walt",
+   "text": "My father drove us all for years and nobody ever said it. So I'll say it.",
+   "scene": "cozy_home",
+   "shot": "walt",
+   "emotion": "sad",
+   "gesture": "heart"
+  },
+  {
+   "spk": "walt",
+   "text": "Thank you, Theodore.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "pre": 0.6,
+   "react": {
+    "theo": "cry",
+    "lorna": "cry"
+   }
+  },
+  {
+   "spk": "theo",
+   "text": "I'm not crying. The heater in the car was very dry.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe"
+  },
+  {
+   "spk": "walt",
+   "text": "We're in the living room, son.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "jess": "laugh"
+   }
+  },
+  {
+   "spk": "lorna",
+   "text": "The car is the only place in this family where you can't walk away from your mother.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "hug",
+   "react": {
+    "theo": "love"
+   }
+  },
+  {
+   "spk": "theo",
+   "text": "So what's in the blue suitcase?",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "lorna",
+   "text": "Plane tickets. For you. Somewhere warm in January. Nobody calls, nobody lands.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "hold",
+   "props": {
+    "lorna": "tickets"
+   },
+   "react": {
+    "theo": "surprised"
+   },
+   "after": "chime"
+  },
+  {
+   "spk": "jess",
+   "text": "And this time, somebody else drives you to the airport.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "spk": "theo",
+   "text": "Who?",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "shrug",
+   "props": {
+    "theo": "tickets"
+   }
+  },
+  {
+   "spk": "walt",
+   "text": "Me. I haven't been behind the wheel since nineteen fifty eight.",
+   "scene": "cozy_home",
+   "shot": "walt",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "react": {
+    "theo": "worried"
+   }
+  },
+  {
+   "spk": "theo",
+   "text": "I'll take a taxi.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "facepalm",
+   "pre": 0.7
+  },
+  {
+   "spk": "jess",
+   "text": "Danny lands at six, by the way. Santa.",
+   "scene": "cozy_home",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "lorna": "laugh",
+    "walt": "laugh"
+   },
+   "after": "applause"
+  }
+ ]
+}
