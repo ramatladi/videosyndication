@@ -249,14 +249,6 @@
   },
   {
    "scene": "city_street",
-   "spk": "marcus",
-   "text": "And?",
-   "shot": "CU",
-   "emotion": "neutral",
-   "gesture": "cross"
-  },
-  {
-   "scene": "city_street",
    "spk": "priya",
    "text": "Twenty six miles. That's a marathon. Spread out.",
    "shot": "CU",
@@ -267,14 +259,6 @@
     "marcus": "surprised"
    },
    "after": "ding"
-  },
-  {
-   "scene": "city_street",
-   "spk": "marcus",
-   "text": "You're not supposed to spread it out.",
-   "shot": "CU",
-   "emotion": "neutral",
-   "gesture": "facepalm"
   },
   {
    "scene": "city_street",
@@ -331,7 +315,7 @@
   {
    "scene": "city_street",
    "spk": "priya",
-   "text": "I ordered one every Friday. In a French accent. The bakery lady thinks I'm from Paris.",
+   "text": "Every Friday. In a French accent. The bakery lady thinks I'm from Paris.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "point"
@@ -406,31 +390,12 @@
   {
    "scene": "park",
    "spk": "lin",
-   "text": "She also carries my groceries. And she fixed my phone. The letters are big now.",
+   "text": "She carries my groceries. She fixed my phone. The letters are big now.",
    "shot": "CU",
    "emotion": "laugh",
    "gesture": "talk",
    "props": {
     "lin": "phone"
-   }
-  },
-  {
-   "scene": "park",
-   "spk": "marcus",
-   "text": "You made the letters bigger?",
-   "shot": "CU",
-   "emotion": "neutral",
-   "gesture": "think"
-  },
-  {
-   "scene": "park",
-   "spk": "lin",
-   "text": "Now I can read what my sister says about me. I don't like it.",
-   "shot": "CU",
-   "emotion": "angry",
-   "gesture": "cross",
-   "react": {
-    "priya": "laugh"
    }
   },
   {
@@ -477,14 +442,6 @@
    "shot": "TWO",
    "emotion": "laugh",
    "gesture": "facepalm"
-  },
-  {
-   "scene": "airport",
-   "spk": "priya",
-   "text": "Your mom twice, your cousin, your other cousin, you after your work trip.",
-   "shot": "CU",
-   "emotion": "neutral",
-   "gesture": "point"
   },
   {
    "scene": "airport",
@@ -629,14 +586,6 @@
   },
   {
    "scene": "cozy_home",
-   "spk": "priya",
-   "text": "I thought I didn't even start that one.",
-   "shot": "CU",
-   "emotion": "cry",
-   "gesture": "wipe"
-  },
-  {
-   "scene": "cozy_home",
    "spk": "lin",
    "text": "You finished it before you knew it was on the board.",
    "shot": "CU",
@@ -670,14 +619,6 @@
    "emotion": "happy",
    "gesture": "think",
    "pre": 0.6
-  },
-  {
-   "scene": "cozy_home",
-   "spk": "marcus",
-   "text": "Oh no.",
-   "shot": "CU",
-   "emotion": "laugh",
-   "gesture": "facepalm"
   },
   {
    "scene": "cozy_home",
