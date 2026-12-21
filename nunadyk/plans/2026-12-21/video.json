@@ -1,0 +1,149 @@
+{
+ "format": "long",
+ "audience": "university",
+ "date": "2026-12-21",
+ "rev": 1,
+ "title": "Can hot water freeze faster than cold?",
+ "seo_title": "University General Knowledge Quiz: Mpemba Effect, Earth's Oldest Rocks and Antikythera",
+ "hook": "Can hot water freeze faster than cold? A schoolboy in Tanzania thought so. Here are three facts for university students, and then a quiz.",
+ "summary": "A general knowledge quiz for university students, with three surprising facts: the Mpemba effect, named after a Tanzanian schoolboy who saw a warm mixture freeze first; some of Earth's oldest rocks in the Barberton Makhonjwa Mountains of Mpumalanga; and the Antikythera mechanism, the ancient Greek gear-driven calculator. Then try five quiz questions on physics, economics, biology, maths and literature.",
+ "keywords": [
+  "general knowledge quiz",
+  "university quiz",
+  "Mpemba effect",
+  "can hot water freeze faster than cold",
+  "Barberton Makhonjwa Mountains",
+  "oldest rocks on Earth",
+  "Antikythera mechanism",
+  "quiz with answers",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-21/",
+ "sources": [
+  {"name": "PBS NOVA", "url": "https://www.pbs.org/wgbh/nova/article/why-hot-water-freezes-faster"},
+  {"name": "UNESCO World Heritage Centre", "url": "https://whc.unesco.org/en/list/1575"},
+  {"name": "Smithsonian Magazine", "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/"}
+ ],
+ "scenes": [
+  {
+   "type": "globe",
+   "params": {"points": 1, "seed": 7, "label": "Tanzania"},
+   "say": "Fact one. In nineteen sixty-three, Erasto Mpemba, a student in Tanzania, was freezing an ice cream mixture, and he noticed something strange.",
+   "chapter": "A schoolboy in Tanzania"
+  },
+  {
+   "type": "versus",
+   "params": {"mode": "size", "left": "warm mixture", "right": "cooler mixture", "left_value": 1.4, "right_value": 1},
+   "say": "A warm ice cream mixture froze before a cooler one. That sounds backwards. Surely the cooler mixture has less far to go before it turns to ice?",
+   "chapter": "Warm froze first"
+  },
+  {
+   "type": "particles",
+   "params": {"mode": "gas"},
+   "say": "Mpemba later wrote about it with the physicist Denis Osborne. Today, the idea that hot water can sometimes freeze faster than cold is called the Mpemba effect.",
+   "chapter": "The Mpemba effect"
+  },
+  {
+   "type": "stat",
+   "params": {"value": "1963", "label": "still argued over"},
+   "say": "And here is the twist. More than sixty years after that ice cream, scientists still argue over the Mpemba effect, and when it really happens.",
+   "chapter": "Still argued over"
+  },
+  {
+   "type": "globe",
+   "params": {"points": 1, "seed": 31, "label": "Barberton Makhonjwa Mountains"},
+   "say": "Fact two takes us to South Africa. The Barberton Makhonjwa Mountains, in Mpumalanga, hold some of the best-preserved volcanic and sedimentary rocks on Earth.",
+   "chapter": "Rocks in Mpumalanga"
+  },
+  {
+   "type": "bars",
+   "params": {"values": [3.25, 3.6], "labels": ["youngest", "oldest"], "unit": "billion years old"},
+   "say": "These rocks date from three point six billion years ago, to three point two five billion years ago. They are some of the oldest rocks on our planet.",
+   "chapter": "Over three billion years"
+  },
+  {
+   "type": "cells",
+   "params": {"mode": "divide"},
+   "say": "They record ancient meteorite impacts, and the conditions in which early life appeared. In twenty eighteen, UNESCO listed them as a World Heritage Site.",
+   "chapter": "Clues to early life"
+  },
+  {
+   "type": "globe",
+   "params": {"points": 1, "seed": 58, "label": "Antikythera, Greece"},
+   "say": "Fact three. In nineteen hundred and nineteen oh one, divers recovered a strange object from an ancient Greek shipwreck. It is called the Antikythera mechanism.",
+   "chapter": "A Greek shipwreck"
+  },
+  {
+   "type": "orbits",
+   "params": {"count": 3, "center_label": "the dial", "labels": ["Sun", "Moon", "planets"]},
+   "say": "Inside were interlocking bronze gearwheels. As they turned, they drove pointers for the Sun, the Moon and the planets.",
+   "chapter": "Bronze gearwheels"
+  },
+  {
+   "type": "chip",
+   "params": {"label": "an ancient calculator", "blocks": ["gearwheels", "Sun and Moon", "eclipses", "Olympics"]},
+   "say": "Dials also showed the timing of eclipses, and of athletic games such as the Olympics. That is why it is often called the first known analogue computer. Now, it is quiz time! Keep count of your score.",
+   "chapter": "The first analogue computer"
+  },
+  {
+   "type": "quiz",
+   "params": {"question": "Which physicist formulated the uncertainty principle in quantum mechanics?", "options": ["Niels Bohr", "Werner Heisenberg", "Erwin Schr\u00f6dinger", "Paul Dirac"], "answer": 1},
+   "say": "Question one. Which physicist formulated the uncertainty principle in quantum mechanics? Was it Niels Bohr, Werner Heisenberg, Erwin Schr\u00f6dinger, or Paul Dirac? Have a think.",
+   "chapter": "Question 1: uncertainty"
+  },
+  {
+   "type": "reveal",
+   "params": {"question": "Which physicist formulated the uncertainty principle in quantum mechanics?", "options": ["Niels Bohr", "Werner Heisenberg", "Erwin Schr\u00f6dinger", "Paul Dirac"], "answer": 1},
+   "say": "The answer is Werner Heisenberg. He stated it in nineteen twenty-seven: position and momentum cannot both be known with unlimited precision.",
+   "chapter": "Question 1: uncertainty"
+  },
+  {
+   "type": "quiz",
+   "params": {"question": "Which economist is best known for the idea of creative destruction?", "options": ["John Maynard Keynes", "Milton Friedman", "David Ricardo", "Joseph Schumpeter"], "answer": 3},
+   "say": "Question two. Which economist is best known for the idea of creative destruction? Is it John Maynard Keynes, Milton Friedman, David Ricardo, or Joseph Schumpeter? Have a think.",
+   "chapter": "Question 2: economics"
+  },
+  {
+   "type": "reveal",
+   "params": {"question": "Which economist is best known for the idea of creative destruction?", "options": ["John Maynard Keynes", "Milton Friedman", "David Ricardo", "Joseph Schumpeter"], "answer": 3},
+   "say": "The answer is Joseph Schumpeter. He described how new firms and technologies replace old ones, as the engine of capitalist growth.",
+   "chapter": "Question 2: economics"
+  },
+  {
+   "type": "quiz",
+   "params": {"question": "Which cell structures carry out protein synthesis?", "options": ["Ribosomes", "Lysosomes", "Golgi bodies", "Vacuoles"], "answer": 0},
+   "say": "Question three. Which cell structures carry out protein synthesis? Is it ribosomes, lysosomes, Golgi bodies, or vacuoles? Have a think.",
+   "chapter": "Question 3: biology"
+  },
+  {
+   "type": "reveal",
+   "params": {"question": "Which cell structures carry out protein synthesis?", "options": ["Ribosomes", "Lysosomes", "Golgi bodies", "Vacuoles"], "answer": 0},
+   "say": "The answer is ribosomes. Ribosomes read messenger R N A, and join amino acids together into proteins.",
+   "chapter": "Question 3: biology"
+  },
+  {
+   "type": "quiz",
+   "params": {"question": "What is the logarithm to base 2 of 64?", "options": ["5", "8", "6", "32"], "answer": 2},
+   "say": "Question four. What is the logarithm to base two of sixty-four? Is it five, eight, six, or thirty-two? Have a think.",
+   "chapter": "Question 4: logarithms"
+  },
+  {
+   "type": "reveal",
+   "params": {"question": "What is the logarithm to base 2 of 64?", "options": ["5", "8", "6", "32"], "answer": 2},
+   "say": "The answer is 6. Two multiplied by itself six times is sixty-four, so log base two of sixty-four is six.",
+   "chapter": "Question 4: logarithms"
+  },
+  {
+   "type": "quiz",
+   "params": {"question": "Which novel opens with the line Call me Ishmael?", "options": ["Treasure Island", "Robinson Crusoe", "The Old Man and the Sea", "Moby-Dick"], "answer": 3},
+   "say": "Last question! Which novel opens with the line, Call me Ishmael? Is it Treasure Island, Robinson Crusoe, The Old Man and the Sea, or Moby-Dick? Have a think.",
+   "chapter": "Question 5: Call me Ishmael"
+  },
+  {
+   "type": "reveal",
+   "params": {"question": "Which novel opens with the line Call me Ishmael?", "options": ["Treasure Island", "Robinson Crusoe", "The Old Man and the Sea", "Moby-Dick"], "answer": 3},
+   "say": "The answer is Moby-Dick. Herman Melville's novel, published in eighteen fifty-one, begins with these words from its narrator. So, how many did you get right?",
+   "chapter": "Question 5: Call me Ishmael"
+  }
+ ]
+}

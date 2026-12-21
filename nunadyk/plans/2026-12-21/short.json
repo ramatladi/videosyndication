@@ -1,0 +1,109 @@
+{
+ "format": "short",
+ "audience": "working",
+ "date": "2026-12-21",
+ "rev": 1,
+ "title": "The last digit of your bank card is a check digit",
+ "seo_title": "Bank Card Number Check Digit Explained: The Luhn Formula and a Work Quiz",
+ "hook": "Did you know that the last digit of your bank card number is a check digit?",
+ "summary": "Money facts for working life: the last digit of a bank card number is a check digit. Find out how the Luhn formula, patented in 1960, spots a mistyped card number before a payment is even attempted, then try a quick workplace quiz question.",
+ "keywords": [
+  "bank card number check digit",
+  "Luhn algorithm explained",
+  "how card numbers work",
+  "money facts",
+  "working life quiz",
+  "what does CC mean in email",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-21/",
+ "sources": [
+  {
+   "name": "Scientific American",
+   "url": "https://www.scientificamerican.com/article/what-is-the-luhn-algorithm-the-math-behind-secure-credit-card-numbers/"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "chip",
+   "params": {
+    "label": "your bank card number",
+    "blocks": [
+     "your digits",
+     "maths test",
+     "last digit",
+     "pass"
+    ]
+   },
+   "say": "Take a look at the long number on your bank card. The very last digit is special. It is called a check digit."
+  },
+  {
+   "type": "network",
+   "params": {
+    "layers": [
+     4,
+     3,
+     1
+    ],
+    "labels": [
+     "card digits",
+     "maths test",
+     "check digit"
+    ]
+   },
+   "say": "Card numbers follow a formula patented in nineteen sixty by Hans Peter Luhn, a researcher at I B M. The final digit is chosen so the whole number passes a simple maths test."
+  },
+  {
+   "type": "signals",
+   "params": {
+    "top": "number typed",
+    "bottom": "maths test",
+    "lock": false,
+    "label": "mistake spotted"
+   },
+   "say": "So if you mistype a single digit, or swap most pairs of digits, a website can spot the mistake before a payment is even attempted."
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "type card number",
+     "maths test",
+     "typo found",
+     "fix it"
+    ],
+    "label": "catches typos"
+   },
+   "say": "Just remember: the check digit catches typing mistakes. It does not stop fraud, so still keep your card details safe."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In an email, what does CC stand for?",
+    "options": [
+     "Confirmed copy",
+     "Carbon copy",
+     "Central contact",
+     "Copy closed"
+    ],
+    "answer": 1
+   },
+   "say": "Now, a quick workplace question! In an email, what does C C stand for? Is it confirmed copy, carbon copy, central contact, or copy closed? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In an email, what does CC stand for?",
+    "options": [
+     "Confirmed copy",
+     "Carbon copy",
+     "Central contact",
+     "Copy closed"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is carbon copy! The name comes from carbon paper, once used to make copies of letters. And everyone can see who was copied in."
+  }
+ ]
+}
