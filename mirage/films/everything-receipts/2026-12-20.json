@@ -146,8 +146,8 @@
     "upload_performed": false
   },
   "transfer": {
-    "preserved": true,
-    "retired": false,
+    "preserved": false,
+    "retired": true,
     "release": "https://github.com/ramatladi/videosyndication/releases/tag/mirage-mtr063-b3d9e1a4c7f20d86",
     "assets": [
       {
@@ -175,7 +175,9 @@
         "size": 208233,
         "sha256": "61959f42ffcb69054942660a2df4ca5c44b56ea9b203c5c0a67a5a64fe600cb2"
       }
-    ]
+    ],
+    "retire_commit": "fe12f5dbd220136f86d58ae86bd9fa6c372ea09b",
+    "retire_workflow_run": 50701851385
   },
-  "last_reconciled_at": "2026-12-21T02:35:00+02:00"
+  "last_reconciled_at": "2026-12-21T02:37:00+02:00"
 }
