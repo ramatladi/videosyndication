@@ -1,1 +1,76 @@
-{"mode": "check"}
+{
+  "channel": "UCxb1uOQ2AHPrEx5QPzJHoyA",
+  "handle": "@CareerMarvel",
+  "episode": "cm-us-006",
+  "mode": "publish",
+  "earliest_release_date_et": "2026-12-21",
+  "items": [
+    {
+      "episode": "cm-us-006",
+      "format": "full",
+      "filename": "Career-Marvel-06-Data-Analyst.mp4",
+      "sha256": "e9a60d24bb4081ce7ef4e3cc9c5b587e0aa29cafbd74c80e8b5300b39f1044a5",
+      "marker": "career-marvel-us-006-full",
+      "title": "The Fifty Dollar Mistake | A Day in the Life of a Data Analyst",
+      "description": "A Chicago retailer reports $50 per order against a $48 target. Is that good news? Follow Maya from the morning handoff through a review of Saturday’s orders and a corrected sales brief.\n\nTry this in Excel. In A1 through C1 enter Order, Status and Amount. Each row below represents one order, in US dollars after discounts and before tax and shipping.\n\n101   Complete   28\n102   Canceled   90\n103   Complete   52\n104   Pending    30\n105   Complete   60\n106   Complete   40\n\nReport only orders marked Complete at 11:59 PM Central on Saturday. In E2 enter Complete. Use SUMIF to add the qualifying dollars and COUNTIF to count those orders. Divide the first result by the second. Cross-check it with AVERAGEIF. Then change only B5 in a practice copy. Keep the original snapshot intact.\n\nThis example uses a specific reporting rule agreed with the fictional manager. Confirm your team's definition before analyzing real orders.\n\nFictional Chicago retail case. Original practice data, licensed live-action footage, original music and AI-generated American female narration.\n\nExcel references\nMicrosoft Support, SUMIF function.\nMicrosoft Support, Use the COUNTIF function in Microsoft Excel.\nMicrosoft Support, AVERAGEIF function.\n\n#DataAnalyst #Excel #ITCareers",
+      "tags": [
+        "data analyst",
+        "average order value",
+        "Excel for beginners",
+        "SUMIF",
+        "COUNTIF",
+        "AVERAGEIF",
+        "IT careers",
+        "Career Marvel",
+        "Chicago Illinois"
+      ],
+      "category_id": "27",
+      "paid_promotion": false,
+      "made_for_kids": false,
+      "altered_or_synthetic_content": true,
+      "default_language": "en-US",
+      "audio_language": "en-US",
+      "captions": "Career-Marvel-06-Data-Analyst.en-US.srt",
+      "blobs": [
+        "c0daa3b293ef6959f357cdde1b5f861b09399afb",
+        "642ec9b06a69fe64aa9af89ebaeda5bc4345ecff",
+        "4a9d51f8a532f9c0beae28bbefe5b31db44bc1ee",
+        "f101535d64c9f8f60ed3edc26717e340569d76e2",
+        "a7fa487dce799abb79c3546eea8c5750aa370275",
+        "15449ad6a86c003357d54a12436dac6200899dd1",
+        "3148f5eaa2fd6e020dbb5e4c8ffb49d2c1692ad5"
+      ]
+    },
+    {
+      "episode": "cm-us-006",
+      "format": "short",
+      "filename": "Career-Marvel-06-Data-Analyst-Short.mp4",
+      "sha256": "cc430b5946e8028b8ae6ade2e916558071da4b5df51cda085b7820f5de17e9f0",
+      "marker": "career-marvel-us-006-short",
+      "title": "Do Canceled Orders Count? | Data Analyst Excel Quiz #Shorts",
+      "description": "A scarf, a canceled jacket and a backpack. The store wants an average for completed orders only. Should the canceled jacket stay in the order count? Pick $20, $30 or $42 before the reveal.\n\nTry the six-order exercise in The Fifty Dollar Mistake | A Day in the Life of a Data Analyst on Career Marvel.\n\nFictional Chicago retail case. Original practice data, licensed live-action footage, original music and AI-generated American female narration.\n\nExcel references\nMicrosoft Support, SUMIF function.\nMicrosoft Support, Use the COUNTIF function in Microsoft Excel.\nMicrosoft Support, AVERAGEIF function.\n\n#Shorts #DataAnalyst #Excel",
+      "tags": [
+        "data analyst",
+        "average order value",
+        "Excel for beginners",
+        "SUMIF",
+        "COUNTIF",
+        "AVERAGEIF",
+        "IT careers",
+        "Career Marvel",
+        "Chicago Illinois"
+      ],
+      "category_id": "27",
+      "paid_promotion": false,
+      "made_for_kids": false,
+      "altered_or_synthetic_content": true,
+      "default_language": "en-US",
+      "audio_language": "en-US",
+      "captions": "Career-Marvel-06-Data-Analyst-Short.en-US.srt",
+      "blobs": [
+        "fae7b6e1aff6e23371d84d29d7a8790c6bdd57e6",
+        "585d2507abf45ad63719087e4bcad7ab4add24f5"
+      ]
+    }
+  ]
+}
