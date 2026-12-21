@@ -82,7 +82,7 @@ S1 = [
    shot="cal", face={"cal": SHOCK}, jump=["cal"], after="boing"),
  L("That night in the town square, Cal wore long sleeves. It didn't help. Everyone knew that elbow.",
    scene="plaza_night", cast=["noor", "cal"], shot="W", acts={"cal": "facepalm"}, face={"cal": WORRY, "noor": HAPPY}),
- L("Then the band started up, and Noor filmed them dancing. Cal kept everything out of the shot, except the elbow.",
+ L("Then the music started up, and Noor filmed them dancing. Cal kept everything out of the shot, except the elbow.",
    shot="W", props={"noor": "phone"}, acts={"cal": "arms_up"}, face={"noor": HAPPY, "cal": HAPPY}, dance=10),
  L("The elbow video got a million views. Noor got a hundred new followers. The elbow got a lotion deal.",
    shot="TWO", who=["noor", "cal"], props={"noor": "phone_elbow"}, face={"noor": {"eye": "big", "brows": "worried", "mouth": "flat"}, "cal": SMUG}, after="rimshot"),
@@ -107,7 +107,7 @@ lola = {"id": "lola", "name": "Lola", "kind": "human", "color": "#ffdbac", "hair
 S2 = [
  L("Last day before the holidays. Darius packed two laptops. Lola packed sunscreen.",
    scene="xmas_office", cast=["darius", "lola"], shot="W", props={"darius": "laptops", "lola": "sunscreen"}, face={"darius": SMUG, "lola": HAPPY}, after="ding"),
- L("Darius says a great employee is always reachable. Lola set her out-of-office back in October. It just says: no.",
+ L("Darius says a great employee is always reachable. Lola set her out-of-office back in August. It just says: no.",
    shot="TWO", who=["darius", "lola"], acts={"lola": "hips"}, face={"darius": SMUG, "lola": SMUG}, after="rimshot"),
  L("They ended up at the same beach resort. Lola went straight for the sea. Darius went straight for his inbox.",
    scene="beach_resort", cast=["darius", "lola"], shot="W", props={"darius": "laptop"}, acts={"lola": "arms_up"}, face={"lola": HAPPY, "darius": SMUG}),
@@ -127,7 +127,7 @@ S2 = [
 s2 = base("bem012_s2", 9026, "short", "Out of Office", "xmas_office", 70, "mtr026", 30, 121,
   "always reachable (a great employee never logs off) vs real time off (the out-of-office just says no)",
   "My coworker took 2 laptops to the beach. The boss's out-of-office just said no 💻 #shorts",
-  "Darius never logs off, not even on a beach. Lola's out-of-office has said no since October. Then he emails the boss.\n"
+  "Darius never logs off, not even on a beach. Lola's out-of-office has said no since August. Then he emails the boss.\n"
   "Moral: being always reachable is a lovely quality, unless everyone you're reaching is on a beach.\n"
   "Music: \"Opaline Harbour\" by Aurelle Vane (Mirage Tropical Records)\n\n#memes #comedy #cartoon #work #shorts",
   ["memes", "funny cartoon", "office", "vacation", "work life balance", "coworkers", "animation", "shorts"],
