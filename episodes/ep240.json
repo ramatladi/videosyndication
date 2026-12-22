@@ -248,14 +248,6 @@
   },
   {
    "scene": "snowy_street",
-   "spk": "lena",
-   "text": "Great. Let's go.",
-   "shot": "TWO",
-   "emotion": "happy",
-   "gesture": "wave"
-  },
-  {
-   "scene": "snowy_street",
    "spk": "victor",
    "text": "Hold on. Did it click? I don't think it clicked.",
    "shot": "CU",
@@ -394,7 +386,10 @@
    "text": "The park is on the way. Spiritually.",
    "shot": "CU",
    "emotion": "happy",
-   "gesture": "shrug"
+   "gesture": "shrug",
+   "react": {
+    "lena": "laugh"
+   }
   },
   {
    "scene": "park",
@@ -403,17 +398,6 @@
    "shot": "CU",
    "emotion": "angry",
    "gesture": "hips"
-  },
-  {
-   "scene": "park",
-   "spk": "victor",
-   "text": "Two minutes. My feet are leaving something behind too.",
-   "shot": "CU",
-   "emotion": "neutral",
-   "gesture": "think",
-   "react": {
-    "lena": "laugh"
-   }
   },
   {
    "scene": "park",
@@ -494,14 +478,6 @@
   },
   {
    "scene": "cozy_home",
-   "spk": "victor",
-   "text": "Penguins are very festive. They dress for dinner.",
-   "shot": "CU",
-   "emotion": "happy",
-   "gesture": "talk"
-  },
-  {
-   "scene": "cozy_home",
    "spk": "lena",
    "text": "Movie night. Dad, you have to stay awake. Ten minutes.",
    "shot": "TWO",
@@ -527,14 +503,6 @@
    "react": {
     "lena": "laugh"
    }
-  },
-  {
-   "scene": "cozy_home",
-   "spk": "lena",
-   "text": "He's holding the remote like a teddy bear.",
-   "shot": "CU",
-   "emotion": "laugh",
-   "gesture": "point"
   },
   {
    "scene": "cozy_home",
