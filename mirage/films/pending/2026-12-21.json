@@ -34,11 +34,11 @@
       "disclosed": true,
       "contains_synthetic_media": true,
       "scheduled": "2026-12-21T12:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "video": "tWhSrhb-eCA",
       "url": "https://www.youtube.com/watch?v=tWhSrhb-eCA",
       "youtube_verified": true,
-      "privacy": "private",
+      "privacy": "public",
       "publish_at": "2026-12-21T10:00:00Z",
       "upload_status": "processed",
       "sha256": "7788a4c10f017f4018d25a2b049dbe4c7b50755cf9769f0756d3cbbec5859cb7",
@@ -71,11 +71,11 @@
       "disclosed": true,
       "contains_synthetic_media": true,
       "scheduled": "2026-12-21T18:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "video": "FOrY8PxZ-7E",
       "url": "https://www.youtube.com/shorts/FOrY8PxZ-7E",
       "youtube_verified": true,
-      "privacy": "private",
+      "privacy": "public",
       "publish_at": "2026-12-21T16:00:00Z",
       "upload_status": "processed",
       "sha256": "7670498a7c0be303eb339af4c43ef52d1f027e62382ee3bc9b1438e97e11ed2d",
@@ -138,9 +138,9 @@
     "status": "success"
   },
   "youtube_inspection": {
-    "nonce": "mtr075-postupload-20261221-9635b89abb16",
-    "commit": "514fd8b48bcf830141e755ba3442df22010b0a16",
-    "workflow_run": 50707578405,
+    "nonce": "mtr075-public-20261222-1a29b2d235f",
+    "commit": "9695b0556ad7b0d15f9c31735e218c88758c8f21",
+    "workflow_run": 50936574076,
     "status": "success",
     "delivery_job": "skipped",
     "upload_performed": false
@@ -177,5 +177,5 @@
       }
     ]
   },
-  "last_reconciled_at": "2026-12-21T03:28:00+02:00"
+  "last_reconciled_at": "2026-12-22T02:36:09+02:00"
 }
