@@ -1,0 +1,341 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9028,
+ "slug": "bem013_s",
+ "format": "short",
+ "title": "The Casserole",
+ "scene": "xmas_kitchen",
+ "target_seconds": 88,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr027.master.wav",
+ "music_offset": 30,
+ "music_bpm": 136,
+ "dilemma": "tradition (if it isn't broken, don't change it) vs something new (food can be new)",
+ "youtube_title": "Grandpa's made the same beige casserole since 1985. I brought foam 🍲 #shorts",
+ "description": "Grandpa Lou has made the same beige casserole every Christmas since 1985. His grandson Kofi brings mushroom foam. Then Grandpa finds his old recipe card.\nMoral: every tradition starts out as somebody's weird new idea.\nMusic: \"Saffron Updraft\" by Seraphine Tide (Mirage Tropical Records)\n\n#memes #comedy #cartoon #family #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "grandpa",
+  "christmas dinner",
+  "family",
+  "cooking",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "lou",
+   "name": "Grandpa Lou",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "short",
+    "color": "#e0e0e0"
+   },
+   "top": {
+    "color": "#c62828",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#5d4037",
+   "accessories": [
+    "cap:#2e7d32",
+    "glasses:#212121",
+    "mustache:#eeeeee"
+   ]
+  },
+  {
+   "id": "kofi",
+   "name": "Kofi",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "spiky",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#26a69a",
+    "pattern": "jersey"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "glasses:#e53935"
+   ],
+   "scale": 0.92
+  },
+  {
+   "id": "lou85",
+   "name": "Young Lou",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "short",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#ff7043",
+    "pattern": "stripes",
+    "pattern_color": "#fff3e0"
+   },
+   "bottom": "#1565c0",
+   "accessories": [
+    "cap:#2e7d32",
+    "mustache:#1a1a1a"
+   ]
+  },
+  {
+   "id": "pop",
+   "name": "Pop Wallace",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "bald",
+    "color": "#ffffff"
+   },
+   "top": {
+    "color": "#6d4c41",
+    "pattern": "suit",
+    "pattern_color": "#d7ccc8"
+   },
+   "bottom": "#3e2723",
+   "accessories": [
+    "beard:#f5f5f5",
+    "glasses:#5d4037",
+    "tie:#827717"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Grandpa Lou has made the same casserole every Christmas since 1985. It is beige. It has always been beige.",
+   "scene": "xmas_kitchen",
+   "cast": [
+    "lou",
+    "kofi"
+   ],
+   "shot": "W",
+   "props": {
+    "lou": "casserole"
+   },
+   "face": {
+    "lou": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "kofi": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "His grandson Kofi watches cooking videos. This year, Kofi made foam. Mushroom foam. It wobbles.",
+   "shot": "kofi",
+   "props": {
+    "kofi": "foam"
+   },
+   "face": {
+    "kofi": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Grandpa said, if it isn't broken, don't foam it. Kofi said, food can be new. Grandpa said, food can also be eaten.",
+   "shot": "TWO",
+   "who": [
+    "lou",
+    "kofi"
+   ],
+   "acts": {
+    "lou": "cross"
+   },
+   "face": {
+    "lou": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "kofi": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Then Kofi said it. Nobody likes the casserole, Grandpa. They eat it because it's tradition.",
+   "shot": "TWO",
+   "who": [
+    "lou",
+    "kofi"
+   ],
+   "acts": {
+    "kofi": "point"
+   },
+   "face": {
+    "lou": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "kofi": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "jump": [
+    "lou"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "So: a cook-off. Grandpa stirred to the radio. Kofi whisked to the radio. Neither would stop dancing first.",
+   "shot": "W",
+   "acts": {
+    "lou": "arms_up",
+    "kofi": "arms_up"
+   },
+   "face": {
+    "lou": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "kofi": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "To prove a point, Grandpa dug out his original recipe card, and remembered Christmas, 1985. Young Lou, same green cap, serving his brand new casserole.",
+   "scene": "kitchen_1985",
+   "cast": [
+    "lou85",
+    "pop"
+   ],
+   "shot": "W",
+   "props": {
+    "lou85": "casserole"
+   },
+   "face": {
+    "lou85": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "pop": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "His own grandpa took one bite and said, what is this new nonsense? Where is my roast?",
+   "shot": "pop",
+   "acts": {
+    "pop": "cross"
+   },
+   "face": {
+    "pop": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "In 1985, the beige casserole was the wobbly foam.",
+   "scene": "xmas_kitchen",
+   "cast": [
+    "lou",
+    "kofi"
+   ],
+   "shot": "lou",
+   "face": {
+    "lou": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "So this year the table had both. Grandpa tried the foam. Kofi had seconds of the casserole.",
+   "shot": "TWO",
+   "who": [
+    "lou",
+    "kofi"
+   ],
+   "props": {
+    "lou": "foam",
+    "kofi": "casserole"
+   },
+   "face": {
+    "lou": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "kofi": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Every tradition starts out as somebody's weird new idea. Kofi's foam has forty Christmases to go.",
+   "shot": "W",
+   "acts": {
+    "lou": "wave",
+    "kofi": "wave"
+   },
+   "face": {
+    "lou": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "kofi": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}

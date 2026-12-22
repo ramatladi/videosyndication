@@ -40,6 +40,20 @@ GESTURES = {
     'think':    lambda s, t: (0.3, -2.45) if s > 0 else (-0.1, -1.35),
 }
 
+
+def bakery_icon(ctx, x, y, s=1.0):
+    """22 Dec 2026: Basil's bakery mark (no lettering): a golden loaf under a red star, in a round badge"""
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.arc(0, 0, 70, 0, 6.3); fs(ctx, '#fff8e1', '#c62828', 8)
+    ellipse(ctx, 0, 18, 46, 26); fs(ctx, '#e0a050', lw=5)
+    for k in (-1, 0, 1): ctx.move_to(k * 18 - 8, 6); ctx.line_to(k * 18 + 8, 26); src(ctx, '#8d5524'); ctx.set_line_width(4); ctx.stroke()
+    import math as _m
+    for k in range(10):
+        a = -_m.pi / 2 + k * _m.pi / 5; r = 24 if k % 2 == 0 else 10
+        (ctx.move_to if k == 0 else ctx.line_to)(r * _m.cos(a), -26 + r * _m.sin(a))
+    ctx.close_path(); src(ctx, '#e53935'); ctx.fill()
+    ctx.restore()
+
 class Character:
     def __init__(self, spec):
         self.s = spec
@@ -583,6 +597,27 @@ class Character:
             rrect(ctx, -46, -110, 48, 56, 10); fs(ctx, '#ffffff', lw=3); ellipse(ctx, -22, -108, 20, 6); src(ctx, '#d7a86e'); ctx.fill()
             ctx.move_to(58, -200); ctx.line_to(14, -150); ctx.line_to(58, -100); src(ctx, '#43a047'); ctx.set_line_width(34); ctx.stroke()
             ctx.arc(14, -150, 18, 0, 6.3); src(ctx, '#ffdbac'); ctx.fill()
+        elif prop == 'casserole':   # 22 Dec 2026: Grandpa's beige casserole in an oval dish, steaming
+            ctx.scale(2.1, 2.1)
+            ellipse(ctx, 0, -30, 120, 44); fs(ctx, '#ffffff', lw=6); ellipse(ctx, 0, -44, 100, 30); src(ctx, '#d7c29e'); ctx.fill()
+            for k in range(5): ellipse(ctx, -60 + k * 30, -48 + 6 * (k % 2), 14, 8); src(ctx, '#c4a97c'); ctx.fill()
+            for k in range(2): ph = (t * 0.8 + k / 2) % 1; ctx.arc(-30 + k * 60, -90 - ph * 70, 12 + ph * 10, 0, 6.3); src(ctx, '#ffffff', 0.6 * (1 - ph)); ctx.fill()
+        elif prop == 'foam':   # 22 Dec 2026: Kofi's fancy wobbling foam in a tall coupe glass
+            ctx.scale(1.8, 1.8)
+            ctx.move_to(0, 0); ctx.line_to(0, -90); src(ctx, OUT); ctx.set_line_width(10); ctx.stroke(); ellipse(ctx, 0, 0, 40, 10); fs(ctx, '#e0f7fa', lw=5)
+            ctx.move_to(-70, -140); ctx.curve_to(-60, -80, 60, -80, 70, -140); ctx.close_path(); fs(ctx, '#e0f7fa', lw=6)
+            w = 1 + 0.12 * math.sin(t * 7)
+            ctx.save(); ctx.translate(0, -140); ctx.scale(w, 2 - w)
+            for dx, r in ((-36, 34), (0, 46), (36, 34)): ctx.arc(dx, -20, r, 0, 6.3); src(ctx, '#c5e1a5'); ctx.fill_preserve(); src(ctx, OUT); ctx.set_line_width(4); ctx.stroke()
+            ctx.restore(); ctx.arc(10, -210 + 6 * math.sin(t * 7), 9, 0, 6.3); src(ctx, '#e91e63'); ctx.fill()
+        elif prop == 'cake_box':   # 22 Dec 2026: a white bakery cake box tied with red string, the bakery's loaf-and-star icon on the side (no lettering)
+            rrect(ctx, -120, -200, 240, 190, 10); fs(ctx, '#ffffff', lw=6)
+            ctx.move_to(0, -200); ctx.line_to(0, -10); ctx.move_to(-120, -105); ctx.line_to(120, -105); src(ctx, '#e53935'); ctx.set_line_width(7); ctx.stroke()
+            bakery_icon(ctx, 0, -110, 1.05)
+        elif prop == 'car_key':   # 22 Dec 2026: a big shiny car key fob on a ring
+            ctx.arc(0, -150, 26, 0, 6.3); src(ctx, '#bdbdbd'); ctx.set_line_width(8); ctx.stroke()
+            rrect(ctx, -40, -130, 80, 120, 26); fs(ctx, '#212121', lw=5)
+            for yy in (-100, -60): ctx.arc(0, yy, 12, 0, 6.3); src(ctx, '#e53935'); ctx.fill()
         elif prop == 'paddle':
             rrect(ctx, -11, -330, 22, 420, 10); fs(ctx, '#8d6e63', lw=6)
             for yy in (-400, 70): ellipse(ctx, 0, yy, 56, 96); fs(ctx, '#ffca28', lw=7)

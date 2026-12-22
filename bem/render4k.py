@@ -398,7 +398,8 @@ def main():
         for p in parts: f.write(f"file '{os.path.abspath(p)}'\n")
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{WD}/parts.txt', '-i', f'{WD}/audio.wav',
                     '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-                    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
+                    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.7:level=false:attack=2:release=60',   # the limiter stops single-pass loudnorm overshooting to clipping (22 Dec 2026)
+                    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
                     '-shortest', '-movflags', '+faststart', out], check=True)
     print('done', out)
 
