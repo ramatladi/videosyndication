@@ -81,6 +81,7 @@ def metadata(plan, it, P, timing=None):
 
 SIZES = {'short': (2160, 3840), 'video': (3840, 2160)}
 LIMITS = {'short': 179.0, 'video': 300.0}
+MAX_BYTES = 90 * 1024 * 1024   # acne-manifest-sync skips anything larger, so the post would never go out
 
 
 def gate(it, mp4, out):
@@ -97,6 +98,8 @@ def gate(it, mp4, out):
         errs.append(f"size {v['width']}x{v['height']}")
     if dur > LIMITS[it['format']]:
         errs.append(f'length {dur:.1f}s')
+    if os.path.getsize(mp4) > MAX_BYTES:
+        errs.append(f'file {os.path.getsize(mp4) / 1048576:.0f} MB, over the publisher\'s 90 MB limit')
     if not a or a[0].get('sample_rate') != '48000':
         errs.append('audio missing or not 48 kHz')
     if v.get('codec_name') != 'h264' or v.get('pix_fmt') != 'yuv420p':
