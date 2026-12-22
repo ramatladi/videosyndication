@@ -59,13 +59,17 @@
    "type": "curve",
    "params": {
     "kind": "decay",
-    "x_start": "hatching",
+    "x_start": "day 4",
     "x_label": "day 10",
     "y_label": "click threshold",
     "markers": [
      {
-      "x": 0.55,
-      "label": "first responses: days 4 to 8"
+      "x": 0.03,
+      "label": "first responses"
+     },
+     {
+      "x": 0.95,
+      "label": "adult level"
      }
     ]
    },
@@ -101,5 +105,5 @@
    "say": "And inside the egg? Sounds did make eggs vibrate, but too weakly for the birds' touch sensors to detect. So talking to embryos with sound is very unlikely. Other species still need testing."
   }
  ],
- "rev": 2
+ "rev": 3
 }

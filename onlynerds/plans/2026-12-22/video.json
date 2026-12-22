@@ -19,25 +19,6 @@
  ],
  "scenes": [
   {
-   "type": "stat",
-   "params": {
-    "value": "all aligned",
-    "label": "an ordinary magnet"
-   },
-   "chapter": "Magnets that agree",
-   "say": "Think of a magnet as a grid of tiny arrows called spins. In an ordinary magnet, neighbors simply want to point the same way, so the whole grid settles into one tidy pattern."
-  },
-  {
-   "type": "versus",
-   "params": {
-    "left": "pair that agrees",
-    "right": "pair that disagrees",
-    "mode": "spin"
-   },
-   "chapter": "What is a spin glass",
-   "say": "A spin glass is different. Each pair of spins is linked by a fixed rule, chosen at random. Some pairs want to agree. Others want to disagree. It's a magnet with a built-in disagreement."
-  },
-  {
    "type": "loop",
    "params": {
     "steps": [
@@ -47,7 +28,8 @@
     ],
     "label": "frustrated"
    },
-   "say": "Those rules frustrate one another. Follow them around a loop and one is always broken. No arrangement can satisfy every interaction at once."
+   "say": "In an ordinary magnet, neighboring spins simply want to point the same way. A spin glass is different. Each pair is linked by a fixed rule chosen at random: some pairs want to agree, others want to disagree. Follow those rules around a loop and one is always broken, so no arrangement can satisfy every interaction at once.",
+   "chapter": "What is a spin glass"
   },
   {
    "type": "surface",
@@ -58,26 +40,7 @@
     "y_label": "arrangement"
    },
    "chapter": "A rugged landscape",
-   "say": "So the system gets stuck. Picture a rugged landscape of energy with countless valleys. As it cools, the spin glass drops into one valley and can't easily climb out to find a better one."
-  },
-  {
-   "type": "network",
-   "params": {
-    "layers": [
-     1,
-     2,
-     4,
-     8
-    ],
-    "labels": [
-     "start",
-     "branch",
-     "branch",
-     "states"
-    ]
-   },
-   "chapter": "A tree of states",
-   "say": "Theory predicts something elegant about those valleys. The frozen arrangements should organize like a family tree, with big branches splitting into smaller and smaller ones."
+   "say": "So the system gets stuck. Picture a rugged landscape of energy with countless valleys. As it cools, the spin glass drops into one valley and can't easily climb out to find a better one. Every valley is a different frozen arrangement of spins."
   },
   {
    "type": "bars",
@@ -95,7 +58,8 @@
     "unit": "",
     "hide_values": true
    },
-   "say": "That tree has a strange rule, called ultrametric. Pick any three arrangements and measure how different each pair is. The two largest differences always come out equal."
+   "say": "Theory predicts the frozen arrangements organize like a family tree, with big branches splitting into smaller ones. That tree has a strange rule, called ultrametric. Pick any three arrangements and measure how different each pair is. The two largest differences always come out equal.",
+   "chapter": "A tree of states"
   },
   {
    "type": "stat",
@@ -104,7 +68,7 @@
     "label": "atomic gases as spins"
    },
    "chapter": "The experiment",
-   "say": "To watch this happen, researchers held fifteen tiny clouds of atomic gas in beams of laser light called optical tweezers. Each cloud acted as one spin."
+   "say": "To watch this happen, researchers held fifteen tiny clouds of atomic gas in beams of laser light called optical tweezers. Each cloud acted as one spin. Fifteen spins is small enough to follow every one of them."
   },
   {
    "type": "loop",
@@ -160,23 +124,17 @@
     "y_label": "entropy"
    },
    "chapter": "The tree appears",
-   "say": "Soon after the transition, the tree formed. Entropy, a measure of how many arrangements are still possible, fell sharply as the spins locked in."
+   "say": "Soon after the transition, the tree formed. Entropy, a measure of how many arrangements are still possible, fell sharply as the spins locked in. The branches of the predicted tree appeared within this sharp drop."
   },
   {
-   "type": "network",
+   "type": "loop",
    "params": {
-    "layers": [
-     1,
-     2,
-     4,
-     8
+    "steps": [
+     "one spin flips",
+     "a branch splits",
+     "branches shift and join"
     ],
-    "labels": [
-     "root",
-     "split",
-     "shift",
-     "join"
-    ]
+    "label": "slow rearranging"
    },
    "chapter": "One flip at a time",
    "say": "Then came the slow part. Rare single spin flips split branches of the tree, shifted them, and joined them back together, one flip at a time."
@@ -190,7 +148,7 @@
     "left_value": 2,
     "right_value": 1
    },
-   "say": "Not every spin joined in. A backbone of strongly constrained spins stayed put once ordered. The branching came from weakly constrained spins, the ones with the least pulling on them."
+   "say": "Not every spin joined in. A backbone of strongly constrained spins stayed put once ordered. The branching came from weakly constrained spins, the ones with the least pulling on them. So the shape of the tree was set by the spins that were least sure of themselves."
   },
   {
    "type": "stat",
@@ -201,13 +159,22 @@
    "say": "This slow rearranging lasted for up to five interaction times, the time it takes spins to feel one another."
   },
   {
-   "type": "particles",
+   "type": "curve",
    "params": {
-    "mode": "gas"
+    "kind": "logistic",
+    "x_start": "ordered",
+    "x_label": "8 ms",
+    "y_label": "disorder",
+    "markers": [
+     {
+      "x": 0.6,
+      "label": "heating"
+     }
+    ]
    },
    "chapter": "Melting back",
    "say": "After seven to eight milliseconds, heating took over and pushed the system back toward a disordered state. For a brief window, though, physicists saw a spin glass build its tree of states, flip by flip. It's a rare look at how a frustrated system finds its way."
   }
  ],
- "rev": 2
+ "rev": 3
 }
