@@ -1,0 +1,331 @@
+{
+ "format": "long",
+ "audience": "working",
+ "date": "2026-12-22",
+ "rev": 1,
+ "title": "Who chose the @ sign for email?",
+ "seo_title": "Working Life General Knowledge Quiz: Who Chose the @ Sign, Inflation and QWERTY",
+ "hook": "Who chose the at sign for email? And why is your keyboard laid out the way it is? Here are three facts for working life, and then a quiz.",
+ "summary": "A general knowledge quiz for working life, with three facts: who chose the @ sign for email (engineer Ray Tomlinson, on the ARPANET in 1971); how Statistics South Africa tracks inflation with a basket of goods and services; and where the QWERTY keyboard layout comes from. Then try five workplace quiz questions on HR, spreadsheets, compound interest, invoices and keyboard shortcuts.",
+ "keywords": [
+  "general knowledge quiz",
+  "who invented the @ sign in email",
+  "Ray Tomlinson email",
+  "how is inflation measured",
+  "CPI basket South Africa",
+  "QWERTY keyboard history",
+  "compound interest quiz",
+  "workplace quiz",
+  "money facts",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-22/",
+ "sources": [
+  {
+   "name": "NPR",
+   "url": "https://www.npr.org/sections/alltechconsidered/2016/03/07/469492182/in-memoriam-ray-tomlinson-who-put-the-sign-in-your-email"
+  },
+  {
+   "name": "Statistics South Africa",
+   "url": "https://www.statssa.gov.za/?p=17989"
+  },
+  {
+   "name": "Smithsonian Magazine",
+   "url": "https://www.smithsonianmag.com/innovation/fact-of-fiction-the-legend-of-the-qwerty-keyboard-49863249/"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "network",
+   "params": {
+    "layers": [
+     1,
+     4,
+     4,
+     1
+    ],
+    "labels": [
+     "computer one",
+     "Arpanet",
+     "Arpanet",
+     "computer two"
+    ]
+   },
+   "say": "Fact one. In nineteen seventy-one, an engineer called Ray Tomlinson sent messages between two computers on the Arpanet, an early forerunner of the internet.",
+   "chapter": "Ray Tomlinson's messages"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "user's name",
+    "right": "computer's name",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "He needed a way to separate a user's name from the name of their computer. So he picked the at sign, because it was rarely used.",
+   "chapter": "Why the at sign"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "@",
+    "label": "picked in 1971"
+   },
+   "say": "And the very first email? Tomlinson later said it was completely forgettable. But the little at sign he chose is now in every email address.",
+   "chapter": "A forgettable first email"
+  },
+  {
+   "type": "chip",
+   "params": {
+    "label": "the shopping basket",
+    "blocks": [
+     "food",
+     "rent",
+     "transport",
+     "services"
+    ]
+   },
+   "say": "Fact two is about money. Statistics South Africa measures consumer inflation by following the prices of a basket of goods and services that households buy.",
+   "chapter": "A basket of shopping"
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "linear",
+    "x_start": "then",
+    "x_label": "now",
+    "y_label": "basket price"
+   },
+   "say": "The basket holds everything from food to rent and transport. As the prices in it rise over time, that rise is what we call inflation.",
+   "chapter": "Tracking prices"
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "see how people spend",
+     "update the basket",
+     "track the prices"
+    ],
+    "label": "kept up to date"
+   },
+   "say": "The basket is updated from time to time, to match how people really spend their money.",
+   "chapter": "Updating the basket"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     391
+    ],
+    "labels": [
+     "products"
+    ],
+    "unit": "in the basket"
+   },
+   "say": "And it is a big basket. A recent update listed three hundred and ninety-one products.",
+   "chapter": "Three hundred and ninety-one products"
+  },
+  {
+   "type": "chip",
+   "params": {
+    "label": "your keyboard",
+    "blocks": [
+     "Q",
+     "W",
+     "E",
+     "R"
+    ]
+   },
+   "say": "Fact three. Look at the top row of letters on your keyboard. Q, W, E, R, T, Y. That Qwerty layout is about one hundred and fifty years old.",
+   "chapter": "The Qwerty keyboard"
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "step",
+    "x_start": "1868",
+    "x_label": "today",
+    "markers": [
+     {
+      "x": 0.05,
+      "label": "1868 patent"
+     },
+     {
+      "x": 0.1,
+      "label": "1874 on sale"
+     },
+     {
+      "x": 0.95,
+      "label": "today"
+     }
+    ]
+   },
+   "say": "It comes from typewriters built by Christopher Latham Sholes and his partners, who patented an early machine in eighteen sixty-eight. Remington began selling their typewriter in eighteen seventy-four.",
+   "chapter": "From typewriters"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "spin",
+    "left": "one idea",
+    "right": "another idea",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "So why were the letters arranged this way? Historians still debate it. Now, it is quiz time! Keep count of your score.",
+   "chapter": "Still a mystery"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In a workplace, what does HR stand for?",
+    "options": [
+     "Head of resources",
+     "Hourly rate",
+     "Human resources",
+     "Hiring register"
+    ],
+    "answer": 2
+   },
+   "say": "Question one. In a workplace, what does H R stand for? Is it head of resources, hourly rate, human resources, or hiring register? Have a think.",
+   "chapter": "Question 1: HR"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In a workplace, what does HR stand for?",
+    "options": [
+     "Head of resources",
+     "Hourly rate",
+     "Human resources",
+     "Hiring register"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is human resources. Human resources is the team that handles hiring, staff records, pay queries and workplace policies.",
+   "chapter": "Question 1: HR"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In a spreadsheet, what does =MAX(3,9,5) return?",
+    "options": [
+     "9",
+     "3",
+     "17",
+     "5"
+    ],
+    "answer": 0
+   },
+   "say": "Question two. In a spreadsheet, what does the formula, MAX of three, nine and five, return? Is it nine, three, seventeen, or five? Have a think.",
+   "chapter": "Question 2: spreadsheets"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In a spreadsheet, what does =MAX(3,9,5) return?",
+    "options": [
+     "9",
+     "3",
+     "17",
+     "5"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is 9. The MAX formula returns the largest value in the list, and here that is nine.",
+   "chapter": "Question 2: spreadsheets"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "You invest R1,000 at 10% interest, compounded once a year. What is it worth after two years?",
+    "options": [
+     "R1,200",
+     "R1,100",
+     "R1,220",
+     "R1,210"
+    ],
+    "answer": 3
+   },
+   "say": "Question three. You invest one thousand rand at ten percent interest, compounded once a year. What is it worth after two years? Is it one thousand two hundred rand, one thousand one hundred rand, one thousand two hundred and twenty rand, or one thousand two hundred and ten rand? Have a think.",
+   "chapter": "Question 3: compound interest"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "You invest R1,000 at 10% interest, compounded once a year. What is it worth after two years?",
+    "options": [
+     "R1,200",
+     "R1,100",
+     "R1,220",
+     "R1,210"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is R1,210. After one year it is one thousand one hundred rand. The second year adds ten percent of that, which is one hundred and ten rand, giving one thousand two hundred and ten rand.",
+   "chapter": "Question 3: compound interest"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "What is an invoice?",
+    "options": [
+     "A contract of employment",
+     "A document asking for payment for goods or services",
+     "A bank statement",
+     "A tax refund"
+    ],
+    "answer": 1
+   },
+   "say": "Question four. What is an invoice? Is it a contract of employment, a document asking for payment for goods or services, a bank statement, or a tax refund? Have a think.",
+   "chapter": "Question 4: invoices"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "What is an invoice?",
+    "options": [
+     "A contract of employment",
+     "A document asking for payment for goods or services",
+     "A bank statement",
+     "A tax refund"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is a document asking for payment for goods or services. A supplier sends an invoice to show what was supplied, how much is owed, and when payment is due.",
+   "chapter": "Question 4: invoices"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "On a Windows computer, which shortcut copies the selected text?",
+    "options": [
+     "Ctrl + V",
+     "Ctrl + X",
+     "Ctrl + C",
+     "Ctrl + P"
+    ],
+    "answer": 2
+   },
+   "say": "Last question! On a Windows computer, which shortcut copies the selected text? Is it control V, control X, control C, or control P? Have a think.",
+   "chapter": "Question 5: copy shortcut"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "On a Windows computer, which shortcut copies the selected text?",
+    "options": [
+     "Ctrl + V",
+     "Ctrl + X",
+     "Ctrl + C",
+     "Ctrl + P"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is Ctrl + C. Control C copies, control X cuts, control V pastes, and control P prints. So, how many did you get right?",
+   "chapter": "Question 5: copy shortcut"
+  }
+ ]
+}
