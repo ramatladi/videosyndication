@@ -1,0 +1,303 @@
+{
+ "format": "long",
+ "audience": "working",
+ "date": "2026-12-18",
+ "rev": 3,
+ "title": "The first barcode scanned in a shop was on chewing gum",
+ "seo_title": "Working Life Quiz and Facts: First Barcode, Task Switching and M-Pesa",
+ "hook": "What was the very first thing scanned with a barcode in a shop? A pack of chewing gum! Here are three facts for working life, and then a quiz.",
+ "summary": "A general knowledge quiz for working life, with three surprising facts: the first barcode scanned in a shop, the hidden cost of switching between tasks, and how M-Pesa turned basic phones into wallets in Kenya. Then try five quiz questions on CVs, salaries, spreadsheets, websites and loans.",
+ "keywords": [
+  "general knowledge quiz",
+  "working life quiz",
+  "first barcode scanned",
+  "multitasking and productivity",
+  "M-Pesa history",
+  "money facts",
+  "quiz with answers",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-18/",
+ "sources": [
+  {
+   "name": "HISTORY",
+   "url": "https://www.history.com/this-day-in-history/june-26/barcode-scanner-invention-first-use"
+  },
+  {
+   "name": "American Psychological Association",
+   "url": "https://www.apa.org/topics/research/multitasking"
+  },
+  {
+   "name": "Vodafone",
+   "url": "https://www.vodafone.com/news/newsroom/digital-society/m-pesa-created"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "globe",
+   "params": {
+    "points": 1,
+    "seed": 23,
+    "label": "Troy, Ohio, USA"
+   },
+   "chapter": "The first barcode scan",
+   "say": "Fact one. On the twenty-sixth of June, nineteen seventy-four, at a supermarket in Troy, Ohio, in the United States, a shop rang up an item with a barcode for the very first time."
+  },
+  {
+   "type": "chip",
+   "params": {
+    "label": "the shop till",
+    "blocks": [
+     "barcode",
+     "scanner",
+     "price",
+     "bill"
+    ]
+   },
+   "chapter": "A pack of chewing gum",
+   "say": "That item was a pack of Wrigley's Juicy Fruit gum. It became the first grocery item rung up with a Universal Product Code, the kind of barcode still printed on packs today."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "linear",
+    "x_start": "1949",
+    "x_label": "1974",
+    "markers": [
+     {
+      "x": 0.04,
+      "label": "1949: lines in the sand"
+     },
+     {
+      "x": 0.96,
+      "label": "1974: first scan"
+     }
+    ]
+   },
+   "chapter": "Lines in the sand",
+   "say": "But the idea was much older. Back in nineteen forty-nine, Joe Woodland sketched lines in the sand, inspired by Morse code. It took twenty-five more years to reach a shop till."
+  },
+  {
+   "type": "signals",
+   "params": {
+    "top": "task one",
+    "bottom": "task two",
+    "lock": false,
+    "label": "switching"
+   },
+   "chapter": "The cost of switching",
+   "say": "Fact two is about your working day. Each time you switch between tasks, your brain needs a moment to refocus on the new one."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "linear",
+    "x_start": "a few switches",
+    "x_label": "many switches",
+    "y_label": "time lost"
+   },
+   "chapter": "Small moments add up",
+   "say": "A single switch may cost only a fraction of a second. But when you switch often, all those little moments add up."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "up to 40%",
+    "label": "of productive time"
+   },
+   "chapter": "Up to 40 percent",
+   "say": "Psychologist David Meyer has said that this switching can eat as much as forty percent of someone's productive time. So, where you can, try to finish one task before you start the next."
+  },
+  {
+   "type": "globe",
+   "params": {
+    "points": 1,
+    "seed": 82050,
+    "label": "Kenya"
+   },
+   "chapter": "M-Pesa in Kenya",
+   "say": "Fact three is about money. In March two thousand and seven, the company Safaricom launched a service in Kenya called M-Pesa."
+  },
+  {
+   "type": "network",
+   "params": {
+    "layers": [
+     1,
+     1,
+     1
+    ],
+    "labels": [
+     "cash",
+     "local agent",
+     "SIM card"
+    ]
+   },
+   "chapter": "Cash on a SIM card",
+   "say": "Customers handed cash to a local agent, and the money was stored on their SIM card. In a way, the phone became a wallet."
+  },
+  {
+   "type": "chip",
+   "params": {
+    "label": "a simple phone",
+    "blocks": [
+     "money on SIM",
+     "send by text",
+     "pay anyone",
+     "no smartphone"
+    ]
+   },
+   "chapter": "Send money by text",
+   "say": "Then they could send that money to anyone, just by text message, even from a simple phone. The idea spread to other countries. Now, it is quiz time! Keep count of your score."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "On a job application, what does CV stand for?",
+    "options": [
+     "Career value",
+     "Certified vacancy",
+     "Curriculum vitae",
+     "Company verification"
+    ],
+    "answer": 2
+   },
+   "say": "Question one. On a job application, what does CV stand for? Is it career value, certified vacancy, curriculum vitae, or company verification? Have a think.",
+   "chapter": "Question 1: CV"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "On a job application, what does CV stand for?",
+    "options": [
+     "Career value",
+     "Certified vacancy",
+     "Curriculum vitae",
+     "Company verification"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is curriculum vitae. That is Latin for the course of life: a summary of your education and work.",
+   "chapter": "Question 1: CV"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "A salary is R12,000 a month before deductions. What is that for a full year?",
+    "options": [
+     "R144,000",
+     "R120,000",
+     "R124,000",
+     "R1,200,000"
+    ],
+    "answer": 0
+   },
+   "say": "Question two. A salary is twelve thousand rand a month, before deductions. What is that for a full year? Is it one hundred and forty-four thousand rand, one hundred and twenty thousand, one hundred and twenty-four thousand, or one million, two hundred thousand rand? Have a think.",
+   "chapter": "Question 2: a year's salary"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "A salary is R12,000 a month before deductions. What is that for a full year?",
+    "options": [
+     "R144,000",
+     "R120,000",
+     "R124,000",
+     "R1,200,000"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is R144,000. Twelve months, times twelve thousand rand, gives one hundred and forty-four thousand rand.",
+   "chapter": "Question 2: a year's salary"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In a spreadsheet, what does =SUM(A1:A3) do?",
+    "options": [
+     "Counts the cells A1 to A3",
+     "Finds the average of A1 to A3",
+     "Multiplies A1 by A3",
+     "Adds the values in cells A1 to A3"
+    ],
+    "answer": 3
+   },
+   "say": "Question three. In a spreadsheet, what does the formula sum, from A one to A three, do? Does it count the cells A one to A three, find their average, multiply A one by A three, or add the values in cells A one to A three? Have a think.",
+   "chapter": "Question 3: spreadsheets"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In a spreadsheet, what does =SUM(A1:A3) do?",
+    "options": [
+     "Counts the cells A1 to A3",
+     "Finds the average of A1 to A3",
+     "Multiplies A1 by A3",
+     "Adds the values in cells A1 to A3"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is: adds the values in cells A1 to A3. The sum function adds every number in the range, here A one, A two and A three.",
+   "chapter": "Question 3: spreadsheets"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "On a website, what does FAQ stand for?",
+    "options": [
+     "Fast answer query",
+     "Frequently asked questions",
+     "Final approval queue",
+     "Formal account question"
+    ],
+    "answer": 1
+   },
+   "say": "Question four. On a website, what does F A Q stand for? Is it fast answer query, frequently asked questions, final approval queue, or formal account question? Have a think.",
+   "chapter": "Question 4: FAQ"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "On a website, what does FAQ stand for?",
+    "options": [
+     "Fast answer query",
+     "Frequently asked questions",
+     "Final approval queue",
+     "Formal account question"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is frequently asked questions. An F A Q page lists questions people often ask, with their answers.",
+   "chapter": "Question 4: FAQ"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "What does it mean if a loan has a fixed interest rate?",
+    "options": [
+     "The rate stays the same for the agreed period",
+     "The rate changes every month",
+     "There is no interest to pay",
+     "The rate follows the share market"
+    ],
+    "answer": 0
+   },
+   "say": "Last question! What does it mean if a loan has a fixed interest rate? Does the rate stay the same for the agreed period, change every month, is there no interest to pay, or does the rate follow the share market? Have a think.",
+   "chapter": "Question 5: fixed interest"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "What does it mean if a loan has a fixed interest rate?",
+    "options": [
+     "The rate stays the same for the agreed period",
+     "The rate changes every month",
+     "There is no interest to pay",
+     "The rate follows the share market"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is: the rate stays the same for the agreed period. A fixed rate does not move for the agreed term, unlike a variable rate, which can rise or fall. So, how many did you get right?",
+   "chapter": "Question 5: fixed interest"
+  }
+ ]
+}

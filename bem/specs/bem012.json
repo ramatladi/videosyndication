@@ -1,0 +1,482 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9024,
+ "slug": "bem012",
+ "format": "video",
+ "title": "The Haggler",
+ "scene": "sled_hill",
+ "target_seconds": 139,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr024.master.wav",
+ "music_offset": 30,
+ "music_bpm": 124,
+ "dilemma": "always haggle (every price is just a starting point) vs a fair price is a fair price",
+ "youtube_title": "My uncle haggled my cocoa down to 50 cents. Then his car hit a snowbank ☕",
+ "description": "Uncle Vic has never paid full price for anything, not even his niece's hot cocoa. Then his car meets a snowbank, and the only help around is Pia.\nMoral: teach a kid to haggle, and one day she'll open at two hundred.\nMusic: \"Basalt Lantern\" by Saltglass Society (Mirage Tropical Records)\n\n#memes #comedy #cartoon #family #money",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "haggling",
+  "uncle",
+  "hot cocoa",
+  "winter",
+  "animation"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "vic",
+   "name": "Uncle Vic",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "short",
+    "color": "#9e9e9e"
+   },
+   "top": {
+    "color": "#ef6c00",
+    "pattern": "hoodie"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "cap:#1565c0",
+    "mustache:#757575"
+   ],
+   "shoes": "#4e342e"
+  },
+  {
+   "id": "pia",
+   "name": "Pia",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "curly",
+    "color": "#2b1d14"
+   },
+   "top": {
+    "color": "#00897b",
+    "pattern": "hoodie"
+   },
+   "bottom": "#5e35b1",
+   "accessories": [
+    "beanie:#e53935",
+    "scarf:#fdd835"
+   ],
+   "scale": 0.86
+  },
+  {
+   "id": "hollis",
+   "name": "Mr. Hollis",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "bald",
+    "color": "#ffffff"
+   },
+   "top": {
+    "color": "#c62828",
+    "pattern": "stripes",
+    "pattern_color": "#212121"
+   },
+   "bottom": "#3e2723",
+   "accessories": [
+    "beard:#f5f5f5",
+    "beanie:#2e7d32"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Uncle Vic once haggled with a parking meter. The meter lost. He has never paid full price for anything.",
+   "scene": "sled_hill",
+   "cast": [
+    "vic",
+    "pia"
+   ],
+   "shot": "W",
+   "acts": {
+    "vic": "hips"
+   },
+   "face": {
+    "vic": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "pia": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "His niece Pia runs a hot cocoa stand on the sledding hill. Two dollars a cup. To Pia, a fair price is a fair price.",
+   "shot": "pia",
+   "props": {
+    "pia": "mug"
+   },
+   "face": {
+    "pia": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Vic offered fifty cents. Pia said, it's two dollars, Uncle Vic. He said, sweetheart, two dollars is just where the conversation starts.",
+   "shot": "TWO",
+   "who": [
+    "vic",
+    "pia"
+   ],
+   "props": {
+    "vic": "cash"
+   },
+   "acts": {
+    "pia": "cross"
+   },
+   "face": {
+    "vic": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "pia": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Pia said, it's real chocolate, and I've been up since six. Vic said, what a lovely story. Fifty cents.",
+   "shot": "TWO",
+   "who": [
+    "vic",
+    "pia"
+   ],
+   "acts": {
+    "pia": "point",
+    "vic": "shrug"
+   },
+   "face": {
+    "pia": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "vic": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "She gave in. Vic drank the cheapest cocoa of his life, very loudly, so the whole hill could hear him win.",
+   "shot": "vic",
+   "props": {
+    "vic": "mug"
+   },
+   "face": {
+    "vic": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Next stop, the Christmas tree lot. Pia came along to watch a professional at work.",
+   "scene": "tree_lot",
+   "cast": [
+    "vic",
+    "pia",
+    "hollis"
+   ],
+   "shot": "W",
+   "acts": {
+    "hollis": "wave"
+   },
+   "face": {
+    "hollis": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "vic": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "pia": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Mr. Hollis wanted sixty dollars for a beautiful tree. Vic offered twenty, then stared at him without blinking for a full minute.",
+   "shot": "TWO",
+   "who": [
+    "vic",
+    "hollis"
+   ],
+   "acts": {
+    "vic": "cross"
+   },
+   "face": {
+    "vic": {
+     "eye": "big",
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "hollis": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Mr. Hollis blinked first. He said, fine. Twenty dollars gets you this one.",
+   "shot": "hollis",
+   "acts": {
+    "hollis": "point"
+   },
+   "face": {
+    "hollis": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "It was the size of a broccoli. Vic carried it to the car like a trophy.",
+   "shot": "vic",
+   "props": {
+    "vic": "mini_tree"
+   },
+   "acts": {
+    "vic": "arms_up"
+   },
+   "face": {
+    "vic": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Pia was studying. Not the trees. Uncle Vic.",
+   "shot": "pia",
+   "acts": {
+    "pia": "think"
+   },
+   "face": {
+    "pia": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Vic dropped Pia back at her stand, took his famous shortcut, and parked the car nose-first in a snowbank.",
+   "scene": "snow_ditch",
+   "cast": [
+    "vic"
+   ],
+   "shot": "W",
+   "face": {
+    "vic": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "vic"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "No tow truck until Tuesday. The only person nearby with a sled and a rope was a girl who sells cocoa.",
+   "shot": "vic",
+   "acts": {
+    "vic": "facepalm"
+   },
+   "face": {
+    "vic": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Pia said, I can pull you out. Two hundred dollars.",
+   "cast": [
+    "vic",
+    "pia"
+   ],
+   "shot": "TWO",
+   "who": [
+    "vic",
+    "pia"
+   ],
+   "acts": {
+    "pia": "hips"
+   },
+   "face": {
+    "pia": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "vic": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Vic's eyes lit up. Finally, a worthy opponent. One hundred, he said. One eighty, she said. They went back and forth for twenty minutes.",
+   "shot": "TWO",
+   "who": [
+    "vic",
+    "pia"
+   ],
+   "acts": {
+    "vic": "point",
+    "pia": "cross"
+   },
+   "face": {
+    "vic": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "pia": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He got her all the way down to forty dollars, and he was so proud, he danced right there in the snow. Pia danced too. She had her reasons.",
+   "shot": "W",
+   "acts": {
+    "vic": "arms_up",
+    "pia": "arms_up"
+   },
+   "face": {
+    "vic": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "pia": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 15
+  },
+  {
+   "spk": "nar",
+   "text": "Back at her stand, Pia counted forty dollars. She had planned to charge him fifty cents.",
+   "scene": "sled_hill",
+   "cast": [
+    "pia",
+    "vic"
+   ],
+   "shot": "pia",
+   "props": {
+    "pia": "cash"
+   },
+   "face": {
+    "pia": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "When Vic found out, he wasn't even mad. He was proud. He bought a cocoa, and paid full price, for the first time in his life.",
+   "shot": "TWO",
+   "who": [
+    "pia",
+    "vic"
+   ],
+   "props": {
+    "vic": "mug"
+   },
+   "face": {
+    "vic": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "pia": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Teach a kid to haggle, and one day she'll open at two hundred.",
+   "shot": "W",
+   "acts": {
+    "pia": "wave",
+    "vic": "wave"
+   },
+   "face": {
+    "pia": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "vic": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}

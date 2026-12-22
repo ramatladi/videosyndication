@@ -12,7 +12,7 @@ from scenes import draw_scene, draw_front, FLOOR_Y
 _EP0 = json.load(open(sys.argv[1])); CINEMA = _EP0.get('style') == 'cinema'
 if CINEMA:
     from hero import Hero
-    from worlds import draw_world, draw_world_front, GRADE
+    from worlds import draw_world, draw_world_front, parked_car, GRADE
 
 # ASPECT=landscape renders a 16:9 1920x1080 version (long-form YouTube); default is 9:16 1080x1920
 LANDSCAPE = os.environ.get('ASPECT', 'portrait') == 'landscape'
@@ -41,7 +41,7 @@ if CINEMA:
     EST = (0.96, 540, 1205) if LANDSCAPE else (1.0, 540, 1150)
 for k, (cid, ch) in enumerate(zip(IDS, CAST)):
     s = BASE * float(EP['cast'][k].get('scale', 1.0))
-    POS[cid] = (XS[k], FEET_Y, s)
+    POS[cid] = (XS[min(k, len(XS) - 1)], FEET_Y, s)   # cinema casts may have 5+ members; at most 4 share a place
 SPEC = {c['id']: c for c in EP['cast']}
 # per-line "cast" in the cartoon (non-cinema) style: only the listed characters are on screen, re-spaced across the frame
 ROSTER = (not CINEMA) and any(l.get('cast') for l in EP.get('lines', []))
@@ -309,6 +309,11 @@ def _draw_world(cset, ccast, cfront, t):
         cset.save(); cset.translate((1 - u) * span, 0); draw_scene(cset, nxt_sc, t); cset.restore()
     else:
         (draw_world if CINEMA else draw_scene)(cset, sc, t)
+        if CINEMA and sc == 'city_street' and EP.get('parking'):   # "parking": {"x", "color", "sign": [words]}; a line's "parked": false/true empties or fills the space from then on
+            pk = EP['parking']; kk = current_line(t); kk = 0 if kk is None else kk
+            if kk + 1 < len(LINES) and LINES[kk + 1]['scene'] == sc and (LINES[kk]['scene'] != sc or t >= LINES[kk + 1]['start'] - 0.45): kk += 1
+            full = next((EP['lines'][j]['parked'] for j in range(min(kk, len(EP['lines']) - 1), -1, -1) if 'parked' in EP['lines'][j]), True)
+            parked_car(cset, pk.get('x', 540), pk['color'] if full else None, pk.get('sign'))
     dz = dance_at(t)
     k = current_line(t); l = LINES[k] if k is not None else None
     speaking = l['spk'] if l and l['start'] <= t < l['end'] else []
@@ -360,8 +365,13 @@ def _draw_world(cset, ccast, cfront, t):
             bob = 10 * abs(math.sin(t * 9)); look = 1.0 if (cpos[cid][0] < POS[cid][0]) else -1.0
         if CINEMA and pan == 0 and l and l.get('cast') and cid in l['cast'] and k > 0 and cid not in present(k - 1) and t < l['start'] + 0.6 and LINES[k - 1]['scene'] == l['scene']:
             walking = True
+        prop = None
+        if CINEMA and l:   # "props" on a line: what each person carries from that line on, until the next "props" in the same place
+            for j in range(k, -1, -1):
+                if LINES[j]['scene'] != l['scene']: break
+                if 'props' in EP['lines'][j]: prop = EP['lines'][j]['props'].get(cid); break
         ctx.save(); ctx.translate(x, fy); ctx.rotate(rot); ctx.scale(s, s)
-        ch.draw(ctx, dict(t=t, talk=talk, gesture=gest, look=look, bob=bob, jump=jump, emotion=emo, walk=1.0 if walking else 0.0))
+        ch.draw(ctx, dict(prop=prop, t=t, talk=talk, gesture=gest, look=look, bob=bob, jump=jump, emotion=emo, walk=1.0 if walking else 0.0))
         ctx.restore()
     if nxt_sc:
         cfront.save(); cfront.translate(-u * 2080, 0); draw_front(cfront, sc, t, DESK); cfront.restore()
@@ -399,12 +409,15 @@ def cine_captions(ctx, t):
         it = EP.get('intro') or ['']
         a = clamp((t - 0.4) / 0.5) * clamp((INTRO + 0.2 - t) / 0.4)
         ctx.select_font_face('DejaVu Serif', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-        y = H * 0.42 if LANDSCAPE else H * 0.3
+        y = H * 0.78 if LANDSCAPE else H * 0.3
         g = cairo.LinearGradient(0, y - 140, 0, y + 140 + 60 * len(it)); g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(0.5, 0.05, 0.03, 0.02, 0.45 * a); g.add_color_stop_rgba(1, 0, 0, 0, 0)
         ctx.rectangle(0, y - 140, W, 280 + 60 * len(it)); ctx.set_source(g); ctx.fill()
         for i, row in enumerate(it):
             sz = (66 if LANDSCAPE else 70) if i == 0 else (44 if LANDSCAPE else 48)
-            ctx.set_font_size(sz); e = ctx.text_extents(row); x = (W - e.x_advance) / 2
+            ctx.set_font_size(sz); e = ctx.text_extents(row)
+            if e.x_advance > W * 0.9:  # shrink a long intro line so it never runs off the frame
+                sz = sz * W * 0.9 / e.x_advance; ctx.set_font_size(sz); e = ctx.text_extents(row)
+            x = (W - e.x_advance) / 2
             for d in range(10, 0, -2):
                 ctx.move_to(x + 2, y + 3); ctx.text_path(row); ctx.set_source_rgba(0, 0, 0, 0.08 * a); ctx.set_line_width(d); ctx.stroke()
             ctx.move_to(x, y); ctx.text_path(row); ctx.set_source_rgba(1, 0.96, 0.88, a) if i == 0 else ctx.set_source_rgba(1, 0.8, 0.45, a); ctx.fill()

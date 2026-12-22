@@ -7,7 +7,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/.." && pwd)"; NAME="$(b
 export WORK="/tmp/veritas_$NAME"; rm -rf "$WORK"; mkdir -p "$WORK" "$ROOT/out"
 # one-time setup: libraries, the voice model (GitHub release) and open-licence fonts (GitHub)
 command -v ffmpeg >/dev/null || apt-get install -y -q ffmpeg >/dev/null
-python3 -c "import kokoro_onnx, soundfile, PIL, numpy, pyloudnorm, cairosvg" 2>/dev/null || pip install -q --break-system-packages kokoro-onnx soundfile pillow numpy pyloudnorm cairosvg
+python3 -c "import kokoro_onnx, soundfile, PIL, numpy, pyloudnorm, cairosvg, cv2" 2>/dev/null || pip install -q --break-system-packages kokoro-onnx soundfile pillow numpy pyloudnorm cairosvg opencv-python-headless
 M=~/.cache/kokoro; mkdir -p $M
 [ -s $M/kokoro.onnx ] || curl -sSL -o $M/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
 [ -s $M/voices.bin ] || curl -sSL -o $M/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
@@ -16,6 +16,9 @@ F="$HERE/fonts"; mkdir -p "$F"
 for w in Bold SemiBold Medium Regular; do
   [ -s "$F/IBMPlexSans-$w.ttf" ] || curl -sSL -o "$F/IBMPlexSans-$w.ttf" https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans/fonts/complete/ttf/IBMPlexSans-$w.ttf
 done
+[ -s "$F/IBMPlexSansCondensed-Bold.ttf" ] || curl -sSL -o "$F/IBMPlexSansCondensed-Bold.ttf" https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans-condensed/fonts/complete/ttf/IBMPlexSansCondensed-Bold.ttf
+[ -s "$F/IBMPlexSerif-Bold.ttf" ] || curl -sSL -o "$F/IBMPlexSerif-Bold.ttf" https://raw.githubusercontent.com/IBM/plex/master/packages/plex-serif/fonts/complete/ttf/IBMPlexSerif-Bold.ttf
+[ -s "$F/SpaceGrotesk-Bold.ttf" ] || curl -sSL -o "$F/SpaceGrotesk-Bold.ttf" https://raw.githubusercontent.com/floriankarsten/space-grotesk/master/fonts/ttf/static/SpaceGrotesk-Bold.ttf
 python3 "$HERE/describe.py" "$JOB" > "$WORK/describe.json"
 echo "== voice"; python3 "$HERE/tts.py" "$JOB"
 echo "== render"; python3 "$HERE/render4k.py" "$JOB" "$ROOT/out/$NAME.mp4" | grep -v " frame "

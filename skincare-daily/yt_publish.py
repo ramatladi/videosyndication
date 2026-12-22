@@ -344,11 +344,55 @@ class Media:
         raise SystemExit('could not push to media; stopping so no state is lost')
 
 
+def replace_uploads(root, entries, chans, media):
+    """Delete each entry's current upload and clear its receipt and ledger row, so the normal queue in this same run
+    uploads the restaged (re-rendered) file into the same slot. Sello approved replacing weak uploads, 15 Dec 2026.
+    Refuses unless the receipt names a video id, that video belongs to the receipt's channel, and the entry's manifest
+    item is 'ready' again; nothing else is ever deleted."""
+    for entry in entries:
+        series, day, slug = entry.split('/')
+        base = os.path.join(root, series, day)
+        rpath, lpath = os.path.join(base, 'yt', slug + '.json'), os.path.join(base, 'receipt-ledger.json')
+        if not (os.path.exists(rpath) and os.path.exists(lpath)):
+            print(f'REPLACE {entry}: no receipt/ledger; skipped'); continue
+        r = json.load(open(rpath)); vid = r.get('video_id')
+        m = json.load(open(os.path.join(base, 'manifest.json')))
+        item = next((i for i in m.get('items', []) if i.get('slug') == slug), None)
+        ch = chans.get(r.get('handle'))
+        if not vid or item is None or item.get('status') != 'ready' or ch is None or not ch.ready():
+            print(f'REPLACE {entry}: nothing to replace or channel not ready; skipped'); continue
+        try:
+            d = ch.get('/youtube/v3/videos', {'part': 'snippet', 'id': vid})
+            owners = [x.get('snippet', {}).get('channelId') for x in d.get('items', [])]
+            if owners and owners != [ch.channel_id]:
+                print(f'REPLACE {entry}: {vid} is not on {ch.handle}; refused'); continue
+            if owners:
+                status, _, _ = req('DELETE', API + '/youtube/v3/videos?' + urllib.parse.urlencode({'id': vid}), None,
+                                   {'Authorization': 'Bearer ' + ch.token()})
+        except (Fail, Quota) as e:
+            print(f'REPLACE {entry}: {sanitize(e)}'); continue
+        kept = {k: r[k] for k in ('slug', 'handle', 'title', 'slot_sast') if k in r}
+        kept['replaced_ids'] = list(r.get('replaced_ids') or []) + [vid]
+        kept['replaced_at'] = iso(dt.datetime.now(dt.timezone.utc))
+        json.dump(kept, open(rpath + '.tmp', 'w'), indent=2); os.replace(rpath + '.tmp', rpath)
+        L = json.load(open(lpath))
+        for x in L['items']:
+            if x.get('manifest_slug') == slug:
+                x['youtube_id'] = None; x['publish_at'] = None; x['status'] = 'replacing'
+                if item.get('sha256'):
+                    x['media_sha256'] = item['sha256']
+        L['youtube_ids_recorded'] = sum(1 for x in L['items'] if x.get('youtube_id'))
+        json.dump(L, open(lpath + '.tmp', 'w'), indent=2); os.replace(lpath + '.tmp', lpath)
+        media.push([os.path.relpath(rpath, root), os.path.relpath(lpath, root)], f'yt: replace {entry} (deleted {vid})')
+        print(f'REPLACE {entry}: deleted {vid}; re-uploading the restaged file')
+
+
 def main(argv):
     if not argv or argv[0].startswith('-'):
         sys.exit(__doc__)
     root, since, max_up, dry, dirs = argv[0], '2026-11-08', 12, False, ['skincare-daily']
     immediate_slugs = set()
+    replace = []   # 'series/day/slug' entries whose current upload is deleted and re-uploaded from the restaged file
     veritas_handle = '@VeritasRecruitmentAgency'
     a = argv[1:]
     while a:
@@ -361,6 +405,11 @@ def main(argv):
             dry = True
         elif k == '--dirs':
             dirs = [d for d in a.pop(0).split(',') if d]
+        elif k == '--replace':
+            replace = [x.strip().strip('/') for x in a.pop(0).split(',') if x.strip()] if a else []
+            if not replace or any(not re.fullmatch(r'(skincare-daily|hiphoprnb|veritas)/\d{4}-\d\d-\d\d/[\w.-]+', x)
+                                  for x in replace):
+                sys.exit('--replace takes comma-separated series/YYYY-MM-DD/slug entries')
         elif k == '--publish-veritas-now':
             immediate_slugs = {slug.strip() for slug in a.pop(0).split(',')} if a else set()
             if not immediate_slugs or any(not re.fullmatch(r'vra[0-9]+', slug) for slug in immediate_slugs):
@@ -379,6 +428,8 @@ def main(argv):
     if not_ready:
         print('not signed in yet (skipped):', ', '.join(not_ready))
     now = dt.datetime.now(dt.timezone.utc)
+    if replace:
+        replace_uploads(root, replace, chans, media)
 
     # Work list, in slot order, across every series directory on the media branch.
     work = []
@@ -470,7 +521,8 @@ def main(argv):
             # Already on the channel? (exact title; or our marker from an interrupted attempt)
             if not r.get('video_id'):
                 ups = ch.recent_uploads()
-                same = [v for v, sn in ups.items() if sn.get('title') == it['title']]
+                gone = set(r.get('replaced_ids') or [])   # deleted by --replace; may still be listed for a while
+                same = [v for v, sn in ups.items() if sn.get('title') == it['title'] and v not in gone]
                 if r.get('status') == 'UPLOADING' and r.get('upload_marker'):
                     tagged = [v for v, tags in ch.tags_of(list(ups)).items() if r['upload_marker'] in tags]
                     if len(tagged) == 1:

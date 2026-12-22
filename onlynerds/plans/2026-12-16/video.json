@@ -1,0 +1,194 @@
+{
+ "format": "long",
+ "field": "Earth Science",
+ "url": "https://globalnewsflix.com/f/f1c4dc36b998576b/a-learned-controller-blocks-regime-changes-in-two-weather-models",
+ "title": "Can Tiny Nudges Stop Weather From Flipping?",
+ "seo_title": "Can We Control the Weather? Chaos Theory, the Lorenz Attractor and the Polar Vortex in 3D",
+ "hook": "Could a tiny nudge, at just the right moment, stop weather from flipping into a different state? In two simplified models, it can.",
+ "summary": "Can we control the weather? Not today, but a new study shows that small, well timed nudges can stop two simplified weather models, the chaotic Lorenz attractor and a model of the polar vortex, from flipping into another state.",
+ "keywords": [
+  "can we control the weather",
+  "Lorenz attractor explained",
+  "chaos theory explained",
+  "polar vortex explained",
+  "butterfly effect",
+  "sudden stratospheric warming",
+  "weather control",
+  "atmospheric science"
+ ],
+ "scenes": [
+  {
+   "type": "lorenz",
+   "params": {
+    "mode": "free",
+    "right": "wing one",
+    "left": "wing two"
+   },
+   "say": "Start with a famous model called Lorenz sixty three. It follows just three numbers, a stripped down description of a fluid heated from below. Trace them over time, and the path draws two wings. It circles one for a while, then jumps to the other, with no regular rhythm. That's chaos.",
+   "chapter": "A model that flips"
+  },
+  {
+   "type": "trace",
+   "params": {
+    "kind": "lorenz",
+    "threshold": "stay above"
+   },
+   "say": "Here's one of those three numbers on its own. Above the line, the model is on one wing. Below it, the model has flipped. Scientists call that a regime transition. The goal of this study was simple to state. Keep the model above the line.",
+   "chapter": "What a flip looks like"
+  },
+  {
+   "type": "vortex",
+   "params": {
+    "mode": "weaken"
+   },
+   "say": "The second model is closer to the real sky. High above the pole, winds circle in a giant whirl called the polar vortex. In the model it has two states, strong and weak, and random disturbances can knock it from one to the other. A drop from strong to weak stands in for a real event, called a sudden stratospheric warming.",
+   "chapter": "The polar vortex"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     3,
+     75
+    ],
+    "labels": [
+     "Lorenz model",
+     "vortex model"
+    ],
+    "unit": "numbers"
+   },
+   "say": "It's a bigger model, too. The Lorenz model tracks three numbers. The vortex model tracks seventy five, describing the wind and one giant wave at twenty five different heights.",
+   "chapter": "Three numbers vs seventy five"
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "forecast",
+     "check for flips",
+     "plan a nudge",
+     "apply it"
+    ],
+    "label": "every step"
+   },
+   "say": "One way to steer a system is to keep forecasting. At every step, run a batch of forecasts. Check whether any of them flips. If one does, work out a nudge that prevents it, apply it, and start again. It works, but all that forecasting takes a lot of computing.",
+   "chapter": "Steering by forecast"
+  },
+  {
+   "type": "network",
+   "params": {
+    "layers": [
+     3,
+     8,
+     2
+    ],
+    "labels": [
+     "state now",
+     "learned rules",
+     "push?"
+    ]
+   },
+   "say": "The other way is to learn in advance. The controller practices on the model, by trial and error, over thousands of short runs. In the end it has a small set of rules. It looks at the state right now and decides two things. Should I push at all? And if so, which way?",
+   "chapter": "Learning when to push"
+  },
+  {
+   "type": "lorenz",
+   "params": {
+    "mode": "controlled"
+   },
+   "say": "So does it work? In the Lorenz model, the trained controller kept the path on the target wing for the entire test. It never crossed over once. And the pushes are small. Each one is capped at about half the size of a typical forecast error.",
+   "chapter": "Holding the Lorenz model"
+  },
+  {
+   "type": "trace",
+   "params": {
+    "kind": "wind",
+    "threshold": "target line"
+   },
+   "say": "The vortex held, too. In one stretch, the wind in the model left alone collapsed, and then reversed, blowing at about twelve meters per second the other way. With the controller switched on, it stayed above thirty.",
+   "chapter": "Saving the vortex"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     27,
+     0,
+     26,
+     0
+    ],
+    "labels": [
+     "Lorenz",
+     "steered",
+     "vortex",
+     "steered"
+    ]
+   },
+   "say": "Now count the failures over the whole test. Left alone, the Lorenz model left its target side twenty seven times, and the vortex model did it twenty six times. With the trained controller, both counts were zero.",
+   "chapter": "Counting the flips"
+  },
+  {
+   "type": "vortex",
+   "params": {
+    "mode": "held"
+   },
+   "say": "And it's patient. In the vortex model, the final controller stepped in on only about three percent of days. That's roughly one day in every thirty. The rest of the time, it just watched.",
+   "chapter": "Mostly it waits"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     80,
+     760
+    ],
+    "labels": [
+     "Lorenz model",
+     "vortex model"
+    ],
+    "unit": "× faster"
+   },
+   "say": "To be fair, the forecasting method can match that perfect record, as long as it looks far enough ahead. The big difference is speed. While steering, the trained controller was about eighty times faster in the Lorenz model, and about seven hundred and sixty times faster in the vortex model.",
+   "chapter": "Why speed matters"
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "linear",
+    "kind2": "flat",
+    "label1": "forecasting",
+    "label2": "train first",
+    "color": "amber",
+    "color2": "cyan",
+    "x_label": "days steered",
+    "y_label": "total computing",
+    "markers": [
+     {
+      "x": 0.45,
+      "label": "684 days"
+     }
+    ]
+   },
+   "say": "There is a cost up front, because the controller has to train first. In the vortex model, training pays for itself after six hundred and eighty four days of steering, counted in model time. The longer you need to steer, the bigger the advantage.",
+   "chapter": "The cost up front"
+  },
+  {
+   "type": "globe",
+   "params": {
+    "points": 26,
+    "atmosphere": true,
+    "label": "real air: far more complex"
+   },
+   "say": "Now the limits. The real atmosphere needs vastly more than seventy five numbers. In these tests, the controller could also see the whole model perfectly. And the authors warn that in very large models, the computing could make the task impossible. So this is not weather control.",
+   "chapter": "The limits"
+  },
+  {
+   "type": "lorenz",
+   "params": {
+    "mode": "compare"
+   },
+   "say": "But the idea is striking. Even in a chaotic system, small pushes at the right moments can be enough to stop a flip. And learning when to push can replace a lot of forecasting.",
+   "chapter": "The big idea"
+  }
+ ]
+}

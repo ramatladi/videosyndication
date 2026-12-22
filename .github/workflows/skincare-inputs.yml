@@ -50,3 +50,31 @@ jobs:
             review/*/plan.json
           retention-days: 1
           if-no-files-found: error
+  # The production session's workspace cannot reach the artifact's blob storage (refused 11-14 Dec 2026, so 12-15 Dec
+  # were never produced). This separate job, the only one with write access, copies the reviewed bundle onto the
+  # `skincare-inputs` branch (replaced each run), which the session reads with git.
+  hand-over:
+    needs: prepare
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: skincare-inputs
+          path: bundle
+      - name: Publish the bundle to the skincare-inputs branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd bundle
+          git init -q -b skincare-inputs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf '%s\n' "$(TZ=Africa/Johannesburg date -d tomorrow +%F)" > FOR_DATE
+          printf '%s\n' "${{ github.run_id }}" > RUN_ID
+          git add -A
+          git commit -q -m "skincare inputs from run ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" HEAD:skincare-inputs

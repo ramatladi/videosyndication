@@ -1,0 +1,492 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9027,
+ "slug": "bem013",
+ "format": "video",
+ "title": "The Poach",
+ "scene": "bakery",
+ "target_seconds": 155,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr029.master.wav",
+ "music_offset": 30,
+ "music_bpm": 117,
+ "dilemma": "loyalty (stay with the people who taught you) vs ambition (chase the bigger offer; loyalty is a salary nobody has negotiated yet)",
+ "youtube_title": "A fancy hotel offered my baker friend triple pay. Then she opened their fridge ⭐",
+ "description": "Rosie bakes at the tiniest bakery in town. The Grand Hotel offers her triple pay to bake its famous Christmas cake. Then she opens the hotel's fridge.\nMoral: Lance tried to steal the baker. Now he can't even afford the cake.\nMusic: \"Cobalt Carousel\" by Disco Lantern Club (Mirage Tropical Records)\n\n#memes #comedy #cartoon #work #bakery",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "bakery",
+  "job offer",
+  "loyalty",
+  "work",
+  "animation"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "rosie",
+   "name": "Rosie",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "bun",
+    "color": "#4e2a1a"
+   },
+   "top": {
+    "color": "#f48fb1",
+    "pattern": "apron",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "bow:#e53935"
+   ]
+  },
+  {
+   "id": "basil",
+   "name": "Basil",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "bald",
+    "color": "#eeeeee"
+   },
+   "top": {
+    "color": "#fafafa",
+    "pattern": "apron",
+    "pattern_color": "#8d6e63"
+   },
+   "bottom": "#5d4037",
+   "accessories": [
+    "chef_hat",
+    "mustache:#eeeeee",
+    "glasses:#5d4037"
+   ]
+  },
+  {
+   "id": "lance",
+   "name": "Lance",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "short",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#c9a227",
+    "pattern": "suit",
+    "pattern_color": "#fff3c4"
+   },
+   "bottom": "#c9a227",
+   "accessories": [
+    "tie:#212121",
+    "mustache:#1a1a1a"
+   ],
+   "shoes": "#c9a227"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "A fancy hotel just offered Rosie triple pay, to steal her from the tiniest bakery in town.",
+   "scene": "bakery",
+   "cast": [
+    "rosie",
+    "basil"
+   ],
+   "shot": "W",
+   "face": {
+    "rosie": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "basil": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "The bakery has one oven, two chairs, and Basil, who taught Rosie everything. Including how to whisper to bread.",
+   "shot": "basil",
+   "props": {
+    "basil": "cookies"
+   },
+   "face": {
+    "basil": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The offer came from Lance, manager of the Grand Hotel. Gold suit. Gold watch. Somehow, gold shoes.",
+   "cast": [
+    "rosie",
+    "basil",
+    "lance"
+   ],
+   "shot": "lance",
+   "acts": {
+    "lance": "hips"
+   },
+   "face": {
+    "lance": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Lance said, come bake our famous Christmas cake. Triple pay. Your own oven. Forty of them, actually.",
+   "shot": "TWO",
+   "who": [
+    "rosie",
+    "lance"
+   ],
+   "props": {
+    "lance": "cash"
+   },
+   "face": {
+    "rosie": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "lance": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Rosie believes in loyalty: you stay with the people who taught you. Lance believes loyalty is just a salary nobody has negotiated yet.",
+   "shot": "TWO",
+   "who": [
+    "rosie",
+    "lance"
+   ],
+   "acts": {
+    "rosie": "cross"
+   },
+   "face": {
+    "rosie": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "lance": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "And Basil, the one man who should have begged her to stay, said, go. Chase it. Then he looked at his order book, and smiled a little too much.",
+   "shot": "basil",
+   "acts": {
+    "basil": "point"
+   },
+   "face": {
+    "basil": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So Rosie went, just to look. The Grand Hotel has a chandelier bigger than her entire bakery.",
+   "scene": "hotel_lobby",
+   "cast": [
+    "rosie",
+    "lance"
+   ],
+   "shot": "W",
+   "face": {
+    "rosie": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "lance": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "jump": [
+    "rosie"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Lance gave her the tour. The doorman has a doorman. The pillows have their own pillows.",
+   "shot": "lance",
+   "acts": {
+    "lance": "wave"
+   },
+   "face": {
+    "lance": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Then the kitchen. Forty ovens, a hundred pans, and not one person who whispers to bread.",
+   "scene": "hotel_kitchen",
+   "shot": "W",
+   "face": {
+    "rosie": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "lance": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Lance said, the famous cake, please. Exactly like last year. Guests fly in from all over for it.",
+   "shot": "TWO",
+   "who": [
+    "rosie",
+    "lance"
+   ],
+   "acts": {
+    "lance": "point",
+    "rosie": "think"
+   },
+   "face": {
+    "lance": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Rosie went to the big fridge to find butter, and froze. Stacked to the ceiling: white cake boxes. Every one with a little loaf and a red star.",
+   "scene": "hotel_kitchen_boxes",
+   "shot": "W",
+   "face": {
+    "rosie": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "lance": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "jump": [
+    "rosie"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Basil's star. For thirty years, Basil had baked them at four in the morning, before Rosie got in. Lance just put them on a silver plate.",
+   "shot": "TWO",
+   "who": [
+    "rosie",
+    "lance"
+   ],
+   "props": {
+    "rosie": "cake_box"
+   },
+   "face": {
+    "rosie": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "lance": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Lance hadn't come for a baker. He'd come to stop paying for cake.",
+   "shot": "lance",
+   "acts": {
+    "lance": "facepalm"
+   },
+   "face": {
+    "lance": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Rosie ran all the way back and told Basil everything. Basil didn't look surprised at all.",
+   "scene": "bakery",
+   "cast": [
+    "rosie",
+    "basil"
+   ],
+   "shot": "TWO",
+   "who": [
+    "rosie",
+    "basil"
+   ],
+   "acts": {
+    "rosie": "point"
+   },
+   "face": {
+    "basil": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "rosie": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "When Lance came for this year's three hundred cakes, Basil and Rosie had a new price for him. Triple.",
+   "scene": "bakery_boxes",
+   "cast": [
+    "rosie",
+    "basil",
+    "lance"
+   ],
+   "shot": "W",
+   "face": {
+    "rosie": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "basil": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "lance": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Lance paid. And that night the tiny bakery danced until midnight. Even Lance danced. Gold shoes and all.",
+   "shot": "W",
+   "acts": {
+    "rosie": "arms_up",
+    "basil": "arms_up"
+   },
+   "face": {
+    "rosie": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "basil": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "lance": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 15
+  },
+  {
+   "spk": "nar",
+   "text": "Rosie kept her job. Basil fixed his roof. And the Grand Hotel still serves the famous cake, on a silver plate.",
+   "cast": [
+    "rosie",
+    "basil"
+   ],
+   "shot": "TWO",
+   "who": [
+    "rosie",
+    "basil"
+   ],
+   "props": {
+    "rosie": "cake_box"
+   },
+   "face": {
+    "rosie": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "basil": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Lance tried to steal the baker. Now he can't even afford the cake.",
+   "shot": "W",
+   "acts": {
+    "rosie": "wave",
+    "basil": "wave"
+   },
+   "face": {
+    "rosie": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "basil": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}

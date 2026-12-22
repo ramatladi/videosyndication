@@ -244,6 +244,7 @@ class Renderer:
     def auto_fit(self, fn, dur, p, samples=14):
         """Scale (never enlarge) and nudge a whole scene once so every frame of it stays inside the safe area."""
         self.fit_s, self.fit_dx, self.fit_dy = 1.0, 0.0, 0.0
+        self.items, self.overlays, self.fit_box = [], [], None  # nothing left over from the previous scene
         boxes = []
         for i in range(samples):
             fn(self, dur * (i + 0.5) / samples, dur, p)
@@ -573,15 +574,19 @@ def s_surface(R, t, dur, p):
 
 
 def s_curve(R, t, dur, p):
-    """A growing curve on 3D axes: 'exp', 'logistic', 'decay', 'sine', 'linear', 'step'. Markers: [{"x":0..1,"label":".."}].
+    """A growing curve on 3D axes: 'exp', 'logistic', 'decay', 'sine' ("cycles": 1-8, default 2), 'linear', 'step'. Markers: [{"x":0..1,"label":".."}].
+    'valley' = the critical benefit-to-cost ratio 8 + 2t + 4/t for t = 0.15..12 (steep fall, lowest at x = 0.107, slow climb).
+    "x_label"/"x_start" name the right/left end of the axis.
     "level": 0..1 caps the main curve (e.g. 0.66 for 66% on a 0-100% axis; add "y_label").
-    Compare two curves: "kind2" ('slow', 'early', 'logistic', 'linear', 'exp', 'decay', 'loser' = rises with the first then dies away: a competition one side wins), "label1", "label2", "color2"."""
+    Compare two curves: "kind2" ('slow', 'flat', 'early', 'logistic', 'linear', 'exp', 'decay', 'loser' = rises with the first then dies away: a competition one side wins), "label1", "label2", "color2"."""
     R.set_camera(yaw=0.35 + 0.12 * math.sin(t * 0.4), pitch=0.22, dist=6.2, target=(0, 0.3, 0))
     kind = p.get("kind", "logistic")
-    xs = np.linspace(0, 1, 120)
+    xs = np.linspace(0, 1, 240)
+    cyc = max(1.0, min(8.0, float(p.get("cycles", 2))))  # sine: full waves across the axis (default 2)
     f = {"exp": lambda x: (np.exp(3.2 * x) - 1) / (math.exp(3.2) - 1), "logistic": lambda x: 1 / (1 + np.exp(-10 * (x - 0.45))),
-         "decay": lambda x: np.exp(-4 * x), "sine": lambda x: 0.5 + 0.45 * np.sin(4 * math.pi * x), "linear": lambda x: x,
-         "step": lambda x: (x > 0.5).astype(float) * 0.85 + 0.05}.get(kind, lambda x: x)
+         "decay": lambda x: np.exp(-4 * x), "sine": lambda x: 0.5 + 0.45 * np.sin(2 * cyc * math.pi * x), "linear": lambda x: x,
+         "step": lambda x: (x > 0.5).astype(float) * 0.85 + 0.05,
+         "valley": lambda x: (8 + 2 * (0.15 + 11.85 * x) + 4 / (0.15 + 11.85 * x)) / 35}.get(kind, lambda x: x)
     ys = f(xs) * float(p.get("level", 1.0))  # "level": where the main curve levels off, as a share of the axis
     Wd, Ht = 3.6, 2.2
     ox, oy = -Wd / 2, -0.9
@@ -598,7 +603,7 @@ def s_curve(R, t, dur, p):
         R.line(a, b, color, 0.035)
     if p.get("kind2"):  # a second curve to compare against (e.g. "trained start" vs "random start")
         f2 = {"exp": lambda x: (np.exp(3.2 * x) - 1) / (math.exp(3.2) - 1), "logistic": lambda x: 1 / (1 + np.exp(-10 * (x - 0.45))),
-              "slow": lambda x: 0.55 * x + 0.25, "early": lambda x: 0.35 + 0.3 * x, "linear": lambda x: x,
+              "slow": lambda x: 0.55 * x + 0.25, "flat": lambda x: 0.45 + 0 * x, "early": lambda x: 0.35 + 0.3 * x, "linear": lambda x: x,
               "decay": lambda x: np.exp(-4 * x),
               "loser": lambda x: 0.6 / (1 + np.exp(-12 * (x - 0.3))) * np.exp(-5 * np.clip(x - 0.42, 0, None))}.get(p["kind2"], lambda x: x)
         ys2 = f2(xs)
@@ -619,6 +624,8 @@ def s_curve(R, t, dur, p):
             R.sphere(q, 0.055, "white", 0.9, glow=True)
     if p.get("x_label"):
         R.label((ox + Wd, oy - 0.3, 0), p["x_label"], "white", 0.026)
+    if p.get("x_start"):  # what the left end of the axis means
+        R.label((ox + 0.25, oy - 0.3, 0), p["x_start"], "white", 0.026)
     if p.get("y_label"):
         R.label((ox, oy + Ht + 0.45, 0), p["y_label"], "white", 0.026)
     for mk in p.get("markers", [])[:3]:
@@ -651,7 +658,7 @@ def s_bars(R, t, dur, p):
             (ax, az), (bx, bz) = corners[k], corners[(k + 1) % 4]
             R.poly([(ax, y0, az), (bx, y0, bz), (bx, y1, bz), (ax, y1, az)], c, 0.95)
         R.poly([(cx_, y1, cz) for cx_, cz in corners], c, 0.95)
-        if h > 0.05 and not p.get("hide_values"):
+        if (h > 0.05 or (v == 0 and t > 0.6 + 0.25 * i)) and not p.get("hide_values"):
             unit = p.get("unit", "")
             txt = f"{vals[i]:g}{(' ' + unit) if unit else ''}"
             R.label((x, y1 + 0.3, 0), txt, c, 0.03)
@@ -1118,7 +1125,338 @@ def s_signals(R, t, dur, p):
     R.label((0, -1.75, 0), tag if (in_step == lock) else ("drifting into step" if lock else "drifting apart"),
             "green" if in_step else "white", 0.03)
 
-SCENES = {"signals": s_signals, 
+def s_race(R, t, dur, p):
+    """A race of burning fuses, one per possible outcome, all lit at once; the first to burn out lights its lamp and is the
+    result: {"labels":["A 50%",..], "speeds":[0.5,0.3,0.2], "runs":[[0.6,1.3,0.9],..]} (fuse lengths for each run, shown
+    one after another), "label": ".."."""
+    R.set_camera(yaw=0.16 * math.sin(0.35 * t), pitch=0.2, dist=6.2, target=(0, 0, 0))
+    speeds = [float(v) for v in p.get("speeds", [0.5, 0.3, 0.2])][:4]
+    runs = p.get("runs") or [[0.6, 1.3, 0.9]]
+    seg = dur / len(runs)
+    k = min(len(runs) - 1, int(t / seg))
+    lens, tt = [float(v) for v in runs[k]], t - k * seg
+    n = min(len(speeds), len(lens))
+    times = [lens[i] / speeds[i] for i in range(n)]
+    win = min(range(n), key=lambda i: times[i])
+    burn = min(1.0, max(0.0, (tt - 0.12 * seg) / (0.5 * seg)))  # share of the race run so far
+    tau, done = burn * times[win], burn >= 1.0
+    scale = 3.1 / max(max(r) for r in runs)
+    x0, lit = -1.75, tt > 0.12 * seg
+    for i in range(n):
+        y, c = ((n - 1) / 2 - i) * 1.15 - 0.1, SEQ[i]
+        xe, xb = x0 + lens[i] * scale, x0 + min(lens[i], speeds[i] * tau) * scale
+        R.line((x0, y, 0), (xe, y, 0), "grey", 0.02, 0.45)  # the burnt path
+        if xe - xb > 0.01:
+            R.line((xb, y, 0), (xe, y, 0), c, 0.085)
+        on = done and i == win
+        pulse = 1 + 0.07 * math.sin(6 * t)
+        R.sphere((xe + 0.2, y, 0), 0.19 * (pulse if on else 1), "amber" if on else (0.25, 0.29, 0.36), glow=on)
+        if on:
+            for q in range(10):
+                a = 2 * math.pi * q / 10 + 0.5 * t
+                R.line((xe + 0.2 + 0.28 * math.cos(a), y + 0.28 * math.sin(a), 0),
+                       (xe + 0.2 + 0.38 * math.cos(a), y + 0.38 * math.sin(a), 0), "amber", 0.025)
+        if lit and not done:
+            R.sphere((xb, y, 0), 0.075, "orange", glow=True)
+            for q in range(7):
+                u = (t * 2.3 + q * 0.37) % 1.0
+                a = 2.4 * q + 5 * t
+                R.sphere((xb - 0.28 * u, y + 0.16 * u * math.sin(a), 0.16 * u * math.cos(a)), 0.022, "amber", 1 - u)
+        lab = (p.get("labels") or [])[i:i + 1]
+        if lab:
+            R.label((x0 + 0.35, y + 0.4, 0), lab[0], c, 0.03)
+        if on:
+            R.label((xe + 0.2, y + 0.4, 0) if xe > x0 + 1.4 else (xe + 0.95, y, 0), "wins", "amber", 0.03)
+    if p.get("label"):
+        R.label((0, 2.0, 0), p["label"], "white", 0.03)
+
+
+def s_tally(R, t, dur, p):
+    """Repeated trials dropping one ball each into its outcome's stack until the shares show: {"values":[50,30,20],
+    "labels":["A","B","C"]} (whole numbers, 120 balls at most in all)."""
+    R.set_camera(yaw=0.2 + 0.12 * math.sin(0.3 * t), pitch=0.2, dist=6.4, target=(0, 0.9, 0))
+    vals = [int(v) for v in p.get("values", [50, 30, 20])][:4]
+    order = np.random.default_rng(4).permutation([i for i, v in enumerate(vals) for _ in range(v)])
+    span, fall = dur * 0.72, 0.55
+    n, cnt, landed = len(vals), [0] * len(vals), [0] * len(vals)
+    gap, d, per = 3.9 / n, 0.215, 5
+    for q, i in enumerate(order):
+        t0 = 0.3 + span * q / len(order)
+        if t < t0:
+            break
+        j = cnt[i]; cnt[i] += 1
+        x = (i - (n - 1) / 2) * gap + (j % per - (per - 1) / 2) * d
+        y = (j // per) * d + 0.1
+        u = min(1.0, (t - t0) / fall)
+        landed[i] += u >= 1
+        R.sphere((x, y + (2.65 - y) * (1 - u * u), 0), 0.1, SEQ[i])
+    for i in range(n):
+        x = (i - (n - 1) / 2) * gap
+        R.line((x - 0.6, -0.02, 0), (x + 0.6, -0.02, 0), "grey", 0.03)
+        R.label((x, -0.35, 0), (p.get("labels") or [""] * n)[i], SEQ[i], 0.03)
+        R.label((x, 3.1, 0), str(landed[i]), SEQ[i], 0.04)
+    if sum(landed) == len(order):  # keep the finished tally alive
+        a = 0.8 * t
+        R.sphere((1.9 * math.cos(a), -0.02, 0.5 + 0.4 * math.sin(a)), 0.035, "white", 0.8, glow=True)
+
+
+def s_star(R, t, dur, p):
+    """A star network: one hub linked to every leaf, each a helper (cyan) or a free rider (amber). "mode":
+    'pay' (every helper sends a benefit to each neighbour, free riders send nothing), 'updates' (first 'death first': a leaf
+    dies and the hub's copy fills it; then from "switch" (0..1) 'birth first': a leaf's offspring replaces the hub),
+    'mix' (leaves copy a helper hub, then the well paid hub reproduces most). "leaves": 6..10."""
+    R.set_camera(yaw=0.12 * math.sin(0.3 * t), pitch=1.0 + 0.04 * math.sin(0.4 * t), dist=6.2)
+    n, mode = max(4, min(10, int(p.get("leaves", 8)))), p.get("mode", "pay")
+    at = [np.array([1.75 * math.cos(2 * math.pi * i / n + 0.2), 0, 1.75 * math.sin(2 * math.pi * i / n + 0.2)]) for i in range(n)]
+    col2 = {1: "cyan", 0: "amber"}
+    hub = 1 if mode != "updates" else 0
+    leaf = [1 if i % 3 == 1 else 0 for i in range(n)] if mode != "updates" else [1 if i % 2 else 0 for i in range(n)]
+    sw = float(p.get("switch", 0.5)) * dur
+    ev, tag = [], None  # events: (start, kind, leaf)
+    if mode == "updates":
+        step = max(1.7, (sw - 0.6) / 4)
+        ev = [(0.6 + step * k, "db", (1 + 2 * k) % n) for k in range(int((sw - 0.6) / step + 0.01))]
+        step2 = max(1.9, (dur - sw - 0.4) / 4)
+        ev += [(sw + 0.2 + step2 * k, "bd", (2 * k + 5 if k % 2 == 0 else 2 * k) % n) for k in range(int((dur - sw - 0.4) / step2 + 0.01))]
+        tag = "death first" if t < sw else "birth first"
+    elif mode == "mix":
+        todo = [i for i in range(n) if not leaf[i]][:-2]  # two free riders are left for the second half
+        step = max(1.0, (sw - 0.6) / max(1, len(todo)))
+        ev = [(0.6 + step * k, "db", i) for k, i in enumerate(todo) if 0.6 + step * (k + 1) <= sw + 0.1]
+        ev += [(sw + 0.3 + 0.75 * k, "out", (3 * k) % n) for k in range(max(0, int((dur - sw - 1.0) / 0.75)))]
+        tag = "leaves copy the hub" if t < sw else "the hub reproduces more often"
+    if mode == "updates" and t >= sw:
+        leaf = [i % 4 == 1 and 1 or 0 for i in range(n)]
+        leaf[5 % n] = 1
+    dead, travel = {}, []
+    for t0, kind, i in ev:
+        if mode == "updates" and (t0 < sw) != (t < sw):
+            continue
+        u = (t - t0) / {"db": 1.5, "bd": 1.6, "out": 0.7}[kind]
+        if u < 0:
+            break
+        if kind == "db":
+            if u >= 1:
+                leaf[i] = hub
+            else:
+                dead[i] = max(0.0, 1 - u / 0.35)
+                if u > 0.4:
+                    travel.append((at[i] * ease((u - 0.4) / 0.6), hub))
+        elif kind == "bd":
+            if u >= 1:
+                hub = leaf[i]
+            else:
+                travel.append((at[i] * (1 - ease(u)), leaf[i]))
+        elif u < 1:
+            travel.append((at[i] * ease(u), hub))
+        else:
+            leaf[i] = hub
+    for q in at:
+        R.line((0, 0, 0), q, "grey", 0.025, 0.7)
+    for i, q in enumerate(at):
+        k = dead.get(i, 1.0)
+        if i in dead:  # an empty place
+            ring = [q + np.array([0.2 * math.cos(a), 0, 0.2 * math.sin(a)]) for a in np.linspace(0, 2 * math.pi, 20)]
+            R.polyline(ring, "white", 0.018, 0.8, closed=True)
+        if k > 0.02:
+            R.sphere(q, 0.2 * k, col2[leaf[i]], k)
+    grown = 0.34 + (0.05 * sum(leaf) / n if mode == "mix" else 0) + 0.01 * math.sin(2.5 * t)
+    R.sphere((0, 0, 0), grown, col2[hub], glow=mode == "mix" and t >= sw)
+    for q, c in travel:
+        R.sphere(q + np.array([0, 0.3, 0]), 0.13, col2[c], glow=True)
+    if mode == "pay":
+        u = ease((t * 0.45) % 1.0)
+        for i, q in enumerate(at):
+            off = norm(np.cross(q, [0, 1, 0])) * 0.09
+            if hub and t > 0.8:
+                R.sphere(q * (0.2 + 0.68 * u) + off, 0.055, "green", glow=True)
+            if leaf[i] and t > 0.8:
+                R.sphere(q * (0.88 - 0.68 * u) - off, 0.055, "green", glow=True)
+        tag = p.get("label")
+    if tag:
+        R.label((0, 0, -2.55), tag, "white", 0.032)
+    R.label((-0.95, 0, 2.6), "helper", "cyan", 0.03)
+    R.label((0.95, 0, 2.6), "free rider", "amber", 0.03)
+
+
+# ---- Lorenz-63 (sigma 10, rho 28, beta 8/3), integrated for real (RK4, dt 0.01)
+def _lz(v):
+    x, y, z = v[..., 0], v[..., 1], v[..., 2]
+    return np.stack([10 * (y - x), x * (28 - z) - y, x * y - 8 / 3 * z], -1)
+
+
+def _lz_step(v, h=0.01):
+    a = _lz(v); b = _lz(v + h / 2 * a); c = _lz(v + h / 2 * b); d = _lz(v + h * c)
+    return v + h / 6 * (a + 2 * b + 2 * c + d)
+
+
+@lru_cache(maxsize=2)
+def _lorenz(controlled, steps=3600):
+    """(path, nudge steps). Controlled: whenever a look ahead shows X getting close to the other side, the best of a
+    set of small pushes (at most 0.9 in size, on a path some 40 across) is added to the state."""
+    v = np.array([1.0, 1.0, 20.0])
+    for _ in range(1530):
+        v = _lz_step(v)
+    while v[0] < 6:
+        v = _lz_step(v)
+    for _ in range(640):  # start early in a long stay on the right-hand wing
+        v = _lz_step(v)
+    rng, path, hits = np.random.default_rng(1), [], []
+    for k in range(steps):
+        if controlled and k % 10 == 0:
+            push = np.vstack([np.zeros(3), rng.normal(size=(300, 3))])
+            push[1:] *= (rng.random(300) ** 0.7 * 0.9 / np.linalg.norm(push[1:], axis=1))[:, None]
+            w, low = v + push, np.full(301, 1e9)
+            for _ in range(160):
+                w = _lz_step(w); low = np.minimum(low, w[:, 0])
+            if low[0] < 1.6:
+                i = int(np.argmax(low))
+                v = v + push[i]; hits.append(k)
+        v = _lz_step(v); path.append(v)
+    return np.array(path), tuple(hits)
+
+
+def _lz_draw(R, t, controlled, off=0.0, scale=0.078, rate=85, tail=420, ghost=True, skip=40):
+    P, hits = _lorenz(controlled)
+    Q = np.stack([P[:, 0] * scale + off, (P[:, 2] - 25) * scale, P[:, 1] * scale * 0.8], 1)
+    if ghost:  # the whole two-winged shape, faint
+        G, _ = _lorenz(False)
+        g = np.stack([G[:, 0] * scale + off, (G[:, 2] - 25) * scale, G[:, 1] * scale * 0.8], 1)[:2600:5]
+        for a, b in zip(g, g[1:]):
+            R.line(a, b, "grey", 0.007, 0.22)
+    m = min(len(Q) - 1, int(skip + t * rate))
+    lo = max(0, m - tail)
+    for i in range(lo, m - 2, 3):
+        R.line(Q[i], Q[min(i + 3, m)], "cyan" if P[i, 0] > 0 else "amber", 0.026, 0.25 + 0.75 * (i - lo) / max(1, m - lo))
+    R.sphere(Q[m], 0.085, "white", glow=True)
+    for h in hits:
+        if 0 <= m - h < 60:  # a nudge: a short red flash where it was applied
+            u = (m - h) / 60
+            R.sphere(Q[h], 0.12 + 0.1 * u, "red", 1 - 0.8 * u, glow=True)
+
+
+def s_lorenz(R, t, dur, p):
+    """The Lorenz-63 'butterfly', integrated from its real equations: "mode": 'free' (the path jumps between its two wings at
+    irregular times), 'controlled' (small red-flash nudges keep it on the right-hand wing), 'compare' (both side by side)."""
+    R.set_camera(yaw=0.22 * math.sin(0.25 * t), pitch=0.12, dist=6.2)
+    mode = p.get("mode", "free")
+    if mode == "compare":
+        _lz_draw(R, t, False, -1.55, 0.06, skip=320); _lz_draw(R, t, True, 1.35, 0.06, skip=320)
+        R.label((-1.55, 2.0, 0), "left alone", "amber", 0.032)
+        R.label((1.35, 2.0, 0), "small nudges", "cyan", 0.032)
+        return
+    _lz_draw(R, t, mode == "controlled")
+    R.label((1.0, 2.15, 0), p.get("right", "target wing"), "cyan", 0.032)
+    R.label((-1.0, 2.15, 0), p.get("left", "other wing"), "amber", 0.032)
+    if mode == "controlled":
+        R.label((0, -2.1, 0), "red flash = small nudge", "white", 0.03)
+
+
+def s_trace(R, t, dur, p):
+    """A quantity over time against a threshold it should stay above. "kind": 'lorenz' (the real Lorenz-63 X value, which
+    keeps crossing) or 'wind' (polar vortex wind: left alone it falls to about -12 m/s, steered it stays above 30)."""
+    R.set_camera(yaw=0.14 * math.sin(0.3 * t), pitch=0.14, dist=6.2, target=(0, 0.1, 0))
+    W, x0 = (5.2, -2.6) if R.W >= R.H else (4.0, -2.0)
+    u = min(1.0, 0.03 + t / (dur * 0.78))
+    xs = np.linspace(0, 1, 420)
+    if p.get("kind", "lorenz") == "lorenz":
+        P, _ = _lorenz(False)
+        y = P[np.linspace(0, 2300, 420).astype(int), 0] * 0.075
+        rows, th = [(y, None)], 0.0
+        R.label((x0 + 0.5, 1.75, 0), "target side", "cyan", 0.03)
+        R.label((x0 + 0.5, -1.7, 0), "flipped", "amber", 0.03)
+    else:
+        wig = 2.2 * np.sin(23 * xs) + 1.6 * np.sin(51 * xs + 1) + 1.1 * np.sin(87 * xs)
+        drop = 1 / (1 + np.exp(-26 * (xs - 0.5)))
+        back = np.clip((xs - 0.72) / 0.28, 0, 1)
+        free = 41 + wig * (1 - 0.6 * drop) - 52.5 * drop + 9 * back ** 2
+        held = 41 + wig - 5 * np.exp(-((xs - 0.56) / 0.1) ** 2)
+        f = lambda v: (np.asarray(v) - 16) * 0.05
+        rows, th = [(f(free), "amber"), (f(held), "cyan")], float(f(21.4))
+        for v in (0, 30):
+            R.label((x0 - 0.05, float(f(v)), 0), f"{v} m/s", "grey", 0.026)
+    n = max(2, int(u * 420))
+    R.line((x0, th, 0), (x0 + W, th, 0), "white", 0.014, 0.75)
+    if p.get("threshold"):
+        R.label((x0 + W + (0.6 if R.W >= R.H else 0.1), th - 0.28, 0), p["threshold"], "white", 0.026)
+    for y, c in rows:
+        for i in range(0, n - 1, 2):
+            j = min(i + 2, n - 1)
+            R.line((x0 + xs[i] * W, y[i], 0), (x0 + xs[j] * W, y[j], 0), c or ("cyan" if y[i] > th else "amber"), 0.03)
+        R.sphere((x0 + xs[n - 1] * W, y[n - 1], 0), 0.075 + 0.012 * math.sin(5 * t), c or "white", glow=True)
+    if len(rows) == 2:
+        R.label((0.3, 2.0, 0), "steered: above 30", "cyan", 0.03)
+        if u > 0.62:
+            R.label((1.0, -1.85, 0), "left alone: about -12 m/s", "amber", 0.03)
+
+
+def s_loop(R, t, dur, p):
+    """A cycle of 3-5 steps repeated over and over: {"steps":["forecast","check","plan","nudge"], "label":"repeat"}; a pulse
+    travels round and the step it reaches lights up."""
+    R.set_camera(yaw=0.1 * math.sin(0.3 * t), pitch=0.95, dist=6.2)
+    steps = list(p.get("steps", ["one", "two", "three"]))[:5]
+    n, r, pos = len(steps), 1.5, (t * 0.45) % len(steps)
+    at = lambda a: np.array([r * 1.25 * math.sin(2 * math.pi * a / n), 0, -r * math.cos(2 * math.pi * a / n)])
+    for i in range(n):
+        arc = [at(i + u) for u in np.linspace(0.2, 0.74, 14)]
+        R.polyline(arc, "grey", 0.03, 0.8)
+        R.arrow(arc[-1], at(i + 0.82), "grey", 0.03, 0.9, 0.2)
+        on = max(0.0, 1 - 3.2 * min(abs(pos - i), n - abs(pos - i)))
+        R.sphere(at(i), 0.26 + 0.07 * on, SEQ[i], glow=on > 0.2)
+        R.label(at(i) + np.array([0, 0, 0.55]), f"{i + 1}. {steps[i]}", SEQ[i], 0.032)
+    R.sphere(at(pos) + np.array([0, 0.12, 0]), 0.09, "white", glow=True)
+    if p.get("label"):
+        R.label((0, 0, 0), p["label"], "white", 0.032)
+
+
+def s_vortex(R, t, dur, p):
+    """The polar vortex: high winds circling the North Pole of a globe. "mode": 'weaken' (a strong, tidy ring slows, slips off
+    the pole and stretches), 'strong', 'held' (stays strong; a strip of 30 days with the one day a nudge is used lit red)."""
+    R.set_camera(yaw=0.08 * math.sin(0.3 * t), pitch=1.02, dist=6.0, target=(0, 0.3, 0.3))
+    mode, r = p.get("mode", "weaken"), 1.45
+    w = grow(t, dur * 0.42, dur * 0.3) if mode == "weaken" else 0.0
+    R.sphere((0, 0, 0), r * 0.985, (0.05, 0.16, 0.32), 0.95)
+    spin = 0.05 * t
+    def on(lat, lon, rr):
+        a, b = math.radians(lat), lon
+        return np.array([rr * math.cos(a) * math.cos(b), rr * math.sin(a), rr * math.cos(a) * math.sin(b)])
+    for lat in (0, 20, 40, 60, 80):
+        R.polyline([on(lat, b, r) for b in np.linspace(0, 2 * math.pi, 60)], "blue", 0.01, 0.6)
+    for k in range(12):
+        b = 2 * math.pi * k / 12 - spin
+        R.polyline([on(la, b, r) for la in np.linspace(-10, 88, 14)], "blue", 0.01, 0.5)
+    # distance the wind has travelled: the integral of a speed that falls as the vortex weakens
+    if mode == "weaken":
+        ts = np.linspace(0, t, 60)
+        speed = 1.5 * (1 - 0.82 * np.array([grow(q, dur * 0.42, dur * 0.3) for q in ts]))
+        run = float(np.sum((speed[1:] + speed[:-1]) / 2) * (t / 59))
+    else:
+        run = 1.5 * t
+    c0, c1 = np.array(PALETTE["cyan"]), np.array(PALETTE["amber"])
+    c = tuple(c0 * (1 - w) + c1 * w)
+    shift = np.array([0.42 * w, 0, 0.12 * w])
+    for band, (rad, hgt) in enumerate(((0.86, 1.36), (1.02, 1.24), (1.18, 1.08))):
+        m = 16
+        for k in range(m):
+            for q in range(7):  # each streak is a short comet tail; west-to-east = anticlockwise seen from above
+                a = -(run * (1.15 - 0.12 * band)) + 2 * math.pi * k / m + 0.2 * band + 0.045 * q * (1 - 0.6 * w)
+                ex, ez = rad * (1 + 0.28 * w), rad * (1 - 0.3 * w)
+                pos = np.array([ex * math.cos(a), hgt + 0.16, ez * math.sin(a)]) + shift
+                R.sphere(pos, 0.036 * (1 - q / 9), c, 0.95 - 0.12 * q)
+    R.sphere((0, r, 0), 0.05, "white")
+    R.label((0, r, 0.3), "North Pole", "white", 0.024)
+    if mode == "held":
+        day = int(min(29, t / (dur * 0.85) * 30))
+        for k in range(30):
+            q = np.array([-1.75 + 3.5 * (k % 15) / 14, 0.0, 2.15 + 0.3 * (k // 15)])
+            hit = k == 17 and day >= 17
+            R.sphere(q, 0.1 if hit else 0.07, "red" if hit else "cyan" if k <= day else (0.25, 0.29, 0.36), glow=hit)
+        R.label((0, 0, 3.05), p.get("label", "nudged about 1 day in 30"), "white", 0.03)
+    else:
+        R.label((0, 0, 2.5), p.get("label") or ("weak vortex" if w > 0.5 else "strong vortex"), c, 0.034)
+
+
+SCENES = {"signals": s_signals, "lorenz": s_lorenz, "trace": s_trace, "vortex": s_vortex, "loop": s_loop, "race": s_race, "tally": s_tally, "star": s_star,
     "title": s_title, "outro": s_outro, "lattice": s_lattice, "cone": s_cone, "surface": s_surface, "curve": s_curve,
     "bars": s_bars, "stat": s_stat, "versus": s_versus, "molecule": s_molecule, "orbits": s_orbits, "helix": s_helix,
     "network": s_network, "particles": s_particles, "globe": s_globe, "shells": s_shells, "robot": s_robot,

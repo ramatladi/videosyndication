@@ -61,6 +61,7 @@ def packshot_in(thumb, pack):
 
 
 def main():
+    sys.path.insert(0, HERE); import feature as Fe  # same flattening as the renderer (transparent packshots on white)
     spec = json.load(open(sys.argv[1])); out = sys.argv[2]; rows, fails = [], []
     hashes = {}
     for v in spec['videos']:
@@ -86,16 +87,19 @@ def main():
             if nm: blob = re.sub(re.escape(nm), '', blob, flags=re.I)
         r['american_english_ok'] = not BANNED.search(blob)
         onscreen = ' '.join(' '.join(str(s.get(k, '')) for k in ('headline', 'sub', 'kicker', 'label', 'stat')) + ' '.join(s.get('items', [])) for s in v['scenes'])
-        r['commission_description_only'] = bool(COMM.search(meta['description'])) and not COMM.search(say + onscreen + srt + meta['title'])
+        if v.get('store') == 'own':  # Dermatology Cape Town sells through its own checkout: no commission wording anywhere
+            r['commission_description_only'] = not COMM.search(meta['description'] + say + onscreen + srt + meta['title']) and 'not Dermalogica' in meta['description']
+        else:
+            r['commission_description_only'] = bool(COMM.search(meta['description'])) and not COMM.search(say + onscreen + srt + meta['title'])
         r['title_len'] = len(meta['title']); r['desc_bytes'] = len(meta['description'].encode())
         r['meta_ok'] = r['title_len'] <= 100 and r['desc_bytes'] <= 5000 and len(','.join(meta['tags'])) <= 500
         th = Image.open(o + '.jpg'); r['thumb_size'] = th.size
-        r['packshot_match'] = packshot_in(th, Image.open(f"{HERE}/store/{v['packshot']}").convert('RGB'))
+        r['packshot_match'] = packshot_in(th, Fe.img(v['packshot']))
         r['packshot_ok'] = r['packshot_match'] >= 0.6 and th.size == (1280, 720)
         if short:
             f0 = frame(o + '.mp4', 0.05); f1 = frame(o + '.mp4', 0.9)
             r['cover_frame_stable'] = ham(dhash(f0), dhash(f1)) <= 30  # Ken Burns drift only, no transition at start
-            r['cover_packshot_match'] = packshot_in(f0.resize((540, 960)), Image.open(f"{HERE}/store/{v['packshot']}").convert('RGB'))
+            r['cover_packshot_match'] = packshot_in(f0.resize((540, 960)), Fe.img(v['packshot']))
             r['cover_ok'] = r['cover_frame_stable'] and r['cover_packshot_match'] >= 0.55
         r['mp4_sha256'] = sha(o + '.mp4'); r['jpg_sha256'] = sha(o + '.jpg'); r['srt_sha256'] = sha(o + '.srt')
         d = pr['duration']; hashes[v['slug']] = {'thumb': dhash(th), 'frames': [dhash(frame(o + '.mp4', d * q)) for q in (0.3, 0.5, 0.7)]}

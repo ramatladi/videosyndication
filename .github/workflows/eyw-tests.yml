@@ -1,0 +1,24 @@
+name: Everything You Want offline checks
+on:
+  push:
+    branches: [main]
+    paths: ['everything/*.py', '.github/workflows/eyw-*.yml', 'mirage/films/metricool_stage.py']
+  pull_request:
+    paths: ['everything/*.py', '.github/workflows/eyw-*.yml', 'mirage/films/metricool_stage.py']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            everything
+            mirage/films
+            mirage/ledger.json
+          sparse-checkout-cone-mode: false
+      - run: python3 -B -m unittest discover -s everything -v
+      - run: python3 -B -m unittest discover -s mirage/films -p 'test_*.py'

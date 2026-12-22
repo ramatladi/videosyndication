@@ -1,0 +1,307 @@
+{
+ "format": "long",
+ "audience": "high-school",
+ "date": "2026-12-16",
+ "title": "In a room of 23 people, two probably share a birthday",
+ "seo_title": "High School Quiz and Facts: Birthday Paradox, Great Zimbabwe, Sahara Dust",
+ "hook": "How many people do you need in a room before two of them probably share a birthday? Far fewer than you might guess. Here are three surprising facts, and then a quiz!",
+ "summary": "A high school quiz with three surprising facts: the birthday paradox, the mortar-free walls of Great Zimbabwe, and the Sahara dust that feeds the Amazon rainforest. Then test yourself with five general knowledge questions.",
+ "keywords": [
+  "high school quiz",
+  "birthday paradox explained",
+  "Great Zimbabwe facts",
+  "Sahara dust Amazon rainforest",
+  "general knowledge quiz",
+  "did you know facts",
+  "quiz with answers"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-16/",
+ "sources": [
+  {
+   "name": "University of Washington",
+   "url": "https://courses.cs.washington.edu/courses/cse312/26sp/files/notes/birthday_paradox.html"
+  },
+  {
+   "name": "The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/essays/great-zimbabwe-11th-15th-century"
+  },
+  {
+   "name": "NASA",
+   "url": "https://www.nasa.gov/science-research/earth-science/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants/"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "tally",
+   "params": {
+    "values": [
+     51,
+     49
+    ],
+    "labels": [
+     "shared birthday",
+     "no match"
+    ]
+   },
+   "say": "Fact one. The answer is just twenty-three people. With twenty-three, the chance that at least two share a birthday is about fifty point seven percent. So picture one hundred rooms, each with twenty-three people. In about fifty-one of them, you would expect a match.",
+   "chapter": "23 people, one birthday"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     22,
+     253
+    ],
+    "labels": [
+     "pairs with you",
+     "all pairs"
+    ]
+   },
+   "say": "It feels wrong because we think only of our own birthday. You can pair up with twenty-two other people. But everyone else can pair up too, and that makes two hundred and fifty-three different pairs. Any one of them could be a match.",
+   "chapter": "Why it feels wrong"
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "logistic",
+    "x_label": "people in the room",
+    "y_label": "chance of a match",
+    "markers": [
+     {
+      "x": 0.45,
+      "label": "23 people"
+     },
+     {
+      "x": 0.91,
+      "label": "57 people"
+     }
+    ]
+   },
+   "say": "Keep adding people, and the chance climbs fast. With fifty-seven people in the room, it is about ninety-nine percent. Try it with your class!",
+   "chapter": "57 people: nearly certain"
+  },
+  {
+   "type": "globe",
+   "params": {
+    "points": 1,
+    "seed": 2677,
+    "label": "Great Zimbabwe"
+   },
+   "say": "Fact two takes us to southern Africa, and the stone city of Great Zimbabwe. Ancestors of the Shona people began building it in the eleventh century.",
+   "chapter": "Great Zimbabwe"
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "linear",
+    "level": 0.0,
+    "color": "grey",
+    "x_label": "time",
+    "markers": [
+     {
+      "x": 0.12,
+      "label": "11th century"
+     },
+     {
+      "x": 0.85,
+      "label": "300+ years later"
+     }
+    ]
+   },
+   "say": "And they did not rush. Work on the city went on for more than three hundred years. That is many generations of builders, each adding to what came before.",
+   "chapter": "300 years of building"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     1.7,
+     11
+    ],
+    "labels": [
+     "a person",
+     "highest walls"
+    ],
+    "unit": "m"
+   },
+   "say": "Here is the clever part. The granite blocks were fitted together with no mortar, so there is nothing to glue them. Yet some walls rise to about eleven metres. Next to them, a person looks tiny.",
+   "chapter": "Walls without mortar"
+  },
+  {
+   "type": "globe",
+   "params": {
+    "points": 2,
+    "seed": 107003,
+    "label": "Chad to the Amazon"
+   },
+   "say": "Fact three. Dust from the Sahara feeds the Amazon rainforest! Wind carries it right across the Atlantic Ocean, and much of it comes from an ancient lake bed in Chad.",
+   "chapter": "Sahara dust crosses the ocean"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "dust brings in",
+    "right": "rain washes out",
+    "left_value": 1,
+    "right_value": 1,
+    "left_color": "amber",
+    "right_color": "cyan",
+    "middle": "≈"
+   },
+   "say": "That dust carries phosphorus, a nutrient plants need. NASA scientists estimate that the Amazon gets about twenty-two thousand tons of it a year. That is roughly as much as the forest loses to rain and floods. Now, it is quiz time! Keep count of your score.",
+   "chapter": "Dust that feeds a forest"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which is the longest river in South Africa?",
+    "options": [
+     "Limpopo",
+     "Vaal",
+     "Orange",
+     "Tugela"
+    ],
+    "answer": 2
+   },
+   "say": "Question one. Which is the longest river in South Africa? Is it the Limpopo, the Vaal, the Orange, or the Tugela? Have a think.",
+   "chapter": "Question 1: longest river"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which is the longest river in South Africa?",
+    "options": [
+     "Limpopo",
+     "Vaal",
+     "Orange",
+     "Tugela"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is the Orange. The Orange River rises in Lesotho, where it is called the Senqu, and flows about two thousand two hundred kilometres west to the Atlantic.",
+   "chapter": "Question 1: longest river"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "What is the atomic number of carbon?",
+    "options": [
+     "6",
+     "8",
+     "12",
+     "14"
+    ],
+    "answer": 0
+   },
+   "say": "Question two. What is the atomic number of carbon? Is it six, eight, twelve, or fourteen? Have a think.",
+   "chapter": "Question 2: carbon"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "What is the atomic number of carbon?",
+    "options": [
+     "6",
+     "8",
+     "12",
+     "14"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is 6. The atomic number counts protons, and every carbon atom has six. Twelve is a tempting choice, but that is the mass number of its most common isotope.",
+   "chapter": "Question 2: carbon"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "What do the interior angles of a pentagon add up to?",
+    "options": [
+     "360°",
+     "450°",
+     "720°",
+     "540°"
+    ],
+    "answer": 3
+   },
+   "say": "Question three. What do the interior angles of a pentagon add up to? Is it three hundred and sixty degrees, four hundred and fifty, seven hundred and twenty, or five hundred and forty? Have a think.",
+   "chapter": "Question 3: pentagon angles"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "What do the interior angles of a pentagon add up to?",
+    "options": [
+     "360°",
+     "450°",
+     "720°",
+     "540°"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is 540°. Take the number of sides, subtract two, then multiply by one hundred and eighty. A pentagon has five sides, so that is three times one hundred and eighty.",
+   "chapter": "Question 3: pentagon angles"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Who painted the Mona Lisa?",
+    "options": [
+     "Michelangelo",
+     "Leonardo da Vinci",
+     "Raphael",
+     "Vincent van Gogh"
+    ],
+    "answer": 1
+   },
+   "say": "Question four. Who painted the Mona Lisa? Was it Michelangelo, Leonardo da Vinci, Raphael, or Vincent van Gogh? Have a think.",
+   "chapter": "Question 4: the Mona Lisa"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Who painted the Mona Lisa?",
+    "options": [
+     "Michelangelo",
+     "Leonardo da Vinci",
+     "Raphael",
+     "Vincent van Gogh"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is Leonardo da Vinci. He painted it in the early fifteen hundreds. It now hangs in the Louvre, in Paris.",
+   "chapter": "Question 4: the Mona Lisa"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "What is the SI unit of force?",
+    "options": [
+     "Joule",
+     "Watt",
+     "Newton",
+     "Pascal"
+    ],
+    "answer": 2
+   },
+   "say": "Last question! What is the S I unit of force? Is it the joule, the watt, the newton, or the pascal? Have a think.",
+   "chapter": "Question 5: unit of force"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "What is the SI unit of force?",
+    "options": [
+     "Joule",
+     "Watt",
+     "Newton",
+     "Pascal"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is the newton. One newton is the force that gives a mass of one kilogram an acceleration of one metre per second squared. So, how many did you get right?",
+   "chapter": "Question 5: unit of force"
+  }
+ ]
+}

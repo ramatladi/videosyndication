@@ -1,0 +1,756 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "format": "short",
+ "id": 231,
+ "slug": "i-speak-mom",
+ "title": "I Speak Mom",
+ "trend": "Instagram 'What languages do you speak' format (the question, then each unconventional answer revealed; later.com Reels trends, Dec 11 2026 entry, US), told without the audio and with an all-new cast as a real-life job tryout story + holiday travel week",
+ "scene": "train_station",
+ "music": "cinematic",
+ "intro": [
+  "the job asked",
+  "what languages I speak",
+  "I wrote: mom"
+ ],
+ "youtube_title": "The job asked what languages I speak. I wrote Mom, Grandpa and Teenager. They tested me 🧳",
+ "description": "Eddie wants to help lost travelers, and his application says he speaks four languages. Ms. Boyd has never heard of three of them. Then she asks him to translate something at her own front door.\n\n#cartoon #animation #funny #family #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "job interview",
+  "mom",
+  "teenager",
+  "travel"
+ ],
+ "tiktok_caption": "I speak four languages. one of them is mom. #cartoon #animation #funny #family",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "intro_seconds": 3.0,
+ "cast": [
+  {
+   "id": "eddie",
+   "name": "Eddie",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#a86f4a",
+   "eyes": "#3a2416",
+   "hair": {
+    "style": "curls",
+    "color": "#1d1512"
+   },
+   "outfit": {
+    "top": "#e2b23a",
+    "top_style": "sweater",
+    "pattern": "stripes",
+    "accent": "#8a3b2e",
+    "bottom": "#2f4a6b"
+   },
+   "shoes": "#f0f0f0",
+   "label_color": "#ffd75e",
+   "voice": {
+    "id": "am_liam",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "boyd",
+   "name": "Ms. Boyd",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#6e432c",
+   "eyes": "#3a2416",
+   "lashes": true,
+   "hair": {
+    "style": "bun",
+    "color": "#1d1512"
+   },
+   "lipstick": "#9c2f45",
+   "earrings": "#e8e8e8",
+   "outfit": {
+    "top": "#2c5f8a",
+    "top_style": "coat",
+    "inner": "#f4efe6",
+    "bottom": "#23283a"
+   },
+   "shoes": "#23202a",
+   "label_color": "#8cc8ff",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": -1,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "stan",
+   "name": "Mr. Stan",
+   "kind": "person",
+   "age": "elder",
+   "build": "broad",
+   "skin": "#efc6a8",
+   "eyes": "#4f7cac",
+   "hair": {
+    "style": "bald_fringe",
+    "color": "#e2dfd8"
+   },
+   "facial_hair": "moustache",
+   "facial_hair_color": "#ece8e0",
+   "hat": "cap:#6b3f3f",
+   "outfit": {
+    "top": "#4f7a55",
+    "top_style": "jacket",
+    "pattern": "plaid",
+    "accent": "#d9c07a",
+    "inner": "#f4efe6",
+    "bottom": "#6b5a48"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#a6e0a8",
+   "voice": {
+    "id": "am_michael",
+    "pitch": -2,
+    "tempo": 0.94
+   }
+  },
+  {
+   "id": "devon",
+   "name": "Devon",
+   "kind": "person",
+   "age": "teen",
+   "build": "slim",
+   "skin": "#7a4a30",
+   "eyes": "#3a2416",
+   "hair": {
+    "style": "braids",
+    "color": "#1d1512"
+   },
+   "outfit": {
+    "top": "#c0453a",
+    "top_style": "hoodie",
+    "accent": "#ffffff",
+    "bottom": "#3a3f4a"
+   },
+   "shoes": "#f0f0f0",
+   "label_color": "#ff9d8c",
+   "voice": {
+    "id": "am_echo",
+    "pitch": 1,
+    "tempo": 1.04
+   }
+  }
+ ],
+ "lines": [
+  {
+   "scene": "train_station",
+   "spk": "boyd",
+   "text": "So, Eddie. Your application says you speak four languages.",
+   "shot": "EST",
+   "emotion": "neutral",
+   "gesture": "think",
+   "cast": [
+    "eddie",
+    "boyd"
+   ],
+   "react": {
+    "eddie": "happy"
+   }
+  },
+  {
+   "scene": "train_station",
+   "spk": "eddie",
+   "text": "Yes, ma'am. English, Mom, Grandpa and Teenager.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "scene": "train_station",
+   "spk": "boyd",
+   "text": "Those are not languages.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "react": {
+    "eddie": "worried"
+   },
+   "after": "record_scratch",
+   "pre": 0.6
+  },
+  {
+   "scene": "train_station",
+   "spk": "eddie",
+   "text": "Have you ever asked a mom if she's fine?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "talk"
+  },
+  {
+   "scene": "train_station",
+   "spk": "boyd",
+   "text": "We help lost travelers. Today is your tryout. Try not to lose anybody.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "train_station",
+   "spk": "eddie",
+   "text": "There's one now. Excuse me, sir! Are you lost?",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "point",
+   "cast": [
+    "eddie",
+    "boyd",
+    "stan"
+   ],
+   "react": {
+    "boyd": "neutral",
+    "stan": "neutral"
+   }
+  },
+  {
+   "scene": "train_station",
+   "spk": "stan",
+   "text": "Lost? No. I'm looking at the trains.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hips"
+  },
+  {
+   "scene": "train_station",
+   "spk": "eddie",
+   "text": "That's Grandpa. It means he's been lost for an hour.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point",
+   "react": {
+    "boyd": "surprised"
+   },
+   "after": "ding"
+  },
+  {
+   "scene": "train_station",
+   "spk": "stan",
+   "text": "It's a nice station. I've seen all of it. Three times.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "train_station",
+   "spk": "boyd",
+   "text": "Sir, do you need any help?",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "talk",
+   "react": {
+    "stan": "neutral"
+   }
+  },
+  {
+   "scene": "train_station",
+   "spk": "stan",
+   "text": "No, no. Don't you worry about me.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "wave"
+  },
+  {
+   "scene": "train_station",
+   "spk": "eddie",
+   "text": "He needs help.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "train_station",
+   "spk": "stan",
+   "text": "I could use a little walk. Toward the airport, if there is one.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "train_station",
+   "spk": "eddie",
+   "text": "He's late for a plane.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "clap",
+   "react": {
+    "boyd": "surprised"
+   },
+   "after": "rimshot"
+  },
+  {
+   "scene": "city_street",
+   "spk": "stan",
+   "text": "My feet are fine, by the way. In case anybody asks.",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "wave",
+   "cast": [
+    "eddie",
+    "boyd",
+    "stan"
+   ],
+   "react": {
+    "boyd": "neutral",
+    "eddie": "happy"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "eddie",
+   "text": "His feet hurt. We're taking the bus.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "boyd",
+   "text": "He just said they're fine.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "think"
+  },
+  {
+   "scene": "city_street",
+   "spk": "eddie",
+   "text": "Nobody brings up good feet, Ms. Boyd.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk"
+  },
+  {
+   "scene": "city_street",
+   "spk": "stan",
+   "text": "This boy is very good.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point",
+   "react": {
+    "boyd": "surprised"
+   },
+   "after": "boing"
+  },
+  {
+   "scene": "city_street",
+   "spk": "boyd",
+   "text": "All right. And what does Mom sound like?",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "city_street",
+   "spk": "eddie",
+   "text": "\"Go ahead. Have fun. I'll just be here.\"",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "city_street",
+   "spk": "boyd",
+   "text": "That's nice. She wants you to have fun.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "eddie",
+   "text": "No! Cancel everything! Go home!",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "arms_up",
+   "react": {
+    "boyd": "surprised",
+    "stan": "laugh"
+   },
+   "after": "sting"
+  },
+  {
+   "scene": "city_street",
+   "spk": "boyd",
+   "text": "I said that to my sister on Sunday.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think",
+   "pre": 0.5
+  },
+  {
+   "scene": "city_street",
+   "spk": "eddie",
+   "text": "Did she go home?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "scene": "city_street",
+   "spk": "boyd",
+   "text": "She had fun.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "stan",
+   "text": "Ouch.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "airport",
+   "spk": "eddie",
+   "text": "Gate nine, Mr. Stan. You have twenty minutes.",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "point",
+   "cast": [
+    "eddie",
+    "boyd",
+    "stan"
+   ],
+   "react": {
+    "stan": "happy",
+    "boyd": "happy"
+   },
+   "after": "plane"
+  },
+  {
+   "scene": "airport",
+   "spk": "stan",
+   "text": "Well. I don't like long goodbyes.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hips"
+  },
+  {
+   "scene": "airport",
+   "spk": "eddie",
+   "text": "That means he wants a hug.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "reach",
+   "react": {
+    "stan": "happy"
+   }
+  },
+  {
+   "scene": "airport",
+   "spk": "stan",
+   "text": "I do not. Come here.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "hug",
+   "react": {
+    "eddie": "love",
+    "boyd": "love"
+   }
+  },
+  {
+   "scene": "airport",
+   "spk": "stan",
+   "text": "Hire this one, lady. I'm not just saying that.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "wave",
+   "react": {
+    "boyd": "surprised"
+   }
+  },
+  {
+   "scene": "airport",
+   "spk": "eddie",
+   "text": "That one was English.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "airport",
+   "spk": "boyd",
+   "text": "One more. Teenager. What does \"do whatever you want\" mean?",
+   "shot": "W",
+   "emotion": "neutral",
+   "gesture": "think",
+   "cast": [
+    "eddie",
+    "boyd"
+   ],
+   "react": {
+    "eddie": "happy"
+   }
+  },
+  {
+   "scene": "airport",
+   "spk": "eddie",
+   "text": "Who said it?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "scene": "airport",
+   "spk": "boyd",
+   "text": "A friend. Her son said it. She told him she has to work late again.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "airport",
+   "spk": "eddie",
+   "text": "How many times has your friend worked late this month?",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk"
+  },
+  {
+   "scene": "airport",
+   "spk": "boyd",
+   "text": "Most of them.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "cross",
+   "pre": 0.7
+  },
+  {
+   "scene": "airport",
+   "spk": "eddie",
+   "text": "Then it means, \"Please come home.\"",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "talk"
+  },
+  {
+   "scene": "airport",
+   "spk": "boyd",
+   "text": "And when he answers with just the letter K?",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "heart",
+   "react": {
+    "eddie": "sad"
+   },
+   "after": "heartbeat"
+  },
+  {
+   "scene": "airport",
+   "spk": "eddie",
+   "text": "That means please, too. It's a very short language.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "airport",
+   "spk": "boyd",
+   "text": "Get your coat, Eddie. I need a translator.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "point",
+   "react": {
+    "eddie": "surprised"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "devon",
+   "text": "Mom? It's only six o'clock. Did you get fired?",
+   "shot": "EST",
+   "emotion": "surprised",
+   "gesture": "shrug",
+   "cast": [
+    "eddie",
+    "boyd",
+    "devon"
+   ],
+   "react": {
+    "boyd": "worried",
+    "eddie": "happy"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "boyd",
+   "text": "No, baby. I came home.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "reach"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "devon",
+   "text": "Oh. Cool. Whatever.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "react": {
+    "boyd": "worried"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "boyd",
+   "text": "Eddie. What did he say?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "talk"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "eddie",
+   "text": "He's so happy he can't feel his hands.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "clap",
+   "react": {
+    "devon": "surprised"
+   },
+   "after": "chime"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "devon",
+   "text": "Who is this guy?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "boyd",
+   "text": "He speaks Teenager.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "devon",
+   "text": "That's not a thing. I wasn't even waiting for you.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "eddie",
+   "text": "There's snow on his shoulders. He's been out here since five.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point",
+   "react": {
+    "devon": "worried"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "devon",
+   "text": "I like snow.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug",
+   "pre": 0.5
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "eddie",
+   "text": "That was Grandpa. He's bilingual.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk",
+   "react": {
+    "boyd": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "boyd",
+   "text": "Devon, I missed you. You don't have to translate that.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "reach"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "devon",
+   "text": "K.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "react": {
+    "boyd": "cry",
+    "eddie": "love"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "boyd",
+   "text": "K, baby.",
+   "shot": "TWO",
+   "emotion": "cry",
+   "gesture": "hug",
+   "react": {
+    "devon": "love"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "eddie",
+   "text": "So, about the job?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "boyd",
+   "text": "We'll let you know.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hips",
+   "react": {
+    "eddie": "sad"
+   },
+   "pre": 0.4
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "eddie",
+   "text": "Oh. Okay. I understand.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "devon",
+   "text": "No, that means yes. I speak Mom.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "eddie": "surprised",
+    "boyd": "laugh"
+   },
+   "pre": 0.5
+  }
+ ]
+}

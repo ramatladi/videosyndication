@@ -1,0 +1,29 @@
+name: Career Marvel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/career-marvel.yml', 'career-marvel/request.json']
+permissions:
+  contents: read
+concurrency:
+  group: career-marvel-release
+  cancel-in-progress: false
+jobs:
+  career:
+    if: github.repository == 'ramatladi/videosyndication' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: career-marvel
+      - name: Verify Career Marvel and execute release request
+        env:
+          CLIENT: ${{ secrets.YT_SK_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.YT_SK_CLIENT_SECRET }}
+          REFRESH: ${{ secrets.YT_SK_REFRESH_CAREERMARVEL }}
+          CHANNEL: ${{ secrets.YT_SK_CHANNEL_CAREERMARVEL }}
+          GH_READ: ${{ github.token }}
+        run: python3 -I -u career-marvel/publish.py

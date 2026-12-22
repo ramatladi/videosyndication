@@ -17,3 +17,20 @@ The latest video is hosted on the `media` branch (replaced each day), giving Met
 ## DJ Velvet Grey (`djvelvetgrey/`)
 Two original house tracks a week (Tue: melodic chill house, Fri: vocal deep house), 2:59 each, shown over a credited
 free-license nature photo. See `djvelvetgrey/GUIDE.md`; build with `./djvelvetgrey/make.sh djvelvetgrey/tracks/dvgNNN.json`.
+
+## Daily network distribution
+
+The [27-channel publisher](https://github.com/ramatladi/daily-brand-videos/tree/main/scripts/syndication)
+runs in the repository that renders the 21 Global Newsflix editions and six brands. It supports
+optional destinations on Facebook, Vimeo, Dailymotion, PeerTube and Rumble, and can monitor Odysee
+native YouTube sync. Direct social integrations cover Instagram, Threads, LinkedIn, Pinterest,
+Snapchat, Bluesky, Mastodon and Tumblr. Only authorised destinations with a confirmed
+free allowance should be configured. A Rumble registration alone does not grant upload access.
+
+The [network report](https://github.com/ramatladi/videosyndication/actions/workflows/network-report.yml)
+reads the delivery receipts twice daily. Its job summary separates confirmed results, outstanding checks
+and cases needing review. An empty row means no receipt for that channel in the reporting window.
+This report has no publishing credentials and does not affect the other series or their schedules.
+It also lists uploads found in the official public YouTube feeds for the current South African day.
+A feed entry is independent evidence of a listing. Delays and unavailable feeds are possible. The
+feed can include other uploads on the same channel, so these totals are separate from delivery receipts.

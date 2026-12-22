@@ -15,6 +15,18 @@ class StoreTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 c.read(url, image=True)
 
+    def test_busy_store_is_retried_but_not_forever(self):
+        busy = c.HTTPError('u', 429, 'busy', {'Retry-After': '7'}, None)
+        with patch.object(c.time, 'sleep') as nap, patch.object(c, 'read_once', side_effect=[busy, b'ok']):
+            self.assertEqual(c.read('u'), b'ok'); nap.assert_called_once_with(7)
+        with patch.object(c.time, 'sleep'), patch.object(c, 'read_once', side_effect=[busy] * 3) as tries:
+            with self.assertRaises(c.HTTPError): c.read('u')
+            self.assertEqual(tries.call_count, 3)
+        gone = c.HTTPError('u', 404, 'gone', {}, None)
+        with patch.object(c, 'read_once', side_effect=gone) as tries:
+            with self.assertRaises(c.HTTPError): c.read('u')
+            self.assertEqual(tries.call_count, 1)
+
     def test_missing_packshot_cannot_promote_lifestyle_photo(self):
         with patch.object(c.sk, 'image_list', return_value=['packshot', 'photo']), \
                 patch.object(c, 'read', side_effect=[OSError(), b'photo']):

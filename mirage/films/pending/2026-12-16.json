@@ -1,0 +1,250 @@
+{
+  "id": "mtr064",
+  "date": "2026-12-16",
+  "tag": "mirage-mtr064-ee51805f4fc3fe84",
+  "plan_sha256": "ee51805f4fc3fe84458a3bac08c093103424742fb9655376346b8eb934fe40a8",
+  "brand": "7321327",
+  "channel": "UCbAutdaZ5GSTxrA8i8-ayTA",
+  "instagram": "everythingyouwantglobal",
+  "tiktok": "everythingyouwant_tv",
+  "source": "tjc3f7z-gbY",
+  "title": "Tell Me It's Nothing",
+  "artist": "Manon Reef",
+  "qa": {
+    "approved": true,
+    "rights_checked": true,
+    "live_action": true,
+    "simulated_lip_sync": false,
+    "workflow_run": 49434677793,
+    "workflow_commit": "bd8d75704a905c07b39785a4da482c767e609d6c",
+    "workflow_conclusion": "success"
+  },
+  "full": {
+    "youtube": {
+      "copied": false,
+      "disclosure_authorized": true,
+      "scheduled": "2026-12-16T12:00:00+02:00",
+      "status": "MISSED",
+      "reason": "Google verified access at 18:48 SAST after this slot expired. No YouTube upload was submitted.",
+      "slot_expired": true,
+      "backfill": false
+    },
+    "instagram": {
+      "copied": true,
+      "disclosed": true,
+      "scheduled": "2026-12-16T12:00:00+02:00",
+      "status": "PUBLISHED",
+      "post": 468717309,
+      "uuid": "371169731547187417",
+      "media": "https://static.metricool.com/planner/202612/7321327-file-17986417107852693723.mp4",
+      "provider_id": "DhAWJsZvzrO",
+      "url": "https://www.instagram.com/reel/DhAWJsZvzrO/"
+    },
+    "tiktok": {
+      "copied": true,
+      "disclosed": true,
+      "auto_add_music": false,
+      "privacy": "PUBLIC_TO_EVERYONE",
+      "scheduled": "2026-12-16T12:00:00+02:00",
+      "status": "PUBLISHED",
+      "post": 468717309,
+      "uuid": "371169731547187417",
+      "media": "https://static.metricool.com/planner/202612/7321327-file-17986417107852693723.mp4",
+      "provider_id": "7719840670906649876",
+      "url": "https://www.tiktok.com/@everythingyouwant_tv/video/7719840670906649876"
+    }
+  },
+  "short": {
+    "youtube": {
+      "copied": false,
+      "disclosure_authorized": true,
+      "scheduled": "2026-12-16T18:00:00+02:00",
+      "status": "MISSED",
+      "reason": "Google verified access at 18:48 SAST after this slot expired. No YouTube upload was submitted.",
+      "slot_expired": true,
+      "backfill": false
+    },
+    "instagram": {
+      "copied": true,
+      "disclosed": true,
+      "scheduled": "2026-12-16T18:00:00+02:00",
+      "status": "PUBLISHED",
+      "post": 468717741,
+      "uuid": "6850902616507368956",
+      "media": "https://static.metricool.com/planner/202612/7321327-file-3309449196131438858.mp4",
+      "url": "https://www.instagram.com/reel/DhA_SPBIolu/",
+      "provider_id": "DhA_SPBIolu"
+    },
+    "tiktok": {
+      "copied": true,
+      "disclosed": true,
+      "auto_add_music": false,
+      "privacy": "PUBLIC_TO_EVERYONE",
+      "scheduled": "2026-12-16T18:00:00+02:00",
+      "status": "PUBLISHED",
+      "post": 468717741,
+      "uuid": "6850902616507368956",
+      "media": "https://static.metricool.com/planner/202612/7321327-file-3309449196131438858.mp4",
+      "url": "https://www.tiktok.com/@everythingyouwant_tv/video/7719933131238722837",
+      "provider_id": "7719933131238722837"
+    }
+  },
+  "youtube_check": {
+    "nonce": "music-20261216-3bbfb35630b03b9a257ff096",
+    "commit": "992ca62e7589267d44da0c53cbc3d7ce08788ce4",
+    "workflow_run": 49853381706,
+    "status": "success",
+    "channel_refresh_grant": "verified",
+    "metricool_youtube_excluded": true,
+    "metricool_connected_channel": "UCog0c7ed2gre4xO1nzibhoA",
+    "checked_at": "2026-12-16T19:00:38+02:00",
+    "history": [
+      {
+        "nonce": "mtr064-20261215-0107-ee51805f4fc3fe84",
+        "commit": "04c0c8c47aaf48d50de12d7cef3c7f99440b7a0f",
+        "workflow_run": 49434674852,
+        "status": "failure",
+        "channel_refresh_grant": "missing"
+      },
+      {
+        "nonce": "music-20261216-0230-3d2d88576d8575565a344384",
+        "commit": "421285326bd85f7c0ad2658e8b2e5e4a796fab0c",
+        "workflow_run": 49684326783,
+        "status": "failure",
+        "channel_refresh_grant": "missing",
+        "metricool_youtube_excluded": true,
+        "metricool_connected_channel": "UCog0c7ed2gre4xO1nzibhoA",
+        "checked_at": "2026-12-16T02:32:27+02:00"
+      },
+      {
+        "nonce": "music-20261216-7639f4586196f2b8ed0ef90b",
+        "commit": "daabb9e830d1594a2eefc38f736498a1d06ff375",
+        "workflow_run": 49757370780,
+        "status": "failure",
+        "channel_refresh_grant": "missing",
+        "metricool_youtube_excluded": true,
+        "metricool_connected_channel": "UCog0c7ed2gre4xO1nzibhoA",
+        "checked_at": "2026-12-16T10:50:47+02:00"
+      },
+      {
+        "nonce": "music-20261216-ea8469ed759ed02d1118ab58",
+        "commit": "fd4ddca48440fa75bf0d2441e18d9895c205e226",
+        "workflow_run": 49759534094,
+        "status": "failure",
+        "channel_refresh_grant": "missing",
+        "metricool_youtube_excluded": true,
+        "metricool_connected_channel": "UCog0c7ed2gre4xO1nzibhoA",
+        "checked_at": "2026-12-16T11:03:16+02:00"
+      },
+      {
+        "nonce": "music-20261216-ec96956660e5e2eb9d019fb2",
+        "commit": "9ef0a7293f55eae2c4a37d1a99dca0d4db25c198",
+        "workflow_run": 49770719255,
+        "status": "failure",
+        "channel_refresh_grant": "missing",
+        "metricool_youtube_excluded": true,
+        "metricool_connected_channel": "UCog0c7ed2gre4xO1nzibhoA",
+        "checked_at": "2026-12-16T12:04:19+02:00"
+      },
+      {
+        "nonce": "music-20261216-694ab68abd3e46beba6b8af3",
+        "commit": "789b336e9a82cbf005068716f6c3a0a5234da4ea",
+        "workflow_run": 49783589657,
+        "status": "failure",
+        "channel_refresh_grant": "missing",
+        "metricool_youtube_excluded": true,
+        "metricool_connected_channel": "UCog0c7ed2gre4xO1nzibhoA",
+        "checked_at": "2026-12-16T13:15:04+02:00"
+      },
+      {
+        "nonce": "music-20261216-17e9967c17e9f225667907d5",
+        "commit": "58f96e1903ef75d176d6b14780205ec6248f06c2",
+        "workflow_run": 49788869588,
+        "status": "failure",
+        "channel_refresh_grant": "missing",
+        "metricool_youtube_excluded": true,
+        "metricool_connected_channel": "UCog0c7ed2gre4xO1nzibhoA",
+        "checked_at": "2026-12-16T13:45:00+02:00"
+      }
+    ],
+    "upload_permission": true,
+    "channel_verified": "UCbAutdaZ5GSTxrA8i8-ayTA",
+    "handle": "@EverythingYouWantGlobal",
+    "upload_performed": false,
+    "registration_verification": {
+      "workflow_run": 49850901616,
+      "commit": "16a14fcfa4faca71007dabd429ff92f1b521cb70",
+      "verified_at": "2026-12-16T18:48:55+02:00",
+      "status": "success"
+    }
+  },
+  "transfer": {
+    "preserved": true,
+    "retired": false,
+    "release": "https://github.com/ramatladi/videosyndication/releases/tag/mirage-mtr064-ee51805f4fc3fe84",
+    "full_sha256": "61f1eaa7317a9aab36e4b614a526a649946d5bdc8d4f0254470315ed5b423351",
+    "short_sha256": "4e29e5735e548df818bc2660513e1b661b18c572b950aa682b0daec16425b595",
+    "social_full_sha256": "bfe04a580bcb12828234d537f37621d60046b26ba59572d50a75a932ffaa8807",
+    "social_short_sha256": "66f87f7a2317cee38e7fb884e3b2027e82da50d6fbc809e6f6417bae9b44d175",
+    "thumbnail_sha256": "d8b99a0e3e28b962136c1bb0ebd6304132f0bec60ce7135b7afc84e9efd618b5"
+  },
+  "last_reconciled_at": "2026-12-16T19:04:13+02:00",
+  "youtube_inspection": {
+    "action": "inspect",
+    "nonce": "music-status-1717a3500c3cb8cf5a2fbef1",
+    "commit": "e44f958f63316171ca8bbb42b5fdd3adb5ebf9eb",
+    "workflow_run": 49854002077,
+    "status": "success",
+    "checked_at": "2026-12-16T19:03:29+02:00",
+    "channel_refresh_grant": "verified",
+    "delivery_job": "skipped",
+    "journal_entries": 0,
+    "history": [
+      {
+        "action": "inspect",
+        "nonce": "music-status-c9518d7f1fc6e2456e6ce713",
+        "commit": "28c32054128a554545533f693f683271ccab6b6a",
+        "workflow_run": 49757605970,
+        "status": "failure",
+        "checked_at": "2026-12-16T10:52:18+02:00",
+        "channel_refresh_grant": "missing",
+        "delivery_job": "skipped",
+        "journal_entries": 0
+      },
+      {
+        "action": "inspect",
+        "nonce": "music-status-716fae80bbe6cdf7cf75caf6",
+        "commit": "60fc0051b136eadf8c720dbdd14c4c6f30e96591",
+        "workflow_run": 49770808746,
+        "status": "failure",
+        "checked_at": "2026-12-16T12:04:49+02:00",
+        "channel_refresh_grant": "missing",
+        "delivery_job": "skipped",
+        "journal_entries": 0
+      },
+      {
+        "action": "inspect",
+        "nonce": "music-status-c750d1b3c4aea7b5fc697935",
+        "commit": "0867e7d3628c5d1b144ac5695bc6062cd945a8f0",
+        "workflow_run": 49783678930,
+        "status": "failure",
+        "checked_at": "2026-12-16T13:15:41+02:00",
+        "channel_refresh_grant": "missing",
+        "delivery_job": "skipped",
+        "journal_entries": 0
+      },
+      {
+        "action": "inspect",
+        "nonce": "music-status-92938b10b4672a6c78268317",
+        "commit": "d58093df851e9146a2ca181401bbce9cb63d0ad2",
+        "workflow_run": 49789017403,
+        "status": "failure",
+        "checked_at": "2026-12-16T13:45:50+02:00",
+        "channel_refresh_grant": "missing",
+        "delivery_job": "skipped",
+        "journal_entries": 0
+      }
+    ],
+    "upload_performed": false
+  }
+}

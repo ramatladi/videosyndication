@@ -22,6 +22,9 @@ def tint(h, k):  # mix toward white
 def src(ctx, h, a=1.0): ctx.set_source_rgba(*hexc(h, a))
 def ellipse(ctx, cx, cy, rx, ry, rot=0.0):
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(max(rx, 0.01), max(ry, 0.01)); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+def rrect(ctx, x, y, w, h, r):
+    ctx.new_path(); ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0); ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi); ctx.arc(x + r, y + r, r, math.pi, 1.5 * math.pi); ctx.close_path()
 def paint(ctx, fill, line=None, lw=3.5, a=1.0):
     """fill, then a thin line in a darker tone of the same colour (no black outlines)."""
     src(ctx, fill, a); ctx.fill_preserve(); src(ctx, line or shade(fill, 0.62), a); ctx.set_line_width(lw); ctx.stroke()
@@ -143,8 +146,10 @@ class Hero:
         gname = st.get('gesture') or ('talk' if talk > 0.15 else 'rest')
         g = GESTURES.get(gname, GESTURES['rest'])
         dom = -1 if st.get('look', 0.0) < -0.1 else 1
+        self.prop = st.get('prop')
         for s in (-1, 1):
             tgt = g(s * dom, t)
+            if self.prop and s == -1: tgt = (0.22, 1.75 if self.prop != 'receipt' else 2.05)   # the hand that carries something stays up
             self.arm[s][0] += (tgt[0] - self.arm[s][0]) * 0.22
             self.arm[s][1] += (tgt[1] - self.arm[s][1]) * 0.22
         ctx.save()
@@ -311,6 +316,7 @@ class Hero:
                 d = (Hn[0] - E[0], Hn[1] - E[1]); n = math.hypot(*d) or 1; u = (d[0] / n, d[1] / n)
                 cx, cy = Hn[0] - u[0] * 12, Hn[1] - u[1] * 12
                 ctx.new_path(); limb(ctx, [(cx - u[0] * 8, cy - u[1] * 8), (cx + u[0] * 4, cy + u[1] * 4)], [w2 * 1.12, w2 * 1.12], cuff, lw=2.5)
+            if s == -1 and getattr(self, 'prop', None): self._held(ctx, self.prop, Hn[0], Hn[1], t)
             # hand: palm + thumb, oriented along the forearm
             ang = math.atan2(Hn[1] - E[1], Hn[0] - E[0])
             ctx.save(); ctx.translate(Hn[0], Hn[1]); ctx.rotate(ang)
@@ -321,6 +327,39 @@ class Hero:
             ctx.restore()
 
     # ------------------------------------------------------------------------------------------ head + face
+    def _held(self, ctx, prop, x, y, t):
+        """something carried in one hand (a line's "props": {"id": "receipt" | "cup" | "phone" | "tickets"}); no lettering"""
+        ctx.save(); ctx.translate(x - 12, y); ctx.rotate(0.03 * math.sin(t * 2.1))
+        if prop == 'receipt':      # a very long paper receipt that hangs down and curls
+            n = 24; L = 430; w = 44
+            off = lambda i: 9 * math.sin(i * 0.42 - t * 1.8) * i / n
+            ctx.new_path(); ctx.move_to(-w + off(0), -34)
+            for i in range(n + 1): ctx.line_to(-w + off(i), -34 + L * i / n)
+            for i in range(n, -1, -1): ctx.line_to(w + off(i), -34 + L * i / n)
+            ctx.close_path(); paint(ctx, '#fbf9f2', lw=3)
+            for i in range(2, n - 1):
+                yy = -34 + L * i / n; o = off(i)
+                ctx.set_line_width(3.2); src(ctx, '#8d8f96')
+                ctx.move_to(-w + 10 + o, yy); ctx.line_to(-w + 34 + (i * 7) % 20 + o, yy); ctx.stroke()
+                ctx.move_to(w - 24 + o, yy); ctx.line_to(w - 10 + o, yy); ctx.stroke()
+        elif prop == 'cup':        # a paper cup of hot chocolate with steam
+            ctx.new_path(); ctx.move_to(-27, -62); ctx.line_to(27, -62); ctx.line_to(20, 30); ctx.line_to(-20, 30); ctx.close_path(); paint(ctx, '#c0392b', lw=3)
+            rrect(ctx, -31, -74, 62, 16, 6); paint(ctx, '#f7f3ea', lw=3)
+            ctx.new_path(); ctx.move_to(-25, -32); ctx.line_to(25, -32); ctx.line_to(22, -2); ctx.line_to(-22, -2); ctx.close_path(); paint(ctx, '#d9b48a', lw=2.5)
+            for k in (-1, 1):
+                ctx.new_path(); ctx.move_to(k * 9, -84); ctx.curve_to(k * 9 + 12 * math.sin(t * 2 + k), -104, k * 9 - 12 * math.sin(t * 2 + k), -120, k * 9, -140)
+                src(ctx, '#ffffff', 0.45); ctx.set_line_width(5); ctx.stroke()
+        elif prop == 'phone':
+            rrect(ctx, -30, -84, 60, 112, 10); paint(ctx, '#20262e', lw=3); rrect(ctx, -24, -74, 48, 92, 5); src(ctx, '#bfe3ff'); ctx.fill()
+        elif prop == 'tickets':    # three boarding passes in a fan
+            for a in (-0.42, 0.0, 0.42):
+                ctx.save(); ctx.rotate(a); rrect(ctx, -27, -132, 54, 128, 7); paint(ctx, '#f4f7fb', lw=3)
+                rrect(ctx, -27, -132, 54, 26, 7); src(ctx, '#2f6db3'); ctx.fill()
+                ctx.set_line_width(3); src(ctx, '#8d96a3')
+                for yy in (-92, -78, -64): ctx.move_to(-17, yy); ctx.line_to(17, yy); ctx.stroke()
+                ctx.restore()
+        ctx.restore()
+
     def _head_path(self, ctx, cx, cy, rx, ry):
         jaw = self.s.get('jaw', 'soft'); age = self.s.get('age', 'adult')
         cw = 0.86 if jaw == 'soft' else 0.92 if jaw == 'square' else 0.8
@@ -543,7 +582,7 @@ class Hero:
         # cap of hair shared by most styles, with a parting and bangs per style
         ctx.new_path()
         ctx.move_to(-rx * 1.04, cy + ry * 0.05)
-        ctx.curve_to(-rx * 1.12, cy - ry * 1.12, rx * 1.12, cy - ry * 1.18, rx * 1.04, cy + ry * 0.05)
+        ctx.curve_to(-rx * 1.16, cy - ry * 1.46, rx * 1.16, cy - ry * 1.5, rx * 1.04, cy + ry * 0.05)   # peak sits above the skull (no scalp showing)
         if st in ('swept', 'short'):
             ctx.curve_to(rx * 0.95, cy - ry * 0.35, rx * 0.6, cy - ry * 0.62, rx * 0.1, cy - ry * 0.58)
             ctx.curve_to(-rx * 0.3, cy - ry * 0.55, -rx * 0.75, cy - ry * 0.4, -rx * 0.92, cy - ry * 0.1)

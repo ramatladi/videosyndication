@@ -31,6 +31,18 @@ customer-quote images or claims; commission disclosure in the description only; 
 Renderer and QA: `skincare-launch/feature.py`, `skincare-launch/qa_feature.py` (see `skincare-launch/PRODUCTION.md`).
 Pipeline: `skincare-daily/sk.py` (all commands below).
 
+## Dermatology Cape Town formats (Sello, 13 Dec 2026)
+@DermatologyCapeTown no longer posts one product explainer a day. `sk.py plan` gives its Short and video two different
+formats from a daily rotation (`skincare-daily/capetown.py`): **compare** (two products of the same kind side by side),
+**buy** (how to order on dermatology.capetown, step by step; every third guide covers the Namibia store), **routine**
+(cleanser, the product, SPF or serum, each from its own directions), **qa** (what is it, who is it for, how to use it) and
+**feature**. Companion products are listed under `companions` in the plan and manifest; their images are collected and
+reviewed like any slot product. Every Cape Town upload links to the store's own product pages
+(`https://dermatology.capetown/p/<handle>/`), carries the store disclosure instead of the commission line, gets
+search-first titles, chapters, tags and hashtags, and its own accent, backdrop, layout and voice. Store terms in narration
+(invoice, 3-day EFT window, delivery times and free-delivery threshold) come from `capetown.STORE`; update it whenever
+`config/market-stores.json` in xneelo-site-redesigns changes. Prices and the sale stay out of the narration.
+
 ## Product selection: standing fallback (a thin catalog never blocks a slot)
 Rolling **7-day no-repeat window per channel** (a product may return to a channel after 7 days; one product appears
 at most once per day across all six channels). For every slot `sk.py plan` takes the first tier that has a product,
@@ -70,7 +82,11 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    It prepares tomorrow's public store listings and variant images using the same plan and product history.
    It has read-only repository access, no YouTube connection, and no separate schedule. Use the inputs
    from the matching successful manual run only. A pull-request test does not retain the files.
-   - Download its `skincare-inputs` artifact into a clean, run-specific directory. Confirm the date matches
+   - Since 15 Dec 2026 the run's `hand-over` job also puts the same bundle on the `skincare-inputs` branch (replaced each
+     run; `FOR_DATE` and `RUN_ID` say which). Read it with git, which works from the workspace where the artifact's blob
+     storage does not: `git -C /home/claude/videosyndication fetch --depth 1 origin +refs/heads/skincare-inputs:refs/remotes/origin/skincare-inputs`
+     then `git -C /home/claude/videosyndication archive origin/skincare-inputs | tar -x -C INPUT_DIRECTORY`.
+   - Otherwise download its `skincare-inputs` artifact into a clean, run-specific directory. Confirm the date matches
      DATE and that it contains `catalog.json`, `DATE/plan.json` and `images.json`. Keep these files local.
    - Use `python3 skincare-daily/import_inputs.py DATE INPUT_DIRECTORY /tmp/launch-media` to check the plan
      against the current ledger, verify the image bytes and build the local image index. Proceed to step 5.
@@ -108,6 +124,9 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    the report. (Heal will see it as a `no_row` gap next day and try again.) `stage` now writes `unfilled_slots` itself.
    `replan` bans a product with a script-overlap or kit problem for every slot of the day (it's the product, not the
    slot), and never bans a product only because its images haven't been fetched yet (run `fetchjs` again instead).
+   `write` also rejects a script that repeats an earlier video of the product nearly word for word (similarity >= 0.9,
+   22 Dec 2026): when every built-in angle is used up, add fresh listing-based copy for that variant under `editorial` in
+   `skincare-daily/reviews/DATE.json`, or let the slot be replanned.
    Tip: to avoid fetching images for products that will fail the overlap guard, dry-run `write` with placeholder images
    first (13 Nov run) and fetch only the picks that pass.
    Then `python3 skincare-daily/sk.py render DATE` as a background job of this session (about 1.5 min per item, so

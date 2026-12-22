@@ -1,0 +1,105 @@
+{
+ "format": "short",
+ "audience": "primary",
+ "date": "2026-12-22",
+ "rev": 1,
+ "title": "The Moon is slowly moving away from Earth",
+ "seo_title": "Is the Moon Moving Away From Earth? Space Fun Facts for Kids and a Planet Quiz",
+ "hook": "Did you know that the Moon is slowly moving away from Earth?",
+ "summary": "Space fun facts for kids: the Moon is slowly moving away from Earth, about 3.8 centimetres every year. Find out how scientists know, with mirrors left on the Moon by astronauts and laser light from Earth, then try a quick planet quiz question for primary school.",
+ "keywords": [
+  "is the Moon moving away from Earth",
+  "space facts for kids",
+  "fun facts for kids",
+  "Moon facts",
+  "smallest planet in the solar system",
+  "planet quiz for kids",
+  "primary school quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-22/",
+ "sources": [
+  {
+   "name": "NASA Jet Propulsion Laboratory",
+   "url": "https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "orbits",
+   "params": {
+    "count": 1,
+    "center_label": "Earth",
+    "labels": [
+     "Moon"
+    ],
+    "center_color": "cyan"
+   },
+   "say": "Look up at the Moon tonight. It goes round and round our Earth, but every year, it drifts a tiny bit further away from us."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     3.8,
+     7.6,
+     11.4
+    ],
+    "labels": [
+     "after 1 year",
+     "after 2 years",
+     "after 3 years"
+    ],
+    "unit": "cm"
+   },
+   "say": "Every year, the Moon moves about three point eight centimetres further away. That is a tiny step, but it keeps adding up, year after year."
+  },
+  {
+   "type": "globe",
+   "params": {
+    "points": 3,
+    "seed": 11,
+    "label": "lasers from Earth"
+   },
+   "say": "So how do scientists know? People here on Earth shine beams of laser light all the way up to the Moon."
+  },
+  {
+   "type": "signals",
+   "params": {
+    "top": "laser goes up",
+    "bottom": "light bounces back",
+    "lock": true,
+    "label": "mirrors on the Moon"
+   },
+   "say": "The light hits special mirrors that astronauts left on the Moon, and it bounces straight back down to Earth. Clever, right?"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which is the smallest planet in our solar system?",
+    "options": [
+     "Mercury",
+     "Mars",
+     "Venus",
+     "Neptune"
+    ],
+    "answer": 0
+   },
+   "say": "Now, a space question for you! Which is the smallest planet in our solar system? Is it Mercury, Mars, Venus, or Neptune? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which is the smallest planet in our solar system?",
+    "options": [
+     "Mercury",
+     "Mars",
+     "Venus",
+     "Neptune"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is Mercury! Mercury is the smallest planet. It is only a little bigger than our Moon."
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9025,
+ "slug": "bem012_s",
+ "format": "short",
+ "title": "The Soft Launch",
+ "scene": "cafe",
+ "target_seconds": 70,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr025.master.wav",
+ "music_offset": 30,
+ "music_bpm": 126,
+ "dilemma": "share everything online vs keep your life private",
+ "youtube_title": "My girlfriend posted just my elbow. Now my elbow is more famous than her 💪 #shorts",
+ "description": "Noor posts everything. Cal posts nothing. So she soft-launches him with one photo of his elbow, and the elbow takes over.\nMoral: Noor wanted fame. Cal wanted privacy. His elbow got both.\nMusic: \"Lilac Promenade\" by Les Nuits Pastel (Mirage Tropical Records)\n\n#memes #comedy #cartoon #couples #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "couples",
+  "soft launch",
+  "relationships",
+  "privacy",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "noor",
+   "name": "Noor",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "long",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#fbc02d",
+    "pattern": "suit",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#283593",
+   "accessories": [
+    "beanie:#f06292"
+   ]
+  },
+  {
+   "id": "cal",
+   "name": "Cal",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "curly",
+    "color": "#f9a825"
+   },
+   "top": {
+    "color": "#43a047",
+    "pattern": "hoodie"
+   },
+   "bottom": "#4e342e",
+   "accessories": [
+    "scarf:#c62828"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Noor posts everything online. Her breakfast. Her shoes. A cloud that looked like her cousin.",
+   "scene": "cafe",
+   "cast": [
+    "noor",
+    "cal"
+   ],
+   "shot": "W",
+   "props": {
+    "noor": "phone"
+   },
+   "face": {
+    "noor": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "cal": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Her boyfriend Cal is very private. The internet knows him on a need-to-know basis.",
+   "shot": "cal",
+   "acts": {
+    "cal": "cross"
+   },
+   "face": {
+    "cal": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So Noor soft-launched him. One photo. Just his elbow, next to her latte.",
+   "shot": "TWO",
+   "who": [
+    "noor",
+    "cal"
+   ],
+   "props": {
+    "noor": "phone_elbow"
+   },
+   "face": {
+    "noor": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "cal": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "By lunchtime, Cal's elbow had ten thousand likes. Everyone was asking: who is the elbow?",
+   "shot": "cal",
+   "face": {
+    "cal": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "cal"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "That night in the town square, Cal wore long sleeves. It didn't help. Everyone knew that elbow.",
+   "scene": "plaza_night",
+   "cast": [
+    "noor",
+    "cal"
+   ],
+   "shot": "W",
+   "acts": {
+    "cal": "facepalm"
+   },
+   "face": {
+    "cal": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "noor": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then the music started up, and Noor filmed them dancing. Cal kept everything out of the shot, except the elbow.",
+   "shot": "W",
+   "props": {
+    "noor": "phone"
+   },
+   "acts": {
+    "cal": "arms_up"
+   },
+   "face": {
+    "noor": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "cal": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "The elbow video got a million views. Noor got a hundred new followers. The elbow got a lotion deal.",
+   "shot": "TWO",
+   "who": [
+    "noor",
+    "cal"
+   ],
+   "props": {
+    "noor": "phone_elbow"
+   },
+   "face": {
+    "noor": {
+     "eye": "big",
+     "brows": "worried",
+     "mouth": "flat"
+    },
+    "cal": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Now Cal's elbow is more famous than Noor. Cal still won't show his face.",
+   "shot": "cal",
+   "acts": {
+    "cal": "hips"
+   },
+   "face": {
+    "cal": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Noor wanted fame. Cal wanted privacy. His elbow got both.",
+   "shot": "W",
+   "acts": {
+    "cal": "wave",
+    "noor": "shrug"
+   },
+   "face": {
+    "cal": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "noor": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  }
+ ]
+}

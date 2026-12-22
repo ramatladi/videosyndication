@@ -40,6 +40,20 @@ GESTURES = {
     'think':    lambda s, t: (0.3, -2.45) if s > 0 else (-0.1, -1.35),
 }
 
+
+def bakery_icon(ctx, x, y, s=1.0):
+    """22 Dec 2026: Basil's bakery mark (no lettering): a golden loaf under a red star, in a round badge"""
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.arc(0, 0, 70, 0, 6.3); fs(ctx, '#fff8e1', '#c62828', 8)
+    ellipse(ctx, 0, 18, 46, 26); fs(ctx, '#e0a050', lw=5)
+    for k in (-1, 0, 1): ctx.move_to(k * 18 - 8, 6); ctx.line_to(k * 18 + 8, 26); src(ctx, '#8d5524'); ctx.set_line_width(4); ctx.stroke()
+    import math as _m
+    for k in range(10):
+        a = -_m.pi / 2 + k * _m.pi / 5; r = 24 if k % 2 == 0 else 10
+        (ctx.move_to if k == 0 else ctx.line_to)(r * _m.cos(a), -26 + r * _m.sin(a))
+    ctx.close_path(); src(ctx, '#e53935'); ctx.fill()
+    ctx.restore()
+
 class Character:
     def __init__(self, spec):
         self.s = spec
@@ -56,11 +70,13 @@ class Character:
         else:
             top, w = {'gumdrop': (-930, 400), 'box': (-880, 430), 'cup': (-900, 400), 'phone': (-1000, 380),
                       'ghost': (-980, 420), 'pumpkin': (-860, 470), 'egg': (-960, 380), 'ball': (-880, 440),
-                      'toast': (-930, 430), 'football': (-820, 470), 'cake': (-960, 480)}.get(sh, (-930, 400))
+                      'toast': (-930, 430), 'football': (-820, 470), 'cake': (-960, 480), 'printer': (-760, 560),
+                      'gift': (-820, 440), 'jar': (-860, 480), 'robovac': (-560, 600), 'tin': (-600, 620)}.get(sh, (-930, 400))
             self.top, self.width = top, w
             self.head = (0, top + 330, w / 2)
             self.face_y = top + 330
             self.shoulder_y, self.arm_len = top + 520, (110, 100)
+            if sh == 'robovac': self.shoulder_y, self.arm_len = top + 300, (80, 70)
 
     # -------------------------------------------------------- public
     def head_world(self):
@@ -68,7 +84,7 @@ class Character:
 
     def draw(self, ctx, st):
         """st: t, talk (0-1), gesture, look (-1..1), bob, jump (px), scale"""
-        t = st['t']; talk = st.get('talk', 0.0)
+        t = st['t']; talk = st.get('talk', 0.0); self._t = t
         g = GESTURES.get(st.get('gesture') or ('talk' if talk > 0.15 else 'rest'), GESTURES['rest'])
         dom = -1 if st.get('look', 0.0) < -0.1 else 1
         for s in (-1, 1):
@@ -172,6 +188,50 @@ class Character:
                     x1 = -x + 2 * x * i / n; x0 = -x + 2 * x * (i - 1) / n
                     ctx.curve_to(x1, ty + 96, x0, ty + 96, x0, ty + 44)
                 ctx.close_path(); fs(ctx, frost, lw=6)
+        elif sh == 'printer':   # an office printer: a sheet of paper wagging out of the top slot, an output tray, buttons
+            wag = 0.12 * math.sin(getattr(self, '_t', 0.0) * 6)
+            ctx.save(); ctx.translate(0, top + 10); ctx.rotate(wag)
+            ctx.rectangle(-hw * 0.55, -150, hw * 1.1, 160); fs(ctx, '#ffffff', '#9e9e9e', 5); ctx.restore()
+            rrect(ctx, -hw, top, w, -90 - top, 36); fs(ctx, c, lw=8)
+            rrect(ctx, -hw * 0.8, top - 16, hw * 1.6, 40, 12); fs(ctx, shade(c, 0.7), lw=6)
+            rrect(ctx, -hw * 0.85, -200, hw * 1.7, 60, 14); fs(ctx, shade(c, 0.75), lw=6)
+            for k, bc in enumerate(('#43a047', '#fdd835', '#e53935')):
+                ctx.arc(hw - 50 - k * 45, -240, 15, 0, 6.3); src(ctx, bc); ctx.fill()
+        elif sh == 'gift':   # a wrapped present: ribbon cross and a floppy bow that wobbles
+            rib = self.s.get('ribbon', '#ffd54f'); wob = 0.15 * math.sin(getattr(self, '_t', 0.0) * 4)
+            rrect(ctx, -hw, top, w, -90 - top, 30); fs(ctx, c, lw=8)
+            ctx.rectangle(-hw + 50, top + 4, 50, -94 - top); src(ctx, rib); ctx.fill()
+            ctx.rectangle(-hw + 4, top + 560, w - 8, 50); src(ctx, rib); ctx.fill()
+            for sgn in (-1, 1):
+                ctx.save(); ctx.translate(0, top); ctx.rotate(sgn * (0.5 + wob)); ellipse(ctx, sgn * 75, -30, 80, 42); fs(ctx, rib, lw=6); ctx.restore()
+            ellipse(ctx, 0, top - 10, 30, 26); fs(ctx, shade(rib, 0.85), lw=5)
+        elif sh == 'robovac':   # a round robot vacuum: low dome, bumper ring, a little sensor turret, spinning side brushes
+            sp = getattr(self, '_t', 0.0) * 8
+            for sgn in (-1, 1):
+                for k in range(3):
+                    a = sp * sgn + k * 2.09; ctx.move_to(sgn * (hw - 40), -110); ctx.line_to(sgn * (hw - 40) + 70 * math.cos(a), -110 + 22 * math.sin(a))
+                    src(ctx, '#424242'); ctx.set_line_width(6); ctx.stroke()
+            ellipse(ctx, 0, (top - 90) / 2, hw, (-90 - top) / 2); fs(ctx, c, lw=8)
+            rrect(ctx, -60, top - 40, 120, 70, 30); fs(ctx, shade(c, 0.8), lw=6)
+            ctx.arc(0, top - 6, 14, 0, 6.3); src(ctx, '#00e5ff'); ctx.fill()
+        elif sh == 'jar':   # a big glass jar stuffed with banknotes (blank notes, no lettering)
+            rng = __import__('random').Random(7)
+            rrect(ctx, -hw, top + 60, w, -150 - top, 70); fs(ctx, '#d8f3f0', lw=8)
+            ctx.save(); rrect(ctx, -hw + 16, top + 76, w - 32, -182 - top, 58); ctx.clip()
+            for k in range(60):
+                ctx.save(); ctx.translate(rng.uniform(-hw, hw), rng.uniform(top + 330, -100)); ctx.rotate(rng.uniform(-0.9, 0.9) + 0.03 * math.sin(getattr(self, '_t', 0.0) * 5 + k))
+                rrect(ctx, -75, -36, 150, 72, 8); fs(ctx, rng.choice(['#66bb6a', '#81c784', '#4caf50']), '#2e7d32', 4)
+                ellipse(ctx, 0, 0, 22, 22); src(ctx, '#c8e6c9'); ctx.fill(); ctx.restore()
+            ctx.restore()
+            rrect(ctx, -hw * 0.86, top - 10, hw * 1.72, 84, 24); fs(ctx, c, lw=8)
+        elif sh == 'tin':   # a round blue cookie tin with a lid (no lettering): a scalloped band and a cookie pattern
+            rrect(ctx, -hw, top + 70, w, -160 - top, 40); fs(ctx, c, lw=8)
+            for k in range(7):
+                ctx.arc(-hw + w * (k + 0.5) / 7, top + (-90 - top) * 0.55, w / 18, 0, 6.3); fs(ctx, '#f6c26b', '#8d5a2b', 5)
+            ctx.move_to(-hw + 20, top + 170); ctx.line_to(hw - 20, top + 170); src(ctx, '#ffffff', 0.85); ctx.set_line_width(10); ctx.stroke()
+            ctx.move_to(-hw + 20, -140); ctx.line_to(hw - 20, -140); ctx.stroke()
+            lift = 30 * max(0, math.sin(getattr(self, '_t', 0.0) * 1.6))
+            rrect(ctx, -hw - 20, top - lift, w + 40, 90, 34); fs(ctx, shade(c, 1.15), lw=8)
         elif sh == 'box':
             rrect(ctx, -hw, top, w, -90 - top, 50); fs(ctx, c, lw=8)
             ctx.move_to(-hw + 30, top + 110); ctx.line_to(hw - 30, top + 110); src(ctx, shade(c, 0.8)); ctx.set_line_width(10); ctx.stroke()
@@ -274,8 +334,9 @@ class Character:
         lift = 10 * sc * talk
         for s in (-1, 1):
             x = s * ex; by = ey - ry - 26 * sc - lift
-            if brows == 'angry': a, b = (x - s * 40 * sc, by - 16 * sc), (x + s * 40 * sc, by + 14 * sc)
-            elif brows == 'worried': a, b = (x - s * 40 * sc, by + 12 * sc), (x + s * 40 * sc, by - 14 * sc)
+            if self.kind == 'human' and (self.s.get('hair') or {}).get('style') == 'afro': by = max(by, cy - (78 if brows == 'raised' else 90) * sc)   # below the hairline
+            if brows == 'worried': a, b = (x - s * 40 * sc, by - 16 * sc), (x + s * 40 * sc, by + 14 * sc)
+            elif brows == 'angry': a, b = (x - s * 40 * sc, by + 12 * sc), (x + s * 40 * sc, by - 14 * sc)
             elif brows == 'raised': a, b = (x - s * 40 * sc, by - 14 * sc), (x + s * 40 * sc, by - 14 * sc)
             else: a, b = (x - s * 40 * sc, by), (x + s * 40 * sc, by - 6 * sc)
             ctx.move_to(*a); ctx.line_to(*b); src(ctx, self.s.get('hair', {}).get('color', OUT) if isinstance(self.s.get('hair'), dict) else OUT)
@@ -292,6 +353,11 @@ class Character:
         if self.s.get('blush', True):
             for s in (-1, 1):
                 ellipse(ctx, s * 120 * sc, cy + 55 * sc, 30 * sc, 18 * sc); ctx.set_source_rgba(1, 0.45, 0.45, 0.35); ctx.fill()
+        if getattr(self, '_tears', False):   # cartoon tears running down both cheeks
+            for s in (-1, 1):
+                for q in range(3):
+                    u = (t * 1.1 + q / 3 + (0.17 if s > 0 else 0)) % 1
+                    ellipse(ctx, s * (ex + 22 * sc), ey + ry + 110 * sc * u, 13 * sc, 20 * sc); fs(ctx, '#4fc3f7', '#0277bd', 3)
         # mouth
         if talk > 0.06:
             w = (38 + 18 * talk) * sc; h = (10 + 48 * talk) * sc
@@ -441,4 +507,118 @@ class Character:
             Hn = (E[0] + s * math.sin(a2) * L2, E[1] + math.cos(a2) * L2)
             ctx.move_to(*S); ctx.line_to(*E); ctx.line_to(*Hn); src(ctx, OUT); ctx.set_line_width(thick + 12); ctx.stroke()
             ctx.move_to(*S); ctx.line_to(*E); ctx.line_to(*Hn); src(ctx, sleeve); ctx.set_line_width(thick); ctx.stroke()
+            if s == getattr(self, '_prop_side', 1) and getattr(self, '_prop', None): self._hand_prop(ctx, self._prop, Hn[0], Hn[1], t)
             ctx.arc(Hn[0], Hn[1], 30 if self.kind in ('human', 'animal') else 26, 0, 6.3); fs(ctx, hand, lw=6)
+
+    def _hand_prop(self, ctx, prop, x, y, t):
+        """something held in the right hand, drawn behind the fingers (Best Earthly Memes, 16 Dec 2026): never any lettering"""
+        ctx.save(); ctx.translate(x, y); ctx.rotate(0.06 * math.sin(t * 4))
+        if prop in ('envelope', 'cash'):
+            if prop == 'cash':
+                for k in (-1, 0, 1):
+                    ctx.save(); ctx.rotate(k * 0.28); rrect(ctx, -52, -190, 104, 190, 10); fs(ctx, '#81c784', '#2e7d32', 5)
+                    ellipse(ctx, 0, -100, 26, 30); src(ctx, '#c8e6c9'); ctx.fill(); ctx.restore()
+            else:
+                rrect(ctx, -110, -130, 220, 140, 10); fs(ctx, '#fff3e0', lw=6)
+                ctx.move_to(-106, -126); ctx.line_to(0, -50); ctx.line_to(106, -126); src(ctx, OUT); ctx.set_line_width(6); ctx.stroke()
+                ctx.arc(0, -52, 15, 0, 6.3); src(ctx, '#e53935'); ctx.fill()
+        elif prop == 'ball':
+            ctx.arc(0, -70, 82, 0, 6.3); fs(ctx, '#5e35b1', lw=7)
+            for dx, dy in ((-22, -100), (8, -112), (-4, -78)): ctx.arc(dx, dy, 11, 0, 6.3); src(ctx, '#1b1418'); ctx.fill()
+        elif prop == 'cookies':   # a plate of round cookies with chocolate chips
+            ellipse(ctx, 0, -8, 120, 24); fs(ctx, '#ffffff', lw=6)
+            for k, (dx, dy) in enumerate(((-55, -40), (55, -40), (0, -60), (-28, -100), (30, -105))):
+                ctx.arc(dx, dy, 42, 0, 6.3); fs(ctx, '#f6c26b', '#8d5a2b', 5)
+                for cx_, cy_ in ((-12, -8), (14, 6), (4, -18)): ctx.arc(dx + cx_, dy + cy_, 6, 0, 6.3); src(ctx, '#4e342e'); ctx.fill()
+        elif prop == 'slice':   # a slice of cake on a plate with a lit candle
+            ellipse(ctx, 0, -8, 110, 22); fs(ctx, '#ffffff', lw=6)
+            ctx.move_to(-70, -14); ctx.line_to(70, -14); ctx.line_to(70, -84); ctx.line_to(-70, -104); ctx.close_path(); fs(ctx, '#ffe0b2', lw=6)
+            ctx.move_to(-70, -104); ctx.line_to(70, -84); ctx.line_to(70, -62); ctx.line_to(-70, -78); ctx.close_path(); src(ctx, '#ec407a'); ctx.fill()
+            rrect(ctx, -7, -150, 14, 56, 4); fs(ctx, '#4fc3f7', lw=4)
+            ellipse(ctx, 0, -166 + 2 * math.sin(t * 9), 9, 17); src(ctx, '#ffb300'); ctx.fill()
+        elif prop == 'houseplant':
+            for i in range(7):
+                a = -math.pi / 2 + (i - 3) * 0.34
+                ellipse(ctx, math.cos(a) * 60, -90 + math.sin(a) * 60, 18, 54, a + math.pi / 2); fs(ctx, '#2ecc71' if i % 2 else '#27ae60', lw=4)
+            ctx.move_to(-48, -70); ctx.line_to(48, -70); ctx.line_to(34, 14); ctx.line_to(-34, 14); ctx.close_path(); fs(ctx, '#d35400', lw=6)
+        elif prop == 'pillow':
+            rrect(ctx, -120, -120, 240, 140, 46); fs(ctx, '#e1bee7', lw=7)
+        elif prop == 'sponge':   # 17 Dec 2026: sponge, papers, phone, gnome, paddle
+            rrect(ctx, -80, -80, 160, 90, 22); fs(ctx, '#ffee58', lw=7)
+            for k in range(7): ctx.arc(-66 + k * 22, -84 + 5 * math.sin(t * 5 + k), 22, 0, 6.3); src(ctx, '#ffffff'); ctx.fill_preserve(); src(ctx, '#90caf9'); ctx.set_line_width(3); ctx.stroke()
+        elif prop == 'candle':   # 19 Dec 2026: one very small fancy candle, flame flickering
+            rrect(ctx, -20, -70, 40, 56, 8); fs(ctx, '#ffe0b2', '#8d6e63', 4); ctx.move_to(0, -70); ctx.line_to(0, -82); src(ctx, '#3e2723'); ctx.set_line_width(3); ctx.stroke()
+            ellipse(ctx, 0, -94 + 3 * math.sin(t * 9), 7, 14); src(ctx, '#ff9800'); ctx.fill()
+        elif prop == 'candle_out':   # the same small candle, gone out: a wisp of smoke
+            rrect(ctx, -20, -70, 40, 56, 8); fs(ctx, '#ffe0b2', '#8d6e63', 4); ctx.move_to(0, -70); ctx.line_to(0, -82); src(ctx, '#3e2723'); ctx.set_line_width(3); ctx.stroke()
+            ctx.move_to(0, -86); ctx.curve_to(16, -110, -16, -130, 6 + 6 * math.sin(t * 3), -160); src(ctx, '#9e9e9e', 0.7); ctx.set_line_width(6); ctx.stroke()
+        elif prop == 'jacket':   # 19 Dec 2026: a red jacket on a hanger, held up
+            ctx.move_to(0, -250); ctx.line_to(0, -220); src(ctx, '#616161'); ctx.set_line_width(6); ctx.stroke(); ctx.move_to(-70, -190); ctx.line_to(0, -220); ctx.line_to(70, -190); ctx.stroke()
+            ctx.move_to(-60, -200); ctx.line_to(-110, -150); ctx.line_to(-100, 10); ctx.line_to(100, 10); ctx.line_to(110, -150); ctx.line_to(60, -200); ctx.line_to(20, -170); ctx.line_to(-20, -170); ctx.close_path(); fs(ctx, '#c62828', lw=6)
+            ctx.move_to(0, -170); ctx.line_to(0, 10); src(ctx, '#8e0000'); ctx.set_line_width(5); ctx.stroke()
+            for k in range(4): ctx.arc(14, -140 + k * 40, 7, 0, 6.3); src(ctx, '#ffd54f'); ctx.fill()
+        elif prop == 'ticket':   # an old ticket stub, torn edge (no writing)
+            ctx.rotate(-0.15); rrect(ctx, -70, -130, 140, 80, 8); fs(ctx, '#ffe082', '#6d4c41', 5)
+            for k in range(5): ctx.arc(70, -122 + k * 16, 5, 0, 6.3); src(ctx, '#6d4c41'); ctx.fill()
+            ctx.arc(-20, -90, 22, 0, 6.3); src(ctx, '#ef5350'); ctx.fill()
+        elif prop == 'socks':   # 19 Dec 2026: a pair of sensible grey socks dangling from the hand
+            for k, dx in enumerate((-34, 30)):
+                ctx.save(); ctx.translate(dx, -20); ctx.rotate(0.12 * math.sin(t * 5 + k) + (k - 0.5) * 0.2)
+                ctx.move_to(-26, 0); ctx.line_to(26, 0); ctx.line_to(26, 150); ctx.curve_to(26, 190, 90, 190, 90, 220); ctx.curve_to(90, 250, -26, 250, -26, 200); ctx.close_path(); fs(ctx, '#9e9e9e', lw=6)
+                ctx.rectangle(-26, 0, 52, 26); src(ctx, '#757575'); ctx.fill(); ctx.restore()
+        elif prop == 'papers':   # a thick stack of paper (blank)
+            for k in range(6): rrect(ctx, -100 + 5 * (k % 2), -40 - k * 24, 200, 30, 4); fs(ctx, '#ffffff' if k % 2 else '#eceff1', lw=4)
+        elif prop == 'phone':
+            rrect(ctx, -48, -160, 96, 176, 18); fs(ctx, '#263238', lw=6); rrect(ctx, -37, -144, 74, 138, 8); src(ctx, '#80d8ff'); ctx.fill()
+            rrect(ctx, -22, -100, 44, 36, 5); src(ctx, '#ff7043'); ctx.fill(); ctx.arc(-14, -54, 6, 0, 6.3); ctx.arc(14, -54, 6, 0, 6.3); ctx.fill()
+        elif prop == 'phone_gnome':   # a tablet showing the garden gnome
+            rrect(ctx, -90, -250, 180, 266, 20); fs(ctx, '#263238', lw=6); rrect(ctx, -76, -234, 152, 224, 8); src(ctx, '#b2ff59'); ctx.fill()
+            ctx.move_to(-38, -130); ctx.line_to(0, -222); ctx.line_to(38, -130); ctx.close_path(); fs(ctx, '#e53935', lw=4)
+            ctx.arc(0, -118, 32, 0, 6.3); fs(ctx, '#f1c27d', lw=4); ctx.move_to(-34, -112); ctx.curve_to(-30, -30, 30, -30, 34, -112); ctx.close_path(); fs(ctx, '#ffffff', lw=4)
+            for s_ in (-1, 1): ctx.arc(s_ * 13, -126, 4, 0, 6.3); src(ctx, '#1b1418'); ctx.fill()
+        elif prop == 'mug':   # 21 Dec 2026: a mug of hot cocoa, steam rising
+            rrect(ctx, -46, -110, 92, 104, 14); fs(ctx, '#ef5350', lw=6); ellipse(ctx, 0, -108, 40, 10); src(ctx, '#6d4c41'); ctx.fill()
+            ctx.arc(52, -60, 26, -1.6, 1.6); src(ctx, OUT); ctx.set_line_width(12); ctx.stroke()
+            for k in range(2): ph = (t * 0.8 + k / 2) % 1; ctx.arc(-12 + k * 24, -130 - ph * 70, 10 + ph * 10, 0, 6.3); src(ctx, '#ffffff', 0.6 * (1 - ph)); ctx.fill()
+        elif prop == 'mini_tree':   # 21 Dec 2026: a Christmas tree the size of a broccoli, in a little pot, held up like a trophy
+            ctx.scale(1.7, 1.7)
+            rrect(ctx, -30, -40, 60, 46, 6); fs(ctx, '#d84315', lw=4)
+            for q in range(2): w = 46 - q * 14; ty = -40 - q * 36; ctx.move_to(-w, ty); ctx.line_to(0, ty - 60); ctx.line_to(w, ty); ctx.close_path(); fs(ctx, '#2e7d32', lw=4)
+            ctx.arc(0, -142, 9, 0, 6.3); src(ctx, '#ffd54f'); ctx.fill()
+        elif prop == 'laptop':   # 21 Dec 2026: an open laptop held out, screen glowing (blank)
+            ctx.rotate(-0.1); rrect(ctx, -110, -200, 220, 150, 12); fs(ctx, '#455a64', lw=6); rrect(ctx, -96, -186, 192, 122, 6); src(ctx, '#80d8ff'); ctx.fill()
+            rrect(ctx, -130, -50, 260, 34, 8); fs(ctx, '#90a4ae', lw=6)
+        elif prop == 'laptops':   # 21 Dec 2026: two laptops stacked, carried flat
+            for k in range(2): rrect(ctx, -120, -40 - k * 40, 240, 34, 8); fs(ctx, ['#90a4ae', '#607d8b'][k], lw=6)
+        elif prop == 'sunscreen':   # 21 Dec 2026: a plain orange sunscreen bottle (no lettering)
+            rrect(ctx, -32, -150, 64, 140, 16); fs(ctx, '#ffb74d', lw=6); rrect(ctx, -18, -178, 36, 32, 6); fs(ctx, '#ffffff', lw=5); ctx.arc(0, -90, 18, 0, 6.3); src(ctx, '#fff59d'); ctx.fill()
+        elif prop == 'phone_elbow':   # 21 Dec 2026: the soft-launch photo on a phone: a latte, and the very edge of a green sleeve with an elbow
+            rrect(ctx, -70, -250, 140, 260, 20); fs(ctx, '#263238', lw=6); rrect(ctx, -58, -236, 116, 230, 8); src(ctx, '#fff3e0'); ctx.fill()
+            rrect(ctx, -46, -110, 48, 56, 10); fs(ctx, '#ffffff', lw=3); ellipse(ctx, -22, -108, 20, 6); src(ctx, '#d7a86e'); ctx.fill()
+            ctx.move_to(58, -200); ctx.line_to(14, -150); ctx.line_to(58, -100); src(ctx, '#43a047'); ctx.set_line_width(34); ctx.stroke()
+            ctx.arc(14, -150, 18, 0, 6.3); src(ctx, '#ffdbac'); ctx.fill()
+        elif prop == 'casserole':   # 22 Dec 2026: Grandpa's beige casserole in an oval dish, steaming
+            ctx.scale(2.1, 2.1)
+            ellipse(ctx, 0, -30, 120, 44); fs(ctx, '#ffffff', lw=6); ellipse(ctx, 0, -44, 100, 30); src(ctx, '#d7c29e'); ctx.fill()
+            for k in range(5): ellipse(ctx, -60 + k * 30, -48 + 6 * (k % 2), 14, 8); src(ctx, '#c4a97c'); ctx.fill()
+            for k in range(2): ph = (t * 0.8 + k / 2) % 1; ctx.arc(-30 + k * 60, -90 - ph * 70, 12 + ph * 10, 0, 6.3); src(ctx, '#ffffff', 0.6 * (1 - ph)); ctx.fill()
+        elif prop == 'foam':   # 22 Dec 2026: Kofi's fancy wobbling foam in a tall coupe glass
+            ctx.scale(1.8, 1.8)
+            ctx.move_to(0, 0); ctx.line_to(0, -90); src(ctx, OUT); ctx.set_line_width(10); ctx.stroke(); ellipse(ctx, 0, 0, 40, 10); fs(ctx, '#e0f7fa', lw=5)
+            ctx.move_to(-70, -140); ctx.curve_to(-60, -80, 60, -80, 70, -140); ctx.close_path(); fs(ctx, '#e0f7fa', lw=6)
+            w = 1 + 0.12 * math.sin(t * 7)
+            ctx.save(); ctx.translate(0, -140); ctx.scale(w, 2 - w)
+            for dx, r in ((-36, 34), (0, 46), (36, 34)): ctx.arc(dx, -20, r, 0, 6.3); src(ctx, '#c5e1a5'); ctx.fill_preserve(); src(ctx, OUT); ctx.set_line_width(4); ctx.stroke()
+            ctx.restore(); ctx.arc(10, -210 + 6 * math.sin(t * 7), 9, 0, 6.3); src(ctx, '#e91e63'); ctx.fill()
+        elif prop == 'cake_box':   # 22 Dec 2026: a white bakery cake box tied with red string, the bakery's loaf-and-star icon on the side (no lettering)
+            rrect(ctx, -120, -200, 240, 190, 10); fs(ctx, '#ffffff', lw=6)
+            ctx.move_to(0, -200); ctx.line_to(0, -10); ctx.move_to(-120, -105); ctx.line_to(120, -105); src(ctx, '#e53935'); ctx.set_line_width(7); ctx.stroke()
+            bakery_icon(ctx, 0, -110, 1.05)
+        elif prop == 'car_key':   # 22 Dec 2026: a big shiny car key fob on a ring
+            ctx.arc(0, -150, 26, 0, 6.3); src(ctx, '#bdbdbd'); ctx.set_line_width(8); ctx.stroke()
+            rrect(ctx, -40, -130, 80, 120, 26); fs(ctx, '#212121', lw=5)
+            for yy in (-100, -60): ctx.arc(0, yy, 12, 0, 6.3); src(ctx, '#e53935'); ctx.fill()
+        elif prop == 'paddle':
+            rrect(ctx, -11, -330, 22, 420, 10); fs(ctx, '#8d6e63', lw=6)
+            for yy in (-400, 70): ellipse(ctx, 0, yy, 56, 96); fs(ctx, '#ffca28', lw=7)
+        ctx.restore()

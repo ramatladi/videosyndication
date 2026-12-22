@@ -8,6 +8,8 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import time
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 from urllib.robotparser import RobotFileParser
@@ -24,7 +26,20 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def read(url, *, image=False, limit=8_000_000):
+def read(url, *, image=False, limit=8_000_000, waits=(5, 20)):
+    """One store response. A 'slow down' answer (429/503) is waited out and asked for again, at most twice: on 17 Dec 2026
+    one run lost 45 listings to HTTP errors (code not logged) and planned from a thin catalog."""
+    for wait in (*waits, None):
+        try:
+            return read_once(url, image=image, limit=limit)
+        except HTTPError as error:
+            if error.code not in (429, 503) or wait is None:
+                raise
+            asked = str(error.headers.get('Retry-After') or '') if error.headers else ''
+            time.sleep(min(60, max(wait, int(asked) if asked.isdigit() else 0)))
+
+
+def read_once(url, *, image=False, limit=8_000_000):
     parts = urlsplit(url)
     if parts.scheme != 'https' or parts.netloc not in HOSTS or (not image and parts.netloc != 'dermalogica.co.za'):
         raise ValueError('Unexpected product source')
@@ -121,7 +136,7 @@ def catalog():
         try:
             return listing(product)
         except (ValueError, OSError, KeyError) as error:
-            print('Skipped listing:', product['handle'], type(error).__name__)
+            print('Skipped listing:', product['handle'], type(error).__name__, getattr(error, 'code', ''))
             return None
     with ThreadPoolExecutor(max_workers=3) as workers:
         products = [p for p in workers.map(collect, source.values()) if p]
@@ -158,8 +173,9 @@ def collect(date, media, directory):
     if not picks:
         raise ValueError('No eligible products. Keep existing quality rules.')
     with ThreadPoolExecutor(max_workers=3) as pool:
-        pictures = dict(pool.map(lambda it: images(it, products[it['handle']]), picks))
-    if len(pictures) != len(picks):
+        wanted = sk.needed(picks)  # slot products plus Cape Town companions (compare / routine)
+        pictures = dict(pool.map(lambda it: images(it, products[it['handle']]), wanted))
+    if len(pictures) != len(wanted):
         raise ValueError('Duplicate SKU in daily plan')
     bundle = directory / 'images.json'
     bundle.write_text(json.dumps(pictures))

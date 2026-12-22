@@ -1,0 +1,763 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "id": 220,
+ "slug": "the-fridge-saw-everything",
+ "title": "The Fridge Saw Everything",
+ "trend": "TikTok midnight-fridge POV (filmed from inside the fridge as a dessert disappears spoonful after spoonful at night; smew.ai TikTok trends chart Dec 9 2026, rank 6, Peak, about 6.6K new videos a day, US) told as a real-life family story + holiday party baking",
+ "scene": "kitchen_home",
+ "music": "cinematic",
+ "target_seconds": 180,
+ "length_reason": "Quick one-clip POV reveal that runs well under a minute in its original form, so the shortest film length (3:00) keeps it tight and still fits Instagram's three-minute limit",
+ "intro_seconds": 3.2,
+ "intro": [
+  "pov: you're the fridge",
+  "and somebody keeps eating mom's tiramisu"
+ ],
+ "youtube_title": "Somebody keeps eating Mom's tiramisu. She hid a phone in the fridge. It was her \ud83c\udf70",
+ "description": "Every morning, Mom's party tiramisu is a little smaller. Dad doesn't even like coffee desserts. Zoe sleeps until noon. So Mom hides her old phone behind the pickles and lets the fridge tell her everything.\n\n#cartoon #animation #funny #comedy #family",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "family",
+  "mom",
+  "dessert",
+  "christmas",
+  "holiday party",
+  "family cartoon"
+ ],
+ "tiktok_caption": "somebody keeps eating mom's tiramisu. the fridge saw everything #cartoon #animation #funny #family",
+ "cast": [
+  {
+   "id": "carla",
+   "name": "Mom Carla",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#c68863",
+   "eyes": "#4a2f1a",
+   "lashes": true,
+   "hair": {
+    "style": "wavy_long",
+    "color": "#2b1a12"
+   },
+   "lipstick": "#a8323f",
+   "earrings": "#e8c547",
+   "outfit": {
+    "top": "#c0392b",
+    "top_style": "sweater",
+    "bottom": "#2d3047",
+    "accent": "#f4efe6"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#ff8a8a",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "walt",
+   "name": "Dad Walt",
+   "kind": "person",
+   "age": "adult",
+   "build": "broad",
+   "skin": "#e3b294",
+   "eyes": "#4f7cac",
+   "jaw": "square",
+   "hair": {
+    "style": "bald_fringe",
+    "color": "#6b4a2b"
+   },
+   "facial_hair": "moustache",
+   "facial_hair_color": "#6b4a2b",
+   "glasses": "#222222",
+   "outfit": {
+    "top": "#2e5e8c",
+    "top_style": "sweater",
+    "pattern": "plaid",
+    "accent": "#1d3557",
+    "bottom": "#6b5a48"
+   },
+   "shoes": "#4a3426",
+   "label_color": "#8ecae6",
+   "voice": {
+    "id": "am_liam",
+    "pitch": -1,
+    "tempo": 0.97
+   }
+  },
+  {
+   "id": "zoe",
+   "name": "Zoe",
+   "kind": "person",
+   "age": "teen",
+   "build": "slim",
+   "skin": "#8d5a3b",
+   "eyes": "#3a2412",
+   "lashes": true,
+   "freckles": true,
+   "hair": {
+    "style": "curls",
+    "color": "#1f130c"
+   },
+   "outfit": {
+    "top": "#2a9d8f",
+    "top_style": "hoodie",
+    "bottom": "#3d3d3d",
+    "accent": "#f2c14e"
+   },
+   "shoes": "#f4efe6",
+   "label_color": "#7fe0d0",
+   "voice": {
+    "id": "af_river",
+    "pitch": 1,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "waffles",
+   "name": "Waffles",
+   "kind": "dog",
+   "fur": "#e8d3a8",
+   "collar": "#2a9d8f",
+   "eyes": "#3a2412",
+   "label_color": "#f5c27a"
+  }
+ ],
+ "lines": [
+  {
+   "scene": "kitchen_home",
+   "spk": "carla",
+   "text": "Who ate my tiramisu? It's for the party on Saturday.",
+   "shot": "EST",
+   "emotion": "angry",
+   "gesture": "point",
+   "cast": [
+    "carla",
+    "walt",
+    "zoe",
+    "waffles"
+   ],
+   "react": {
+    "walt": "surprised",
+    "zoe": "worried"
+   },
+   "after": "record_scratch"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carla",
+   "text": "There's a tunnel in it. Somebody dug a tunnel in my dessert.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "hold",
+   "react": {
+    "zoe": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "zoe",
+   "text": "Maybe it settled. Desserts settle.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carla",
+   "text": "A third of the pan, Zoe. That's not settling. That's moving out.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "hips"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "walt",
+   "text": "Well, it wasn't me. I don't even like coffee desserts.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "react": {
+    "carla": "neutral"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "zoe",
+   "text": "I'm a teenager. I sleep until noon. I'm basically never awake.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "heart"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carla",
+   "text": "Then who? Waffles?",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "point",
+   "bark": "waffles"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carla",
+   "text": "Waffles can't even open a bag of chips.",
+   "shot": "waffles",
+   "emotion": "neutral",
+   "gesture": "facepalm",
+   "react": {
+    "waffles": "happy",
+    "walt": "laugh",
+    "zoe": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carla",
+   "text": "Fine. I'm making a new one. And this one is protected.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "cross",
+   "after": "whoosh"
+  },
+  {
+   "scene": "city_street",
+   "spk": "carla",
+   "text": "Three boxes of ladyfingers. And coffee strong enough to wake the neighbors.",
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "hold",
+   "cast": [
+    "carla",
+    "zoe"
+   ],
+   "react": {
+    "zoe": "neutral"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "zoe",
+   "text": "Mom, why do you need three boxes for one dessert?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "scene": "city_street",
+   "spk": "carla",
+   "text": "One for the tiramisu. Two for the criminal.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "point",
+   "react": {
+    "zoe": "laugh"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "zoe",
+   "text": "You think the criminal is going to stop at two boxes?",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "carla",
+   "text": "This is Grandma's recipe. She made it every Christmas for forty years.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "heart",
+   "react": {
+    "zoe": "sad"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "zoe",
+   "text": "So what's the plan, Mom?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "carla",
+   "text": "My old phone, hidden in the fridge, recording all night. The fridge will tell me everything.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "react": {
+    "zoe": "worried"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carla",
+   "text": "Phone behind the pickles, pointing at the pan. Nobody touches the pickles.",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "hold",
+   "cast": [
+    "carla",
+    "walt",
+    "waffles"
+   ],
+   "react": {
+    "walt": "neutral"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "walt",
+   "text": "That's a lot of trust to put in a fridge.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carla",
+   "text": "The fridge has never lied to me, Walter. Unlike some people.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "point",
+   "react": {
+    "walt": "worried"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "walt",
+   "text": "Why are you looking at me? I don't like coffee desserts.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carla",
+   "text": "You said that very fast.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "walt",
+   "text": "I say everything fast. I'm efficient.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "talk",
+   "react": {
+    "carla": "neutral"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carla",
+   "text": "You took eleven minutes to order a sandwich on Tuesday.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hips",
+   "react": {
+    "walt": "surprised"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "walt",
+   "text": "It was a big menu. Good night, honey. Good night, fridge.",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "wave",
+   "bark": "waffles"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carla",
+   "text": "Good night, Waffles. You're my witness.",
+   "shot": "waffles",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "waffles": "happy"
+   },
+   "after": "ding"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carla",
+   "text": "It happened again. It's lower than last night.",
+   "shot": "EST",
+   "emotion": "angry",
+   "gesture": "point",
+   "cast": [
+    "carla",
+    "walt",
+    "zoe",
+    "waffles"
+   ],
+   "react": {
+    "walt": "worried",
+    "zoe": "worried"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "zoe",
+   "text": "Maybe the fridge is hungry.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "carla",
+   "text": "Everybody sit down. We're watching the tape.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "cross",
+   "after": "heartbeat"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "carla",
+   "text": "Okay. Eleven forty at night. The fridge opens.",
+   "shot": "EST",
+   "emotion": "neutral",
+   "gesture": "hold",
+   "cast": [
+    "carla",
+    "walt",
+    "zoe",
+    "waffles"
+   ],
+   "react": {
+    "walt": "worried",
+    "zoe": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "zoe",
+   "text": "Dad. That's your sweater. And a serving spoon.",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "point",
+   "react": {
+    "walt": "worried"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "walt",
+   "text": "I said I don't like them. I never said I don't eat them.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug",
+   "react": {
+    "carla": "angry"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "carla",
+   "text": "A serving spoon, Walter. That's not a taste. That's a plan.",
+   "shot": "TWO",
+   "emotion": "angry",
+   "gesture": "facepalm",
+   "after": "record_scratch"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "carla",
+   "text": "One fifteen in the morning. Somebody in a teal hoodie.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hold",
+   "react": {
+    "zoe": "worried"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "zoe",
+   "text": "That's sleepwalking. I sleepwalk. It's a whole thing.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "carla",
+   "text": "You brought a bowl. And whipped cream. You checked the hallway twice.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "point",
+   "react": {
+    "walt": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "zoe",
+   "text": "I'm a very careful sleepwalker.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "walt",
+   "text": "See, honey? It's a family business.",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "react": {
+    "zoe": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "zoe",
+   "text": "Wait. Mom. Play two fifty.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point",
+   "react": {
+    "carla": "worried"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "carla",
+   "text": "There's nothing at two fifty. Skip it.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "walt",
+   "text": "Oh no, no. Somebody's in a red sweater.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point",
+   "react": {
+    "carla": "worried",
+    "zoe": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "zoe",
+   "text": "Mom. That's your sweater. That's you. With a fork.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "carla": "surprised"
+   },
+   "after": "sting"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "carla",
+   "text": "That's a dessert fork. It's smaller. It counts less.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug",
+   "react": {
+    "walt": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "walt",
+   "text": "Standing up, in the dark, with the fridge door open.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "carla",
+   "text": "That's how my mother ate it. Every night before Christmas.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "heart",
+   "react": {
+    "walt": "sad",
+    "zoe": "sad"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "carla",
+   "text": "She said the first piece belongs to the cook.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "react": {
+    "zoe": "sad"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "zoe",
+   "text": "So you've been eating Grandma's piece. Every night.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "carla": "cry"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "carla",
+   "text": "It tastes like her kitchen. I miss her kitchen.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "react": {
+    "walt": "love",
+    "zoe": "love"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "walt",
+   "text": "Honey. We were all eating it for the same reason.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "reach",
+   "react": {
+    "carla": "love"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "zoe",
+   "text": "It tastes like Christmas at her house.",
+   "shot": "W",
+   "emotion": "cry",
+   "gesture": "hug",
+   "react": {
+    "carla": "love",
+    "walt": "love"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "carla",
+   "text": "New rule. Tonight we eat the first piece together. With the lights on.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "reach",
+   "react": {
+    "walt": "happy",
+    "zoe": "happy"
+   },
+   "bark": "waffles"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "walt",
+   "text": "And with plates. Like humans.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "clap",
+   "react": {
+    "zoe": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "carla",
+   "text": "Third tiramisu. Nobody touched it. We are a family of honor.",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "hold",
+   "cast": [
+    "carla",
+    "walt",
+    "zoe",
+    "waffles"
+   ],
+   "react": {
+    "walt": "happy",
+    "zoe": "happy"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "zoe",
+   "text": "Then why is it lighter than when we left?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "point",
+   "react": {
+    "carla": "surprised"
+   },
+   "after": "record_scratch"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "walt",
+   "text": "Don't look at me. I was carrying the chairs.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "zoe",
+   "text": "I was carrying Waffles.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "shrug",
+   "bark": "waffles"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "carla",
+   "text": "I was holding the pan the whole time.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "hold",
+   "react": {
+    "walt": "laugh",
+    "zoe": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "walt",
+   "text": "So the cook took her piece.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "carla",
+   "text": "Nobody check the fridge phone. I already know.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "facepalm",
+   "react": {
+    "walt": "laugh",
+    "zoe": "laugh"
+   },
+   "after": "chime"
+  }
+ ]
+}

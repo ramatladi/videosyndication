@@ -1,0 +1,181 @@
+{
+  "id": "mtr075",
+  "date": "2026-12-21",
+  "tag": "mirage-mtr075-78ef99b9a5a2e1c3",
+  "plan_sha256": "5052816f68c6f88677e4c0214f7ef98dbb523bde26c5cfff6876a82372ed80e9",
+  "brand": "7321327",
+  "channel": "UCbAutdaZ5GSTxrA8i8-ayTA",
+  "handle": "@EverythingYouWantGlobal",
+  "instagram": "everythingyouwantglobal",
+  "tiktok": "everythingyouwant_tv",
+  "source": "J1k3t5abOWI",
+  "title": "Don't Read My Face",
+  "artist": "Losa Static",
+  "qa": {
+    "approved": true,
+    "rights_checked": true,
+    "independent_review": "PASS",
+    "live_action": true,
+    "simulated_lip_sync": false,
+    "full_duration": 212.636735,
+    "short_duration": 46.8,
+    "short_audio_start": 165,
+    "full_lufs": -14,
+    "short_lufs": -13.4,
+    "audio_offset_ms": 0,
+    "tests": 45,
+    "workflow_run": 50706008538,
+    "workflow_commit": "595f0c95e328f995855853647c7b32a076f4504a",
+    "workflow_conclusion": "success"
+  },
+  "full": {
+    "youtube": {
+      "copied": true,
+      "disclosed": true,
+      "contains_synthetic_media": true,
+      "scheduled": "2026-12-21T12:00:00+02:00",
+      "status": "PUBLISHED",
+      "video": "tWhSrhb-eCA",
+      "url": "https://www.youtube.com/watch?v=tWhSrhb-eCA",
+      "youtube_verified": true,
+      "privacy": "public",
+      "publish_at": "2026-12-21T10:00:00Z",
+      "upload_status": "processed",
+      "sha256": "7788a4c10f017f4018d25a2b049dbe4c7b50755cf9769f0756d3cbbec5859cb7",
+      "thumbnail_set": true,
+      "category": "Music",
+      "made_for_kids": false
+    },
+    "instagram": {
+      "copied": false,
+      "disclosed": false,
+      "scheduled": "2026-12-21T12:00:00+02:00",
+      "status": "BLOCKED",
+      "post": null,
+      "reason": "Metricool connector rejected the request with INVALID_ARGUMENT before creating a post; cloud planner sign-in unavailable."
+    },
+    "tiktok": {
+      "copied": false,
+      "disclosed": false,
+      "auto_add_music": false,
+      "privacy": "PUBLIC_TO_EVERYONE",
+      "scheduled": "2026-12-21T12:00:00+02:00",
+      "status": "BLOCKED",
+      "post": null,
+      "reason": "Metricool connector rejected the request with INVALID_ARGUMENT before creating a post; cloud planner sign-in unavailable."
+    }
+  },
+  "short": {
+    "youtube": {
+      "copied": true,
+      "disclosed": true,
+      "contains_synthetic_media": true,
+      "scheduled": "2026-12-21T18:00:00+02:00",
+      "status": "PUBLISHED",
+      "video": "FOrY8PxZ-7E",
+      "url": "https://www.youtube.com/shorts/FOrY8PxZ-7E",
+      "youtube_verified": true,
+      "privacy": "public",
+      "publish_at": "2026-12-21T16:00:00Z",
+      "upload_status": "processed",
+      "sha256": "7670498a7c0be303eb339af4c43ef52d1f027e62382ee3bc9b1438e97e11ed2d",
+      "category": "Music",
+      "made_for_kids": false
+    },
+    "instagram": {
+      "copied": false,
+      "disclosed": false,
+      "scheduled": "2026-12-21T18:00:00+02:00",
+      "status": "BLOCKED",
+      "post": null,
+      "reason": "Metricool connector rejected the request with INVALID_ARGUMENT before creating a post; cloud planner sign-in unavailable."
+    },
+    "tiktok": {
+      "copied": false,
+      "disclosed": false,
+      "auto_add_music": false,
+      "privacy": "PUBLIC_TO_EVERYONE",
+      "scheduled": "2026-12-21T18:00:00+02:00",
+      "status": "BLOCKED",
+      "post": null,
+      "reason": "Metricool connector rejected the request with INVALID_ARGUMENT before creating a post; cloud planner sign-in unavailable."
+    }
+  },
+  "metricool": {
+    "settings_verified_at": "2026-12-21T03:20:00+02:00",
+    "timezone": "Africa/Johannesburg",
+    "instagram": "everythingyouwantglobal",
+    "tiktok": "everythingyouwant_tv",
+    "facebook_excluded": true,
+    "youtube_excluded": true,
+    "youtube_mismatch": "UCog0c7ed2gre4xO1nzibhoA",
+    "full_attempts": 3,
+    "short_attempts": 1,
+    "connector_error": "INVALID_ARGUMENT",
+    "planner_verified_no_instagram_or_tiktok_post": true,
+    "cloud_planner_login_required": true
+  },
+  "youtube_check": {
+    "nonce": "mtr075-20261221-channel-check-1a29628658022ba37",
+    "commit": "6284f54d69204935781443ec0070ebfb321551f6",
+    "workflow_run": 50705936677,
+    "status": "success",
+    "channel_verified": "UCbAutdaZ5GSTxrA8i8-ayTA",
+    "upload_permission": true,
+    "upload_performed": false
+  },
+  "youtube_preflight": {
+    "nonce": "mtr075-preflight-20261221-963303d0f956",
+    "commit": "57304a0f76a9d501868c36a0beb4bc4ad3bb0c9a",
+    "workflow_run": 50707246451,
+    "status": "success",
+    "delivery_job": "skipped",
+    "upload_performed": false
+  },
+  "youtube_delivery": {
+    "commit": "6da629ce1d3439e7589f31cec7f6eaf1b3c8aa6c",
+    "workflow_run": 50707358628,
+    "status": "success"
+  },
+  "youtube_inspection": {
+    "nonce": "mtr075-public-20261222-1a29b2d235f",
+    "commit": "9695b0556ad7b0d15f9c31735e218c88758c8f21",
+    "workflow_run": 50936574076,
+    "status": "success",
+    "delivery_job": "skipped",
+    "upload_performed": false
+  },
+  "transfer": {
+    "preserved": true,
+    "retired": false,
+    "release": "https://github.com/ramatladi/videosyndication/releases/tag/mirage-mtr075-78ef99b9a5a2e1c3",
+    "assets": [
+      {
+        "name": "full.mp4",
+        "size": 157766601,
+        "sha256": "7788a4c10f017f4018d25a2b049dbe4c7b50755cf9769f0756d3cbbec5859cb7"
+      },
+      {
+        "name": "short.mp4",
+        "size": 33770029,
+        "sha256": "7670498a7c0be303eb339af4c43ef52d1f027e62382ee3bc9b1438e97e11ed2d"
+      },
+      {
+        "name": "social-full.mp4",
+        "size": 154038399,
+        "sha256": "49134ec7b00bdd646546c4f5459f3a7fce95588b3f4540703674ff04cdf7f414"
+      },
+      {
+        "name": "social-short.mp4",
+        "size": 32948368,
+        "sha256": "d00a043947ff1ae914c392f2ddb1f2bc90a10295cb63ea60ba68837fd06b14f4"
+      },
+      {
+        "name": "thumb.jpg",
+        "size": 158277,
+        "sha256": "6600b48a16f63421e91ba8a0528fbef00181ecdea30d3ce6af6dc5c9926862ee"
+      }
+    ]
+  },
+  "last_reconciled_at": "2026-12-22T02:36:09+02:00"
+}

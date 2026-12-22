@@ -1,0 +1,312 @@
+{
+ "format": "long",
+ "audience": "university",
+ "date": "2026-12-17",
+ "rev": 3,
+ "title": "Earth's largest confirmed impact structure is in South Africa",
+ "seo_title": "University Quiz and Facts: Vredefort Dome, Benford's Law and Self-Testing",
+ "hook": "Where is the largest confirmed impact structure on Earth? It is in South Africa, not far from Johannesburg. Here are three surprising facts, and then a quiz!",
+ "summary": "A university quiz with three surprising facts: the Vredefort Dome in South Africa, Benford's law of first digits, and why testing yourself can beat rereading your notes. Then try five general knowledge questions.",
+ "keywords": [
+  "university quiz",
+  "Vredefort Dome facts",
+  "Benford's law explained",
+  "testing effect study tips",
+  "general knowledge quiz",
+  "did you know facts",
+  "quiz with answers"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-17/",
+ "sources": [
+  {
+   "name": "IUGS Geological Heritage Sites",
+   "url": "https://iugs-geoheritage.org/geoheritage_sites/vredefort-dome/"
+  },
+  {
+   "name": "Wolfram MathWorld",
+   "url": "https://mathworld.wolfram.com/BenfordsLaw.html"
+  },
+  {
+   "name": "Washington University in St. Louis",
+   "url": "https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying-research-shows/"
+  },
+  {
+   "name": "USGS: Age of the Earth",
+   "url": "https://pubs.usgs.gov/gip/geotime/age.html"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "globe",
+   "params": {
+    "points": 1,
+    "seed": 82050,
+    "label": "Vredefort Dome, South Africa"
+   },
+   "say": "Fact one. This is the Vredefort Dome, about one hundred and twenty kilometres south-west of Johannesburg. Long ago, an object from space struck right here.",
+   "chapter": "The Vredefort Dome"
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "linear",
+    "level": 0.0,
+    "color": "grey",
+    "markers": [
+     {
+      "x": 0.02,
+      "label": "Earth forms"
+     },
+     {
+      "x": 0.555,
+      "label": "the impact"
+     },
+     {
+      "x": 0.98,
+      "label": "today"
+     }
+    ]
+   },
+   "say": "That was about two point zero two billion years ago. Earth itself is about four and a half billion years old. So the planet was a little over half the age it is now.",
+   "chapter": "Two billion years ago"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "the dome: 90 km",
+    "right": "whole structure: 250+ km",
+    "left_value": 0.093,
+    "right_value": 1,
+    "middle": "<"
+   },
+   "say": "The dome we see now is about ninety kilometres wide. But it is only the worn-down centre. The whole structure is more than two hundred and fifty kilometres across.",
+   "chapter": "90 km inside 250 km"
+  },
+  {
+   "type": "tally",
+   "params": {
+    "values": [
+     15,
+     35
+    ],
+    "labels": [
+     "start with 1",
+     "the rest"
+    ]
+   },
+   "say": "Fact two is about numbers. Take fifty numbers from real data. You might expect every first digit to be equally common. But in many real data sets, about fifteen of those fifty would start with a one.",
+   "chapter": "Benford's law"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     30,
+     11,
+     4.6
+    ],
+    "labels": [
+     "digit 1",
+     "if equal",
+     "digit 9"
+    ],
+    "unit": "%"
+   },
+   "say": "This pattern is called Benford's law. If all nine digits were equally likely, each would lead about eleven percent of the time. Instead, one leads about thirty percent of the time, and nine only about four point six percent.",
+   "chapter": "First digit: 1 against 9"
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "decay",
+    "x_start": "early pages",
+    "x_label": "later pages",
+    "y_label": "wear on the page"
+   },
+   "say": "The astronomer Simon Newcomb described it in eighteen eighty-one. He had noticed that in books of logarithm tables, the early pages wore out faster than the later ones.",
+   "chapter": "The worn-out pages"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     81,
+     75
+    ],
+    "labels": [
+     "reread",
+     "self-test"
+    ],
+    "unit": "%"
+   },
+   "say": "Fact three could help with your exams. In a two thousand and six study, students either reread a passage, or practised recalling it. After five minutes, the rereaders did better, eighty-one percent to seventy-five.",
+   "chapter": "Reread or self-test?"
+  },
+  {
+   "type": "tally",
+   "params": {
+    "values": [
+     40,
+     61
+    ],
+    "labels": [
+     "reread",
+     "self-test"
+    ]
+   },
+   "say": "But a week later, the order had flipped. Those who had tested themselves remembered sixty-one percent, and the rereaders only forty. So let's test ourselves! It is quiz time. Keep count of your score.",
+   "chapter": "One week later"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which base does RNA use in place of thymine?",
+    "options": [
+     "Adenine",
+     "Uracil",
+     "Guanine",
+     "Cytosine"
+    ],
+    "answer": 1
+   },
+   "say": "Question one. Which base does RNA use in place of thymine? Is it adenine, uracil, guanine, or cytosine? Have a think.",
+   "chapter": "Question 1: RNA bases"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which base does RNA use in place of thymine?",
+    "options": [
+     "Adenine",
+     "Uracil",
+     "Guanine",
+     "Cytosine"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is uracil. In RNA, uracil takes the place of thymine, and pairs with adenine.",
+   "chapter": "Question 1: RNA bases"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "What does the second law of thermodynamics say about an isolated system?",
+    "options": [
+     "Its energy always increases",
+     "Its temperature stays constant",
+     "Its pressure must fall",
+     "Its total entropy never decreases"
+    ],
+    "answer": 3
+   },
+   "say": "Question two. What does the second law of thermodynamics say about an isolated system? Its energy always increases, its temperature stays constant, its pressure must fall, or its total entropy never decreases? Have a think.",
+   "chapter": "Question 2: thermodynamics"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "What does the second law of thermodynamics say about an isolated system?",
+    "options": [
+     "Its energy always increases",
+     "Its temperature stays constant",
+     "Its pressure must fall",
+     "Its total entropy never decreases"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is: its total entropy never decreases. Entropy stays the same in an ideal reversible process, and rises in any real one.",
+   "chapter": "Question 2: thermodynamics"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Who wrote the novel One Hundred Years of Solitude?",
+    "options": [
+     "Gabriel García Márquez",
+     "Jorge Luis Borges",
+     "Isabel Allende",
+     "Pablo Neruda"
+    ],
+    "answer": 0
+   },
+   "say": "Question three. Who wrote the novel One Hundred Years of Solitude? Was it Gabriel García Márquez, Jorge Luis Borges, Isabel Allende, or Pablo Neruda? Have a think.",
+   "chapter": "Question 3: a famous novel"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Who wrote the novel One Hundred Years of Solitude?",
+    "options": [
+     "Gabriel García Márquez",
+     "Jorge Luis Borges",
+     "Isabel Allende",
+     "Pablo Neruda"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is Gabriel García Márquez. The Colombian author published it in nineteen sixty-seven, and won the Nobel Prize in Literature in nineteen eighty-two.",
+   "chapter": "Question 3: a famous novel"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "A data set has a variance of 49. What is its standard deviation?",
+    "options": [
+     "24.5",
+     "49",
+     "7",
+     "2,401"
+    ],
+    "answer": 2
+   },
+   "say": "Question four. A data set has a variance of forty-nine. What is its standard deviation? Is it twenty-four point five, forty-nine, seven, or two thousand four hundred and one? Have a think.",
+   "chapter": "Question 4: standard deviation"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "A data set has a variance of 49. What is its standard deviation?",
+    "options": [
+     "24.5",
+     "49",
+     "7",
+     "2,401"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is 7. Standard deviation is the square root of the variance, and the square root of forty-nine is seven.",
+   "chapter": "Question 4: standard deviation"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "A price rises by 10% and the quantity demanded falls by 5%. How is this demand described?",
+    "options": [
+     "Elastic",
+     "Unit elastic",
+     "Perfectly elastic",
+     "Inelastic"
+    ],
+    "answer": 3
+   },
+   "say": "Last question! A price rises by ten percent, and the quantity demanded falls by five percent. How is this demand described? Is it elastic, unit elastic, perfectly elastic, or inelastic? Have a think.",
+   "chapter": "Question 5: price and demand"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "A price rises by 10% and the quantity demanded falls by 5%. How is this demand described?",
+    "options": [
+     "Elastic",
+     "Unit elastic",
+     "Perfectly elastic",
+     "Inelastic"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is inelastic. Five divided by ten gives an elasticity of nought point five in size. Below one, demand responds less than proportionally. So, how many did you get right?",
+   "chapter": "Question 5: price and demand"
+  }
+ ]
+}

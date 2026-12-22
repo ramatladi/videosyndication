@@ -1,0 +1,97 @@
+{
+ "format": "short",
+ "audience": "working",
+ "date": "2026-12-17",
+ "rev": 3,
+ "title": "The first text message said Merry Christmas",
+ "seo_title": "The First Text Message Ever Said Merry Christmas (1992)",
+ "hook": "The first text message said just two words: Merry Christmas!",
+ "summary": "The first text message said Merry Christmas. It was sent on 3 December 1992, to a mobile phone that weighed about two kilograms. See why nobody texted back, then try a quick VAT quiz question.",
+ "keywords": [
+  "first text message",
+  "first SMS Merry Christmas",
+  "Neil Papworth",
+  "technology facts",
+  "VAT calculation quiz",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-17/",
+ "sources": [
+  {
+   "name": "NPR",
+   "url": "https://www.npr.org/2017/12/04/568393428/the-first-text-messages-celebrates-25-years"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "network",
+   "params": {
+    "layers": [
+     1,
+     1
+    ],
+    "labels": [
+     "computer",
+     "mobile phone"
+    ],
+    "label": "3 December 1992"
+   },
+   "say": "Engineer Neil Papworth sent it from a computer, on the third of December, nineteen ninety-two. It went to Richard Jarvis, of Vodafone, on his mobile phone."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "1 litre of water: 1 kg",
+    "right": "the phone: about 2 kg",
+    "left_value": 1,
+    "right_value": 2,
+    "middle": "<"
+   },
+   "say": "And that was no pocket phone. It weighed about two kilograms. That is as heavy as two litres of water!"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     1,
+     0
+    ],
+    "labels": [
+     "text received",
+     "replies sent"
+    ]
+   },
+   "say": "So, what did Jarvis text back? Nothing at all! Phones at the time had no way to send a reply."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "A price of R460 includes VAT at 15%. What was the price before VAT?",
+    "options": [
+     "R391",
+     "R445",
+     "R400",
+     "R420"
+    ],
+    "answer": 2
+   },
+   "say": "Quick quiz! A price of four hundred and sixty rand includes VAT, at fifteen percent. What was the price before VAT? Is it three hundred and ninety-one rand, four hundred and forty-five, four hundred, or four hundred and twenty? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "A price of R460 includes VAT at 15%. What was the price before VAT?",
+    "options": [
+     "R391",
+     "R445",
+     "R400",
+     "R420"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is R400. Divide four hundred and sixty by one point one five, and you get four hundred. Taking fifteen percent off the full price gives three hundred and ninety-one, which is a common mistake."
+  }
+ ]
+}

@@ -1,0 +1,770 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "id": 226,
+ "slug": "everybody-loves-the-beach-trip",
+ "title": "Everybody Loves The Beach Trip",
+ "trend": "TikTok 'Panem today, Panem tomorrow, Panem forever' lip-sync (used for being forced to agree with something you don't believe in; virlo.ai/trends Dec 15 2026, Fresh, 318 creators in 7 days, +86% week on week, examples 3M and 976K views) told without the audio, quote or film reference as a real-life family story",
+ "scene": "kitchen_home",
+ "music": "adventure",
+ "target_seconds": 180,
+ "length_reason": "Quick one-clip lip-sync format whose originals are short, so the shortest film length (3:00) keeps it tight and still fits Instagram's three-minute limit",
+ "intro_seconds": 3.2,
+ "intro": [
+  "we all love the beach trip",
+  "in december. eleven years."
+ ],
+ "youtube_title": "We told Dad we love his December beach trip. For 11 years. Nobody asked Dad 🥶",
+ "description": "Every December Russ packs sandwiches and ironed towels and takes the whole family to the beach. Everybody says they love it. This year Grandma Bea comes along, and she has questions.\n\n#cartoon #animation #funny #family #dad",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "dad",
+  "grandma",
+  "winter",
+  "beach day"
+ ],
+ "tiktok_caption": "we told dad we love his december beach trip. for eleven years. #cartoon #animation #funny #family",
+ "cast": [
+  {
+   "id": "russ",
+   "name": "Dad Russ",
+   "kind": "person",
+   "age": "adult",
+   "build": "broad",
+   "skin": "#e2b08c",
+   "eyes": "#4f7cac",
+   "hair": {
+    "style": "short",
+    "color": "#8a5a34"
+   },
+   "outfit": {
+    "top": "#e07b39",
+    "top_style": "jacket",
+    "bottom": "#4a5a48",
+    "inner": "#f4efe6",
+    "accent": "#2d3047"
+   },
+   "shoes": "#4a3426",
+   "label_color": "#ffb27a",
+   "voice": {
+    "id": "am_fenrir",
+    "pitch": 0,
+    "tempo": 1.03
+   },
+   "facial_hair": "moustache",
+   "facial_hair_color": "#8a5a34",
+   "jaw": "square",
+   "hat": "sunhat"
+  },
+  {
+   "id": "lorraine",
+   "name": "Mom Lorraine",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#d9a383",
+   "eyes": "#3f6e4a",
+   "hair": {
+    "style": "bob",
+    "color": "#4a2318"
+   },
+   "outfit": {
+    "top": "#2f7f86",
+    "top_style": "coat",
+    "bottom": "#2d3047",
+    "inner": "#f4efe6"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#7fe0e0",
+   "voice": {
+    "id": "af_aoede",
+    "pitch": 0,
+    "tempo": 1.0
+   },
+   "lashes": true,
+   "lipstick": "#a8323f",
+   "scarf": "#f2c14e",
+   "earrings": "#e8c547"
+  },
+  {
+   "id": "tess",
+   "name": "Tess",
+   "kind": "person",
+   "age": "teen",
+   "build": "slim",
+   "skin": "#e6b896",
+   "eyes": "#5a7d4a",
+   "hair": {
+    "style": "ponytail",
+    "color": "#a5532a"
+   },
+   "outfit": {
+    "top": "#8e5bb5",
+    "top_style": "hoodie",
+    "bottom": "#3d5a80",
+    "accent": "#ffffff"
+   },
+   "shoes": "#f0f0f0",
+   "label_color": "#d0a8ff",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 1,
+    "tempo": 1.05
+   },
+   "lashes": true,
+   "freckles": true,
+   "hat": "beanie:#e05a8a"
+  },
+  {
+   "id": "bea",
+   "name": "Grandma Bea",
+   "kind": "person",
+   "age": "elder",
+   "build": "slim",
+   "skin": "#e8c0a4",
+   "eyes": "#4f6f8f",
+   "hair": {
+    "style": "silver_bun",
+    "color": "#dcdce2"
+   },
+   "outfit": {
+    "top": "#b5384a",
+    "top_style": "coat",
+    "bottom": "#4a4a52",
+    "inner": "#f2e3c6"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#ff9a9a",
+   "voice": {
+    "id": "af_river",
+    "pitch": -1,
+    "tempo": 0.93
+   },
+   "glasses": "#3a2a22",
+   "earrings": "#f4efe6"
+  }
+ ],
+ "lines": [
+  {
+   "scene": "kitchen_home",
+   "spk": "tess",
+   "text": "It's December, it's freezing, and my dad is packing for the beach.",
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "point",
+   "cast": [
+    "russ",
+    "lorraine",
+    "tess",
+    "bea"
+   ],
+   "react": {
+    "russ": "happy",
+    "lorraine": "worried",
+    "bea": "surprised"
+   },
+   "after": "record_scratch"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "russ",
+   "text": "Eleven years in a row! Who's excited?",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": [
+    "lorraine",
+    "tess"
+   ],
+   "text": "Love it!",
+   "shot": "W",
+   "emotion": "worried",
+   "gesture": "arms_up",
+   "pre": 0.5,
+   "react": {
+    "russ": "happy",
+    "bea": "surprised"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "bea",
+   "text": "You people go to the ocean? In this?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "russ",
+   "text": "It's tradition, Bea. Sunrise, sandwiches, family. And this year you get to come!",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "bea",
+   "text": "I wore a coat to come downstairs.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "russ",
+   "text": "That's the spirit! Keep it on. I'll go warm up the car.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "wave"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "bea",
+   "text": "Okay, he's gone. Do you two actually like this?",
+   "shot": "W",
+   "emotion": "neutral",
+   "gesture": "hips",
+   "cast": [
+    "lorraine",
+    "tess",
+    "bea"
+   ],
+   "react": {
+    "lorraine": "worried",
+    "tess": "worried"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "lorraine",
+   "text": "No. I haven't felt my toes since year two.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "tess",
+   "text": "Year four, my sandwich froze. I ate it like a popsicle.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "hold",
+   "react": {
+    "bea": "surprised"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "bea",
+   "text": "So tell him.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "lorraine",
+   "text": "We can't, Mom. Look how happy he is. He ironed the beach towels.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "tess": "sad"
+   },
+   "after": "sting"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "russ",
+   "text": "Everybody ready? I scraped one window. That's all you need!",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "point",
+   "cast": [
+    "russ",
+    "lorraine",
+    "tess",
+    "bea"
+   ],
+   "react": {
+    "lorraine": "worried",
+    "tess": "worried",
+    "bea": "surprised"
+   },
+   "after": "car_horn"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "bea",
+   "text": "Russ, it is snowing.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "russ",
+   "text": "On this street. The beach has its own weather.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "tess",
+   "text": "It does. It's worse.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "cross"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "russ",
+   "text": "What was that, honey?",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "think"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "tess",
+   "text": "I said love it!",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "arms_up",
+   "pre": 0.6,
+   "react": {
+    "lorraine": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "bea",
+   "text": "That child is freezing and lying at the same time.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "lorraine",
+   "text": "It's a skill. We've had eleven years.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "after": "whoosh"
+  },
+  {
+   "scene": "beach",
+   "spk": "russ",
+   "text": "Look at that sunshine! And we have the whole beach to ourselves!",
+   "shot": "EST",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "cast": [
+    "russ",
+    "lorraine",
+    "tess",
+    "bea"
+   ],
+   "jump": true,
+   "react": {
+    "lorraine": "worried",
+    "tess": "worried",
+    "bea": "worried"
+   }
+  },
+  {
+   "scene": "beach",
+   "spk": "tess",
+   "text": "I wonder why.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "cross"
+  },
+  {
+   "scene": "beach",
+   "spk": "bea",
+   "text": "That sun is decorative.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "beach",
+   "spk": "russ",
+   "text": "Feel that breeze!",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "beach",
+   "spk": "lorraine",
+   "text": "I can't feel anything, sweetheart.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "cross"
+  },
+  {
+   "scene": "beach",
+   "spk": "russ",
+   "text": "See? Total relaxation.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "hips",
+   "after": "rimshot",
+   "react": {
+    "lorraine": "sad"
+   }
+  },
+  {
+   "scene": "beach",
+   "spk": "tess",
+   "text": "A seagull just looked at us and kept going.",
+   "shot": "W",
+   "emotion": "worried",
+   "gesture": "point"
+  },
+  {
+   "scene": "beach",
+   "spk": "bea",
+   "text": "There's a man out there in a sailboat. Somebody should call his mother.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "point"
+  },
+  {
+   "scene": "beach",
+   "spk": "russ",
+   "text": "Okay, family picture! Everybody say beach day!",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "hold",
+   "react": {
+    "lorraine": "happy",
+    "tess": "happy",
+    "bea": "neutral"
+   }
+  },
+  {
+   "scene": "beach",
+   "spk": [
+    "lorraine",
+    "tess",
+    "bea"
+   ],
+   "text": "Beach day!",
+   "shot": "W",
+   "emotion": "worried",
+   "gesture": "arms_up",
+   "react": {
+    "russ": "laugh"
+   },
+   "after": "ding"
+  },
+  {
+   "scene": "beach",
+   "spk": "tess",
+   "text": "My smile is stuck. I can't put it back.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "talk"
+  },
+  {
+   "scene": "beach",
+   "spk": "lorraine",
+   "text": "Leave it. It looks like you love it.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "talk"
+  },
+  {
+   "scene": "beach",
+   "spk": "russ",
+   "text": "And I brought hot chocolate! It was hot when we left.",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "hold",
+   "react": {
+    "lorraine": "sad",
+    "tess": "sad",
+    "bea": "angry"
+   },
+   "after": "boing"
+  },
+  {
+   "scene": "city_street",
+   "spk": "bea",
+   "text": "Walk with me, Russ. The girls are in the coffee shop, hugging the cups.",
+   "shot": "EST",
+   "emotion": "neutral",
+   "gesture": "talk",
+   "cast": [
+    "russ",
+    "bea"
+   ]
+  },
+  {
+   "scene": "city_street",
+   "spk": "russ",
+   "text": "What a day, huh? They just love it.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "city_street",
+   "spk": "bea",
+   "text": "And you? Do you love it?",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hips"
+  },
+  {
+   "scene": "city_street",
+   "spk": "russ",
+   "text": "Me?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "think",
+   "pre": 0.7
+  },
+  {
+   "scene": "city_street",
+   "spk": "russ",
+   "text": "Bea, I can't stand it.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "facepalm",
+   "pre": 0.8,
+   "react": {
+    "bea": "surprised"
+   },
+   "after": "sting"
+  },
+  {
+   "scene": "city_street",
+   "spk": "russ",
+   "text": "I'm wearing three pairs of socks. I start dreading it in July.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "city_street",
+   "spk": "bea",
+   "text": "Then why in the world do you go?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "russ",
+   "text": "Lorraine loves the ocean. And the first year, Tess laughed the whole way home.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "city_street",
+   "spk": "bea",
+   "text": "So you've been freezing for them. And they've been freezing for you.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "russ",
+   "text": "Wait. They've been what?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "talk",
+   "pre": 0.5,
+   "after": "record_scratch"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "bea",
+   "text": "Everybody by the fire. Nobody is allowed to say love it. Just the truth.",
+   "shot": "EST",
+   "emotion": "neutral",
+   "gesture": "point",
+   "cast": [
+    "russ",
+    "lorraine",
+    "tess",
+    "bea"
+   ],
+   "react": {
+    "russ": "worried",
+    "lorraine": "worried",
+    "tess": "worried"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lorraine",
+   "text": "I do love the ocean, Russ. In August.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tess",
+   "text": "And I laughed that first year because the wind took your hat. And then your sandwich.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "wave",
+   "react": {
+    "russ": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "russ",
+   "text": "Eleven years. We could have stayed in bed.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "facepalm",
+   "react": {
+    "bea": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lorraine",
+   "text": "Honey, why didn't you say anything?",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "reach"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "russ",
+   "text": "Because it was the one morning all year I had everybody in one car.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "heart",
+   "react": {
+    "lorraine": "sad",
+    "tess": "sad"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "russ",
+   "text": "Nobody working. Nobody on a phone. Just us.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "react": {
+    "lorraine": "cry",
+    "tess": "cry"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tess",
+   "text": "Dad, nobody could use a phone. Our thumbs didn't work.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "shrug",
+   "react": {
+    "russ": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lorraine",
+   "text": "You don't need an ocean for that. You've got us right here.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "hug",
+   "react": {
+    "russ": "love"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tess",
+   "text": "New tradition. Same people, same sandwiches, this fireplace.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point",
+   "react": {
+    "russ": "love"
+   },
+   "after": "chime"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "russ",
+   "text": "Can I still iron the towels?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think",
+   "pre": 0.5
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lorraine",
+   "text": "You can iron every towel we own.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "russ",
+   "text": "Then it's settled. No more beach. Does anybody mind?",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "bea",
+   "text": "I mind. I had a wonderful time. What time do we leave next year?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hips",
+   "pre": 0.8,
+   "react": {
+    "russ": "surprised",
+    "lorraine": "surprised",
+    "tess": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": [
+    "russ",
+    "lorraine",
+    "tess"
+   ],
+   "text": "Love it!",
+   "shot": "W",
+   "emotion": "worried",
+   "gesture": "arms_up",
+   "pre": 0.9,
+   "react": {
+    "bea": "laugh"
+   },
+   "after": "rimshot"
+  }
+ ]
+}

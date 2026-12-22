@@ -72,10 +72,19 @@ class Fake(http.server.BaseHTTPRequestHandler):
             STATE['captions'] += 1; return self._json(200, {})
         self._json(404, {'error': 'x'})
 
+    def do_DELETE(self):
+        p, _, q = self.path.partition('?')
+        vid = dict(x.split('=', 1) for x in q.split('&') if x).get('id')
+        x = STATE['videos'].get(vid)
+        if p != '/youtube/v3/videos' or not x or CH[x['who']] != CH.get(self._who()):
+            return self._json(404, {'error': 'x'})
+        STATE['videos'].pop(vid); STATE['deleted'] = STATE.get('deleted', []) + [vid]
+        self.send_response(204); self.send_header('Content-Length', '0'); self.end_headers()
+
     def do_PUT(self):
         n = int(self.headers.get('Content-Length', 0)); self.rfile.read(n)
         sid = self.path.rsplit('/', 1)[-1]; who, meta = STATE['sessions'][sid]
-        vid = 'vid%d' % len(STATE['videos']); STATE['uploads'] += 1
+        STATE['uploads'] += 1; vid = 'vid%d' % STATE['uploads']
         STATE['videos'][vid] = {'who': who, 'title': meta['snippet']['title'], 'tags': meta['snippet']['tags'],
                                 'status': {k: meta['status'][k] for k in ('privacyStatus', 'publishAt') if k in meta['status']}}
         self._json(200, {'id': vid})
@@ -150,6 +159,23 @@ def main():
     out2 = subprocess.run(cmd, env=env, capture_output=True, text=True)
     assert out2.returncode == 0 and STATE['uploads'] == 3, out2.stdout
 
+    # --replace: the scheduled r3 is deleted and the restaged file uploaded into the same slot in one run;
+    # the deleted id is never adopted back even while the uploads list still shows it.
+    old_r3 = L['r3']['youtube_id']
+    STATE['existing']['ROSEBANK'] = {old_r3: 'Rosebank three'}       # stale listing after deletion
+    n5 = STATE['uploads']
+    out5 = subprocess.run(cmd + ['--replace', f'skincare-daily/{day}/r3'], env=env, capture_output=True, text=True)
+    print(out5.stdout, out5.stderr)
+    assert out5.returncode == 0 and old_r3 in STATE.get('deleted', []) and STATE['uploads'] == n5 + 1, out5.stdout
+    L5 = {r['manifest_slug']: r for r in json.load(open(os.path.join(d, 'receipt-ledger.json')))['items']}
+    assert L5['r3']['youtube_id'] and L5['r3']['youtube_id'] != old_r3 and L5['r3']['status'] == 'youtube_scheduled', L5['r3']
+    R3 = json.load(open(os.path.join(d, 'yt', 'r3.json')))
+    assert R3['replaced_ids'] == [old_r3] and R3['video_id'] == L5['r3']['youtube_id'], R3
+    # A video on another channel is never deleted.
+    bad = subprocess.run(cmd + ['--replace', 'skincare-daily/' + day + '/m1'], env=env, capture_output=True, text=True)
+    assert bad.returncode == 0 and 'oldvid' not in STATE.get('deleted', []), bad.stdout
+
+    n_base = STATE['uploads']
     # Two-a-day plan: skincare items in retired slots are never uploaded; Veritas items under
     # veritas/<DATE>/ are published with --dirs, on the Veritas channel.
     tomorrow = (now + dt.timedelta(days=1)).strftime('%Y-%m-%d')
@@ -175,7 +201,7 @@ def main():
     env3 = dict(env, YT_SK_REFRESH_VERITAS='VERITAS', YT_SK_CHANNEL_VERITAS=CH['VERITAS']); env3.pop('YT_KEEP_SLOTS')
     out3 = subprocess.run(cmd + ['--dirs', 'skincare-daily,veritas'], env=env3, capture_output=True, text=True)
     print(out3.stdout, out3.stderr)
-    assert out3.returncode == 0 and STATE['uploads'] == 5, (STATE['uploads'], out3.stdout)
+    assert out3.returncode == 0 and STATE['uploads'] == n_base + 2, (STATE['uploads'], out3.stdout)
     titles = {x['title']: x for x in STATE['videos'].values()}
     assert 'Rosebank retired slot #shorts' not in titles and 'Rosebank kept slot #shorts' in titles
     assert titles['Veritas job #shorts']['who'] == 'VERITAS'
@@ -184,13 +210,14 @@ def main():
 
     targeted = cmd + ['--publish-veritas-now', 'vra901,vra902']
     out4 = subprocess.run(targeted, env=env3, capture_output=True, text=True)
-    assert out4.returncode == 0 and STATE['uploads'] == 7, (STATE['uploads'], out4.stdout, out4.stderr)
+    assert out4.returncode == 0 and STATE['uploads'] == n_base + 4, (STATE['uploads'], out4.stdout, out4.stderr)
     immediate = [x for x in STATE['videos'].values() if x['title'].startswith('Veritas immediate')]
     assert len(immediate) == 2
     assert all(x['who'] == 'VERITAS' and x['status'] == {'privacyStatus': 'public'} for x in immediate), immediate
     assert all(x['title'] != 'Veritas unselected item' for x in STATE['videos'].values())
     retry = subprocess.run(targeted, env=env3, capture_output=True, text=True)
-    assert retry.returncode == 0 and STATE['uploads'] == 7, (retry.stdout, retry.stderr)
+    assert retry.returncode == 0 and STATE['uploads'] == n_base + 4, (retry.stdout, retry.stderr)
+
     print('ALL TESTS PASSED')
 
 

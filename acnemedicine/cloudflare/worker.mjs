@@ -24,7 +24,7 @@ async function readVault(env,name){const row=await env.DB.prepare('SELECT value 
 async function writeVault(env,name,value){await env.DB.prepare('INSERT INTO vault(name,value) VALUES(?,?) ON CONFLICT(name) DO UPDATE SET value=excluded.value').bind(name,await seal(env,value)).run();}
 export function validateConfig(data,origin){const c=data.web;if(!c||data.installed)throw new SafeError('Choose a Web application JSON. The Desktop JSON cannot use a hosted callback.');if(c.project_id!==PROJECT||!c.client_id?.endsWith('.apps.googleusercontent.com')||typeof c.client_secret!=='string'||!c.client_secret)throw new SafeError('Use a Web client from globalnewsflix-video.');if(!c.redirect_uris?.includes(origin+'/oauth/callback'))throw new SafeError('Register the exact callback address shown above in Google Cloud, then download the Web client JSON.');return {client_id:c.client_id,client_secret:c.client_secret};}
 export function validateJob(j){if(!/^[a-z0-9][a-z0-9_-]{2,40}$/.test(j.id))throw new SafeError('Invalid post ID');if(typeof j.title!=='string'||!j.title.trim()||j.title.length>100||/[<>]/.test(j.title))throw new SafeError('Title must be 1–100 characters without angle brackets');if(typeof j.description!=='string'||!j.description.trim()||encoder.encode(j.description).length>5000)throw new SafeError('Description must be 1–5000 bytes');if(!['public','unlisted','private'].includes(j.privacy))throw new SafeError('Choose a visibility');if(typeof j.paid_promotion!=='boolean'||typeof j.contains_synthetic_media!=='boolean')throw new SafeError('Specify promotion and synthetic-media flags');if(j.paid_promotion&&!/earn a commission/i.test(j.description))throw new SafeError('Include the commission disclosure in the description');if(j.tags&&(!Array.isArray(j.tags)||j.tags.some(x=>typeof x!=='string')||j.tags.join(',').length>400))throw new SafeError('Invalid tags');return {...j,category_id:'26',tags:j.tags||[]};}
-async function google(url,options={}){const res=await fetch(url,{...options,redirect:'manual',signal:AbortSignal.timeout(30000)});if(!res.ok)throw new SafeError('Google request failed (HTTP '+res.status+'). Reconnect or check the publishing status.',502);return res.json();}
+async function google(url,options={}){const res=await fetch(url,{...options,redirect:'manual',signal:options?.signal??AbortSignal.timeout(30000)});if(!res.ok)throw new SafeError('Google request failed (HTTP '+res.status+'). Reconnect or check the publishing status.',502);return res.json();}
 async function channel(token){const d=await google('https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true',{headers:{Authorization:'Bearer '+token}});if(d.items?.length!==1||d.items[0].id!==CHANNEL)throw new SafeError('Wrong YouTube channel. Choose Acne Medicine Johannesburg; no connection was saved.',403);return d.items[0];}
 async function access(env){const [c,t]=await Promise.all([readVault(env,'config'),readVault(env,'youtube')]);if(!c||!t)throw new SafeError('Connect YouTube first',409);const d=await google('https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({...c,grant_type:'refresh_token',refresh_token:t.refresh_token})});if(!d.access_token)throw new SafeError('Google did not return an access token',502);await channel(d.access_token);return d.access_token;}
 async function updateJob(env,id,status,note=null){await env.DB.prepare('UPDATE jobs SET status=?,note=?,updated=? WHERE id=?').bind(status,note,Date.now(),id).run();}
@@ -56,6 +56,7 @@ export async function tick(env){
 }
 async function handle(r,env){
   const u=new URL(r.url), path=u.pathname;
+  if(path==='/rtl'||path==='/rtl/connect'||(path==='/oauth/callback'&&u.searchParams.get('state')?.startsWith('rtl.')))return rtlConnect(r,env,u);
   if(path==='/health')return json({ok:true,channel:CHANNEL,version:'1.0.0'});
   if(path==='/'&&r.method==='GET')return page();
   if(path==='/app.js'&&r.method==='GET')return new Response(APP,{headers:{...headers,'Content-Type':'text/javascript'}});
@@ -107,7 +108,7 @@ async function handle(r,env){
   }
   throw new SafeError('Not found',404);
 }
-export default {async fetch(r,env){try{return await handle(r,env);}catch(e){if(!(e instanceof SafeError))console.error(JSON.stringify({event:'request_failed',path:new URL(r.url).pathname}));return json({error:e instanceof SafeError?e.message:'Request failed; please retry'},e instanceof SafeError?e.status:500);}},async scheduled(event,env,ctx){ctx.waitUntil(tick(env).catch(()=>console.error(JSON.stringify({event:'scheduler_failed'}))));}};
+export default {async fetch(r,env){try{return await handle(r,env);}catch(e){if(!(e instanceof SafeError))console.error(JSON.stringify({event:'request_failed',path:new URL(r.url).pathname}));return json({error:e instanceof SafeError?e.message:'Request failed; please retry'},e instanceof SafeError?e.status:500);}},async scheduled(event,env,ctx){ctx.waitUntil(rtlTick(env).catch(()=>console.error('rtl_queue_check_failed')));ctx.waitUntil(tick(env).catch(()=>console.error(JSON.stringify({event:'scheduler_failed'}))));}};
 function page(){return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acne Medicine · Publishing</title><style>body{font:16px system-ui;background:#f3f6f6;color:#143b3c;margin:0}main{max-width:900px;margin:auto;padding:40px 24px}h1{font-size:38px;letter-spacing:-1px}section{background:white;border:1px solid #d8e4e2;border-radius:18px;padding:24px;margin:20px 0}button{background:#14685f;color:white;border:0;padding:13px 19px;border-radius:8px;cursor:pointer}input,textarea,select{display:block;box-sizing:border-box;width:100%;margin:8px 0 18px;padding:10px;border:1px solid #abc3bf;border-radius:7px;font:inherit}input[type=checkbox]{display:inline;width:auto}code{overflow-wrap:anywhere}small{color:#536b68}#notice{white-space:pre-wrap}li{padding:8px 0}a{color:#14685f}</style><main><small>ROYAL RS · CHANNEL PUBLISHING</small><h1>Acne Medicine Johannesburg</h1><p>Connect once. Queue approved videos. Track verified uploads.</p><p id="notice" role="status">Opening your secure workspace…</p><div id="workspace" hidden><section><h2>1. Connect Google</h2><p id="connection"></p><div id="setup"><p>Create a <strong>Web application</strong> client in <a href="https://console.cloud.google.com/auth/clients?project=globalnewsflix-video" target="_blank" rel="noreferrer">GlobalNewsFlix Video</a>. Add this exact authorised redirect URI:</p><code id="callback"></code><p>Download the new client JSON and select it below. The existing Desktop JSON cannot be used here.</p><label>Web client JSON<input id="config" type="file" accept="application/json,.json"></label><button id="save">Save connection settings</button></div><p><button id="connect">Connect YouTube</button></p><small>Choose ecstacyspiritlifestyle@gmail.com and Acne Medicine Johannesburg. Only the expected channel is accepted.</small></section><section><h2>2. Queue a video</h2><button id="draft">Load prepared first post</button><p>First queue an unlisted connection test. Public posts wait until a test is verified.</p><label>Post ID<input id="postid" placeholder="amj001"></label><label>MP4 file (up to 90 MB)<input id="video" type="file" accept="video/mp4"></label><label>Title<input id="title" maxlength="100"></label><label>Description<textarea id="description" rows="5">We earn a commission if you buy through our link.</textarea></label><label>Post type<select id="kind"><option value="post">Product post</option><option value="test">Connection test</option></select></label><label>Visibility<select id="privacy"><option value="public">Public</option><option value="unlisted">Unlisted</option><option value="private">Private</option></select></label><label><input id="paid" type="checkbox" checked> Paid promotion / commission</label><p><label><input id="synthetic" type="checkbox"> Realistic altered or synthetic content requiring disclosure</label></p><label>Publish after (your local time; blank means next queue run)<input id="due" type="datetime-local"></label><button id="queue">Upload and queue</button></section><section><h2>Publishing status</h2><button id="refresh">Refresh</button><ul id="jobs"></ul><small>The queue runs every five minutes. Interrupted uploads stop for review to prevent duplicates. Uploaded media stays private in Cloudflare.</small></section></div></main><script src="/app.js"></script></html>`,{headers:{...headers,'Content-Type':'text/html;charset=utf-8','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"}});}
 const APP = `const $=id=>document.getElementById(id);const note=s=>$('notice').textContent=s;async function api(path,body){const r=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error);return d;}async function refresh(){const s=await api('/status');$('workspace').hidden=false;$('callback').textContent=s.callback;$('connection').textContent=s.connected?'Connected: '+s.channelTitle:s.configured?'Settings saved. Google approval is still required.':'Google Web client setup is required.';$('setup').hidden=s.connected;$('connect').disabled=!s.configured;$('jobs').replaceChildren();for(const j of s.jobs){const li=document.createElement('li');li.textContent=j.id+' — '+j.status+(j.note?' · '+j.note:'');if(j.video_id){const a=document.createElement('a');a.href='https://www.youtube.com/watch?v='+j.video_id;a.textContent=' View video';a.target='_blank';a.rel='noreferrer';li.append(a);}$('jobs').append(li);}}function act(id,fn){$(id).onclick=async()=>{const b=$(id);b.disabled=true;try{await fn();}catch(e){note(e.message);}finally{b.disabled=false;}};}act('draft',async()=>{const j=await api('/draft');$('postid').value=j.id;$('title').value=j.title;$('description').value=j.description;$('privacy').value=j.privacy;$('paid').checked=j.paid_promotion;$('synthetic').checked=j.contains_synthetic_media;note('First-post details loaded. Select the disclosed amj001.mp4 prepared by Claude.');});act('save',async()=>{const f=$('config').files[0];if(!f)throw Error('Select a Web client JSON');await api('/config',JSON.parse(await f.text()));$('config').value='';note('Connection settings saved securely.');await refresh();});act('connect',async()=>{const d=await api('/oauth/start',{});location.assign(d.url);});act('refresh',refresh);act('queue',async()=>{const f=$('video').files[0];if(!f)throw Error('Choose the MP4');if(f.size>94371840)throw Error('Maximum size is 90 MB');note('Uploading video to private storage…');const r=await fetch('/media',{method:'POST',headers:{'Content-Type':'video/mp4'},body:f});const m=await r.json();if(!r.ok)throw Error(m.error);await api('/jobs',{id:$('postid').value.trim(),title:$('title').value,description:$('description').value,media_key:m.media_key,kind:$('kind').value,privacy:$('privacy').value,paid_promotion:$('paid').checked,contains_synthetic_media:$('synthetic').checked,due:$('due').value?new Date($('due').value).toISOString():null});note('Queued. Publishing starts after channel and connection-test checks pass.');await refresh();});(async()=>{try{const fragment=location.hash;history.replaceState(null,'',location.pathname);if(fragment.startsWith('#key='))await api('/session',{key:decodeURIComponent(fragment.slice(5))});await refresh();note('Private publishing workspace.');}catch(e){note(e.message);}})();`;
 const launchHandles = {
@@ -249,4 +250,114 @@ async function scheduleLaunch2(env,state,token) {
     }
   }
   return new Response(null,{status:303,headers:{...headers,Location:'/launch'}});
+}
+
+/* Real Trillionaire Luxury uses the registered web client, never a different channel's grant. */
+const RTL='UCtGNlPxqPtkqjW24AUkkxWQ', RTL_HANDLE='@RealTrillionaireLuxuryTV', RTL_ORIGIN='https://acne-youtube-automation.ramatladi-mphela.workers.dev';
+const rtlDay=(now=Date.now())=>new Date(now+7200000).toISOString().slice(0,10);
+const rtlQuery=(env,sql,...args)=>env.DB.prepare(sql).bind(...args);
+async function rtlIdentity(access_token){
+  const auth={Authorization:'Bearer '+access_token};
+  const d=await google('https://www.googleapis.com/youtube/v3/channels?part=id,snippet,contentDetails&mine=true',{headers:auth});
+  const ch=d.items?.[0];
+  const count=d.items?.length||0;
+  if(!count)throw new SafeError('Google returned no owned YouTube channel. Check the owner account in YouTube Studio. No connection saved.',403);
+  if(count!==1||d.nextPageToken)throw new SafeError('Google returned multiple channels. Select only '+RTL_HANDLE+'. No connection saved.',403);
+  if(!ch.id||ch.id!==RTL){
+    const label=String(ch.snippet?.customUrl||ch.snippet?.title||'unnamed channel').slice(0,100);
+    throw new SafeError('Google returned '+label+' ('+ch.id+'). Expected '+RTL_HANDLE+' ('+RTL+'). No connection saved.',403);
+  }
+  // A missing or legacy custom URL cannot establish handle ownership. Cross-check it by ID.
+  if(ch.snippet?.customUrl?.toLowerCase()!==RTL_HANDLE.toLowerCase()){
+    const byHandle=await google('https://www.googleapis.com/youtube/v3/channels?part=id&forHandle='+encodeURIComponent(RTL_HANDLE),{headers:auth});
+    if(byHandle.items?.length!==1||byHandle.items[0].id!==RTL)
+      throw new SafeError('The channel ID matched, but YouTube could not confirm '+RTL_HANDLE+'. No connection saved.',403);
+  }
+  if(!ch.contentDetails?.relatedPlaylists?.uploads)throw new SafeError('Channel matched but the uploads playlist is unavailable. No connection saved.',403);
+  return {auth,uploads:ch.contentDetails.relatedPlaylists.uploads};
+}
+function rtlPage(message,button=false){
+  return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Real Trillionaire Luxury | YouTube</title><style>body{background:#10151b;color:#faf6ef;font:17px/1.6 system-ui;max-width:36em;margin:10vh auto;padding:24px}h1{font:42px Georgia}small,a{color:#e3c596}button{background:#e3c596;color:#161b20;padding:16px 24px;border:0;border-radius:6px;font:bold 16px system-ui;cursor:pointer}</style><small>YOUTUBE &nbsp; / &nbsp; CHANNEL PUBLISHING</small><h1>Real Trillionaire Luxury</h1><p>'+message+'</p>'+(button?'<form method="get" action="/rtl/connect"><button>Continue with Google</button></form>':'')+'<p><a href="https://www.youtube.com/@RealTrillionaireLuxuryTV">View channel</a></p></html>',{headers:{...headers,'Content-Type':'text/html;charset=utf-8','X-Robots-Tag':'noindex','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"}});
+}
+async function rtlConnect(r,env,u){
+  // Start on the registered callback host, so its host-only PKCE cookie returns.
+  if(u.origin==='https://publish.acnemedicine.co.za' && (u.pathname==='/rtl'||u.pathname==='/rtl/connect'))
+    return new Response(null,{status:303,headers:{...headers,Location:RTL_ORIGIN+u.pathname}});
+  if(u.origin!==RTL_ORIGIN)throw new SafeError('Wrong host',403);
+  const c=await readVault(env,'config');
+  if(!c?.client_id||!c.client_secret)throw new SafeError('Web client unavailable',503);
+  const connected=await readVault(env,'rtl_youtube');
+  if(u.pathname==='/rtl'&&r.method==='GET'){
+    if(connected)return rtlPage('Channel connected. The cloud publisher checks the queue every five minutes.');
+    return rtlPage('Select <strong>@RealTrillionaireLuxuryTV</strong> in Google. Allow YouTube read and upload access for scheduled publishing. The first public releases are <em>The Light in the Room</em> and <em>Red in Motion</em>. Only this channel can be connected.',true);
+  }
+  // Only start a PKCE challenge on navigation. The verified callback alone stores a grant.
+  if(u.pathname==='/rtl/connect'&&r.method==='POST'&&r.headers.get('origin')!==RTL_ORIGIN)
+    return new Response(null,{status:303,headers:{...headers,Location:'/rtl'}});
+  if(u.pathname==='/rtl/connect'&&(r.method==='GET'||r.method==='POST')){
+    if(connected)return new Response(null,{status:303,headers:{...headers,Location:'/rtl'}});
+    const state='rtl.'+random(),verifier=random();
+    const params=new URLSearchParams({client_id:c.client_id,redirect_uri:RTL_ORIGIN+'/oauth/callback',response_type:'code',scope:SCOPES.join(' '),state,code_challenge:await hash(verifier),code_challenge_method:'S256',access_type:'offline',prompt:'select_account consent'});
+    const value=await seal(env,{state,verifier,expires:Date.now()+900000});
+    return new Response(null,{status:303,headers:{...headers,'Set-Cookie':cookie('__Host-rtl',value,900),Location:'https://accounts.google.com/o/oauth2/v2/auth?'+params}});
+  }
+  if(u.pathname!=='/oauth/callback'||r.method!=='GET')throw new SafeError('Invalid request',400);
+  const enc=getCookie(r,'__Host-rtl');
+  if(!enc)throw new SafeError('Start again at /rtl in the same browser.');
+  const grant=await unseal(env,enc);
+  if(grant.expires<Date.now()||!grant.verifier||grant.state!==u.searchParams.get('state')||!u.searchParams.get('code'))throw new SafeError('Consent expired or cancelled. Restart at /rtl.');
+  const t=await google('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({...c,grant_type:'authorization_code',code:u.searchParams.get('code'),code_verifier:grant.verifier,redirect_uri:RTL_ORIGIN+'/oauth/callback'})});
+  if(!t.refresh_token||!t.access_token||!SCOPES.every(s=>t.scope?.split(' ').includes(s)))throw new SafeError('Offline YouTube read and upload permissions required. Restart at /rtl.');
+  await rtlIdentity(t.access_token);
+  await writeVault(env,'rtl_youtube',{channel:RTL,refresh_token:t.refresh_token});
+  return new Response(null,{status:303,headers:{...headers,Location:'/rtl','Set-Cookie':cookie('__Host-rtl','',0)}});
+}
+export async function rtlTick(env){
+  const q=(sql,...args)=>rtlQuery(env,sql,...args);
+  const today=rtlDay();
+  const job=await q("SELECT * FROM rtl_jobs WHERE status IN ('queued','checking') AND due<=? AND (status='checking' OR NOT EXISTS (SELECT 1 FROM rtl_jobs x WHERE x.kind=rtl_jobs.kind AND x.day=?)) ORDER BY status,due,id LIMIT 1",Date.now(),today).first();
+  if(!job)return;
+  const grant=await readVault(env,'rtl_youtube');
+  if(grant?.channel!==RTL)return;
+  const c=await readVault(env,'config');
+  const t=await google('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({...c,grant_type:'refresh_token',refresh_token:grant.refresh_token})});
+  const {auth,uploads}=await rtlIdentity(t.access_token);
+  if(job.status==='checking'){
+    const info=await google('https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id='+encodeURIComponent(job.video_id),{headers:auth});
+    const v=info.items?.[0];
+    if(!v||v.status.uploadStatus==='uploaded')return;
+    const ok=v.snippet.channelId===RTL&&v.status.privacyStatus==='public'&&v.status.uploadStatus==='processed';
+    await q("UPDATE rtl_jobs SET status=? WHERE id=?",ok?'public':'review',job.id).run();return;
+  }
+  const list=await google('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&maxResults=50&playlistId='+encodeURIComponent(uploads),{headers:auth});
+  if(!Array.isArray(list.items))throw Error('Inventory unavailable');
+  const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const existing=list.items.find(v=>norm(v.snippet.title).startsWith(norm(job.title.split(' | ')[0])));
+  if(existing){
+    await q("UPDATE rtl_jobs SET status='review',video_id=? WHERE id=? AND status='queued'",existing.contentDetails.videoId,job.id).run();return;
+  }
+  const ours=(await q("SELECT video_id FROM rtl_jobs WHERE day=? AND video_id IS NOT NULL",today).all()).results;
+  if(list.items.some(v=>rtlDay(Date.parse(v.snippet.publishedAt))===today&&!ours.some(row=>row.video_id===v.contentDetails.videoId)))return;
+  const bytes=new Uint8Array(job.size);
+  let pos=0;
+  for(let i=0;i<job.parts;i++){
+    const obj=await env.MEDIA.get(job.prefix+String(i).padStart(2,'0'));
+    if(!obj)throw Error('Missing video part');
+    const data=new Uint8Array(await obj.arrayBuffer());bytes.set(data,pos);pos+=data.length;
+  }
+  if(pos!==job.size||hexOf(await crypto.subtle.digest('SHA-256',bytes))!==job.sha)throw Error('Invalid media digest');
+  if(rtlDay()!==today)return;
+  const claimed=await q("UPDATE OR IGNORE rtl_jobs SET status='sending',day=? WHERE id=? AND status='queued'",today,job.id).run();
+  if(claimed.meta.changes!==1)return;
+  try{
+    const resource={snippet:{title:job.title,description:job.description,categoryId:job.kind==='short'?'2':'22'},status:{privacyStatus:'public',selfDeclaredMadeForKids:false,containsSyntheticMedia:!!job.synthetic}};
+    const init=await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{method:'POST',headers:{...auth,'Content-Type':'application/json','X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':String(bytes.length)},body:JSON.stringify(resource),redirect:'manual'});
+    const dest=new URL(init.headers.get('location')||'https://invalid');
+    if(!init.ok||dest.origin!=='https://www.googleapis.com')throw Error('Upload initiation failed');
+    const result=await google(dest.href,{method:'PUT',headers:{'Content-Type':'video/mp4'},body:bytes,signal:AbortSignal.timeout(180000)});
+    if(!result.id||result.snippet?.channelId!==RTL)throw Error('Check upload');
+    await q("UPDATE rtl_jobs SET status='checking',video_id=? WHERE id=?",result.id,job.id).run();
+  }catch{
+    await q("UPDATE rtl_jobs SET status='review' WHERE id=? AND status='sending'",job.id).run();
+  }
 }

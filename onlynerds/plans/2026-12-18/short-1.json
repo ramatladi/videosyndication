@@ -1,0 +1,95 @@
+{
+ "format": "short",
+ "field": "Engineering",
+ "url": "https://globalnewsflix.com/f/0f1128e99cc59c09/swimming-algae-form-different-rings-in-rotating-water",
+ "title": "Swimming algae draw rings in spinning water",
+ "seo_title": "Why Do Swimming Algae Form Rings? Gyrotaxis in Spinning Water Explained",
+ "hook": "Put swimming algae in spinning water, and they don't spread out. They gather into rings.",
+ "summary": "Why swimming algae form rings, explained in 3D: in rotating water between two cylinders, swimming Chlamydomonas cells gathered into ring patterns, while cells that couldn't swim stayed evenly spread.",
+ "keywords": [
+  "why do algae form rings",
+  "gyrotaxis explained",
+  "microalgae swimming",
+  "Chlamydomonas",
+  "Taylor vortex flow",
+  "phytoplankton",
+  "fluid dynamics explained",
+  "plankton patterns"
+ ],
+ "scenes": [
+  {
+   "type": "orbits",
+   "params": {
+    "count": 3,
+    "center_label": "spinning water",
+    "labels": [
+     "algae",
+     "algae",
+     "algae"
+    ]
+   },
+   "say": "These are tiny green swimmers called Chlamydomonas. Cells that can't swim stay evenly spread through the flow, but the swimmers collect in clear rings."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "half",
+    "label": "of the world's net oxygen"
+   },
+   "say": "That matters. Microalgae and other phytoplankton make about half of the world's net oxygen. Where they gather affects nutrient uptake, and it's linked to harmful algal blooms."
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "gravity tilts",
+     "flow twists",
+     "cell swims"
+    ],
+    "label": "gyrotaxis"
+   },
+   "say": "A swimming cell's direction comes from a balance. Gravity tilts it one way, while the turning force of the flowing water twists it another. That balance is called gyrotaxis."
+  },
+  {
+   "type": "wave",
+   "params": {
+    "mode": "standing"
+   },
+   "say": "The team filled the gap between two cylinders with water and spun it, making a steady stack of rolling vortices. A laser made the algae's chlorophyll glow, showing where they gathered."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "vortex one",
+    "right": "vortex two",
+    "mode": "spin"
+   },
+   "say": "Neighboring vortices spin in opposite directions, so their flows are mirror images. You might expect mirror image patterns too. Instead, the algae made complementary ones."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     1,
+     2
+    ],
+    "labels": [
+     "slower: narrow",
+     "faster: wide"
+    ],
+    "unit": "",
+    "hide_values": true
+   },
+   "say": "Simulations tracking single cells reproduced this. When the cells swam slower, they drifted less across the flow, and their rings got narrower."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "green light",
+    "label": "partly restored symmetry"
+   },
+   "say": "Shining green light from the side gave the swimmers another pull, and partly brought the two patterns back toward symmetry. So spinning water can decide where tiny swimmers end up."
+  }
+ ],
+ "rev": 2
+}

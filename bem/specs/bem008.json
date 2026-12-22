@@ -1,0 +1,553 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9013,
+ "slug": "bem008",
+ "format": "video",
+ "title": "Nine to One",
+ "scene": "break_room",
+ "target_seconds": 131,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr029.master.wav",
+ "music_offset": 30,
+ "music_bpm": 117,
+ "dilemma": "cash in hand (you can't deposit a party) vs memories together (nobody tells stories about a direct deposit)",
+ "youtube_title": "The boss offered $200 each or a party. 9 of us voted cash. Walt rented a bowling alley 🎳",
+ "description": "Nine people vote for the two-hundred-dollar bonus. One person votes for the office party. Then it's Friday night, and Walt has a bowling alley, a disco ball and a very large jar.\nMoral: money can't buy happiness. But somebody will sell you a ticket.\nMusic: \"Cobalt Carousel\" by Disco Lantern Club (Mirage Tropical Records)\n\n#memes #comedy #cartoon #office #holidayparty",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "office party",
+  "holiday bonus",
+  "coworkers",
+  "work life",
+  "bowling",
+  "animation"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "walt",
+   "name": "Walt",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "short",
+    "color": "#eceff1"
+   },
+   "top": {
+    "color": "#6d4c41",
+    "pattern": "dots",
+    "pattern_color": "#ffcc80"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "mustache:#eceff1",
+    "tie:#00bfa5"
+   ],
+   "eye": "happy"
+  },
+  {
+   "id": "denise",
+   "name": "Denise",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "ponytail",
+    "color": "#263238"
+   },
+   "top": {
+    "color": "#e91e63",
+    "pattern": "suit",
+    "pattern_color": "#fff59d"
+   },
+   "bottom": "#4a148c",
+   "accessories": [
+    "glasses:#ffeb3b"
+   ],
+   "brows": "raised"
+  },
+  {
+   "id": "barlow",
+   "name": "Ms. Barlow",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "afro",
+    "color": "#4e342e"
+   },
+   "top": {
+    "color": "#01579b",
+    "pattern": "suit",
+    "pattern_color": "#e1f5fe"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "scarf:#ffd740"
+   ]
+  },
+  {
+   "id": "jar",
+   "name": "The Jar",
+   "kind": "mascot",
+   "shape": "jar",
+   "color": "#ff7043",
+   "eye": "big",
+   "scale": 0.8
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Nine people voted for the cash. One person voted for a party. Everybody looked at Walt.",
+   "scene": "break_room",
+   "cast": [
+    "denise",
+    "barlow",
+    "walt"
+   ],
+   "shot": "walt",
+   "acts": {
+    "denise": "point",
+    "barlow": "point",
+    "walt": "wave"
+   },
+   "after": "ding",
+   "face": {
+    "denise": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The boss could only afford one thing this year. A holiday party, or two hundred dollars each.",
+   "shot": "barlow",
+   "acts": {
+    "barlow": "shrug"
+   },
+   "props": {
+    "barlow": "envelope"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Denise had voted cash before the boss finished the sentence.",
+   "shot": "denise",
+   "jump": [
+    "denise"
+   ],
+   "acts": {
+    "denise": "arms_up"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Denise said, you can't deposit a party.",
+   "shot": "denise",
+   "acts": {
+    "denise": "cross",
+    "walt": "think"
+   },
+   "face": {
+    "denise": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Walt said, nobody ever sat their grandkids down and told them about a direct deposit.",
+   "shot": "walt",
+   "acts": {
+    "walt": "point"
+   },
+   "face": {
+    "denise": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Nine to one. Envelopes for everybody. Party cancelled.",
+   "shot": "W",
+   "acts": {
+    "denise": "hips",
+    "walt": "hips",
+    "barlow": "hips"
+   },
+   "props": {
+    "denise": "envelope",
+    "walt": "envelope"
+   },
+   "laugh": [
+    "denise"
+   ],
+   "after": "applause",
+   "face": {
+    "denise": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "walt": {
+     "eye": "round",
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "jump": [
+    "denise"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "So on Friday night, Denise stayed home with her two hundred dollars.",
+   "scene": "quiet_flat",
+   "cast": [
+    "denise"
+   ],
+   "shot": "W",
+   "props": {
+    "denise": "cash"
+   },
+   "acts": {
+    "denise": "hips"
+   },
+   "face": {
+    "denise": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "She counted it. Two hundred. She counted it again, slower, to make it last.",
+   "shot": "denise",
+   "props": {
+    "denise": "cash"
+   },
+   "acts": {
+    "denise": "think"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "She introduced the money to the cat. The cat slept through it.",
+   "shot": "W",
+   "props": {
+    "denise": "cash"
+   },
+   "acts": {
+    "denise": "point"
+   },
+   "face": {
+    "denise": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "By eight o'clock, she'd learned that twenty-dollar bills are terrible at small talk.",
+   "shot": "denise",
+   "props": {
+    "denise": "cash"
+   },
+   "acts": {
+    "denise": "facepalm"
+   },
+   "face": {
+    "denise": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then her phone buzzed. Walt had rented the bowling alley.",
+   "shot": "W",
+   "jump": [
+    "denise"
+   ],
+   "acts": {
+    "denise": "shrug"
+   },
+   "after": "ding",
+   "face": {
+    "denise": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The whole office was already there. All the cash people. And at the door stood Walt, next to a very large jar.",
+   "scene": "bowling",
+   "cast": [
+    "denise",
+    "walt",
+    "jar"
+   ],
+   "shot": "W",
+   "acts": {
+    "walt": "arms_up",
+    "denise": "shrug"
+   },
+   "props": {
+    "denise": "envelope"
+   },
+   "face": {
+    "denise": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Entry, forty dollars. Shoes, thirty. Nachos, let's not do this in front of the nachos.",
+   "shot": "TWO",
+   "who": [
+    "walt",
+    "jar"
+   ],
+   "acts": {
+    "walt": "point"
+   },
+   "jump": [
+    "jar"
+   ],
+   "face": {
+    "denise": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Denise said, that's outrageous. Walt said, that's what a party costs when you vote against it.",
+   "shot": "TWO",
+   "who": [
+    "denise",
+    "walt"
+   ],
+   "acts": {
+    "denise": "cross",
+    "walt": "shrug"
+   },
+   "props": {
+    "denise": "envelope"
+   },
+   "after": "rimshot",
+   "face": {
+    "denise": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then somebody turned up the music, and Denise's common sense went home without her.",
+   "cast": [
+    "denise",
+    "walt",
+    "barlow"
+   ],
+   "shot": "W",
+   "jump": [
+    "denise"
+   ],
+   "dance": 14
+  },
+  {
+   "spk": "nar",
+   "text": "She bowled one strike. It was in somebody else's lane. They cheered anyway.",
+   "shot": "denise",
+   "jump": [
+    "denise"
+   ],
+   "acts": {},
+   "props": {
+    "denise": "ball"
+   },
+   "after": "applause"
+  },
+  {
+   "spk": "nar",
+   "text": "The boss danced like nobody from human resources was watching.",
+   "shot": "barlow",
+   "acts": {
+    "barlow": "arms_up",
+    "walt": "facepalm"
+   },
+   "laugh": [
+    "barlow"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "At midnight, Denise checked her envelope. Four dollars, and a nacho.",
+   "shot": "denise",
+   "acts": {
+    "denise": "think"
+   },
+   "props": {
+    "denise": "envelope"
+   },
+   "after": "boing",
+   "face": {
+    "denise": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "It was the best night she'd had all year. This annoyed her deeply.",
+   "shot": "W",
+   "acts": {
+    "denise": "facepalm",
+    "walt": "hips",
+    "barlow": "wave"
+   },
+   "laugh": [
+    "walt"
+   ],
+   "face": {
+    "denise": {
+     "brows": "angry",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Next December, the boss asked again. Party, or cash?",
+   "scene": "break_room",
+   "cast": [
+    "denise",
+    "barlow",
+    "walt"
+   ],
+   "shot": "barlow",
+   "acts": {
+    "barlow": "shrug"
+   },
+   "props": {
+    "barlow": "envelope"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Denise voted party. All nine of them voted party. With jazz hands.",
+   "shot": "denise",
+   "acts": {
+    "denise": "arms_up"
+   },
+   "jump": [
+    "denise"
+   ],
+   "face": {
+    "denise": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "One person voted for cash.",
+   "cast": [
+    "denise",
+    "walt",
+    "jar"
+   ],
+   "shot": "W",
+   "acts": {
+    "denise": "point"
+   },
+   "props": {
+    "walt": "cash"
+   },
+   "after": "sting",
+   "face": {
+    "denise": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Everybody looked at Walt. Walt looked at the jar. He had cleared nine hundred dollars.",
+   "shot": "TWO",
+   "who": [
+    "walt",
+    "jar"
+   ],
+   "acts": {
+    "walt": "shrug",
+    "denise": "facepalm"
+   },
+   "props": {
+    "walt": "cash"
+   },
+   "jump": [
+    "jar"
+   ],
+   "face": {
+    "denise": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Money can't buy happiness. But Walt will sell you a ticket.",
+   "shot": "W",
+   "acts": {
+    "walt": "arms_up",
+    "denise": "shrug"
+   },
+   "props": {
+    "walt": "cash"
+   },
+   "laugh": [
+    "walt",
+    "denise"
+   ]
+  }
+ ]
+}

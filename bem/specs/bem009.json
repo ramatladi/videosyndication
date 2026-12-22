@@ -1,0 +1,626 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9015,
+ "slug": "bem009",
+ "format": "video",
+ "title": "Management",
+ "scene": "wash_drive",
+ "target_seconds": 134,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr017.master.wav",
+ "music_offset": 30,
+ "music_bpm": 108,
+ "dilemma": "do the job with your own two hands vs get other hands to do it (hard work vs management)",
+ "youtube_title": "Paid my daughter $10 to wash the car. She paid the kid next door $5 and supervised 🧽",
+ "description": "Dad wants to teach Pippa the value of hard work. Pippa is eleven, and she already has staff, a whistle and a waiting room. Then it rains.\nMoral: hard work always pays. Just check who it's paying.\nMusic: \"Papaya Tidepool\" by Coco Meridian (Mirage Tropical Records)\n\n#memes #comedy #cartoon #sidehustle #dadlife",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "side hustle",
+  "kids and money",
+  "dad jokes",
+  "hard work",
+  "car wash",
+  "animation"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "pippa",
+   "name": "Pippa",
+   "kind": "human",
+   "color": "#a86b3c",
+   "hair": {
+    "style": "ponytail",
+    "color": "#2b1a12"
+   },
+   "top": {
+    "color": "#c6ff00",
+    "pattern": "suit",
+    "pattern_color": "#d500f9"
+   },
+   "bottom": "#283593",
+   "accessories": [
+    "whistle",
+    "bow:#ff4081"
+   ],
+   "scale": 0.8,
+   "eye": "big"
+  },
+  {
+   "id": "dad",
+   "name": "Dad",
+   "kind": "human",
+   "color": "#a86b3c",
+   "hair": {
+    "style": "curly",
+    "color": "#546e7a"
+   },
+   "top": {
+    "color": "#2e7d32",
+    "pattern": "stripes",
+    "pattern_color": "#c5e1a5"
+   },
+   "bottom": "#5d4037",
+   "accessories": [
+    "glasses:#d32f2f",
+    "mustache:#455a64"
+   ]
+  },
+  {
+   "id": "ollie",
+   "name": "Ollie",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "spiky",
+    "color": "#ef6c00"
+   },
+   "top": {
+    "color": "#5e35b1",
+    "pattern": "dots",
+    "pattern_color": "#ffeb3b"
+   },
+   "bottom": "#0277bd",
+   "accessories": [
+    "scarf:#26c6da"
+   ],
+   "scale": 0.82
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Pippa's dad paid her ten dollars to wash the car. She paid the kid next door five, and supervised.",
+   "scene": "wash_drive",
+   "cast": [
+    "ollie",
+    "pippa"
+   ],
+   "shot": "W",
+   "acts": {
+    "pippa": "hips"
+   },
+   "props": {
+    "ollie": "sponge"
+   },
+   "face": {
+    "pippa": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "ollie": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "She was eleven years old, and she already had staff.",
+   "shot": "pippa",
+   "acts": {
+    "pippa": "point"
+   },
+   "props": {
+    "ollie": "sponge"
+   },
+   "jump": [
+    "pippa"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "Dad said, the point was hard work. Pippa said, it was hard work. Ask Ollie.",
+   "cast": [
+    "ollie",
+    "pippa",
+    "dad"
+   ],
+   "shot": "TWO",
+   "who": [
+    "pippa",
+    "dad"
+   ],
+   "acts": {
+    "dad": "cross",
+    "pippa": "shrug"
+   },
+   "props": {
+    "ollie": "sponge"
+   },
+   "face": {
+    "dad": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "ollie": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "pippa": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Dad believed you do a job with your own two hands. Pippa believed hands are something you can rent.",
+   "shot": "dad",
+   "acts": {
+    "dad": "arms_up",
+    "pippa": "hips"
+   },
+   "props": {
+    "ollie": "sponge"
+   },
+   "face": {
+    "dad": {
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "pippa": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "By Wednesday she had the whole street. Nine cars, four kids, one whistle.",
+   "scene": "wash_street",
+   "cast": [
+    "ollie",
+    "pippa"
+   ],
+   "shot": "W",
+   "acts": {
+    "pippa": "arms_up"
+   },
+   "props": {
+    "ollie": "sponge"
+   },
+   "jump": [
+    "pippa",
+    "ollie"
+   ],
+   "face": {
+    "pippa": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The kids kept half the money. Pippa kept the other half, for whistling.",
+   "shot": "pippa",
+   "acts": {
+    "pippa": "hips"
+   },
+   "props": {
+    "pippa": "cash",
+    "ollie": "sponge"
+   },
+   "face": {
+    "pippa": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "She ran it all from the treehouse. There was a waiting room. It was a lower branch.",
+   "scene": "branch",
+   "cast": [
+    "dad"
+   ],
+   "shot": "W",
+   "acts": {
+    "dad": "shrug"
+   },
+   "face": {
+    "dad": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Dad had climbed up for a serious talk about honest work. Ollie asked if he had an appointment.",
+   "cast": [
+    "dad",
+    "ollie"
+   ],
+   "shot": "TWO",
+   "who": [
+    "dad",
+    "ollie"
+   ],
+   "acts": {
+    "ollie": "think",
+    "dad": "point"
+   },
+   "props": {
+    "ollie": "papers"
+   },
+   "face": {
+    "dad": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He did not. He waited on that branch for forty minutes, next to a bird.",
+   "cast": [
+    "dad"
+   ],
+   "shot": "dad",
+   "acts": {
+    "dad": "facepalm"
+   },
+   "face": {
+    "dad": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "When he finally got in, Dad said, a real boss does the job herself at least once.",
+   "scene": "treehouse",
+   "cast": [
+    "pippa",
+    "dad"
+   ],
+   "shot": "dad",
+   "acts": {
+    "dad": "point",
+    "pippa": "think"
+   },
+   "face": {
+    "dad": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Pippa said, great attitude. When can you start?",
+   "shot": "pippa",
+   "acts": {
+    "dad": "shrug"
+   },
+   "props": {
+    "pippa": "sponge"
+   },
+   "face": {
+    "dad": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "pippa": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "record_scratch"
+  },
+  {
+   "spk": "nar",
+   "text": "And that's how Dad ended up washing his own car.",
+   "scene": "wash_drive",
+   "cast": [
+    "dad",
+    "pippa"
+   ],
+   "shot": "W",
+   "acts": {
+    "pippa": "point"
+   },
+   "props": {
+    "dad": "sponge"
+   },
+   "face": {
+    "dad": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "pippa": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "It cost him ten dollars. He earned five of it back. Then he asked about overtime.",
+   "shot": "dad",
+   "acts": {
+    "dad": "arms_up",
+    "pippa": "hips"
+   },
+   "props": {
+    "dad": "cash"
+   },
+   "jump": [
+    "dad"
+   ],
+   "face": {
+    "dad": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "pippa": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "applause"
+  },
+  {
+   "spk": "nar",
+   "text": "Then the hose got loose, and nobody washed anything for a while.",
+   "scene": "wash_street",
+   "cast": [
+    "ollie",
+    "dad",
+    "pippa"
+   ],
+   "shot": "W",
+   "jump": [
+    "ollie"
+   ],
+   "face": {
+    "dad": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "pippa": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 14
+  },
+  {
+   "spk": "nar",
+   "text": "Then, on Saturday, it poured. The whole crew went home. There was one muddy car left.",
+   "scene": "wash_drive_rain",
+   "cast": [
+    "pippa"
+   ],
+   "shot": "W",
+   "acts": {
+    "pippa": "shrug"
+   },
+   "face": {
+    "pippa": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "sting"
+  },
+  {
+   "spk": "nar",
+   "text": "Pippa blew the whistle. Nobody came. She blew it again, as management.",
+   "shot": "pippa",
+   "acts": {
+    "pippa": "think"
+   },
+   "face": {
+    "pippa": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So she picked up a sponge. It took three hours. She even did the bits nobody checks.",
+   "shot": "W",
+   "props": {
+    "pippa": "sponge"
+   },
+   "jump": [
+    "pippa"
+   ],
+   "face": {
+    "pippa": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "She told Dad, that's the best car I've ever washed. Dad said, that's the only car you've ever washed.",
+   "scene": "wash_drive_clean",
+   "cast": [
+    "pippa",
+    "dad"
+   ],
+   "shot": "TWO",
+   "who": [
+    "pippa",
+    "dad"
+   ],
+   "acts": {
+    "pippa": "arms_up",
+    "dad": "shrug"
+   },
+   "face": {
+    "pippa": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "dad": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "She kept all ten dollars. She'd cut out the middleman. Herself.",
+   "shot": "pippa",
+   "props": {
+    "pippa": "cash"
+   },
+   "acts": {
+    "dad": "hips"
+   },
+   "face": {
+    "pippa": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "dad": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Dad was so proud. He'd finally taught her to do a job with her own two hands.",
+   "shot": "dad",
+   "acts": {
+    "dad": "arms_up",
+    "pippa": "hips"
+   },
+   "face": {
+    "dad": {
+     "eye": "happy",
+     "mouth": "smile",
+     "tears": true
+    },
+    "pippa": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then on Monday, his boss gave him a forty-page report. Dad looked at it. Dad looked at the tree.",
+   "scene": "branch",
+   "cast": [
+    "dad"
+   ],
+   "shot": "W",
+   "props": {
+    "dad": "papers"
+   },
+   "face": {
+    "dad": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "This time, he had an appointment.",
+   "scene": "treehouse",
+   "cast": [
+    "pippa",
+    "dad"
+   ],
+   "shot": "W",
+   "acts": {
+    "pippa": "hips"
+   },
+   "props": {
+    "dad": "papers"
+   },
+   "face": {
+    "dad": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "pippa": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Hard work always pays. Just check who it's paying.",
+   "shot": "W",
+   "acts": {
+    "pippa": "shrug",
+    "dad": "point"
+   },
+   "props": {
+    "pippa": "cash"
+   },
+   "face": {
+    "pippa": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "dad": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}

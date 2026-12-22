@@ -1,0 +1,174 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9006,
+ "slug": "bem005_s",
+ "format": "short",
+ "title": "The Fridge-Sized Speaker",
+ "scene": "bedroom",
+ "target_seconds": 56,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr021.master.wav",
+ "music_offset": 40,
+ "music_bpm": 123,
+ "dilemma": "saving for later (security) vs spending for joy now",
+ "youtube_title": "I saved my $100. My brother blew his on a huge speaker. Then everyone got hungry 🔊 #shorts",
+ "description": "Kiko saves her holiday money for later. Benji spends his in eleven minutes on a speaker the size of a fridge. Then the party gets hungry.\nMoral: save for later. Later is when everyone gets hungry.\nMusic: \"Amber Porchlight\" by Ellis Honeywell (Mirage Tropical Records)\n\n#memes #comedy #cartoon #siblings #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "siblings",
+  "saving money",
+  "holiday money",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "kiko",
+   "name": "Kiko",
+   "kind": "human",
+   "color": "#f5d6b8",
+   "hair": {
+    "style": "ponytail",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#ec407a",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#3949ab",
+   "accessories": [
+    "bow:#ffeb3b"
+   ],
+   "eye": "big",
+   "brows": "worried"
+  },
+  {
+   "id": "benji",
+   "name": "Benji",
+   "kind": "human",
+   "color": "#e8b98f",
+   "hair": {
+    "style": "spiky",
+    "color": "#4e342e"
+   },
+   "top": {
+    "color": "#43a047",
+    "pattern": "jersey",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#212121",
+   "accessories": [
+    "headphones:#ff1744",
+    "sunglasses"
+   ],
+   "eye": "happy"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Kiko and her brother Benji each got a hundred dollars of holiday money. Benji's lasted eleven minutes.",
+   "scene": "bedroom",
+   "cast": [
+    "kiko",
+    "benji"
+   ],
+   "shot": "W",
+   "jump": [
+    "benji"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "Kiko put hers in a jar. For later. Kiko loves later.",
+   "shot": "kiko",
+   "acts": {
+    "kiko": "cross"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He spent it on headphones, sunglasses, and a speaker the size of a fridge.",
+   "shot": "benji",
+   "acts": {
+    "benji": "arms_up"
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Kiko said money is for later. Benji said later is for people with no rhythm.",
+   "scene": "backyard",
+   "shot": "W",
+   "acts": {
+    "kiko": "point",
+    "benji": "shrug"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then he pressed play.",
+   "shot": "W",
+   "dance": 10,
+   "after": "whoosh"
+  },
+  {
+   "spk": "nar",
+   "text": "By sunset, the whole street was dancing in their backyard.",
+   "shot": "benji",
+   "acts": {
+    "benji": "hips"
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Kiko did the math. Then she opened her jar, and bought every snack at the corner store.",
+   "shot": "kiko",
+   "acts": {
+    "kiko": "think"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Benji had the music. Kiko had the only chips on the street. Guess who got the hugs.",
+   "shot": "W",
+   "laugh": [
+    "kiko"
+   ],
+   "jump": [
+    "kiko"
+   ],
+   "acts": {
+    "benji": "facepalm"
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Save for later. Later is when everyone gets hungry.",
+   "shot": "W"
+  }
+ ]
+}

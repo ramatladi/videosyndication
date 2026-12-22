@@ -1,0 +1,327 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9016,
+ "slug": "bem009_s",
+ "format": "short",
+ "title": "Free Shipping",
+ "scene": "flat_kitchen",
+ "target_seconds": 62,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr012.master.wav",
+ "music_offset": 30,
+ "music_bpm": 122,
+ "dilemma": "never pay for what could be free vs just pay the six dollars",
+ "youtube_title": "She spent $112 to save $6 on shipping. All she needed was a spatula 📦 #shorts",
+ "description": "Nell refuses to pay for shipping. Amir says just pay the six dollars, then goes to a real store to show her how it's done. They live on the fourth floor.\nMoral: save enough money, and you'll go broke.\nMusic: \"Lantern Coast\" by Saltglass Society (Mirage Tropical Records)\n\n#memes #comedy #cartoon #couples #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "free shipping",
+  "online shopping",
+  "couples",
+  "saving money",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "nell",
+   "name": "Nell",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "afro",
+    "color": "#b71c1c"
+   },
+   "top": {
+    "color": "#3949ab",
+    "pattern": "stripes",
+    "pattern_color": "#ff80ab"
+   },
+   "bottom": "#004d40",
+   "accessories": [
+    "glasses:#00e676"
+   ]
+  },
+  {
+   "id": "amir",
+   "name": "Amir",
+   "kind": "human",
+   "color": "#b97a4a",
+   "hair": {
+    "style": "short",
+    "color": "#1b1418"
+   },
+   "top": {
+    "color": "#f4511e",
+    "pattern": "hoodie",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#455a64",
+   "accessories": [
+    "beard:#1b1418",
+    "beanie:#fdd835"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Shipping was six dollars. So Nell spent a hundred and twelve to get it for free.",
+   "scene": "flat_kitchen",
+   "cast": [
+    "nell"
+   ],
+   "shot": "W",
+   "props": {
+    "nell": "phone"
+   },
+   "face": {
+    "nell": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "All she needed was a spatula.",
+   "shot": "nell",
+   "acts": {
+    "nell": "shrug"
+   },
+   "face": {
+    "nell": {
+     "eye": "big",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Amir said, just pay the six dollars. Nell said, that's exactly what they want you to do.",
+   "cast": [
+    "nell",
+    "amir"
+   ],
+   "shot": "TWO",
+   "who": [
+    "nell",
+    "amir"
+   ],
+   "acts": {
+    "amir": "shrug"
+   },
+   "props": {
+    "nell": "phone"
+   },
+   "face": {
+    "nell": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "amir": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So in went a garden gnome, a waffle iron, and forty feet of rope. They don't have a garden.",
+   "shot": "nell",
+   "acts": {
+    "amir": "facepalm"
+   },
+   "props": {
+    "nell": "phone_gnome"
+   },
+   "face": {
+    "nell": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "amir": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Free shipping, unlocked. The proudest moment of her marriage.",
+   "shot": "W",
+   "jump": [
+    "nell"
+   ],
+   "face": {
+    "nell": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "amir": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 9
+  },
+  {
+   "spk": "nar",
+   "text": "Amir went to a real store, to show her how it's done. One spatula. Five minutes.",
+   "scene": "mega_aisle",
+   "cast": [
+    "amir"
+   ],
+   "shot": "W",
+   "frame": [
+    280,
+    800
+   ],
+   "acts": {
+    "amir": "hips"
+   },
+   "face": {
+    "amir": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then he saw it. Buy one kayak, get the second one half price.",
+   "scene": "mega_store",
+   "shot": "W",
+   "at": {
+    "amir": 230
+   },
+   "frame": [
+    230,
+    850
+   ],
+   "acts": {
+    "amir": "point"
+   },
+   "jump": [
+    "amir"
+   ],
+   "face": {
+    "amir": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "sting"
+  },
+  {
+   "spk": "nar",
+   "text": "They live on the fourth floor.",
+   "scene": "flat_kitchen_full",
+   "cast": [
+    "nell",
+    "amir"
+   ],
+   "shot": "W",
+   "acts": {
+    "nell": "cross",
+    "amir": "arms_up"
+   },
+   "face": {
+    "nell": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "amir": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Amir said, I saved us two hundred dollars. Nell asked if they had a third.",
+   "shot": "W",
+   "acts": {
+    "amir": "hips",
+    "nell": "arms_up"
+   },
+   "face": {
+    "nell": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "amir": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "And the spatula? It was shipping separately. For six dollars.",
+   "shot": "nell",
+   "acts": {
+    "amir": "shrug"
+   },
+   "props": {
+    "nell": "phone"
+   },
+   "face": {
+    "nell": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "amir": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "So now they flip eggs with a paddle. Save enough money, and you'll go broke.",
+   "shot": "W",
+   "props": {
+    "nell": "paddle"
+   },
+   "acts": {
+    "amir": "hips"
+   },
+   "face": {
+    "nell": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "amir": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}

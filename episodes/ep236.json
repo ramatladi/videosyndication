@@ -1,0 +1,756 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "id": 236,
+ "slug": "the-three-looks",
+ "title": "The Three Looks",
+ "trend": "TikTok 'eye trend' acting challenge (show 'help me', 'he's cute' and 'he's annoying' using only your eyes, to see if your partner or friend gets it; virlo.ai/trends updated Dec 20 2026, Fresh, new this week, 210 creators in 7 days, examples 3.7M, 3.4M and 3M views, US)",
+ "format": "video",
+ "scene": "kitchen_home",
+ "music": "cinematic",
+ "target_seconds": 180,
+ "length_reason": "Quick one-clip acting-challenge format (the originals are short single clips), so it sits at the bottom of the 175-240 range: 3:00, which also keeps Instagram (3-minute limit) and TikTok.",
+ "intro_seconds": 3.2,
+ "intro": [
+  "my wife has three looks",
+  "i have only ever seen one"
+ ],
+ "youtube_title": "My wife says she has three different looks. I have only ever seen one 👀",
+ "description": "Renata has three looks: help me, that's so cute, and get me out of here. Her husband Hank swears they are all the same look. Then Aunt Phyllis comes to visit with a gutter story, a kitchen clock named Gerald and four hundred photos of soup.\n\n#cartoon #animation #funny #family #christmas",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "family",
+  "marriage",
+  "husband and wife",
+  "aunt",
+  "christmas",
+  "holiday visit"
+ ],
+ "tiktok_caption": "she has three looks. he has seen one 👀 #cartoon #animation #funny #family #christmas",
+ "cast": [
+  {
+   "id": "renata",
+   "name": "Renata",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#a86b4c",
+   "eyes": "#4a2e1a",
+   "lashes": true,
+   "jaw": "soft",
+   "hair": {
+    "style": "wavy_long",
+    "color": "#2b1a14"
+   },
+   "lipstick": "#9e3a46",
+   "earrings": "#e8c547",
+   "outfit": {
+    "top": "#2a7f7a",
+    "top_style": "coat",
+    "bottom": "#2d3047",
+    "inner": "#f4efe6"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#6fd6cf",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "hank",
+   "name": "Hank",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#f0c8a8",
+   "eyes": "#4f7cac",
+   "jaw": "narrow",
+   "hair": {
+    "style": "swept",
+    "color": "#c9772e"
+   },
+   "glasses": "#333333",
+   "scarf": "#f2c14e",
+   "outfit": {
+    "top": "#3d6fb0",
+    "top_style": "jacket",
+    "bottom": "#5a4a3a",
+    "inner": "#e9e4da"
+   },
+   "shoes": "#4a3426",
+   "label_color": "#8fb8f0",
+   "voice": {
+    "id": "am_eric",
+    "pitch": -1,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "zoe",
+   "name": "Zoe",
+   "kind": "person",
+   "age": "teen",
+   "build": "slim",
+   "skin": "#7a4a2e",
+   "eyes": "#3a2212",
+   "lashes": true,
+   "freckles": true,
+   "hair": {
+    "style": "ponytail",
+    "color": "#1e130d"
+   },
+   "outfit": {
+    "top": "#e8a33d",
+    "top_style": "hoodie",
+    "bottom": "#34495e"
+   },
+   "shoes": "#f4f4f4",
+   "label_color": "#f5c46b",
+   "voice": {
+    "id": "af_nova",
+    "pitch": 1,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "phyllis",
+   "name": "Aunt Phyllis",
+   "kind": "person",
+   "age": "elder",
+   "build": "average",
+   "skin": "#e8c4a8",
+   "eyes": "#6b8e5a",
+   "lashes": true,
+   "hair": {
+    "style": "silver_bun",
+    "color": "#d8d3cc"
+   },
+   "glasses": "#8e44ad",
+   "earrings": "#d4d4d4",
+   "scarf": "#f4e1c1",
+   "lipstick": "#c0566e",
+   "outfit": {
+    "top": "#9b2d5c",
+    "top_style": "coat",
+    "bottom": "#4a3b4f",
+    "inner": "#f4efe6"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#e89ac0",
+   "voice": {
+    "id": "af_aoede",
+    "pitch": -2,
+    "tempo": 0.94
+   }
+  }
+ ],
+ "lines": [
+  {
+   "scene": "kitchen_home",
+   "spk": "renata",
+   "text": "Hank, Aunt Phyllis lands in one hour. We need to practice the looks.",
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "point",
+   "cast": [
+    "renata",
+    "hank",
+    "zoe"
+   ],
+   "props": {
+    "renata": "cup"
+   },
+   "react": {
+    "hank": "worried"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "hank",
+   "text": "The looks. Right. Remind me how many looks there are.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "renata",
+   "text": "Three. Watch my eyes. This one is help me.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think",
+   "react": {
+    "hank": "neutral"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "renata",
+   "text": "And this one is, that's so cute.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "hank",
+   "text": "That's the same look.",
+   "shot": "hank",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "pre": 0.6
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "renata",
+   "text": "It is completely different. It's all in the eyebrows.",
+   "shot": "TWO",
+   "emotion": "angry",
+   "gesture": "hips"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "zoe",
+   "text": "Mom, that was obviously that's so cute. Dad, come on.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "facepalm",
+   "react": {
+    "renata": "happy"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "renata",
+   "text": "And this one is, get me out of here right now.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "cross"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "hank",
+   "text": "Honey, I'm going to be honest. Those were all the same look.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "zoe",
+   "text": "She's doing a new one right now. It means you have toothpaste on your chin.",
+   "shot": "hank",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "hank": "surprised"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "hank",
+   "text": "Was that the help me?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "think",
+   "pre": 0.5
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "zoe",
+   "text": "No, Dad. That was a fourth look. That one is just for you.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "talk",
+   "after": "rimshot",
+   "react": {
+    "renata": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "renata",
+   "text": "Rule one. When I do help me, you get me out. Any excuse. Fake a phone call.",
+   "shot": "W",
+   "emotion": "neutral",
+   "gesture": "point",
+   "props": {
+    "renata": "cup",
+    "hank": "phone"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "hank",
+   "text": "Fake a phone call. Easy. I was born for this.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "phyllis",
+   "text": "There's my favorite niece! And the husband!",
+   "shot": "EST",
+   "emotion": "laugh",
+   "gesture": "reach",
+   "cast": [
+    "renata",
+    "hank",
+    "zoe",
+    "phyllis"
+   ],
+   "props": {},
+   "after": "car_horn",
+   "react": {
+    "renata": "happy",
+    "hank": "happy"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "hank",
+   "text": "Hank. It's still Hank. It's been eleven years.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "phyllis",
+   "text": "Before we go inside, I have to tell you about my gutter.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "phyllis",
+   "text": "It started in March. Do you know what a downspout is?",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "talk",
+   "react": {
+    "renata": "worried",
+    "hank": "neutral"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "hank",
+   "text": "Phyllis, tell us everything about the downspout. Start in March.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "react": {
+    "renata": "surprised"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "phyllis",
+   "text": "Finally! Somebody in this family who cares about water!",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "jump": true,
+   "after": "ding"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "zoe",
+   "text": "Dad. That was the help me.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "hank",
+   "text": "That was the help me? Her eyebrows were up!",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "renata",
+   "text": "My eyebrows were up because I was screaming inside.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "cross",
+   "react": {
+    "hank": "worried"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "phyllis",
+   "text": "This city is so loud. At home, all I hear is my kitchen clock. I named him Gerald.",
+   "shot": "EST",
+   "emotion": "neutral",
+   "gesture": "talk",
+   "cast": [
+    "renata",
+    "hank",
+    "zoe",
+    "phyllis"
+   ]
+  },
+  {
+   "scene": "city_street",
+   "spk": "renata",
+   "text": "Aunt Phyllis, you fly home on Tuesday, right?",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "city_street",
+   "spk": "phyllis",
+   "text": "Unless somebody asks me to stay through New Year's. Nobody ever does.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "shrug",
+   "react": {
+    "renata": "worried"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "hank",
+   "text": "Zoe, quick. Is that cute or help me?",
+   "shot": "zoe",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "scene": "city_street",
+   "spk": "zoe",
+   "text": "Don't. Dad. Don't.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "cross"
+  },
+  {
+   "scene": "city_street",
+   "spk": "hank",
+   "text": "Phyllis, stay through New Year's! Stay with us as long as you want!",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "reach",
+   "jump": true,
+   "react": {
+    "renata": "surprised",
+    "phyllis": "love"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "phyllis",
+   "text": "Oh, Hank! I'll call the airline right now!",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "hold",
+   "props": {
+    "phyllis": "phone"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "renata",
+   "text": "That was get me out of here. That is the biggest look I have.",
+   "shot": "TWO",
+   "emotion": "angry",
+   "gesture": "hips"
+  },
+  {
+   "scene": "city_street",
+   "spk": "hank",
+   "text": "Then you have to do it bigger!",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "phyllis",
+   "text": "Now. My cruise photos. Only four hundred. I took out the boring ones.",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "hold",
+   "cast": [
+    "renata",
+    "hank",
+    "zoe",
+    "phyllis"
+   ],
+   "props": {
+    "phyllis": "phone"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "zoe",
+   "text": "Oh. Is this one the ocean?",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "phyllis",
+   "text": "That's my soup. This one is also my soup. The soup was very good.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "zoe": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "renata",
+   "text": "Hank. Didn't you have a very important phone call?",
+   "shot": "renata",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "hank",
+   "text": "I did? Oh! The phone call! Hello? Yes, this is Hank.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "hold",
+   "props": {
+    "phyllis": "phone",
+    "hank": "phone"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "phyllis",
+   "text": "Hank, sweetheart, your phone is upside down.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "hank",
+   "text": "It's a very serious call. I have to take it outside. Alone.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "wave"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "zoe",
+   "text": "Mom, he was supposed to get you out.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point",
+   "cast": [
+    "renata",
+    "zoe",
+    "phyllis"
+   ]
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "renata",
+   "text": "He saw help me, and he saved himself.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "facepalm",
+   "after": "record_scratch",
+   "react": {
+    "zoe": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "zoe",
+   "text": "Dad, you know you got all three looks wrong. Every single time.",
+   "shot": "EST",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "cast": [
+    "hank",
+    "zoe"
+   ],
+   "props": {
+    "hank": "phone"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "hank",
+   "text": "I got all three right. Every single time.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk",
+   "pre": 0.9
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "zoe",
+   "text": "Then why do you keep doing the opposite?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "hank",
+   "text": "Because she eats Christmas dinner with a clock named Gerald, Zoe.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "heart"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "hank",
+   "text": "Last year she called from her kitchen. She said it was nice and quiet.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "talk",
+   "react": {
+    "zoe": "sad"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "hank",
+   "text": "Your mom misses her too. She'd never ask. So I read the looks wrong.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "shrug",
+   "after": "heartbeat"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "zoe",
+   "text": "So the gutter. And New Year's. You did that on purpose.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "hank",
+   "text": "The phone call was real, though. Four hundred pictures of soup.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "facepalm",
+   "react": {
+    "zoe": "laugh"
+   },
+   "after": "rimshot"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "phyllis",
+   "text": "The airline says I can stay until the seventh!",
+   "shot": "EST",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "jump": true,
+   "react": {
+    "renata": "surprised"
+   },
+   "cast": [
+    "renata",
+    "hank",
+    "zoe",
+    "phyllis"
+   ],
+   "props": {}
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "renata",
+   "text": "Hank. Look at me. What is this look?",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "pre": 0.6
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "hank",
+   "text": "That's thank you. And, I'm not mad.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "reach",
+   "react": {
+    "renata": "cry"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "hank",
+   "text": "And I still have toothpaste on my chin.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "facepalm",
+   "react": {
+    "renata": "laugh",
+    "zoe": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "phyllis",
+   "text": "Now everybody sit. The cruise had a second soup.",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "point",
+   "props": {
+    "phyllis": "phone"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "zoe",
+   "text": "Dad. That's all three of us. That's the help me.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "point",
+   "react": {
+    "renata": "worried"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "hank",
+   "text": "Phyllis! Tell me everything about the second soup!",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "react": {
+    "renata": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "phyllis",
+   "text": "Finally! Somebody in this family who cares about soup!",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "hug",
+   "react": {
+    "renata": "laugh",
+    "zoe": "laugh",
+    "hank": "happy"
+   },
+   "after": "chime"
+  }
+ ]
+}

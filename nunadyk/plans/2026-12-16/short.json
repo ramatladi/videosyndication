@@ -1,0 +1,96 @@
+{
+ "format": "short",
+ "audience": "university",
+ "date": "2026-12-16",
+ "title": "Nature ran a nuclear reactor two billion years ago",
+ "seo_title": "Natural Nuclear Reactor in Gabon: Oklo's 2-Billion-Year-Old Secret",
+ "hook": "Nature ran its own nuclear reactor, two billion years ago, in what is now Gabon.",
+ "summary": "A natural nuclear reactor ran at Oklo in Gabon about two billion years ago. See how scientists spotted it in 1972 and how groundwater kept it going, then try a quick university quiz question.",
+ "keywords": [
+  "natural nuclear reactor",
+  "Oklo Gabon",
+  "nuclear fission facts",
+  "university quiz",
+  "uranium-235",
+  "science facts",
+  "general knowledge quiz"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-16/",
+ "sources": [
+  {
+   "name": "Scientific American",
+   "url": "https://www.scientificamerican.com/article/ancient-nuclear-reactor/"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "globe",
+   "params": {
+    "points": 1,
+    "seed": 1696,
+    "label": "Oklo, Gabon"
+   },
+   "say": "The clue turned up in nineteen seventy-two, when French scientists were checking uranium from Oklo, in Gabon."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "expected U-235",
+    "right": "Oklo U-235",
+    "left_value": 1,
+    "right_value": 0.85,
+    "middle": ">"
+   },
+   "say": "It held slightly too little uranium two thirty-five, the kind that reactors use up. The real gap was tiny, so it is drawn larger here. But where had the missing uranium gone?"
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "atom splits",
+     "neutrons fly out",
+     "water slows them",
+     "next atom splits"
+    ]
+   },
+   "say": "The cause was natural fission. Uranium atoms in the ore were splitting and setting off more splits. Groundwater acted as the moderator, slowing down the neutrons so that the reaction could carry on."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "100 kW",
+    "label": "probably less, on average"
+   },
+   "say": "The reactions went on for hundreds of thousands of years, at an average of probably under one hundred kilowatts."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "What is the hexadecimal number FF in decimal?",
+    "options": [
+     "16",
+     "255",
+     "256",
+     "1515"
+    ],
+    "answer": 1
+   },
+   "say": "Quick quiz! What is the hexadecimal number F F in decimal? Is it sixteen, two hundred and fifty-five, two hundred and fifty-six, or one thousand five hundred and fifteen? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "What is the hexadecimal number FF in decimal?",
+    "options": [
+     "16",
+     "255",
+     "256",
+     "1515"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is 255. F stands for fifteen, so F F is fifteen times sixteen, plus fifteen. It is the largest value that one eight-bit byte can hold."
+  }
+ ]
+}

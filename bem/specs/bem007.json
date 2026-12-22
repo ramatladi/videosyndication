@@ -1,0 +1,326 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9010,
+ "slug": "bem007",
+ "format": "video",
+ "title": "The Re-Gift That Came Home",
+ "scene": "attic",
+ "target_seconds": 138,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.6,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr022.master.wav",
+ "music_offset": 30,
+ "music_bpm": 123,
+ "dilemma": "practicality (re-gift everything unopened, a gift is just a box in transit) vs sentiment (keep and treasure every gift, even the box)",
+ "youtube_title": "My sister re-gifts everything unopened. This one came back with $58 of postage on it 🎁",
+ "description": "Pearl never opens a present: she re-wraps it and mails it on. Her brother Hugo keeps every gift, even the boxes. Then Auntie Dot's mystery box comes home for Christmas.\nMoral: open the gift before you pass it on. Sometimes the thought is a hundred dollars.\nMusic: \"Silver Tideline\" by Northline Arc (Mirage Tropical Records)\n\n#memes #comedy #cartoon #christmas #family",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "regifting",
+  "christmas gifts",
+  "siblings",
+  "family",
+  "animation",
+  "comedy"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "pearl",
+   "name": "Pearl",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "ponytail",
+    "color": "#3b1f0e"
+   },
+   "top": {
+    "color": "#ec407a",
+    "pattern": "suit"
+   },
+   "bottom": "#212121",
+   "accessories": [
+    "bow:#00897b",
+    "scarf:#ffd54f"
+   ],
+   "brows": "raised",
+   "eye": "round"
+  },
+  {
+   "id": "hugo",
+   "name": "Hugo",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "short",
+    "color": "#e65100"
+   },
+   "top": {
+    "color": "#5e35b1",
+    "pattern": "stripes",
+    "pattern_color": "#ffcc80"
+   },
+   "bottom": "#1b5e20",
+   "accessories": [
+    "scarf:#c62828"
+   ],
+   "eye": "happy"
+  },
+  {
+   "id": "gift",
+   "name": "The Gift",
+   "kind": "mascot",
+   "shape": "gift",
+   "color": "#2e7d32",
+   "ribbon": "#e53935",
+   "eye": "happy",
+   "scale": 0.8
+  },
+  {
+   "id": "dot",
+   "name": "Auntie Dot",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "afro",
+    "color": "#bdbdbd"
+   },
+   "scale": 0.95,
+   "top": {
+    "color": "#00838f",
+    "pattern": "dots",
+    "pattern_color": "#fff59d"
+   },
+   "bottom": "#4a148c",
+   "accessories": [
+    "party_hat"
+   ],
+   "eye": "big"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Pearl has never opened a present in her life. She just re-wraps it and mails it to somebody else.",
+   "scene": "attic",
+   "cast": [
+    "pearl",
+    "hugo"
+   ],
+   "shot": "W",
+   "jump": [
+    "pearl"
+   ],
+   "acts": {
+    "pearl": "hips"
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Her brother Hugo is the opposite. He has kept every gift he ever got. Including the box his first birthday present came in. Just the box.",
+   "shot": "hugo",
+   "acts": {
+    "hugo": "arms_up"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "His attic isn't storage. It's a museum of other people's thoughts.",
+   "shot": "W",
+   "acts": {
+    "hugo": "wave",
+    "pearl": "facepalm"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Pearl said, you own eleven candles and zero matches. Hugo said, every candle is a memory.",
+   "shot": "TWO",
+   "who": [
+    "pearl",
+    "hugo"
+   ],
+   "acts": {
+    "pearl": "point",
+    "hugo": "think"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "This year, Auntie Dot sent Pearl a mystery box. It smelled like cinnamon and guilt.",
+   "cast": [
+    "pearl",
+    "gift"
+   ],
+   "shot": "gift",
+   "jump": [
+    "gift"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Pearl didn't open it. New paper. New bow. Off to her cousin, three states away.",
+   "shot": "pearl",
+   "acts": {
+    "pearl": "cross"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Two days before the shipping deadline, Pearl marched it to the post office. So did everyone else in town.",
+   "scene": "post_office",
+   "cast": [
+    "pearl",
+    "gift"
+   ],
+   "shot": "W",
+   "after": "whoosh"
+  },
+  {
+   "spk": "nar",
+   "text": "Postage: twenty-two dollars. For a gift that cost her nothing. Pearl called that efficient.",
+   "shot": "pearl",
+   "acts": {
+    "pearl": "shrug"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Hugo ran in to stop her. He said, that's not a box, Pearl. That's Auntie Dot's love. Pearl said, then Auntie Dot's love can travel.",
+   "cast": [
+    "pearl",
+    "hugo"
+   ],
+   "shot": "TWO",
+   "who": [
+    "pearl",
+    "hugo"
+   ],
+   "acts": {
+    "hugo": "arms_up",
+    "pearl": "cross"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The clerk stamped the box, the stamp went thump, thump, and the whole line started moving to it.",
+   "cast": [
+    "pearl",
+    "hugo",
+    "gift"
+   ],
+   "shot": "W",
+   "dance": 14,
+   "after": "whoosh"
+  },
+  {
+   "spk": "nar",
+   "text": "Christmas dinner. The whole family. Auntie Dot handed out the presents.",
+   "scene": "dining_room",
+   "cast": [
+    "pearl",
+    "dot",
+    "hugo"
+   ],
+   "shot": "W",
+   "acts": {
+    "dot": "wave"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Pearl's cousin hadn't opened it either. He mailed it to Auntie Dot. Auntie Dot didn't recognize it. So she wrapped it again. For Pearl.",
+   "shot": "dot",
+   "acts": {
+    "dot": "think"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Same box. Same cinnamon. Now with three bows and fifty-eight dollars of postage on it.",
+   "cast": [
+    "pearl",
+    "gift",
+    "hugo"
+   ],
+   "shot": "gift",
+   "jump": [
+    "gift"
+   ],
+   "after": "record_scratch"
+  },
+  {
+   "spk": "nar",
+   "text": "Hugo opened it. Slowly. Saving the paper, obviously.",
+   "shot": "hugo",
+   "acts": {
+    "hugo": "think"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Inside was a hundred-dollar bill and a note from three Christmases ago. For whoever finally opens this.",
+   "shot": "W",
+   "jump": [
+    "hugo"
+   ],
+   "acts": {
+    "pearl": "facepalm"
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Pearl had paid twenty-two dollars to mail away her own hundred dollars. Very efficient.",
+   "shot": "pearl",
+   "acts": {
+    "pearl": "facepalm"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Hugo gave her the money. He kept the box, the paper and all three bows. Best gift he ever got.",
+   "shot": "TWO",
+   "who": [
+    "pearl",
+    "hugo"
+   ],
+   "laugh": [
+    "hugo"
+   ],
+   "acts": {
+    "pearl": "shrug"
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Open the gift before you pass it on. Sometimes the thought is a hundred dollars.",
+   "shot": "W",
+   "acts": {
+    "hugo": "arms_up",
+    "pearl": "hips"
+   }
+  }
+ ]
+}

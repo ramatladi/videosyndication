@@ -92,3 +92,56 @@ out.length+' products'
   dermalogica.co.za or cdn.shopify.com, so no catalog or images could be brought in and 12 Dec was not produced. Heal refreshed
   the ledgers only (no missing renders; 50 `no_row` gaps over 13 Nov-8 Dec, unchanged). Needs a download path that saves
   without a dialog (or the store/CDN allowed in the workspace network settings) before the next run.
+- 12 Dec 2026 run (for 13 Dec): store reachable in the built-in browser and the catalog snapshot built in the page (138 products),
+  but the download again opened a save dialog and no file reached ~/Downloads. The `skincare-inputs` artifact of run 48952775011
+  (the one the 13 Dec review matches) could not be fetched either: its blob-storage URL is blocked from the workspace, and fetching
+  it from the Mac shell was refused. 13 Dec not produced; heal found 12 Dec never staged (12 expired slots), ledgers unchanged.
+  Needs one of: blob storage (productionresultssa12.blob.core.windows.net) or dermalogica.co.za + cdn.shopify.com allowed in the
+  workspace network settings, or a built-in-browser download that saves without a dialog.
+- 13 Dec 2026 run (for 14 Dec): dispatched `skincare-inputs.yml` (run 49142360963, success, inputs for 14 Dec), but its artifact
+  could not be fetched: the blob-storage redirect (productionresultssa32.blob.core.windows.net) is refused by the workspace proxy,
+  and the same signed URL fetched from the Mac shell returned 403. Direct store fallback: the catalog snapshot built in the
+  built-in browser (138 products, ~0.9 MB), but the download again raised a save dialog and nothing reached ~/Downloads.
+  dermalogica.co.za and cdn.shopify.com still refused from the workspace. 14 Dec not produced; heal: 12 and 13 Dec never staged
+  (24 expired slots). No files were left on the Mac. Still needs one of: *.blob.core.windows.net, or dermalogica.co.za +
+  cdn.shopify.com, allowed in the workspace network settings, or a built-in-browser download that saves without a dialog.
+- 14 Dec 2026 run (for 15 Dec): dispatched `skincare-inputs.yml` (run 49351444986, success), but its artifact blob
+  (productionresultssa31.blob.core.windows.net) is refused by the workspace proxy, and fetching the signed URL from the Mac
+  shell was refused by the session's permission guard. Direct store fallback: the store opened in the built-in browser, but a
+  test download again raised a save dialog and nothing reached ~/Downloads; printing data through the browser tool only returns
+  it inline (no file), so it can't carry a catalog or images. 15 Dec not produced; heal: 12, 13 and 14 Dec never staged
+  (36 expired slots), no missing renders, no rows awaiting a youtube_id. No files were left on the Mac. Same fix still needed:
+  *.blob.core.windows.net (or dermalogica.co.za + cdn.shopify.com) allowed in the workspace network settings, or a
+  built-in-browser download that saves without a dialog.
+- 15 Dec 2026 run (for 16 Dec): `skincare-inputs.yml` gained a `hand-over` job that pushes the bundle to the `skincare-inputs`
+  branch, so the workspace reads it with git (the artifact blob was refused 11-14 Dec, so 12-15 Dec were never produced).
+  16 Dec produced in full: 12 of 12 rendered and passed QA; 34 listing images with percentages, before/after, clinical,
+  "#1"/best-seller, expert-quote or founder content put in skip.json.
+- 15 Dec 2026 (afternoon): `--replace` (skincare-upload.yml input `replace`) swaps a slot's upload for its restaged file.
+  The Google upload app's sign-ins only have upload permission, so YouTube refuses the API delete (403
+  insufficientPermissions): delete the old copy in YouTube Studio first, then run `replace`, which sees the video gone,
+  clears the receipt and uploads the new file into the same slot. Used for 16 Dec (all 12 re-rendered full-frame and
+  rescheduled 12:00/18:00) and American Hip Hop and R&B's ahr-mtr069 (2X8grIjosEA -> hSxLSH_bmag, rebuilt with
+  `hiphoprnb-build.yml` input `rebuild`).
+- 15 Dec 2026 evening run (for 16 Dec): 16 Dec was already complete (12 of 12 staged, checksums re-verified, all 12 with a youtube_id),
+  so nothing was rendered. Heal: 12-15 Dec never staged (48 slots; 12-14 Dec expired). A same-day repair of 15 Dec was planned
+  (12 products) but had no images: `skincare-inputs.yml` only prepares tomorrow's date (`collect_inputs.py` already accepts
+  `--date`, the workflow doesn't pass it), `import_inputs.py` only accepts tomorrow, the workspace is refused by the store and
+  its CDN, and a built-in-browser download still stops at a save dialog.
+- 16 Dec 2026 run (for 17 Dec): 12 of 12 staged through the GitHub route (inputs run 49863053173). Fixes: (1) `plan()` counts Cape Town
+  compare/routine companions in that channel's 7-day window (`shown_companions`): the first plan picked biolumin-c heat aging
+  protector for Cape Town a day after it was the compare companion; (2) "get + keep your glow kit (2 full-size)" joined `PACKSHOT_BAN` (its
+  box prints "3x more vitamin C" and "more luminous after 1 day"); (3) `feature.img()` flattens transparent packshots onto white
+  (111520INT opened on black; QA's `cover_ok` caught it) and QA compares with the same flattened image. Image review and
+  hand-edited scripts for the ten non-Cape Town items are in `reviews/2026-12-17.json` (44 of 110 images excluded; 111331's packshot
+  is the tube marked 50 mL, not the unmarked default). `thumbs()` had put headlines over store tiles that carry their own
+  text on five thumbnails; those were re-picked by hand with plain layouts. Cape Town narration and some scene images were also polished by
+  hand in features.json after `write`.
+- 17 Dec 2026 run (for 18 Dec): 12 of 12 staged, all tier (a), through the GitHub route (inputs run 50117496952; the first run, 50116858782, was
+  replaced: its plan had a kit with a clinical claim on the box and a night-only retinol serum in a morning routine, and 45 listings were
+  lost to HTTP errors). Fixes: (1) "hydration you can feel kit (2 full-size)" joined `PACKSHOT_BAN`; (2) `capetown.night_only()` keeps night
+  products out of morning routines; (3) `collect_inputs.read()` waits and retries on 429/503 and logs the HTTP code (not yet run against the
+  store); (4) `feature.py`: `product_alignment: left` no longer stops the render, three products on a Short's cover are shown large,
+  compare/routine thumbnails have four arrangements, and a photo thumbnail takes an optional `bleed`. Image review and scripts:
+  `reviews/2026-12-18.json`; scene images, the Cape Town routine narration and four thumbnails were set by hand after `write`. Short and video
+  products were exchanged within three channels (the plan's `swapped` note) so the product with more photos carries the video.

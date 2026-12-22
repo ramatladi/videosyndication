@@ -1,6 +1,6 @@
 # Veritas Recruitment Agency — daily run (1 Short + 1 video)
 
-> **Binding since 11 Dec 2026: read [VIDEO_STANDARD.md](../VIDEO_STANDARD.md) first.** 4K only (Shorts 2160x3840, videos 3840x2160), 2 Shorts + 1 video per channel per day, narrator only with NO on-screen text or captions, the channel's official logo, nothing overlapping. It overrides any resolution, caption, cadence or on-screen-text rule below. Old-format items are never staged or uploaded, and the publishers stay off until the first 4K batch is reviewed.
+> **Binding since 11 Dec 2026: read [VIDEO_STANDARD.md](../VIDEO_STANDARD.md) first.** 4K only (Shorts 2160x3840, videos 3840x2160), 2 Shorts + 1 video per channel per day, narrator plus the job's key facts on screen (Veritas exception, 13 Dec 2026: logo, role, city, pay, scene points, animated; never captions), the channel's official logo, a different look and sound for every upload, nothing overlapping. It overrides any resolution, caption, cadence or on-screen-text rule below. Old-format items are never staged or uploaded, and the publishers stay off until the first 4K batch is reviewed.
 
 The scheduled task "Veritas Recruitment Agency — daily US tech jobs" (01:47 America/New_York) follows this file step by
 step. From 30 Nov 2026 the channel gets TWO uploads a day (Sello, 29 Nov 2026, after a month of 5–8 uploads a day
@@ -47,7 +47,9 @@ everything below for the slots still missing.
 
 4. Fetch the postings (GitHub Actions reads the employers' sites). `git fetch origin main && git checkout -B veritas-data
    origin/main`; write veritas/queue/TODAY.json as {"date": "TODAY", "jobs": [{"source_id": <id>, "src": <src>, "url":
-   <url>}, ...], "logos": [...]} for the chosen jobs and spares, where "logos" has one entry per employer among them that
+   <url>}, ...], "logos": [...], "photos": [...]} for the chosen jobs and spares, where "photos" has one entry per job
+   city not yet in veritas/photos/ on main: {"slug": <lower-case-hyphen city, e.g. "new-york-city">, "article": <its
+   English Wikipedia article title, e.g. "New York City">}, and where "logos" has one entry per employer among them that
    has no logo yet in veritas/logos/logos.json on main: {"slug": <lower-case-hyphen name>, "employer": <name>, "pages":
    [the employer's homepage, its careers site], "files": [for a Workday job URL
    https://<tenant>.wdN.myworkdayjobs.com/<site>/...: "https://<tenant>.wdN.myworkdayjobs.com/<site>/assets/logo"]} (GUIDE
@@ -66,14 +68,18 @@ everything below for the slots still missing.
    veritas/logos/<slug>.png. Never recolour, redraw or crop a logo, never take one from a third-party logo site, and never
    work around a site that blocks the fetch; with no usable official logo set "logo": "" and the name is set in type.
    Commit new logos (veritas/logos/) to main.
+   City photos: copy each fetched veritas/fetched/TODAY/photos/<slug>.{jpg,png} and its <slug>.json credit to
+   veritas/photos/ on main (look at the photo with Read first: it must actually show the city, with no people as the
+   subject and no watermark; if not, leave it out). A job whose city has no usable photo renders without one.
 
 5. Write one job file per slot, veritas/jobs/vraNNN.json (`git pull --rebase origin main` first; NNN continues from the
    highest id in veritas/ledger.json and veritas/jobs/; if a push shows another run already used that number, renumber
    yours to the next free number), "format" "short" or "video" by slot, exactly in the structure of the examples
-   (including job.logo = the employer's slug or "", and job.short_title = the role in a few words for the thumbnail):
+   (including job.logo = the employer's slug or "", job.photo = "veritas/photos/<city slug>.<ext>" when the city has a
+   photo there (else leave it out; describe.py adds its credit to the description), and job.short_title = the role in a few words for the thumbnail):
    everything only from that job's fetched posting text; summarised in your own words (pay, requirements and benefits
    exact); no invented facts; "apply_url" = the job's URL; lines written for the voice (numbers as words, "A W S", "C plus
-   plus", "four-oh-one-k") with "show" captions where the written form differs; voices alternate af_heart / am_michael;
+   plus", "four-oh-one-k") with "show" captions where the written form differs; voices rotate af_heart / am_michael / af_bella / am_fenrir (never the same voice as the previous upload);
    Shorts about 130–150 spoken words (5 scenes), videos 300–380 (6 scenes). yt_title follows the GUIDE's title rules
    (the video's title is search-first). Write a unique `description_intro` and a job-specific spoken opening and closing
    for each upload, following the guide. Verify the full official vacancy URL and pay before using them. The voice
@@ -88,11 +94,13 @@ everything below for the slots still missing.
    lines and bullets claim) against the posting and list every error with the correction. Apply its corrections.
 
 7. Build: `./veritas/make.sh veritas/jobs/vraNNN.json` for each, both at once in the background with nohup (poll with
-   sleep 60; a Short takes about 3 minutes, a video about 6). If it stops with SCRIPT TOO LONG, shorten the lines and
+   sleep 60; a Short takes about 4 minutes, a video about 7–8). If it stops with SCRIPT TOO LONG, shorten the lines and
    rebuild. make.sh also writes out/vraNNN_thumb.jpg; look at every thumbnail with Read (logo sharp and whole, role, city
-   and pay legible). Check every output: ffprobe size (1080x1920 Short under 60 s; 1920x1080 video 75–330 s); extract
-   frames at 2 s, the middle and 2 s before the end and look at them with Read — wordmark, title, employer logo, place,
-   pay chip, card points and captions legible, nothing overlapping or cut off. Fix and rebuild anything that fails.
+   and pay legible). Check every output: ffprobe size (2160x3840 Short, 3840x2160 video, within VIDEO_STANDARD limits); extract
+   frames at 2 s, the middle and 2 s before the end and look at them with Read — channel logo, employer logo, role,
+   place, pay and card points legible, nothing overlapping or cut off. render4k.py stops with LAYOUT if anything would
+   leave the safe area or overlap. It prints the job's `style`; add it to the ledger entry, and if today's two uploads
+   came out with the same palette or background, pin a different one with "style": {...} in the job file and rebuild.
 
 8. Host temporarily WITHOUT touching other files (other series share the branch): `git clone --depth 1 -b media
    https://github.com/ramatladi/videosyndication /tmp/mediahost` (or pull if present), copy each out/vraNNN.mp4 (and, for

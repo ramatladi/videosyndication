@@ -12,6 +12,10 @@ Every Mirage release with style `hiphop` or `rnb` (mirage/ledger.json) gets one 
   .github/workflows/skincare-upload.yml publishes through skincare-daily/yt_publish.py (channel key HIPHOPRNB).
 
     python3 mirage/hiphoprnb.py MEDIA_CHECKOUT [--only mtr069,mtr070] [--prebuilt DIR] [--max 3] [--slot "YYYY-MM-DD HH:MM"]
+    python3 mirage/hiphoprnb.py MEDIA_CHECKOUT --rebuild ahr-mtr069[,ahr-mtr070-short]
+
+--rebuild re-renders already-staged items in place (same day, slug, title and description; new file and checksum), so
+.github/workflows/skincare-upload.yml --replace can swap the upload (Sello, 15 Dec 2026: the photo now fills the frame).
 
 Nothing here may mention AI. No AI label is set on the upload (Sello's standing rule).
 """
@@ -149,11 +153,44 @@ def build(spec_path, rid, ph, work, kinds):
     return out
 
 
+def rebuild(root, slugs):
+    L = {r['release']: r for r in json.load(open(os.path.join(HERE, 'ledger.json')))['releases']}
+    work = tempfile.mkdtemp()
+    for slug in slugs:
+        found = None
+        for d in sorted(os.listdir(os.path.join(root, SERIES))):
+            mpath = os.path.join(root, SERIES, d, 'manifest.json')
+            if os.path.exists(mpath):
+                M = json.load(open(mpath))
+                it = next((i for i in M['items'] if i.get('slug') == slug and i.get('standard') == '4k'), None)
+                if it:
+                    found = (d, mpath, M, it)
+        if not found:
+            print('not staged, skipped:', slug); continue
+        day, mpath, M, it = found
+        r = L[it['release']]; spec_path = os.path.join(REPO, r['spec'])
+        mp4 = build(spec_path, it['release'], photos(json.load(open(spec_path))), work, [it['format']])[it['format']]
+        dst = os.path.join(root, SERIES, day, slug + '.mp4'); shutil.copy(mp4, dst)
+        it['sha256'] = hashlib.sha256(open(dst, 'rb').read()).hexdigest()
+        it['rebuilt'] = dt.datetime.now(SAST).strftime('%Y-%m-%d %H:%M') + ' full-frame photos'
+        json.dump(M, open(mpath, 'w'), indent=1, ensure_ascii=False)
+        lpath = os.path.join(root, SERIES, day, 'receipt-ledger.json')
+        R = json.load(open(lpath))
+        for x in R['items']:
+            if x.get('manifest_slug') == slug:
+                x['media_sha256'] = it['sha256']
+        json.dump(R, open(lpath, 'w'), indent=1, ensure_ascii=False)
+        print('rebuilt', slug, 'in', day)
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('media')
+    ap.add_argument('--rebuild', help='comma-separated staged slugs to re-render in place')
     ap.add_argument('--only'); ap.add_argument('--prebuilt'); ap.add_argument('--max', type=int, default=3)
     ap.add_argument('--slot', help='first slot "YYYY-MM-DD HH:MM" SAST (default: now; overdue items post now, an hour apart)')
     a = ap.parse_args()
+    if a.rebuild:
+        rebuild(a.media, [x.strip() for x in a.rebuild.split(',') if x.strip()]); return
     L = json.load(open(os.path.join(HERE, 'ledger.json')))
     done = staged(a.media)
     todo = [r for r in L['releases'] if r.get('style') in STYLES and int(r['release'][3:]) >= FIRST

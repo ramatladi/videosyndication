@@ -4,7 +4,7 @@ usage: python3 veritas/describe.py veritas/jobs/vraNNN.json  -> JSON {yt_title, 
 The description carries the full job details and the employer's own application link, ahead of everything else.
 YouTube limits: title 100 characters, description 5,000.
 """
-import sys, json
+import sys, os, json
 
 JOB = json.load(open(sys.argv[1])); J, X = JOB["job"], JOB["details"]
 short = JOB["format"] == "short"
@@ -47,6 +47,12 @@ parts += [
     f"{J['employer']} and are not affiliated with it. We never charge candidates and never ask for payment or bank details.",
     "",
     "🔔 Subscribe for new US tech jobs every day.",
+]
+if J.get("photo"):   # the city photo is freely licensed and must be credited (veritas/photos/<slug>.json)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    c = json.load(open(os.path.join(root, os.path.splitext(J["photo"])[0] + ".json")))
+    parts += ["", f"Photo of {c['article']}: {c['author'] or 'Wikimedia Commons contributor'}, {c['licence']}, via Wikimedia Commons ({c['page']})"]
+parts += [
     "",
     " ".join(JOB["hashtags"] + (["#shorts"] if short else [])),
 ]

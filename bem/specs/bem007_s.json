@@ -1,0 +1,213 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9011,
+ "slug": "bem007_s",
+ "format": "short",
+ "title": "The Six Hundred Dollar Show",
+ "scene": "appliance_store",
+ "target_seconds": 72,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr024.master.wav",
+ "music_offset": 40,
+ "music_bpm": 124,
+ "dilemma": "convenience (pay to buy back your time) vs thrift (a nine-dollar broom does the job)",
+ "youtube_title": "He bought a $600 robot vacuum to save time. Now he watches it clean for 3 hours 🤖 #shorts",
+ "description": "Marcus pays six hundred dollars for a robot vacuum so he never has to sweep again. His roommate Ivy owns a nine-dollar broom. Guess who saved more time.\nMoral: buy back your time, and you'll find a brand new way to spend it.\nMusic: \"Basalt Lantern\" by Saltglass Society (Mirage Tropical Records)\n\n#memes #comedy #cartoon #roommates #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "robot vacuum",
+  "roommates",
+  "saving money",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "marcus",
+   "name": "Marcus",
+   "kind": "human",
+   "color": "#6b4226",
+   "hair": {
+    "style": "bald",
+    "color": "#1b1b1b"
+   },
+   "top": {
+    "color": "#0277bd",
+    "pattern": "hoodie"
+   },
+   "bottom": "#424242",
+   "accessories": [
+    "beard:#1b1b1b",
+    "cap:#ff7043"
+   ],
+   "eye": "happy"
+  },
+  {
+   "id": "ivy",
+   "name": "Ivy",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "short",
+    "color": "#ad1457"
+   },
+   "top": {
+    "color": "#fbc02d",
+    "pattern": "apron",
+    "pattern_color": "#6d4c41"
+   },
+   "bottom": "#00695c",
+   "accessories": [
+    "bow:#7b1fa2"
+   ],
+   "brows": "raised",
+   "eye": "round"
+  },
+  {
+   "id": "robo",
+   "name": "Robo",
+   "kind": "mascot",
+   "shape": "robovac",
+   "color": "#cfd8dc",
+   "eye": "round",
+   "scale": 0.75
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Marcus just spent six hundred dollars so he would never sweep again.",
+   "scene": "appliance_store",
+   "cast": [
+    "marcus",
+    "ivy"
+   ],
+   "shot": "W",
+   "jump": [
+    "marcus"
+   ],
+   "acts": {
+    "marcus": "arms_up"
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "His logic: time is money. A robot vacuum buys back one hour a day.",
+   "shot": "marcus",
+   "acts": {
+    "marcus": "point"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "His roommate Ivy owns a broom. It cost nine dollars, and it has never once needed charging.",
+   "shot": "ivy",
+   "acts": {
+    "ivy": "cross"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Ivy said, that's a very expensive frisbee. Marcus said, that's my freedom.",
+   "shot": "TWO",
+   "who": [
+    "marcus",
+    "ivy"
+   ],
+   "acts": {
+    "ivy": "shrug",
+    "marcus": "hips"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "At home, the robot rolled out, beeped twice, and started cleaning.",
+   "scene": "kitchen",
+   "cast": [
+    "marcus",
+    "robo"
+   ],
+   "shot": "W",
+   "jump": [
+    "robo"
+   ],
+   "after": "whoosh"
+  },
+  {
+   "spk": "nar",
+   "text": "Marcus pulled up a chair and some popcorn. Just to check it was working.",
+   "shot": "marcus",
+   "acts": {
+    "marcus": "think"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then the robot hit the rug, did a little spin, and found a rhythm. So did Marcus.",
+   "shot": "W",
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Three hours later, Ivy came home. The floor was spotless. Marcus had not moved.",
+   "cast": [
+    "ivy",
+    "marcus"
+   ],
+   "shot": "ivy",
+   "acts": {
+    "ivy": "facepalm"
+   },
+   "after": "record_scratch"
+  },
+  {
+   "spk": "nar",
+   "text": "He saved one hour of sweeping and spent three hours watching. He called it the best show he's ever seen.",
+   "shot": "marcus",
+   "laugh": [
+    "marcus"
+   ],
+   "acts": {
+    "marcus": "arms_up"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The robot was charging, so Ivy swept up the popcorn. Nine-dollar broom. Still undefeated.",
+   "shot": "ivy",
+   "acts": {
+    "ivy": "hips"
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Buy back your time, and you'll find a brand new way to spend it.",
+   "shot": "W",
+   "acts": {
+    "marcus": "shrug"
+   }
+  }
+ ]
+}

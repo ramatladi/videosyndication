@@ -120,6 +120,8 @@ walks in (visitors arriving, someone coming home); one left out walks off. Witho
 happy, laugh, sad, cry (real tears run down the cheeks), surprised, angry, love, worried, neutral.
 Gestures: talk, wave, point, shrug, arms_up, cross, hips, facepalm, think, reach (arms open), hug, wipe (wiping tears),
 clap, heart (hands on heart), throw, hold. `jump: true` for a happy jump.
+Things people carry (`props` on a line, `{"id": "receipt" | "cup" | "phone" | "tickets"}`): what each person holds in one hand from that
+line on, until the next `props` in the same place (`{}` puts everything down). Use it so the line matches what the viewer sees (from episode 232).
 Sound after a line (`after`): bark, meow, doorbell, plane, train_horn, car_horn, chime, heartbeat, plus the older sting, boing, whoosh,
 applause, rimshot, record_scratch, ding. Each place has its own ambient sound automatically.
 Music: `cinematic` (piano and strings), `tender` (slower, for emotional stories), `adventure` (bouncy, for chases and

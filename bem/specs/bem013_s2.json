@@ -1,0 +1,289 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9029,
+ "slug": "bem013_s2",
+ "format": "short",
+ "title": "The Rental",
+ "scene": "car_lot",
+ "target_seconds": 80,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr028.master.wav",
+ "music_offset": 30,
+ "music_bpm": 122,
+ "dilemma": "looking successful (rent the image, a car is a personality) vs being practical (a car is a box that carries groceries)",
+ "youtube_title": "Rented a sports car for Grandma's party. My cousin pulled up with one blue door 🚗 #shorts",
+ "description": "Jaylen rents a shiny sports car for one night to impress the family. His cousin Ama pulls up in a hatchback with one blue door. Then she makes him an offer.\nMoral: Jaylen rented success for one night; Ama sells cars that carry groceries.\nMusic: \"Ochre Riverbend\" by Sahel Bloom (Mirage Tropical Records)\n\n#memes #comedy #cartoon #family #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "cousins",
+  "family party",
+  "cars",
+  "success",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "jaylen",
+   "name": "Jaylen",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "spiky",
+    "color": "#f9a825"
+   },
+   "top": {
+    "color": "#1565c0",
+    "pattern": "suit",
+    "pattern_color": "#e3f2fd"
+   },
+   "bottom": "#0d47a1",
+   "accessories": [
+    "sunglasses:#111111",
+    "tie:#e53935"
+   ]
+  },
+  {
+   "id": "ama",
+   "name": "Ama",
+   "kind": "human",
+   "color": "#a0522d",
+   "hair": {
+    "style": "ponytail",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#ff7043",
+    "pattern": "hoodie"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "glasses:#7b1fa2",
+    "scarf:#7b1fa2"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Jaylen rented a shiny sports car for one night, just to drive to Grandma's party.",
+   "scene": "car_lot",
+   "cast": [
+    "jaylen"
+   ],
+   "shot": "W",
+   "props": {
+    "jaylen": "car_key"
+   },
+   "face": {
+    "jaylen": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Because his cousin Ama is doing very well, and Jaylen refuses to be the cousin who isn't.",
+   "shot": "jaylen",
+   "acts": {
+    "jaylen": "hips"
+   },
+   "face": {
+    "jaylen": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Rental rules: no snacks, no snow, no scratches. Jaylen signed with a flourish. The pen was also rented.",
+   "shot": "jaylen",
+   "props": {
+    "jaylen": "papers"
+   },
+   "face": {
+    "jaylen": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "At Grandma's, Ama pulled up in her fifteen-year-old hatchback. Green, with one blue door.",
+   "scene": "grandma_drive",
+   "cast": [
+    "jaylen",
+    "ama"
+   ],
+   "shot": "W",
+   "face": {
+    "jaylen": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "ama": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Ama says a car is a box that carries groceries. Jaylen says a car is a personality.",
+   "shot": "TWO",
+   "who": [
+    "jaylen",
+    "ama"
+   ],
+   "acts": {
+    "ama": "shrug"
+   },
+   "face": {
+    "ama": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "jaylen": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Jaylen never went inside. He guarded the car all night, polishing off snowflakes one by one.",
+   "shot": "jaylen",
+   "props": {
+    "jaylen": "sponge"
+   },
+   "face": {
+    "jaylen": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "When Grandma put the music on, Ama danced in the snow. Jaylen danced too. Never more than one step from the car.",
+   "shot": "W",
+   "acts": {
+    "ama": "arms_up"
+   },
+   "face": {
+    "jaylen": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "ama": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "By nine o'clock, he had sold three uncles on a car he didn't even own.",
+   "shot": "TWO",
+   "who": [
+    "jaylen",
+    "ama"
+   ],
+   "acts": {
+    "ama": "think"
+   },
+   "face": {
+    "jaylen": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "ama": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Ama sells sensible hatchbacks. She hired him on the spot. Anyone who makes a rental look like a lifestyle can make a hatchback look like a yacht.",
+   "shot": "TWO",
+   "who": [
+    "jaylen",
+    "ama"
+   ],
+   "acts": {
+    "ama": "point"
+   },
+   "face": {
+    "jaylen": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "ama": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "jump": [
+    "jaylen"
+   ],
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Jaylen rented success for one night. Ama gave him a business card, and a car with one blue door.",
+   "shot": "W",
+   "acts": {
+    "ama": "wave"
+   },
+   "face": {
+    "jaylen": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "ama": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}

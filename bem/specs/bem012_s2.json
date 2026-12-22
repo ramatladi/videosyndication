@@ -1,0 +1,277 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9026,
+ "slug": "bem012_s2",
+ "format": "short",
+ "title": "Out of Office",
+ "scene": "xmas_office",
+ "target_seconds": 70,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr026.master.wav",
+ "music_offset": 30,
+ "music_bpm": 121,
+ "dilemma": "always reachable (a great employee never logs off) vs real time off (the out-of-office just says no)",
+ "youtube_title": "My coworker took 2 laptops to the beach. The boss's out-of-office just said no 💻 #shorts",
+ "description": "Darius never logs off, not even on a beach. Lola's out-of-office has said no since August. Then he emails the boss.\nMoral: being always reachable is a lovely quality, unless everyone you're reaching is on a beach.\nMusic: \"Opaline Harbour\" by Aurelle Vane (Mirage Tropical Records)\n\n#memes #comedy #cartoon #work #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "office",
+  "vacation",
+  "work life balance",
+  "coworkers",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "darius",
+   "name": "Darius",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "short",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#90caf9",
+    "pattern": "suit",
+    "pattern_color": "#1565c0"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "glasses:#212121",
+    "tie:#fdd835"
+   ]
+  },
+  {
+   "id": "lola",
+   "name": "Lola",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "long",
+    "color": "#bf360c"
+   },
+   "top": {
+    "color": "#ff8a80",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#00838f",
+   "accessories": [
+    "sunglasses:#212121"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Last day before the holidays. Darius packed two laptops. Lola packed sunscreen.",
+   "scene": "xmas_office",
+   "cast": [
+    "darius",
+    "lola"
+   ],
+   "shot": "W",
+   "props": {
+    "darius": "laptops",
+    "lola": "sunscreen"
+   },
+   "face": {
+    "darius": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "lola": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Darius says a great employee is always reachable. Lola set her out-of-office back in August. It just says: no.",
+   "shot": "TWO",
+   "who": [
+    "darius",
+    "lola"
+   ],
+   "acts": {
+    "lola": "hips"
+   },
+   "face": {
+    "darius": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "lola": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "They ended up at the same beach resort. Lola went straight for the sea. Darius went straight for his inbox.",
+   "scene": "beach_resort",
+   "cast": [
+    "darius",
+    "lola"
+   ],
+   "shot": "W",
+   "props": {
+    "darius": "laptop"
+   },
+   "acts": {
+    "lola": "arms_up"
+   },
+   "face": {
+    "lola": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "darius": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He answered emails from the sun lounger, and replied all from the inflatable flamingo.",
+   "shot": "W",
+   "props": {
+    "darius": "phone"
+   },
+   "face": {
+    "darius": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Lola didn't check her phone once. It was possibly in the sea.",
+   "shot": "lola",
+   "acts": {
+    "lola": "shrug"
+   },
+   "face": {
+    "lola": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "When the resort band played, Lola danced on the sand. Darius danced too, with one hand, still typing.",
+   "shot": "W",
+   "props": {
+    "darius": "phone"
+   },
+   "acts": {
+    "lola": "arms_up"
+   },
+   "face": {
+    "lola": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "darius": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Then Darius emailed the boss a cheerful holiday update. Four seconds later, a reply.",
+   "shot": "darius",
+   "props": {
+    "darius": "phone"
+   },
+   "face": {
+    "darius": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "The boss's out-of-office. It just said: no. He'd copied it from Lola.",
+   "shot": "TWO",
+   "who": [
+    "darius",
+    "lola"
+   ],
+   "face": {
+    "darius": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "lola": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "jump": [
+    "darius"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Being always reachable is a lovely quality. Unless everyone you're reaching is on a beach.",
+   "shot": "W",
+   "acts": {
+    "lola": "wave",
+    "darius": "facepalm"
+   },
+   "face": {
+    "lola": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "darius": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "format": "short",
+ "field": "Ecology & Wildlife",
+ "url": "https://globalnewsflix.com/f/d300c425f5ca8ed4/mixing-two-ways-of-updating-a-population-lets-cooperation-evolve-on-star-shaped-",
+ "title": "How helping can spread",
+ "seo_title": "How Does Cooperation Evolve? Evolutionary Game Theory on a Star Network Explained",
+ "hook": "Free riders take the benefits and pay nothing. So how can helping ever spread through a group?",
+ "summary": "How cooperation evolves, explained in 3D: new mathematics shows that on a star-shaped network, two ways of renewing a population each fail to favor helpers alone, but mixing them can let cooperation evolve.",
+ "keywords": [
+  "evolution of cooperation",
+  "evolutionary game theory",
+  "how does cooperation evolve",
+  "altruism in evolution",
+  "network science",
+  "star network",
+  "population dynamics",
+  "free rider problem"
+ ],
+ "scenes": [
+  {
+   "type": "star",
+   "params": {
+    "mode": "pay",
+    "leaves": 8
+   },
+   "say": "Picture a group shaped like a star. One member, the hub, sits in the middle, and everyone else connects only to the hub. Helpers send a benefit to every neighbor. Free riders send nothing."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "cost",
+    "right": "benefit",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 3,
+    "middle": "→",
+    "left_color": "pink",
+    "right_color": "green"
+   },
+   "say": "Helping isn't free. For each neighbor, a helper pays a small cost to give a bigger benefit. A free rider pays no cost at all, and still collects."
+  },
+  {
+   "type": "star",
+   "params": {
+    "mode": "updates",
+    "leaves": 8,
+    "switch": 0.6
+   },
+   "say": "Now the group renews itself, in one of two ways. Death first means a random member dies, and a neighbor's offspring fills the gap. An empty leaf always becomes a copy of the hub. Birth first means someone reproduces, and the offspring replaces a neighbor. A leaf's offspring always takes over the hub."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "valley",
+    "color": "cyan",
+    "y_label": "benefit needed",
+    "x_start": "all death first",
+    "x_label": "more birth first",
+    "markers": [
+     {
+      "x": 0.107,
+      "label": "best mix"
+     }
+    ]
+   },
+   "say": "Here's the surprise. On a star, neither rule on its own lets helping take hold. But mix them, and a window opens. This curve shows how many times bigger than the cost the benefit must be. With death first alone, it shoots up out of reach. Add just a little birth first, and it drops to its lowest point. Add more, and it climbs again."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "13.7×",
+    "label": "benefit needed vs cost"
+   },
+   "say": "At the best mix, in a very large group, the benefit needs to be about thirteen point seven times the cost. And that best mix is almost all death first, with just an occasional birth first step."
+  },
+  {
+   "type": "star",
+   "params": {
+    "mode": "mix",
+    "leaves": 8,
+    "switch": 0.55
+   },
+   "say": "Why does mixing work? Death first steps let the leaves copy a helpful hub, so the hub is surrounded by helpers and earns more. In birth first steps, that well paid hub reproduces more often, so it's harder to replace."
+  },
+  {
+   "type": "network",
+   "params": {
+    "count": 26,
+    "label": "real networks are messier"
+   },
+   "say": "This is pure math on a very simple shape. The effect is small, it fails in groups of six or fewer, and real networks are far messier. Still, it shows that the way a group renews itself can decide whether helping spreads."
+  }
+ ],
+ "rev": 2
+}

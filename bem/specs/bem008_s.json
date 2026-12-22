@@ -1,0 +1,356 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9014,
+ "slug": "bem008_s",
+ "format": "short",
+ "title": "Eleven Birthdays",
+ "scene": "trattoria",
+ "target_seconds": 73,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr027.master.wav",
+ "music_offset": 30,
+ "music_bpm": 136,
+ "dilemma": "a harmless little lie for free stuff vs honesty (save it for the real thing)",
+ "youtube_title": "He gets free birthday cake 11 times a year. Then his real birthday came 🎂 #shorts",
+ "description": "Milo tells every restaurant it's his birthday, because birthday cake is free. His girlfriend June says he'll use them all up. Then the real one arrives.\nMoral: anybody will give you free cake. Somebody who loves you pays full price.\nMusic: \"Saffron Updraft\" by Seraphine Tide (Mirage Tropical Records)\n\n#memes #comedy #cartoon #couples #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "birthday",
+  "couples",
+  "free food",
+  "restaurant",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "curly",
+    "color": "#5d4037"
+   },
+   "top": {
+    "color": "#ffb300",
+    "pattern": "dots",
+    "pattern_color": "#e65100"
+   },
+   "bottom": "#1565c0",
+   "accessories": [
+    "party_hat:#d500f9"
+   ],
+   "eye": "big"
+  },
+  {
+   "id": "june",
+   "name": "June",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "bun",
+    "color": "#1b1418"
+   },
+   "top": {
+    "color": "#00897b",
+    "pattern": "stripes",
+    "pattern_color": "#b2dfdb"
+   },
+   "bottom": "#4e342e",
+   "accessories": [
+    "glasses:#ffffff"
+   ],
+   "brows": "raised"
+  },
+  {
+   "id": "carla",
+   "name": "Chef Carla",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "short",
+    "color": "#90a4ae"
+   },
+   "top": {
+    "color": "#ffffff",
+    "pattern": "apron",
+    "pattern_color": "#c62828"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "chef_hat"
+   ],
+   "brows": "angry",
+   "mouth": "flat"
+  },
+  {
+   "id": "cake",
+   "name": "The Cake",
+   "kind": "mascot",
+   "shape": "cake",
+   "color": "#fff3e0",
+   "frosting": "#ec407a",
+   "eye": "happy",
+   "scale": 0.8
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Today is Milo's birthday. It's his tenth one this year.",
+   "scene": "trattoria",
+   "cast": [
+    "milo",
+    "cake"
+   ],
+   "shot": "W",
+   "jump": [
+    "milo"
+   ],
+   "acts": {
+    "milo": "arms_up"
+   },
+   "after": "applause",
+   "face": {
+    "milo": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Restaurants give you free cake on your birthday. So Milo has one every time he gets hungry.",
+   "shot": "milo",
+   "acts": {},
+   "props": {
+    "milo": "slice"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "His girlfriend June said, that's lying. Milo said, it's a coupon with candles.",
+   "cast": [
+    "milo",
+    "june"
+   ],
+   "shot": "TWO",
+   "who": [
+    "milo",
+    "june"
+   ],
+   "acts": {
+    "june": "cross",
+    "milo": "shrug"
+   },
+   "face": {
+    "june": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "milo": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "At the noodle place, he turned thirty again. That made eleven. He even cried a little, for realism.",
+   "scene": "noodle_bar",
+   "cast": [
+    "milo",
+    "cake"
+   ],
+   "shot": "milo",
+   "acts": {
+    "milo": "facepalm"
+   },
+   "face": {
+    "milo": {
+     "brows": "worried",
+     "mouth": "frown",
+     "tears": true
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "June said, one day it'll be your real birthday, and you'll have used them all up.",
+   "cast": [
+    "milo",
+    "june"
+   ],
+   "shot": "june",
+   "acts": {
+    "june": "point"
+   },
+   "face": {
+    "june": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "milo": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "But the waiters had already started clapping. And free clapping is the hardest kind to walk away from.",
+   "shot": "W",
+   "jump": [
+    "milo"
+   ],
+   "dance": 9
+  },
+  {
+   "spk": "nar",
+   "text": "Then came the real one. Milo strolled in like a king.",
+   "scene": "trattoria",
+   "cast": [
+    "milo",
+    "carla"
+   ],
+   "shot": "milo",
+   "acts": {
+    "milo": "hips"
+   },
+   "face": {
+    "milo": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The chef had made some calls. Eleven birthdays since January.",
+   "shot": "carla",
+   "acts": {
+    "carla": "think",
+    "milo": "shrug"
+   },
+   "after": "record_scratch",
+   "face": {
+    "milo": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Thirty years old, eleven times. She did the math, and gave him the senior discount.",
+   "shot": "W",
+   "acts": {
+    "carla": "point",
+    "milo": "facepalm"
+   },
+   "after": "rimshot",
+   "face": {
+    "milo": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "No cake. No clapping. Then June walked in with one. She had paid for it. With money.",
+   "cast": [
+    "june",
+    "cake"
+   ],
+   "shot": "W",
+   "acts": {
+    "june": "arms_up"
+   },
+   "after": "ding",
+   "face": {
+    "june": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Milo cried. And this time, he hadn't even rehearsed.",
+   "cast": [
+    "milo",
+    "june"
+   ],
+   "shot": "milo",
+   "acts": {
+    "milo": "facepalm",
+    "june": "hips"
+   },
+   "props": {
+    "milo": "slice"
+   },
+   "face": {
+    "milo": {
+     "brows": "worried",
+     "mouth": "smile",
+     "tears": true
+    },
+    "june": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Anybody will give you free cake. Somebody who loves you pays full price.",
+   "shot": "W",
+   "acts": {
+    "june": "hips"
+   },
+   "jump": [
+    "milo"
+   ],
+   "laugh": [
+    "june"
+   ],
+   "props": {
+    "milo": "slice"
+   },
+   "face": {
+    "milo": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "june": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}

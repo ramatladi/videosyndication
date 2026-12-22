@@ -25,7 +25,10 @@ def F(size, w='SemiBold'):
 
 def img(path):
     p = path if os.path.isabs(path) else (f'{HERE}/store/{path}' if os.path.exists(f'{HERE}/store/{path}') else f'{HERE}/photos/{path}')
-    return ImageOps.exif_transpose(Image.open(p)).convert('RGB')
+    im = ImageOps.exif_transpose(Image.open(p))
+    if im.mode in ('RGBA', 'LA', 'PA') or 'transparency' in im.info:  # cut-out packshots go on white (17 Dec 2026: 111520INT opened on black)
+        im = im.convert('RGBA'); flat = Image.new('RGBA', im.size, (255, 255, 255, 255)); flat.alpha_composite(im); im = flat
+    return im.convert('RGB')
 
 
 def trim(im, pad=0.08):
@@ -65,10 +68,27 @@ def product_card(pack, w, h, radius):
 
 def thumbnail(v, path):
     """1280x720, one composition per channel (thumb_layout), always the store's own product photo."""
-    ch = v['channel']; acc = tuple(ch['accent']); lay = v['thumb'].get('layout') or ch.get('thumb_layout', 'right'); W, H = 1280, 720
+    ch = v['channel']; acc = tuple(v.get('accent') or ch['accent']); lay = v['thumb'].get('layout') or ch.get('thumb_layout', 'right'); W, H = 1280, 720
     pack = img(v['packshot']); tint = tuple(int(c + (255 - c) * 0.88) for c in acc)
     im = Image.new('RGB', (W, H), tint); d = ImageDraw.Draw(im)
     words = v['thumb']['text']; kicker = v['thumb']['kicker']
+    packs = [pack] + [img(c['packshot']) for c in v.get('companions', [])]
+    if len(packs) > 1:  # compare / routine: every product on its own card, in a row under the headline
+        n = len(packs); cw = 360 if n == 2 else 300; gap = 40; row = n * cw + (n - 1) * gap
+        # four arrangements, so consecutive compare/routine thumbnails differ (18 Dec 2026: every one had the same layout)
+        x = {'left': 50, 'center': (W - row) // 2}.get(lay, W - 50 - row); y = 50 if lay == 'center' else H - cw - 50
+        if lay == 'split': d.rectangle([0, 0, W, H], fill=acc)
+        for i, pk in enumerate(packs):  # main product first (QA template-matches it)
+            card, m = product_card(pk, cw, cw, 30); im.paste(card, (x + i * (cw + gap) - m, y - m), card)
+        if n == 2:
+            d.ellipse((x + cw + gap // 2 - 46, y + cw // 2 - 46, x + cw + gap // 2 + 46, y + cw // 2 + 46), fill=(20, 20, 22) if lay == 'split' else acc)
+            d.text((x + cw + gap // 2, y + cw // 2), 'vs', font=F(44, 'Bold'), fill=(255, 255, 255), anchor='mm')
+        white = (255, 255, 255); tx, ty, an = (W // 2, y + cw + 60, 'ma') if lay == 'center' else (60, 56, 'la')
+        d.text((tx, ty), kicker, font=F(34, 'Bold'), fill=white if lay == 'split' else acc, anchor=an)
+        d.text((tx, ty + 48), words, font=F(78, 'Bold'), fill=white if lay == 'split' else (20, 20, 22), anchor=an)
+        d.text((tx, ty + 158), v['domain'], font=F(30, 'SemiBold'), fill=white if lay == 'split' else (70, 70, 74), anchor=an)  # clear of the cards
+        d.rectangle([0, 0, W, 12], fill=acc)
+        im.save(path, quality=92); return
     if lay in ('right', 'left'):
         cw = 560; card, m = product_card(pack, cw, cw, 34); cx = W - cw - 50 if lay == 'right' else 50
         im.paste(card, (cx - m, (H - cw) // 2 - m), card)
@@ -81,7 +101,7 @@ def thumbnail(v, path):
         cw = 430; card, m = product_card(pack, cw, cw, 34); im.paste(card, ((W - cw) // 2 - m, 230 - m), card)
         tx, width = None, W - 120
     else:  # photo: store lifestyle photo behind, product card bottom-right
-        bg = ImageOps.fit(img(v['thumb']['photo']), (W, H), Image.LANCZOS, centering=tuple(v['thumb'].get('centering') or (0.5, 0.4)))
+        bg = ImageOps.fit(img(v['thumb']['photo']), (W, H), Image.LANCZOS, bleed=v['thumb'].get('bleed', 0), centering=tuple(v['thumb'].get('centering') or (0.5, 0.4)))
         im.paste(bg); xs = np.clip((0.78 - np.arange(W) / W) / 0.33, 0, 1) ** 0.9 * 215
         a = Image.fromarray(np.tile(xs.astype(np.uint8), (H, 1)), 'L')
         im.paste(Image.new('RGB', (W, H), (10, 10, 12)), (0, 0), a)
@@ -138,18 +158,59 @@ def master(path):
         run(f"aresample=192000,volume={gap + 0.2:.2f}dB,alimiter=limit=0.79:attack=2:release=60:level=false,aresample=48000")
 
 
+def edge_filled(frame, photo, short, mark_right, top, below_mark=False):
+    W, H = frame.size
+    if short:
+        box = (W, min(H - top - 560, W * 1.45))
+        origin_y = top
+    elif below_mark:   # landscape opening/closing: the large centred mark sits on top, the product below it
+        box = (W * .8, H - top - 110)
+        origin_y = top
+    else:
+        box = (W - 2 * (mark_right + 40), H)
+        origin_y = None
+    sub = ImageOps.contain(photo, (int(box[0]), int(box[1])), Image.Resampling.LANCZOS)
+    a = np.asarray(photo.convert('RGB'))
+    k = max(2, min(a.shape[:2]) // 100)
+    border = np.concatenate([a[:k].reshape(-1, 3), a[-k:].reshape(-1, 3), a[:, :k].reshape(-1, 3), a[:, -k:].reshape(-1, 3)])
+    if border.std(0).mean() < 14:   # studio background: extend it in its own colour
+        bg = tuple(int(v) for v in np.median(border, 0))
+        out = Image.new('RGB', (W, H), bg)
+        if min(bg) > 235:            # white packshot: drop its empty margins so the product is shown large
+            sub = ImageOps.contain(trim(photo.convert('RGB'), .06), (int(box[0] * .82), int(box[1] * .82)),
+                                   Image.Resampling.LANCZOS)
+    else:                            # photo: its own soft blur, lightly darkened
+        out = ImageOps.fit(photo.convert('RGB'), (W // 8, H // 8), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(9))
+        out = Image.blend(out, Image.new('RGB', out.size, (12, 15, 24)), .25).resize((W, H), Image.Resampling.BICUBIC)
+    y = (origin_y + max(0, (int(box[1]) - sub.height) // 2)) if origin_y is not None else (H - sub.height) // 2
+    out.paste(sub.convert('RGB'), ((W - sub.width) // 2, y))
+    return out
+
+
 def scene_frame(v, index):
     """Compose at delivery size. Only the backdrop may be cropped."""
     short = v['format'] == 'short'
     W, H = (2160, 3840) if short else (3840, 2160)
     sc = v['scenes'][index]
     bookend = index in (0, len(v['scenes']) - 1)
-    photo = img(v['packshot'] if bookend else sc.get('image') or v['packshot'])
-    back = ImageOps.fit(photo, (W // 8, H // 8), Image.Resampling.LANCZOS)
-    back = back.filter(ImageFilter.GaussianBlur(10))
-    accent = tuple(v['channel']['accent'])
-    back = Image.blend(back, Image.new('RGB', back.size, accent), .30)
-    back = Image.blend(back, Image.new('RGB', back.size, (12, 15, 24)), .48)
+    group = [img(x) for x in sc.get('images', [])][:3]  # side-by-side products (Cape Town compare / routine)
+    photo = group[0] if group else img(v['packshot'] if bookend else sc.get('image') or v['packshot'])
+    accent = tuple(v.get('accent') or v['channel']['accent'])
+    backdrop = v.get('backdrop', 'blur')
+    if backdrop == 'paper':  # light paper, accent wash rising from the bottom
+        g = np.linspace(0, 1, H // 8, dtype=np.float32)[:, None, None] ** 2.2 * .22
+        base = np.array((250, 247, 242), np.float32); acc = np.array(accent, np.float32)
+        back = Image.fromarray(np.broadcast_to(base * (1 - g) + acc * g, (H // 8, W // 8, 3)).astype(np.uint8))
+    elif backdrop == 'duotone':  # deep accent gradient, no photo behind
+        y, x = np.mgrid[0:H // 8, 0:W // 8].astype(np.float32)
+        t = np.clip(((x / (W // 8)) * .45 + (y / (H // 8)) * .55), 0, 1)[..., None]
+        dark = np.array(accent, np.float32) * .28; deep = np.array((10, 12, 18), np.float32)
+        back = Image.fromarray((dark * (1 - t) + deep * t).astype(np.uint8))
+    else:
+        back = ImageOps.fit(photo, (W // 8, H // 8), Image.Resampling.LANCZOS)
+        back = back.filter(ImageFilter.GaussianBlur(10))
+        back = Image.blend(back, Image.new('RGB', back.size, accent), .30)
+        back = Image.blend(back, Image.new('RGB', back.size, (12, 15, 24)), .48)
     frame = back.resize((W, H), Image.Resampling.BICUBIC)
     # Portrait reserves space for the app's controls, title and right rail.
     x0, y0, x1, y1 = (144, 340, 1800, 3010) if short else (190, 130, 3650, 1870)
@@ -160,7 +221,7 @@ def scene_frame(v, index):
     logo.thumbnail((1120, 370) if bookend else (650, 160), Image.Resampling.LANCZOS)
     # A side-by-side composition gives landscape product portraits their full safe height.
     # Keep opening marks and all portrait layouts centered on their original safe area.
-    align = v.get('product_alignment') if not (bookend or short) else None
+    align = v.get('product_alignment') if not (bookend or short or len(group) > 1) else None
     x = cx - logo.width // 2 if bookend else x0 + 34
     if align == 'left':
         x = x1 - 34 - logo.width
@@ -169,7 +230,32 @@ def scene_frame(v, index):
                                            radius=36, fill='white')
     frame.paste(logo, (x, y), logo)
     top = y + logo.height + 28 + (110 if short else 55)
-    if align in ('left', 'right'):
+    if len(group) > 1:
+        # Two or three products, each whole on its own white card, never overlapping.
+        n, gap = len(group), (60 if short else 80)
+        if short and n == 2:  # stacked on a phone
+            cw, ch = x1 - x0, (y1 - top - gap) // 2
+            cells = [(x0, top + i * (ch + gap)) for i in range(n)]
+        else:
+            cw, ch = (x1 - x0 - gap * (n - 1)) // n, min(y1 - top, 1640 if short else y1 - top)
+            top += (y1 - top - ch) // 3
+            cells = [(x0 + i * (cw + gap), top) for i in range(n)]
+        for (cx_, cy_), ph in zip(cells, group):
+            ImageDraw.Draw(frame).rounded_rectangle((cx_, cy_, cx_ + cw, cy_ + ch), radius=48, fill='white')
+            k = np.asarray(ph); edge = np.concatenate([k[:4].reshape(-1, 3), k[-4:].reshape(-1, 3), k[:, :4].reshape(-1, 3), k[:, -4:].reshape(-1, 3)])
+            if np.median(edge, 0).min() > 250: ph = trim(ph, .02)  # white packshot: drop its empty margins so the product reads on a phone
+            sub = ImageOps.contain(ph, (cw - 80, ch - 80), Image.Resampling.LANCZOS)
+            frame.paste(sub, (cx_ + (cw - sub.width) // 2, cy_ + (ch - sub.height) // 2))
+    elif True:   # bookends too (15 Dec 2026 review: the opening/closing packshot was still a small white card)
+        # Sello (15 Dec 2026): no small picture on a blurred backdrop. The store image is shown as large as the
+        # frame allows (clear of the site mark), and the rest of the frame continues the image's own edges: a plain
+        # studio background is extended in its own colour, a photo by a soft blur of itself. Nothing is cropped.
+        # product_alignment 'left' puts the mark on the right: keep the same clear width measured from that edge (18 Dec 2026)
+        mark = x + logo.width + 34 if x < W // 2 else W - x + 34
+        frame = edge_filled(frame, photo, short, mark, top, below_mark=bookend)
+        ImageDraw.Draw(frame).rounded_rectangle((x-34, y0, x+logo.width+34, y+logo.height+28), radius=36, fill='white')
+        frame.paste(logo, (x, y), logo)
+    elif align in ('left', 'right'):
         # The product and mark occupy disjoint halves. Preserve every edge of the original photo.
         subject = ImageOps.contain(photo, (cx-x0-64, y1-y0), Image.Resampling.LANCZOS)
         center = (x0+cx)//2 if align == 'left' else (cx+x1)//2
@@ -195,22 +281,30 @@ def build(v, k, outdir):
             samples.append(audio)
             durs.append(len(audio) / sr)
             scene_frame(v, i).save(f'{td}/{i}.png', compress_level=2)
-            frames.extend([f"file '{i}.png'", f'duration {durs[-1]:.6f}'])
         total = sum(durs)
         if not 0 < total <= (179 if v['format'] == 'short' else 300):
             raise ValueError(f'Out-of-range duration: {total}')
-        frames.append(f"file '{len(durs)-1}.png'")
-        with open(f'{td}/frames.txt', 'w') as f:
-            f.write('\n'.join(frames) + '\n')
+        # One encode per scene (a looped still), then joined without re-encoding. The concat-of-PNGs + fps filter
+        # route grew ffmpeg past 3-5 GB at ~45 s on 4K portrait (OOM-killed, 13 Dec 2026); this stays near 1 GB.
+        edges = [round(sum(durs[:i]) * FPS) for i in range(len(durs) + 1)]
+        parts = []
+        for i in range(len(durs)):
+            n = edges[i + 1] - edges[i]
+            if n <= 0: continue
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', str(FPS), '-i', f'{td}/{i}.png',
+                            '-frames:v', str(n), '-vf', 'setsar=1,format=yuv420p', '-c:v', 'libx264', '-threads', '4',
+                            '-profile:v', 'high', '-preset', 'veryfast', '-crf', '18', '-tune', 'stillimage',
+                            '-video_track_timescale', '15360', f'{td}/s{i}.mp4'], check=True)
+            parts.append(f"file 's{i}.mp4'")
+        with open(f'{td}/parts.txt', 'w') as f:
+            f.write('\n'.join(parts) + '\n')
         with wave.open(f'{td}/n.wav', 'wb') as f:
             f.setparams((1, 2, 24000, 0, 'NONE', 'not compressed'))
             f.writeframes((np.clip(np.concatenate(samples), -1, 1) * 32767).astype('<i2').tobytes())
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-i', f'{td}/frames.txt',
-                        '-i', f'{td}/n.wav', '-map', '0:v:0', '-map', '1:a:0',
-                        '-vf', f'fps={FPS},setsar=1,format=yuv420p', '-c:v', 'libx264', '-threads', '4',
-                        '-profile:v', 'high', '-preset', 'veryfast', '-crf', '18', '-tune', 'stillimage',
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{td}/parts.txt',
+                        '-i', f'{td}/n.wav', '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy',
                         '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k',
-                        '-ar', '48000', '-movflags', '+faststart', '-t', f'{total:.6f}', o + '.mp4'], check=True)
+                        '-ar', '48000', '-movflags', '+faststart', '-t', f'{edges[-1] / FPS:.6f}', o + '.mp4'], check=True)
     master(o + '.mp4')
     # Keep timing text local for script QA only. The staging manifest contains no captions.
     import discover as D
@@ -223,6 +317,13 @@ def build(v, k, outdir):
 
 def description(v, durs):
     import discover as D
+    if v.get('store') == 'own':  # Dermatology Cape Town sells through its own checkout: no commission line (capetown.py)
+        sys.path.insert(0, os.path.join(REPO, 'skincare-daily')); import capetown as CTM
+        chap = D.chapters([s.get('chapter') or s.get('headline') or s.get('kicker', 'Overview').title() for s in v['scenes']],
+                          D.timing_from_audio(durs, pad=0.3)) if v['format'] == 'video' else None
+        desc = CTM.description(v, chap)
+        assert len(desc.encode()) <= 5000 and not re.search(r'commission|affiliate', desc, re.I)
+        return desc
     lines = [v['lead'], '', f'We earn a commission if you buy through our link at https://{v["domain"]}/.', '',
              *[f'• {f}' for f in v['facts']], '']
     if v['format'] == 'video':
@@ -251,7 +352,7 @@ if __name__ == '__main__':
     for v in spec['videos']:
         if want and v['slug'] not in want:
             continue
-        v['channel'] = spec['channels'][v['domain']]; v.update({x: v['channel'][x] for x in ('locality', 'desk', 'credential_line', 'voice')})
+        v['channel'] = spec['channels'][v['domain']]; v.update({x: v['channel'][x] for x in ('locality', 'desk', 'credential_line', 'voice') if x not in v})
         v['checked'] = spec['checked']
         o, durs = build(v, k, out)
         json.dump({'title': v['title'], 'description': description(v, durs), 'tags': v['tags'], 'duration': round(sum(durs), 2)},

@@ -13,6 +13,9 @@ published again; earlier staged items in the old format must never be uploaded.
   (12 items across all six channels each day). This overrides every other skincare count, including any count in the scheduled task's
   own prompt (e.g. "36 items" or "4 Shorts + 2 videos"). Stage only these two slots per channel; extra items are
   never staged.
+- **Exception, the 21 Global Newsflix news editions (Sello, 16 Dec 2026): 1 Short + 1 regular video per edition per
+  day**, each covering several stories and long enough to fill most of its limit. Built by `scripts/v3/news.py` in
+  `daily-brand-videos`, once a day. The brand channels keep 2 Shorts + 1 video.
 - Shorts at most **2 min 59 s**; regular videos at most **5 min**.
 
 ## Channel-specific (Sello, 12 Dec 2026)
@@ -20,6 +23,11 @@ published again; earlier staged items in the old format must never be uploaded.
   sung words gold) plus the channel's official logo. Built by `mirage/hiphoprnb_4k.py`, 4K, 1 video + 2 Shorts a day.
 - **Best Earthly Memes (cartoon comedy):** narrator only; the characters do not speak lines and nothing is written
   on screen.
+- **Veritas Recruitment Agency (Sello, 13 Dec 2026):** shows the job's **key content on screen**: employer's
+  official logo, role, city, pay, and each scene's short points (`scenes[].bullets`), animated in as the narrator
+  reaches them, with the pay counted up. These are short facts, never the narration word for word (no captions,
+  no subtitles, no caption files). Every upload must look and sound different: `veritas/render4k.py` picks the
+  palette, animated background, layout, card style, motion, fonts and music per job (see its header).
 - **Global Newsflix:** every edition is narrated in English, including the non-English editions.
 
 ## Picture

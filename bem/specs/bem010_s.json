@@ -1,0 +1,359 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9019,
+ "slug": "bem010_s",
+ "format": "short",
+ "title": "Nana's Recipe",
+ "scene": "cozy_cabin",
+ "target_seconds": 65,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr021.master.wav",
+ "music_offset": 40,
+ "music_bpm": 123,
+ "dilemma": "patience and effort (follow the three-day family recipe) vs the shortcut (just buy the cookies)",
+ "youtube_title": "Nana's cookies take 3 days. My cousin bought a tin. Then Nana tasted both 🍪 #shorts",
+ "description": "Lena spends three days on Nana's famous cookie recipe. Her cousin spends three minutes at the market. Nana tastes both.\nMoral: some traditions are just shortcuts with seniority.\nMusic: \"Amber Porchlight\" by Ellis Honeywell (Mirage Tropical Records)\n\n#memes #comedy #cartoon #grandma #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "grandma",
+  "holiday baking",
+  "cookies",
+  "family",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "lena",
+   "name": "Lena",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "ponytail",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#ff7043",
+    "pattern": "apron",
+    "pattern_color": "#fff3e0"
+   },
+   "bottom": "#3949ab",
+   "accessories": [
+    "bow:#e53935"
+   ]
+  },
+  {
+   "id": "dario",
+   "name": "Dario",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "short",
+    "color": "#4e342e"
+   },
+   "top": {
+    "color": "#00897b",
+    "pattern": "hoodie"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "scarf:#ffeb3b",
+    "cap:#e53935"
+   ]
+  },
+  {
+   "id": "nana",
+   "name": "Nana Rue",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "bun",
+    "color": "#eeeeee"
+   },
+   "top": {
+    "color": "#c2185b",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#4a148c",
+   "accessories": [
+    "glasses:#6d4c41"
+   ],
+   "scale": 0.92
+  },
+  {
+   "id": "tin",
+   "name": "The Tin",
+   "kind": "mascot",
+   "shape": "tin",
+   "color": "#1565c0",
+   "eye": "big",
+   "scale": 0.55
+  },
+  {
+   "id": "tin2",
+   "name": "Nana's Tin",
+   "kind": "mascot",
+   "shape": "tin",
+   "color": "#1565c0",
+   "eye": "big",
+   "scale": 0.6
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Nana's cookie recipe takes three days, and nobody has ever been allowed to watch. This year, Lena tried it herself.",
+   "scene": "cozy_cabin",
+   "cast": [
+    "lena",
+    "nana"
+   ],
+   "shot": "W",
+   "acts": {
+    "lena": "arms_up"
+   },
+   "face": {
+    "lena": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "nana": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Day one, chill the dough. Day two, chill it more. Day three, Nana checks your posture.",
+   "shot": "TWO",
+   "who": [
+    "lena",
+    "nana"
+   ],
+   "acts": {
+    "nana": "point",
+    "lena": "cross"
+   },
+   "face": {
+    "lena": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "nana": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Her cousin Dario went to the market and bought a tin of cookies.",
+   "scene": "winter_market",
+   "cast": [
+    "dario",
+    "tin"
+   ],
+   "shot": "W",
+   "acts": {
+    "dario": "point"
+   },
+   "face": {
+    "dario": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He was done three days early, so he spent them dancing.",
+   "shot": "W",
+   "acts": {
+    "dario": "arms_up"
+   },
+   "face": {
+    "dario": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Lena said Nana's recipe is about patience. Dario said it's about cookies.",
+   "scene": "cozy_cabin",
+   "cast": [
+    "lena",
+    "dario"
+   ],
+   "shot": "TWO",
+   "who": [
+    "lena",
+    "dario"
+   ],
+   "acts": {
+    "lena": "point",
+    "dario": "shrug"
+   },
+   "face": {
+    "lena": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "dario": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Nana tasted Lena's cookies. Slowly. Then she nodded, very proud.",
+   "cast": [
+    "lena",
+    "nana"
+   ],
+   "shot": "TWO",
+   "who": [
+    "lena",
+    "nana"
+   ],
+   "props": {
+    "lena": "cookies"
+   },
+   "face": {
+    "nana": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "lena": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then she tasted Dario's, and went very, very quiet.",
+   "cast": [
+    "nana",
+    "dario"
+   ],
+   "shot": "TWO",
+   "who": [
+    "nana",
+    "dario"
+   ],
+   "props": {
+    "dario": "cookies"
+   },
+   "face": {
+    "nana": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "dario": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "They tasted exactly like hers. Because for forty years, hers came out of the very same tin.",
+   "cast": [
+    "nana",
+    "tin2"
+   ],
+   "shot": "W",
+   "at": {
+    "nana": 300,
+    "tin2": 780
+   },
+   "frame": [
+    140,
+    940
+   ],
+   "acts": {
+    "nana": "shrug"
+   },
+   "face": {
+    "nana": {
+     "eye": "happy",
+     "brows": "worried",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "The three-day recipe? Two days to hide the tin. One day to look tired.",
+   "shot": "nana",
+   "acts": {
+    "nana": "facepalm"
+   },
+   "face": {
+    "nana": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Some traditions are just shortcuts with seniority.",
+   "cast": [
+    "lena",
+    "nana"
+   ],
+   "shot": "W",
+   "acts": {
+    "nana": "wave",
+    "lena": "facepalm"
+   },
+   "face": {
+    "nana": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "lena": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  }
+ ]
+}

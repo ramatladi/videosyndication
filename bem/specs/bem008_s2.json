@@ -1,0 +1,335 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9015,
+ "slug": "bem008_s2",
+ "format": "short",
+ "title": "Couch, Two Hundred",
+ "scene": "loft",
+ "target_seconds": 68,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr028.master.wav",
+ "music_offset": 30,
+ "music_bpm": 122,
+ "dilemma": "everything has a price (rent it all out) vs some things are home, not inventory",
+ "youtube_title": "My roommate rents out our stuff by the hour. Tonight he rented out his own bed 🛋️ #shorts",
+ "description": "Reggie puts the whole apartment up for rent, by the hour. Faye just wants to sit on her own couch. Then Gary pays for eight hours of something in advance.\nMoral: if everything has a price, sooner or later you're the customer.\nMusic: \"Ochre Riverbend\" by Sahel Bloom (Mirage Tropical Records)\n\n#memes #comedy #cartoon #roommates #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "roommates",
+  "side hustle",
+  "passive income",
+  "renting",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "gary",
+   "name": "Gary",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "bald",
+    "color": "#bf360c"
+   },
+   "top": {
+    "color": "#ef6c00",
+    "pattern": "stripes",
+    "pattern_color": "#ffe0b2"
+   },
+   "bottom": "#5d4037",
+   "accessories": [
+    "mustache:#bf360c"
+   ],
+   "eye": "sleepy"
+  },
+  {
+   "id": "reggie",
+   "name": "Reggie",
+   "kind": "human",
+   "color": "#6b4226",
+   "hair": {
+    "style": "mohawk",
+    "color": "#d500f9"
+   },
+   "top": {
+    "color": "#c6ff00",
+    "pattern": "suit",
+    "pattern_color": "#33691e"
+   },
+   "bottom": "#212121",
+   "accessories": [
+    "sunglasses"
+   ],
+   "brows": "raised"
+  },
+  {
+   "id": "faye",
+   "name": "Faye",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "long",
+    "color": "#bf360c"
+   },
+   "top": {
+    "color": "#5c6bc0",
+    "pattern": "hoodie",
+    "pattern_color": "#283593"
+   },
+   "bottom": "#f06292",
+   "accessories": [
+    "beanie:#fdd835"
+   ],
+   "brows": "neutral"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Faye came home, and a man named Gary was renting her couch.",
+   "scene": "loft",
+   "cast": [
+    "gary",
+    "faye"
+   ],
+   "shot": "W",
+   "acts": {
+    "gary": "wave",
+    "faye": "shrug"
+   },
+   "after": "record_scratch",
+   "face": {
+    "faye": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "By the hour. Her roommate Reggie had put the whole apartment up for rent.",
+   "cast": [
+    "reggie",
+    "faye"
+   ],
+   "shot": "reggie",
+   "acts": {
+    "reggie": "hips",
+    "faye": "hips"
+   },
+   "props": {
+    "reggie": "cash"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Reggie said, if it's just sitting there, it's losing money. Faye said, it's a couch. Sitting there is its job.",
+   "shot": "faye",
+   "acts": {
+    "reggie": "point",
+    "faye": "cross"
+   },
+   "face": {
+    "faye": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "By noon he had a shop on the front steps. The lamp, six dollars. The houseplant, ten. Gary needed a plus-one.",
+   "scene": "stoop",
+   "cast": [
+    "gary",
+    "reggie"
+   ],
+   "shot": "W",
+   "acts": {
+    "reggie": "point"
+   },
+   "props": {
+    "gary": "houseplant"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Faye said, some things aren't for sale. Reggie said, correct. They're for rent.",
+   "cast": [
+    "faye",
+    "reggie"
+   ],
+   "shot": "TWO",
+   "who": [
+    "faye",
+    "reggie"
+   ],
+   "acts": {
+    "faye": "point",
+    "reggie": "shrug"
+   },
+   "face": {
+    "faye": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then Gary rented the speaker, and four square feet of sidewalk.",
+   "cast": [
+    "gary",
+    "reggie"
+   ],
+   "shot": "W",
+   "jump": [
+    "gary"
+   ],
+   "dance": 9
+  },
+  {
+   "spk": "nar",
+   "text": "By midnight, Reggie had made three hundred dollars, and rented out everything in the room except the couch. Faye was guarding it.",
+   "scene": "loft_empty",
+   "cast": [
+    "reggie",
+    "faye"
+   ],
+   "shot": "W",
+   "acts": {
+    "reggie": "hips",
+    "faye": "cross"
+   },
+   "props": {
+    "reggie": "cash"
+   },
+   "face": {
+    "faye": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He went to bed, and found Gary in it. Eight hours. Paid in advance.",
+   "scene": "rented_bed",
+   "cast": [
+    "reggie"
+   ],
+   "at": {
+    "reggie": 260
+   },
+   "frame": [
+    230,
+    750
+   ],
+   "shot": "W",
+   "acts": {
+    "reggie": "facepalm"
+   },
+   "after": "sting",
+   "face": {
+    "reggie": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So Reggie looked at the couch. And Faye looked at Reggie.",
+   "scene": "loft_empty",
+   "cast": [
+    "reggie",
+    "faye"
+   ],
+   "shot": "W",
+   "acts": {
+    "reggie": "point",
+    "faye": "think"
+   },
+   "face": {
+    "reggie": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "faye": {
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Faye said, three hundred. Pillow's extra.",
+   "shot": "faye",
+   "acts": {
+    "faye": "hips",
+    "reggie": "facepalm"
+   },
+   "props": {
+    "faye": "pillow"
+   },
+   "after": "rimshot",
+   "face": {
+    "faye": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "reggie": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "If everything has a price, sooner or later, you're the customer.",
+   "shot": "W",
+   "acts": {
+    "reggie": "shrug",
+    "faye": "wave"
+   },
+   "laugh": [
+    "faye"
+   ],
+   "props": {
+    "faye": "cash"
+   },
+   "face": {
+    "reggie": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "faye": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}

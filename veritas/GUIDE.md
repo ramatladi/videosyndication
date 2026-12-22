@@ -50,7 +50,7 @@ Every run works through these steps in order, before starting new work:
   facts and stay exact). No long verbatim copying of the employer's text.
 - **Direct application link**: the job's official URL from the posting, first in the description. Every description
   also says Veritas is not the employer and not affiliated with it, and never charges candidates.
-- **Voice**: Kokoro (`af_heart` and `am_michael`, alternating), natural speed (Short 1.05, video 1.0). Write what the voice
+- **Voice**: Kokoro (`af_heart`, `am_michael`, `af_bella`, `am_fenrir`, rotating so consecutive uploads differ), natural speed (Short 1.05, video 1.0). Write what the voice
   should say in `lines` (numbers as words, acronyms spelled "A W S", "C plus plus", "four-oh-one-k") and the written
   form for captions in `show` wherever they differ (numbers as digits, $ amounts).
 - **Never mention AI** as making, writing or choosing anything (jobs that involve AI are of course described as they are).
@@ -96,6 +96,17 @@ See `jobs/vra001.json` (Short) and `jobs/vra005.json` (video).
   board), else leave `job.logo` "" and the employer's name is set in type.
 - `python3 veritas/thumb.py veritas/jobs/vraNNN.json out/vraNNN_thumb.jpg` makes the thumbnail (video 1280x720, Short
   1080x1920 cover, not uploaded): logo, role (`short_title`), city, pay, "Application link in the description". `make.sh` runs it.
+
+## On screen and uniqueness (Sello, 13 Dec 2026)
+Each video shows the job's key content: the employer's official logo, the role, city (and workplace), the pay, and per
+scene its head and short points (`scenes[].bullets`, at most about 6 words each), animated in as the voice reaches them.
+The pay scene's first point (the one with $) becomes a big headline that counts up. The last scene's
+"Application link in the description" gets a bouncing arrow. No captions: points are short facts, not the narration.
+Every upload looks and sounds different. `render4k.py` derives from the job id: palette (10, consecutive ids never
+share one), animated background (orbs, network, grid, waves, stripes, bokeh; consecutive ids never share one), and from a
+per-job seed: layout (Short: left/center; video: split-left/split-right/header), card style, point markers, entrance
+motion, font pairing, voice meter, progress indicator, intro motion, music key, chord progression, tempo and pluck
+pattern. Pin any of them with `"style": {"palette": "deep-teal", "motif": "waves", ...}` in the job file.
 
 ## Build
 `./veritas/make.sh veritas/jobs/vraNNN.json` → `out/vraNNN.mp4` (installs the voice model and fonts on first use; a

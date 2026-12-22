@@ -1,0 +1,277 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9023,
+ "slug": "bem011_s2",
+ "format": "short",
+ "title": "Page Twelve",
+ "scene": "ski_lodge",
+ "target_seconds": 66,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr023.master.wav",
+ "music_offset": 30,
+ "music_bpm": 120,
+ "dilemma": "planning and control (every minute scheduled) vs spontaneity (just vibes)",
+ "youtube_title": "My boyfriend planned our ski trip to the minute. Then a blizzard hit. Page 12 ❄️ #shorts",
+ "description": "Wes plans every minute of the ski weekend. Juno just wants to see what happens. Then the mountain closes.\nMoral: being spontaneous is wonderful. It's even better when somebody planned it.\nMusic: \"Static Lagoon\" by Neon Tamarind (Mirage Tropical Records)\n\n#memes #comedy #cartoon #couples #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "ski trip",
+  "couples",
+  "vacation",
+  "relationships",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "wes",
+   "name": "Wes",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "short",
+    "color": "#5d4037"
+   },
+   "top": {
+    "color": "#1e88e5",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "glasses:#212121",
+    "scarf:#e53935"
+   ]
+  },
+  {
+   "id": "juno",
+   "name": "Juno",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "curly",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#ff4081",
+    "pattern": "hoodie"
+   },
+   "bottom": "#4a148c",
+   "accessories": [
+    "beanie:#00e5ff"
+   ],
+   "eye": "happy"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Wes planned their ski weekend down to the minute. Juno's plan was: vibes.",
+   "scene": "ski_lodge",
+   "cast": [
+    "wes",
+    "juno"
+   ],
+   "shot": "W",
+   "acts": {
+    "juno": "arms_up"
+   },
+   "props": {
+    "wes": "papers"
+   },
+   "face": {
+    "wes": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "juno": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Seven fifteen, breakfast. Seven nineteen, chew. Seven twenty-two, have fun, for exactly eight minutes.",
+   "shot": "wes",
+   "props": {
+    "wes": "papers"
+   },
+   "face": {
+    "wes": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Juno said, you can't schedule fun. Wes said, you can if you're organized enough.",
+   "shot": "TWO",
+   "who": [
+    "wes",
+    "juno"
+   ],
+   "acts": {
+    "juno": "facepalm"
+   },
+   "face": {
+    "juno": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "wes": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Then a blizzard closed every slope on the mountain. Every single plan, cancelled.",
+   "scene": "ski_slope",
+   "cast": [
+    "wes",
+    "juno"
+   ],
+   "shot": "W",
+   "face": {
+    "wes": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "juno": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "wes"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Juno was thrilled. No plan, no schedule, no idea what happens next. Her favorite kind of day.",
+   "shot": "juno",
+   "acts": {
+    "juno": "arms_up"
+   },
+   "face": {
+    "juno": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Wes calmly turned to page twelve. It said: blizzard. Snow dance, two p.m.",
+   "shot": "wes",
+   "props": {
+    "wes": "papers"
+   },
+   "face": {
+    "wes": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "juno": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So they danced in the snow, right on schedule.",
+   "shot": "W",
+   "acts": {
+    "wes": "arms_up",
+    "juno": "arms_up"
+   },
+   "face": {
+    "wes": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "juno": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Juno had the most spontaneous afternoon of her life. Wes had pencilled it in back in October.",
+   "shot": "TWO",
+   "who": [
+    "wes",
+    "juno"
+   ],
+   "acts": {
+    "juno": "shrug"
+   },
+   "face": {
+    "juno": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "wes": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Being spontaneous is wonderful. It's even better when somebody planned it.",
+   "shot": "W",
+   "acts": {
+    "juno": "wave",
+    "wes": "wave"
+   },
+   "face": {
+    "juno": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "wes": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}
