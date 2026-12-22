@@ -52,10 +52,11 @@ jobs:
           REBUILD: ${{ inputs.rebuild }}
         run: |
           # The runner was shut down mid-render for every build from 20 Dec 2026 (seven in a row) and left no reason in the
-          # log, so memory, disk and the biggest processes are logged every 30 s.
+          # log, so memory, disk and the biggest processes are logged every 30 s. (Cause: see lyric_timeline in mirage/hiphoprnb_4k.py.)
           ( while sleep 30; do
               echo "RESOURCES $(free -m | awk '/Mem:/{print "used_mb="$3" available_mb="$7} /Swap:/{print "swap_mb="$3}' | tr '\n' ' ') disk_free_mb=$(df -m --output=avail . | tail -1 | tr -d ' ') top=$(ps -eo rss,comm --sort=-rss | sed 1d | head -3 | awk '{printf "%s:%dMB ", $2, $1/1024}')"
             done ) &
+          python mirage/test_hiphoprnb_4k.py
           args=()
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
           if [ -n "$REBUILD" ]; then args=(--rebuild "$REBUILD"); fi

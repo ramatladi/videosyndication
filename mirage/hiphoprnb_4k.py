@@ -231,6 +231,32 @@ def bug_png(kind, out):
     layer.save(out)
 
 
+HOLD = 0.4   # seconds: the longest a single lyric image may last in the overlay's image list
+
+
+def lyric_timeline(events, total, blank):
+    """[(png, seconds)] covering the whole song from (start, end, png) events, with `blank` in between. No entry lasts
+    longer than HOLD: ffmpeg 7 and later reads the other 4K inputs ahead until the next image starts, so one image held
+    through mtr080's 25-second intro piled up 15 GB of frames and the runner was shut down (every build failed from
+    20 Dec 2026). Repeating the image keeps the picture identical and the inputs in step."""
+    spans, t = [], 0.0
+    for start, end, png in sorted(events):
+        start = max(start, t)
+        if start >= total or end <= start:
+            continue
+        if start > t:
+            spans.append((blank, start - t))
+        spans.append((png, min(end, total) - start)); t = min(end, total)
+    if t < total:
+        spans.append((blank, total - t))
+    out = []
+    for png, seconds in spans:
+        while seconds > HOLD * 1.5:
+            out.append((png, HOLD)); seconds -= HOLD
+        out.append((png, seconds))
+    return out
+
+
 def render(spec_path, base, kind, photos, out):
     W, H = SIZE[kind]
     work = tempfile.mkdtemp()
@@ -281,16 +307,7 @@ def render(spec_path, base, kind, photos, out):
             png = os.path.join(work, f'l{n:05d}.png'); n += 1
             lyric_strip(kind, words, k + 1, png)
             events.append((times[k], times[k + 1], png))
-    listing, t = [], 0.0
-    for s, e, png in sorted(events):
-        s = max(s, t)
-        if s >= total or e <= s:
-            continue
-        if s > t:
-            listing.append((blank, s - t))
-        listing.append((png, min(e, total) - s)); t = min(e, total)
-    if t < total:
-        listing.append((blank, total - t))
+    listing = lyric_timeline(events, total, blank)
     concat = os.path.join(work, 'lyrics.txt')
     with open(concat, 'w') as f:
         for png, d in listing:
