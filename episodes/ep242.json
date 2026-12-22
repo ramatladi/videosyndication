@@ -1,0 +1,808 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "id": 242,
+ "slug": "grandma-sits-it-out",
+ "title": "Grandma Sits It Out",
+ "trend": "'Copy the Monkey' challenge (a group tosses a stuffed monkey and everyone must copy the pose it lands in; newengen.com Instagram trends updated Dec 18 2026 calls it the top TikTok trend this week, 10-20 s clips, US) told without the song as a real-life family story + the week before Christmas with an all-new cast — teen Rico throws a toy monkey, last to copy washes the dishes all week; Dad Glenn's back retired in 2019 (arms up, which hand on the chin), Aunt Simone has never found the sink in nine Christmases, Grandma Odette sits out every round with her cocoa ('sitting out is my sport'); snow angel arms (Glenn just ironed his sweater, turkey pan), Glenn's first win waving down a bus; final round lands in a star jump nobody can do; twist: Grandma hands over her cocoa and does perfect star jumps — she taught dance for forty years (library on Tuesdays) and she sent Rico the game herself because last Christmas everyone sat on the couch on their phones for three days; button: Grandma throws, hands on hips, 'The monkey can dry.'",
+ "scene": "cozy_home",
+ "music": "cinematic",
+ "target_seconds": 180,
+ "length_reason": "Quick one-clip game format (the originals run ten to twenty seconds), so it sits at the bottom of the 175-240 range: 3:00, which keeps Instagram (3-minute limit) and TikTok.",
+ "intro_seconds": 3.2,
+ "intro": [
+  "loser washes the dishes",
+  "grandma sits out",
+  "every single round"
+ ],
+ "youtube_title": "Grandma sat out every round. Then the toy monkey landed in a star jump 🐒",
+ "description": "Rico throws a toy monkey and the whole family has to copy how it lands. Last one washes the dishes all week. Dad's back is retired, Aunt Simone has never found the sink, and Grandma sits out every round with her cocoa. Then the monkey lands in a star jump.\n\n#cartoon #animation #funny #family #christmas",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "grandma",
+  "family game",
+  "christmas",
+  "holidays"
+ ],
+ "tiktok_caption": "loser washes the dishes. grandma sat out every round. then it landed in a star jump #cartoon #animation #funny #family",
+ "cast": [
+  {
+   "id": "rico",
+   "name": "Rico",
+   "kind": "person",
+   "age": "teen",
+   "build": "slim",
+   "skin": "#a86b45",
+   "eyes": "#4a2e1a",
+   "jaw": "narrow",
+   "hair": {
+    "style": "curls",
+    "color": "#1f140e"
+   },
+   "hat": "cap",
+   "outfit": {
+    "top": "#2e86c1",
+    "top_style": "hoodie",
+    "accent": "#f4d03f",
+    "bottom": "#3b3b45",
+    "bottom_style": "pants"
+   },
+   "shoes": "#f0f0f0",
+   "label_color": "#7fc8f8",
+   "voice": {
+    "id": "am_puck",
+    "pitch": 1,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "glenn",
+   "name": "Dad Glenn",
+   "kind": "person",
+   "age": "adult",
+   "build": "broad",
+   "skin": "#c68a62",
+   "eyes": "#3b2a1e",
+   "jaw": "square",
+   "hair": {
+    "style": "bald",
+    "color": "#2a1d14"
+   },
+   "facial_hair": "moustache",
+   "facial_hair_color": "#2a1d14",
+   "outfit": {
+    "top": "#8a5a3c",
+    "top_style": "sweater",
+    "pattern": "plaid",
+    "accent": "#d9b38c",
+    "bottom": "#5d6d7e",
+    "bottom_style": "pants"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#e0a96d",
+   "voice": {
+    "id": "am_onyx",
+    "pitch": -1,
+    "tempo": 0.97
+   }
+  },
+  {
+   "id": "simone",
+   "name": "Aunt Simone",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#e2b48f",
+   "eyes": "#2f6b4f",
+   "lashes": true,
+   "hair": {
+    "style": "wavy_long",
+    "color": "#b8462e"
+   },
+   "lipstick": "#b03a48",
+   "earrings": "#e8c547",
+   "outfit": {
+    "top": "#7dbb42",
+    "top_style": "coat",
+    "inner": "#f4efe6",
+    "bottom": "#2d3047",
+    "bottom_style": "pants"
+   },
+   "shoes": "#7a2f2f",
+   "label_color": "#b5e48c",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "odette",
+   "name": "Grandma Odette",
+   "kind": "person",
+   "age": "elder",
+   "build": "slim",
+   "skin": "#6e4630",
+   "eyes": "#3a2a1e",
+   "lashes": true,
+   "hair": {
+    "style": "short",
+    "color": "#e8e4dc"
+   },
+   "glasses": "#b5651d",
+   "earrings": "#f5f5f5",
+   "scarf": "#f7c6d9",
+   "outfit": {
+    "top": "#1f6f78",
+    "top_style": "coat",
+    "inner": "#f4efe6",
+    "bottom": "#4a3b5c",
+    "bottom_style": "skirt",
+    "legs": "#3a2a2a"
+   },
+   "shoes": "#2a1d14",
+   "label_color": "#ffb3c7",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": -1,
+    "tempo": 0.93
+   }
+  }
+ ],
+ "lines": [
+  {
+   "scene": "cozy_home",
+   "spk": "rico",
+   "text": "Okay, family. New game. I throw the monkey, you copy how it lands.",
+   "cast": [
+    "rico",
+    "glenn",
+    "simone",
+    "odette"
+   ],
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "hold",
+   "props": {
+    "rico": "monkey",
+    "odette": "cup"
+   },
+   "react": {
+    "glenn": "neutral"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "glenn",
+   "text": "How it lands? Rico, it's a monkey. It lands like a monkey.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "rico",
+   "text": "Exactly. Last one to copy it washes the dishes. All week.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "simone": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "simone",
+   "text": "All week? Oh, I'm winning this. I have never washed a dish in this house.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "glenn",
+   "text": "That's true. Nine Christmases here and she has never found the sink.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "simone": "angry"
+   },
+   "after": "rimshot"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "odette",
+   "text": "You kids play. I'll sit this one out with my cocoa.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "rico",
+   "text": "Grandma, you always sit it out. Come on, just once.",
+   "shot": "TWO",
+   "emotion": "sad",
+   "gesture": "reach",
+   "react": {
+    "odette": "neutral"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "odette",
+   "text": "Sweetheart, I'm seventy eight. Sitting out is my sport.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug",
+   "react": {
+    "rico": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "rico",
+   "text": "Fine. Round one. Here it goes!",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "throw",
+   "props": {
+    "odette": "cup"
+   },
+   "after": "whoosh"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "simone",
+   "text": "Arms up! It landed with its arms up! I'm first!",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "jump": true,
+   "react": {
+    "glenn": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "glenn",
+   "text": "My arms are up. My back is asking why.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "arms_up",
+   "react": {
+    "rico": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "rico",
+   "text": "Dad was last. That's one point for the sink.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "glenn",
+   "text": "That's not fair. My back has been retired since twenty nineteen.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "cross",
+   "after": "rimshot"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "rico",
+   "text": "Round two!",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "throw",
+   "props": {
+    "rico": "monkey",
+    "odette": "cup"
+   },
+   "after": "whoosh"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "simone",
+   "text": "Hand on the chin, like it's thinking. Done. Easy.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "think"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "glenn",
+   "text": "Wait. Which hand? Does it matter which hand?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think",
+   "react": {
+    "odette": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "odette",
+   "text": "Glenn, your father made that exact face getting off a couch.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "glenn": "sad"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "glenn",
+   "text": "Two points. Fine. Let's take it outside. More room to lose with dignity.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "rico",
+   "text": "Round three. Snow rules. However it lands, you land.",
+   "cast": [
+    "rico",
+    "glenn",
+    "simone",
+    "odette"
+   ],
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "throw",
+   "props": {
+    "rico": "monkey",
+    "odette": "cup"
+   },
+   "after": "whoosh"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "simone",
+   "text": "Arms wide open, like a snow angel. Watch and learn!",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "reach",
+   "jump": true
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "glenn",
+   "text": "I'm not opening my arms in this cold. I just ironed this sweater.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "cross",
+   "react": {
+    "simone": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "odette",
+   "text": "That's three, Glenn. You're washing the turkey pan.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "hold",
+   "after": "ding"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "glenn",
+   "text": "Mom! Whose side are you on?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "odette",
+   "text": "The side that doesn't wash the turkey pan.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold",
+   "react": {
+    "rico": "laugh",
+    "simone": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "rico",
+   "text": "Grandma, one throw. Just one. Please?",
+   "shot": "TWO",
+   "emotion": "sad",
+   "gesture": "reach"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "odette",
+   "text": "Maybe. When it lands on a nice warm chair.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "shrug",
+   "react": {
+    "rico": "sad"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "glenn",
+   "text": "My turn to throw. Let's see how you like it.",
+   "cast": [
+    "rico",
+    "glenn",
+    "simone",
+    "odette"
+   ],
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "throw",
+   "props": {
+    "glenn": "monkey",
+    "odette": "cup"
+   },
+   "after": "whoosh"
+  },
+  {
+   "scene": "city_street",
+   "spk": "rico",
+   "text": "It landed on the bench. One arm up, like it's waving.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "glenn",
+   "text": "Waving! Finally, a pose I was born for! Hello!",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "wave",
+   "jump": true,
+   "after": "car_horn"
+  },
+  {
+   "scene": "city_street",
+   "spk": "simone",
+   "text": "Glenn, you just waved down a bus. He's stopping.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "glenn": "surprised"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "glenn",
+   "text": "Sorry, sir! Family game! I'm not getting on! I'm winning!",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave",
+   "react": {
+    "rico": "laugh"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "rico",
+   "text": "Dad wins a round! First one ever!",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "clap",
+   "after": "applause"
+  },
+  {
+   "scene": "city_street",
+   "spk": "glenn",
+   "text": "My first win since nineteen ninety two. I'd like to thank my arm.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "city_street",
+   "spk": "rico",
+   "text": "And Grandma has zero. Because Grandma won't play.",
+   "shot": "TWO",
+   "emotion": "sad",
+   "gesture": "point",
+   "react": {
+    "odette": "neutral"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "odette",
+   "text": "I'm playing. I'm playing the cocoa.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "park",
+   "spk": "rico",
+   "text": "Last round. Loser washes the dishes until New Year's.",
+   "cast": [
+    "rico",
+    "glenn",
+    "simone",
+    "odette"
+   ],
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "throw",
+   "props": {
+    "rico": "monkey",
+    "odette": "cup"
+   },
+   "after": "whoosh"
+  },
+  {
+   "scene": "park",
+   "spk": "simone",
+   "text": "No. No, no, no. It landed in a star jump. Arms out, legs out.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up",
+   "react": {
+    "glenn": "worried"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "glenn",
+   "text": "A star jump? My legs don't leave the ground. They have a deal with it.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "park",
+   "spk": "simone",
+   "text": "Nobody here can do a star jump. Rico, throw it again.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "scene": "park",
+   "spk": "rico",
+   "text": "Monkey rules. No do overs.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "park",
+   "spk": "odette",
+   "text": "Hold my cocoa, sweetheart.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "hips",
+   "props": {
+    "rico": "cup"
+   },
+   "react": {
+    "rico": "surprised"
+   },
+   "after": "sting"
+  },
+  {
+   "scene": "park",
+   "spk": "odette",
+   "text": "Like this?",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "jump": true,
+   "react": {
+    "rico": "surprised",
+    "glenn": "surprised",
+    "simone": "surprised"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "rico",
+   "text": "Grandma is doing star jumps! In the park! In her good coat!",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "jump": true,
+   "after": "applause"
+  },
+  {
+   "scene": "park",
+   "spk": "glenn",
+   "text": "Mom! Since when can you jump like that?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "scene": "park",
+   "spk": "odette",
+   "text": "Since nineteen sixty eight. I taught dance for forty years, Glenn.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "scene": "park",
+   "spk": "glenn",
+   "text": "You told me you worked at the library!",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "park",
+   "spk": "odette",
+   "text": "On Tuesdays. The rest was dance.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug",
+   "after": "rimshot"
+  },
+  {
+   "scene": "park",
+   "spk": "rico",
+   "text": "Grandma, I have to tell you something. I didn't find this game on my phone.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "hold"
+  },
+  {
+   "scene": "park",
+   "spk": "odette",
+   "text": "I know, sweetheart. I sent it to you. Two weeks ago.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "glenn": "surprised"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "glenn",
+   "text": "You sent it? Mom, you call me to say you got my text.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "park",
+   "spk": "odette",
+   "text": "Last Christmas, all of you sat on that couch looking at your phones. For three days.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "talk",
+   "react": {
+    "simone": "sad"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "odette",
+   "text": "I didn't want to watch you this year. I wanted to play with you.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "react": {
+    "rico": "cry",
+    "simone": "cry",
+    "glenn": "sad"
+   },
+   "after": "heartbeat"
+  },
+  {
+   "scene": "park",
+   "spk": "simone",
+   "text": "So you sat out every round to keep us going.",
+   "shot": "TWO",
+   "emotion": "cry",
+   "gesture": "wipe"
+  },
+  {
+   "scene": "park",
+   "spk": "odette",
+   "text": "I sat out so you'd come outside. Look at you all. Red noses.",
+   "shot": "W",
+   "emotion": "love",
+   "gesture": "reach",
+   "react": {
+    "glenn": "cry",
+    "rico": "love",
+    "simone": "love"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "glenn",
+   "text": "Mom, next year you throw the monkey. And I'll wash the dishes.",
+   "shot": "TWO",
+   "emotion": "cry",
+   "gesture": "hug",
+   "react": {
+    "odette": "love"
+   }
+  },
+  {
+   "scene": "park",
+   "spk": "odette",
+   "text": "Oh, you're washing them this year too, Glenn. You lost.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "glenn": "surprised",
+    "rico": "laugh"
+   },
+   "after": "rimshot"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "rico",
+   "text": "Bedtime round. Grandma throws.",
+   "cast": [
+    "rico",
+    "glenn",
+    "simone",
+    "odette"
+   ],
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "point",
+   "props": {
+    "odette": "monkey",
+    "rico": "cup"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "odette",
+   "text": "Here it goes, everybody!",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "throw",
+   "after": "whoosh"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "simone",
+   "text": "Hands on hips. Like a man about to wash dishes.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "hips",
+   "react": {
+    "glenn": "neutral"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "glenn",
+   "text": "Hands on hips. Fine. I'm going. The monkey can dry.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hips",
+   "react": {
+    "odette": "laugh"
+   },
+   "after": "chime"
+  }
+ ]
+}

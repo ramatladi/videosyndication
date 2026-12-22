@@ -328,7 +328,7 @@ class Hero:
 
     # ------------------------------------------------------------------------------------------ head + face
     def _held(self, ctx, prop, x, y, t):
-        """something carried in one hand (a line's "props": {"id": "receipt" | "cup" | "phone" | "tickets"}); no lettering"""
+        """something carried in one hand (a line's "props": {"id": "receipt" | "cup" | "phone" | "tickets" | "monkey"}); no lettering"""
         ctx.save(); ctx.translate(x - 12, y); ctx.rotate(0.03 * math.sin(t * 2.1))
         if prop == 'receipt':      # a very long paper receipt that hangs down and curls
             n = 24; L = 430; w = 44
@@ -358,6 +358,21 @@ class Hero:
                 ctx.set_line_width(3); src(ctx, '#8d96a3')
                 for yy in (-92, -78, -64): ctx.move_to(-17, yy); ctx.line_to(17, yy); ctx.stroke()
                 ctx.restore()
+        elif prop == 'monkey':     # a small plush toy monkey held by its middle, tail curling, arms flopping
+            fur, face = '#7a4a2a', '#e8c39a'
+            ctx.new_path(); ctx.move_to(14, 30); ctx.curve_to(52, 40, 58, 4, 40, -6)
+            src(ctx, fur); ctx.set_line_width(8); ctx.stroke()
+            for s in (-1, 1):      # floppy arms and legs
+                sw = 6 * math.sin(t * 3 + s)
+                ctx.new_path(); ctx.move_to(s * 16, -30); ctx.line_to(s * 40, -6 + sw); src(ctx, fur); ctx.set_line_width(10); ctx.stroke()
+                ctx.new_path(); ctx.move_to(s * 10, 22); ctx.line_to(s * 18, 54 - sw); ctx.stroke()
+            ellipse(ctx, 0, -6, 24, 32, 0); paint(ctx, fur, lw=3)
+            ellipse(ctx, 0, 0, 13, 18, 0); src(ctx, face); ctx.fill()
+            for s in (-1, 1): ellipse(ctx, s * 27, -66, 11, 11, 0); paint(ctx, fur, lw=3); ellipse(ctx, s * 27, -66, 6, 6, 0); src(ctx, face); ctx.fill()
+            ellipse(ctx, 0, -62, 25, 23, 0); paint(ctx, fur, lw=3)
+            ellipse(ctx, 0, -55, 16, 13, 0); src(ctx, face); ctx.fill()
+            for s in (-1, 1): ellipse(ctx, s * 8, -68, 3.5, 3.5, 0); src(ctx, '#1b1b1b'); ctx.fill()
+            ctx.new_path(); ctx.arc(0, -55, 6, 0.3, math.pi - 0.3); src(ctx, '#3a2414'); ctx.set_line_width(2.5); ctx.stroke()
         ctx.restore()
 
     def _head_path(self, ctx, cx, cy, rx, ry):
