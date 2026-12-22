@@ -80,3 +80,9 @@ jobs:
             [ "$pushed" = yes ] || { echo "::error::could not push the staged items to media"; exit 1; }
           fi
           exit $status
+      - name: Fail when today has no plans (the channel was empty 19-21 Dec 2026 while every run stayed green)
+        if: always() && github.event_name == 'schedule'
+        run: |
+          day=$(TZ=Africa/Johannesburg date +%F); missing=
+          for f in short-1 video short-2; do [ -s "onlynerds/plans/$day/$f.json" ] || missing="$missing $f"; done
+          [ -z "$missing" ] || { echo "::error title=Only Nerds has no plan for $day::Missing:$missing. The 03:41 scheduled task ended without writing them; start it again."; exit 1; }
