@@ -19,17 +19,21 @@
  ],
  "scenes": [
   {
-   "type": "lattice",
+   "type": "stat",
    "params": {
-    "kind": "square",
-    "motion": "none"
+    "value": "all aligned",
+    "label": "an ordinary magnet"
    },
    "chapter": "Magnets that agree",
    "say": "Think of a magnet as a grid of tiny arrows called spins. In an ordinary magnet, neighbors simply want to point the same way, so the whole grid settles into one tidy pattern."
   },
   {
-   "type": "network",
-   "params": {},
+   "type": "versus",
+   "params": {
+    "left": "pair that agrees",
+    "right": "pair that disagrees",
+    "mode": "spin"
+   },
    "chapter": "What is a spin glass",
    "say": "A spin glass is different. Each pair of spins is linked by a fixed rule, chosen at random. Some pairs want to agree. Others want to disagree. It's a magnet with a built-in disagreement."
   },
@@ -103,9 +107,14 @@
    "say": "To watch this happen, researchers held fifteen tiny clouds of atomic gas in beams of laser light called optical tweezers. Each cloud acted as one spin."
   },
   {
-   "type": "wave",
+   "type": "loop",
    "params": {
-    "mode": "standing"
+    "steps": [
+     "light links spins",
+     "spins shape light",
+     "light leaks out"
+    ],
+    "label": "optical cavity"
    },
    "say": "The clouds sat inside an optical cavity, a trap for light between mirrors. That light did two jobs. It carried the interactions between spins, and it leaked out information about how each spin was pointing."
   },
@@ -126,18 +135,19 @@
    "say": "They raised the power of the driving laser over six milliseconds, past the point where the spins order. A fast camera recorded the light every twenty five microseconds, in runs of about ten milliseconds."
   },
   {
-   "type": "tally",
+   "type": "bars",
    "params": {
     "values": [
-     40,
-     40,
-     40
+     300,
+     300,
+     300
     ],
     "labels": [
      "pattern 1",
      "pattern 2",
      "pattern 3"
-    ]
+    ],
+    "unit": "runs"
    },
    "say": "Each run was repeated about three hundred times, for each of three different interaction patterns. Those repeats show which arrangements the system falls into, and how often."
   },
@@ -153,9 +163,20 @@
    "say": "Soon after the transition, the tree formed. Entropy, a measure of how many arrangements are still possible, fell sharply as the spins locked in."
   },
   {
-   "type": "particles",
+   "type": "network",
    "params": {
-    "mode": "split"
+    "layers": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "labels": [
+     "root",
+     "split",
+     "shift",
+     "join"
+    ]
    },
    "chapter": "One flip at a time",
    "say": "Then came the slow part. Rare single spin flips split branches of the tree, shifted them, and joined them back together, one flip at a time."
@@ -177,7 +198,7 @@
     "value": "5",
     "label": "interaction times of slow change"
    },
-   "say": "This slow rearranging lasted for up to five interaction times, the time it takes spins to feel one another. That's how long the researchers could watch the glass reshape itself."
+   "say": "This slow rearranging lasted for up to five interaction times, the time it takes spins to feel one another."
   },
   {
    "type": "particles",
@@ -188,5 +209,5 @@
    "say": "After seven to eight milliseconds, heating took over and pushed the system back toward a disordered state. For a brief window, though, physicists saw a spin glass build its tree of states, flip by flip. It's a rare look at how a frustrated system finds its way."
   }
  ],
- "rev": 1
+ "rev": 2
 }

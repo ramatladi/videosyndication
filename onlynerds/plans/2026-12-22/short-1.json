@@ -2,24 +2,104 @@
  "format": "short",
  "field": "Biology",
  "url": "https://globalnewsflix.com/f/9e8dfe1b723d727d/zebra-finch-hearing-develops-gradually-after-hatching",
- "title": "How baby songbirds learn to hear",
+ "title": "When zebra finch chicks start to hear",
  "seo_title": "When Do Baby Birds Start Hearing? Zebra Finch Hearing After Hatching Explained",
- "hook": "A newly hatched zebra finch is almost deaf to sounds an adult bird hears easily.",
+ "hook": "A newly hatched zebra finch barely registers loud clicks that an adult bird picks up easily.",
  "summary": "When do baby birds start hearing? Explained in 3D: zebra finch chicks hatch more than 54 decibels less sensitive than adults, and their hearing switches on step by step over the first few weeks after hatching.",
- "keywords": ["when do baby birds start hearing", "zebra finch hearing", "bird hearing development", "songbird song learning", "auditory brainstem response", "can birds hear in the egg", "baby bird development", "how birds learn to sing"],
- "scenes": [
-  {"type": "stat", "params": {"value": "54 dB", "label": "less sensitive at hatching"},
-   "say": "Played loud clicks, newly hatched chicks were more than fifty four decibels less sensitive than adult birds. Their hearing has a lot of growing up to do."},
-  {"type": "loop", "params": {"steps": ["listen", "copy", "sing"], "label": "song learning"},
-   "say": "That matters, because songbirds learn their songs by listening and copying. Zebra finches hatch helpless, and some earlier research suggested embryos might already hear inside the egg."},
-  {"type": "network", "params": {"layers": [3, 5, 5, 2], "labels": ["ear", "brainstem", "brainstem", "response"]},
-   "say": "To find out, researchers measured auditory brainstem responses. That is the hearing system's combined electrical activity right after a sound. The quietest sound that still gets a response is the threshold."},
-  {"type": "curve", "params": {"kind": "decay", "x_start": "hatching", "x_label": "day 25", "y_label": "threshold", "markers": [{"x": 0.24, "label": "first responses"}, {"x": 0.4, "label": "adult clicks"}]},
-   "say": "Over the days after hatching, the threshold kept dropping, meaning the chicks could hear quieter and quieter clicks."},
-  {"type": "bars", "params": {"values": [6, 10, 22], "labels": ["first clicks", "adult clicks", "tones mature"], "unit": "days", "hide_values": true},
-   "say": "Responses to clicks first appeared four to eight days after hatching. By day ten, click thresholds matched adults. Other features, and responses to pure tones, matured around days twenty to twenty five."},
-  {"type": "versus", "params": {"left": "egg shaking", "right": "touch threshold", "mode": "size", "left_value": 1, "right_value": 3},
-   "say": "And inside the egg? Sounds did make eggs vibrate, but too weakly for the birds' touch sensors to detect. So talking to embryos with sound is very unlikely. Other species still need testing."}
+ "keywords": [
+  "when do baby birds start hearing",
+  "zebra finch hearing",
+  "bird hearing development",
+  "songbird song learning",
+  "auditory brainstem response",
+  "can birds hear in the egg",
+  "baby bird development",
+  "how birds learn to sing"
  ],
- "rev": 1
+ "scenes": [
+  {
+   "type": "stat",
+   "params": {
+    "value": "54+ dB",
+    "label": "less sensitive than adults"
+   },
+   "say": "Played loud clicks, newly hatched chicks were more than fifty four decibels less sensitive than adult birds. Their hearing has a lot of growing up to do."
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "listen",
+     "copy",
+     "sing"
+    ],
+    "label": "song learning"
+   },
+   "say": "That matters, because songbirds learn their songs by listening and copying. Zebra finches hatch helpless, and some earlier research suggested embryos might already hear inside the egg."
+  },
+  {
+   "type": "network",
+   "params": {
+    "layers": [
+     3,
+     5,
+     5,
+     2
+    ],
+    "labels": [
+     "ear",
+     "brainstem",
+     "brainstem",
+     "response"
+    ]
+   },
+   "say": "To find out, researchers measured auditory brainstem responses. That is the hearing system's combined electrical activity right after a sound. The quietest sound that still gets a response is the threshold."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "decay",
+    "x_start": "hatching",
+    "x_label": "day 10",
+    "y_label": "click threshold",
+    "markers": [
+     {
+      "x": 0.55,
+      "label": "first responses: days 4 to 8"
+     }
+    ]
+   },
+   "say": "The first click responses appeared four to eight days after hatching. From there the threshold kept dropping, so the chicks heard quieter and quieter clicks, until by day ten it matched adult birds."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     6,
+     10,
+     22
+    ],
+    "labels": [
+     "first clicks: day 4-8",
+     "adult clicks: day 10",
+     "tones + more: day 20-25"
+    ],
+    "unit": "",
+    "hide_values": true
+   },
+   "say": "But hearing wasn't finished. Other features of the click response, and responses to pure tones, only matured around days twenty to twenty five."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "egg shaking",
+    "right": "touch threshold",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 3
+   },
+   "say": "And inside the egg? Sounds did make eggs vibrate, but too weakly for the birds' touch sensors to detect. So talking to embryos with sound is very unlikely. Other species still need testing."
+  }
+ ],
+ "rev": 2
 }

@@ -14,63 +14,60 @@
   "synthetic aperture radar",
   "snow depth measurement",
   "X-band radar",
-  "avalanche snow layers"
+  "snow science"
  ],
  "scenes": [
   {
-   "type": "surface",
-   "params": {
-    "shape": "landscape",
-    "x_label": "slope",
-    "y_label": "slope"
-   },
-   "say": "Snow on a mountain builds up in layers. Measuring them over wide areas is hard, because a snowpit only shows you one single spot."
-  },
-  {
    "type": "versus",
    "params": {
-    "left": "snowpit",
-    "right": "radar map",
+    "left": "snowpit: one spot",
+    "right": "whole slope",
     "mode": "size",
     "left_value": 1,
     "right_value": 4
    },
-   "say": "Radar tomography can do better. It builds a three D picture by combining radar observations made from many different positions."
+   "say": "Snow on a mountain builds up in layers. Measuring them over wide areas is hard, because a snowpit only shows you one single spot."
+  },
+  {
+   "type": "orbits",
+   "params": {
+    "count": 3,
+    "center_label": "snowpack",
+    "labels": [
+     "view 1",
+     "view 2",
+     "view 3"
+    ]
+   },
+   "say": "Radar tomography can do better. It builds a three D picture by combining radar observations of the same snow, made from many different positions."
   },
   {
    "type": "stat",
    "params": {
     "value": "400 MHz",
-    "label": "radar bandwidth"
+    "label": "radar bandwidth used"
    },
-   "say": "The catch: earlier ground radars needed several gigahertz of bandwidth, far more than the X band radars on aircraft and satellites. This test used just four hundred megahertz."
+   "say": "The catch: earlier ground radars needed several gigahertz of bandwidth, far more than the X band radars on aircraft and satellites. This test, flown on a drone in the Italian Alps, used just four hundred megahertz."
   },
   {
-   "type": "curve",
+   "type": "loop",
    "params": {
-    "kind": "step",
-    "x_start": "snow surface",
-    "x_label": "ground",
-    "y_label": "layer",
-    "markers": [
-     {
-      "x": 0.35,
-      "label": "boundary"
-     },
-     {
-      "x": 0.7,
-      "label": "boundary"
-     }
-    ]
+    "steps": [
+     "assume a few layers",
+     "compare echoes",
+     "adjust boundaries"
+    ],
+    "label": "sparse fit"
    },
    "say": "The trick is a simple model. Treat the snowpack as a few roughly parallel boundaries between layers, each echoing radar back, and search only for those. That extra knowledge fills in what the narrow bandwidth can't resolve."
   },
   {
-   "type": "wave",
+   "type": "stat",
    "params": {
-    "mode": "interference"
+    "value": "5 m x 5 m",
+    "label": "map resolution"
    },
-   "say": "The team flew the radar on a drone in the Italian Alps, then checked the results against snowpits and a ground based radar."
+   "say": "Checked against snowpits and a ground based radar, it mapped buried layers in patches about five meters by five meters."
   },
   {
    "type": "bars",
@@ -80,14 +77,14 @@
      15
     ],
     "labels": [
-     "surface seen: under 5",
-     "surface missed: 15"
+     "top seen: under 5 cm",
+     "top missed: 15 cm"
     ],
-    "unit": "cm",
+    "unit": "",
     "hide_values": true
    },
-   "say": "It mapped buried layers in patches about five meters by five meters. Snow depth was off by under five centimeters when the top surface was detected, and about fifteen when dry, weakly reflecting snow hid it."
+   "say": "Snow depth was off by under five centimeters when the top surface was detected, and by about fifteen centimeters when dry, weakly reflecting snow hid it."
   }
  ],
- "rev": 1
+ "rev": 2
 }
