@@ -1,0 +1,192 @@
+{
+ "format": "long",
+ "field": "Quantum Technology",
+ "url": "https://globalnewsflix.com/f/29b0a0e0bf22e143/researchers-watch-a-spin-glass-form-one-flip-at-a-time",
+ "title": "Watching a spin glass freeze, flip by flip",
+ "seo_title": "What Is a Spin Glass? Physicists Watch One Form, One Spin Flip at a Time",
+ "hook": "Some magnets can never fully settle down. Physicists just watched one freeze, one flip at a time.",
+ "summary": "What is a spin glass? Explained in 3D: frustrated magnets get stuck in a rugged energy landscape, and an experiment with fifteen atomic gases in an optical cavity watched their predicted tree of states form, one spin flip at a time.",
+ "keywords": [
+  "what is a spin glass",
+  "spin glass explained",
+  "frustrated magnet",
+  "ultrametricity",
+  "energy landscape physics",
+  "optical cavity atoms",
+  "optical tweezers experiment",
+  "complex systems physics",
+  "quantum simulation"
+ ],
+ "scenes": [
+  {
+   "type": "lattice",
+   "params": {
+    "kind": "square",
+    "motion": "none"
+   },
+   "chapter": "Magnets that agree",
+   "say": "Think of a magnet as a grid of tiny arrows called spins. In an ordinary magnet, neighbors simply want to point the same way, so the whole grid settles into one tidy pattern."
+  },
+  {
+   "type": "network",
+   "params": {},
+   "chapter": "What is a spin glass",
+   "say": "A spin glass is different. Each pair of spins is linked by a fixed rule, chosen at random. Some pairs want to agree. Others want to disagree. It's a magnet with a built-in disagreement."
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "A agrees with B",
+     "B agrees with C",
+     "C opposes A"
+    ],
+    "label": "frustrated"
+   },
+   "say": "Those rules frustrate one another. Follow them around a loop and one is always broken. No arrangement can satisfy every interaction at once."
+  },
+  {
+   "type": "surface",
+   "params": {
+    "shape": "landscape",
+    "ball": true,
+    "x_label": "arrangement",
+    "y_label": "arrangement"
+   },
+   "chapter": "A rugged landscape",
+   "say": "So the system gets stuck. Picture a rugged landscape of energy with countless valleys. As it cools, the spin glass drops into one valley and can't easily climb out to find a better one."
+  },
+  {
+   "type": "network",
+   "params": {
+    "layers": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "labels": [
+     "start",
+     "branch",
+     "branch",
+     "states"
+    ]
+   },
+   "chapter": "A tree of states",
+   "say": "Theory predicts something elegant about those valleys. The frozen arrangements should organize like a family tree, with big branches splitting into smaller and smaller ones."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     3,
+     5,
+     5
+    ],
+    "labels": [
+     "A to B",
+     "A to C",
+     "B to C"
+    ],
+    "unit": "",
+    "hide_values": true
+   },
+   "say": "That tree has a strange rule, called ultrametric. Pick any three arrangements and measure how different each pair is. The two largest differences always come out equal."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "15",
+    "label": "atomic gases as spins"
+   },
+   "chapter": "The experiment",
+   "say": "To watch this happen, researchers held fifteen tiny clouds of atomic gas in beams of laser light called optical tweezers. Each cloud acted as one spin."
+  },
+  {
+   "type": "wave",
+   "params": {
+    "mode": "standing"
+   },
+   "say": "The clouds sat inside an optical cavity, a trap for light between mirrors. That light did two jobs. It carried the interactions between spins, and it leaked out information about how each spin was pointing."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "linear",
+    "x_start": "0 ms",
+    "x_label": "6 ms",
+    "y_label": "pump power",
+    "markers": [
+     {
+      "x": 0.6,
+      "label": "transition"
+     }
+    ]
+   },
+   "say": "They raised the power of the driving laser over six milliseconds, past the point where the spins order. A fast camera recorded the light every twenty five microseconds, in runs of about ten milliseconds."
+  },
+  {
+   "type": "tally",
+   "params": {
+    "values": [
+     40,
+     40,
+     40
+    ],
+    "labels": [
+     "pattern 1",
+     "pattern 2",
+     "pattern 3"
+    ]
+   },
+   "say": "Each run was repeated about three hundred times, for each of three different interaction patterns. Those repeats show which arrangements the system falls into, and how often."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "decay",
+    "x_start": "transition",
+    "x_label": "later",
+    "y_label": "entropy"
+   },
+   "chapter": "The tree appears",
+   "say": "Soon after the transition, the tree formed. Entropy, a measure of how many arrangements are still possible, fell sharply as the spins locked in."
+  },
+  {
+   "type": "particles",
+   "params": {
+    "mode": "split"
+   },
+   "chapter": "One flip at a time",
+   "say": "Then came the slow part. Rare single spin flips split branches of the tree, shifted them, and joined them back together, one flip at a time."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "backbone: holds",
+    "right": "loose spins: flip",
+    "mode": "size",
+    "left_value": 2,
+    "right_value": 1
+   },
+   "say": "Not every spin joined in. A backbone of strongly constrained spins stayed put once ordered. The branching came from weakly constrained spins, the ones with the least pulling on them."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "5",
+    "label": "interaction times of slow change"
+   },
+   "say": "This slow rearranging lasted for up to five interaction times, the time it takes spins to feel one another. That's how long the researchers could watch the glass reshape itself."
+  },
+  {
+   "type": "particles",
+   "params": {
+    "mode": "gas"
+   },
+   "chapter": "Melting back",
+   "say": "After seven to eight milliseconds, heating took over and pushed the system back toward a disordered state. For a brief window, though, physicists saw a spin glass build its tree of states, flip by flip. It's a rare look at how a frustrated system finds its way."
+  }
+ ],
+ "rev": 1
+}

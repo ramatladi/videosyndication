@@ -1,0 +1,93 @@
+{
+ "format": "short",
+ "field": "Electronics",
+ "url": "https://globalnewsflix.com/f/1e7800df83f5a146/radar-maps-layers-inside-alpine-snow",
+ "title": "Radar that sees the layers inside snow",
+ "seo_title": "How Radar Sees Inside Snow: Drone Radar Maps Snowpack Layers in the Alps",
+ "hook": "How do you see the layers inside a mountain's snow without digging a single hole?",
+ "summary": "How radar sees inside snow, explained in 3D: a drone-mounted X-band radar in the Italian Alps mapped buried snowpack layers at about 5 by 5 meter resolution, using a new radar tomography method.",
+ "keywords": [
+  "how radar sees inside snow",
+  "snowpack layers",
+  "radar tomography explained",
+  "drone radar",
+  "synthetic aperture radar",
+  "snow depth measurement",
+  "X-band radar",
+  "avalanche snow layers"
+ ],
+ "scenes": [
+  {
+   "type": "surface",
+   "params": {
+    "shape": "landscape",
+    "x_label": "slope",
+    "y_label": "slope"
+   },
+   "say": "Snow on a mountain builds up in layers. Measuring them over wide areas is hard, because a snowpit only shows you one single spot."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "snowpit",
+    "right": "radar map",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 4
+   },
+   "say": "Radar tomography can do better. It builds a three D picture by combining radar observations made from many different positions."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "400 MHz",
+    "label": "radar bandwidth"
+   },
+   "say": "The catch: earlier ground radars needed several gigahertz of bandwidth, far more than the X band radars on aircraft and satellites. This test used just four hundred megahertz."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "step",
+    "x_start": "snow surface",
+    "x_label": "ground",
+    "y_label": "layer",
+    "markers": [
+     {
+      "x": 0.35,
+      "label": "boundary"
+     },
+     {
+      "x": 0.7,
+      "label": "boundary"
+     }
+    ]
+   },
+   "say": "The trick is a simple model. Treat the snowpack as a few roughly parallel boundaries between layers, each echoing radar back, and search only for those. That extra knowledge fills in what the narrow bandwidth can't resolve."
+  },
+  {
+   "type": "wave",
+   "params": {
+    "mode": "interference"
+   },
+   "say": "The team flew the radar on a drone in the Italian Alps, then checked the results against snowpits and a ground based radar."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     5,
+     15
+    ],
+    "labels": [
+     "surface seen: under 5",
+     "surface missed: 15"
+    ],
+    "unit": "cm",
+    "hide_values": true
+   },
+   "say": "It mapped buried layers in patches about five meters by five meters. Snow depth was off by under five centimeters when the top surface was detected, and about fifteen when dry, weakly reflecting snow hid it."
+  }
+ ],
+ "rev": 1
+}
