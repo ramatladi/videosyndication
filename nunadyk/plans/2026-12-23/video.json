@@ -1,0 +1,296 @@
+{
+ "format": "long",
+ "audience": "primary",
+ "date": "2026-12-23",
+ "rev": 1,
+ "title": "Hummingbirds can fly backwards!",
+ "seo_title": "Fun Facts for Kids: Hummingbirds, the Biggest Volcano on Mars and Baobabs, Plus a Quiz",
+ "hook": "Which bird can fly backwards? Where is the biggest volcano we know of? And how old can a tree grow? Here are three fun facts for primary school, and then a quiz!",
+ "summary": "Fun facts for kids, for primary school: hummingbirds can hover, fly upside down for a moment and even fly backwards; Olympus Mons on Mars is the biggest volcano known in the solar system, about three times as tall as Mount Everest; and some baobab trees in Limpopo, South Africa, are about 2,000 years old. Then try a five-question kids quiz about birds, bees, planets, continents and trees.",
+ "keywords": [
+  "fun facts for kids",
+  "can hummingbirds fly backwards",
+  "hummingbird facts for kids",
+  "Olympus Mons biggest volcano",
+  "Mars facts for kids",
+  "baobab tree facts",
+  "quiz for kids",
+  "primary school quiz",
+  "general knowledge quiz for kids",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-23/",
+ "sources": [
+  {
+   "name": "BBC Wildlife (Discover Wildlife)",
+   "url": "https://www.discoverwildlife.com/animal-facts/facts-about-hummingbirds"
+  },
+  {
+   "name": "NASA Science",
+   "url": "https://science.nasa.gov/mars/facts/olympus-mons/"
+  },
+  {
+   "name": "SANBI PlantZAfrica",
+   "url": "https://pza.sanbi.org/node/9652"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "versus",
+   "params": {
+    "mode": "spin",
+    "left": "flying forwards",
+    "right": "flying backwards",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "Fact one is about a very special bird. Hummingbirds are tiny birds with an amazing trick. They can hover in one spot, like a little helicopter, fly upside down for a moment, and even fly backwards! No other birds can fly backwards.",
+   "chapter": "Hummingbirds fly backwards"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     50,
+     80
+    ],
+    "labels": [
+     "slower wings",
+     "faster wings"
+    ],
+    "unit": "flaps a second"
+   },
+   "say": "Their wings are super fast, too. Many hummingbirds flap their wings fifty to eighty times every second. So by the time you count to one, a hummingbird has already flapped its wings fifty times or more!",
+   "chapter": "Super fast wings"
+  },
+  {
+   "type": "wave",
+   "params": {
+    "mode": "standing",
+    "label": "hum"
+   },
+   "say": "Their wings flap so fast that they hum, a bit like a buzzing bee. That humming sound is how hummingbirds got their name! Listen out for it if you ever see one.",
+   "chapter": "Why they hum"
+  },
+  {
+   "type": "orbits",
+   "params": {
+    "count": 2,
+    "center_label": "Sun",
+    "center_color": "amber",
+    "labels": [
+     "Earth",
+     "Mars"
+    ]
+   },
+   "say": "Fact two takes us far away, into space, to the red planet, Mars. Mars has a giant volcano called Olympus Mons. It is the largest volcano known in our whole solar system!",
+   "chapter": "A giant volcano on Mars"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     1,
+     3
+    ],
+    "labels": [
+     "Mount Everest",
+     "Olympus Mons"
+    ],
+    "hide_values": true
+   },
+   "say": "How tall is it? Olympus Mons is about twenty-seven kilometres high. That is about three times as tall as Mount Everest, the highest mountain on Earth. Next to Olympus Mons, even Everest would look small!",
+   "chapter": "Three times as tall as Everest"
+  },
+  {
+   "type": "surface",
+   "params": {
+    "shape": "gaussian",
+    "x_label": "more than 600 km wide"
+   },
+   "say": "And it is very wide, too. At the bottom, Olympus Mons is more than six hundred kilometres across. So Olympus Mons is very tall and very wide. A real giant!",
+   "chapter": "Very, very wide"
+  },
+  {
+   "type": "globe",
+   "params": {
+    "points": 1,
+    "seed": 23,
+    "label": "Limpopo, South Africa"
+   },
+   "say": "Fact three is about a tree from right here in South Africa. Baobabs are huge trees with very thick trunks. In South Africa, they grow wild only in the warm parts of Limpopo. Have you ever seen one? They are hard to miss!",
+   "chapter": "Baobab trees in Limpopo"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "2,000",
+    "label": "years old"
+   },
+   "say": "A big baobab with a trunk ten metres across may be around two thousand years old. Just imagine a tree that has been growing for two thousand years! It was already old long before your great, great grandparents were born.",
+   "chapter": "Two thousand years old"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "a big tree",
+    "right": "Sagole Baobab",
+    "left_value": 1,
+    "right_value": 2
+   },
+   "say": "And the biggest tree in all of South Africa? It is a baobab too, called the Sagole Baobab, and it grows in Limpopo. Now it is quiz time! Listen carefully, say your answer out loud, and keep count of your score.",
+   "chapter": "The Sagole Baobab"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which bird can fly backwards?",
+    "options": [
+     "Ostrich",
+     "Hummingbird",
+     "Penguin",
+     "Eagle"
+    ],
+    "answer": 1
+   },
+   "say": "Question one. Which bird can fly backwards? Is it an ostrich, a hummingbird, a penguin, or an eagle? Have a think.",
+   "chapter": "Question 1: birds"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which bird can fly backwards?",
+    "options": [
+     "Ostrich",
+     "Hummingbird",
+     "Penguin",
+     "Eagle"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is Hummingbird! Hummingbirds can hover and fly backwards. No other birds can do this.",
+   "chapter": "Question 1: birds"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "What sweet food do honeybees make?",
+    "options": [
+     "Jam",
+     "Milk",
+     "Butter",
+     "Honey"
+    ],
+    "answer": 3
+   },
+   "say": "Question two. What sweet food do honeybees make? Is it jam, milk, butter, or honey? Have a think.",
+   "chapter": "Question 2: honeybees"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "What sweet food do honeybees make?",
+    "options": [
+     "Jam",
+     "Milk",
+     "Butter",
+     "Honey"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is Honey! Honeybees make honey from the nectar they collect from flowers. Yum!",
+   "chapter": "Question 2: honeybees"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which planet is famous for its big, bright rings?",
+    "options": [
+     "Saturn",
+     "Mars",
+     "Mercury",
+     "Venus"
+    ],
+    "answer": 0
+   },
+   "say": "Question three. Which planet is famous for its big, bright rings? Is it Saturn, Mars, Mercury, or Venus? Have a think.",
+   "chapter": "Question 3: planets"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which planet is famous for its big, bright rings?",
+    "options": [
+     "Saturn",
+     "Mars",
+     "Mercury",
+     "Venus"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is Saturn! Saturn has the biggest and brightest rings in our solar system. They are made of ice and rock.",
+   "chapter": "Question 3: planets"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which is the largest continent on Earth?",
+    "options": [
+     "Africa",
+     "Europe",
+     "Asia",
+     "Australia"
+    ],
+    "answer": 2
+   },
+   "say": "Question four. Which is the largest continent on Earth? Is it Africa, Europe, Asia, or Australia? Have a think.",
+   "chapter": "Question 4: continents"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which is the largest continent on Earth?",
+    "options": [
+     "Africa",
+     "Europe",
+     "Asia",
+     "Australia"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is Asia! Asia is the largest continent. It has the most land and the most people.",
+   "chapter": "Question 4: continents"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which huge African tree is known for its very thick trunk?",
+    "options": [
+     "Pine",
+     "Baobab",
+     "Palm",
+     "Oak"
+    ],
+    "answer": 1
+   },
+   "say": "Last question! Which huge African tree is known for its very thick trunk? Is it a pine, a baobab, a palm, or an oak? Have a think.",
+   "chapter": "Question 5: trees"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which huge African tree is known for its very thick trunk?",
+    "options": [
+     "Pine",
+     "Baobab",
+     "Palm",
+     "Oak"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is Baobab! The baobab has a very thick trunk, and it can live for thousands of years. It grows wild in Limpopo. So, how many did you get right?",
+   "chapter": "Question 5: trees"
+  }
+ ]
+}

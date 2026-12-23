@@ -1,0 +1,100 @@
+{
+ "format": "short",
+ "audience": "high-school",
+ "date": "2026-12-23",
+ "rev": 1,
+ "title": "Water boils at a lower temperature high up",
+ "seo_title": "Why Does Water Boil at a Lower Temperature High Up? Science Facts and a Quick Quiz",
+ "hook": "Did you know that on top of Mount Everest, water boils at only about seventy-two degrees Celsius?",
+ "summary": "Science fun facts for high school: why water boils at a lower temperature high up. At sea level water boils at 100 °C, in Denver (about 1.6 km up) at about 94 °C, and on top of Mount Everest at only about 72 °C, because the air pressure is lower. Then try a quick science quiz question.",
+ "keywords": [
+  "why does water boil at a lower temperature at high altitude",
+  "boiling point of water on Mount Everest",
+  "boiling point and air pressure",
+  "science facts for teens",
+  "high school science quiz",
+  "fun facts",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-23/",
+ "sources": [
+  {
+   "name": "Pew Research Center",
+   "url": "https://www.pewresearch.org/short-reads/2015/09/14/does-waters-boiling-point-change-with-altitude-americans-arent-sure/"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "molecule",
+   "params": {
+    "preset": "water"
+   },
+   "say": "We all learn that water boils at one hundred degrees Celsius. But that is only true at sea level. Go higher up, and water boils at a lower temperature."
+  },
+  {
+   "type": "globe",
+   "params": {
+    "points": 0,
+    "atmosphere": true,
+    "label": "less air higher up"
+   },
+   "say": "Why? Higher up, the air pressure is lower. With less air pressing down, water molecules escape into vapour more easily, so the water boils sooner."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     72,
+     94,
+     100
+    ],
+    "labels": [
+     "Mount Everest",
+     "Denver",
+     "sea level"
+    ],
+    "unit": "°C"
+   },
+   "say": "In Denver, about one point six kilometres above sea level, water boils at about ninety-four degrees. And at the top of Mount Everest, it boils at only about seventy-two degrees!"
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "decay",
+    "x_start": "sea level",
+    "x_label": "higher up",
+    "y_label": "boiling point"
+   },
+   "say": "So the higher you climb, the lower the boiling point. Now, a quick question for you."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Why does water boil at a lower temperature on a high mountain?",
+    "options": [
+     "The air pressure is lower",
+     "The water is colder",
+     "There is more oxygen",
+     "Gravity is much stronger"
+    ],
+    "answer": 0
+   },
+   "say": "Why does water boil at a lower temperature on a high mountain? Is it because the air pressure is lower, the water is colder, there is more oxygen, or gravity is much stronger? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Why does water boil at a lower temperature on a high mountain?",
+    "options": [
+     "The air pressure is lower",
+     "The water is colder",
+     "There is more oxygen",
+     "Gravity is much stronger"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is the air pressure is lower. Lower air pressure means water molecules escape into vapour more easily, so water boils at a lower temperature."
+  }
+ ]
+}
