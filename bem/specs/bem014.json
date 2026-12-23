@@ -1,0 +1,433 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9031,
+ "slug": "bem014",
+ "format": "video",
+ "title": "The Notebooks",
+ "scene": "notebook_flat",
+ "target_seconds": 128,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr013.master.wav",
+ "music_offset": 30,
+ "music_bpm": 120,
+ "dilemma": "manifesting (write it down and wait for the universe) vs asking (go out and ask for what you want)",
+ "youtube_title": "My friend writes 'I have a girlfriend' 100 times a night. Then box 38 arrived 📦",
+ "description": "Ezra writes his wishes in notebooks every night and waits for the universe. His best friend Tamsin just asks. A night out with pizza, karaoke and no cab puts both methods to the test. Then box thirty-eight arrives.\nMoral: the universe helps, but somebody still has to ask.\nMusic: \"Sunbird Valley\" by Aurelle Vane (Mirage Tropical Records)\n\n#memes #comedy #cartoon #friends #dating",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "manifesting",
+  "dating",
+  "best friends",
+  "karaoke",
+  "new year",
+  "animation"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "ezra",
+   "name": "Ezra",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "curly",
+    "color": "#212121"
+   },
+   "top": {
+    "color": "#9ccc65",
+    "pattern": "stripes",
+    "pattern_color": "#f1f8e9"
+   },
+   "bottom": "#33691e",
+   "accessories": [
+    "glasses:#212121"
+   ]
+  },
+  {
+   "id": "tamsin",
+   "name": "Tamsin",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "ponytail",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#26c6da",
+    "pattern": "hoodie"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "scarf:#ffca28",
+    "beanie:#e53935"
+   ]
+  },
+  {
+   "id": "noa",
+   "name": "Noa",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "bun",
+    "color": "#6d4c41"
+   },
+   "top": {
+    "color": "#ff7043",
+    "pattern": "suit",
+    "pattern_color": "#ffe0b2"
+   },
+   "bottom": "#455a64",
+   "accessories": [
+    "cap:#00897b"
+   ]
+  },
+  {
+   "id": "parcel",
+   "name": "Box 38",
+   "kind": "mascot",
+   "shape": "box",
+   "color": "#c8a165",
+   "eye": "big",
+   "scale": 0.5
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Every night, Ezra writes, I have a girlfriend, a hundred times in a notebook. He does not have a girlfriend.",
+   "scene": "notebook_flat",
+   "cast": [
+    "ezra",
+    "tamsin"
+   ],
+   "shot": "W",
+   "props": {
+    "ezra": "papers"
+   },
+   "face": {
+    "ezra": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "tamsin": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "It's called manifesting. Thirty-seven notebooks so far. The universe hasn't replied, but Ezra says it's very busy.",
+   "shot": "ezra",
+   "acts": {
+    "ezra": "arms_up"
+   },
+   "face": {
+    "ezra": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "His best friend Tamsin believes in a different method. It's called asking.",
+   "shot": "tamsin",
+   "acts": {
+    "tamsin": "shrug"
+   },
+   "face": {
+    "tamsin": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Ezra says asking is for people who don't trust the universe. Tamsin says the universe has never once bought her a pizza.",
+   "shot": "TWO",
+   "who": [
+    "ezra",
+    "tamsin"
+   ],
+   "acts": {
+    "ezra": "point"
+   },
+   "face": {
+    "ezra": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "tamsin": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So she took him out to prove it. At the pizza place, Tamsin asked for extra garlic knots. She got extra garlic knots.",
+   "scene": "pizza_shop",
+   "shot": "tamsin",
+   "acts": {
+    "tamsin": "arms_up"
+   },
+   "face": {
+    "tamsin": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Ezra closed his eyes and manifested extra garlic knots. He got the bill.",
+   "shot": "ezra",
+   "props": {
+    "ezra": "envelope"
+   },
+   "face": {
+    "ezra": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "At karaoke, Ezra stood very still, waiting for the universe to send him a duet partner.",
+   "scene": "karaoke_room",
+   "shot": "ezra",
+   "acts": {
+    "ezra": "think"
+   },
+   "face": {
+    "ezra": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Tamsin just asked the whole room. The whole room said yes.",
+   "shot": "TWO",
+   "who": [
+    "tamsin",
+    "ezra"
+   ],
+   "acts": {
+    "tamsin": "wave"
+   },
+   "face": {
+    "tamsin": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "ezra": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Everybody sang. Everybody danced. Ezra danced too, with his eyes shut, still manifesting, mostly in the wrong direction.",
+   "shot": "W",
+   "face": {
+    "ezra": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "tamsin": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 14
+  },
+  {
+   "spk": "nar",
+   "text": "Midnight. Snow. No cab anywhere. Ezra stared at the empty street and manifested very, very hard.",
+   "scene": "cab_curb",
+   "shot": "ezra",
+   "acts": {
+    "ezra": "think"
+   },
+   "face": {
+    "ezra": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Tamsin raised one hand, and a cab pulled up. Ezra said, no thanks. He was manifesting his own.",
+   "shot": "TWO",
+   "who": [
+    "tamsin",
+    "ezra"
+   ],
+   "acts": {
+    "tamsin": "wave"
+   },
+   "face": {
+    "tamsin": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "ezra": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "He walked home. It took two hours. Very good manifesting weather.",
+   "shot": "ezra",
+   "face": {
+    "ezra": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Next morning, the doorbell. It was Noa, the delivery driver, with box number thirty-eight. More notebooks.",
+   "scene": "notebook_flat",
+   "cast": [
+    "ezra",
+    "noa",
+    "parcel"
+   ],
+   "shot": "W",
+   "face": {
+    "ezra": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "noa": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "parcel": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Noa had delivered every one of those thirty-eight boxes. Noa had been wondering when he'd ask.",
+   "shot": "TWO",
+   "who": [
+    "ezra",
+    "noa"
+   ],
+   "acts": {
+    "noa": "hips"
+   },
+   "face": {
+    "noa": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "ezra": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He didn't. So Noa asked. Ezra said yes so fast, he dropped box thirty-eight.",
+   "shot": "W",
+   "acts": {
+    "noa": "wave"
+   },
+   "face": {
+    "ezra": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "noa": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "parcel": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "ezra",
+    "parcel"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Ezra still says manifesting works. And technically, it did. You just have to order a lot of notebooks.",
+   "shot": "W",
+   "acts": {
+    "ezra": "arms_up"
+   },
+   "face": {
+    "ezra": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "noa": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "parcel": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}

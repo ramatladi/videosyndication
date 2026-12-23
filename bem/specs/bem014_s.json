@@ -1,0 +1,314 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9030,
+ "slug": "bem014_s",
+ "format": "short",
+ "title": "The Wrapping",
+ "scene": "gift_shop",
+ "target_seconds": 78,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr012.master.wav",
+ "music_offset": 30,
+ "music_bpm": 122,
+ "dilemma": "presentation (the wrapping is the gift) vs use (a gift is for using, not admiring)",
+ "youtube_title": "My wife wrapped a gift so perfectly nobody opened it for 3 years 🎀 #shorts",
+ "description": "Marisol spends forty dollars wrapping a ten dollar present. Bodhi wraps his in a sock. One gets opened in two seconds; the other is too beautiful to touch.\nMoral: a gift is for using, but Marisol's wrapping is still incredible.\nMusic: \"Lantern Coast\" by Saltglass Society (Mirage Tropical Records)\n\n#memes #comedy #cartoon #christmas #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "gift wrapping",
+  "christmas morning",
+  "married life",
+  "presents",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "marisol",
+   "name": "Marisol",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "long",
+    "color": "#4e2a1a"
+   },
+   "top": {
+    "color": "#ec407a",
+    "pattern": "stripes",
+    "pattern_color": "#fff59d"
+   },
+   "bottom": "#311b92",
+   "accessories": [
+    "bow:#ffd54f"
+   ]
+  },
+  {
+   "id": "bodhi",
+   "name": "Bodhi",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "mohawk",
+    "color": "#ff8f00"
+   },
+   "top": {
+    "color": "#00897b",
+    "pattern": "hoodie"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "beard:#ff8f00",
+    "glasses:#212121"
+   ]
+  },
+  {
+   "id": "box",
+   "name": "The Perfect Present",
+   "kind": "mascot",
+   "shape": "gift",
+   "color": "#f5f5f5",
+   "ribbon": "#d4a017",
+   "eye": "big",
+   "scale": 0.7
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Marisol spent forty dollars on wrapping paper. For a ten dollar present.",
+   "scene": "gift_shop",
+   "cast": [
+    "marisol",
+    "box"
+   ],
+   "shot": "W",
+   "acts": {
+    "marisol": "hips"
+   },
+   "face": {
+    "marisol": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "box": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Her rule: the wrapping is the gift. She once gift-wrapped a gift-wrapping kit.",
+   "shot": "marisol",
+   "face": {
+    "marisol": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Her husband Bodhi wraps presents in whatever is nearby. This year, a sock. He thinks a gift is for using, not admiring.",
+   "cast": [
+    "marisol",
+    "bodhi"
+   ],
+   "shot": "TWO",
+   "who": [
+    "marisol",
+    "bodhi"
+   ],
+   "props": {
+    "bodhi": "socks"
+   },
+   "face": {
+    "marisol": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "bodhi": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Christmas morning. Bodhi's sock was ripped open in two seconds. Inside: a mug. Everybody loved the mug.",
+   "scene": "swap_room",
+   "shot": "TWO",
+   "who": [
+    "marisol",
+    "bodhi"
+   ],
+   "props": {
+    "bodhi": "mug"
+   },
+   "face": {
+    "bodhi": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "marisol": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Marisol's present just sat there, gleaming. Nobody dared touch it. It looked like it belonged in a museum.",
+   "cast": [
+    "bodhi",
+    "box"
+   ],
+   "shot": "W",
+   "acts": {
+    "bodhi": "think"
+   },
+   "face": {
+    "bodhi": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "box": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So the family did what you do with art. They gave it the place of honour, and never opened it.",
+   "shot": "box",
+   "face": {
+    "box": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Three Christmases in a row, the whole family danced around it, very carefully, like it might go off.",
+   "shot": "W",
+   "face": {
+    "bodhi": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "box": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "This year, Bodhi finally opened it. Inside: a gift card. It had expired two Christmases ago.",
+   "cast": [
+    "bodhi",
+    "marisol"
+   ],
+   "shot": "TWO",
+   "who": [
+    "bodhi",
+    "marisol"
+   ],
+   "props": {
+    "bodhi": "envelope"
+   },
+   "face": {
+    "bodhi": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "marisol": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "bodhi"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Marisol stared at it for a long time. Bodhi did not say anything. He didn't have to.",
+   "shot": "TWO",
+   "who": [
+    "bodhi",
+    "marisol"
+   ],
+   "acts": {
+    "bodhi": "shrug"
+   },
+   "face": {
+    "marisol": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "bodhi": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So Marisol wrapped the expired card back up. It looked incredible.",
+   "cast": [
+    "marisol",
+    "box"
+   ],
+   "shot": "W",
+   "acts": {
+    "marisol": "arms_up"
+   },
+   "face": {
+    "marisol": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "box": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  }
+ ]
+}

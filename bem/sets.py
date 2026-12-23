@@ -15,7 +15,8 @@ NEW = ['food_truck', 'laundromat', 'rooftop_night', 'gym', 'backyard', 'arcade',
        'new_year_flat', 'lights_day', 'lights_night', 'lights_dark',   # added 18 Dec 2026
        'boutique', 'thrift_shop', 'xmas_lounge', 'wrap_den', 'fireplace_room', 'ski_lodge', 'ski_slope',   # added 19 Dec 2026
        'sled_hill', 'tree_lot', 'snow_ditch', 'cafe', 'plaza_night', 'xmas_office', 'beach_resort',   # added 21 Dec 2026
-       'bakery', 'bakery_boxes', 'hotel_lobby', 'hotel_kitchen', 'hotel_kitchen_boxes', 'xmas_kitchen', 'kitchen_1985', 'car_lot', 'grandma_drive']   # added 22 Dec 2026
+       'bakery', 'bakery_boxes', 'hotel_lobby', 'hotel_kitchen', 'hotel_kitchen_boxes', 'xmas_kitchen', 'kitchen_1985', 'car_lot', 'grandma_drive',   # added 22 Dec 2026
+       'gift_shop', 'swap_room', 'dad_den', 'dad_den_dark', 'tiny_flat', 'pizza_shop', 'karaoke_room', 'cab_curb', 'notebook_flat']   # added 23 Dec 2026
 FRONT = ['wash_drive_rain', 'wash_street', 'boat_evening']   # sets with something in front of the cast (draw_front below)
 
 
@@ -241,6 +242,31 @@ def _steel_kitchen(ctx, t, boxes=False):
         ctx.move_to(800, 560); ctx.line_to(900, 600); ctx.line_to(900, 1250); ctx.line_to(800, 1250); ctx.close_path(); fs(ctx, '#cfd8dc', lw=6)   # the open door
     vgrad(ctx, FLOOR_Y, Y1, '#b0bec5', '#90a4ae')
     for k in range(-5, 16): ctx.move_to(k * 140, FLOOR_Y); ctx.line_to(k * 140 - 200, Y1); src(ctx, '#ffffff', 0.15); ctx.set_line_width(4); ctx.stroke()
+
+
+def _notebooks(ctx, x, y, n, seed):
+    """a leaning tower of plain notebooks (no lettering), bottom at y"""
+    r = random.Random(seed); cols = ['#e53935', '#1e88e5', '#43a047', '#fdd835', '#8e24aa', '#fb8c00']
+    for k in range(n):
+        w = r.uniform(130, 170); dx = r.uniform(-14, 14)
+        rrect(ctx, x - w / 2 + dx, y - (k + 1) * 34, w, 32, 5); fs(ctx, cols[(k + seed) % 6], lw=4)
+        ctx.rectangle(x - w / 2 + dx + 10, y - (k + 1) * 34 + 6, 8, 20); src(ctx, '#ffffff', 0.8); ctx.fill()
+
+
+def _tv(ctx, x, y, w, h, t, on=True):
+    """a wall TV; when on it shows a calm cartoon lake with a bobbing float and a jumping fish (no lettering)"""
+    rrect(ctx, x - 14, y - 14, w + 28, h + 28, 16); fs(ctx, '#212121', lw=7)
+    if on:
+        ctx.save(); ctx.rectangle(x, y, w, h); ctx.clip()
+        vgrad(ctx, y, y + h * 0.5, '#81d4fa', '#e1f5fe', x, x + w); vgrad(ctx, y + h * 0.5, y + h, '#0288d1', '#01579b', x, x + w)
+        ctx.arc(x + w * 0.5, y + h * 0.5 + 6 * math.sin(t * 3), 14, 0, 6.3); fs(ctx, '#e53935', lw=4)
+        ph = (t * 0.6) % 1; fx = x + w * (0.15 + 0.7 * ph); fy = y + h * 0.55 - h * 0.35 * math.sin(ph * math.pi)
+        ctx.save(); ctx.translate(fx, fy); ctx.rotate(-0.8 + 1.6 * ph); ellipse(ctx, 0, 0, 40, 18); fs(ctx, '#ffb300', lw=4)
+        ctx.move_to(-36, 0); ctx.line_to(-62, -16); ctx.line_to(-62, 16); ctx.close_path(); fs(ctx, '#ffb300', lw=4); ctx.arc(22, -4, 4, 0, 6.3); src(ctx, '#1b1418'); ctx.fill(); ctx.restore()
+        ctx.restore(); glow(ctx, x + w / 2, y + h / 2, w * 0.7, (0.6, 0.85, 1), 0.18)
+    else:
+        ctx.rectangle(x, y, w, h); src(ctx, '#0a0a0a'); ctx.fill()
+        ctx.move_to(x + 30, y + 30); ctx.line_to(x + 140, y + 30); src(ctx, '#ffffff', 0.12); ctx.set_line_width(10); ctx.stroke()
 
 
 def draw(ctx, name, t):
@@ -1467,5 +1493,118 @@ def draw(ctx, name, t):
         _sports(ctx, 540, 1245, 0.6, '#e53935', t)
         vgrad(ctx, FLOOR_Y, Y1, '#ffffff', '#e3f2fd')
         _snowfall(ctx, t, 22, 13, 0.6, 30)
+    elif name == 'gift_shop':   # 23 Dec 2026: a glossy gift shop: cream walls, glass shelves of wrapped boxes, a spotlit gold plinth, a modest mug shelf
+        vgrad(ctx, Y0, FLOOR_Y, '#fff8e1', '#ffecb3')
+        for k in range(3):
+            sx = -470 + k * 360; ctx.rectangle(sx, 420, 300, 12); ctx.rectangle(sx, 640, 300, 12); src(ctx, '#90a4ae'); ctx.fill()
+            for j, yy in enumerate((420, 640)):
+                for b in range(3):
+                    c = ['#e53935', '#1e88e5', '#43a047', '#8e24aa', '#fb8c00'][(k + j + b) % 5]; bw = 70 + 10 * ((b + k) % 2)
+                    rrect(ctx, sx + 20 + b * 95, yy - 90, bw, 90, 6); fs(ctx, c, lw=5); ctx.rectangle(sx + 20 + b * 95 + bw / 2 - 6, yy - 90, 12, 90); src(ctx, '#fff59d'); ctx.fill()
+        for k in range(4): ctx.arc(1180 + k * 100, 580, 34, 0, 6.3); fs(ctx, ['#ffffff', '#b3e5fc', '#f8bbd0', '#c8e6c9'][k], lw=5); rrect(ctx, 1150 + k * 100, 580, 60, 70, 10); fs(ctx, ['#ffffff', '#b3e5fc', '#f8bbd0', '#c8e6c9'][k], lw=5)   # mugs
+        ctx.rectangle(1140, 650, 420, 14); src(ctx, '#90a4ae'); ctx.fill()
+        rrect(ctx, 440, 1060, 200, 190, 10); fs(ctx, '#ffca28', lw=6); glow(ctx, 540, 900, 260, (1, 0.85, 0.3), 0.3)   # gold plinth
+        for k in range(6): ctx.arc(540 + 140 * math.cos(t * 1.5 + k), 760 + 60 * math.sin(t * 1.5 + k), 7, 0, 6.3); src(ctx, '#ffe082', 0.8); ctx.fill()
+        vgrad(ctx, FLOOR_Y, Y1, '#d7ccc8', '#bcaaa4')
+        for k in range(-5, 16): ctx.move_to(k * 120, FLOOR_Y); ctx.line_to(k * 120 - 300, Y1); src(ctx, '#a1887f'); ctx.set_line_width(3); ctx.stroke()
+    elif name == 'swap_room':   # 23 Dec 2026: Grandma's living room for the gift swap: plum walls, garland, a brick fireplace, a ring of mismatched chairs, a pile of small presents
+        vgrad(ctx, Y0, FLOOR_Y, '#6a1b9a', '#8e24aa')
+        for k in range(14): ctx.arc(-460 + k * 150, 300 + 20 * math.sin(k), 22, 0, 6.3); src(ctx, ['#ffd54f', '#ef5350', '#81c784'][k % 3]); ctx.fill()
+        rrect(ctx, 330, 560, 420, 520, 10); fs(ctx, '#bf360c', lw=7)
+        for j in range(8):
+            for k in range(5): ctx.rectangle(340 + k * 84 + (j % 2) * 40, 570 + j * 64, 80, 60); src(ctx, '#8d2e0e', 0.5); ctx.set_line_width(3); ctx.stroke()
+        rrect(ctx, 430, 820, 220, 260, 60); src(ctx, '#1b1418'); ctx.fill()
+        for k in range(3): ctx.move_to(470 + k * 60, 1060); ctx.curve_to(450 + k * 60, 980, 500 + k * 60 + 20 * math.sin(t * 6 + k), 940, 480 + k * 60, 880); ctx.curve_to(520 + k * 60, 960, 530 + k * 60, 1000, 510 + k * 60, 1060); fs(ctx, '#ff9800', lw=3)
+        rrect(ctx, 300, 530, 480, 40, 8); fs(ctx, '#5d4037', lw=6)
+        for cx, col in ((-280, '#26a69a'), (20, '#ffca28'), (1060, '#ef5350'), (1360, '#42a5f5')):   # mismatched chairs
+            rrect(ctx, cx - 90, 760, 180, 260, 30); fs(ctx, col, lw=6); rrect(ctx, cx - 110, 1000, 220, 80, 20); fs(ctx, shade(col, 0.85), lw=6)
+            for lx in (-90, 70): ctx.rectangle(cx + lx, 1080, 20, 170); src(ctx, '#4e342e'); ctx.fill()
+        for k, (gx, gy, gw, col) in enumerate(((-420, 1250, 120, '#e53935'), (-260, 1250, 90, '#43a047'), (1180, 1250, 110, '#1e88e5'), (1340, 1250, 80, '#fdd835'))):
+            rrect(ctx, gx, gy - gw, gw, gw, 8); fs(ctx, col, lw=5); ctx.rectangle(gx + gw / 2 - 7, gy - gw, 14, gw); src(ctx, '#ffffff'); ctx.fill()
+        for k, (px, col, sk, hc) in enumerate(((-280, '#ef5350', '#f1c27d', '#eeeeee'), (20, '#5c6bc0', '#8d5524', '#212121'), (1060, '#ffb300', '#ffdbac', '#6d4c41'), (1360, '#26a69a', '#c68642', '#9e9e9e'))):   # relatives in the chairs, watching
+            lean = 8 * math.sin(t * 1.5 + k); rrect(ctx, px - 50 + lean, 860, 100, 150, 36); fs(ctx, col, lw=6)
+            ctx.arc(px + lean, 815, 46, 0, 6.3); fs(ctx, sk, lw=5); ctx.arc(px + lean, 805, 46, math.pi * 1.05, math.pi * 1.95); ctx.close_path(); fs(ctx, hc, lw=4)
+            for s_ in (-1, 1): ctx.arc(px + lean + s_ * 15, 815, 7, 0, 6.3); src(ctx, '#1b1418'); ctx.fill()
+            ctx.arc(px + lean, 836, 10, 0, 6.3); src(ctx, '#1b1418'); ctx.fill()   # a little 'ooh'
+        vgrad(ctx, FLOOR_Y, Y1, '#a1887f', '#8d6e63'); ellipse(ctx, 540, 1500, 900, 180); src(ctx, '#c62828', 0.55); ctx.fill()
+    elif name in ('dad_den', 'dad_den_dark'):   # 23 Dec 2026: Dad's den: wood panels, a big wall TV high in the middle (a fishing show; `_dark` = screen off), a brown recliner at the right, a lamp, a mounted fishing rod
+        vgrad(ctx, Y0, FLOOR_Y, '#8d6e63', '#a1887f') if name == 'dad_den' else vgrad(ctx, Y0, FLOOR_Y, '#4e342e', '#5d4037')
+        for x in range(-500, 1600, 90): ctx.move_to(x, Y0); ctx.line_to(x, FLOOR_Y); src(ctx, '#5d4037', 0.5); ctx.set_line_width(5); ctx.stroke()
+        _tv(ctx, 300, 240, 480, 290, t, on=(name == 'dad_den'))
+        ctx.move_to(-440, 330); ctx.line_to(140, 260); src(ctx, '#3e2723'); ctx.set_line_width(10); ctx.stroke(); ctx.arc(-440, 330, 18, 0, 6.3); fs(ctx, '#9e9e9e', lw=4)   # fishing rod on the wall
+        rrect(ctx, 1180, 760, 330, 320, 60); fs(ctx, '#795548', lw=7); rrect(ctx, 1140, 960, 410, 140, 40); fs(ctx, '#6d4c41', lw=7)   # recliner
+        rrect(ctx, 1150, 1100, 60, 150, 10); rrect(ctx, 1480, 1100, 60, 150, 10); src(ctx, '#3e2723'); ctx.fill()
+        ctx.rectangle(-330, 700, 16, 550); src(ctx, '#424242'); ctx.fill(); ctx.move_to(-410, 700); ctx.line_to(-240, 700); ctx.line_to(-280, 580); ctx.line_to(-370, 580); ctx.close_path(); fs(ctx, '#ffe082', lw=6)
+        if name == 'dad_den': glow(ctx, -322, 720, 220, (1, 0.9, 0.6), 0.25)
+        vgrad(ctx, FLOOR_Y, Y1, '#6d4c41', '#5d4037'); ellipse(ctx, 540, 1450, 760, 150); src(ctx, '#33691e', 0.6); ctx.fill()
+        if name == 'dad_den_dark': ctx.rectangle(X0, Y0, X1 - X0, Y1 - Y0); src(ctx, '#000000', 0.25); ctx.fill()
+    elif name == 'tiny_flat':   # 23 Dec 2026: a very small first flat: one round window, a folded mattress on the floor, one pot on a hot plate, a bare bulb
+        vgrad(ctx, Y0, FLOOR_Y, '#cfd8dc', '#eceff1')
+        for k in range(9): ctx.move_to(-480 + k * 240, 200 + 30 * (k % 2)); ctx.line_to(-430 + k * 240, 300); src(ctx, '#b0bec5'); ctx.set_line_width(4); ctx.stroke()   # cracks
+        ctx.arc(540, 420, 130, 0, 6.3); fs(ctx, '#90caf9', '#ffffff', 16); ctx.arc(540, 420, 130, 0, 6.3); src(ctx, '#546e7a'); ctx.set_line_width(6); ctx.stroke()
+        ctx.move_to(540, Y0); ctx.line_to(540, 150 + 10 * math.sin(t * 1.4)); src(ctx, '#424242'); ctx.set_line_width(4); ctx.stroke()
+        ctx.arc(540 + 14 * math.sin(t * 1.4), 180, 26, 0, 6.3); fs(ctx, '#fff59d', lw=4); glow(ctx, 540, 180, 200, (1, 1, 0.7), 0.25)
+        rrect(ctx, 760, 1150, 380, 90, 20); fs(ctx, '#90a4ae', lw=6); rrect(ctx, 780, 1090, 340, 70, 20); fs(ctx, '#b0bec5', lw=6)   # folded mattress
+        rrect(ctx, 400, 1060, 200, 190, 10); fs(ctx, '#795548', lw=6); rrect(ctx, 415, 1025, 170, 36, 6); fs(ctx, '#424242', lw=5)
+        rrect(ctx, 445, 935, 110, 90, 20); fs(ctx, '#b0bec5', lw=6)   # the one pot
+        for k in range(3): ph = (t * 0.5 + k / 3) % 1; ctx.arc(500 + 20 * math.sin(ph * 8), 915 - ph * 160, 12 + 10 * ph, 0, 6.3); src(ctx, '#ffffff', 0.6 * (1 - ph)); ctx.fill()
+        floor_boards(ctx, '#bcaaa4', '#a1887f')
+    elif name == 'pizza_shop':   # 23 Dec 2026: a corner pizza shop at night: red tiles, a brick oven glowing, a big pizza on the table between the friends, a dark window with snow
+        vgrad(ctx, Y0, FLOOR_Y, '#fbe9e7', '#ffccbc')
+        for j in range(4):
+            for k in range(18): ctx.rectangle(-500 + k * 120, 880 + j * 92, 116, 88); src(ctx, '#c62828' if (j + k) % 2 else '#ffffff'); ctx.fill()
+        window(ctx, -440, 360, 420, 360, '#0d1b3a', '#283593', frame='#5d4037', night=True, t=t)
+        for k in range(8): ctx.arc(-420 + (k * 53) % 380, 380 + ((k * 77 + t * 40) % 330), 6, 0, 6.3); src(ctx, '#ffffff', 0.9); ctx.fill()
+        ctx.move_to(1100, 880); ctx.line_to(1100, 520); ctx.curve_to(1100, 300, 1560, 300, 1560, 520); ctx.line_to(1560, 880); ctx.close_path(); fs(ctx, '#a1887f', lw=8)
+        ctx.arc(1330, 720, 120, math.pi, 0); ctx.line_to(1450, 820); ctx.line_to(1210, 820); ctx.close_path(); src(ctx, '#1b1418'); ctx.fill(); glow(ctx, 1330, 760, 160, (1, 0.5, 0.1), 0.45 + 0.1 * math.sin(t * 5))
+        rrect(ctx, 380, 1020, 320, 30, 8); fs(ctx, '#5d4037', lw=6); ctx.rectangle(525, 1050, 30, 200); src(ctx, '#3e2723'); ctx.fill()   # table between them
+        ellipse(ctx, 540, 1000, 150, 40); fs(ctx, '#ffb74d', lw=6); ellipse(ctx, 540, 996, 126, 30); src(ctx, '#e53935'); ctx.fill()
+        for k in range(6): ellipse(ctx, 470 + k * 28, 990 + 10 * ((k % 2) - 0.5), 12, 6); src(ctx, '#fff59d'); ctx.fill()
+        rrect(ctx, 560, 930, 26, 60, 8); fs(ctx, '#e53935', lw=4)   # the ketchup
+        vgrad(ctx, FLOOR_Y, Y1, '#8d6e63', '#795548')
+    elif name == 'karaoke_room':   # 23 Dec 2026: a private karaoke room: deep blue, a big screen with drifting waves and a bouncing ball, a disco ball throwing spots, a curved sofa, two mic stands
+        vgrad(ctx, Y0, FLOOR_Y, '#1a237e', '#311b92')
+        for k in range(26):
+            a = t * 0.8 + k * 0.7; ctx.arc(540 + 900 * math.cos(a) * ((k % 5) / 5 + 0.2), 500 + 420 * math.sin(a * 1.3), 18, 0, 6.3); src(ctx, ['#ff4081', '#40c4ff', '#ffff00', '#69f0ae'][k % 4], 0.5); ctx.fill()
+        rrect(ctx, 260, 430, 560, 330, 14); fs(ctx, '#000000', lw=7); ctx.save(); ctx.rectangle(270, 440, 540, 310); ctx.clip()
+        vgrad(ctx, 440, 750, '#7c4dff', '#ff4081', 270, 810)
+        for w in range(3):
+            ctx.move_to(270, 640 + w * 40)
+            for k in range(12): ctx.line_to(270 + k * 50, 640 + w * 40 + 18 * math.sin(t * 2 + k * 0.8 + w))
+            src(ctx, '#ffffff', 0.5); ctx.set_line_width(6); ctx.stroke()
+        ctx.arc(330 + (t * 160) % 460, 560 - 60 * abs(math.sin(t * 4)), 18, 0, 6.3); src(ctx, '#ffeb3b'); ctx.fill(); ctx.restore()
+        ctx.move_to(540, Y0); ctx.line_to(540, 160); src(ctx, '#9e9e9e'); ctx.set_line_width(4); ctx.stroke(); ctx.arc(540, 220, 60, 0, 6.3); fs(ctx, '#cfd8dc', lw=5)
+        for k in range(8): ctx.arc(540 + 40 * math.cos(t * 2 + k), 220 + 40 * math.sin(k), 9, 0, 6.3); src(ctx, '#ffffff'); ctx.fill()
+        rrect(ctx, -480, 960, 520, 200, 60); fs(ctx, '#d81b60', lw=7); rrect(ctx, -480, 880, 520, 120, 50); fs(ctx, '#ad1457', lw=7)   # sofa
+        rrect(ctx, 1150, 960, 420, 200, 60); fs(ctx, '#d81b60', lw=7); rrect(ctx, 1150, 880, 420, 120, 50); fs(ctx, '#ad1457', lw=7)
+        for k, (px, col, sk) in enumerate(((-400, '#ffca28', '#f1c27d'), (-180, '#66bb6a', '#8d5524'), (1230, '#42a5f5', '#ffdbac'), (1450, '#ab47bc', '#c68642'))):   # friends on the sofas, singing along
+            bob = 14 * abs(math.sin(t * 4 + k)); rrect(ctx, px - 55, 830 - bob, 110, 150, 40); fs(ctx, col, lw=6)
+            ctx.arc(px, 790 - bob, 48, 0, 6.3); fs(ctx, sk, lw=5); ctx.arc(px, 780 - bob, 48, math.pi * 1.05, math.pi * 1.95); ctx.close_path(); fs(ctx, ['#3e2723', '#212121', '#f9a825', '#bf360c'][k], lw=4)
+            for s_ in (-1, 1): ctx.arc(px + s_ * 16, 790 - bob, 6, 0, 6.3); src(ctx, '#1b1418'); ctx.fill()
+            ctx.arc(px, 808 - bob, 14, 0.2, 2.94); src(ctx, '#1b1418'); ctx.set_line_width(5); ctx.stroke()
+            ctx.move_to(px + 50, 870 - bob); ctx.line_to(px + 80 * (1 if k % 2 else -1) + 10, 760 - bob - 20 * math.sin(t * 6 + k)); src(ctx, sk); ctx.set_line_width(16); ctx.stroke()
+        vgrad(ctx, FLOOR_Y, Y1, '#283593', '#1a237e')
+        for k in range(-4, 14):
+            for j in range(6): ctx.rectangle(k * 130, FLOOR_Y + j * 130, 128, 128); src(ctx, ['#ff4081', '#40c4ff', '#ffff00', '#69f0ae'][(k + j + int(t * 4)) % 4], 0.18); ctx.fill()
+    elif name == 'cab_curb':   # 23 Dec 2026: a snowy city curb at night: brownstones with lit windows, a street lamp, a plain green cab waiting at the right, snow falling
+        vgrad(ctx, Y0, FLOOR_Y, '#0d1b3a', '#283593')
+        for k in range(5):
+            bx = -500 + k * 430; ctx.rectangle(bx, 260, 420, 840); src(ctx, ['#6d4c41', '#8d6e63', '#5d4037', '#795548', '#6d4c41'][k]); ctx.fill()
+            for j in range(3):
+                for i in range(3):
+                    lit = (k * 3 + j + i) % 4 != 0; rrect(ctx, bx + 40 + i * 130, 330 + j * 230, 90, 140, 6); src(ctx, '#ffe082' if lit else '#263238'); ctx.fill()
+        ctx.rectangle(X0, 1100, X1 - X0, 150); src(ctx, '#90a4ae'); ctx.fill(); ctx.rectangle(X0, 1100, X1 - X0, 16); src(ctx, '#eceff1'); ctx.fill()
+        ctx.rectangle(-40, 520, 20, 580); src(ctx, '#37474f'); ctx.fill(); ellipse(ctx, -30, 510, 50, 26); fs(ctx, '#ffe082', lw=5); glow(ctx, -30, 560, 240, (1, 0.9, 0.5), 0.3)
+        _car(ctx, 1320, 1240, 0.7, '#2e7d32', t, suds=False); rrect(ctx, 1260, 980, 90, 34, 8); fs(ctx, '#fdd835', lw=5)   # the cab (roof light, no lettering)
+        vgrad(ctx, FLOOR_Y, Y1, '#cfd8dc', '#b0bec5'); _snowfall(ctx, t, 30, 9, 0.75, 40)
+    elif name == 'notebook_flat':   # 23 Dec 2026: Otis's neat flat on New Year's Eve: pale green walls, a desk with a lamp, and leaning towers of plain notebooks everywhere, a big tower in the middle gap
+        vgrad(ctx, Y0, FLOOR_Y, '#dcedc8', '#f1f8e9')
+        window(ctx, -460, 360, 340, 320, '#0d1b3a', '#4527a0', frame='#ffffff', night=True, t=t)
+        for k in range(5): ph = (t * 0.4 + k / 5) % 1; ctx.arc(-420 + k * 60, 640 - ph * 260, 8 + 30 * ph * (k % 2), 0, 6.3); src(ctx, ['#ff4081', '#ffeb3b', '#40c4ff'][k % 3], 1 - ph); ctx.set_line_width(4); ctx.stroke()   # fireworks
+        rrect(ctx, 1150, 940, 400, 30, 6); fs(ctx, '#8d6e63', lw=6)
+        for lx in (1170, 1510): ctx.rectangle(lx, 970, 20, 280); src(ctx, '#5d4037'); ctx.fill()
+        ctx.move_to(1460, 940); ctx.line_to(1440, 800); ctx.line_to(1380, 780); src(ctx, '#37474f'); ctx.set_line_width(8); ctx.stroke(); ellipse(ctx, 1370, 790, 50, 26); fs(ctx, '#ffca28', lw=5)
+        for k, (nx, n) in enumerate(((-400, 16), (-250, 22), (-120, 12), (540, 26), (1220, 8), (1330, 18), (1480, 24))): _notebooks(ctx, nx, 1250 if nx != 1220 else 940, n, k)
+        floor_boards(ctx, '#d7ccc8', '#bcaaa4')
     else:
         raise ValueError(f'unknown bem set {name}')

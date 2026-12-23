@@ -1,0 +1,325 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9032,
+ "slug": "bem014_s2",
+ "format": "short",
+ "title": "The Phone Bill",
+ "scene": "dad_den",
+ "target_seconds": 75,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr017.master.wav",
+ "music_offset": 30,
+ "music_bpm": 108,
+ "dilemma": "pay your own way (a grown man pays his own bills) vs family is a team (share the plan)",
+ "youtube_title": "Dad gave me my own phone bill for Christmas. Then his fishing show went black 📺 #shorts",
+ "description": "For Christmas, Dad hands his 26-year-old son Dez his own phone bill. Dez goes fully independent. Then Dad sits down for the season finale of his fishing show.\nMoral: a grown man pays his own way, once he checks who was paying for the fish.\nMusic: \"Papaya Tidepool\" by Coco Meridian (Mirage Tropical Records)\n\n#memes #comedy #cartoon #family #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "dad",
+  "phone bill",
+  "moving out",
+  "family",
+  "christmas",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "hal",
+   "name": "Dad",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "short",
+    "color": "#9e9e9e"
+   },
+   "top": {
+    "color": "#8d6e63",
+    "pattern": "stripes",
+    "pattern_color": "#ffcc80"
+   },
+   "bottom": "#3e2723",
+   "accessories": [
+    "beard:#9e9e9e",
+    "glasses:#1565c0"
+   ]
+  },
+  {
+   "id": "theo",
+   "name": "Dez",
+   "kind": "human",
+   "color": "#a0522d",
+   "hair": {
+    "style": "curly",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#c0ca33",
+    "pattern": "hoodie"
+   },
+   "bottom": "#283593",
+   "accessories": [
+    "beanie:#1e88e5"
+   ]
+  },
+  {
+   "id": "pup",
+   "name": "Pickle",
+   "kind": "animal",
+   "color": "#c68e4e",
+   "eye": "happy",
+   "scale": 0.75,
+   "ears": "dog",
+   "inner": "#8d6e63"
+  },
+  {
+   "id": "fone",
+   "name": "Dez's phone",
+   "kind": "mascot",
+   "shape": "phone",
+   "color": "#26c6da",
+   "eye": "big",
+   "scale": 0.6
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Dad's Christmas present to Dez this year: his very own phone bill.",
+   "scene": "dad_den",
+   "cast": [
+    "hal",
+    "theo"
+   ],
+   "shot": "W",
+   "props": {
+    "hal": "envelope"
+   },
+   "face": {
+    "hal": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "theo": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Dez is twenty-six. Dad believes a grown man pays his own way.",
+   "shot": "hal",
+   "acts": {
+    "hal": "hips"
+   },
+   "face": {
+    "hal": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Dez believes a family is a team. And the team plan was very cheap.",
+   "shot": "TWO",
+   "who": [
+    "hal",
+    "theo"
+   ],
+   "acts": {
+    "theo": "shrug"
+   },
+   "face": {
+    "theo": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "hal": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "So Dez went fully independent. He left the family plan, the family couch, and the family fridge.",
+   "scene": "tiny_flat",
+   "cast": [
+    "theo",
+    "fone"
+   ],
+   "shot": "W",
+   "face": {
+    "theo": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "fone": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "His new flat has one window, one pot, and a mattress that came pre-folded. Dez danced around it. It took four steps.",
+   "shot": "W",
+   "face": {
+    "theo": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "fone": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Back home, Dad sat down for the season finale of his favorite fishing show.",
+   "scene": "dad_den",
+   "cast": [
+    "hal",
+    "pup"
+   ],
+   "shot": "W",
+   "face": {
+    "hal": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "pup": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The screen went black. The streaming account was Dez's. Dez had been paying for it for six years.",
+   "scene": "dad_den_dark",
+   "shot": "W",
+   "acts": {
+    "hal": "facepalm"
+   },
+   "face": {
+    "hal": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "pup": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "hal",
+    "pup"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Dad drove over that night with a casserole and a proposal.",
+   "scene": "tiny_flat",
+   "cast": [
+    "theo",
+    "hal"
+   ],
+   "shot": "TWO",
+   "who": [
+    "theo",
+    "hal"
+   ],
+   "props": {
+    "hal": "casserole"
+   },
+   "face": {
+    "hal": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "theo": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The team is back together. Dad brought the casserole. Dez brought the password.",
+   "shot": "TWO",
+   "who": [
+    "theo",
+    "hal"
+   ],
+   "acts": {
+    "hal": "shrug",
+    "theo": "wave"
+   },
+   "face": {
+    "hal": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "theo": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Pickle the dog had known who paid for six years. Pickle has never once paid for anything.",
+   "scene": "dad_den",
+   "cast": [
+    "hal",
+    "pup"
+   ],
+   "shot": "W",
+   "face": {
+    "hal": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "pup": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  }
+ ]
+}
