@@ -1,0 +1,763 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "format": "short",
+ "id": 243,
+ "slug": "you-like-that-not-really",
+ "title": "The Big Glass",
+ "trend": "'Doomsday' movie-interview / 'You like that? Not really.' reaction exchange (excited person repeats a word and asks 'You like that?', flat listener answers 'Not really.'; virlo.ai/trends updated Dec 23 2026, Rising, 456 creators in 7 days +126%, examples 2.3M and 1.7M views; also newengen.com TikTok trends item 1, updated Dec 18 2026, US) told without the audio, the actor or any film reference as a real-life family + holiday arrivals story with an all-new cast",
+ "scene": "kitchen_home",
+ "music": "cinematic",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "intro_seconds": 3.0,
+ "intro": [
+  "dad at the airport:",
+  "plane. plane.",
+  "you like that?"
+ ],
+ "youtube_title": "Dad drags me to the airport six hours early every Christmas. Today I found out why ✈️",
+ "description": "Every Christmas Dad gets to the airport six hours before Grandma lands, just to watch the planes. Tyler thinks it's the worst morning of the year. Then flight two eleven lands.\n\n#cartoon #animation #funny #family #christmas #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "christmas",
+  "dad",
+  "grandma",
+  "airport"
+ ],
+ "tiktok_caption": "plane. plane. you like that? not really. #cartoon #animation #funny #family #christmas",
+ "cast": [
+  {
+   "id": "reggie",
+   "name": "Dad Reggie",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#d9a67e",
+   "eyes": "#4a3222",
+   "jaw": "square",
+   "hair": {
+    "style": "short",
+    "color": "#3a2618"
+   },
+   "facial_hair": "moustache",
+   "facial_hair_color": "#3a2618",
+   "glasses": "#2b2b2b",
+   "outfit": {
+    "top": "#2f4b7c",
+    "top_style": "jacket",
+    "inner": "#e8e1d4",
+    "accent": "#e07a2f",
+    "bottom": "#4a4238"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#8fb8ff",
+   "voice": {
+    "id": "am_eric",
+    "pitch": 0,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "tyler",
+   "name": "Tyler",
+   "kind": "person",
+   "age": "teen",
+   "build": "slim",
+   "skin": "#e8bfa0",
+   "eyes": "#3f6e4a",
+   "freckles": true,
+   "hair": {
+    "style": "swept",
+    "color": "#7a4a26"
+   },
+   "hat": "beanie:#c94c4c",
+   "outfit": {
+    "top": "#4f8a4b",
+    "top_style": "hoodie",
+    "bottom": "#2d3047"
+   },
+   "shoes": "#f4efe6",
+   "label_color": "#9fd8a3",
+   "voice": {
+    "id": "am_puck",
+    "pitch": 1,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "paula",
+   "name": "Mom Paula",
+   "kind": "person",
+   "age": "adult",
+   "skin": "#b07a55",
+   "eyes": "#3a2416",
+   "lashes": true,
+   "hair": {
+    "style": "bob",
+    "color": "#1e1410"
+   },
+   "earrings": "#e8c547",
+   "lipstick": "#9c3b48",
+   "outfit": {
+    "top": "#b5384a",
+    "top_style": "sweater",
+    "bottom": "#3a3340"
+   },
+   "shoes": "#2a2020",
+   "label_color": "#ff9a9a",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "bev",
+   "name": "Grandma Bev",
+   "kind": "person",
+   "age": "elder",
+   "skin": "#e9c2a6",
+   "eyes": "#4f7cac",
+   "lashes": true,
+   "hair": {
+    "style": "silver_bun",
+    "color": "#dcd8d0"
+   },
+   "hat": "pilot",
+   "outfit": {
+    "top": "#1f2a44",
+    "top_style": "uniform",
+    "accent": "#d4a017",
+    "tie": "#1f2a44",
+    "inner": "#f4f4f4",
+    "bottom": "#1f2a44"
+   },
+   "shoes": "#151515",
+   "label_color": "#f2d16b",
+   "voice": {
+    "id": "af_kore",
+    "pitch": -1,
+    "tempo": 0.95
+   }
+  }
+ ],
+ "lines": [
+  {
+   "scene": "kitchen_home",
+   "spk": "reggie",
+   "text": "Airport. Airport. You like that?",
+   "shot": "EST",
+   "cast": [
+    "reggie",
+    "tyler",
+    "paula"
+   ],
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "react": {
+    "tyler": "neutral"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "tyler",
+   "text": "Not really.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "after": "record_scratch"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "reggie",
+   "text": "Grandma lands at noon. We leave at six. In the morning.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "tyler",
+   "text": "Dad, the airport is twenty minutes away.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "reggie",
+   "text": "Twenty minutes to the airport. Six hours of planes.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "paula",
+   "text": "He does this every Christmas. He packs snacks for the planes.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "talk",
+   "react": {
+    "reggie": "happy"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "reggie",
+   "text": "Snacks for watching the planes, Paula. Big difference.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "reggie",
+   "text": "Paula. A pretzel by the big glass. You like that?",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "paula",
+   "text": "Not really.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "after": "rimshot"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "reggie",
+   "text": "Two not reallys before breakfast. That's a new family record.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "shrug",
+   "react": {
+    "tyler": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "tyler",
+   "text": "Why can't Grandma take a taxi like a normal grandma?",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "reggie",
+   "text": "Because Grandma is not a normal grandma.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk",
+   "react": {
+    "paula": "love"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "paula",
+   "text": "Go. Both of you. Take a hat, it's freezing out there.",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "reggie",
+   "text": "Five fifty eight. Two minutes early. Look at that snow.",
+   "shot": "EST",
+   "cast": [
+    "reggie",
+    "tyler"
+   ],
+   "emotion": "happy",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "tyler",
+   "text": "It's dark, Dad. I can't look at anything.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "reggie",
+   "text": "Hear that? First plane of the day. Right over the houses.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point",
+   "after": "plane"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "tyler",
+   "text": "And that's Mr. Garza's car. He's going to work.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point",
+   "after": "car_horn"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "reggie",
+   "text": "Morning, Mr. Garza! We're going to the airport!",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "tyler",
+   "text": "He did not ask, Dad.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "airport",
+   "spk": "reggie",
+   "text": "Plane. Plane. You like that?",
+   "shot": "EST",
+   "cast": [
+    "reggie",
+    "tyler"
+   ],
+   "emotion": "happy",
+   "gesture": "point",
+   "after": "plane"
+  },
+  {
+   "scene": "airport",
+   "spk": "tyler",
+   "text": "Not really.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "airport",
+   "spk": "reggie",
+   "text": "That one's going to Denver. That one's going to Dallas.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "airport",
+   "spk": "tyler",
+   "text": "How do you even know where they're going?",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "scene": "airport",
+   "spk": "reggie",
+   "text": "The tail. The wheels. The way it holds itself.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "scene": "airport",
+   "spk": "tyler",
+   "text": "It says it right there on the big board.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point",
+   "react": {
+    "reggie": "neutral"
+   }
+  },
+  {
+   "scene": "airport",
+   "spk": "reggie",
+   "text": "The board is for people without passion.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "react": {
+    "tyler": "laugh"
+   }
+  },
+  {
+   "scene": "airport",
+   "spk": "tyler",
+   "text": "It's seven in the morning. She lands at noon. I'm sleeping standing up.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "airport",
+   "spk": "reggie",
+   "text": "Use your hood. It's a pillow that came with the shirt.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "airport",
+   "spk": "tyler",
+   "text": "Every year you stand at this glass like you're waiting for a letter.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk"
+  },
+  {
+   "scene": "airport",
+   "spk": "reggie",
+   "text": "I am. Kind of.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "pre": 0.8,
+   "react": {
+    "tyler": "surprised"
+   }
+  },
+  {
+   "scene": "airport",
+   "spk": "tyler",
+   "text": "What does that mean?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "think"
+  },
+  {
+   "scene": "airport",
+   "spk": "reggie",
+   "text": "Eat a pretzel. Watch a plane. It'll make sense at noon.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "tyler",
+   "text": "Dad, you just told a man in a suit his plane has a nice nose.",
+   "shot": "EST",
+   "cast": [
+    "reggie",
+    "tyler"
+   ],
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "reggie",
+   "text": "It did have a nice nose. He agreed with me.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "tyler",
+   "text": "He walked away very fast.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "talk",
+   "react": {
+    "reggie": "happy"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "reggie",
+   "text": "Coffee. Coffee. You like that?",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "hold",
+   "props": {
+    "reggie": "cup",
+    "tyler": "cup"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "tyler",
+   "text": "Okay. Yes. I like coffee.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "city_street",
+   "spk": "reggie",
+   "text": "A yes! Eleven fourteen in the morning. Tyler said yes.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "jump": true,
+   "after": "ding"
+  },
+  {
+   "scene": "city_street",
+   "spk": "tyler",
+   "text": "To coffee. Not to planes.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "airport",
+   "spk": "reggie",
+   "text": "There. That one. Flight two eleven from Phoenix. On time.",
+   "shot": "EST",
+   "cast": [
+    "reggie",
+    "tyler"
+   ],
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "airport",
+   "spk": "tyler",
+   "text": "That's Grandma's plane? Dad, you're shaking.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "point"
+  },
+  {
+   "scene": "airport",
+   "spk": "reggie",
+   "text": "Tyler. Grandma doesn't take a taxi, because Grandma doesn't sit in the back.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "airport",
+   "spk": "tyler",
+   "text": "What do you mean, the back?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "airport",
+   "spk": "bev",
+   "text": "Well, boys. That was my last landing. Thirty one years.",
+   "shot": "W",
+   "cast": [
+    "reggie",
+    "tyler",
+    "bev"
+   ],
+   "emotion": "happy",
+   "gesture": "wave",
+   "react": {
+    "tyler": "surprised",
+    "reggie": "cry"
+   }
+  },
+  {
+   "scene": "airport",
+   "spk": "tyler",
+   "text": "Grandma? You flew the plane?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point",
+   "after": "applause"
+  },
+  {
+   "scene": "airport",
+   "spk": "bev",
+   "text": "Somebody had to. The man in seat two kept asking for snacks.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "airport",
+   "spk": "reggie",
+   "text": "Hi, Mom.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe"
+  },
+  {
+   "scene": "airport",
+   "spk": "bev",
+   "text": "Look at you. Still at the big glass.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "reach"
+  },
+  {
+   "scene": "airport",
+   "spk": "tyler",
+   "text": "Still? He did this when he was little?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "think"
+  },
+  {
+   "scene": "airport",
+   "spk": "bev",
+   "text": "Every Christmas I was up there, flying everybody else's mom home.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "talk",
+   "react": {
+    "reggie": "cry"
+   }
+  },
+  {
+   "scene": "airport",
+   "spk": "bev",
+   "text": "And every Christmas, a little boy at this glass, waving at every plane. In case it was me.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe"
+  },
+  {
+   "scene": "airport",
+   "spk": "reggie",
+   "text": "Sometimes it was. I could tell by the way it held itself.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "heart"
+  },
+  {
+   "scene": "airport",
+   "spk": "tyler",
+   "text": "That's why you know all the planes.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "heart",
+   "react": {
+    "reggie": "love"
+   }
+  },
+  {
+   "scene": "airport",
+   "spk": "reggie",
+   "text": "I just wanted to be here for the last one.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe"
+  },
+  {
+   "scene": "airport",
+   "spk": "bev",
+   "text": "Then come here, both of you. Hugs are my new job.",
+   "shot": "W",
+   "emotion": "love",
+   "gesture": "hug",
+   "react": {
+    "tyler": "love",
+    "reggie": "love"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "paula",
+   "text": "Welcome home, Captain. No more early mornings.",
+   "shot": "EST",
+   "cast": [
+    "reggie",
+    "tyler",
+    "paula",
+    "bev"
+   ],
+   "emotion": "happy",
+   "gesture": "reach"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "bev",
+   "text": "Good. I'm sleeping until noon. That's what retired people do.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "reggie",
+   "text": "Tomorrow at six, the airport. Just to watch. You like that?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "bev",
+   "text": "Not really.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "react": {
+    "tyler": "laugh",
+    "paula": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tyler",
+   "text": "Grandma's on my team.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tyler",
+   "text": "But Dad. Saturday. The big glass. The pretzels. I'll come.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "pre": 0.6
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "reggie",
+   "text": "You like that?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "talk",
+   "pre": 0.6
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tyler",
+   "text": "Not really.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "pre": 0.8,
+   "react": {
+    "reggie": "sad"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "tyler",
+   "text": "I love it.",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "hug",
+   "jump": true,
+   "react": {
+    "reggie": "cry",
+    "bev": "love",
+    "paula": "love"
+   }
+  }
+ ]
+}
