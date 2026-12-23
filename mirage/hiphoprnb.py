@@ -32,6 +32,7 @@ def key_text(k):
 
 STYLES = {'hiphop': 'Hip Hop', 'rnb': 'R&B'}
 FIRST = 69   # mtr069 is the first Mirage Hip Hop / R&B release
+OWED_FROM = 82   # from here a version held back by the daily cap is made on a later day (older gaps stay empty)
 
 TITLE_FORMS = {
     'hiphop': ['{t} - {a} (Lyrics) | Feel-Good Hip Hop Love Song',
@@ -90,7 +91,8 @@ def used_titles(root):
 
 
 def staged(root):
-    done = set()
+    """{release: {'video', 'short'}}: which versions of each release are on the media branch."""
+    done = {}
     base = os.path.join(root, SERIES)
     if os.path.isdir(base):
         for d in os.listdir(base):
@@ -98,8 +100,19 @@ def staged(root):
             if os.path.exists(f):
                 # Only 4K builds count (Sello's standard, 12 Dec 2026); older copies are rebuilt and the upload guard
                 # withdraws them.
-                done |= {it['release'] for it in json.load(open(f)).get('items', []) if it.get('standard') == '4k'}
+                for it in json.load(open(f)).get('items', []):
+                    if it.get('standard') == '4k':
+                        done.setdefault(it['release'], set()).add(it['format'])
     return done
+
+
+def owed(release, done):
+    """The versions still to make. mtr082's Short went out on a day whose one video was already used, and the release then
+    counted as finished, so its video would never have been made (22 Dec 2026)."""
+    have = done.get(release, set())
+    if have and int(release[3:]) < OWED_FROM:
+        return []
+    return [kind for kind in ('video', 'short') if kind not in have]
 
 
 def texts(spec, rid, root, ph):
@@ -194,7 +207,7 @@ def main():
     L = json.load(open(os.path.join(HERE, 'ledger.json')))
     done = staged(a.media)
     todo = [r for r in L['releases'] if r.get('style') in STYLES and int(r['release'][3:]) >= FIRST
-            and r['release'] not in done and not r.get('replaced_by')]
+            and owed(r['release'], done) and not r.get('replaced_by')]
     if a.only:
         want = set(a.only.split(',')); todo = [r for r in todo if r['release'] in want]
     todo = todo[:a.max]
@@ -214,10 +227,14 @@ def main():
             left[it['format']] -= 1
     n = 0
     for r in todo:
-        kinds = [k for k in ('video', 'short') if left[k] > 0]
+        rid = r['release']; want = owed(rid, done)
+        kinds = [k for k in want if left[k] > 0]
+        for k in want:
+            if k not in kinds:
+                print(f'{rid} {k} waits for another day: daily cap reached (1 video + 2 Shorts)')
         if not kinds:
-            print('daily cap reached (1 video + 2 Shorts); the rest wait for tomorrow'); break
-        rid = r['release']; spec_path = os.path.join(REPO, r['spec']); spec = json.load(open(spec_path))
+            continue
+        spec_path = os.path.join(REPO, r['spec']); spec = json.load(open(spec_path))
         ph = photos(spec)
         media = build(spec_path, rid, ph, work, kinds)
         title, desc, tags = texts(spec, rid, a.media, ph)

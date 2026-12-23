@@ -57,6 +57,7 @@ jobs:
               echo "RESOURCES $(free -m | awk '/Mem:/{print "used_mb="$3" available_mb="$7} /Swap:/{print "swap_mb="$3}' | tr '\n' ' ') disk_free_mb=$(df -m --output=avail . | tail -1 | tr -d ' ') top=$(ps -eo rss,comm --sort=-rss | sed 1d | head -3 | awk '{printf "%s:%dMB ", $2, $1/1024}')"
             done ) &
           python mirage/test_hiphoprnb_4k.py
+          python mirage/test_hiphoprnb.py
           args=()
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
           if [ -n "$REBUILD" ]; then args=(--rebuild "$REBUILD"); fi
@@ -65,5 +66,10 @@ jobs:
           git add --sparse hiphoprnb
           if ! git diff --cached --quiet; then
             git commit -q -m "hiphoprnb: stage new Hip Hop / R&B videos"
-            for i in 1 2 3 4 5; do git pull -q --rebase origin media && git push -q origin HEAD:media && break; sleep 10; done
+            pushed=no
+            for i in 1 2 3 4 5; do
+              if git pull -q --rebase origin media && git push -q origin HEAD:media; then pushed=yes; break; fi
+              git rebase --abort 2>/dev/null || true; sleep 10
+            done
+            [ "$pushed" = yes ] || { echo "::error::could not push the staged songs to media"; exit 1; }
           fi
