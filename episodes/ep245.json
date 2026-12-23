@@ -141,7 +141,7 @@
   {
    "scene": "city_street",
    "spk": "dana",
-   "text": "Pete. Your mother just walked right past me on Maple Street. And she paid me no mind.",
+   "text": "Pete. Your mother just walked past me on Maple Street. And paid me no mind.",
    "cast": [
     "dana",
     "pete"
@@ -167,18 +167,10 @@
   {
    "scene": "city_street",
    "spk": "dana",
-   "text": "I was standing right there. Bright coat. Drinking a hot chocolate. She looked right at me.",
+   "text": "Bright coat. Hot chocolate. She looked right at me.",
    "shot": "CU",
    "emotion": "worried",
    "gesture": "hold"
-  },
-  {
-   "scene": "city_street",
-   "spk": "pete",
-   "text": "Okay. So she looked at you.",
-   "shot": "TWO",
-   "emotion": "neutral",
-   "gesture": "talk"
   },
   {
    "scene": "city_street",
@@ -194,13 +186,12 @@
    "text": "No, listen to it. She paid me, her only daughter in law, no mind.",
    "shot": "CU",
    "emotion": "angry",
-   "gesture": "point",
-   "pre": 0.6
+   "gesture": "point"
   },
   {
    "scene": "city_street",
    "spk": "pete",
-   "text": "Babe, it's two days before Christmas. Everybody on this street is carrying forty bags.",
+   "text": "Babe, it's two days before Christmas. Everybody's carrying forty bags.",
    "shot": "TWO",
    "emotion": "neutral",
    "gesture": "arms_up",
@@ -216,17 +207,6 @@
    "emotion": "worried",
    "gesture": "cross",
    "after": "sting"
-  },
-  {
-   "scene": "city_street",
-   "spk": "pete",
-   "text": "A suspicious bag.",
-   "shot": "pete",
-   "emotion": "neutral",
-   "gesture": "facepalm",
-   "react": {
-    "dana": "worried"
-   }
   },
   {
    "scene": "kitchen_home",
@@ -285,42 +265,15 @@
   {
    "scene": "kitchen_home",
    "spk": "dana",
-   "text": "And Sunday at dinner, she said my stuffing was interesting.",
+   "text": "And Sunday she called my stuffing interesting. That's what you say about your cousin's new boyfriend.",
    "shot": "CU",
    "emotion": "worried",
    "gesture": "think"
   },
   {
    "scene": "kitchen_home",
-   "spk": "pete",
-   "text": "Interesting is good.",
-   "shot": "TWO",
-   "emotion": "neutral",
-   "gesture": "shrug"
-  },
-  {
-   "scene": "kitchen_home",
    "spk": "dana",
-   "text": "Interesting is what you say about your cousin's new boyfriend.",
-   "shot": "CU",
-   "emotion": "angry",
-   "gesture": "hips"
-  },
-  {
-   "scene": "kitchen_home",
-   "spk": "pete",
-   "text": "You know what? That one's fair.",
-   "shot": "pete",
-   "emotion": "laugh",
-   "gesture": "facepalm",
-   "react": {
-    "dana": "surprised"
-   }
-  },
-  {
-   "scene": "kitchen_home",
-   "spk": "dana",
-   "text": "So it's one of three things. She hates my stuffing, she's done with my hearts, or she found out about the vase.",
+   "text": "So she hates my stuffing, she's done with my hearts, or she found out about the vase.",
    "shot": "CU",
    "emotion": "worried",
    "gesture": "talk"
@@ -331,8 +284,7 @@
    "text": "What vase?",
    "shot": "TWO",
    "emotion": "surprised",
-   "gesture": "talk",
-   "pre": 0.5
+   "gesture": "talk"
   },
   {
    "scene": "kitchen_home",
@@ -349,7 +301,7 @@
   {
    "scene": "kitchen_home",
    "spk": "pete",
-   "text": "Dana, my mom likes you. She pays nobody any mind. She's seventy one and late for everything.",
+   "text": "Dana, she likes you. She's seventy one and late for everything.",
    "shot": "TWO",
    "emotion": "happy",
    "gesture": "reach"
@@ -360,16 +312,7 @@
    "text": "Then why did she speed up when she saw me?",
    "shot": "CU",
    "emotion": "worried",
-   "gesture": "point",
-   "pre": 0.4
-  },
-  {
-   "scene": "kitchen_home",
-   "spk": "pete",
-   "text": "She sped up?",
-   "shot": "pete",
-   "emotion": "worried",
-   "gesture": "think"
+   "gesture": "point"
   },
   {
    "scene": "kitchen_home",
@@ -417,22 +360,6 @@
    "emotion": "angry",
    "gesture": "hips",
    "after": "car_horn"
-  },
-  {
-   "scene": "snowy_street",
-   "spk": "pete",
-   "text": "Okay. That is weird.",
-   "shot": "pete",
-   "emotion": "worried",
-   "gesture": "think"
-  },
-  {
-   "scene": "snowy_street",
-   "spk": "dana",
-   "text": "She's not home. Two days before Christmas. With a small, suspicious bag.",
-   "shot": "TWO",
-   "emotion": "worried",
-   "gesture": "cross"
   },
   {
    "scene": "park",
@@ -486,16 +413,8 @@
   },
   {
    "scene": "park",
-   "spk": "pete",
-   "text": "She did not give you an eyebrow.",
-   "shot": "pete",
-   "emotion": "worried",
-   "gesture": "think"
-  },
-  {
-   "scene": "park",
    "spk": "dana",
-   "text": "She paid me no mind. Twice in one day, Pete. That's not a mood. That's a plan.",
+   "text": "Twice in one day, Pete. That's not a mood. That's a plan.",
    "shot": "CU",
    "emotion": "worried",
    "gesture": "point"
@@ -503,7 +422,7 @@
   {
    "scene": "park",
    "spk": "pete",
-   "text": "A train. Where is my mother going on a train two days before Christmas?",
+   "text": "A train? Where is my mother going on a train?",
    "shot": "TWO",
    "emotion": "worried",
    "gesture": "shrug"
@@ -536,14 +455,6 @@
   {
    "scene": "train_station",
    "spk": "dana",
-   "text": "Okay. I'm just going to ask her. Like an adult. Calmly.",
-   "shot": "CU",
-   "emotion": "worried",
-   "gesture": "heart"
-  },
-  {
-   "scene": "train_station",
-   "spk": "dana",
    "text": "Rosalind! Why won't you look at me?",
    "cast": [
     "dana",
@@ -572,18 +483,10 @@
   {
    "scene": "train_station",
    "spk": "rosalind",
-   "text": "This morning on Maple Street, these were in my bag. If I said hello, you'd ask what's in the bag.",
+   "text": "These were in my bag. If I said hello, you'd ask what's in the bag.",
    "shot": "CU",
    "emotion": "neutral",
    "gesture": "hold"
-  },
-  {
-   "scene": "train_station",
-   "spk": "dana",
-   "text": "I would have asked what's in the bag.",
-   "shot": "TWO",
-   "emotion": "neutral",
-   "gesture": "shrug"
   },
   {
    "scene": "train_station",
@@ -608,7 +511,7 @@
   {
    "scene": "train_station",
    "spk": "rosalind",
-   "text": "Train tickets. To your mother's, Dana. Six Christmases with us, and not one with your own mom.",
+   "text": "Train tickets, to your mother's. Six Christmases with us, and not one with your own mom.",
    "shot": "CU",
    "emotion": "love",
    "gesture": "hold",
@@ -638,17 +541,8 @@
   },
   {
    "scene": "train_station",
-   "spk": "pete",
-   "text": "Mom, there are three tickets here.",
-   "shot": "pete",
-   "emotion": "surprised",
-   "gesture": "point",
-   "pre": 0.3
-  },
-  {
-   "scene": "train_station",
    "spk": "rosalind",
-   "text": "Well, I'm coming too. Her mother invited me. We've been texting since October.",
+   "text": "There are three. I'm coming too. Your mother invited me. We've texted since October.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "shrug"
@@ -667,8 +561,7 @@
    "text": "Every day. With hearts.",
    "shot": "CU",
    "emotion": "happy",
-   "gesture": "heart",
-   "pre": 0.3
+   "gesture": "heart"
   },
   {
    "scene": "train_station",
@@ -709,7 +602,7 @@
   {
    "scene": "cozy_home",
    "spk": "rosalind",
-   "text": "All day. My heart hasn't worked this hard since nineteen ninety. And the lights were off to pay for Ohio.",
+   "text": "All day. And my lights were off to pay for Ohio.",
    "shot": "CU",
    "emotion": "laugh",
    "gesture": "heart"
@@ -717,7 +610,7 @@
   {
    "scene": "cozy_home",
    "spk": "pete",
-   "text": "Mom, while we're being honest. About the vase.",
+   "text": "Mom. About the vase.",
    "shot": "TWO",
    "emotion": "neutral",
    "gesture": "talk"
@@ -736,7 +629,7 @@
   {
    "scene": "cozy_home",
    "spk": "dana",
-   "text": "Nothing! No vase. Merry Christmas!",
+   "text": "Merry Christmas!",
    "shot": "CU",
    "emotion": "worried",
    "gesture": "arms_up",
@@ -769,7 +662,6 @@
    "shot": "TWO",
    "emotion": "laugh",
    "gesture": "hold",
-   "pre": 0.5,
    "react": {
     "pete": "laugh"
    }
