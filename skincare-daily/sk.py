@@ -113,7 +113,7 @@ def parse(p):
     if mi2:
         raw = re.sub(r'(?i)(?:active ingredients?|inactive ingredients?|lifting phase|firming phase)\s*:\s*', ', ', mi2.group(1))
         raw = re.sub(r'\([^)]*\)', '', raw)
-        for x in raw.split(','):
+        for x in re.split(r',(?!\d)', raw):  # 23 Dec 2026: keep '1,2-Hexanediol' whole
             x = clean('Water' if re.match(r'(?i)\s*water\s*/', x) else x)
             if 2 < len(x) < 40 and not re.search(r'\d{2,}|may contain|\+/-', x, re.I) and x.lower() not in [l.lower() for l in label]:
                 label.append(x[:1].upper() + x[1:])
