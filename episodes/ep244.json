@@ -1,0 +1,718 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "format": "short",
+ "id": 244,
+ "slug": "i-kept-the-receipts",
+ "title": "I Kept The Receipts",
+ "trend": "TikTok 'Tries to Act Nonchalant' throwback (someone acting cool now, cut to old all-in footage of them; sibling or friend keeps the receipts; newengen.com TikTok trends item 8, last updated Dec 18 2026, US) told without the audio as a real-life family story + college students coming home for winter break, with an all-new cast",
+ "scene": "train_station",
+ "music": "cinematic",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "intro_seconds": 3.0,
+ "intro": [
+  "my brother after",
+  "one semester of college:",
+  "it's whatever"
+ ],
+ "youtube_title": "My brother came home from college too cool for Christmas. I kept the receipts 🎄",
+ "description": "Andre comes home from his first semester acting like nothing excites him anymore. His little sister Bea has the videos to prove otherwise. Then Mom pulls out her own receipts.\n\n#cartoon #animation #funny #family #siblings #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "siblings",
+  "christmas",
+  "college",
+  "brother"
+ ],
+ "tiktok_caption": "he came home too cool for christmas. i kept the receipts #cartoon #animation #funny #family #siblings",
+ "cast": [
+  {
+   "id": "andre",
+   "name": "Andre",
+   "kind": "person",
+   "age": "teen",
+   "build": "slim",
+   "skin": "#6e4630",
+   "eyes": "#2a1a10",
+   "jaw": "narrow",
+   "hair": {
+    "style": "short",
+    "color": "#121010"
+   },
+   "outfit": {
+    "top": "#2b2b33",
+    "top_style": "jacket",
+    "inner": "#d4a017",
+    "bottom": "#5a5f6a"
+   },
+   "shoes": "#f4efe6",
+   "label_color": "#f2c14e",
+   "voice": {
+    "id": "am_echo",
+    "pitch": 1,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "bea",
+   "name": "Bea",
+   "kind": "person",
+   "age": "kid",
+   "skin": "#7a4e34",
+   "eyes": "#3a2416",
+   "lashes": true,
+   "freckles": true,
+   "hair": {
+    "style": "ponytail",
+    "color": "#1a1210"
+   },
+   "outfit": {
+    "top": "#e07ab0",
+    "top_style": "hoodie",
+    "bottom": "#3d5a80"
+   },
+   "shoes": "#c0392b",
+   "label_color": "#ff9ad2",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 2,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "lorraine",
+   "name": "Mom Lorraine",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#8d5a3b",
+   "eyes": "#3a2416",
+   "lashes": true,
+   "hair": {
+    "style": "wavy_long",
+    "color": "#2a1810"
+   },
+   "earrings": "#e8c547",
+   "scarf": "#6fa86a",
+   "outfit": {
+    "top": "#e2a33a",
+    "top_style": "coat",
+    "bottom": "#3a3340"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#ffd27a",
+   "voice": {
+    "id": "af_heart",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "pickles",
+   "name": "Pickles",
+   "kind": "dog",
+   "fur": "#3a2c24",
+   "collar": "#4f8a4b",
+   "eyes": "#2a1a10",
+   "label_color": "#c9a27a"
+  }
+ ],
+ "lines": [
+  {
+   "scene": "train_station",
+   "spk": "bea",
+   "text": "Mom, rule number one. When Andre gets off that train, we act normal.",
+   "shot": "EST",
+   "cast": [
+    "bea",
+    "lorraine"
+   ],
+   "emotion": "happy",
+   "gesture": "point",
+   "after": "train_horn"
+  },
+  {
+   "scene": "train_station",
+   "spk": "lorraine",
+   "text": "I'm wearing the scarf he knitted me in third grade. Is that normal?",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "heart"
+  },
+  {
+   "scene": "train_station",
+   "spk": "bea",
+   "text": "Mom, it's more holes than scarf.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "train_station",
+   "spk": "andre",
+   "text": "Hey.",
+   "shot": "W",
+   "cast": [
+    "bea",
+    "lorraine",
+    "andre"
+   ],
+   "emotion": "neutral",
+   "gesture": "wave",
+   "react": {
+    "lorraine": "cry",
+    "bea": "happy"
+   }
+  },
+  {
+   "scene": "train_station",
+   "spk": "lorraine",
+   "text": "My baby! My baby is home!",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "reach",
+   "jump": true
+  },
+  {
+   "scene": "train_station",
+   "spk": "andre",
+   "text": "Mom. People are looking. It's whatever.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "react": {
+    "bea": "surprised"
+   }
+  },
+  {
+   "scene": "train_station",
+   "spk": "bea",
+   "text": "It's whatever? Who are you?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point",
+   "after": "record_scratch"
+  },
+  {
+   "scene": "train_station",
+   "spk": "andre",
+   "text": "I'm in college now, Bea. I don't really get excited about stuff.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "train_station",
+   "spk": "bea",
+   "text": "Okay. Noted.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hold",
+   "props": {
+    "bea": "phone"
+   }
+  },
+  {
+   "scene": "train_station",
+   "spk": "bea",
+   "text": "Mom, I'm going to need my receipts.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "hold",
+   "react": {
+    "lorraine": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "lorraine",
+   "text": "Look, Andre. Mr. Patel put his lights up. Every single window.",
+   "shot": "EST",
+   "cast": [
+    "bea",
+    "lorraine",
+    "andre"
+   ],
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "andre",
+   "text": "Lights. Cool. That's a lot of electricity.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "bea",
+   "text": "Receipt number one. December, age eight.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold",
+   "react": {
+    "lorraine": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "bea",
+   "text": "In this video you are screaming at those exact lights. You licked a window.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "andre",
+   "text": "I was checking if it was cold.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "bea",
+   "text": "You cried when they turned off at midnight. You waved goodbye to the reindeer.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "wave",
+   "after": "rimshot"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "andre",
+   "text": "It was a very good reindeer.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "pre": 0.6,
+   "react": {
+    "lorraine": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "lorraine",
+   "text": "He named it Steve.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "talk"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "andre",
+   "text": "Mom.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lorraine",
+   "text": "And here's the tree, sweetheart. We waited for you to put the star on.",
+   "shot": "EST",
+   "cast": [
+    "bea",
+    "lorraine",
+    "andre",
+    "pickles"
+   ],
+   "emotion": "happy",
+   "gesture": "reach",
+   "bark": "pickles"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "andre",
+   "text": "You guys can do it. I'm not really a star guy anymore.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "bea",
+   "text": "Receipt number two. Age eleven.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "bea",
+   "text": "You wouldn't let anybody touch the star. You said it was your job until you're a hundred.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "andre",
+   "text": "Kids say things.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "bea",
+   "text": "You were fifteen.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "hold",
+   "after": "boing",
+   "react": {
+    "lorraine": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "andre",
+   "text": "See? Pickles gets it. He's not even looking at me.",
+   "shot": "pickles",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "bea",
+   "text": "He's been sleeping on your bed for four months.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk",
+   "react": {
+    "andre": "surprised"
+   },
+   "bark": "pickles"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "lorraine",
+   "text": "I made your favorite. Cinnamon rolls. The big ones.",
+   "shot": "EST",
+   "cast": [
+    "bea",
+    "lorraine",
+    "andre"
+   ],
+   "emotion": "happy",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "andre",
+   "text": "I don't really eat sugar anymore.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "bea",
+   "text": "Receipt number three. Last Tuesday.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "bea",
+   "text": "You texted Mom: are you making the cinnamon rolls, please say yes, I'm begging.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "lorraine",
+   "text": "With seven crying faces.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "talk"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "andre",
+   "text": "Somebody took my phone. Somebody very hungry.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug",
+   "after": "ding"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "bea",
+   "text": "Just drop it, Andre. We know you.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "andre",
+   "text": "I'm not acting. College changes a person.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "bea",
+   "text": "Fine. That's enough receipts for today.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "talk",
+   "props": {}
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "lorraine",
+   "text": "Oh, I have receipts too, Bea.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold",
+   "props": {
+    "lorraine": "phone"
+   },
+   "react": {
+    "bea": "worried"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "andre",
+   "text": "Wait. Mom has receipts?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "lorraine",
+   "text": "Receipt number one. September. Bea asleep in your room, in your hoodie.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "hold",
+   "react": {
+    "andre": "surprised"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "bea",
+   "text": "It was cold in my room.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "cross"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "lorraine",
+   "text": "Receipt number two. A calendar on her wall. Every day crossed off until today.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "hold"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "lorraine",
+   "text": "In red marker. She pressed so hard it went through to the wall.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "talk",
+   "react": {
+    "bea": "sad"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "andre",
+   "text": "Bea. You counted?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "talk",
+   "pre": 0.6
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "bea",
+   "text": "I don't really get excited about stuff.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "pre": 0.8
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "andre",
+   "text": "You're doing my thing.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "bea",
+   "text": "I learned it from you. You left. Somebody had to be cool.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "react": {
+    "lorraine": "sad"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "andre",
+   "text": "Can I tell you something? I wasn't cool on that train.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "heart"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "andre",
+   "text": "I practiced saying hey for three hours. A lady thought I was talking to her.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "bea",
+   "text": "Did she say hey back?",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "think"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "andre",
+   "text": "Four times. She was very nice about it.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "talk"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "andre",
+   "text": "I missed you so much, Bea. Every single day.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "reach"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "bea",
+   "text": "Every day? Receipts?",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "think"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "andre",
+   "text": "Receipt. Your drawing of Pickles. It's been my phone background since August.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "hold",
+   "props": {
+    "andre": "phone"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "bea",
+   "text": "That's a terrible drawing.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "wipe"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "andre",
+   "text": "It's the best drawing I own.",
+   "shot": "W",
+   "emotion": "love",
+   "gesture": "hug",
+   "react": {
+    "bea": "love",
+    "lorraine": "cry"
+   },
+   "after": "chime"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lorraine",
+   "text": "So. Who puts the star on?",
+   "shot": "EST",
+   "cast": [
+    "bea",
+    "lorraine",
+    "andre",
+    "pickles"
+   ],
+   "emotion": "happy",
+   "gesture": "point",
+   "props": {}
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "andre",
+   "text": "Me. It's my job until I'm a hundred.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "jump": true,
+   "bark": "pickles"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "bea",
+   "text": "Receipt. I filmed it.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "hold",
+   "props": {
+    "bea": "phone"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "andre",
+   "text": "Send it to me. New background.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lorraine",
+   "text": "And the cinnamon rolls?",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "andre",
+   "text": "Please say yes. I'm begging.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "heart",
+   "react": {
+    "bea": "laugh",
+    "lorraine": "laugh"
+   },
+   "after": "rimshot"
+  }
+ ]
+}
