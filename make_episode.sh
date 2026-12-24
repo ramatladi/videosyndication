@@ -4,12 +4,14 @@
 #   out/epNNN.mp4     9:16 vertical  (TikTok / Instagram)
 #   out/epNNN_yt.mp4  16:9 landscape (long-form YouTube video)
 #   out/epNNN_cover.png
+#   out/epNNN_youtube.txt  the text of the YouTube post: description + full dialogue + hashtags (post it as is)
 # SHAPES=vertical ./make_episode.sh ... renders only the 9:16 file (YouTube Shorts); default renders both shapes.
 # Length comes from the episode's "target_seconds" (175 = 2:55 minimum, 1795 = 29:55 maximum).
 # File size: 27 MB for a 2:55 episode, scaling with length, never more than 90 MB per file (GitHub raw hosting limit is 100 MB).
 set -e
 EP_JSON="$1"; NAME=$(basename "$EP_JSON" .json)
 WD="work/$NAME"; mkdir -p "$WD" out
+if ! python3 post_text.py "$EP_JSON" > "out/${NAME}_youtube.txt"; then exit 1; fi   # the YouTube post text, full dialogue included
 ENGINE=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('engine','barn'))" "$EP_JSON")
 
 encode () {  # encode MASTER OUT MAXKBPS

@@ -396,7 +396,7 @@ def adapt(sk, item, it, p, cat, imgs, pics, date, used_titles, n, reviewed=None,
     return item, None
 
 
-def description(v, chapters, D=None):
+def description(v, chapters, D=None, as_lines=False):
     """YouTube description for a Cape Town upload: search-first lead with the store link, then the store's own terms."""
     m = v.get('market', 'za'); S = STORE[m]
     lines = [v['lead'], '', DISCLOSURE, '']
@@ -424,4 +424,4 @@ def description(v, chapters, D=None):
               + ('s' if len(srcs) > 1 else '') + f" ({', '.join(s for s in srcs if s)}, checked {v['checked']}).", '',
               'Shop all products: https://dermatology.capetown/', '',
               'Product images: Dermalogica South Africa store listings.', 'Narration: Kokoro text-to-speech.', '', v['hashtags']]
-    return '\n'.join(lines)
+    return lines if as_lines else '\n'.join(lines)

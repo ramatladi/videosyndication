@@ -315,13 +315,25 @@ def build(v, k, outdir):
     return o, durs
 
 
+def with_narration(lines, v):
+    """The full narration goes in the description, above the hashtags (Sello, 24 Dec 2026). YouTube allows 5,000 bytes: the
+    chapters, then the fact bullets, give way before a word of the narration does."""
+    said = ['Full narration:', '\n'.join(' '.join(s['say'].split()) for s in v['scenes'] if s.get('say')), '']
+    text = lambda ls: '\n'.join(ls[:-1] + said + ls[-1:]).replace('<', '').replace('>', '')
+    if len(text(lines).encode()) > 5000 and 'Chapters:' in lines:
+        i = lines.index('Chapters:'); lines = lines[:i] + lines[i + 3:]
+    while len(text(lines).encode()) > 5000 and any(x.startswith('• ') and x[2:] in v['facts'] for x in lines):
+        lines.remove(next(x for x in lines if x.startswith('• ') and x[2:] in v['facts']))
+    return text(lines)
+
+
 def description(v, durs):
     import discover as D
     if v.get('store') == 'own':  # Dermatology Cape Town sells through its own checkout: no commission line (capetown.py)
         sys.path.insert(0, os.path.join(REPO, 'skincare-daily')); import capetown as CTM
         chap = D.chapters([s.get('chapter') or s.get('headline') or s.get('kicker', 'Overview').title() for s in v['scenes']],
                           D.timing_from_audio(durs, pad=0.3)) if v['format'] == 'video' else None
-        desc = CTM.description(v, chap)
+        desc = with_narration(CTM.description(v, chap, as_lines=True), v)
         assert len(desc.encode()) <= 5000 and not re.search(r'commission|affiliate', desc, re.I)
         return desc
     lines = [v['lead'], '', f'We earn a commission if you buy through our link at https://{v["domain"]}/.', '',
@@ -340,7 +352,7 @@ def description(v, durs):
     if v.get('free_photos'):
         lines.append('Photos from Pexels (free license): ' + ', '.join(f"{p['by']}" for p in v['free_photos']) + '.')
     lines += ['Narration: Kokoro text-to-speech.', '', v['hashtags']]
-    desc = '\n'.join(lines); assert len(desc.encode()) <= 5000 and 'earn a commission' in desc
+    desc = with_narration(lines, v); assert len(desc.encode()) <= 5000 and 'earn a commission' in desc
     return desc
 
 

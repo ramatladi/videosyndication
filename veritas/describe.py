@@ -24,20 +24,19 @@ parts = [
 if J.get("type"): parts.append(f"🕒 Type: {J['type']}")
 facts = ([f"Posted: {J['posted']}"] if J.get("posted") else []) + ([f"Job ID: {J['ref']}"] if J.get("ref") else [])
 if facts: parts.append("🗓 " + "  ·  ".join(facts))
-parts += [
-    "",
-    "ABOUT THE ROLE",
-    X["about"],
-    "",
-    "WHAT YOU'LL DO",
-    bul(X["duties"]),
-    "",
-    "WHAT YOU NEED",
-    bul(X["needs"]),
-]
-if X.get("nice"): parts += ["", "NICE TO HAVE", bul(X["nice"])]
-parts += ["", "PAY & BENEFITS", X["benefits"]]
-if X.get("notes"): parts += ["", "GOOD TO KNOW", bul(X["notes"])]
+head = parts
+# The full narration, in its written form (Sello, 24 Dec 2026), then the job details. YouTube allows 5,000 bytes: the
+# narration, link, facts and disclaimer always stay; details the narration already covers give way first.
+said = [(S.get("show") or [None] * len(S["lines"]))[i] or line for S in JOB["scenes"] for i, line in enumerate(S["lines"])]
+sections = {
+    "about": ["", "ABOUT THE ROLE", X["about"]],
+    "duties": ["", "WHAT YOU'LL DO", bul(X["duties"])],
+    "needs": ["", "WHAT YOU NEED", bul(X["needs"])],
+    "nice": ["", "NICE TO HAVE", bul(X["nice"])] if X.get("nice") else [],
+    "benefits": ["", "PAY & BENEFITS", X["benefits"]],
+    "notes": ["", "GOOD TO KNOW", bul(X["notes"])] if X.get("notes") else [],
+}
+parts = []
 parts += [
     "",
     f"How to apply: {'copy the full job listing URL above' if short else 'open the official job listing above'}. "
@@ -56,8 +55,13 @@ parts += [
     "",
     " ".join(JOB["hashtags"] + (["#shorts"] if short else [])),
 ]
-desc = "\n".join(parts)
+script = ["", "FULL NARRATION", "\n".join(said)]
+for drop in ("", "about", "duties", "nice", "notes", "needs", "benefits"):
+    sections.pop(drop, None)
+    desc = "\n".join([*head, *(line for part in sections.values() for line in part), *script, *parts]).replace("<", "").replace(">", "")
+    if len(desc.encode()) <= 5000:
+        break
 title = JOB["yt_title"] + (" #shorts" if short and "#shorts" not in JOB["yt_title"] else "")
 assert len(title) <= 100, f"title too long ({len(title)})"
-assert len(desc) <= 5000, f"description too long ({len(desc)})"
+assert len(desc.encode()) <= 5000, f"description too long ({len(desc)})"
 print(json.dumps({"yt_title": title, "description": desc, "tags": JOB["tags"]}, ensure_ascii=False, indent=1))

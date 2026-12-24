@@ -77,6 +77,9 @@ mtr015, mtr022, mtr023 on 19 Dec 2026; mtr024, mtr025, mtr026 on 21 Dec 2026 (no
 `./bem/make.sh bem/specs/<name>.json` -> lint (bem/lint.py, fail-closed), narration + music (engine/audio.py), 4K render in
 2 parallel workers (bem/render4k.py), loudnorm -14 LUFS -> `out/<name>.mp4`. A 110 s video takes about 25 min on 2 cores,
 a 50 s Short about 10 min. Quality gate: ffprobe, frames every 3 s, separate reviewer agent.
+**Post text (Sello, 24 Dec 2026):** post `out/<name>_youtube.txt` exactly as written by make.sh (or `python3 post_text.py bem/specs/<name>.json`):
+description, moral and music credit, the full story as narrated, hashtags. Never post the spec's short `description` alone.
+It must fit 5,000 bytes; if make.sh stops with POST TEXT TOO LONG, shorten the lines.
 Posting: Metricool brand 7610311 (labelled "Veritas Recruitment Agency"; its YouTube is UCdiAZOiYYPik4tSSHzpdUEw).
 Short 1 09:00, video 12:00, Short 2 19:00 America/New_York; YouTube only, public, madeForKids false, isAiGeneratedContent false.
 Host on the media branch (raw.githubusercontent.com URL; push with git from a sparse, blob-less clone of `media`: the

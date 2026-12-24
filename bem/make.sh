@@ -12,6 +12,7 @@
 set -e
 SPEC="$1"; NAME=$(basename "$SPEC" .json); WD="work/$NAME"; mkdir -p "$WD" out
 python3 bem/lint.py "$SPEC"
+python3 post_text.py "$SPEC" > "out/${NAME}_youtube.txt"   # the YouTube post text, full story included
 python3 engine/audio.py "$SPEC" "$WD"
 python3 bem/render4k.py "$SPEC" "$WD" video "out/$NAME.mp4" "${WORKERS:-2}"
 # GitHub (the media branch) refuses files over 100 MiB: squeeze the picture a little when a busy video is bigger (17 Dec 2026)

@@ -19,11 +19,19 @@ Full working example: `episodes/examples/cast_example.json`.
 - Nothing goes to the everythingyouwant_tv YouTube channel any more (episodes up to 031 stay there).
 - Films stay at 895 s or less, because the channel is not phone-verified.
 
+### YouTube post text: the full dialogue (Sello, 24 Dec 2026)
+Every YouTube video and Short carries everything that is said in it. `make_episode.sh` writes the post text to
+`out/epNNN_youtube.txt` (description, "Full dialogue", hashtags; also `python3 post_text.py episodes/epNNN.json`). Use that file,
+unchanged, as the Metricool `text` of the YouTube post (brand 7615469), also for resumed episodes and whatever a task prompt says about
+the description. TikTok and Instagram keep the short description, because their captions are limited to 2,200 characters.
+The text must fit 5,000 bytes: about 4,600 characters of dialogue including names. If the build stops with POST TEXT TOO LONG,
+shorten or cut lines (this also caps films at roughly 4 to 5 minutes); never cut the text itself.
+
 ### Shorts
 - `"format": "short"`, `"target_seconds": 175`, `"length_reason": "YouTube Short"`; 58–70 short lines.
 - A quick one-clip dialogue skit: hook in the first line, three escalating beats, a twist near the two-minute mark, a final button line, 4–7 sound effects.
 - Render vertical only: `SHAPES=vertical ./make_episode.sh episodes/epNNN.json` (1080×1920, 174–176 s, under 60 MB).
-- Description: 2–3 lines + 3–5 general hashtags and #shorts. Log the row as `SHORT · title (2:55)`.
+- Description: 2–3 lines + 3–5 general hashtags and #shorts (the full dialogue is added for you, see "YouTube post text"). Log the row as `SHORT · title (2:55)`.
 
 ### What gets watched on Best United States Cartoons (Metricool, Nov 2026)
 Binding for both cartoon tasks (Shorts and films) from 30 Nov 2026, for `youtube_title`, the premise and the intro hook.

@@ -207,8 +207,13 @@ def describe(plan, fmt, title, scenes, total):
               "#NunaGaming"] + (["#Shorts"] if fmt == "short" else [])
     parts.append(" ".join(tags_h[:6]))
     desc = "\n\n".join(parts)
-    if len(desc) > 4900:
-        desc = desc[:4899].rsplit("\n", 1)[0]
+    # The narration is never cut (Sello, 24 Dec 2026): keywords, chapters, then sources give way.
+    for start in ("In this ", "Chapters\n", "Sources\n"):
+        if len(desc.encode()) > 4900:
+            parts = [x for x in parts if not x.startswith(start)]
+            desc = "\n\n".join(parts)
+    if len(desc.encode()) > 5000:
+        raise SystemExit(f"DESCRIPTION TOO LONG ({len(desc.encode())} bytes): shorten the narration")
     desc = desc.replace("<", "").replace(">", "")
     tags, seen = [], set()
     for t in keywords + ["did you know", "fun facts", "trivia quiz", "general knowledge quiz",

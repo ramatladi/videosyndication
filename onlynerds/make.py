@@ -83,8 +83,13 @@ def describe(plan, fmt, title, scenes, total):
             seen.add(h.lower()); uniq.append(h)
     parts.append(" ".join(uniq[:6]))
     desc = "\n\n".join(parts)
-    if len(desc) > 4900:  # keep the narration whole: trim the keyword line and chapters first
-        desc = desc[:4899].rsplit("\n", 1)[0]
+    # The narration is never cut (Sello, 24 Dec 2026): keywords, chapters, then sources give way.
+    for start in ("In this ", "Chapters\n", "Sources\n"):
+        if len(desc.encode()) > 4900:
+            parts = [x for x in parts if not x.startswith(start)]
+            desc = "\n\n".join(parts)
+    if len(desc.encode()) > 5000:
+        raise SystemExit(f"DESCRIPTION TOO LONG ({len(desc.encode())} bytes): shorten the narration")
     desc = desc.replace("<", "").replace(">", "")  # YouTube rejects angle brackets
     tags, seen = [], set()
     for t in keywords + [field, "science explained", "3D explainer", "science news", "new discovery", "Only Nerds"]:
