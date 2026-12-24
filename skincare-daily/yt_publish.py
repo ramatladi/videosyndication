@@ -29,6 +29,8 @@ Exit code 0 when nothing needs a person, 1 otherwise.
 """
 import datetime as dt, hashlib, json, os, re, secrets, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
+from shortlinks import shorten
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHANNELS = {h: v for h, v in json.load(open(os.path.join(HERE, 'CHANNELS.json'))).items() if not h.startswith('_')}
 TEST = os.environ.get('YT_TEST_MODE') == '1'
@@ -208,6 +210,19 @@ def fetch(url, sha, dest):
     return dest
 
 
+def description_for(item):
+    """Long links are shortened as the video goes up (Sello, 24 Dec 2026). A job's application link also stays in full,
+    so applicants can see that it is the employer's own site."""
+    text = item['description']
+    job = re.search(r'OFFICIAL JOB LISTING AND APPLICATION\n(https?://\S+)', text)
+    if not job:
+        return shorten(text)
+    url = job.group(1)
+    text, link = shorten(text, keep=(url,)), shorten(url)
+    longer = text.replace(url, f"{link}\nThe employer's own page: {url}", 1)
+    return longer if link != url and len(longer.encode()) <= 5000 else text
+
+
 def resource(item, marker, publish_at):
     status = {'privacyStatus': 'public', 'selfDeclaredMadeForKids': bool(item.get('made_for_kids', False)),
               'embeddable': True, 'license': 'youtube',
@@ -221,7 +236,7 @@ def resource(item, marker, publish_at):
             break
         tags.append(t); total += len(t) + 2
     return {'paidProductPlacementDetails': {'hasPaidProductPlacement': bool(item.get('paid_promotion', True))},
-            'snippet': {'title': item['title'], 'description': item['description'], 'tags': tags + [marker],
+            'snippet': {'title': item['title'], 'description': description_for(item), 'tags': tags + [marker],
                         'categoryId': str(item.get('category_id', '26')), 'defaultLanguage': item.get('default_language', 'en'),
                         'defaultAudioLanguage': item.get('audio_language', 'en')},
             'status': status}
