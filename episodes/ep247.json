@@ -205,7 +205,7 @@
   {
    "scene": "city_street",
    "spk": "sal",
-   "text": "Your phone doesn't know where Mrs. Pruitt hides her spare key. I know.",
+   "text": "Your phone doesn't know where Mrs. Pruitt hides her key. I do.",
    "shot": "CU",
    "emotion": "neutral",
    "gesture": "point"
@@ -233,7 +233,7 @@
   {
    "scene": "city_street",
    "spk": "sal",
-   "text": "Rule one, never ring twice. Rule two, never run. Rule three, we'll see if you make it to rule three.",
+   "text": "Rule one, never ring twice. Rule two, never run. Rule three, we'll see.",
    "shot": "CU",
    "emotion": "neutral",
    "gesture": "point"
@@ -272,22 +272,6 @@
   {
    "scene": "snowy_street",
    "spk": "kevin",
-   "text": "How do you hold a baby you don't like?",
-   "shot": "TWO",
-   "emotion": "surprised",
-   "gesture": "shrug"
-  },
-  {
-   "scene": "snowy_street",
-   "spk": "sal",
-   "text": "Carefully. And away from your face.",
-   "shot": "CU",
-   "emotion": "neutral",
-   "gesture": "talk"
-  },
-  {
-   "scene": "snowy_street",
-   "spk": "kevin",
    "text": "Sir, there's a dog right there.",
    "shot": "rocket",
    "emotion": "worried",
@@ -296,7 +280,7 @@
   {
    "scene": "snowy_street",
    "spk": "sal",
-   "text": "That's Rocket. Rocket has chased four drivers. All four had it coming.",
+   "text": "That's Rocket. He's chased four drivers. All four had it coming.",
    "shot": "CU",
    "emotion": "neutral",
    "gesture": "cross",
@@ -369,25 +353,6 @@
    "emotion": "neutral",
    "gesture": "facepalm",
    "after": "boing"
-  },
-  {
-   "scene": "snowy_street",
-   "spk": "kevin",
-   "text": "We?",
-   "shot": "CU",
-   "emotion": "surprised",
-   "gesture": "shrug"
-  },
-  {
-   "scene": "snowy_street",
-   "spk": "sal",
-   "text": "I haven't been welcome here for eleven years. You're catching up.",
-   "shot": "CU",
-   "emotion": "laugh",
-   "gesture": "talk",
-   "react": {
-    "kevin": "laugh"
-   }
   },
   {
    "scene": "city_street",
@@ -466,7 +431,7 @@
   {
    "scene": "city_street",
    "spk": "kevin",
-   "text": "There's no name on the address. It just says the green house on Birch Street. Ring twice.",
+   "text": "No name. Just the green house on Birch Street. Ring twice.",
    "shot": "CU",
    "emotion": "surprised",
    "gesture": "think"
@@ -548,7 +513,7 @@
   {
    "scene": "cozy_home",
    "spk": "marisol",
-   "text": "He asked every new driver since September where their family lives. You're the only one far from home tonight.",
+   "text": "He asks every new driver where their family is. You're the only one far from home.",
    "shot": "CU",
    "emotion": "love",
    "gesture": "heart"
@@ -580,39 +545,15 @@
   {
    "scene": "cozy_home",
    "spk": "sal",
-   "text": "Everybody walks on that grass. I walked on it this morning so he'd blame me.",
+   "text": "Everybody walks on it. I walked on it this morning so he'd blame me.",
    "shot": "CU",
    "emotion": "laugh",
    "gesture": "shrug"
   },
   {
    "scene": "cozy_home",
-   "spk": "marisol",
-   "text": "He hates that grass. It's personal.",
-   "shot": "CU",
-   "emotion": "laugh",
-   "gesture": "talk"
-  },
-  {
-   "scene": "cozy_home",
    "spk": "kevin",
-   "text": "So can I open the box now?",
-   "shot": "CU",
-   "emotion": "happy",
-   "gesture": "hold"
-  },
-  {
-   "scene": "cozy_home",
-   "spk": "marisol",
-   "text": "Open it, sweetheart.",
-   "shot": "CU",
-   "emotion": "love",
-   "gesture": "point"
-  },
-  {
-   "scene": "cozy_home",
-   "spk": "kevin",
-   "text": "These are train tickets. To Ohio. Tomorrow at six.",
+   "text": "Wait. The box. It's train tickets. To Ohio. Tomorrow at six.",
    "shot": "CU",
    "emotion": "surprised",
    "gesture": "hold",
@@ -651,7 +592,7 @@
   {
    "scene": "cozy_home",
    "spk": "marisol",
-   "text": "He's not scared. He's been smiling at the bathroom mirror all week.",
+   "text": "He's been smiling at the bathroom mirror all week.",
    "shot": "CU",
    "emotion": "laugh",
    "gesture": "point"
