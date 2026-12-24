@@ -306,6 +306,8 @@ Title `<Title> - <Act> | <Genre> Instrumental` (Shorts add ` #shorts`); descript
 `🎧 <Act> - <Title> (<Genre> Instrumental)`, a one-line mood/instrument hook, subscribe + like call, track/artist/label/genre/
 key/BPM lines, photo credit + page URL, a "<genre> for …" keyword line and hashtags. Nothing mentions AI. YouTube: category
 MUSIC, madeForKids false, isAiGeneratedContent false (Sello's standing preference).
+Set `"shortener": true` in every Metricool post, so the long photo links show as short ones (Sello, 24 Dec 2026; proven on
+Beautiful Ladies Only the same day). It changes only the links.
 Media is hosted temporarily on the repo's `media` branch (`mtrNNN.mp4`) and removed once Metricool has copied it.
 
 ## Files
