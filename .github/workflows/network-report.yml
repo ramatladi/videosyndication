@@ -1,6 +1,12 @@
 name: Syndication network report
 on:
   workflow_dispatch:
+    inputs:
+      day:
+        description: South African day to list, as 2026-12-23 or yesterday (blank = today)
+        default: ''
+        type: string
+        required: false
   schedule:
     - cron: '13 11,20 * * *'
   push:
@@ -37,4 +43,6 @@ jobs:
         run: python3 -m network.report audit
       - name: Check public YouTube feeds for the South African calendar day
         timeout-minutes: 3
+        env:
+          REPORT_DAY: ${{ inputs.day }}
         run: python3 -m network.youtube audit/scripts/channels.json

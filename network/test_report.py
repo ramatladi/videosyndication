@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from network.report import PLATFORMS, report
-from network.youtube import entries, public_report
+from network.youtube import chosen_day, entries, public_report
 from urllib.error import HTTPError
 from unittest.mock import Mock
 
@@ -73,6 +73,22 @@ class ReportTest(unittest.TestCase):
                     b"<!DOCTYPE root>" + data, b"<html/>"]:
             with self.assertRaises(ValueError):
                 entries(bad, channel, day)
+
+    def test_the_day_can_be_chosen(self):
+        now = datetime(2026, 12, 23, 22, 30, tzinfo=timezone.utc)   # 00:30 on the 24th in South Africa
+        self.assertEqual(str(chosen_day("", now)), "2026-12-24")
+        self.assertEqual(str(chosen_day("yesterday", now)), "2026-12-23")
+        self.assertEqual(str(chosen_day("2026-12-20", now)), "2026-12-20")
+        for bad in ("2026-12-25", "23 Dec", "2026-12-20; ls"):
+            with self.assertRaises(ValueError):
+                chosen_day(bad, now)
+
+    def test_channels_without_uploads_are_named(self):
+        registry = {"editions": {f"E{i}": "UC" + str(i).zfill(22) for i in range(21)},
+                    "brands": {f"B{i}": "UC" + str(i).zfill(22) for i in range(21, 27)}}
+        blank = b'<feed xmlns="http://www.w3.org/2005/Atom"></feed>'
+        text = public_report(registry, datetime.now().date(), read=lambda _: blank, pause=lambda _: None)
+        self.assertIn("Nothing listed for the day: E0, E1,", text)
 
     def test_quota_response_stops_future_reads_without_reporting_zero_uploads(self):
         registry = {"editions": {f"E{i}": "UC" + str(i).zfill(22) for i in range(21)},

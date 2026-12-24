@@ -4,7 +4,7 @@ import os
 import re
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -48,6 +48,18 @@ def entries(data, channel, day):
     return sorted(ids, key=ids.get)
 
 
+def chosen_day(text, now):
+    """The South African day to report: "yesterday", a date such as 2026-12-23, or today when left blank."""
+    text = (text or "").strip()
+    today = now.astimezone(SA).date()
+    if text == "yesterday":
+        return today - timedelta(days=1)
+    day = datetime.strptime(text, "%Y-%m-%d").date() if text else today
+    if day > today:
+        raise ValueError("The day has not started yet")
+    return day
+
+
 def public_report(registry, day, read=feed, pause=time.sleep):
     sources = {**registry["editions"], **registry["brands"]}
     if len(sources) != 27 or len(set(sources.values())) != 27 or any(
@@ -56,9 +68,10 @@ def public_report(registry, day, read=feed, pause=time.sleep):
         raise ValueError("Unexpected registry")
     report = [f"## YouTube public feeds for {day:%d %B %Y} (South Africa)", "",
               "These are items YouTube lists for the day, including posts from other workflows. "
-              "Feeds can lag or omit items. This check does not test playback.", "",
+              "Feeds can lag and hold only the latest 15 items. This check does not test playback.", "",
               "| Source | Public feed | Video links |", "| --- | --- | --- |"]
     checked = count = 0
+    empty = []
     deadline = time.monotonic() + 130
     stopped = False
     for key, channel in sources.items():
@@ -77,14 +90,18 @@ def public_report(registry, day, read=feed, pause=time.sleep):
                 links = " · ".join(f"[{uid}](https://www.youtube.com/watch?v={uid})" for uid in found) or "—"
                 checked += 1
                 count += len(found)
+                if not found:
+                    empty.append(key)
         report.append(f"| [{key}](https://www.youtube.com/channel/{channel}) | {state} | {links} |")
+    if empty:
+        report += ["", "Nothing listed for the day: " + ", ".join(empty) + "."]
     report += ["", f"Read {checked} of 27 feeds. Found {count} listings for the day."]
     return "\n".join(report)
 
 
 if __name__ == "__main__":
     registry = json.loads(Path(sys.argv[1]).read_text())
-    output = public_report(registry, datetime.now(SA).date())
+    output = public_report(registry, chosen_day(os.environ.get("REPORT_DAY"), datetime.now(SA)))
     print(output)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
