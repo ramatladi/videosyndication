@@ -1,0 +1,315 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9035,
+ "slug": "bem015_s2",
+ "format": "short",
+ "title": "The Air Fryers",
+ "scene": "fryer_garage",
+ "target_seconds": 75,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr014.master.wav",
+ "music_offset": 30,
+ "music_bpm": 121,
+ "dilemma": "risk (bet everything on a big idea) vs security (a steady paycheck and a garage you can park in)",
+ "youtube_title": "My brother bought 400 air fryers. Then Mom's oven died on Christmas Eve 🦃 #shorts",
+ "description": "Rafe bets his savings on four hundred air fryers and fills his parents' garage. His sister Mina believes in a steady paycheck. Then Mom's oven dies with the turkey inside on Christmas Eve.\nMoral: playing it safe is smart, until you see what the risky one made by midnight.\nMusic: \"Marina Embers\" by Northline Arc (Mirage Tropical Records)\n\n#memes #comedy #cartoon #sidehustle #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "side hustle",
+  "air fryer",
+  "christmas dinner",
+  "siblings",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "rafe",
+   "name": "Rafe",
+   "kind": "human",
+   "color": "#a0522d",
+   "hair": {
+    "style": "mohawk",
+    "color": "#212121"
+   },
+   "top": {
+    "color": "#fb8c00",
+    "pattern": "hoodie"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "cap:#5e35b1"
+   ]
+  },
+  {
+   "id": "mina",
+   "name": "Mina",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "long",
+    "color": "#212121"
+   },
+   "top": {
+    "color": "#00897b",
+    "pattern": "suit",
+    "pattern_color": "#b2dfdb"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "glasses:#212121"
+   ]
+  },
+  {
+   "id": "fry",
+   "name": "Air fryer number 400",
+   "kind": "mascot",
+   "shape": "box",
+   "color": "#37474f",
+   "eye": "big",
+   "scale": 0.5
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Rafe spent his entire savings on four hundred air fryers. He calls it a business. His parents call it the garage.",
+   "scene": "fryer_garage",
+   "cast": [
+    "rafe",
+    "fry"
+   ],
+   "shot": "W",
+   "acts": {
+    "rafe": "arms_up"
+   },
+   "face": {
+    "rafe": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "fry": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "His sister Mina has had the same safe job for nine years. She believes in a steady paycheck, and in parking the car in the garage.",
+   "cast": [
+    "mina",
+    "rafe"
+   ],
+   "shot": "TWO",
+   "who": [
+    "mina",
+    "rafe"
+   ],
+   "acts": {
+    "mina": "cross"
+   },
+   "face": {
+    "mina": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "rafe": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Rafe believes in risk. Big risk. Four hundred boxes of risk.",
+   "shot": "rafe",
+   "acts": {
+    "rafe": "hips"
+   },
+   "face": {
+    "rafe": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then, on Christmas Eve, Mom's oven made a noise like a sad trombone, and died. With the turkey inside.",
+   "scene": "smoke_kitchen",
+   "shot": "TWO",
+   "who": [
+    "mina",
+    "rafe"
+   ],
+   "face": {
+    "mina": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "rafe": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "mina",
+    "rafe"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Rafe said, I may have a solution. Four hundred of them.",
+   "shot": "rafe",
+   "acts": {
+    "rafe": "point"
+   },
+   "face": {
+    "rafe": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Twelve air fryers, one turkey in pieces. The kitchen hummed like a spaceship, and so did Rafe.",
+   "scene": "fryer_kitchen",
+   "shot": "W",
+   "face": {
+    "rafe": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "mina": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Then the neighbors smelled it. Suddenly, everybody on the street needed a last-minute Christmas present.",
+   "scene": "fryer_garage_open",
+   "cast": [
+    "rafe",
+    "fry"
+   ],
+   "shot": "W",
+   "acts": {
+    "rafe": "wave"
+   },
+   "face": {
+    "rafe": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "fry": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "By midnight Rafe had sold all four hundred, at full price. Mina said it was luck. Rafe said it was strategy.",
+   "cast": [
+    "mina",
+    "rafe"
+   ],
+   "shot": "TWO",
+   "who": [
+    "mina",
+    "rafe"
+   ],
+   "props": {
+    "rafe": "cash"
+   },
+   "face": {
+    "mina": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "rafe": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He has already put every cent into four hundred hot cocoa machines.",
+   "shot": "rafe",
+   "acts": {
+    "rafe": "arms_up"
+   },
+   "face": {
+    "rafe": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "And Mina, the safe one, is quietly clearing out her garage.",
+   "shot": "TWO",
+   "who": [
+    "mina",
+    "rafe"
+   ],
+   "acts": {
+    "mina": "shrug"
+   },
+   "face": {
+    "mina": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "rafe": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  }
+ ]
+}

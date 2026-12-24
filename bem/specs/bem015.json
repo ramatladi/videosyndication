@@ -1,0 +1,435 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9034,
+ "slug": "bem015",
+ "format": "video",
+ "title": "Gate Twelve",
+ "scene": "airport_hall",
+ "target_seconds": 130,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr016.master.wav",
+ "music_offset": 12,
+ "music_bpm": 124,
+ "dilemma": "money (take the triple-pay holiday shift, save for a house) vs family time (you can't put a price on Mom's gravy)",
+ "youtube_title": "I took triple pay to work Christmas Eve. My coworker drove home. His family flew to me ✈️",
+ "description": "Grace takes the triple-pay Christmas Eve shift at the airport. Felix turns it down and drives four hours home through a storm to be with his family. His family had other plans.\nMoral: family is priceless, it just helps to know which gate they're at.\nMusic: \"Sunlit Ferry\" by DJ Saltwater (Mirage Tropical Records)\n\n#memes #comedy #cartoon #christmas #work",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "christmas eve",
+  "airport",
+  "holiday shift",
+  "family",
+  "coworkers",
+  "animation"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "grace",
+   "name": "Grace",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "ponytail",
+    "color": "#3e2723"
+   },
+   "top": {
+    "color": "#1e88e5",
+    "pattern": "suit",
+    "pattern_color": "#bbdefb"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "scarf:#fdd835"
+   ]
+  },
+  {
+   "id": "felix",
+   "name": "Felix",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "spiky",
+    "color": "#d84315"
+   },
+   "top": {
+    "color": "#e53935",
+    "pattern": "hoodie"
+   },
+   "bottom": "#3e2723",
+   "accessories": [
+    "beanie:#43a047"
+   ]
+  },
+  {
+   "id": "connie",
+   "name": "Mama Connie",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "curly",
+    "color": "#bf360c"
+   },
+   "top": {
+    "color": "#ff7043",
+    "pattern": "stripes",
+    "pattern_color": "#fff3e0"
+   },
+   "bottom": "#5d4037",
+   "accessories": [
+    "glasses:#7b1fa2",
+    "party_hat:#fdd835"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Christmas Eve at the airport. The boss offered triple pay to anyone who'd work the night shift.",
+   "scene": "airport_hall",
+   "cast": [
+    "grace",
+    "felix"
+   ],
+   "shot": "W",
+   "face": {
+    "grace": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "felix": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Grace said yes before he finished the sentence. She's saving for a house. Triple pay is a whole doorknob.",
+   "shot": "grace",
+   "acts": {
+    "grace": "arms_up"
+   },
+   "face": {
+    "grace": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Felix said no. Christmas is for family. You can't put a price on Mom's gravy.",
+   "shot": "felix",
+   "acts": {
+    "felix": "cross"
+   },
+   "face": {
+    "felix": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Grace said she could. Triple. Plus overtime.",
+   "shot": "TWO",
+   "who": [
+    "grace",
+    "felix"
+   ],
+   "acts": {
+    "grace": "point"
+   },
+   "face": {
+    "grace": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "felix": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So Felix drove four hours home through the storm, singing carols to stay awake. Badly.",
+   "scene": "rain_road",
+   "cast": [
+    "felix"
+   ],
+   "shot": "W",
+   "acts": {
+    "felix": "wave"
+   },
+   "face": {
+    "felix": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He walked in at midnight, soaked, holding a pie. The house was dark. Nobody was home.",
+   "scene": "farm_night",
+   "shot": "felix",
+   "props": {
+    "felix": "casserole"
+   },
+   "face": {
+    "felix": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Then his phone buzzed. His whole family had flown to the city to surprise him.",
+   "shot": "felix",
+   "props": {
+    "felix": "phone"
+   },
+   "face": {
+    "felix": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "felix"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "And the storm had grounded every plane. They were stuck at the airport. Grace's airport.",
+   "shot": "felix",
+   "acts": {
+    "felix": "facepalm"
+   },
+   "face": {
+    "felix": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "At gate twelve, Grace found forty-one stranded travelers, one sad little tree, and Felix's mom.",
+   "scene": "airport_gate",
+   "cast": [
+    "grace",
+    "connie"
+   ],
+   "shot": "W",
+   "face": {
+    "grace": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "connie": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Mama Connie had brought the gravy. In her carry-on. Nobody at security was brave enough to argue.",
+   "shot": "connie",
+   "acts": {
+    "connie": "hips"
+   },
+   "face": {
+    "connie": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "So Grace did her job. Blankets, music, and forty-one paper plates.",
+   "shot": "TWO",
+   "who": [
+    "grace",
+    "connie"
+   ],
+   "acts": {
+    "grace": "arms_up"
+   },
+   "face": {
+    "grace": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "connie": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Gate twelve became the best Christmas party the airport had ever seen. Mama Connie led the conga line.",
+   "shot": "W",
+   "face": {
+    "grace": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "connie": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 15
+  },
+  {
+   "spk": "nar",
+   "text": "Felix watched it all on a video call, alone in his parents' kitchen, with a cold pie.",
+   "scene": "farm_night",
+   "cast": [
+    "felix"
+   ],
+   "shot": "felix",
+   "props": {
+    "felix": "phone"
+   },
+   "face": {
+    "felix": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He drove four hours back through the rain. The carols were worse this time.",
+   "scene": "rain_road",
+   "shot": "W",
+   "face": {
+    "felix": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "At six in the morning he walked into gate twelve, and his mom handed him the very last spoon of gravy.",
+   "scene": "airport_gate",
+   "cast": [
+    "felix",
+    "connie",
+    "grace"
+   ],
+   "shot": "W",
+   "props": {
+    "connie": "mug"
+   },
+   "face": {
+    "felix": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "connie": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "grace": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Felix got his family Christmas after all. At the airport. Where he could have spent the whole night, on triple pay.",
+   "shot": "TWO",
+   "who": [
+    "felix",
+    "grace"
+   ],
+   "acts": {
+    "grace": "shrug"
+   },
+   "face": {
+    "felix": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "grace": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "jump": [
+    "felix"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Family really is priceless. It just helps to know which gate they're at.",
+   "shot": "W",
+   "acts": {
+    "connie": "wave"
+   },
+   "face": {
+    "felix": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "connie": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "grace": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  }
+ ]
+}
