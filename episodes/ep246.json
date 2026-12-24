@@ -155,13 +155,21 @@
   {
    "scene": "kitchen_home",
    "spk": "curtis",
-   "text": "Okay. People who wait until morning grow two inches. Also a study I just made up.",
+   "text": "Okay. People who wait until morning grow two inches.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "point",
    "react": {
     "jordan": "surprised"
    }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "curtis",
+   "text": "Also a study I just made up.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
   },
   {
    "scene": "kitchen_home",
@@ -210,24 +218,7 @@
   {
    "scene": "kitchen_home",
    "spk": "curtis",
-   "text": "You don't even know what it is.",
-   "shot": "CU",
-   "emotion": "neutral",
-   "gesture": "talk"
-  },
-  {
-   "scene": "kitchen_home",
-   "spk": "jordan",
-   "text": "That's why I need to open it. For science.",
-   "shot": "CU",
-   "emotion": "happy",
-   "gesture": "arms_up",
-   "jump": true
-  },
-  {
-   "scene": "kitchen_home",
-   "spk": "curtis",
-   "text": "Science says we shovel the driveway before Grandma gets here.",
+   "text": "No. Now we shovel the driveway before Grandma gets here.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "point",
@@ -266,22 +257,6 @@
   {
    "scene": "snowy_street",
    "spk": "curtis",
-   "text": "Neither is yours. Lift with your legs.",
-   "shot": "CU",
-   "emotion": "neutral",
-   "gesture": "talk"
-  },
-  {
-   "scene": "snowy_street",
-   "spk": "jordan",
-   "text": "Ninety percent of dads say lift with your legs. I made that up, but it's true.",
-   "shot": "CU",
-   "emotion": "laugh",
-   "gesture": "shrug"
-  },
-  {
-   "scene": "snowy_street",
-   "spk": "curtis",
    "text": "And a hundred percent of daughters say I'm cold after four minutes.",
    "shot": "CU",
    "emotion": "happy",
@@ -309,30 +284,6 @@
    "after": "boing"
   },
   {
-   "scene": "snowy_street",
-   "spk": "jordan",
-   "text": "Fine. What if Grandma says yes?",
-   "shot": "TWO",
-   "emotion": "worried",
-   "gesture": "think"
-  },
-  {
-   "scene": "snowy_street",
-   "spk": "curtis",
-   "text": "Grandma has said no to me for forty two years.",
-   "shot": "CU",
-   "emotion": "laugh",
-   "gesture": "shrug"
-  },
-  {
-   "scene": "snowy_street",
-   "spk": "jordan",
-   "text": "Then she's due.",
-   "shot": "CU",
-   "emotion": "happy",
-   "gesture": "point"
-  },
-  {
    "scene": "city_street",
    "spk": "curtis",
    "text": "There she is. Right on time, which means she's been here an hour.",
@@ -348,7 +299,7 @@
   {
    "scene": "city_street",
    "spk": "inez",
-   "text": "Curtis, you look tired. Jordan, you look tall. Somebody hug me, it's cold.",
+   "text": "Curtis, you look tired. Jordan, you look tall. Hug me.",
    "shot": "W",
    "emotion": "love",
    "gesture": "reach"
@@ -444,7 +395,7 @@
   {
    "scene": "cozy_home",
    "spk": "jordan",
-   "text": "Okay, Grandma. Final offer. People who open one present tonight sleep better.",
+   "text": "Grandma. People who open one present tonight sleep better.",
    "shot": "EST",
    "emotion": "happy",
    "gesture": "talk",
@@ -483,16 +434,8 @@
   },
   {
    "scene": "cozy_home",
-   "spk": "jordan",
-   "text": "Grandma, what did you do in ninety one when he asked?",
-   "shot": "TWO",
-   "emotion": "happy",
-   "gesture": "think"
-  },
-  {
-   "scene": "cozy_home",
    "spk": "inez",
-   "text": "I let him open one. Socks.",
+   "text": "And in ninety one I let him open one. Socks.",
    "shot": "CU",
    "emotion": "laugh",
    "gesture": "shrug"
@@ -566,7 +509,15 @@
   {
    "scene": "cozy_home",
    "spk": "curtis",
-   "text": "Dads who work double shifts all year sleep until ten on Christmas. According to a study I just made up.",
+   "text": "Dads who work double shifts all year sleep until ten on Christmas.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "hold"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "curtis",
+   "text": "According to a study I just made up.",
    "shot": "CU",
    "emotion": "surprised",
    "gesture": "hold"
@@ -618,7 +569,7 @@
   {
    "scene": "cozy_home",
    "spk": "jordan",
-   "text": "You haven't slept past six since I was born. I checked. That part is a real study.",
+   "text": "You haven't slept past six since I was born. That part is real.",
    "shot": "CU",
    "emotion": "love",
    "gesture": "talk"
@@ -630,14 +581,6 @@
    "shot": "CU",
    "emotion": "cry",
    "gesture": "wipe"
-  },
-  {
-   "scene": "cozy_home",
-   "spk": "inez",
-   "text": "You did it at sixteen. Every Saturday. I have notes.",
-   "shot": "CU",
-   "emotion": "laugh",
-   "gesture": "talk"
   },
   {
    "scene": "cozy_home",
@@ -668,14 +611,6 @@
    "emotion": "happy",
    "gesture": "point",
    "pre": 0.6
-  },
-  {
-   "scene": "cozy_home",
-   "spk": "jordan",
-   "text": "I mean. If you're offering.",
-   "shot": "CU",
-   "emotion": "laugh",
-   "gesture": "shrug"
   },
   {
    "scene": "cozy_home",
