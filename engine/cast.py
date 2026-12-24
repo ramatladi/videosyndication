@@ -602,6 +602,16 @@ class Character:
             ellipse(ctx, 0, -30, 120, 44); fs(ctx, '#ffffff', lw=6); ellipse(ctx, 0, -44, 100, 30); src(ctx, '#d7c29e'); ctx.fill()
             for k in range(5): ellipse(ctx, -60 + k * 30, -48 + 6 * (k % 2), 14, 8); src(ctx, '#c4a97c'); ctx.fill()
             for k in range(2): ph = (t * 0.8 + k / 2) % 1; ctx.arc(-30 + k * 60, -90 - ph * 70, 12 + ph * 10, 0, 6.3); src(ctx, '#ffffff', 0.6 * (1 - ph)); ctx.fill()
+        elif prop == 'gravy':   # 24 Dec 2026: a big white gravy boat, brown gravy, steaming
+            ctx.scale(2.0, 2.0)
+            ctx.move_to(-90, -60); ctx.curve_to(-80, 0, 60, 0, 70, -60); ctx.line_to(120, -80); ctx.line_to(60, -70); ctx.close_path(); fs(ctx, '#ffffff', lw=6)
+            ellipse(ctx, -10, -62, 76, 12); src(ctx, '#8d5524'); ctx.fill(); ellipse(ctx, 0, -2, 70, 10); fs(ctx, '#eeeeee', lw=5)
+            ctx.arc(-98, -40, 20, 1.6, 4.7); src(ctx, OUT); ctx.set_line_width(8); ctx.stroke()
+            for k in range(2): ph = (t * 0.8 + k / 2) % 1; ctx.arc(-30 + k * 50, -90 - ph * 60, 10 + ph * 10, 0, 6.3); src(ctx, '#ffffff', 0.6 * (1 - ph)); ctx.fill()
+        elif prop == 'pie':   # 24 Dec 2026: a whole golden pie with a lattice top, in a dish
+            ctx.scale(2.0, 2.0)
+            ellipse(ctx, 0, -30, 110, 36); fs(ctx, '#90caf9', lw=6); ellipse(ctx, 0, -40, 96, 28); fs(ctx, '#f4b860', lw=5)
+            for k in range(-3, 4): ctx.move_to(k * 24 - 14, -64); ctx.line_to(k * 24 + 14, -16); src(ctx, '#c98a3a'); ctx.set_line_width(5); ctx.stroke()
         elif prop == 'foam':   # 22 Dec 2026: Kofi's fancy wobbling foam in a tall coupe glass
             ctx.scale(1.8, 1.8)
             ctx.move_to(0, 0); ctx.line_to(0, -90); src(ctx, OUT); ctx.set_line_width(10); ctx.stroke(); ellipse(ctx, 0, 0, 40, 10); fs(ctx, '#e0f7fa', lw=5)

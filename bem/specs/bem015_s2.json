@@ -79,15 +79,6 @@
    "accessories": [
     "glasses:#212121"
    ]
-  },
-  {
-   "id": "fry",
-   "name": "Air fryer number 400",
-   "kind": "mascot",
-   "shape": "box",
-   "color": "#37474f",
-   "eye": "big",
-   "scale": 0.5
   }
  ],
  "lines": [
@@ -97,7 +88,7 @@
    "scene": "fryer_garage",
    "cast": [
     "rafe",
-    "fry"
+    "mina"
    ],
    "shot": "W",
    "acts": {
@@ -109,9 +100,9 @@
      "brows": "raised",
      "mouth": "smile"
     },
-    "fry": {
-     "eye": "happy",
-     "mouth": "smile"
+    "mina": {
+     "brows": "angry",
+     "mouth": "flat"
     }
    },
    "after": "ding"
@@ -119,10 +110,6 @@
   {
    "spk": "nar",
    "text": "His sister Mina has had the same safe job for nine years. She believes in a steady paycheck, and in parking the car in the garage.",
-   "cast": [
-    "mina",
-    "rafe"
-   ],
    "shot": "TWO",
    "who": [
     "mina",
@@ -221,10 +208,6 @@
    "spk": "nar",
    "text": "Then the neighbors smelled it. Suddenly, everybody on the street needed a last-minute Christmas present.",
    "scene": "fryer_garage_open",
-   "cast": [
-    "rafe",
-    "fry"
-   ],
    "shot": "W",
    "acts": {
     "rafe": "wave"
@@ -235,9 +218,10 @@
      "brows": "raised",
      "mouth": "flat"
     },
-    "fry": {
-     "eye": "happy",
-     "mouth": "smile"
+    "mina": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
     }
    },
    "after": "ding"
@@ -245,10 +229,7 @@
   {
    "spk": "nar",
    "text": "By midnight Rafe had sold all four hundred, at full price. Mina said it was luck. Rafe said it was strategy.",
-   "cast": [
-    "mina",
-    "rafe"
-   ],
+   "scene": "fryer_garage_empty",
    "shot": "TWO",
    "who": [
     "mina",
@@ -288,7 +269,7 @@
   },
   {
    "spk": "nar",
-   "text": "And Mina, the safe one, is quietly clearing out her garage.",
+   "text": "And Mina, the safe one, just asked him how many cocoa machines are left.",
    "shot": "TWO",
    "who": [
     "mina",

@@ -19,9 +19,9 @@
  "music_file": "out/mtr016.master.wav",
  "music_offset": 12,
  "music_bpm": 124,
- "dilemma": "money (take the triple-pay holiday shift, save for a house) vs family time (you can't put a price on Mom's gravy)",
- "youtube_title": "I took triple pay to work Christmas Eve. My coworker drove home. His family flew to me ✈️",
- "description": "Grace takes the triple-pay Christmas Eve shift at the airport. Felix turns it down and drives four hours home through a storm to be with his family. His family had other plans.\nMoral: family is priceless, it just helps to know which gate they're at.\nMusic: \"Sunlit Ferry\" by DJ Saltwater (Mirage Tropical Records)\n\n#memes #comedy #cartoon #christmas #work",
+ "dilemma": "money (take the double-pay holiday shift, save for a house) vs family time (you can't put a price on Mom's gravy)",
+ "youtube_title": "I worked Christmas Eve for double pay. My coworker drove 4 hours home. Wrong move ✈️",
+ "description": "Grace takes the double-pay Christmas Eve shift at the airport. Felix turns it down and drives four hours home through a storm to be with his family. His family had other plans.\nMoral: family is priceless, it just helps to know which gate they're at.\nMusic: \"Sunlit Ferry\" by DJ Saltwater (Mirage Tropical Records)\n\n#memes #comedy #cartoon #christmas #work",
  "tags": [
   "memes",
   "funny cartoon",
@@ -68,7 +68,7 @@
    "kind": "human",
    "color": "#f1c27d",
    "hair": {
-    "style": "spiky",
+    "style": "short",
     "color": "#d84315"
    },
    "top": {
@@ -82,7 +82,7 @@
   },
   {
    "id": "connie",
-   "name": "Mama Connie",
+   "name": "Marigold",
    "kind": "human",
    "color": "#ffdbac",
    "hair": {
@@ -104,7 +104,7 @@
  "lines": [
   {
    "spk": "nar",
-   "text": "Christmas Eve at the airport. The boss offered triple pay to anyone who'd work the night shift.",
+   "text": "The airport, Christmas Eve. The boss offered double pay for the night shift, and Felix laughed out loud.",
    "scene": "airport_hall",
    "cast": [
     "grace",
@@ -118,16 +118,18 @@
      "mouth": "flat"
     },
     "felix": {
-     "eye": "big",
-     "brows": "raised",
-     "mouth": "flat"
+     "eye": "happy",
+     "mouth": "smile"
     }
    },
+   "jump": [
+    "felix"
+   ],
    "after": "ding"
   },
   {
    "spk": "nar",
-   "text": "Grace said yes before he finished the sentence. She's saving for a house. Triple pay is a whole doorknob.",
+   "text": "Grace said yes before he finished the sentence. She's saving for a house. Double pay is a whole doorknob.",
    "shot": "grace",
    "acts": {
     "grace": "arms_up"
@@ -157,7 +159,7 @@
   },
   {
    "spk": "nar",
-   "text": "Grace said she could. Triple. Plus overtime.",
+   "text": "Grace said she could put a price on gravy. Double. Plus overtime.",
    "shot": "TWO",
    "who": [
     "grace",
@@ -202,7 +204,7 @@
    "scene": "farm_night",
    "shot": "felix",
    "props": {
-    "felix": "casserole"
+    "felix": "pie"
    },
    "face": {
     "felix": {
@@ -215,7 +217,7 @@
   },
   {
    "spk": "nar",
-   "text": "Then his phone buzzed. His whole family had flown to the city to surprise him.",
+   "text": "Then his phone buzzed. His whole family had flown in to surprise him. They had just landed.",
    "shot": "felix",
    "props": {
     "felix": "phone"
@@ -233,7 +235,7 @@
   },
   {
    "spk": "nar",
-   "text": "And the storm had grounded every plane. They were stuck at the airport. Grace's airport.",
+   "text": "Then the storm closed every road out. They were stuck at the airport. Grace's airport.",
    "shot": "felix",
    "acts": {
     "felix": "facepalm"
@@ -248,7 +250,7 @@
   },
   {
    "spk": "nar",
-   "text": "At gate twelve, Grace found forty-one stranded travelers, one sad little tree, and Felix's mom.",
+   "text": "At gate twelve, Grace found forty-one stranded travelers, one sad little tree, and Felix's mom, Marigold.",
    "scene": "airport_gate",
    "cast": [
     "grace",
@@ -269,10 +271,10 @@
   },
   {
    "spk": "nar",
-   "text": "Mama Connie had brought the gravy. In her carry-on. Nobody at security was brave enough to argue.",
+   "text": "Marigold had brought the gravy. In her carry-on. Nobody at security was brave enough to argue.",
    "shot": "connie",
-   "acts": {
-    "connie": "hips"
+   "props": {
+    "connie": "gravy"
    },
    "face": {
     "connie": {
@@ -294,6 +296,9 @@
    "acts": {
     "grace": "arms_up"
    },
+   "props": {
+    "connie": "gravy"
+   },
    "face": {
     "grace": {
      "eye": "happy",
@@ -307,7 +312,7 @@
   },
   {
    "spk": "nar",
-   "text": "Gate twelve became the best Christmas party the airport had ever seen. Mama Connie led the conga line.",
+   "text": "Gate twelve became the best Christmas party the airport had ever seen. Marigold taught everybody her dance.",
    "shot": "W",
    "face": {
     "grace": {
@@ -330,7 +335,7 @@
    ],
    "shot": "felix",
    "props": {
-    "felix": "phone"
+    "felix": "pie"
    },
    "face": {
     "felix": {
@@ -362,7 +367,7 @@
    ],
    "shot": "W",
    "props": {
-    "connie": "mug"
+    "connie": "gravy"
    },
    "face": {
     "felix": {
@@ -382,7 +387,7 @@
   },
   {
    "spk": "nar",
-   "text": "Felix got his family Christmas after all. At the airport. Where he could have spent the whole night, on triple pay.",
+   "text": "Felix got his family Christmas after all. At the airport. Where he could have spent the whole night, on double pay.",
    "shot": "TWO",
    "who": [
     "felix",

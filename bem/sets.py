@@ -17,7 +17,7 @@ NEW = ['food_truck', 'laundromat', 'rooftop_night', 'gym', 'backyard', 'arcade',
        'sled_hill', 'tree_lot', 'snow_ditch', 'cafe', 'plaza_night', 'xmas_office', 'beach_resort',   # added 21 Dec 2026
        'bakery', 'bakery_boxes', 'hotel_lobby', 'hotel_kitchen', 'hotel_kitchen_boxes', 'xmas_kitchen', 'kitchen_1985', 'car_lot', 'grandma_drive',   # added 22 Dec 2026
        'gift_shop', 'swap_room', 'dad_den', 'dad_den_dark', 'tiny_flat', 'pizza_shop', 'karaoke_room', 'cab_curb', 'notebook_flat',   # added 23 Dec 2026
-       'airport_hall', 'airport_gate', 'rain_road', 'farm_night', 'card_den', 'dish_sink', 'fryer_garage', 'fryer_garage_open', 'smoke_kitchen', 'fryer_kitchen']   # added 24 Dec 2026
+       'airport_hall', 'airport_gate', 'rain_road', 'farm_night', 'card_den', 'dish_sink', 'fryer_garage', 'fryer_garage_open', 'fryer_garage_empty', 'smoke_kitchen', 'fryer_kitchen']   # added 24 Dec 2026
 FRONT = ['wash_drive_rain', 'wash_street', 'boat_evening']   # sets with something in front of the cast (draw_front below)
 
 
@@ -1624,11 +1624,11 @@ def draw(ctx, name, t):
         ctx.rectangle(X0, 840, X1 - X0, 30); src(ctx, '#90a4ae'); ctx.fill()
         for k in range(16): ctx.arc(-470 + k * 135, 880 + 18 * math.sin(k * 1.7), 18, 0, 6.3); src(ctx, ['#e53935', '#43a047', '#fdd835'][k % 3]); ctx.fill()
         if name == 'airport_hall':
-            rrect(ctx, 330, 250, 420, 250, 12); fs(ctx, '#212121', lw=8)
-            for j in range(4):
+            rrect(ctx, 330, 440, 420, 200, 12); fs(ctx, '#212121', lw=8)
+            for j in range(3):
                 for i in range(6):
                     flip = (int(t * 3) + i * 3 + j * 5) % 11 == 0; col = ['#ef5350', '#fdd835', '#ef5350', '#ff7043'][(i + j) % 4]
-                    rrect(ctx, 350 + i * 66, 268 + j * 56, 58, 46 if not flip else 20, 4); src(ctx, col); ctx.fill()
+                    rrect(ctx, 350 + i * 66, 458 + j * 58, 58, 46 if not flip else 20, 4); src(ctx, col); ctx.fill()
             rrect(ctx, 330, 960, 420, 290, 16); fs(ctx, '#1565c0', lw=7); rrect(ctx, 310, 930, 460, 50, 12); fs(ctx, '#eceff1', lw=6)
             ctx.arc(540, 925, 22, math.pi, 0); fs(ctx, '#fdd835', lw=4); ctx.arc(540, 900, 6, 0, 6.3); src(ctx, '#fdd835'); ctx.fill()
             for cx in (-380, 1460):   # suitcases
@@ -1660,8 +1660,8 @@ def draw(ctx, name, t):
         ctx.rectangle(X0, 1080, X1 - X0, 170); src(ctx, '#37474f'); ctx.fill()
         off = (t * 700) % 300
         for x in range(-800, 1900, 300): ctx.rectangle(x - off, 1160, 150, 14); src(ctx, '#fdd835'); ctx.fill()
-        glow(ctx, 860, 1110, 260, (1, 0.95, 0.6), 0.35)
-        _car(ctx, 540, 1250 + 4 * math.sin(t * 9), 0.62, '#fbc02d', t, suds=False)
+        glow(ctx, 1220, 1110, 260, (1, 0.95, 0.6), 0.35)
+        _car(ctx, 900, 1250 + 4 * math.sin(t * 9), 0.62, '#fbc02d', t, suds=False)
         rr = random.Random(8)
         for k in range(90):
             x0 = rr.uniform(X0, X1); y0 = (rr.uniform(0, 2600) + t * 900) % 2600 - 300
@@ -1726,11 +1726,14 @@ def draw(ctx, name, t):
                 if k % 4 == 1: ellipse(ctx, x + 30, 866 - k * 22, 18, 6); src(ctx, '#a1887f', 0.8); ctx.fill()
             for k in range(6): ph = (t * 0.6 + k / 6) % 1; ctx.arc(420 + k * 45, 880 - ph * 100, 10 + 8 * ph, 0, 6.3); src(ctx, '#ffffff', 0.8 * (1 - ph)); ctx.fill_preserve(); src(ctx, '#b3e5fc'); ctx.set_line_width(2); ctx.stroke()
             vgrad(ctx, FLOOR_Y, Y1, '#bcaaa4', '#a1887f')
-    elif name in ('fryer_garage', 'fryer_garage_open', 'smoke_kitchen', 'fryer_kitchen'):   # 24 Dec 2026: Rafe's air-fryer business. `fryer_garage`: grey garage with towers of black air fryers (round dial, little window) to the ceiling, a tall tower in the gap, roller door shut; `_open`: the door up, a night street with neighbours queueing and waving. `smoke_kitchen`: Mom's yellow Christmas kitchen, the big oven in the gap pouring black smoke; `fryer_kitchen`: the same kitchen, oven dark, twelve air fryers glowing and steaming along the counter
+    elif name in ('fryer_garage', 'fryer_garage_open', 'fryer_garage_empty', 'smoke_kitchen', 'fryer_kitchen'):   # `_empty`: sold out, bare shelves and a small stack of new red cocoa-machine boxes (mug icon) in the gap
+          # 24 Dec 2026: Rafe's air-fryer business. `fryer_garage`: grey garage with towers of black air fryers (round dial, little window) to the ceiling, a tall tower in the gap, roller door shut; `_open`: the door up, a night street with neighbours queueing and waving. `smoke_kitchen`: Mom's yellow Christmas kitchen, the big oven in the gap pouring black smoke; `fryer_kitchen`: the same kitchen, oven dark, twelve air fryers glowing and steaming along the counter
         def fryer(x, y, s=1.0, on=False):
-            rrect(ctx, x - 50 * s, y - 120 * s, 100 * s, 120 * s, 22 * s); fs(ctx, '#263238', lw=4)
-            rrect(ctx, x - 30 * s, y - 100 * s, 60 * s, 34 * s, 8 * s); src(ctx, '#ff7043' if on else '#546e7a'); ctx.fill()
-            ctx.arc(x, y - 40 * s, 14 * s, 0, 6.3); fs(ctx, '#b0bec5', lw=3)
+            ctx.move_to(x - 44 * s, y - 4 * s); ctx.line_to(x - 54 * s, y - 116 * s); ctx.curve_to(x - 40 * s, y - 128 * s, x + 40 * s, y - 128 * s, x + 54 * s, y - 116 * s); ctx.line_to(x + 44 * s, y - 4 * s); ctx.close_path(); fs(ctx, '#263238', lw=4)
+            ctx.arc(x, y - 100 * s, 11 * s, 0, 6.3); fs(ctx, '#b0bec5', lw=3)   # dial
+            rrect(ctx, x - 38 * s, y - 80 * s, 76 * s, 62 * s, 10 * s); fs(ctx, '#37474f', lw=3)   # the drawer
+            rrect(ctx, x - 22 * s, y - 72 * s, 44 * s, 24 * s, 6 * s); src(ctx, '#ff7043' if on else '#546e7a'); ctx.fill()   # window
+            rrect(ctx, x - 26 * s, y - 40 * s, 52 * s, 16 * s, 8 * s); fs(ctx, '#90a4ae', lw=3)   # basket handle
             if on:
                 glow(ctx, x, y - 80 * s, 70 * s, (1, 0.6, 0.2), 0.3)
                 for k in range(2): ph = (t * 0.7 + k / 2 + x * 0.01) % 1; ctx.arc(x + 10 * math.sin(ph * 6), y - 130 * s - ph * 120, 10 + 14 * ph, 0, 6.3); src(ctx, '#ffffff', 0.6 * (1 - ph)); ctx.fill()
@@ -1738,7 +1741,7 @@ def draw(ctx, name, t):
             vgrad(ctx, Y0, FLOOR_Y, '#9e9e9e', '#bdbdbd')
             for y in range(Y0, FLOOR_Y, 90): ctx.move_to(X0, y); ctx.line_to(X1, y); src(ctx, '#757575', 0.4); ctx.set_line_width(3); ctx.stroke()
             ctx.rectangle(140, 260, 800, 720); src(ctx, '#616161'); ctx.fill()
-            if name == 'fryer_garage':
+            if name in ('fryer_garage', 'fryer_garage_empty'):
                 for y in range(270, 980, 46): ctx.rectangle(150, y, 780, 38); src(ctx, '#e0e0e0'); ctx.fill()
             else:
                 vgrad(ctx, 270, 980, '#0d1b3a', '#3949ab', 150, 930)
@@ -1751,7 +1754,15 @@ def draw(ctx, name, t):
                     if k % 2: ctx.move_to(px + 26, 880 - bob); ctx.line_to(px + 50 + 12 * math.sin(t * 8 + k), 790 - bob); src(ctx, sk); ctx.set_line_width(12); ctx.stroke()
                 ctx.rectangle(150, 270, 780, 70); src(ctx, '#e0e0e0'); ctx.fill()
             for k, (tx, n) in enumerate(((-420, 8), (-300, 9), (-180, 7), (-60, 8), (1140, 9), (1260, 7), (1380, 8), (1500, 9))):
-                for j in range(n): fryer(tx, 1250 - j * 122, 1.0, on=False)
+                for j in range(n if name != 'fryer_garage_empty' else 0): fryer(tx, 1250 - j * 122, 1.0, on=False)
+            if name == 'fryer_garage_empty':
+                for x in (-400, 1180):
+                    for y in (700, 950): rrect(ctx, x, y, 380, 20, 4); src(ctx, '#795548'); ctx.fill()
+                for k, (bx, by) in enumerate(((440, 1250), (580, 1250), (510, 1090), (440 + 140 * 0, 1250 - 320), (580, 1250 - 320))):
+                    if k > 2: continue
+                    rrect(ctx, bx - 70, by - 160, 140, 160, 8); fs(ctx, '#e53935', lw=5)
+                    rrect(ctx, bx - 26, by - 110, 44, 50, 8); fs(ctx, '#ffffff', lw=3); ctx.arc(bx + 24, by - 86, 12, -1.6, 1.6); src(ctx, '#ffffff'); ctx.set_line_width(6); ctx.stroke()
+                    for j in range(2): ph = (t * 0.6 + j / 2 + k * 0.3) % 1; ctx.arc(bx - 10 + j * 14, by - 120 - ph * 40, 5 + 4 * ph, 0, 6.3); src(ctx, '#ffffff', 0.7 * (1 - ph)); ctx.fill()
             if name == 'fryer_garage':
                 for j in range(6): fryer(540 + 6 * math.sin(t * 1.5 + j) * (j / 6), 1250 - j * 122, 1.0)
             vgrad(ctx, FLOOR_Y, Y1, '#9e9e9e', '#757575')
@@ -1767,11 +1778,15 @@ def draw(ctx, name, t):
             rrect(ctx, 370, 880, 340, 250, 14); src(ctx, '#212121'); ctx.fill()
             if name == 'smoke_kitchen':
                 glow(ctx, 540, 1000, 160, (1, 0.4, 0.1), 0.35 + 0.15 * math.sin(t * 7))
+                ellipse(ctx, 540, 1060, 120, 70); fs(ctx, '#a0522d', lw=6)   # the turkey, sticking out of the open oven
+                for s_ in (-1, 1): ctx.move_to(540 + s_ * 70, 1030); ctx.line_to(540 + s_ * 120, 980); src(ctx, '#8d4a24'); ctx.set_line_width(26); ctx.stroke(); ctx.arc(540 + s_ * 124, 975, 16, 0, 6.3); fs(ctx, '#ffffff', lw=4)
                 for k in range(10):
-                    ph = (t * 0.35 + k / 10) % 1; ctx.arc(540 + 160 * math.sin(k * 2.1 + ph * 3) * ph, 860 - ph * 900, 40 + 110 * ph, 0, 6.3); src(ctx, '#37474f', 0.75 * (1 - ph)); ctx.fill()
+                    ph = (t * 0.35 + k / 10) % 1; ctx.arc(540 + 160 * math.sin(k * 2.1 + ph * 3) * ph, 860 - ph * 900, 50 + 120 * ph, 0, 6.3); src(ctx, '#212121', 0.9 * (1 - ph * 0.7)); ctx.fill()
             else:
-                ellipse(ctx, 540, 1040, 110, 40); src(ctx, '#5d4037'); ctx.fill()
-                for k in range(6): fryer(-430 + k * 72, 850, 0.55, on=True); fryer(1140 + k * 72, 850, 0.55, on=True)
+                rrect(ctx, 320, 740, 440, 520, 12); fs(ctx, '#fff9c4', lw=0.01)   # oven pushed aside: a cart of fryers in its place
+                rrect(ctx, 340, 1200, 400, 24, 6); fs(ctx, '#90a4ae', lw=5)
+                for j in range(3):
+                    for i in range(4): fryer(390 + i * 100, 1200 - j * 128, 0.92, on=True)
             floor_boards(ctx, '#ffe0b2', '#ffcc80')
     else:
         raise ValueError(f'unknown bem set {name}')

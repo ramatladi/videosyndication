@@ -19,9 +19,9 @@
  "music_file": "out/mtr021.master.wav",
  "music_offset": 40,
  "music_bpm": 123,
- "dilemma": "kindness (always let Grandma win) vs respect through competition (play your best, she'd be insulted otherwise)",
- "youtube_title": "I let my girlfriend's grandma win at cards to be nice. Then she bet the dishes 🃏 #shorts",
- "description": "Arlo meets his girlfriend's grandma on Christmas Eve and decides to be nice and let her win at cards. His girlfriend Hazel tries to warn him. Then Grandma suggests the losers do the dishes.\nMoral: always be kind to Grandma, just don't expect her to return the favour at the card table.\nMusic: \"Amber Porchlight\" by Ellis Honeywell (Mirage Tropical Records)\n\n#memes #comedy #cartoon #grandma #shorts",
+ "dilemma": "kindness (let Grandma win) vs competition (in this family you play to win, always)",
+ "youtube_title": "I let my girlfriend's grandma win at cards. She was letting me win too 🃏 #shorts",
+ "description": "Arlo meets his girlfriend's grandma and decides to be nice and let her win at cards. His girlfriend Hazel says in this family you always play to win. Grandma has her own plan.\nMoral: be nice and let Grandma win, just ask what winning means first.\nMusic: \"Amber Porchlight\" by Ellis Honeywell (Mirage Tropical Records)\n\n#memes #comedy #cartoon #grandma #shorts",
  "tags": [
   "memes",
   "funny cartoon",
@@ -104,7 +104,7 @@
  "lines": [
   {
    "spk": "nar",
-   "text": "Christmas Eve. Arlo met his girlfriend's grandma for the first time, and she asked if he played cards.",
+   "text": "Grandma Bunny asked Arlo if he played cards. Hazel's whole family went very quiet.",
    "scene": "card_den",
    "cast": [
     "arlo",
@@ -120,15 +120,16 @@
      "mouth": "smile"
     },
     "arlo": {
-     "eye": "happy",
-     "mouth": "smile"
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
     }
    },
    "after": "ding"
   },
   {
    "spk": "nar",
-   "text": "Hazel pulled him aside. In this family, nobody lets Grandma win. Grandma would be insulted.",
+   "text": "Hazel pulled him aside. In this family, you play to win. Always. No mercy.",
    "cast": [
     "hazel",
     "arlo"
@@ -155,7 +156,7 @@
   },
   {
    "spk": "nar",
-   "text": "But Arlo is a nice guy. He believes you always let Grandma win. It's Christmas.",
+   "text": "But Arlo is a nice guy. He believes you always let Grandma win.",
    "shot": "arlo",
    "acts": {
     "arlo": "shrug"
@@ -169,7 +170,7 @@
   },
   {
    "spk": "nar",
-   "text": "So he played badly on purpose. Very badly. He folded a winning hand, and smiled.",
+   "text": "So he played badly on purpose. He folded a winning hand, and smiled at Grandma.",
    "cast": [
     "arlo",
     "bunny"
@@ -191,7 +192,7 @@
   },
   {
    "spk": "nar",
-   "text": "Grandma said, since we're all being so friendly, why don't the losers do the dishes?",
+   "text": "Grandma smiled back. Grandma is nice too. She had decided to let the new boyfriend win.",
    "shot": "bunny",
    "acts": {
     "bunny": "hips"
@@ -206,24 +207,16 @@
   },
   {
    "spk": "nar",
-   "text": "Arlo said, of course, Grandma. Somewhere behind him, Hazel said, no, no, no, no.",
-   "cast": [
-    "hazel",
-    "arlo"
-   ],
-   "shot": "TWO",
-   "who": [
-    "hazel",
-    "arlo"
-   ],
+   "text": "So now two people were losing on purpose. Grandma hid an ace up her sleeve, just to be safe.",
+   "shot": "W",
    "acts": {
-    "hazel": "facepalm"
+    "bunny": "think",
+    "arlo": "think"
    },
    "face": {
-    "hazel": {
-     "eye": "big",
-     "brows": "raised",
-     "mouth": "flat"
+    "bunny": {
+     "eye": "happy",
+     "mouth": "smile"
     },
     "arlo": {
      "eye": "happy",
@@ -233,11 +226,7 @@
   },
   {
    "spk": "nar",
-   "text": "Grandma won the next eleven hands in a row, without any help, and did a little dance after every single one.",
-   "cast": [
-    "arlo",
-    "bunny"
-   ],
+   "text": "Eleven hands of the worst card game ever played. They danced away from every win like it was hot.",
    "shot": "W",
    "face": {
     "bunny": {
@@ -245,36 +234,40 @@
      "mouth": "smile"
     },
     "arlo": {
-     "brows": "worried",
-     "mouth": "frown"
+     "eye": "happy",
+     "mouth": "smile"
     }
    },
    "dance": 10
   },
   {
    "spk": "nar",
-   "text": "That shelf of shiny trophies? Not for bowling.",
+   "text": "Then Hazel sat down. Hazel does not lose on purpose. Hazel won every single hand.",
+   "cast": [
+    "hazel",
+    "bunny"
+   ],
    "shot": "W",
+   "acts": {
+    "hazel": "arms_up"
+   },
    "face": {
-    "bunny": {
+    "hazel": {
      "eye": "happy",
      "brows": "raised",
      "mouth": "smile"
     },
-    "arlo": {
-     "eye": "big",
+    "bunny": {
+     "eye": "happy",
      "brows": "raised",
-     "mouth": "flat"
+     "mouth": "smile"
     }
    },
-   "jump": [
-    "arlo"
-   ],
-   "after": "boing"
+   "after": "ding"
   },
   {
    "spk": "nar",
-   "text": "Dishes for twenty-three relatives. Hazel washed. Arlo dried. Hazel did not say I told you so. Out loud.",
+   "text": "Then Grandma explained the family rule. The winner does the dishes. For twenty-three relatives.",
    "scene": "dish_sink",
    "cast": [
     "hazel",
@@ -290,25 +283,31 @@
    },
    "face": {
     "hazel": {
-     "brows": "angry",
+     "eye": "big",
+     "brows": "raised",
      "mouth": "flat"
     },
     "arlo": {
-     "brows": "worried",
-     "mouth": "frown"
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
     }
-   }
+   },
+   "jump": [
+    "hazel"
+   ],
+   "after": "boing"
   },
   {
    "spk": "nar",
-   "text": "Arlo was right, though. You should always let Grandma win. She's going to anyway.",
+   "text": "Arlo got a towel. Grandma got a nap. Be nice and let Grandma win. Just ask what winning means first.",
    "cast": [
     "arlo",
     "bunny"
    ],
    "shot": "W",
    "acts": {
-    "bunny": "arms_up"
+    "arlo": "wave"
    },
    "face": {
     "bunny": {
