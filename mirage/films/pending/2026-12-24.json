@@ -1,0 +1,128 @@
+{
+  "id": "mtr070",
+  "date": "2026-12-24",
+  "artist": "Savannah Denver",
+  "title": "Same Key, Same Door",
+  "source": "ECBoYupJa68",
+  "channel": "UCbAutdaZ5GSTxrA8i8-ayTA",
+  "handle": "@EverythingYouWantGlobal",
+  "brand": "7321327",
+  "instagram": "everythingyouwantglobal",
+  "tiktok": "everythingyouwant_tv",
+  "tag": null,
+  "plan_commit": "ec43ea28ff54d82bbf497b5c1f1110329dd985df",
+  "plan_sha256": "b718b7345874cede36ba7c9344e76504ad18f534152e163ff5523c120119942d",
+  "qa": {
+    "approved": true,
+    "rights_checked": true,
+    "independent_review": "PASS",
+    "tests": 45,
+    "full_duration": 212.950204,
+    "short_duration": 57.210204,
+    "short_audio_start": 155.74,
+    "full_lufs": -14.1,
+    "short_lufs": -14.6,
+    "audio_offset_ms": 0
+  },
+  "full": {
+    "youtube": {
+      "scheduled": "2026-12-24T12:00:00+02:00",
+      "status": "BLOCKED",
+      "submitted": false,
+      "copied": false,
+      "disclosed": false,
+      "provider_id": null,
+      "reason": "Approved staging transfer unavailable"
+    },
+    "instagram": {
+      "scheduled": "2026-12-24T12:00:00+02:00",
+      "status": "BLOCKED",
+      "submitted": false,
+      "copied": false,
+      "disclosed": false,
+      "provider_id": null,
+      "reason": "Approved staging transfer unavailable"
+    },
+    "tiktok": {
+      "scheduled": "2026-12-24T12:00:00+02:00",
+      "status": "BLOCKED",
+      "submitted": false,
+      "copied": false,
+      "disclosed": false,
+      "provider_id": null,
+      "reason": "Approved staging transfer unavailable"
+    }
+  },
+  "short": {
+    "youtube": {
+      "scheduled": "2026-12-24T18:00:00+02:00",
+      "status": "BLOCKED",
+      "submitted": false,
+      "copied": false,
+      "disclosed": false,
+      "provider_id": null,
+      "reason": "Approved staging transfer unavailable"
+    },
+    "instagram": {
+      "scheduled": "2026-12-24T18:00:00+02:00",
+      "status": "BLOCKED",
+      "submitted": false,
+      "copied": false,
+      "disclosed": false,
+      "provider_id": null,
+      "reason": "Approved staging transfer unavailable"
+    },
+    "tiktok": {
+      "scheduled": "2026-12-24T18:00:00+02:00",
+      "status": "BLOCKED",
+      "submitted": false,
+      "copied": false,
+      "disclosed": false,
+      "provider_id": null,
+      "reason": "Approved staging transfer unavailable"
+    }
+  },
+  "youtube_check": {
+    "commit": "a5c5a013e2ad183c42a9a26330848ad33b27ff0f",
+    "workflow_run": 51473539359,
+    "status": "success",
+    "channel_verified": "UCbAutdaZ5GSTxrA8i8-ayTA",
+    "upload_permission": true,
+    "upload_performed": false
+  },
+  "transfer": {
+    "status": "BLOCKED",
+    "preserved": true,
+    "retired": false,
+    "private_media": true,
+    "reason": "Approved masters are preserved in the connected private file library. The configured GitHub transfer has no authorized ingress for that source. No delivery or reservation was submitted.",
+    "assets": [
+      {
+        "name": "Same-Key-Same-Door-Full.mp4",
+        "size": 140976663,
+        "sha256": "74209210128d24e6f8f65dc502b2e1e9e1d22e2f35e085e4aabc507f23f0d126"
+      },
+      {
+        "name": "Same-Key-Same-Door-Short.mp4",
+        "size": 41669658,
+        "sha256": "b1cb45d3d92fa2312298200430cc23228012c2596c097fe81cd820c193281126"
+      },
+      {
+        "name": "Same-Key-Same-Door-Cover.jpg",
+        "size": 176894,
+        "sha256": "ddbeeae7914d5d50f05d89422f1b201ef1d8dc2ecfb546f45f77b40aa45cef74"
+      },
+      {
+        "name": "Same-Key-Same-Door-Social-Full.mp4",
+        "size": 137307882,
+        "sha256": "0a3cc055fdf28fb866bb5fe1cd60b4e25978a58aa89ba74a75462eddc880d536"
+      },
+      {
+        "name": "Same-Key-Same-Door-Social-Short.mp4",
+        "size": 40687333,
+        "sha256": "40640e44158936d346ce7e974cf4886a4f5843b6459d04094d58a648b6fdfce3"
+      }
+    ]
+  },
+  "last_reconciled_at": "2026-12-24T02:40:54+02:00"
+}
