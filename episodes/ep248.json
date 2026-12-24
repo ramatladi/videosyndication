@@ -1,0 +1,753 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "id": 248,
+ "slug": "the-booth-is-open",
+ "title": "The Booth Is Open",
+ "trend": "Google Trends US daily (Dec 24 2026): 'santa tracker' 100K+ searches, +600% (number 2 of the day), next to 'walmart hours christmas eve' (number 1, 500K+) and a night of pro basketball matchups filling the list; told as a real-life Christmas Eve family story with an all-new cast and no app, brand or team named — retired high-school football radio announcer Grandpa Lou calls the Santa tracker on his phone like a Friday night game; Mom needs four double A batteries before the store closes at six; neighbor Gary Novak gets drafted into the booth; twist: Mia knows anyone can see Santa on a phone, she asked him to call it all night because since he stopped working at the radio he barely talks, and Mom reveals he did the same for her every Christmas Eve on the kitchen radio; button: Novak rings the doorbell, 'Is the booth still open?'",
+ "scene": "cozy_home",
+ "music": "cinematic",
+ "target_seconds": 180,
+ "length_reason": "A quick Christmas Eve family story around one search that peaks for a single evening (the original moments are short phone checks), so it sits at the bottom of the 175-240 range: 3:00, which also keeps Instagram (3-minute limit) and TikTok.",
+ "intro_seconds": 3.2,
+ "intro": [
+  "grandpa used to call football",
+  "tonight he's calling",
+  "the santa tracker"
+ ],
+ "youtube_title": "Grandpa called the Santa tracker like a big game. I was never watching Santa 🎅",
+ "description": "Grandpa Lou calls the Santa tracker on his phone like a Friday night football game. Mom needs four batteries before the store closes, and the neighbor gets drafted into the booth. Then Mia tells Grandpa a secret.\n\n#cartoon #animation #funny #family #christmas",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "grandpa",
+  "christmas eve",
+  "santa",
+  "christmas"
+ ],
+ "tiktok_caption": "grandpa called the santa tracker like a big game. i was never watching santa #cartoon #animation #funny #family #christmas",
+ "cast": [
+  {
+   "id": "lou",
+   "name": "Grandpa Lou",
+   "kind": "person",
+   "age": "elder",
+   "build": "broad",
+   "skin": "#6b4630",
+   "eyes": "#3a2416",
+   "jaw": "square",
+   "hair": {
+    "style": "bald_fringe",
+    "color": "#cfcac2"
+   },
+   "facial_hair": "moustache",
+   "facial_hair_color": "#d8d3cb",
+   "glasses": "#2b2b2b",
+   "outfit": {
+    "top": "#2e4a7d",
+    "top_style": "sweater",
+    "accent": "#c0392b",
+    "accent2": "#f2c14e",
+    "bottom": "#5a4a3a",
+    "bottom_style": "pants"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#8ec5ff",
+   "voice": {
+    "id": "am_onyx",
+    "pitch": -1,
+    "tempo": 0.97
+   }
+  },
+  {
+   "id": "mia",
+   "name": "Mia",
+   "kind": "person",
+   "age": "kid",
+   "build": "slim",
+   "skin": "#8a5a3c",
+   "eyes": "#3a2416",
+   "lashes": true,
+   "jaw": "soft",
+   "hair": {
+    "style": "ponytail",
+    "color": "#1c1310"
+   },
+   "outfit": {
+    "top": "#f2c14e",
+    "top_style": "hoodie",
+    "accent": "#e07a5f",
+    "bottom": "#6a4c93",
+    "bottom_style": "pants"
+   },
+   "shoes": "#e8e1d5",
+   "label_color": "#f7d774",
+   "voice": {
+    "id": "af_nova",
+    "pitch": 2,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "keisha",
+   "name": "Mom Keisha",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#7a4e34",
+   "eyes": "#3a2416",
+   "lashes": true,
+   "jaw": "soft",
+   "hair": {
+    "style": "bun",
+    "color": "#1a120e"
+   },
+   "earrings": "#e8c547",
+   "lipstick": "#9c3a4a",
+   "scarf": "#f2e3c6",
+   "outfit": {
+    "top": "#2f7d5b",
+    "top_style": "coat",
+    "inner": "#f4efe6",
+    "bottom": "#2d3047",
+    "bottom_style": "pants"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#9fe0b8",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 0,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "novak",
+   "name": "Mr. Novak",
+   "kind": "person",
+   "age": "adult",
+   "build": "broad",
+   "skin": "#e8bfa0",
+   "eyes": "#4f7cac",
+   "jaw": "square",
+   "hair": {
+    "style": "short",
+    "color": "#a0522d"
+   },
+   "facial_hair": "beard",
+   "facial_hair_color": "#a0522d",
+   "hat": "beanie:#c0392b",
+   "outfit": {
+    "top": "#8a5a2b",
+    "top_style": "jacket",
+    "pattern": "plaid",
+    "accent": "#3a2a1a",
+    "bottom": "#3a3a4a",
+    "bottom_style": "pants"
+   },
+   "shoes": "#2a2a2a",
+   "label_color": "#ffb07a",
+   "voice": {
+    "id": "am_liam",
+    "pitch": -1,
+    "tempo": 1.0
+   }
+  }
+ ],
+ "lines": [
+  {
+   "scene": "cozy_home",
+   "spk": "lou",
+   "text": "Good evening, everybody, and welcome to Christmas Eve. I'm Lou, and he is in the air, folks!",
+   "shot": "EST",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "cast": [
+    "lou",
+    "mia",
+    "keisha"
+   ],
+   "props": {
+    "lou": "phone"
+   },
+   "react": {
+    "mia": "laugh",
+    "keisha": "neutral"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "mia",
+   "text": "Grandpa, it's just you, me and Mom.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lou",
+   "text": "And what a crowd it is. Sold out. Three seats, three people.",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "point",
+   "react": {
+    "mia": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "keisha",
+   "text": "Dad, she has to be asleep by nine. Please do not call this like a ball game.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "hips"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lou",
+   "text": "Too late. Santa just left the North Pole. Clean takeoff, beautiful form, nine reindeer, no penalties.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold",
+   "react": {
+    "mia": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "mia",
+   "text": "How fast is he going, Grandpa?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "talk",
+   "jump": true
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lou",
+   "text": "The kid wants the numbers. I love this kid. He's moving faster than your mother on coupon day.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "mia": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "keisha",
+   "text": "I heard that.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "cross"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lou",
+   "text": "And Mom is playing defense, folks. Look at those arms. Textbook.",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "keisha": "angry",
+    "mia": "laugh"
+   },
+   "after": "rimshot"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "keisha",
+   "text": "Okay. Big box, wrapped, under the tree. And it needs four double A batteries.",
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "think",
+   "cast": [
+    "lou",
+    "mia",
+    "keisha"
+   ]
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "keisha",
+   "text": "We have zero double A batteries.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "facepalm",
+   "react": {
+    "lou": "surprised"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "lou",
+   "text": "Oh, this is a disaster, folks. A turnover at the worst possible time.",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "mia",
+   "text": "Is it a robot? It's a robot, isn't it?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "keisha",
+   "text": "It's a sweater. Sweaters need batteries now. Go find your boots.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "react": {
+    "mia": "surprised"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "lou",
+   "text": "And she sells the fake. The kid isn't buying it. Neither am I.",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "keisha": "angry",
+    "mia": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "keisha",
+   "text": "The store closes at six. It's five forty. Coats on. Everybody.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "lou",
+   "text": "We are live on Elm Street. Light snow. The crowd is one neighbor with a shovel.",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "point",
+   "cast": [
+    "lou",
+    "mia",
+    "keisha",
+    "novak"
+   ],
+   "props": {
+    "lou": "phone"
+   },
+   "react": {
+    "novak": "surprised"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "novak",
+   "text": "Lou, it's Christmas Eve. Why are you yelling at your phone?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "lou",
+   "text": "Gary Novak, folks. Thirty years on this street. Never once shoveled my side.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "novak": "angry"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "novak",
+   "text": "I'm shoveling your side right now.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "hips"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "lou",
+   "text": "And a late comeback from Novak! The crowd goes mild.",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "clap",
+   "react": {
+    "mia": "laugh",
+    "keisha": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "mia",
+   "text": "Mister Novak, Santa is over Canada. Do you want to be on the team?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "novak",
+   "text": "What does the team do?",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "mia",
+   "text": "We look at Grandpa's phone and say wow.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "novak",
+   "text": "Wow.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "pre": 0.6,
+   "react": {
+    "mia": "laugh"
+   },
+   "after": "rimshot"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "lou",
+   "text": "Great hustle, Gary. Welcome to the booth.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "clap"
+  },
+  {
+   "scene": "city_street",
+   "spk": "keisha",
+   "text": "Five fifty two. Stay right here. Nobody calls anything.",
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "point",
+   "cast": [
+    "lou",
+    "mia",
+    "keisha"
+   ]
+  },
+  {
+   "scene": "city_street",
+   "spk": "lou",
+   "text": "And she's off! Mom is through the doors! Look at her go, folks!",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "cast": [
+    "lou",
+    "mia"
+   ],
+   "jump": true,
+   "after": "whoosh"
+  },
+  {
+   "scene": "city_street",
+   "spk": "mia",
+   "text": "Grandpa, people are looking at us.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "lou",
+   "text": "Let them look. This is the biggest play of the night.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "city_street",
+   "spk": "keisha",
+   "text": "One pack left. A man reached for it. I said, sir, it's Christmas.",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "hold",
+   "cast": [
+    "lou",
+    "mia",
+    "keisha"
+   ],
+   "react": {
+    "mia": "surprised"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "lou",
+   "text": "She got the batteries! She got the batteries! Unbelievable!",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "jump": true,
+   "react": {
+    "mia": "happy",
+    "keisha": "laugh"
+   },
+   "after": "applause"
+  },
+  {
+   "scene": "city_street",
+   "spk": "keisha",
+   "text": "Dad. A lady just asked me if you're on the radio.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "lou",
+   "text": "Tell her yes. Tell her I'm on the radio tonight.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "heart"
+  },
+  {
+   "scene": "city_street",
+   "spk": "mia",
+   "text": "He used to be on the radio, right, Mom?",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "scene": "city_street",
+   "spk": "keisha",
+   "text": "Thirty one years. Friday night football. Every game in this town.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "lou": "happy"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "keisha",
+   "text": "Okay, missy. It's nine o'clock. Bed.",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "point",
+   "cast": [
+    "lou",
+    "mia",
+    "keisha"
+   ],
+   "props": {
+    "lou": "phone"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lou",
+   "text": "And that's the whistle, folks. Bedtime. A tough call, but a fair one.",
+   "shot": "TWO",
+   "emotion": "sad",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "mia",
+   "text": "Grandpa, wait. Can I tell you a secret?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "mia",
+   "text": "I know anybody can see Santa on a phone. I'm eight. I know how phones work.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "react": {
+    "lou": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lou",
+   "text": "Then why did you ask me to call it all night?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "mia",
+   "text": "Since you stopped working at the radio, you don't talk much. You just sit in the big chair.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "talk",
+   "react": {
+    "lou": "sad",
+    "keisha": "sad"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "mia",
+   "text": "Mom said you used to light up when you talked. I wanted to see it.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "lou": "cry"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lou",
+   "text": "Well. That's a tough one to call, folks.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "pre": 0.8,
+   "react": {
+    "keisha": "cry"
+   },
+   "after": "heartbeat"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "keisha",
+   "text": "You did this for me too, Dad. Every Christmas Eve. On the kitchen radio.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lou",
+   "text": "You fell asleep at the first commercial every single year.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "wipe"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "keisha",
+   "text": "And I always heard you keep going.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "lou": "love"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "mia",
+   "text": "Grandpa, will you call it until I fall asleep?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "reach"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lou",
+   "text": "Folks, I've got the best seat in the house.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "reach",
+   "react": {
+    "mia": "love"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lou",
+   "text": "Santa is over Ohio. The kid heads up the stairs. This crowd is down to two.",
+   "shot": "W",
+   "emotion": "love",
+   "gesture": "talk",
+   "cast": [
+    "lou",
+    "keisha"
+   ]
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "keisha",
+   "text": "She's out.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk",
+   "pre": 1.0
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lou",
+   "text": "And she's out. Final score. Christmas, one. Bedtime, zero.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "keisha",
+   "text": "Dad. She's asleep. You can stop talking now.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "hips"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lou",
+   "text": "Santa's still flying, honey. Somebody has to call it.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "hold",
+   "after": "doorbell"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "novak",
+   "text": "I saw your light on. Is the booth still open?",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "wave",
+   "cast": [
+    "lou",
+    "keisha",
+    "novak"
+   ],
+   "react": {
+    "lou": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "lou",
+   "text": "Gary Novak, folks! Grab a chair. He's over Kansas!",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "react": {
+    "keisha": "laugh",
+    "novak": "laugh"
+   },
+   "after": "applause"
+  }
+ ]
+}
