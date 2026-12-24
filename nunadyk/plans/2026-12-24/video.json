@@ -1,0 +1,296 @@
+{
+ "format": "long",
+ "audience": "high-school",
+ "date": "2026-12-24",
+ "rev": 1,
+ "title": "Marie Curie, Chimborazo and Fibonacci's rabbits",
+ "seo_title": "Science and Maths Facts for High School: Marie Curie, Chimborazo and Fibonacci, Plus a Quiz",
+ "hook": "Who was the first person to win two Nobel Prizes? Which mountain top is furthest from the centre of the Earth? And how did a puzzle about rabbits make a mathematician famous? Three facts for high school, then a five-question quiz!",
+ "summary": "Science and maths facts for high school: Marie Curie shared the 1903 Nobel Prize in Physics with Pierre Curie and won the 1911 Nobel Prize in Chemistry on her own, the first person to win two Nobel Prizes; because Earth bulges at the equator, the summit of Chimborazo in Ecuador is more than 2 km further from Earth's centre than Mount Everest's; and Fibonacci's 1202 book Liber abaci, with its rabbit puzzle, gives the sequence 1, 1, 2, 3, 5, 8, 13. Then try a five-question general knowledge quiz for teens.",
+ "keywords": [
+  "science facts for high school",
+  "Marie Curie two Nobel Prizes",
+  "Chimborazo vs Mount Everest",
+  "furthest point from the centre of the Earth",
+  "Fibonacci sequence rabbits",
+  "Liber abaci 1202",
+  "high school quiz",
+  "general knowledge quiz for teens",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-24/",
+ "sources": [
+  {
+   "name": "The Nobel Prize",
+   "url": "https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/facts"
+  },
+  {
+   "name": "NOAA Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/highestpoint.html"
+  },
+  {
+   "name": "MacTutor, University of St Andrews",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci.html"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "orbits",
+   "params": {
+    "count": 3,
+    "center_label": "nucleus",
+    "center_color": "violet"
+   },
+   "say": "Fact one is about one of the most famous scientists in history, Marie Curie. Together with her husband, Pierre, she studied radioactivity, the energy and particles that some kinds of atoms give off.",
+   "chapter": "Marie Curie and radioactivity"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "Physics 1903",
+    "right": "Chemistry 1911",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "In nineteen oh three, Marie and Pierre Curie shared the Nobel Prize in Physics for their work on radioactivity. Then, in nineteen eleven, Marie won the Nobel Prize in Chemistry, and this time she won it on her own.",
+   "chapter": "Physics, then Chemistry"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "2",
+    "label": "Nobel Prizes"
+   },
+   "say": "That made Marie Curie the first person ever to receive two Nobel Prizes, and in two different sciences. Remember that one, because it might just come up in the quiz.",
+   "chapter": "The first double winner"
+  },
+  {
+   "type": "globe",
+   "params": {
+    "points": 2,
+    "seed": 24,
+    "label": "Earth bulges at the equator"
+   },
+   "say": "Fact two. Which mountain top is closest to space? Most people would say Mount Everest, and it is the highest mountain above sea level. But there is a twist. Because Earth spins, it bulges out a little around the equator.",
+   "chapter": "Earth's bulge"
+  },
+  {
+   "type": "surface",
+   "params": {
+    "shape": "gaussian",
+    "x_label": "Chimborazo, Ecuador"
+   },
+   "say": "Now meet Chimborazo, a volcano in Ecuador, close to the equator. Because it stands on that bulge, its base is already further out from the middle of the Earth.",
+   "chapter": "Chimborazo in Ecuador"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     97,
+     100
+    ],
+    "labels": [
+     "Everest's summit",
+     "Chimborazo's summit"
+    ],
+    "hide_values": true
+   },
+   "say": "So even though Everest is higher above sea level, the summit of Chimborazo is more than two kilometres further from the centre of the Earth than Everest's summit. Measured from Earth's centre, Chimborazo wins.",
+   "chapter": "Further from Earth's centre"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "1202",
+    "label": "Liber abaci"
+   },
+   "say": "Fact three takes us back to the year twelve oh two. That year, the Italian mathematician Fibonacci published a book called Liber abaci. It helped bring the Hindu-Arabic numerals we use today into Europe.",
+   "chapter": "Fibonacci's book"
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "exp",
+    "x_label": "time",
+    "y_label": "pairs of rabbits"
+   },
+   "say": "One problem in the book asks how fast a pair of rabbits breeds. Its answer gives a famous list of numbers: one, one, two, three, five, eight, thirteen, and so on.",
+   "chapter": "The rabbit puzzle"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     1,
+     1,
+     2,
+     3,
+     5,
+     8
+    ],
+    "labels": [
+     "1",
+     "1",
+     "2",
+     "3",
+     "5",
+     "8"
+    ]
+   },
+   "say": "Can you spot the pattern? Each number is the sum of the two before it. One plus one is two, two plus three is five, and five plus eight is thirteen. We call it the Fibonacci sequence. Now it is quiz time! Five questions. Keep count of your score.",
+   "chapter": "The Fibonacci sequence"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Who was the first person to win two Nobel Prizes?",
+    "options": [
+     "Albert Einstein",
+     "Marie Curie",
+     "Isaac Newton",
+     "Charles Darwin"
+    ],
+    "answer": 1
+   },
+   "say": "Question one. Who was the first person to win two Nobel Prizes? Was it Albert Einstein, Marie Curie, Isaac Newton, or Charles Darwin? Have a think.",
+   "chapter": "Question 1: Nobel Prizes"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Who was the first person to win two Nobel Prizes?",
+    "options": [
+     "Albert Einstein",
+     "Marie Curie",
+     "Isaac Newton",
+     "Charles Darwin"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is Marie Curie. She won the Physics prize in nineteen oh three and the Chemistry prize in nineteen eleven.",
+   "chapter": "Question 1: Nobel Prizes"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which mountain's summit is the furthest point from the centre of the Earth?",
+    "options": [
+     "Mount Everest",
+     "Kilimanjaro",
+     "Mont Blanc",
+     "Chimborazo"
+    ],
+    "answer": 3
+   },
+   "say": "Question two. Which mountain's summit is the furthest point from the centre of the Earth? Is it Mount Everest, Kilimanjaro, Mont Blanc, or Chimborazo? Have a think.",
+   "chapter": "Question 2: mountains"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which mountain's summit is the furthest point from the centre of the Earth?",
+    "options": [
+     "Mount Everest",
+     "Kilimanjaro",
+     "Mont Blanc",
+     "Chimborazo"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is Chimborazo. It sits on the bulge at the equator, so its peak is further from Earth's centre than Everest's.",
+   "chapter": "Question 2: mountains"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "What is the next number in the sequence 1, 1, 2, 3, 5, 8, ...?",
+    "options": [
+     "13",
+     "11",
+     "12",
+     "16"
+    ],
+    "answer": 0
+   },
+   "say": "Question three. What is the next number in the sequence one, one, two, three, five, eight? Is it thirteen, eleven, twelve, or sixteen? Have a think.",
+   "chapter": "Question 3: sequences"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "What is the next number in the sequence 1, 1, 2, 3, 5, 8, ...?",
+    "options": [
+     "13",
+     "11",
+     "12",
+     "16"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is 13. In the Fibonacci sequence each number is the sum of the two before it, so five plus eight is thirteen.",
+   "chapter": "Question 3: sequences"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Who wrote the South African novel Cry, the Beloved Country?",
+    "options": [
+     "Nadine Gordimer",
+     "J. M. Coetzee",
+     "Alan Paton",
+     "Athol Fugard"
+    ],
+    "answer": 2
+   },
+   "say": "Question four. Who wrote the South African novel Cry, the Beloved Country? Was it Nadine Gordimer, J. M. Coetzee, Alan Paton, or Athol Fugard? Have a think.",
+   "chapter": "Question 4: South African books"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Who wrote the South African novel Cry, the Beloved Country?",
+    "options": [
+     "Nadine Gordimer",
+     "J. M. Coetzee",
+     "Alan Paton",
+     "Athol Fugard"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is Alan Paton. He wrote Cry, the Beloved Country, which was first published in New York in nineteen forty-eight.",
+   "chapter": "Question 4: South African books"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In which year did Fibonacci publish his book Liber abaci?",
+    "options": [
+     "1066",
+     "1202",
+     "1492",
+     "1687"
+    ],
+    "answer": 1
+   },
+   "say": "Last question! In which year did Fibonacci publish his book Liber abaci? Was it ten sixty-six, twelve oh two, fourteen ninety-two, or sixteen eighty-seven? Have a think.",
+   "chapter": "Question 5: Fibonacci"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In which year did Fibonacci publish his book Liber abaci?",
+    "options": [
+     "1066",
+     "1202",
+     "1492",
+     "1687"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is 1202. Liber abaci appeared in that year and helped spread Hindu-Arabic numerals across Europe. So, how many did you get right?",
+   "chapter": "Question 5: Fibonacci"
+  }
+ ]
+}

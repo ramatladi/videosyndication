@@ -1,0 +1,80 @@
+{
+ "format": "short",
+ "audience": "university",
+ "date": "2026-12-24",
+ "rev": 1,
+ "title": "CRISPR gene editing began as a bacterial defence",
+ "seo_title": "Where Did CRISPR Come From? Gene Editing Began as a Bacterial Defence, Plus a Quiz",
+ "hook": "Did you know that the CRISPR gene-editing scissors came from a defence system inside bacteria?",
+ "summary": "Biology facts for university: CRISPR gene editing grew out of a bacterial defence. Emmanuelle Charpentier's studies of Streptococcus pyogenes, whose ancient CRISPR system disarms viruses by cutting their DNA, led to the CRISPR/Cas9 genetic scissors, and she and Jennifer Doudna won the 2020 Nobel Prize in Chemistry. Then try a quick university quiz question.",
+ "keywords": [
+  "where did CRISPR come from",
+  "CRISPR gene editing explained",
+  "CRISPR Cas9 bacteria virus defence",
+  "Charpentier and Doudna Nobel Prize 2020",
+  "biology facts",
+  "university quiz",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-24/",
+ "sources": [
+  {
+   "name": "Royal Swedish Academy of Sciences",
+   "url": "https://www.kva.se/en/news/nobelpriset-i-kemi-2020-2/"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "cells",
+   "params": {
+    "mode": "target"
+   },
+   "say": "Bacteria have enemies too: viruses that attack them. One bacterium, Streptococcus pyogenes, has an ancient defence system called CRISPR. It disarms an invading virus by cutting up the virus's DNA."
+  },
+  {
+   "type": "helix",
+   "params": {
+    "highlight": true,
+    "label": "cut"
+   },
+   "say": "Emmanuelle Charpentier studied this system closely. Together with Jennifer Doudna, she turned it into a tool for editing genes: the CRISPR Cas nine genetic scissors, which cut DNA."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "2020",
+    "label": "Nobel Prize"
+   },
+   "say": "In twenty twenty, Charpentier and Doudna won the Nobel Prize in Chemistry for these genetic scissors. So a defence that bacteria use against viruses became a tool that scientists use to edit genes. Now, a quick question for you."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In bacteria, the CRISPR/Cas system mainly acts as a defence against what?",
+    "options": [
+     "Sunlight",
+     "Other bacteria's toxins",
+     "Lack of food",
+     "Viruses"
+    ],
+    "answer": 3
+   },
+   "say": "In bacteria, the CRISPR Cas system mainly acts as a defence against what? Is it sunlight, other bacteria's toxins, lack of food, or viruses? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In bacteria, the CRISPR/Cas system mainly acts as a defence against what?",
+    "options": [
+     "Sunlight",
+     "Other bacteria's toxins",
+     "Lack of food",
+     "Viruses"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is Viruses. CRISPR Cas is part of an ancient bacterial immune system that disarms viruses by cutting their DNA."
+  }
+ ]
+}
