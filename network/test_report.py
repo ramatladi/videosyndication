@@ -90,6 +90,17 @@ class ReportTest(unittest.TestCase):
         text = public_report(registry, datetime.now().date(), read=lambda _: blank, pause=lambda _: None)
         self.assertIn("Nothing listed for the day: E0, E1,", text)
 
+    def test_a_passing_server_error_is_asked_again(self):
+        registry = {"editions": {f"E{i}": "UC" + str(i).zfill(22) for i in range(21)},
+                    "brands": {f"B{i}": "UC" + str(i).zfill(22) for i in range(21, 27)}}
+        blank = b'<feed xmlns="http://www.w3.org/2005/Atom"></feed>'
+        busy = HTTPError("", 503, "Busy", {}, None)
+        read = Mock(side_effect=[busy, busy] + [blank] * 27)
+        self.assertIn("Read 27 of 27", public_report(registry, datetime.now().date(), read=read, pause=lambda _: None))
+        read = Mock(side_effect=HTTPError("", 503, "Busy", {}, None))
+        text = public_report(registry, datetime.now().date(), read=read, pause=lambda _: None)
+        self.assertEqual((read.call_count, text.count("Unavailable (HTTP 503)")), (108, 27))
+
     def test_quota_response_stops_future_reads_without_reporting_zero_uploads(self):
         registry = {"editions": {f"E{i}": "UC" + str(i).zfill(22) for i in range(21)},
                     "brands": {f"B{i}": "UC" + str(i).zfill(22) for i in range(21, 27)}}

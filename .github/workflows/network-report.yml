@@ -21,7 +21,7 @@ permissions:
 jobs:
   coverage:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -42,7 +42,7 @@ jobs:
       - name: Report confirmed and outstanding deliveries
         run: python3 -m network.report audit
       - name: Check public YouTube feeds for the South African calendar day
-        timeout-minutes: 3
+        timeout-minutes: 6
         env:
           REPORT_DAY: ${{ inputs.day }}
         run: python3 -m network.youtube audit/scripts/channels.json

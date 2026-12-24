@@ -60,6 +60,17 @@ def chosen_day(text, now):
     return day
 
 
+def patient(read, channel, pause, tries=4):
+    """YouTube's feed server answers 5xx for a moment now and then (19 of 27 feeds on 24 Dec 2026): ask again."""
+    for attempt in range(1, tries + 1):
+        try:
+            return read(channel)
+        except HTTPError as err:
+            if err.code < 500 or attempt == tries:
+                raise
+            pause(attempt)
+
+
 def public_report(registry, day, read=feed, pause=time.sleep):
     sources = {**registry["editions"], **registry["brands"]}
     if len(sources) != 27 or len(set(sources.values())) != 27 or any(
@@ -72,14 +83,14 @@ def public_report(registry, day, read=feed, pause=time.sleep):
               "| Source | Public feed | Video links |", "| --- | --- | --- |"]
     checked = count = 0
     empty = []
-    deadline = time.monotonic() + 130
+    deadline = time.monotonic() + 240
     stopped = False
     for key, channel in sources.items():
         links, state = "—", "Not checked"
         if not stopped and time.monotonic() < deadline:
             pause(1)
             try:
-                found = entries(read(channel), channel, day)
+                found = entries(patient(read, channel, pause), channel, day)
             except HTTPError as err:
                 stopped = err.code in (401, 403, 429)
                 state = "Unavailable (HTTP " + str(err.code) + ")"
