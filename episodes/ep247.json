@@ -1,0 +1,738 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "format": "short",
+ "id": 247,
+ "slug": "never-ring-twice",
+ "title": "Never Ring Twice",
+ "trend": "TikTok 'Boss vs. New Guy' workplace skit (a gruff boss tests a nervous new hire; socialpilot.co TikTok trends 'this week' Dec 15-25 2026, series episode 1.3M views Dec 9, #bluecollarcomedy climbing, US) + Christmas Eve, told as a real-life delivery-route story with an all-new cast",
+ "scene": "city_street",
+ "music": "cinematic",
+ "target_seconds": 175,
+ "length_reason": "YouTube Short",
+ "intro_seconds": 3.0,
+ "intro": [
+  "pov: your first day",
+  "is christmas eve",
+  "and your boss has rules"
+ ],
+ "youtube_title": "First day on the job, Christmas Eve. My boss said never ring twice. Then the last box 📦",
+ "description": "Kevin's first day as a delivery driver is Christmas Eve, and his boss Sal has rules for everything. Never ring twice. Never run. Don't shake the last box.\n\n#cartoon #animation #funny #work #christmas #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "work",
+  "boss",
+  "new job",
+  "christmas eve",
+  "delivery"
+ ],
+ "tiktok_caption": "first day on the job is christmas eve and my boss has rules #cartoon #animation #funny #work #christmas",
+ "cast": [
+  {
+   "id": "sal",
+   "name": "Sal",
+   "kind": "person",
+   "age": "adult",
+   "build": "broad",
+   "skin": "#d9a27e",
+   "eyes": "#3a2a1a",
+   "jaw": "square",
+   "hair": {
+    "style": "buzz",
+    "color": "#8a8580"
+   },
+   "facial_hair": "beard",
+   "facial_hair_color": "#9a948c",
+   "hat": "cap",
+   "outfit": {
+    "top": "#6b4a2b",
+    "top_style": "jacket",
+    "inner": "#d4a017",
+    "bottom": "#3a3a40"
+   },
+   "shoes": "#2a2420",
+   "label_color": "#f2c14e",
+   "voice": {
+    "id": "am_fenrir",
+    "pitch": -1,
+    "tempo": 0.95
+   }
+  },
+  {
+   "id": "kevin",
+   "name": "Kevin",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#8a5a3c",
+   "eyes": "#2a1a10",
+   "jaw": "narrow",
+   "hair": {
+    "style": "swept",
+    "color": "#1a1210"
+   },
+   "hat": "beanie:#c0392b",
+   "outfit": {
+    "top": "#2e6db4",
+    "top_style": "jacket",
+    "inner": "#f4efe6",
+    "bottom": "#2f3a4a"
+   },
+   "shoes": "#f4efe6",
+   "label_color": "#8ac6ff",
+   "voice": {
+    "id": "am_liam",
+    "pitch": 1,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "marisol",
+   "name": "Marisol",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#b87a52",
+   "eyes": "#3a2416",
+   "lashes": true,
+   "jaw": "soft",
+   "hair": {
+    "style": "curls",
+    "color": "#2a1810"
+   },
+   "earrings": "#e8c547",
+   "lipstick": "#b0323a",
+   "outfit": {
+    "top": "#8e3b6e",
+    "top_style": "sweater",
+    "bottom": "#3a3340"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#ff9ad2",
+   "voice": {
+    "id": "af_bella",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "rocket",
+   "name": "Rocket",
+   "kind": "dog",
+   "fur": "#e0c9a0",
+   "collar": "#c0392b",
+   "eyes": "#2a1a10",
+   "label_color": "#c9a27a"
+  }
+ ],
+ "lines": [
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "First day. Christmas Eve. Three hundred packages. You scared?",
+   "shot": "EST",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "cast": [
+    "sal",
+    "kevin"
+   ]
+  },
+  {
+   "scene": "city_street",
+   "spk": "kevin",
+   "text": "No, sir.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "Wrong. You should be scared. Again. You scared?",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "kevin",
+   "text": "Very scared, sir.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "Good. Scared people don't drop boxes.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk",
+   "after": "ding"
+  },
+  {
+   "scene": "city_street",
+   "spk": "kevin",
+   "text": "Do I call you Sal, or boss?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "think"
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "You call me when you're lost. Otherwise, you don't call me.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "city_street",
+   "spk": "kevin",
+   "text": "I won't get lost. I have a map on my phone.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold",
+   "props": {
+    "kevin": "phone"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "Your phone doesn't know where Mrs. Pruitt hides her spare key. I know.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "kevin",
+   "text": "Why would we need her key?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "We don't. I just like knowing.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "react": {
+    "kevin": "worried"
+   },
+   "after": "rimshot"
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "Rule one, never ring twice. Rule two, never run. Rule three, we'll see if you make it to rule three.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "kevin",
+   "text": "What happens at rule three?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "Lunch.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk",
+   "pre": 0.6
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "sal",
+   "text": "That house. Big box. Hold it like a baby. A baby you don't like.",
+   "shot": "EST",
+   "emotion": "neutral",
+   "gesture": "point",
+   "cast": [
+    "sal",
+    "kevin",
+    "rocket"
+   ],
+   "props": {}
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "kevin",
+   "text": "How do you hold a baby you don't like?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "sal",
+   "text": "Carefully. And away from your face.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "kevin",
+   "text": "Sir, there's a dog right there.",
+   "shot": "rocket",
+   "emotion": "worried",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "sal",
+   "text": "That's Rocket. Rocket has chased four drivers. All four had it coming.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "bark": "rocket"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "kevin",
+   "text": "What did they do?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "talk"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "sal",
+   "text": "They rang twice.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "react": {
+    "kevin": "surprised"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "kevin",
+   "text": "I'll leave it on the porch. Quietly.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "hold"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "sal",
+   "text": "Behind the plant. Mr. Delgado thinks the plant is a guard.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "kevin",
+   "text": "Done. Did I pass?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "sal",
+   "text": "You walked on the grass. Mr. Delgado measures his grass.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "kevin",
+   "text": "He measures it?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "sal",
+   "text": "With a ruler. Every Sunday. We'll never be welcome here again.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "facepalm",
+   "after": "boing"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "kevin",
+   "text": "We?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "sal",
+   "text": "I haven't been welcome here for eleven years. You're catching up.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "talk",
+   "react": {
+    "kevin": "laugh"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "Two hundred ninety nine done. One left. Then you go home.",
+   "shot": "EST",
+   "emotion": "neutral",
+   "gesture": "talk",
+   "cast": [
+    "sal",
+    "kevin"
+   ]
+  },
+  {
+   "scene": "city_street",
+   "spk": "kevin",
+   "text": "Cool. Home is a microwave and my mom on a video call.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "hold",
+   "props": {
+    "kevin": "phone"
+   }
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "Where's your mom?",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "scene": "city_street",
+   "spk": "kevin",
+   "text": "Ohio. I couldn't get the days off. I'm the new guy.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "Huh.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "pre": 0.9
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "Last box. You carry it. Don't shake it.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point",
+   "props": {}
+  },
+  {
+   "scene": "city_street",
+   "spk": "kevin",
+   "text": "What's in it?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "None of your business. Also, don't shake it.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "after": "car_horn"
+  },
+  {
+   "scene": "city_street",
+   "spk": "kevin",
+   "text": "There's no name on the address. It just says the green house on Birch Street. Ring twice.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "think"
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "Then ring twice.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "talk"
+  },
+  {
+   "scene": "city_street",
+   "spk": "kevin",
+   "text": "You said never ring twice.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "Rule three. Sometimes you ring twice.",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "city_street",
+   "spk": "kevin",
+   "text": "I thought rule three was lunch.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "scene": "city_street",
+   "spk": "sal",
+   "text": "It's dinner now. Ring.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point",
+   "after": "doorbell"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marisol",
+   "text": "Kevin! Finally! Sal said you'd be the one holding the box.",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "reach",
+   "cast": [
+    "sal",
+    "kevin",
+    "marisol"
+   ],
+   "jump": true
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "kevin",
+   "text": "Sir. Is this your house?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "talk",
+   "react": {
+    "sal": "happy"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "sal",
+   "text": "Rule three is dinner. Sit down.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marisol",
+   "text": "He asked every new driver since September where their family lives. You're the only one far from home tonight.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "kevin",
+   "text": "You tested me all day for this?",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "sal",
+   "text": "Rule one. Rule two. Rule three. You passed.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "kevin",
+   "text": "I walked on Mr. Delgado's grass.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "sal",
+   "text": "Everybody walks on that grass. I walked on it this morning so he'd blame me.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marisol",
+   "text": "He hates that grass. It's personal.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "kevin",
+   "text": "So can I open the box now?",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marisol",
+   "text": "Open it, sweetheart.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "kevin",
+   "text": "These are train tickets. To Ohio. Tomorrow at six.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "hold",
+   "props": {
+    "kevin": "tickets"
+   },
+   "after": "chime"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "sal",
+   "text": "Back on the twenty seventh. I'm doing your route.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "kevin",
+   "text": "You're doing my route? On Christmas?",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "sal",
+   "text": "Three hundred packages. I'm very scared.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug",
+   "react": {
+    "kevin": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "marisol",
+   "text": "He's not scared. He's been smiling at the bathroom mirror all week.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "sal",
+   "text": "Rule four. Nobody tells the new guy that.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "cross",
+   "react": {
+    "marisol": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "kevin",
+   "text": "Sir. Can I hug you?",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "reach"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "sal",
+   "text": "One time. Don't shake me.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "hug"
+  },
+  {
+   "scene": "train_station",
+   "spk": "sal",
+   "text": "Six o'clock. There's your train. Go.",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "point",
+   "cast": [
+    "sal",
+    "kevin"
+   ],
+   "after": "train_horn"
+  },
+  {
+   "scene": "train_station",
+   "spk": "kevin",
+   "text": "Thank you, boss. Really.",
+   "shot": "TWO",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "props": {
+    "kevin": "tickets"
+   }
+  },
+  {
+   "scene": "train_station",
+   "spk": "sal",
+   "text": "Call your mother. Not me.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "scene": "train_station",
+   "spk": "kevin",
+   "text": "What if I get lost?",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "train_station",
+   "spk": "sal",
+   "text": "Then ring twice.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "wave",
+   "react": {
+    "kevin": "laugh"
+   }
+  }
+ ]
+}
