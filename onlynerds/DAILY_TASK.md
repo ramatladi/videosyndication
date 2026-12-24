@@ -9,6 +9,10 @@ Read onlynerds/GUIDE.md first; its identity rules are binding.
    URL). Skip every URL already used in any onlynerds/plans/*/*.json ("url"). Choose three articles from three
    DIFFERENT fields, preferring ones that are easy to picture in 3D and interesting to a general audience; avoid a
    field used in the last two days where possible. WebFetch each chosen article for its full facts.
+   If a page cannot be opened (for example the fetch waits for an approval that nobody gives, as seems to have ended the
+   runs of 23 and 24 Dec 2026 after 6-7 minutes with no plans and no message), do not end quietly and do not look for a way
+   around it: send one PushNotification that starts "Only Nerds: no videos today", names the page and the exact error, and
+   says that Sello must approve reading it.
 3. Write the plans per GUIDE.md "Plan format": short-1 and short-2 with "format": "short" (4-7 scenes, 60-150 s of
    narration, about 150-330 words), video with "format": "long" (9-16 scenes, 3-4.5 min, about 450-650 words).
    Fill seo_title, summary and keywords for search (GUIDE.md "SEO and description") and give every video scene a
