@@ -1,0 +1,923 @@
+{
+ "summary": {
+  "renders": 12,
+  "passed": 12,
+  "fails": [],
+  "unique_products": true,
+  "free_photos_unique": true,
+  "store_images_shared_between_videos": [],
+  "min_thumb_dist": 55,
+  "min_frame_dist": 40,
+  "similarity_fails": []
+ },
+ "renders": [
+  {
+   "slug": "capetown-compare-dynamic-skin-recovery-spf50-short",
+   "domain": "dermatology.capetown",
+   "format": "short",
+   "product": "dynamic skin recovery spf50",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 85.233333,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.49,
+   "true_peak": -1.99,
+   "loudness_ok": true,
+   "srt_cues": 15,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 83,
+   "desc_bytes": 2942,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.958,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.978,
+   "cover_ok": true,
+   "mp4_sha256": "64f28a0d558fef3269512459832f053e76e9e5b3f0b061987cb0b4463006fe9f",
+   "jpg_sha256": "9afa146942f9f4d7e9c3c0e04da14a9229dbd20ccf2297664613d34b0e2301a7",
+   "srt_sha256": "7deb567b991edb18db07d19d7814c6232cda3d1ffb7f90ad85aa00b5946729bb",
+   "pass": true
+  },
+  {
+   "slug": "westville-body-hydrating-cream-short",
+   "domain": "skincare.durban",
+   "format": "short",
+   "product": "body hydrating cream",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 33.93,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.1,
+   "true_peak": -1.32,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 82,
+   "desc_bytes": 1323,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.972,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.998,
+   "cover_ok": true,
+   "mp4_sha256": "4993ac67c3410b6b05bdf8f51dfc88bde76b4b9a00b2ea9b4f5cc65b7eb82cba",
+   "jpg_sha256": "7c99121b2da79f6bf2f2e723402c200155783f76808578052fa7febe38a74a89",
+   "srt_sha256": "63270fd8a5d357b0d544e4d01e2d1c508f4c78c6b7a88ac192a33a784bd10985",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-multivitamin-power-recovery-masque-short",
+   "domain": "skincare.joburg",
+   "format": "short",
+   "product": "multivitamin power recovery masque",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 51.133333,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.21,
+   "true_peak": -1.48,
+   "loudness_ok": true,
+   "srt_cues": 14,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 93,
+   "desc_bytes": 2029,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.976,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.963,
+   "cover_ok": true,
+   "mp4_sha256": "4ff84b03585b81de2a5e83a08e77879d1a89f41a3699ccc8fc63121bdef2c0dd",
+   "jpg_sha256": "9b5cdf552f710212d0621f73e508c2a280374787ae2fab575d948011bb929315",
+   "srt_sha256": "2f55e7f13830ac81cf420d2ab859222e058a083aca90eeafaff45a810cc58f87",
+   "pass": true
+  },
+  {
+   "slug": "midrand-daily-brightness-boosters-kit-short",
+   "domain": "dermatologist.joburg",
+   "format": "short",
+   "product": "daily brightness boosters kit",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 45.733333,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.45,
+   "true_peak": -1.96,
+   "loudness_ok": true,
+   "srt_cues": 15,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 75,
+   "desc_bytes": 2050,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.896,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.992,
+   "cover_ok": true,
+   "mp4_sha256": "49f346afbdedd1d976ac1abf57a3e9bcf7e31960aabb2e2c845893fb659cd999",
+   "jpg_sha256": "a63d7543ce8e1b8aefeddba6de96645f71f766d9b2b59737ff52f8e89887c7d1",
+   "srt_sha256": "4e9d8a092af85183cf0a0d36717e5dc84946f63b7cf182f8e7130d2992ddc340",
+   "pass": true
+  },
+  {
+   "slug": "bedfordview-biolumin-c-night-restore-serum-short",
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "product": "biolumin-c night restore serum",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 56.125,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.49,
+   "true_peak": -1.96,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 69,
+   "desc_bytes": 1589,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.975,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.976,
+   "cover_ok": true,
+   "mp4_sha256": "d8782789a5632d941128a9618786188f7a3c74f9c023eac27bf7fdc0b9b0b19f",
+   "jpg_sha256": "b31fb59fdd8bbdb2a7c2fec83b99b64db6bbef73d78e52757f1c9558540d6a77",
+   "srt_sha256": "48c09b4e001bd67e3fd3c355e9d2b8f1dedefb7bd9b4450c41ac70eec6442afe",
+   "pass": true
+  },
+  {
+   "slug": "umhlanga-oil-to-foam-total-cleanser-short",
+   "domain": "dermatology.durban",
+   "format": "short",
+   "product": "oil to foam total cleanser",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 33.122,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.34,
+   "true_peak": -1.46,
+   "loudness_ok": true,
+   "srt_cues": 11,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 65,
+   "desc_bytes": 1584,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.957,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.979,
+   "cover_ok": true,
+   "mp4_sha256": "822af7b163e28ce3ae1908146a7bb969c4eaa38b5de830fde2322632fed6b3bd",
+   "jpg_sha256": "5cdd1ea4c15e025a5a6de74b0173fe5c8e2da36f468083d076045c39ae83d1ef",
+   "srt_sha256": "13c81d29a993516e84a4bffc7665c4c0445bcbf44eae972030a9af12b9885107",
+   "pass": true
+  },
+  {
+   "slug": "capetown-buy-clearing-defense-spf30",
+   "domain": "dermatology.capetown",
+   "format": "video",
+   "product": "clearing defense spf30",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 85.133333,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.39,
+   "true_peak": -1.44,
+   "loudness_ok": true,
+   "srt_cues": 28,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 66,
+   "desc_bytes": 3472,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.931,
+   "packshot_ok": true,
+   "mp4_sha256": "6f6047daae6881d9222d3a3077b23473954a153fa7220f5b04f41c4671251976",
+   "jpg_sha256": "6b25e2a1a6dbb435f5209cf36fc11c8a97012bc6eb4b1a30f8ba16a1515bfc22",
+   "srt_sha256": "9c74095a71628fe0fe756ca624601f3b2af3855c3a2bf2442ed949468ffa60dc",
+   "pass": true
+  },
+  {
+   "slug": "westville-conditioning-body-wash",
+   "domain": "skincare.durban",
+   "format": "video",
+   "product": "conditioning body wash",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 58.73,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.2,
+   "true_peak": -1.38,
+   "loudness_ok": true,
+   "srt_cues": 15,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 76,
+   "desc_bytes": 1734,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.961,
+   "packshot_ok": true,
+   "mp4_sha256": "1b6ca2b7884faf222a4d8d4d4452f5650f1427beb409f8ea92203e540e0b45fa",
+   "jpg_sha256": "db173743d7f824602a11c588c930a6c2f448a451964c0d3aca188c4d3cbbe0d9",
+   "srt_sha256": "0b4bd807d9bb5c85b2403857c8b545b6509c9de36a813ff289885a84f6f1e8a9",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-super-rich-repair-50ml",
+   "domain": "skincare.joburg",
+   "format": "video",
+   "product": "super rich repair",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 64.626,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.19,
+   "true_peak": -1.41,
+   "loudness_ok": true,
+   "srt_cues": 20,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 53,
+   "desc_bytes": 2139,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.968,
+   "packshot_ok": true,
+   "mp4_sha256": "0a5a6cfcb284eee8bb1decb7695b9385c037041dc8927341aa689ebe2886e25c",
+   "jpg_sha256": "fe381b9ed94c1c20d2448aa7c4136380fc223830efedc63b33730ab84acad084",
+   "srt_sha256": "2a4bac22e12450e9d1b94c1763c43984951172d0e9d6c9de97aa5e77c4a9b7ac",
+   "pass": true
+  },
+  {
+   "slug": "midrand-the-expert-lift-set-3-full-size",
+   "domain": "dermatologist.joburg",
+   "format": "video",
+   "product": "the expert lift set (3 full-size)",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 75.533333,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.41,
+   "true_peak": -1.91,
+   "loudness_ok": true,
+   "srt_cues": 21,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 76,
+   "desc_bytes": 2839,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.956,
+   "packshot_ok": true,
+   "mp4_sha256": "03d693a1f04aa9fefe26328ec2d917e42272f5c1ca86648d0121ac963f001088",
+   "jpg_sha256": "bb3cf1118e75ac19681fed0df33b13e7e825fbce40f1b2491170ed0f0a1bdbee",
+   "srt_sha256": "717aff91daf34fcb7ec7186070cdf75e6f5da135bfcfd20ab6c8384970053c11",
+   "pass": true
+  },
+  {
+   "slug": "bedfordview-post-breakout-fix",
+   "domain": "dermatology.joburg",
+   "format": "video",
+   "product": "post-breakout fix",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 136.1,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.22,
+   "true_peak": -1.92,
+   "loudness_ok": true,
+   "srt_cues": 26,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 77,
+   "desc_bytes": 3072,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.968,
+   "packshot_ok": true,
+   "mp4_sha256": "61e3048f6720d5e4e473bd6eb34a6a7bea39a345dfdc1add8d7707e6b622db90",
+   "jpg_sha256": "d3427895646669fe08b22823d2b43a38a97d9ce9a618c57ff0fdc8fb9bf2ba38",
+   "srt_sha256": "5fa428626c0369f28de34fba8c373d2733e54db4ce3c9528d300a384f99ebab1",
+   "pass": true
+  },
+  {
+   "slug": "umhlanga-multivitamin-power-firm",
+   "domain": "dermatology.durban",
+   "format": "video",
+   "product": "multivitamin power firm",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 58.8,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.39,
+   "true_peak": -1.97,
+   "loudness_ok": true,
+   "srt_cues": 16,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 71,
+   "desc_bytes": 2010,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.996,
+   "packshot_ok": true,
+   "mp4_sha256": "9ecc0a45f5e3554272c16a51bd4893fd9daa39bd65d5bb49d8c53b1174764626",
+   "jpg_sha256": "137dc9b125a0071e1aa4621a8e7dd260dc1afcee0e478903a6a9db34cabb9677",
+   "srt_sha256": "644b53aa1cbb76a51344d7b658551d1a68034138df8b49272c722c39ec7e167a",
+   "pass": true
+  }
+ ],
+ "pairs": [
+  {
+   "a": "capetown-compare-dynamic-skin-recovery-spf50-short",
+   "b": "westville-body-hydrating-cream-short",
+   "thumb_dist": 129,
+   "frame_dist": 40
+  },
+  {
+   "a": "capetown-compare-dynamic-skin-recovery-spf50-short",
+   "b": "rosebank-multivitamin-power-recovery-masque-short",
+   "thumb_dist": 123,
+   "frame_dist": 106
+  },
+  {
+   "a": "capetown-compare-dynamic-skin-recovery-spf50-short",
+   "b": "midrand-daily-brightness-boosters-kit-short",
+   "thumb_dist": 104,
+   "frame_dist": 71
+  },
+  {
+   "a": "capetown-compare-dynamic-skin-recovery-spf50-short",
+   "b": "bedfordview-biolumin-c-night-restore-serum-short",
+   "thumb_dist": 119,
+   "frame_dist": 93
+  },
+  {
+   "a": "capetown-compare-dynamic-skin-recovery-spf50-short",
+   "b": "umhlanga-oil-to-foam-total-cleanser-short",
+   "thumb_dist": 131,
+   "frame_dist": 40
+  },
+  {
+   "a": "capetown-compare-dynamic-skin-recovery-spf50-short",
+   "b": "capetown-buy-clearing-defense-spf30",
+   "thumb_dist": 119,
+   "frame_dist": 97
+  },
+  {
+   "a": "capetown-compare-dynamic-skin-recovery-spf50-short",
+   "b": "westville-conditioning-body-wash",
+   "thumb_dist": 128,
+   "frame_dist": 93
+  },
+  {
+   "a": "capetown-compare-dynamic-skin-recovery-spf50-short",
+   "b": "rosebank-super-rich-repair-50ml",
+   "thumb_dist": 120,
+   "frame_dist": 67
+  },
+  {
+   "a": "capetown-compare-dynamic-skin-recovery-spf50-short",
+   "b": "midrand-the-expert-lift-set-3-full-size",
+   "thumb_dist": 121,
+   "frame_dist": 72
+  },
+  {
+   "a": "capetown-compare-dynamic-skin-recovery-spf50-short",
+   "b": "bedfordview-post-breakout-fix",
+   "thumb_dist": 115,
+   "frame_dist": 104
+  },
+  {
+   "a": "capetown-compare-dynamic-skin-recovery-spf50-short",
+   "b": "umhlanga-multivitamin-power-firm",
+   "thumb_dist": 108,
+   "frame_dist": 98
+  },
+  {
+   "a": "westville-body-hydrating-cream-short",
+   "b": "rosebank-multivitamin-power-recovery-masque-short",
+   "thumb_dist": 158,
+   "frame_dist": 110
+  },
+  {
+   "a": "westville-body-hydrating-cream-short",
+   "b": "midrand-daily-brightness-boosters-kit-short",
+   "thumb_dist": 133,
+   "frame_dist": 75
+  },
+  {
+   "a": "westville-body-hydrating-cream-short",
+   "b": "bedfordview-biolumin-c-night-restore-serum-short",
+   "thumb_dist": 142,
+   "frame_dist": 87
+  },
+  {
+   "a": "westville-body-hydrating-cream-short",
+   "b": "umhlanga-oil-to-foam-total-cleanser-short",
+   "thumb_dist": 156,
+   "frame_dist": 46
+  },
+  {
+   "a": "westville-body-hydrating-cream-short",
+   "b": "capetown-buy-clearing-defense-spf30",
+   "thumb_dist": 150,
+   "frame_dist": 104
+  },
+  {
+   "a": "westville-body-hydrating-cream-short",
+   "b": "westville-conditioning-body-wash",
+   "thumb_dist": 155,
+   "frame_dist": 97
+  },
+  {
+   "a": "westville-body-hydrating-cream-short",
+   "b": "rosebank-super-rich-repair-50ml",
+   "thumb_dist": 147,
+   "frame_dist": 61
+  },
+  {
+   "a": "westville-body-hydrating-cream-short",
+   "b": "midrand-the-expert-lift-set-3-full-size",
+   "thumb_dist": 124,
+   "frame_dist": 70
+  },
+  {
+   "a": "westville-body-hydrating-cream-short",
+   "b": "bedfordview-post-breakout-fix",
+   "thumb_dist": 154,
+   "frame_dist": 102
+  },
+  {
+   "a": "westville-body-hydrating-cream-short",
+   "b": "umhlanga-multivitamin-power-firm",
+   "thumb_dist": 95,
+   "frame_dist": 104
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-masque-short",
+   "b": "midrand-daily-brightness-boosters-kit-short",
+   "thumb_dist": 125,
+   "frame_dist": 105
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-masque-short",
+   "b": "bedfordview-biolumin-c-night-restore-serum-short",
+   "thumb_dist": 70,
+   "frame_dist": 105
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-masque-short",
+   "b": "umhlanga-oil-to-foam-total-cleanser-short",
+   "thumb_dist": 68,
+   "frame_dist": 114
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-masque-short",
+   "b": "capetown-buy-clearing-defense-spf30",
+   "thumb_dist": 62,
+   "frame_dist": 112
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-masque-short",
+   "b": "westville-conditioning-body-wash",
+   "thumb_dist": 75,
+   "frame_dist": 111
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-masque-short",
+   "b": "rosebank-super-rich-repair-50ml",
+   "thumb_dist": 79,
+   "frame_dist": 107
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-masque-short",
+   "b": "midrand-the-expert-lift-set-3-full-size",
+   "thumb_dist": 112,
+   "frame_dist": 118
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-masque-short",
+   "b": "bedfordview-post-breakout-fix",
+   "thumb_dist": 70,
+   "frame_dist": 102
+  },
+  {
+   "a": "rosebank-multivitamin-power-recovery-masque-short",
+   "b": "umhlanga-multivitamin-power-firm",
+   "thumb_dist": 133,
+   "frame_dist": 121
+  },
+  {
+   "a": "midrand-daily-brightness-boosters-kit-short",
+   "b": "bedfordview-biolumin-c-night-restore-serum-short",
+   "thumb_dist": 125,
+   "frame_dist": 106
+  },
+  {
+   "a": "midrand-daily-brightness-boosters-kit-short",
+   "b": "umhlanga-oil-to-foam-total-cleanser-short",
+   "thumb_dist": 125,
+   "frame_dist": 65
+  },
+  {
+   "a": "midrand-daily-brightness-boosters-kit-short",
+   "b": "capetown-buy-clearing-defense-spf30",
+   "thumb_dist": 119,
+   "frame_dist": 101
+  },
+  {
+   "a": "midrand-daily-brightness-boosters-kit-short",
+   "b": "westville-conditioning-body-wash",
+   "thumb_dist": 134,
+   "frame_dist": 106
+  },
+  {
+   "a": "midrand-daily-brightness-boosters-kit-short",
+   "b": "rosebank-super-rich-repair-50ml",
+   "thumb_dist": 134,
+   "frame_dist": 76
+  },
+  {
+   "a": "midrand-daily-brightness-boosters-kit-short",
+   "b": "midrand-the-expert-lift-set-3-full-size",
+   "thumb_dist": 129,
+   "frame_dist": 78
+  },
+  {
+   "a": "midrand-daily-brightness-boosters-kit-short",
+   "b": "bedfordview-post-breakout-fix",
+   "thumb_dist": 119,
+   "frame_dist": 103
+  },
+  {
+   "a": "midrand-daily-brightness-boosters-kit-short",
+   "b": "umhlanga-multivitamin-power-firm",
+   "thumb_dist": 126,
+   "frame_dist": 102
+  },
+  {
+   "a": "bedfordview-biolumin-c-night-restore-serum-short",
+   "b": "umhlanga-oil-to-foam-total-cleanser-short",
+   "thumb_dist": 68,
+   "frame_dist": 88
+  },
+  {
+   "a": "bedfordview-biolumin-c-night-restore-serum-short",
+   "b": "capetown-buy-clearing-defense-spf30",
+   "thumb_dist": 68,
+   "frame_dist": 119
+  },
+  {
+   "a": "bedfordview-biolumin-c-night-restore-serum-short",
+   "b": "westville-conditioning-body-wash",
+   "thumb_dist": 71,
+   "frame_dist": 120
+  },
+  {
+   "a": "bedfordview-biolumin-c-night-restore-serum-short",
+   "b": "rosebank-super-rich-repair-50ml",
+   "thumb_dist": 57,
+   "frame_dist": 96
+  },
+  {
+   "a": "bedfordview-biolumin-c-night-restore-serum-short",
+   "b": "midrand-the-expert-lift-set-3-full-size",
+   "thumb_dist": 108,
+   "frame_dist": 95
+  },
+  {
+   "a": "bedfordview-biolumin-c-night-restore-serum-short",
+   "b": "bedfordview-post-breakout-fix",
+   "thumb_dist": 74,
+   "frame_dist": 105
+  },
+  {
+   "a": "bedfordview-biolumin-c-night-restore-serum-short",
+   "b": "umhlanga-multivitamin-power-firm",
+   "thumb_dist": 127,
+   "frame_dist": 119
+  },
+  {
+   "a": "umhlanga-oil-to-foam-total-cleanser-short",
+   "b": "capetown-buy-clearing-defense-spf30",
+   "thumb_dist": 68,
+   "frame_dist": 99
+  },
+  {
+   "a": "umhlanga-oil-to-foam-total-cleanser-short",
+   "b": "westville-conditioning-body-wash",
+   "thumb_dist": 55,
+   "frame_dist": 86
+  },
+  {
+   "a": "umhlanga-oil-to-foam-total-cleanser-short",
+   "b": "rosebank-super-rich-repair-50ml",
+   "thumb_dist": 79,
+   "frame_dist": 69
+  },
+  {
+   "a": "umhlanga-oil-to-foam-total-cleanser-short",
+   "b": "midrand-the-expert-lift-set-3-full-size",
+   "thumb_dist": 108,
+   "frame_dist": 68
+  },
+  {
+   "a": "umhlanga-oil-to-foam-total-cleanser-short",
+   "b": "bedfordview-post-breakout-fix",
+   "thumb_dist": 72,
+   "frame_dist": 93
+  },
+  {
+   "a": "umhlanga-oil-to-foam-total-cleanser-short",
+   "b": "umhlanga-multivitamin-power-firm",
+   "thumb_dist": 137,
+   "frame_dist": 106
+  },
+  {
+   "a": "capetown-buy-clearing-defense-spf30",
+   "b": "westville-conditioning-body-wash",
+   "thumb_dist": 75,
+   "frame_dist": 99
+  },
+  {
+   "a": "capetown-buy-clearing-defense-spf30",
+   "b": "rosebank-super-rich-repair-50ml",
+   "thumb_dist": 69,
+   "frame_dist": 102
+  },
+  {
+   "a": "capetown-buy-clearing-defense-spf30",
+   "b": "midrand-the-expert-lift-set-3-full-size",
+   "thumb_dist": 102,
+   "frame_dist": 88
+  },
+  {
+   "a": "capetown-buy-clearing-defense-spf30",
+   "b": "bedfordview-post-breakout-fix",
+   "thumb_dist": 56,
+   "frame_dist": 104
+  },
+  {
+   "a": "capetown-buy-clearing-defense-spf30",
+   "b": "umhlanga-multivitamin-power-firm",
+   "thumb_dist": 125,
+   "frame_dist": 96
+  },
+  {
+   "a": "westville-conditioning-body-wash",
+   "b": "rosebank-super-rich-repair-50ml",
+   "thumb_dist": 76,
+   "frame_dist": 84
+  },
+  {
+   "a": "westville-conditioning-body-wash",
+   "b": "midrand-the-expert-lift-set-3-full-size",
+   "thumb_dist": 117,
+   "frame_dist": 103
+  },
+  {
+   "a": "westville-conditioning-body-wash",
+   "b": "bedfordview-post-breakout-fix",
+   "thumb_dist": 77,
+   "frame_dist": 103
+  },
+  {
+   "a": "westville-conditioning-body-wash",
+   "b": "umhlanga-multivitamin-power-firm",
+   "thumb_dist": 130,
+   "frame_dist": 115
+  },
+  {
+   "a": "rosebank-super-rich-repair-50ml",
+   "b": "midrand-the-expert-lift-set-3-full-size",
+   "thumb_dist": 101,
+   "frame_dist": 65
+  },
+  {
+   "a": "rosebank-super-rich-repair-50ml",
+   "b": "bedfordview-post-breakout-fix",
+   "thumb_dist": 81,
+   "frame_dist": 103
+  },
+  {
+   "a": "rosebank-super-rich-repair-50ml",
+   "b": "umhlanga-multivitamin-power-firm",
+   "thumb_dist": 132,
+   "frame_dist": 107
+  },
+  {
+   "a": "midrand-the-expert-lift-set-3-full-size",
+   "b": "bedfordview-post-breakout-fix",
+   "thumb_dist": 112,
+   "frame_dist": 80
+  },
+  {
+   "a": "midrand-the-expert-lift-set-3-full-size",
+   "b": "umhlanga-multivitamin-power-firm",
+   "thumb_dist": 107,
+   "frame_dist": 102
+  },
+  {
+   "a": "bedfordview-post-breakout-fix",
+   "b": "umhlanga-multivitamin-power-firm",
+   "thumb_dist": 125,
+   "frame_dist": 96
+  }
+ ]
+}
