@@ -39,9 +39,11 @@
    "source_url": "https://globalnewsflix.com/f/fccf580319209298/new-tool-lets-genome-files-keep-every-letter-while-shrinking-in-size",
    "field": "Genetics",
    "seconds": 110.9,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.039
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.039,
+   "review_notes": "scene 3: particle split shows equal groups, rare letters are a small share, unlabeled; scene 6: 37x label misstates comparison (vs second tool alone, FASTA)",
+   "reviewed_at": "2026-12-25T04:13+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -79,9 +81,11 @@
    "source_url": "https://globalnewsflix.com/f/e16c002cee33a720/lane-changing-choices-can-reshape-traffic-flow",
    "field": "Transportation",
    "seconds": 99.5,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.012
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.012,
+   "review_notes": "scene 5: generic particle split does not show pooled model matching least favorable styles; title slightly misstates finding",
+   "reviewed_at": "2026-12-25T04:13+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -121,9 +125,11 @@
    "source_url": "https://globalnewsflix.com/f/002db83b83ddc38c/proofs-confirm-stable-paths-for-three-body-systems",
    "field": "Astronomy & Space",
    "seconds": 228.6,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.02
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.02,
+   "review_notes": "scene 2: loop puts one lap away from start; scene 6: linear vs KAM size ratio invented, shows nothing of KAM; scene 12: single spheres do not show unequal-mass three bodies",
+   "reviewed_at": "2026-12-25T04:13+02:00"
   }
  ]
 }
