@@ -33,17 +33,26 @@
    "say": "Here are three equal masses, pulling on each other with gravity alone. Working out how they move is the famous three-body problem, and most starting points lead to tangled, hard to predict motion. But a few special starts repeat. This one is the figure-eight: all three bodies chase each other around one closed curve."
   },
   {
-   "type": "loop",
+   "type": "curve",
    "params": {
-    "steps": [
-     "start",
-     "one lap",
-     "same place, same speed"
-    ],
-    "label": "periodic orbit"
+    "kind": "sine",
+    "cycles": 3,
+    "x_start": "start",
+    "x_label": "time",
+    "y_label": "one body's position",
+    "markers": [
+     {
+      "x": 0.333,
+      "label": "one lap"
+     },
+     {
+      "x": 0.667,
+      "label": "two laps"
+     }
+    ]
    },
    "chapter": "Periodic orbits",
-   "say": "Paths like this are called periodic orbits. After one lap, every body is back where it began, moving the same way, so the whole dance starts again. Periodic orbits have long helped researchers study this problem, because they are fixed landmarks in motion that is otherwise hard to follow."
+   "say": "Paths like this are called periodic orbits. Follow any one body and its position repeats: after one lap it is back where it began, moving the same way, so the whole dance starts again. Periodic orbits have long helped researchers study this problem, because they are fixed landmarks in motion that is otherwise hard to follow."
   },
   {
    "type": "dimensions",
@@ -53,6 +62,14 @@
    },
    "chapter": "From flat to 3D",
    "say": "The figure-eight lives in a flat plane. It was first found by computer by Moore, and later proved to exist by Chenciner and Montgomery. The new work goes up a dimension, to spatial orbits, where the three bodies can also move up and down through full three-dimensional space."
+  },
+  {
+   "type": "threebody",
+   "params": {
+    "mode": "nudge"
+   },
+   "chapter": "What stable means",
+   "say": "Some of these orbits are called stable. What does that mean? Give an orbit a tiny push. If it is linearly stable, small disturbances stay small instead of growing. On the right, a copy of the figure-eight starts slightly off, and it keeps tracing nearly the same curve as the original."
   },
   {
    "type": "stat",
@@ -66,22 +83,11 @@
   {
    "type": "threebody",
    "params": {
-    "mode": "nudge"
-   },
-   "chapter": "What stable means",
-   "say": "So what does stable mean? Give an orbit a tiny push. If the orbit is linearly stable, small disturbances stay small instead of growing. On the right, a copy of the figure-eight starts slightly off, and it keeps tracing nearly the same curve as the original."
-  },
-  {
-   "type": "versus",
-   "params": {
-    "left": "linear test",
-    "right": "KAM test",
-    "mode": "size",
-    "left_value": 1,
-    "right_value": 2
+    "mode": "family",
+    "label": "nearby starts: paths wind close by"
    },
    "chapter": "A stricter test",
-   "say": "There is also a stricter test, called KAM stability, after Kolmogorov, Arnold and Moser. It asks whether the nearby motion includes a whole family of paths that wind around the orbit without repeating. The team used validated calculations to check, for every orbit, that it really exists, and whether small changes grow or stay bounded."
+   "say": "There is also a stricter test, called KAM stability, after Kolmogorov, Arnold and Moser. It asks whether the motion near the orbit includes a whole family of paths that wind around it without repeating, like these nearby starts. The team used validated calculations to check, for every orbit, that it really exists, and whether small changes grow or stay bounded."
   },
   {
    "type": "bars",
@@ -133,19 +139,30 @@
     "label": "orbits stay stable as masses change"
    },
    "chapter": "Unequal masses",
-   "say": "Real bodies are rarely identical, so the researchers also changed the masses. They proved that forty eight orbits stay linearly stable across specified ranges of mass, and they give explicit boundaries where that stability ends."
+   "say": "Real bodies are rarely identical, so the researchers also changed the masses. They proved that forty eight orbits stay linearly stable across specified ranges of mass, with explicit boundaries where that stability ends."
   },
   {
-   "type": "versus",
+   "type": "threebody",
    "params": {
-    "left": "equal masses",
-    "right": "one nearly 2x heavier",
-    "mode": "size",
-    "left_value": 1,
-    "right_value": 2
+    "mode": "masses",
+    "label": "two equal, one nearly twice as heavy"
+   },
+   "say": "One family even stays stable when one body is nearly twice as massive as either companion. Picture two bodies of equal mass, while the third grows to nearly twice that. Drawn with the same density, the heavier body looks only a little wider, because size grows much more slowly than mass.",
+   "chapter": "Nearly twice as heavy"
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "found by computer",
+     "proved one by one",
+     "limits mapped"
+    ],
+    "label": "proved, not just simulated"
    },
    "chapter": "What it means",
-   "say": "One family even stays stable when one body is nearly twice as massive as either companion. So instead of a list of orbits that only looked stable in simulations, there is now a set that is proved stable, and a warning that some catalogued ones were not."
+   "say": "So instead of a list of orbits that only looked stable in simulations, there is now a set that is proved stable, with the limits of that stability spelled out. And a warning too: some catalogued orbits that seemed stable were not."
   }
- ]
+ ],
+ "rev": 1
 }

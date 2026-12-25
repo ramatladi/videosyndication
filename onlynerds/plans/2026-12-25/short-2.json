@@ -3,7 +3,7 @@
  "field": "Transportation",
  "url": "https://globalnewsflix.com/f/e16c002cee33a720/lane-changing-choices-can-reshape-traffic-flow",
  "title": "How lane changes reshape traffic",
- "seo_title": "Risky lane changes matter most in jams",
+ "seo_title": "Risk tolerance matters most in jams",
  "thumb": {
   "scene": 3,
   "text": "LANE CHANGES MATTER",
@@ -80,14 +80,22 @@
      "risk"
     ],
     "unit": "",
-    "hide_values": true
+    "hide_values": true,
+    "label": "clearest effect in congestion"
    },
    "say": "In congestion, risk tolerance had the clearest effects on all three. Gain seeking mattered mainly through how it combined with risk."
   },
   {
-   "type": "particles",
+   "type": "versus",
    "params": {
-    "mode": "split"
+    "left": "pooled model",
+    "right": "least favorable styles",
+    "middle": "as bad as",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 1,
+    "spread": 1.3,
+    "scale": 0.7
    },
    "say": "A surprise: one model that pooled all human behavior together often did as badly as the least favorable styles in congestion, instead of landing in the middle. And results depended on why a lane change happened, not just how often."
   },
@@ -99,5 +107,6 @@
    },
    "say": "A simple rule, change lanes only for a clear speed advantage, could benefit traffic. So automated cars may do best by picking which human habits to copy, and checking their wider effects."
   }
- ]
+ ],
+ "rev": 1
 }

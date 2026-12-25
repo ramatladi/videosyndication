@@ -640,7 +640,7 @@ def s_curve(R, t, dur, p):
 
 def s_bars(R, t, dur, p):
     """3D bar chart of up to 6 values: {"values":[...], "labels":[...], "unit":".."}; "hide_values": true for a
-    ranking where only the order matters (bars should then be in rising order left to right)."""
+    ranking where only the order matters (bars should then be in rising order left to right); "label": what height means."""
     vals = [float(v) for v in p.get("values", [1, 2, 3])][:6] or [1]
     labels = list(p.get("labels", []))[:6]
     n = len(vals)
@@ -665,6 +665,8 @@ def s_bars(R, t, dur, p):
         if i < len(labels):
             R.label((x, -0.35, s * 2), labels[i], "white", 0.024)
     R.poly([(-1.9, 0, -0.6), (1.9, 0, -0.6), (1.9, 0, 0.6), (-1.9, 0, 0.6)], (0.15, 0.2, 0.3), 0.6, shade=False)
+    if p.get("label"):  # what bar height means
+        R.label((0, 3.0, 0), p["label"], "white", 0.028)
 
 
 def s_stat(R, t, dur, p):
@@ -686,10 +688,11 @@ def s_stat(R, t, dur, p):
 
 def s_versus(R, t, dur, p):
     """Two things side by side, e.g. clockwise vs anticlockwise: {"left":"..","right":"..","mode":"spin"|"size"|"grow",
-    "left_value":1, "right_value":2}."""
+    "left_value":1, "right_value":2}. Optional "middle" (word between them, default "vs"), "spread" (default 1.35) and "scale" (sphere size, default 1)."""
     R.set_camera(yaw=0.14 * math.sin(0.35 * t), pitch=0.3 + 0.05 * math.sin(0.27 * t), dist=4.8)  # never a still frame
     mode = p.get("mode", "spin")
-    for side, (x, c, lab) in enumerate(((-1.35, p.get("left_color", "cyan"), p.get("left")), (1.35, p.get("right_color", "amber"), p.get("right")))):
+    sp = float(p.get("spread", 1.35))  # half the distance between the two (smaller fits a tall frame better)
+    for side, (x, c, lab) in enumerate(((-sp, p.get("left_color", "cyan"), p.get("left")), (sp, p.get("right_color", "amber"), p.get("right")))):
         sgn = 1 if side == 0 else -1
         if mode == "spin":
             a = 2.4 * t * sgn
@@ -704,7 +707,7 @@ def s_versus(R, t, dur, p):
         else:
             v = float(p.get("left_value" if side == 0 else "right_value", 1))
             mx = max(float(p.get("left_value", 1)), float(p.get("right_value", 1)), 1e-6)
-            r = (0.25 + 0.6 * (v / mx) * grow(t, 0.3, 1.2)) * (1 + 0.03 * math.sin(2.2 * t + side))
+            r = float(p.get("scale", 1.0)) * (0.25 + 0.6 * (v / mx) * grow(t, 0.3, 1.2)) * (1 + 0.03 * math.sin(2.2 * t + side))
             R.sphere((x, 0, 0), r, c, glow=True)
             for k in range(3 + int(3 * v / mx)):  # small orbiting particles keep the comparison alive on screen
                 b = 0.9 * t * sgn + 2 * math.pi * k / (3 + int(3 * v / mx))
@@ -846,11 +849,13 @@ def s_network(R, t, dur, p):
 
 def s_particles(R, t, dur, p):
     """Many particles: 'gas' (random motion in a box), 'flow' (stream past an obstacle), 'swarm' (gathering),
-    'split' (one population splitting into two groups)."""
+    'split' (one population splitting into two groups; "share" 0.02..0.5 = the share that goes right, in amber,
+    default 0.5; "label_a"/"label_b" name the left/right group)."""
     orbit_cam(R, t, dur, dist=6.5, pitch=0.35, speed=0.08)
     mode = p.get("mode", "gas")
     rng = np.random.default_rng(11)
     N = 140
+    share = min(0.5, max(0.02, float(p.get("share", 0.5))))
     base = rng.uniform(-1.6, 1.6, (N, 3))
     vel = rng.normal(size=(N, 3))
     for k in range(N):
@@ -863,12 +868,12 @@ def s_particles(R, t, dur, p):
             q = np.array([x, base[k, 1] * (1 + push * 0.8), base[k, 2] * 0.6])
         elif mode == "split":
             u = grow(t, dur * 0.25, dur * 0.5)
-            side = 1 if k % 2 else -1
+            side = (1 if k % 2 else -1) if share >= 0.5 else (1 if k < round(N * share) else -1)
             q = base[k] * (0.6 - 0.25 * u) + np.array([side * 1.2 * u, 0, 0])
         else:
             u = grow(t, 0.3, dur * 0.6)
             q = base[k] * (1 - 0.75 * u) + 0.1 * np.sin(vel[k] * t)
-        c = SEQ[k % 2] if mode == "split" else SEQ[k % 4]
+        c = (SEQ[k % 2] if share >= 0.5 else ("amber" if k < round(N * share) else "cyan")) if mode == "split" else SEQ[k % 4]
         R.sphere(q, 0.045, c)
     if mode in ("gas", "swarm"):
         b = 1.9
@@ -1474,6 +1479,9 @@ def _threebody(kind, steps=6000, dt=0.002, soft=1e-4):
         X = np.array([x1, -x1, [0.0, 0.0]]); V = np.array([-v3 / 2, -v3 / 2, v3])
         if kind == "eight_kick":
             X = X + np.array([[0.03, 0.0], [-0.03, 0.0], [0.0, 0.0]])
+        elif kind.startswith("eight_k"):  # the family: eight_k1..k4 = two bodies moved apart (or together) a little
+            d = {"1": 0.015, "2": 0.03, "3": -0.015, "4": -0.03}[kind[-1]]
+            X = X + np.array([[d, 0.0], [-d, 0.0], [0.0, 0.0]])
     else:
         X = np.array([[1.0, 0.3], [-0.8, 0.6], [0.1, -0.9]]); X = X - X.mean(0)
         V = 0.4 * np.stack([-X[:, 1], X[:, 0]], 1)  # a slow spin, zero total momentum
@@ -1514,7 +1522,9 @@ def s_threebody(R, t, dur, p):
     plane). "mode": 'eight' (the famous figure-eight: all three chase each other along one closed curve, a
     choreography), 'nudge' (the figure-eight beside a copy started slightly off: a stable orbit, the nudged
     bodies stay close to the same curve), 'chaos' (an unstable start beside the same start moved by 0.001: the two runs
-    soon look nothing alike). Optional "label"."""
+    soon look nothing alike), 'family' (the figure-eight with four slightly different nearby starts: their paths wind
+    close around it), 'masses' (three bodies, no motion: the third grows from mass m to 1.9 m; size = cube root of mass).
+    Optional "label"."""
     R.set_camera(yaw=0.25 * math.sin(0.18 * t), pitch=1.0 + 0.08 * math.sin(0.2 * t), dist=6.4)
     mode = p.get("mode", "eight")
     wide = R.W >= R.H
@@ -1534,6 +1544,26 @@ def s_threebody(R, t, dur, p):
             R.label((0, 0, 1.45), "nudged start stays close", "amber", 0.03)
         if p.get("label"):
             R.label((0, 0, -1.35), p["label"], "white", 0.03)
+    elif mode == "family":
+        G = None
+        for j, k in enumerate(("eight_k1", "eight_k2", "eight_k3", "eight_k4")):
+            P = _threebody(k)[:, 0]
+            m = min(len(P) - 1, int(t * min(330, 5900 / max(1.0, dur))))
+            Q = np.stack([P[:m + 1:6, 0] * 1.9, np.zeros(len(P[:m + 1:6])), -P[:m + 1:6, 1] * 1.9], -1)
+            for a, b in zip(Q, Q[1:]):
+                R.line(a, b, ("pink", "green", "orange", "teal")[j], 0.012, 0.55)
+        _tb_draw(R, t, "eight", 0, 1.9, ghost="eight", rate=min(330, 5900 / max(1.0, dur)))
+        R.label((0, 0, 1.6), p.get("label", "nearby starts: paths wind close by"), "white", 0.03)
+    elif mode == "masses":
+        u = grow(t, dur * 0.3, dur * 0.35)
+        mass3 = 1.0 + 0.9 * u
+        R.set_camera(yaw=0.12 * math.sin(0.2 * t), pitch=0.22, dist=6.0)
+        pos = [(-2.0, 0, 0), (0, 0, 0), (2.0, 0, 0)]
+        for j, (q, mm) in enumerate(zip(pos, (1.0, 1.0, mass3))):
+            r = 0.5 * mm ** (1 / 3)  # same density: radius grows with the cube root of mass
+            R.sphere(q, r, ("cyan", "amber", "violet")[j], glow=True)
+            R.label((q[0], -1.05, 0), "mass m" if j < 2 or u < 0.05 else f"mass {mass3:.1f} m", ("cyan", "amber", "violet")[j], 0.03)
+        R.label((0, 1.3, 0), p.get("label", "two equal, one nearly twice as heavy"), "white", 0.03)
     else:  # chaos
         dx = 1.75 if wide else 0.0
         dz = 0.0 if wide else 1.15

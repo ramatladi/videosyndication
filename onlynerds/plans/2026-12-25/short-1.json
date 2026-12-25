@@ -44,7 +44,10 @@
   {
    "type": "particles",
    "params": {
-    "mode": "split"
+    "mode": "split",
+    "share": 0.06,
+    "label_a": "A, C, G, T",
+    "label_b": "rare extra letters"
    },
    "say": "The new tool, called GenZ, separates the two. Most of the data is standard bases, and the unusual letters are only a small share, so GenZ pulls them out and handles them on their own."
   },
@@ -58,7 +61,7 @@
     ],
     "label": "lossless round trip"
    },
-   "say": "In one mode, GenZ rewrites a file into a standard form that existing tools can compress, then later restores the original exactly. In tests, it turned every case where five tools lost data into a fully lossless round trip. The cost was at most thirteen percent more run time."
+   "say": "In one mode, GenZ rewrites a file into a standard form that existing tools can compress, then later restores the original exactly. In tests, it turned every case where five tools lost data into a fully lossless round trip. It cost at most thirteen percent more run time, and at most a two point three percent smaller size reduction."
   },
   {
    "type": "bars",
@@ -79,9 +82,10 @@
    "type": "stat",
    "params": {
     "value": "37x",
-    "label": "faster with a second stage"
+    "label": "faster than that tool alone (FASTA)"
    },
    "say": "Adding a second, standard packing stage pushed those to four point five six and ten point two times, and on FASTA files it ran up to thirty seven times faster than that second tool alone. Smaller files, and every letter kept."
   }
- ]
+ ],
+ "rev": 1
 }
