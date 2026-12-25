@@ -624,6 +624,26 @@ class Character:
             rrect(ctx, -120, -200, 240, 190, 10); fs(ctx, '#ffffff', lw=6)
             ctx.move_to(0, -200); ctx.line_to(0, -10); ctx.move_to(-120, -105); ctx.line_to(120, -105); src(ctx, '#e53935'); ctx.set_line_width(7); ctx.stroke()
             bakery_icon(ctx, 0, -110, 1.05)
+        elif prop == 'skates':   # 25 Dec 2026: a pair of white ice skates dangling by their laces
+            ctx.scale(1.9, 1.9)
+            for dx in (-40, 40):
+                ctx.move_to(0, -10); ctx.line_to(dx, 60); src(ctx, '#5d4037'); ctx.set_line_width(4); ctx.stroke()
+                rrect(ctx, dx - 28, 60, 56, 90, 14); fs(ctx, '#ffffff', lw=5); rrect(ctx, dx - 28, 140, 80, 30, 10); fs(ctx, '#ffffff', lw=5)
+                ctx.move_to(dx - 36, 186); ctx.line_to(dx + 60, 186); src(ctx, '#90a4ae'); ctx.set_line_width(7); ctx.stroke()
+        elif prop == 'penguin':   # 25 Dec 2026: a little penguin skating aid, held by its handle
+            ctx.scale(1.9, 1.9)
+            ctx.move_to(0, -10); ctx.line_to(0, 60); src(ctx, '#ff7043'); ctx.set_line_width(10); ctx.stroke()
+            ellipse(ctx, 0, 140, 70, 90); fs(ctx, '#263238', lw=6); ellipse(ctx, 0, 155, 45, 65); src(ctx, '#ffffff'); ctx.fill()
+            for ex in (-18, 18): ctx.arc(ex, 100, 7, 0, 6.3); src(ctx, '#1b1418'); ctx.fill()
+            ctx.move_to(-12, 116); ctx.line_to(12, 116); ctx.line_to(0, 132); ctx.close_path(); src(ctx, '#ffb300'); ctx.fill()
+            ctx.arc(0, 74, 22, math.pi, 0); src(ctx, '#e53935'); ctx.fill()
+        elif prop == 'containers':   # 25 Dec 2026: a stack of three lidded leftover containers, food inside
+            ctx.scale(1.9, 1.9)
+            for k, food in enumerate(('#f4b860', '#8d5524', '#81c784')):
+                y = -60 - k * 72
+                rrect(ctx, -90, y, 180, 62, 12); fs(ctx, '#e3f2fd', '#78909c', 5, 0.95)
+                rrect(ctx, -80, y + 18, 160, 36, 8); src(ctx, food); ctx.fill()
+                rrect(ctx, -96, y - 10, 192, 16, 6); fs(ctx, '#42a5f5', '#1565c0', 4)
         elif prop == 'car_key':   # 22 Dec 2026: a big shiny car key fob on a ring
             ctx.arc(0, -150, 26, 0, 6.3); src(ctx, '#bdbdbd'); ctx.set_line_width(8); ctx.stroke()
             rrect(ctx, -40, -130, 80, 120, 26); fs(ctx, '#212121', lw=5)

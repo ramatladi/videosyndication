@@ -1,6 +1,7 @@
 """Extra Best Earthly Memes sets (13 Dec 2026), drawn in the same world as engine/scenes.py
 (1080 wide, floor at FLOOR_Y, drawn over x -500..1580). No lettering anywhere: signs are shapes and icons only."""
 import math, random, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'engine'))
 import cairo
 from cast import hexc, src, ellipse, fs, rrect, shade, bakery_icon
@@ -18,7 +19,9 @@ NEW = ['food_truck', 'laundromat', 'rooftop_night', 'gym', 'backyard', 'arcade',
        'bakery', 'bakery_boxes', 'hotel_lobby', 'hotel_kitchen', 'hotel_kitchen_boxes', 'xmas_kitchen', 'kitchen_1985', 'car_lot', 'grandma_drive',   # added 22 Dec 2026
        'gift_shop', 'swap_room', 'dad_den', 'dad_den_dark', 'tiny_flat', 'pizza_shop', 'karaoke_room', 'cab_curb', 'notebook_flat',   # added 23 Dec 2026
        'airport_hall', 'airport_gate', 'rain_road', 'farm_night', 'card_den', 'dish_sink', 'fryer_garage', 'fryer_garage_open', 'fryer_garage_empty', 'smoke_kitchen', 'fryer_kitchen']   # added 24 Dec 2026
-FRONT = ['wash_drive_rain', 'wash_street', 'boat_evening']   # sets with something in front of the cast (draw_front below)
+from sets25 import NEW25, FRONT25, draw25, draw_front25   # added 25 Dec 2026
+NEW += NEW25
+FRONT = ['wash_drive_rain', 'wash_street', 'boat_evening'] + FRONT25   # sets with something in front of the cast (draw_front below)
 
 
 def _car(ctx, x, y, s, col, t, suds=True, mud=False):
@@ -82,6 +85,7 @@ def _boat(ctx, x, y, bow=True, hull_only=False):
 
 
 def draw_front(ctx, name, t):
+    if name in FRONT25: return draw_front25(ctx, name, t)
     if name == 'wash_drive_rain':
         ctx.set_line_cap(cairo.LINE_CAP_ROUND)
         for k in range(110):
@@ -271,6 +275,7 @@ def _tv(ctx, x, y, w, h, t, on=True):
 
 
 def draw(ctx, name, t):
+    if name in NEW25: return draw25(ctx, name, t)
     rng = random.Random(name)
     if name == 'food_truck':   # sunny lunch street: a bright food truck with an awning, a fry icon, picnic tables
         vgrad(ctx, Y0, FLOOR_Y, '#7ec8f2', '#d9f1ff')

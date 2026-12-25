@@ -1,0 +1,462 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9037,
+ "slug": "bem016",
+ "format": "video",
+ "title": "The Balloon and the TV",
+ "scene": "couple_flat",
+ "target_seconds": 132,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr015.master.wav",
+ "music_offset": 30,
+ "music_bpm": 121,
+ "dilemma": "experiences (spend it on a memory) vs things (a TV comes with a warranty)",
+ "youtube_title": "She spent her bonus on a balloon ride. I bought a giant TV. Then the news came on 🎈",
+ "description": "Opal spends her whole bonus on a hot-air balloon ride. Gideon spends his on a TV so big it needed its own zip code. Then the wind changes.\nMoral: buy the experience. Then marry somebody with a very big TV.\nMusic: \"Ember Savanna\" by Sahel Bloom (Mirage Tropical Records)\n\n#memes #comedy #cartoon #money #marriage",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "experiences vs things",
+  "hot air balloon",
+  "big tv",
+  "married life",
+  "bonus",
+  "animation"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "opal",
+   "name": "Opal",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "curly",
+    "color": "#4e342e"
+   },
+   "top": {
+    "color": "#80cbc4",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "scarf:#ff7043"
+   ]
+  },
+  {
+   "id": "gideon",
+   "name": "Gideon",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "spiky",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#fbc02d",
+    "pattern": "hoodie"
+   },
+   "bottom": "#5d4037",
+   "accessories": [
+    "beard:#1a1a1a"
+   ]
+  },
+  {
+   "id": "ruby",
+   "name": "Captain Ruby",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "short",
+    "color": "#c62828"
+   },
+   "top": {
+    "color": "#6d4c41",
+    "pattern": "suit",
+    "pattern_color": "#d7ccc8"
+   },
+   "bottom": "#3e2723",
+   "accessories": [
+    "cap:#3949ab",
+    "glasses:#3949ab"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Opal spent her whole bonus on one hot-air balloon ride. Gideon spent his on a TV so big it needed its own zip code.",
+   "scene": "couple_flat",
+   "cast": [
+    "opal",
+    "gideon"
+   ],
+   "shot": "W",
+   "acts": {
+    "opal": "arms_up",
+    "gideon": "hips"
+   },
+   "face": {
+    "opal": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "gideon": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Opal believes in experiences. Things break, she says. Memories last forever.",
+   "shot": "opal",
+   "acts": {
+    "opal": "think"
+   },
+   "face": {
+    "opal": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Gideon believes in things. Memories fade, he says. A TV comes with a two-year warranty.",
+   "shot": "gideon",
+   "acts": {
+    "gideon": "point"
+   },
+   "face": {
+    "gideon": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Their old TV had two channels and an antenna made from a coat hanger. Gideon swore never again.",
+   "shot": "TWO",
+   "who": [
+    "opal",
+    "gideon"
+   ],
+   "acts": {
+    "gideon": "facepalm"
+   },
+   "face": {
+    "opal": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "gideon": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "At the store, Gideon walked along a wall of TVs like a man choosing a puppy.",
+   "scene": "tv_store",
+   "shot": "W",
+   "acts": {
+    "gideon": "wave"
+   },
+   "face": {
+    "gideon": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "opal": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He picked the biggest one in the building. It was so big, it had its own weather.",
+   "shot": "gideon",
+   "acts": {
+    "gideon": "arms_up"
+   },
+   "face": {
+    "gideon": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Opal asked how it would fit through the front door. Gideon had not thought about the front door.",
+   "shot": "TWO",
+   "who": [
+    "opal",
+    "gideon"
+   ],
+   "acts": {
+    "opal": "shrug"
+   },
+   "face": {
+    "opal": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "gideon": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Saturday at sunrise, Opal climbed into a balloon with Captain Ruby, who has flown for twenty years and only got lost twice.",
+   "scene": "balloon_field",
+   "cast": [
+    "opal",
+    "ruby"
+   ],
+   "shot": "W",
+   "acts": {
+    "ruby": "wave"
+   },
+   "face": {
+    "opal": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "ruby": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Make that three times.",
+   "shot": "ruby",
+   "acts": {
+    "ruby": "shrug"
+   },
+   "face": {
+    "ruby": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "The balloon went up. Then sideways. Then very much sideways, right across the whole town.",
+   "scene": "balloon_sky",
+   "shot": "W",
+   "face": {
+    "opal": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "ruby": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "opal"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "Opal saw the river, the hills, and a news helicopter, circling them like a very curious bird.",
+   "shot": "opal",
+   "acts": {
+    "opal": "point"
+   },
+   "face": {
+    "opal": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So Opal did what anyone would do, a thousand feet up, on live TV. She danced. Captain Ruby joined in, mostly to keep the basket level.",
+   "shot": "W",
+   "face": {
+    "opal": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "ruby": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 14
+  },
+  {
+   "spk": "nar",
+   "text": "Meanwhile, Gideon, who had taken the front door off its hinges, switched on his giant TV for the very first time.",
+   "scene": "couple_flat_bigtv",
+   "cast": [
+    "gideon"
+   ],
+   "at": {
+    "gideon": 1270
+   },
+   "shot": "W",
+   "acts": {
+    "gideon": "arms_up"
+   },
+   "face": {
+    "gideon": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "And there was his wife. Wall to wall. Dancing a thousand feet over the town, in perfect detail.",
+   "shot": "W",
+   "at": {
+    "gideon": 1270
+   },
+   "face": {
+    "gideon": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "gideon"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "He watched her whole adventure from the couch. In better quality than she had.",
+   "shot": "W",
+   "at": {
+    "gideon": 1270
+   },
+   "acts": {
+    "gideon": "cross"
+   },
+   "face": {
+    "gideon": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "That night Opal came home with windswept hair and the best story of her life.",
+   "cast": [
+    "opal",
+    "gideon"
+   ],
+   "shot": "W",
+   "acts": {
+    "opal": "arms_up"
+   },
+   "face": {
+    "opal": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "gideon": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Gideon already knew. He'd watched it live, then again in slow motion.",
+   "shot": "TWO",
+   "who": [
+    "opal",
+    "gideon"
+   ],
+   "acts": {
+    "gideon": "point"
+   },
+   "face": {
+    "opal": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "gideon": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Experiences or things? Buy the experience. Then marry somebody with a very big TV.",
+   "shot": "W",
+   "acts": {
+    "opal": "wave",
+    "gideon": "wave"
+   },
+   "face": {
+    "opal": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "gideon": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  }
+ ]
+}

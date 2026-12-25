@@ -1,0 +1,322 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9038,
+ "slug": "bem016_s2",
+ "format": "short",
+ "title": "Fourteen Containers",
+ "scene": "leftover_table",
+ "target_seconds": 75,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr023.master.wav",
+ "music_offset": 30,
+ "music_bpm": 120,
+ "dilemma": "abundance (send everyone home with plenty) vs minimalism (own less, say no thank you)",
+ "youtube_title": "Mom sends everyone home with 14 containers. My wife said no thank you 🍱 #shorts",
+ "description": "Every Christmas, Gail sends everybody home with fourteen containers of leftovers. Her daughter-in-law Ruth is a minimalist who owns four spoons, and says no thank you.\nMoral: saying no to Mom isn't minimalism. It's a challenge.\nMusic: \"Static Lagoon\" by Neon Tamarind (Mirage Tropical Records)\n\n#memes #comedy #cartoon #family #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "leftovers",
+  "mom",
+  "minimalism",
+  "christmas dinner",
+  "in-laws",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "gail",
+   "name": "Gail",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "ponytail",
+    "color": "#6d4c41"
+   },
+   "top": {
+    "color": "#ff7043",
+    "pattern": "stripes",
+    "pattern_color": "#ffe0b2"
+   },
+   "bottom": "#4e342e",
+   "accessories": [
+    "scarf:#00897b"
+   ]
+  },
+  {
+   "id": "ruth",
+   "name": "Ruth",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "bun",
+    "color": "#3e2723"
+   },
+   "top": {
+    "color": "#eceff1",
+    "pattern": "suit",
+    "pattern_color": "#90a4ae"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "glasses:#212121"
+   ]
+  },
+  {
+   "id": "abe",
+   "name": "Abe",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "curly",
+    "color": "#ff8f00"
+   },
+   "top": {
+    "color": "#43a047",
+    "pattern": "stripes",
+    "pattern_color": "#c8e6c9"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "beanie:#5c6bc0"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Every Christmas, Gail sends everybody home with leftovers. Fourteen containers per person. Minimum.",
+   "scene": "leftover_table",
+   "cast": [
+    "gail",
+    "ruth"
+   ],
+   "shot": "W",
+   "props": {
+    "gail": "containers"
+   },
+   "face": {
+    "gail": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "ruth": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Her daughter-in-law Ruth is a minimalist. She owns one chair, one plant and four spoons. She said, no thank you.",
+   "shot": "ruth",
+   "acts": {
+    "ruth": "cross"
+   },
+   "face": {
+    "ruth": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Gail took no thank you as a dare.",
+   "shot": "gail",
+   "acts": {
+    "gail": "think"
+   },
+   "face": {
+    "gail": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "While Ruth said her goodbyes, Gail went to work on Ruth's coat, quick as a magician.",
+   "shot": "W",
+   "props": {
+    "gail": "jacket"
+   },
+   "acts": {
+    "ruth": "wave"
+   },
+   "face": {
+    "gail": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "ruth": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "At home, Gail's son Abe watched Ruth hang up her coat. Mashed potatoes fell out of the pocket.",
+   "scene": "minimal_flat",
+   "cast": [
+    "abe",
+    "ruth"
+   ],
+   "shot": "W",
+   "props": {
+    "ruth": "jacket"
+   },
+   "face": {
+    "ruth": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "abe": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "ruth"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Then stuffing from the hood. Gravy from the sleeve. A whole pie from the scarf.",
+   "shot": "TWO",
+   "who": [
+    "abe",
+    "ruth"
+   ],
+   "props": {
+    "ruth": "pie",
+    "abe": "gravy"
+   },
+   "face": {
+    "abe": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "ruth": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "By midnight, the minimalist flat had more leftovers than furniture.",
+   "scene": "minimal_flat_full",
+   "shot": "W",
+   "acts": {
+    "ruth": "arms_up"
+   },
+   "face": {
+    "ruth": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "abe": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Ruth said she would give it all away. Then she tasted the stuffing, and did a small, private, very grateful dance.",
+   "shot": "W",
+   "face": {
+    "ruth": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "abe": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Next day, Ruth took all fourteen containers back to Gail. Empty. Washed. With a thank-you.",
+   "scene": "leftover_table",
+   "cast": [
+    "gail",
+    "ruth"
+   ],
+   "shot": "W",
+   "props": {
+    "ruth": "containers"
+   },
+   "face": {
+    "ruth": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "gail": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Gail sent her home with fifteen. Saying no to Mom isn't minimalism. It's a challenge.",
+   "shot": "TWO",
+   "who": [
+    "gail",
+    "ruth"
+   ],
+   "props": {
+    "gail": "containers"
+   },
+   "face": {
+    "gail": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "ruth": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  }
+ ]
+}

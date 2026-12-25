@@ -1,0 +1,298 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9036,
+ "slug": "bem016_s",
+ "format": "short",
+ "title": "The Penguin",
+ "scene": "rink_gate",
+ "target_seconds": 75,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr022.master.wav",
+ "music_offset": 40,
+ "music_bpm": 123,
+ "dilemma": "impress them (fake it on a first date) vs honesty (admit you can't skate and have fun anyway)",
+ "youtube_title": "I told my date I'm a great ice skater. I had never been on ice in my life ⛸️ #shorts",
+ "description": "Quinn tells his date he's a great ice skater. He has never been on ice. Priya tells the truth and rents the little penguin.\nMoral: fake it to impress someone, and you'll spend months making it true.\nMusic: \"Silver Tideline\" by Northline Arc (Mirage Tropical Records)\n\n#memes #comedy #cartoon #firstdate #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "first date",
+  "ice skating",
+  "dating",
+  "winter",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "quinn",
+   "name": "Quinn",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "short",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#e53935",
+    "pattern": "hoodie"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "scarf:#fdd835"
+   ]
+  },
+  {
+   "id": "priya",
+   "name": "Priya",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "long",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#7e57c2",
+    "pattern": "stripes",
+    "pattern_color": "#d1c4e9"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "beanie:#26c6da"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Quinn told his date he was a great ice skater. Quinn had never been on ice in his life.",
+   "scene": "rink_gate",
+   "cast": [
+    "quinn",
+    "priya"
+   ],
+   "shot": "W",
+   "props": {
+    "quinn": "skates"
+   },
+   "face": {
+    "quinn": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "priya": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Priya told him the truth. She can't skate at all, so she rented the little penguin.",
+   "shot": "TWO",
+   "who": [
+    "quinn",
+    "priya"
+   ],
+   "props": {
+    "priya": "penguin"
+   },
+   "face": {
+    "priya": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "quinn": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Quinn believes a first date is a job interview. Say yes to everything, and figure it out later.",
+   "shot": "quinn",
+   "acts": {
+    "quinn": "hips"
+   },
+   "face": {
+    "quinn": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "On the ice, Quinn held on to the wall for twenty minutes. He called it stretching.",
+   "scene": "rink_park",
+   "shot": "W",
+   "at": {
+    "quinn": 130
+   },
+   "props": {
+    "priya": "penguin"
+   },
+   "acts": {
+    "quinn": "cross"
+   },
+   "face": {
+    "quinn": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "priya": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "A four-year-old went past him. Backwards. Eating a sandwich.",
+   "shot": "quinn",
+   "props": {
+    "priya": "penguin"
+   },
+   "face": {
+    "quinn": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "quinn"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Meanwhile, Priya and the penguin were having the time of their lives.",
+   "shot": "W",
+   "props": {
+    "priya": "penguin"
+   },
+   "face": {
+    "priya": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "quinn": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then Quinn let go of the wall. His feet went one way, his arms went the other, and somehow it turned into a dance.",
+   "shot": "W",
+   "props": {
+    "priya": "penguin"
+   },
+   "face": {
+    "quinn": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "priya": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "He finished with a perfect spin. The whole pond cheered. Priya asked him to teach her.",
+   "shot": "TWO",
+   "who": [
+    "quinn",
+    "priya"
+   ],
+   "props": {
+    "priya": "penguin"
+   },
+   "acts": {
+    "quinn": "arms_up"
+   },
+   "face": {
+    "quinn": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "priya": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Quinn agreed at once. Then he spent the next hour very, very carefully tying his laces.",
+   "shot": "quinn",
+   "props": {
+    "priya": "penguin"
+   },
+   "acts": {
+    "quinn": "think"
+   },
+   "face": {
+    "quinn": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "He's now on week eleven of secret skating lessons, trying to do it again. Priya still has the penguin. She has never been happier.",
+   "scene": "rink_gate",
+   "shot": "W",
+   "props": {
+    "priya": "penguin",
+    "quinn": "skates"
+   },
+   "face": {
+    "priya": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "quinn": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "ding"
+  }
+ ]
+}
