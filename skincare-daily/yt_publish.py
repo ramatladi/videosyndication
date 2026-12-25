@@ -24,7 +24,9 @@ Secrets (env): YT_SK_CLIENT_ID, YT_SK_CLIENT_SECRET (the Google app) and, per ch
 YT_SK_REFRESH_<KEY> and YT_SK_CHANNEL_<KEY>. A channel without its secrets is skipped (not signed in yet).
 
 Result states: UPLOADING (marker tag saved before any bytes) -> UPLOADED -> PENDING -> VERIFIED; ADOPTED (existing
-video found by title); FAILED_PREUPLOAD (nothing sent; retried next run); FAILED / NEEDS_REVIEW (a person must look).
+video found by title); FAILED_PREUPLOAD (nothing sent; retried next run); HELD_EDITORIAL (the title or
+description is cut off or garbled: nothing sent, and checked again every run, so a corrected manifest goes up by itself);
+FAILED / NEEDS_REVIEW (a person must look).
 Exit code 0 when nothing needs a person, 1 otherwise.
 """
 import datetime as dt, hashlib, json, os, re, secrets, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
@@ -87,6 +89,7 @@ class WrongVideo(Fail):
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from standard_guard import check as standard_check  # noqa: E402
+from title_guard import item_faults  # noqa: E402
 
 
 def sanitize(text):
@@ -551,6 +554,12 @@ def main(argv):
                     summary.append(f'{it["handle"]} {it["slot_sast"]} adopted existing {same[0]}')
                     continue
             if not r.get('video_id'):
+                if faults := item_faults(it['title'], it.get('description', '')):
+                    reason = 'editorial check: ' + '; '.join(faults)
+                    if (r.get('status'), r.get('error')) != ('HELD_EDITORIAL', sanitize(reason)):
+                        persist(status='HELD_EDITORIAL', error=reason)
+                    needs_person.append(f'{day} {it["handle"]} {it["slug"]}: HELD_EDITORIAL {reason}')
+                    continue
                 if quota_hit or uploads >= max_up:
                     continue
                 if dry:
