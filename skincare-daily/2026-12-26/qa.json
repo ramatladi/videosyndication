@@ -1,0 +1,923 @@
+{
+ "summary": {
+  "renders": 12,
+  "passed": 12,
+  "fails": [],
+  "unique_products": true,
+  "free_photos_unique": true,
+  "store_images_shared_between_videos": [],
+  "min_thumb_dist": 50,
+  "min_frame_dist": 32,
+  "similarity_fails": []
+ },
+ "renders": [
+  {
+   "slug": "capetown-buy-skinperfect-primer-spf30-short",
+   "domain": "dermatology.capetown",
+   "format": "short",
+   "product": "skinperfect primer spf30",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 37.434,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.44,
+   "true_peak": -1.47,
+   "loudness_ok": true,
+   "srt_cues": 11,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 73,
+   "desc_bytes": 2630,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.932,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.914,
+   "cover_ok": true,
+   "mp4_sha256": "34b8e6bb68c8643c508b5b68b043a2b94c134b1e63b62efa910b7b7f0ad2dd00",
+   "jpg_sha256": "8b8c17189aac1781984b120fa68f21b203d8325587d13ee17cf55024c018564a",
+   "srt_sha256": "f815fac25067d56ee2f4ae1cc568245e5c07b863bd25a2bb2d8e45bf7b4d4c11",
+   "pass": true
+  },
+  {
+   "slug": "midrand-ultracalming-cleanser-short",
+   "domain": "dermatologist.joburg",
+   "format": "short",
+   "product": "ultracalming cleanser",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 28.808,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.43,
+   "true_peak": -2.0,
+   "loudness_ok": true,
+   "srt_cues": 9,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 77,
+   "desc_bytes": 1542,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.922,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.921,
+   "cover_ok": true,
+   "mp4_sha256": "d4494b8e92493564d67f99a67d000dc13d17505cf74ad6c9be58ebed2c4b3ef5",
+   "jpg_sha256": "ee137374c5aac8416c4861a917197e75f7abdb1b305b3b589ae9e52a996c9608",
+   "srt_sha256": "8efd82c90518fdbcd1b2986e5bfae9d9489ebb6cdf57f813e90123f020edcc55",
+   "pass": true
+  },
+  {
+   "slug": "westville-intensive-moisture-cleanser",
+   "domain": "skincare.durban",
+   "format": "video",
+   "product": "intensive moisture cleanser",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 71.033333,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.15,
+   "true_peak": -1.44,
+   "loudness_ok": true,
+   "srt_cues": 17,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 63,
+   "desc_bytes": 2131,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.97,
+   "packshot_ok": true,
+   "mp4_sha256": "9991c5f057c033228aa1cdb28789693339f5a918851273b78137fce3bffb46f5",
+   "jpg_sha256": "b932bbcbcd194fe09b082aff983ddbb8159276bc22a0fb438935c0416ce1ab34",
+   "srt_sha256": "470cd6ee5b87bd8ecb9f6f55d4788207f65e687174d41d6bcf6ee432783d4b1c",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-active-moist",
+   "domain": "skincare.joburg",
+   "format": "video",
+   "product": "active moist",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 61.8,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.2,
+   "true_peak": -1.46,
+   "loudness_ok": true,
+   "srt_cues": 16,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 67,
+   "desc_bytes": 1998,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.961,
+   "packshot_ok": true,
+   "mp4_sha256": "f9b2333dd5abcb430a48c04dcd0ee6bb0ac5bc148a53a65549d30a6c5d55380d",
+   "jpg_sha256": "e61aea94fd5a21ebd7586c4ab49a2ebc02f49a0fb6e5d95300b77f8994b59fce",
+   "srt_sha256": "90dde1748fc28714c964518a4f0a0af8e0a7da4fa32b25ce87c60c1549231548",
+   "pass": true
+  },
+  {
+   "slug": "bedfordview-breakout-clearing-booster",
+   "domain": "dermatology.joburg",
+   "format": "video",
+   "product": "breakout clearing booster",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 81.8,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.27,
+   "true_peak": -1.98,
+   "loudness_ok": true,
+   "srt_cues": 16,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 75,
+   "desc_bytes": 2063,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.952,
+   "packshot_ok": true,
+   "mp4_sha256": "cad53bd62d6db8cc46fbdf07600b186a5e3274f2ba77a02a506a3f0c262dc89a",
+   "jpg_sha256": "56c5dc952865e72467796de4effd86a1f48735fdd3c382355920aa66ebb256fb",
+   "srt_sha256": "3f1a6569b70878f749cf65b17440841a31143c04ddf9afa5864b6c78979f504d",
+   "pass": true
+  },
+  {
+   "slug": "umhlanga-circular-hydration-serum-30ml",
+   "domain": "dermatology.durban",
+   "format": "video",
+   "product": "circular hydration serum",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 68.607,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.4,
+   "true_peak": -1.44,
+   "loudness_ok": true,
+   "srt_cues": 18,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 72,
+   "desc_bytes": 2113,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.943,
+   "packshot_ok": true,
+   "mp4_sha256": "e312525b479459116601d21bc32a09bfc465d8500f1d8f91a4f2a7cdea7f8fc1",
+   "jpg_sha256": "cdad8e3e0a7d83bfa9b8fda76d02e04986c129b94e416c6a28ebde3eaa64f99c",
+   "srt_sha256": "a345d8e7a915bb420b291f49abe221eafd4e71ebc490907b76981be920d3da4c",
+   "pass": true
+  },
+  {
+   "slug": "westville-calm-water-gel-short",
+   "domain": "skincare.durban",
+   "format": "short",
+   "product": "calm water gel",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 31.221,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.17,
+   "true_peak": -1.49,
+   "loudness_ok": true,
+   "srt_cues": 9,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 50,
+   "desc_bytes": 1389,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.972,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.971,
+   "cover_ok": true,
+   "mp4_sha256": "922364ad85444b66f380454f3679b691b785eef7930f3fc94d899ec02c7e581f",
+   "jpg_sha256": "a22fb6b63c1033a70157dd6e26dfe6170b1508b219f9a22c29baad6ebea7ed56",
+   "srt_sha256": "310c92117521eb68eeb453a7ba05ca14c9645c8cdf77427557976ce11ad4f539",
+   "pass": true
+  },
+  {
+   "slug": "bedfordview-stress-positive-eye-lift-short",
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "product": "stress positive eye lift",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 48.5,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.25,
+   "true_peak": -1.91,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 82,
+   "desc_bytes": 1615,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.962,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.975,
+   "cover_ok": true,
+   "mp4_sha256": "a852528d14f604cc79a334b1715beffd18d5ef7158077dfac9205831bb360991",
+   "jpg_sha256": "1f1c16f1ee01306121d4078573838f886133f534508c53ae68e47c095ee03140",
+   "srt_sha256": "79f549694f52a505cf761b7bb980540f8472ebc7196150e0d2f96b9e0a349cc0",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-biolumin-c-serum-short",
+   "domain": "skincare.joburg",
+   "format": "short",
+   "product": "biolumin-c serum",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 29.04,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.22,
+   "true_peak": -1.46,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 88,
+   "desc_bytes": 1334,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.977,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.966,
+   "cover_ok": true,
+   "mp4_sha256": "7446311398304d0361d37a153a62bb4b5a4b65c40e6daed180fd658dd0f33116",
+   "jpg_sha256": "587a3991cea2c2a1ec084dd8a70147ff2c55faa3d89518e5374dcb0444f7bd92",
+   "srt_sha256": "a4db5995ba622a20863e22ee7d1d96ffff5d95277ac2f00cf3730834a6929a9d",
+   "pass": true
+  },
+  {
+   "slug": "umhlanga-biolumin-c-gel-moisturiser-short",
+   "domain": "dermatology.durban",
+   "format": "short",
+   "product": "biolumin-c gel moisturiser",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 23.016,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.4,
+   "true_peak": -1.45,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 81,
+   "desc_bytes": 1342,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.967,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.953,
+   "cover_ok": true,
+   "mp4_sha256": "03391a625192a1df97e53024009f45c35baaaeb527e7f837bf01d54db0ab26d5",
+   "jpg_sha256": "7d3042901331e18b763b962c899b29cb1057ff748982d72abddb51a7dc22022b",
+   "srt_sha256": "5d72b198c139098d8923d9acffc267887925a457586057d0265e06a20d73305c",
+   "pass": true
+  },
+  {
+   "slug": "midrand-dynamic-skin-retinol-serum-10ml",
+   "domain": "dermatologist.joburg",
+   "format": "video",
+   "product": "dynamic skin retinol serum",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 54.029,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.4,
+   "true_peak": -1.88,
+   "loudness_ok": true,
+   "srt_cues": 17,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 74,
+   "desc_bytes": 2208,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.97,
+   "packshot_ok": true,
+   "mp4_sha256": "d2f4bad4ce3fd914db1021b8e133f1e286d3e6e16c80490fdde931165cfc6b62",
+   "jpg_sha256": "54973aaf00c3fb9635e96a844f05a939cb9fd16625a322081ebb548824198fc9",
+   "srt_sha256": "daa2e741a6b282d91a6c7ecb4dfa643a67dcaa9d22b27ec3f37bdd0d55e19430",
+   "pass": true
+  },
+  {
+   "slug": "capetown-qa-pro-collagen-banking-serum",
+   "domain": "dermatology.capetown",
+   "format": "video",
+   "product": "pro-collagen banking serum",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 74.733333,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.1,
+   "true_peak": -1.46,
+   "loudness_ok": true,
+   "srt_cues": 21,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 70,
+   "desc_bytes": 3104,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.964,
+   "packshot_ok": true,
+   "mp4_sha256": "d8ae68f084ba273ef3c0cb4ad2f193e2b5e8251b1f0da9a0e133362a75a1f18e",
+   "jpg_sha256": "8eac1670c51399102b50e78fcd1cd45f17c85a23f8fc14384612675ebbdf794c",
+   "srt_sha256": "181d6765d3b9281eace62ac1e9c35bcac08a00bfbcbfd9ce5f4552789bf50e2a",
+   "pass": true
+  }
+ ],
+ "pairs": [
+  {
+   "a": "capetown-buy-skinperfect-primer-spf30-short",
+   "b": "midrand-ultracalming-cleanser-short",
+   "thumb_dist": 107,
+   "frame_dist": 109
+  },
+  {
+   "a": "capetown-buy-skinperfect-primer-spf30-short",
+   "b": "westville-intensive-moisture-cleanser",
+   "thumb_dist": 65,
+   "frame_dist": 116
+  },
+  {
+   "a": "capetown-buy-skinperfect-primer-spf30-short",
+   "b": "rosebank-active-moist",
+   "thumb_dist": 66,
+   "frame_dist": 115
+  },
+  {
+   "a": "capetown-buy-skinperfect-primer-spf30-short",
+   "b": "bedfordview-breakout-clearing-booster",
+   "thumb_dist": 61,
+   "frame_dist": 123
+  },
+  {
+   "a": "capetown-buy-skinperfect-primer-spf30-short",
+   "b": "umhlanga-circular-hydration-serum-30ml",
+   "thumb_dist": 62,
+   "frame_dist": 118
+  },
+  {
+   "a": "capetown-buy-skinperfect-primer-spf30-short",
+   "b": "westville-calm-water-gel-short",
+   "thumb_dist": 71,
+   "frame_dist": 117
+  },
+  {
+   "a": "capetown-buy-skinperfect-primer-spf30-short",
+   "b": "bedfordview-stress-positive-eye-lift-short",
+   "thumb_dist": 130,
+   "frame_dist": 118
+  },
+  {
+   "a": "capetown-buy-skinperfect-primer-spf30-short",
+   "b": "rosebank-biolumin-c-serum-short",
+   "thumb_dist": 63,
+   "frame_dist": 124
+  },
+  {
+   "a": "capetown-buy-skinperfect-primer-spf30-short",
+   "b": "umhlanga-biolumin-c-gel-moisturiser-short",
+   "thumb_dist": 66,
+   "frame_dist": 122
+  },
+  {
+   "a": "capetown-buy-skinperfect-primer-spf30-short",
+   "b": "midrand-dynamic-skin-retinol-serum-10ml",
+   "thumb_dist": 73,
+   "frame_dist": 118
+  },
+  {
+   "a": "capetown-buy-skinperfect-primer-spf30-short",
+   "b": "capetown-qa-pro-collagen-banking-serum",
+   "thumb_dist": 72,
+   "frame_dist": 118
+  },
+  {
+   "a": "midrand-ultracalming-cleanser-short",
+   "b": "westville-intensive-moisture-cleanser",
+   "thumb_dist": 90,
+   "frame_dist": 85
+  },
+  {
+   "a": "midrand-ultracalming-cleanser-short",
+   "b": "rosebank-active-moist",
+   "thumb_dist": 95,
+   "frame_dist": 78
+  },
+  {
+   "a": "midrand-ultracalming-cleanser-short",
+   "b": "bedfordview-breakout-clearing-booster",
+   "thumb_dist": 110,
+   "frame_dist": 95
+  },
+  {
+   "a": "midrand-ultracalming-cleanser-short",
+   "b": "umhlanga-circular-hydration-serum-30ml",
+   "thumb_dist": 91,
+   "frame_dist": 81
+  },
+  {
+   "a": "midrand-ultracalming-cleanser-short",
+   "b": "westville-calm-water-gel-short",
+   "thumb_dist": 86,
+   "frame_dist": 83
+  },
+  {
+   "a": "midrand-ultracalming-cleanser-short",
+   "b": "bedfordview-stress-positive-eye-lift-short",
+   "thumb_dist": 129,
+   "frame_dist": 80
+  },
+  {
+   "a": "midrand-ultracalming-cleanser-short",
+   "b": "rosebank-biolumin-c-serum-short",
+   "thumb_dist": 102,
+   "frame_dist": 82
+  },
+  {
+   "a": "midrand-ultracalming-cleanser-short",
+   "b": "umhlanga-biolumin-c-gel-moisturiser-short",
+   "thumb_dist": 89,
+   "frame_dist": 77
+  },
+  {
+   "a": "midrand-ultracalming-cleanser-short",
+   "b": "midrand-dynamic-skin-retinol-serum-10ml",
+   "thumb_dist": 82,
+   "frame_dist": 111
+  },
+  {
+   "a": "midrand-ultracalming-cleanser-short",
+   "b": "capetown-qa-pro-collagen-banking-serum",
+   "thumb_dist": 101,
+   "frame_dist": 90
+  },
+  {
+   "a": "westville-intensive-moisture-cleanser",
+   "b": "rosebank-active-moist",
+   "thumb_dist": 71,
+   "frame_dist": 63
+  },
+  {
+   "a": "westville-intensive-moisture-cleanser",
+   "b": "bedfordview-breakout-clearing-booster",
+   "thumb_dist": 50,
+   "frame_dist": 86
+  },
+  {
+   "a": "westville-intensive-moisture-cleanser",
+   "b": "umhlanga-circular-hydration-serum-30ml",
+   "thumb_dist": 71,
+   "frame_dist": 32
+  },
+  {
+   "a": "westville-intensive-moisture-cleanser",
+   "b": "westville-calm-water-gel-short",
+   "thumb_dist": 72,
+   "frame_dist": 79
+  },
+  {
+   "a": "westville-intensive-moisture-cleanser",
+   "b": "bedfordview-stress-positive-eye-lift-short",
+   "thumb_dist": 123,
+   "frame_dist": 35
+  },
+  {
+   "a": "westville-intensive-moisture-cleanser",
+   "b": "rosebank-biolumin-c-serum-short",
+   "thumb_dist": 58,
+   "frame_dist": 61
+  },
+  {
+   "a": "westville-intensive-moisture-cleanser",
+   "b": "umhlanga-biolumin-c-gel-moisturiser-short",
+   "thumb_dist": 55,
+   "frame_dist": 68
+  },
+  {
+   "a": "westville-intensive-moisture-cleanser",
+   "b": "midrand-dynamic-skin-retinol-serum-10ml",
+   "thumb_dist": 68,
+   "frame_dist": 109
+  },
+  {
+   "a": "westville-intensive-moisture-cleanser",
+   "b": "capetown-qa-pro-collagen-banking-serum",
+   "thumb_dist": 71,
+   "frame_dist": 37
+  },
+  {
+   "a": "rosebank-active-moist",
+   "b": "bedfordview-breakout-clearing-booster",
+   "thumb_dist": 71,
+   "frame_dist": 95
+  },
+  {
+   "a": "rosebank-active-moist",
+   "b": "umhlanga-circular-hydration-serum-30ml",
+   "thumb_dist": 64,
+   "frame_dist": 61
+  },
+  {
+   "a": "rosebank-active-moist",
+   "b": "westville-calm-water-gel-short",
+   "thumb_dist": 73,
+   "frame_dist": 64
+  },
+  {
+   "a": "rosebank-active-moist",
+   "b": "bedfordview-stress-positive-eye-lift-short",
+   "thumb_dist": 132,
+   "frame_dist": 58
+  },
+  {
+   "a": "rosebank-active-moist",
+   "b": "rosebank-biolumin-c-serum-short",
+   "thumb_dist": 73,
+   "frame_dist": 54
+  },
+  {
+   "a": "rosebank-active-moist",
+   "b": "umhlanga-biolumin-c-gel-moisturiser-short",
+   "thumb_dist": 68,
+   "frame_dist": 57
+  },
+  {
+   "a": "rosebank-active-moist",
+   "b": "midrand-dynamic-skin-retinol-serum-10ml",
+   "thumb_dist": 75,
+   "frame_dist": 114
+  },
+  {
+   "a": "rosebank-active-moist",
+   "b": "capetown-qa-pro-collagen-banking-serum",
+   "thumb_dist": 76,
+   "frame_dist": 74
+  },
+  {
+   "a": "bedfordview-breakout-clearing-booster",
+   "b": "umhlanga-circular-hydration-serum-30ml",
+   "thumb_dist": 61,
+   "frame_dist": 82
+  },
+  {
+   "a": "bedfordview-breakout-clearing-booster",
+   "b": "westville-calm-water-gel-short",
+   "thumb_dist": 76,
+   "frame_dist": 93
+  },
+  {
+   "a": "bedfordview-breakout-clearing-booster",
+   "b": "bedfordview-stress-positive-eye-lift-short",
+   "thumb_dist": 135,
+   "frame_dist": 87
+  },
+  {
+   "a": "bedfordview-breakout-clearing-booster",
+   "b": "rosebank-biolumin-c-serum-short",
+   "thumb_dist": 68,
+   "frame_dist": 87
+  },
+  {
+   "a": "bedfordview-breakout-clearing-booster",
+   "b": "umhlanga-biolumin-c-gel-moisturiser-short",
+   "thumb_dist": 65,
+   "frame_dist": 90
+  },
+  {
+   "a": "bedfordview-breakout-clearing-booster",
+   "b": "midrand-dynamic-skin-retinol-serum-10ml",
+   "thumb_dist": 70,
+   "frame_dist": 115
+  },
+  {
+   "a": "bedfordview-breakout-clearing-booster",
+   "b": "capetown-qa-pro-collagen-banking-serum",
+   "thumb_dist": 71,
+   "frame_dist": 77
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml",
+   "b": "westville-calm-water-gel-short",
+   "thumb_dist": 77,
+   "frame_dist": 69
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml",
+   "b": "bedfordview-stress-positive-eye-lift-short",
+   "thumb_dist": 130,
+   "frame_dist": 43
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml",
+   "b": "rosebank-biolumin-c-serum-short",
+   "thumb_dist": 65,
+   "frame_dist": 65
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml",
+   "b": "umhlanga-biolumin-c-gel-moisturiser-short",
+   "thumb_dist": 62,
+   "frame_dist": 64
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml",
+   "b": "midrand-dynamic-skin-retinol-serum-10ml",
+   "thumb_dist": 65,
+   "frame_dist": 121
+  },
+  {
+   "a": "umhlanga-circular-hydration-serum-30ml",
+   "b": "capetown-qa-pro-collagen-banking-serum",
+   "thumb_dist": 72,
+   "frame_dist": 49
+  },
+  {
+   "a": "westville-calm-water-gel-short",
+   "b": "bedfordview-stress-positive-eye-lift-short",
+   "thumb_dist": 119,
+   "frame_dist": 58
+  },
+  {
+   "a": "westville-calm-water-gel-short",
+   "b": "rosebank-biolumin-c-serum-short",
+   "thumb_dist": 74,
+   "frame_dist": 52
+  },
+  {
+   "a": "westville-calm-water-gel-short",
+   "b": "umhlanga-biolumin-c-gel-moisturiser-short",
+   "thumb_dist": 77,
+   "frame_dist": 39
+  },
+  {
+   "a": "westville-calm-water-gel-short",
+   "b": "midrand-dynamic-skin-retinol-serum-10ml",
+   "thumb_dist": 86,
+   "frame_dist": 108
+  },
+  {
+   "a": "westville-calm-water-gel-short",
+   "b": "capetown-qa-pro-collagen-banking-serum",
+   "thumb_dist": 67,
+   "frame_dist": 82
+  },
+  {
+   "a": "bedfordview-stress-positive-eye-lift-short",
+   "b": "rosebank-biolumin-c-serum-short",
+   "thumb_dist": 129,
+   "frame_dist": 50
+  },
+  {
+   "a": "bedfordview-stress-positive-eye-lift-short",
+   "b": "umhlanga-biolumin-c-gel-moisturiser-short",
+   "thumb_dist": 132,
+   "frame_dist": 45
+  },
+  {
+   "a": "bedfordview-stress-positive-eye-lift-short",
+   "b": "midrand-dynamic-skin-retinol-serum-10ml",
+   "thumb_dist": 143,
+   "frame_dist": 112
+  },
+  {
+   "a": "bedfordview-stress-positive-eye-lift-short",
+   "b": "capetown-qa-pro-collagen-banking-serum",
+   "thumb_dist": 126,
+   "frame_dist": 52
+  },
+  {
+   "a": "rosebank-biolumin-c-serum-short",
+   "b": "umhlanga-biolumin-c-gel-moisturiser-short",
+   "thumb_dist": 55,
+   "frame_dist": 41
+  },
+  {
+   "a": "rosebank-biolumin-c-serum-short",
+   "b": "midrand-dynamic-skin-retinol-serum-10ml",
+   "thumb_dist": 72,
+   "frame_dist": 112
+  },
+  {
+   "a": "rosebank-biolumin-c-serum-short",
+   "b": "capetown-qa-pro-collagen-banking-serum",
+   "thumb_dist": 75,
+   "frame_dist": 70
+  },
+  {
+   "a": "umhlanga-biolumin-c-gel-moisturiser-short",
+   "b": "midrand-dynamic-skin-retinol-serum-10ml",
+   "thumb_dist": 69,
+   "frame_dist": 107
+  },
+  {
+   "a": "umhlanga-biolumin-c-gel-moisturiser-short",
+   "b": "capetown-qa-pro-collagen-banking-serum",
+   "thumb_dist": 70,
+   "frame_dist": 59
+  },
+  {
+   "a": "midrand-dynamic-skin-retinol-serum-10ml",
+   "b": "capetown-qa-pro-collagen-banking-serum",
+   "thumb_dist": 83,
+   "frame_dist": 108
+  }
+ ]
+}
