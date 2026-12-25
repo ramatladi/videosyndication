@@ -151,18 +151,18 @@
    "chapter": "Nearly twice as heavy"
   },
   {
-   "type": "loop",
+   "type": "versus",
    "params": {
-    "steps": [
-     "found by computer",
-     "proved one by one",
-     "limits mapped"
-    ],
-    "label": "proved, not just simulated"
+    "left": "before: looked stable in simulations",
+    "right": "now: proved stable",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 1,
+    "middle": "vs"
    },
    "chapter": "What it means",
    "say": "So instead of a list of orbits that only looked stable in simulations, there is now a set that is proved stable, with the limits of that stability spelled out. And a warning too: some catalogued orbits that seemed stable were not."
   }
  ],
- "rev": 1
+ "rev": 2
 }

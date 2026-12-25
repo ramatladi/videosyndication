@@ -25,10 +25,17 @@
   {
    "type": "helix",
    "params": {
-    "highlight": true,
-    "label": "A, C, G, T"
+    "label": "4 letters: A C G T"
    },
-   "say": "Genomes are mostly written with four letters, A, C, G and T. Sequencing now produces so much of this data that institutions spend millions of dollars storing and moving it, and public repositories hold hundreds of petabytes more."
+   "say": "Genomes are mostly written with four letters, A, C, G and T. And sequencing now produces enormous amounts of this data."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "100s of PB",
+    "label": "held in public repositories"
+   },
+   "say": "Institutions spend millions of dollars storing and moving it, and public repositories hold hundreds of petabytes more."
   },
   {
    "type": "versus",
@@ -87,5 +94,5 @@
    "say": "Adding a second, standard packing stage pushed those to four point five six and ten point two times, and on FASTA files it ran up to thirty seven times faster than that second tool alone. Smaller files, and every letter kept."
   }
  ],
- "rev": 1
+ "rev": 2
 }
