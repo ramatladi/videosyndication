@@ -1,0 +1,272 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "format": "short",
+ "id": 249,
+ "slug": "ep249-same-photo-every-christmas",
+ "title": "Same Photo Every Christmas",
+ "trend": "TikTok 'Losing Our Baby Faces Together' (old photo of two people fades into the same two people now; SocialPilot TikTok trends, new from Dec 11 2026, #babyfaces, US) + Christmas morning, told without any template or audio as a real-life family story with an all-new cast",
+ "scene": "cozy_home",
+ "music": "cinematic",
+ "length_reason": "Short: 35-50 s",
+ "youtube_title": "Mom makes us redo our baby Christmas photo every year. I'm 31. My knees are not 5 📸",
+ "description": "Every Christmas since they were five and seven, Omar and Sami pose for the same photo by the tree. Now it's coffee instead of candy canes and a snowman up to their belts. Then Mom says why she still makes them do it.\n\n#cartoon #animation #funny #family #christmas #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "brothers",
+  "christmas",
+  "mom",
+  "photos"
+ ],
+ "tiktok_caption": "mom makes us redo our baby christmas photo every year. i'm 31 #cartoon #animation #funny #family #christmas",
+ "cast": [
+  {
+   "id": "omar",
+   "name": "Omar",
+   "kind": "person",
+   "age": "adult",
+   "build": "broad",
+   "skin": "#8d5a3b",
+   "eyes": "#2a1a10",
+   "jaw": "square",
+   "hair": {
+    "style": "short",
+    "color": "#1a1410"
+   },
+   "facial_hair": "beard",
+   "facial_hair_color": "#1a1410",
+   "outfit": {
+    "top": "#2f5d8a",
+    "top_style": "sweater",
+    "pattern": "plaid",
+    "accent": "#e8c547",
+    "bottom": "#3a3f4a"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#7fb8ff",
+   "voice": {
+    "id": "am_eric",
+    "pitch": -1,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "sami",
+   "name": "Sami",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#9a6342",
+   "eyes": "#3a2416",
+   "jaw": "narrow",
+   "hair": {
+    "style": "curls",
+    "color": "#2b1a10"
+   },
+   "glasses": "#222222",
+   "outfit": {
+    "top": "#c0632b",
+    "top_style": "hoodie",
+    "bottom": "#2f3a4a"
+   },
+   "shoes": "#f4efe6",
+   "label_color": "#ffb07a",
+   "voice": {
+    "id": "am_liam",
+    "pitch": 1,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "hana",
+   "name": "Mom Hana",
+   "kind": "person",
+   "age": "elder",
+   "build": "average",
+   "skin": "#a8724e",
+   "eyes": "#3a2416",
+   "lashes": true,
+   "jaw": "soft",
+   "hair": {
+    "style": "bob",
+    "color": "#bdb7b0"
+   },
+   "earrings": "#e8c547",
+   "scarf": "#c94f7c",
+   "outfit": {
+    "top": "#3f8f6b",
+    "top_style": "coat",
+    "bottom": "#3a3340"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#7fe0b0",
+   "voice": {
+    "id": "af_heart",
+    "pitch": -1,
+    "tempo": 0.97
+   }
+  }
+ ],
+ "lines": [
+  {
+   "scene": "cozy_home",
+   "spk": "omar",
+   "text": "Same photo every Christmas since I was five. Same spot.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "point",
+   "cast": [
+    "omar",
+    "sami",
+    "hana"
+   ]
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "sami",
+   "text": "I'm thirty one. My knees are not five.",
+   "shot": "CU",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "hana",
+   "text": "Sami, you held his hand. Hold his hand.",
+   "shot": "CU",
+   "gesture": "point",
+   "props": {
+    "hana": "phone"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "sami",
+   "text": "He held a candy cane. Now it's coffee.",
+   "shot": "CU",
+   "gesture": "shrug",
+   "props": {
+    "hana": "phone",
+    "omar": "cup"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "omar",
+   "text": "Coffee is a grown up candy cane.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "after": "ding"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "hana",
+   "text": "Smile like you didn't fight over the last waffle.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "hana",
+   "text": "Now the snowman picture. Same pose.",
+   "shot": "EST",
+   "cast": [
+    "omar",
+    "sami",
+    "hana"
+   ],
+   "props": {
+    "hana": "phone"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "omar",
+   "text": "That snowman was taller than us. This one is belt high.",
+   "shot": "CU",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "snowy_street",
+   "spk": "sami",
+   "text": "Grandpa built that one. We built this in four minutes.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "after": "boing"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "omar",
+   "text": "Mom, why do we still do this?",
+   "shot": "EST",
+   "cast": [
+    "omar",
+    "sami",
+    "hana"
+   ],
+   "props": {
+    "hana": "phone"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "hana",
+   "text": "Every year you two fight right up until the picture.",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "hana",
+   "text": "Then you hold hands. Only time all year.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "react": {
+    "omar": "sad",
+    "sami": "sad"
+   },
+   "after": "heartbeat"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "sami",
+   "text": "Get in, Mom. This year you're in it.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "reach",
+   "props": {
+    "sami": "phone"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "hana",
+   "text": "Twenty six years behind the phone. Finally.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "clap"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "sami",
+   "text": "I'm still mad about the waffle.",
+   "shot": "TWO",
+   "gesture": "cross"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "omar",
+   "text": "Hold my hand and be mad.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "hug",
+   "after": "rimshot"
+  }
+ ]
+}
