@@ -19,6 +19,7 @@ SUBMISSION = "everything/request.json"
 REQUEST = ROOT / SUBMISSION
 JOURNAL = "everything/bookings.json"
 KINDS = ("full", "short")
+SERIES_OPEN = ("music",)   # Sello, 25 Dec 2026: this channel is music videos only
 MAX_SIZE = 2_147_483_647
 
 
@@ -206,7 +207,12 @@ def probe(p, job):
             "Wrong video duration")
 
 
+def check_open(series):
+    require(series in SERIES_OPEN, f"The {series} series has ended: Everything You Want carries music videos only")
+
+
 def prepare(r, out):
+    check_open(r["series"])
     work = jobs(r)
     out.mkdir(mode=0o700)
     assets = validate_release(r) if "tag" in r else {}

@@ -1,5 +1,11 @@
 # Best Earthly Memes (@BestEarthlyMemes)
 
+**Title check before every post (Sello, 25 Dec 2026; binding, also where a task prompt does not mention it).** Right before each
+`createScheduledPost`, run `python3 title_guard.py "<the exact title>"` from the repo root, for the YouTube title and for a TikTok, Instagram or
+Facebook title if there is one. `HOLD` (exit code 1) means the title is cut off, has broken characters or is unfinished: rewrite it and run the
+check again. Never post a held title and never change the check to let one through. It cannot tell whether a title is true, so read it against the
+video as well.
+
 Daily cartoon comedy memes about money, relationships, work, side hustles and success ("everyday ambitions meet
 everyday distractions"). The channel was emptied on 11 Dec 2026 and restarted under Sello's video standard
 (VIDEO_STANDARD.md, binding; it overrides anything older in this file or in bem/LOG.md).

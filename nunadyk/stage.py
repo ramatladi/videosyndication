@@ -22,6 +22,22 @@ SLOTS = {'short': '15:00', 'video': '19:00'}   # SAST
 WANT = {'short': ((2160, 3840), 179.5), 'long': ((3840, 2160), 300.5)}
 
 
+# Sello, 25 Dec 2026: science facts moved to Only Nerds, so a plan names what each of its facts and questions is about.
+SUBJECTS = {'history', 'geography', 'languages', 'literature', 'art', 'music', 'film', 'sport', 'food', 'games', 'money', 'work',
+            'everyday life', 'culture'}
+NO_SCIENCE_FROM = '2026-12-26'
+
+
+def subject_faults(plan, day):
+    if day < NO_SCIENCE_FROM:
+        return []
+    given = plan.get('subjects')
+    if not isinstance(given, list) or not given:
+        return ['the plan has no "subjects" (GUIDE.md: science facts belong to Only Nerds)']
+    wrong = [str(x) for x in given if str(x).lower() not in SUBJECTS]
+    return ['not for this channel: ' + ', '.join(wrong) + ' (science goes to Only Nerds)'] if wrong else []
+
+
 def sha(path):
     h = hashlib.sha256()
     with open(path, 'rb') as f:
@@ -342,6 +358,8 @@ def main():
             if slug in done or (a.only and slug not in a.only.split(',')):
                 continue
             fmt = 'long' if plan.get('format') == 'long' else 'short'
+            if faults := subject_faults(plan, day):
+                failed.append(f'{slug}: ' + '; '.join(faults)); continue
             work = Path(tempfile.mkdtemp())
             r = subprocess.run([sys.executable, str(HERE / 'make.py'), str(plan_path), str(work)])
             if r.returncode or not (work / 'video.mp4').exists():

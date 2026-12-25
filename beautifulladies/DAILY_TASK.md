@@ -1,5 +1,11 @@
 # Beautiful Ladies Only — daily publishing task
 
+**Title check before every post (Sello, 25 Dec 2026; binding, also where a task prompt does not mention it).** Right before each
+`createScheduledPost`, run `python3 title_guard.py "<the exact title>"` from the repo root, for the YouTube title and for a TikTok, Instagram or
+Facebook title if there is one. `HOLD` (exit code 1) means the title is cut off, has broken characters or is unfinished: rewrite it and run the
+check again. Never post a held title and never change the check to let one through. It cannot tell whether a title is true, so read it against the
+video as well.
+
 Channel: YouTube **Beautiful Ladies Only** (@BeautifulLadiesOnly, channel ID `UCog0c7ed2gre4xO1nzibhoA`).
 In Metricool it sits under the brand **"everythingyouwant_tv"** (blogId `7321327`, timezone Africa/Johannesburg).
 Post to **YouTube only**. Never add that brand's Facebook, Instagram or TikTok accounts.

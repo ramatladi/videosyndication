@@ -1,5 +1,11 @@
 # Writing a new episode
 
+**Title check before every post (Sello, 25 Dec 2026; binding, also where a task prompt does not mention it).** Right before each
+`createScheduledPost`, run `python3 title_guard.py "<the exact title>"` from the repo root, for the YouTube title and for a TikTok, Instagram or
+Facebook title if there is one. `HOLD` (exit code 1) means the title is cut off, has broken characters or is unfinished: rewrite it and run the
+check again. Never post a held title and never change the check to let one through. It cannot tell whether a title is true, so read it against the
+video as well.
+
 Every episode is a fresh, original animated skit built on **what is trending in the United States this week**.
 Each render makes two files: `out/epNNN.mp4` (9:16, for TikTok and Instagram) and `out/epNNN_yt.mp4` (16:9, posted to YouTube as a regular video, not a Short).
 Each episode gets its **own cast and setting**, designed for that trend. Don't reuse the same characters day after day

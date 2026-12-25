@@ -34,6 +34,15 @@ def response(job):
     return v
 
 
+class Niche(unittest.TestCase):
+    def test_only_music_videos_are_taken(self):
+        it.check_open("music")
+        with self.assertRaisesRegex(ch.Blocked,"music videos only"):
+            it.check_open("viral")
+        with tempfile.TemporaryDirectory() as root, self.assertRaisesRegex(ch.Blocked,"music videos only"):
+            it.prepare(request(),Path(root)/"edits")
+
+
 class Identity(unittest.TestCase):
     def test_missing_grant(self):
         with self.assertRaisesRegex(ch.Blocked,"consent"):

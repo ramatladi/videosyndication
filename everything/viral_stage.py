@@ -7,7 +7,7 @@ import subprocess
 import sys
 from datetime import date
 from channel import CHANNEL, Blocked, require
-from intake import HERE, REPO, MAX_SIZE, api, gh, gitfile, guard_runner, probe, sha, verify_hash
+from intake import check_open, HERE, REPO, MAX_SIZE, api, gh, gitfile, guard_runner, probe, sha, verify_hash
 
 PATH = "everything/viral-transfer.json"
 FILES = ("full.mp4", "short.mp4", "social-full.mp4", "social-short.mp4")
@@ -102,6 +102,8 @@ if __name__ == "__main__":
         raw = (HERE/"viral-transfer.json").read_bytes()
         r = json.loads(raw)
         validate(r)
+        if r["action"]=="stage":
+            check_open("viral")
         if sys.argv[1]=="gate":
             print("action="+r["action"])
             if r["action"]=="stage":

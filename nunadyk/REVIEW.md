@@ -11,6 +11,8 @@ A separate general-purpose Agent that did not write the plans scores every scene
 Whole item: strong hook, honest title and thumbnail, description agrees with the narration, family-friendly,
 nothing about AI.
 
+No science (Sello, 25 Dec 2026): reject an item with a fact or question about science, maths or technology, whatever its "subjects" say.
+
 Pass: every scene Accurate >= 4, Clear >= 3, Helpful >= 3 and no whole-item issue ->
 `python3 nunadyk/review.py media approve <slug> --notes "<one line>"`.
 Fail -> `python3 nunadyk/review.py media reject <slug> --notes "<scene n: what is wrong>"`, fix the plan, raise
