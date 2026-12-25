@@ -8,13 +8,13 @@ it is never uploaded.
 import json
 import subprocess
 
-SIZES = {"short": (2160, 3840), "video": (3840, 2160)}
-LIMITS = {"short": 179.0, "video": 300.0}
+SIZES = {"short": (2160, 3840), "video": (3840, 2160), "deep": (3840, 2160)}
+LIMITS = {"short": 179.0, "video": 300.0, "deep": 600.0}   # deep: Only Nerds' weekly 8-10 minute video (Sello, 25 Dec 2026)
 
 
 def check(path, kind):
     """Return None if the file meets the standard, else a one-line reason."""
-    kind = "short" if str(kind).lower().startswith("short") else "video"
+    kind = "short" if str(kind).lower().startswith("short") else "deep" if kind == "deep" else "video"
     try:
         probe = json.loads(subprocess.check_output(
             ["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height:format=duration",

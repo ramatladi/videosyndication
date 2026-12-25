@@ -2,25 +2,27 @@
 """Make a 4K Only Nerds explainer video from a scene plan: code-rendered 3D scenes (nerd3d.py) + Kokoro narration.
 
 Sello, 12 Dec 2026: 3D and other-dimension explainers for the dedicated YouTube
-channel Only Nerds (@OnlyNerdsHQ), 2 Shorts (vertical, max 2:59) and 1 regular video (16:9, max 5:00) a day. Channel standard (11 Dec 2026):
+channel Only Nerds (@OnlyNerdsHQ), 2 Shorts (vertical, max 2:59) and 1 regular video (16:9, max 5:00) a day;
+once a week the video is a "deep" one of 8-10 minutes (Sello, 25 Dec 2026). Channel standard (11 Dec 2026):
 4K, narrator only with no caption/dictation text on screen, official logo, fits every screen.
 
 Usage: python3 onlynerds/make.py PLAN.json OUT_DIR
-Input: PLAN.json  {"format": "short"|"long", "title", "field", "hook", "summary", "tags", "scenes": [{"type", "params", "say"}]}
+Input: PLAN.json  {"format": "short"|"long"|"deep", "title", "field", "hook", "summary", "tags", "scenes": [{"type", "params", "say"}]}
 Output: OUT_DIR/video.mp4, OUT_DIR/thumbnail.jpg, OUT_DIR/meta.json (see GUIDE.md)
 """
-import json, os, subprocess, sys, wave
+import json, os, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 import nerd3d as N
+import thumb
 
 HERE = Path(__file__).resolve().parent
 KOKORO_DIR = Path(os.environ.get("KOKORO_DIR", Path.home() / ".cache" / "kokoro"))
 VOICE = os.environ.get("KOKORO_VOICE", "af_heart")
 SR = 24000
 FPS = int(os.environ.get("FPS", "30"))
-LIMIT = {"short": 179.0, "long": 300.0}
-SIZE = {"short": (2160, 3840), "long": (3840, 2160)}  # 4K
+LIMIT = {"short": 179.0, "long": 300.0, "deep": 599.0}
+SIZE = {"short": (2160, 3840), "long": (3840, 2160), "deep": (3840, 2160)}  # 4K
 FADE = 0.45
 PAD = 0.55
 
@@ -47,6 +49,10 @@ def validate(plan):
     return fmt, title, [intro] + scenes + [outro]
 
 
+def first_sentence(say):
+    return re.split(r"(?<=[.?!])\s+(?=[A-Z])", say.strip())[0]
+
+
 def stamp(sec):
     sec = int(sec)
     return f"{sec // 60}:{sec % 60:02d}"
@@ -62,7 +68,7 @@ def describe(plan, fmt, title, scenes, total):
     parts = [summary]
     if keywords:
         parts.append("In this " + ("Short" if fmt == "short" else "video") + ": " + ", ".join(keywords[:8]) + ".")
-    if fmt == "long":  # YouTube chapters: first at 0:00, at least three, each 10 s or longer
+    if fmt != "short":  # YouTube chapters: first at 0:00, at least three, each 10 s or longer
         ch, last = [], -99
         for s in scenes:
             if s["start"] - last >= 10 or not ch:
@@ -70,7 +76,10 @@ def describe(plan, fmt, title, scenes, total):
                 ch.append(f"{stamp(s['start'])} {name}"); last = s["start"]
         if len(ch) >= 3:
             parts.append("Chapters\n" + "\n".join(ch))
-    parts.append("Full narration\n" + "\n\n".join(s["say"] for s in scenes))
+    if fmt == "deep":  # 8-10 minutes of narration is about 7,000 characters; YouTube allows 5,000, so the main line of each scene
+        parts.append("What the video says\n" + "\n".join(first_sentence(s["say"]) for s in scenes[:-1]))
+    else:
+        parts.append("Full narration\n" + "\n\n".join(s["say"] for s in scenes))
     parts.append(f"Only Nerds explains new discoveries and inventions in {field.lower()}, science and technology, drawn in 3D. "
                  "Subscribe for a new discovery explained every day: https://www.youtube.com/@OnlyNerdsHQ")
     tags_h = ["#" + "".join(x.title().split()) for x in [field] + keywords[:2] if x] + ["#Science", "#OnlyNerds"]
@@ -130,6 +139,10 @@ def main():
     for s in scenes:
         s["audio"] = tts(s["say"])
         s["dur"] = max(2.8, len(s["audio"]) / SR + PAD * 2)
+    if fmt == "deep" and sum(s["dur"] for s in scenes) < 480:
+        raise SystemExit(f"DEEP VIDEO TOO SHORT: {sum(s['dur'] for s in scenes):.0f}s, it must run 8-10 minutes (480-599 s): add scenes")
+    if fmt == "deep" and sum(s["dur"] for s in scenes) > LIMIT[fmt]:
+        raise SystemExit(f"DEEP VIDEO TOO LONG: {sum(s['dur'] for s in scenes):.0f}s, it must run 8-10 minutes (480-599 s): cut narration")
     while sum(s["dur"] for s in scenes) > LIMIT[fmt] and len(scenes) > 3:
         scenes.pop(-2)  # drop the last explanatory scene, keep the outro
     total = sum(s["dur"] for s in scenes)
@@ -176,14 +189,8 @@ def main():
     if ff.wait():
         raise SystemExit("ffmpeg failed")
 
-    # thumbnail: the opening card at full brightness, 1280 px on the long side (YouTube's 2 MB limit)
-    tw, th = (1280, 720) if W >= H else (720, 1280)
-    T = N.Renderer(tw, th)
-    T.auto_fit(N.SCENES["title"], 6, scenes[0]["params"])
-    N.SCENES["title"](T, 3.0, 6, scenes[0]["params"])
-    buf = np.frombuffer(T.frame(), np.uint8).reshape(th, -1)[:, : tw * 4].reshape(th, tw, 4)
-    from PIL import Image
-    Image.fromarray(buf[..., [2, 1, 0]]).save(OUT / "thumbnail.jpg", quality=90)
+    # thumbnail: one real scene, large, on a bright background with a few big words (thumb.py; Sello, 25 Dec 2026)
+    thumb.draw(plan, *((1280, 720) if W >= H else (720, 1280))).save(OUT / "thumbnail.jpg", quality=90)
 
     meta = describe(plan, fmt, title, scenes, total)
     meta["qc"] = qc

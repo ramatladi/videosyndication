@@ -568,7 +568,7 @@ def main(argv):
                     fetch(it['media_url'], it.get('sha256'), tmp)
                 except (urllib.error.URLError, TimeoutError) as e:
                     raise NoSession(f'video download failed: {type(e).__name__}') from None
-                reason = standard_check(tmp, it.get('format', 'video'))
+                reason = standard_check(tmp, 'deep' if it.get('deep') and it['handle'] == '@OnlyNerdsHQ' else it.get('format', 'video'))
                 if reason:   # Sello's 4K narrator-only standard: never upload an old-format file
                     os.remove(tmp)
                     persist(status='WITHDRAWN_OLD_FORMAT', error=reason)

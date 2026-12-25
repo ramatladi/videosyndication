@@ -397,15 +397,15 @@ def _cine_finish(ctx, t):
     g = cairo.RadialGradient(W / 2, H * 0.5, min(W, H) * 0.45, W / 2, H * 0.5, max(W, H) * 0.75)
     g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.55); ctx.set_source(g); ctx.paint()
     fb = fade_black(t)
-    if t < 0.6: fb = max(fb, 1 - t / 0.6)
-    if t > TOTAL - 1.2: fb = max(fb, clamp((t - TOTAL + 1.2) / 1.0))
+    if INTRO > 0 and t < 0.6: fb = max(fb, 1 - t / 0.6)   # Shorts (INTRO 0) show the scene from the first frame
+    if INTRO > 0 and t > TOTAL - 1.2: fb = max(fb, clamp((t - TOTAL + 1.2) / 1.0))
     if fb > 0: ctx.set_source_rgba(0, 0, 0, fb); ctx.paint()
     if LANDSCAPE:
         bar = 68; ctx.rectangle(0, 0, W, bar); ctx.rectangle(0, H - bar, W, bar); ctx.set_source_rgb(0, 0, 0); ctx.fill()
     cine_captions(ctx, t)
 
 def cine_captions(ctx, t):
-    if t < INTRO + 0.2:
+    if INTRO > 0 and t < INTRO + 0.2:
         it = EP.get('intro') or ['']
         a = clamp((t - 0.4) / 0.5) * clamp((INTRO + 0.2 - t) / 0.4)
         ctx.select_font_face('DejaVu Serif', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)

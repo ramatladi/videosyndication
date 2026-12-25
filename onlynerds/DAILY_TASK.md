@@ -2,7 +2,8 @@
 
 Write TODAY's three plans (Africa/Johannesburg date) for Only Nerds (@OnlyNerdsHQ) and push them; GitHub Actions
 renders them in 4K and the Google upload app posts them at 15:00 (Short), 19:00 (video) and 23:00 (Short) SAST.
-Read onlynerds/GUIDE.md first; its identity rules are binding.
+Read onlynerds/GUIDE.md first; its identity rules and its "Titles, thumbnails and the weekly deep video" section
+are binding and override anything different in the task prompt.
 
 1. If onlynerds/plans/<today>/ already has short-1.json, video.json and short-2.json, stop.
 2. Topics: read the Nerd articles straight from the Global Newsflix database with the Cloudflare D1 tool
@@ -20,7 +21,9 @@ Read onlynerds/GUIDE.md first; its identity rules are binding.
    PushNotification that starts "Only Nerds: no videos today", names the step and the exact error.
 3. Write the plans per GUIDE.md "Plan format": short-1 and short-2 with "format": "short" (4-7 scenes, 60-150 s of
    narration, about 150-330 words), video with "format": "long" (9-16 scenes, 3-4.5 min, about 450-650 words).
-   Fill seo_title, summary and keywords for search (GUIDE.md "SEO and description") and give every video scene a
+   SATURDAYS: video is the weekly deep one instead, "format": "deep" (22-28 scenes, 8-10 min, 1,350-1,500 words).
+   Write seo_title short and curious (20-45 characters, "This radar sees inside snow") and a "thumb" for every plan;
+   put the search phrase in summary and keywords (GUIDE.md "SEO and description") and give every video scene a
    chapter name. Only facts the article states; say "a model shows" for theory and name limits honestly. Check every scene type
    and param against nerd3d.py (`python3 -c "import nerd3d as N; print(N.SCENE_GUIDE)"` in onlynerds/). Never
    mention or link the news site, never mention AI.
@@ -28,6 +31,7 @@ Read onlynerds/GUIDE.md first; its identity rules are binding.
    `pip install --break-system-packages cairocffi kokoro-onnx soundfile` and the Kokoro files from setup.sh), take
    frames with ffmpeg and look at them with Read: the picture must match the narration, labels readable and not
    overlapping, nothing cut off. Fix the plan and re-preview if not. Check the length is inside the limits.
+   Look at each thumbnail too: `python3 onlynerds/thumb.py <plan> /tmp/<role>-thumb.jpg`.
    Run the layout check on each plan: `python3 onlynerds/layout_check.py <plan> /tmp/<role>-layout.jpg` (both
    phone and desktop safe areas outlined, every scene at three moments) and look at it with Read: nothing may cross
    the red box, overlap, or be too small to read; change scene params or scene types until it is clean.

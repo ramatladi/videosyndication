@@ -16,7 +16,10 @@ published again; earlier staged items in the old format must never be uploaded.
 - **Exception, the 21 Global Newsflix news editions (Sello, 16 Dec 2026): 1 Short + 1 regular video per edition per
   day**, each covering several stories and long enough to fill most of its limit. Built by `scripts/v3/news.py` in
   `daily-brand-videos`, once a day. The brand channels keep 2 Shorts + 1 video.
-- Shorts at most **2 min 59 s**; regular videos at most **5 min**.
+- **Exception, brand channels (Sello, 25 Dec 2026): up to 2 Shorts + 1 video, and only when the title answers a search people really
+  type** (`daily-brand-videos/scripts/brand_video/demand.py` checks it). An empty brand slot is then correct, not a fault: never fill it.
+- **Only Nerds (Sello, 25 Dec 2026):** every Saturday the regular video is one deep video of **8–10 minutes** (`"format": "deep"`).
+- Shorts at most **2 min 59 s**; regular videos at most **5 min** (the Only Nerds Saturday video: 10 min).
 
 ## Channel-specific (Sello, 12 Dec 2026)
 - **American Hip Hop & R&B (music):** no narrator; the **only text on screen is the song's lyrics** (current line,

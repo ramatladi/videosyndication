@@ -49,7 +49,8 @@ WORK = os.environ.get("WORK", "/tmp/wisewords_work"); os.makedirs(WORK, exist_ok
 
 W, H = (1080, 1920) if FMT == "tall" else (1920, 1080)
 FPS, TOTAL = 30, 175.0
-NFR = int(TOTAL * FPS)
+SHORT = EP.get("format") == "short"   # Sello, 25 Dec 2026: Shorts are one-quote stories of 35-50 s, tall only
+if SHORT and FMT != "tall": sys.exit("SHORTS ARE TALL ONLY")
 
 
 # ---------- timeline ----------
@@ -57,9 +58,17 @@ lines = json.load(open(os.path.join(WORK, "lines.json")))
 speech = sum(l["dur"] for l in lines)
 intro, outro, seg_gap = 1.2, 2.2, 2.0
 n_within = sum(len(s["lines"]) - 1 for s in SEGMENTS)
-gap = (TOTAL - speech - intro - outro - seg_gap * (len(SEGMENTS) - 1)) / n_within
-if gap < 0.35: sys.exit(f"SCRIPT TOO LONG: cut about {round((0.55 - gap) * n_within)} seconds of speech")
-if gap > 1.35: sys.exit(f"SCRIPT TOO SHORT: add about {round((gap - 1.1) * n_within)} seconds of speech")
+if SHORT:
+    intro, outro, seg_gap, gap = 0.15, 0.9, 0.55, 0.3      # the first word is spoken at once
+    fixed = speech + intro + outro + seg_gap * (len(SEGMENTS) - 1)
+    if fixed + gap * n_within > 50: sys.exit(f"SCRIPT TOO LONG: Shorts are 35-50 s; cut about {round(fixed + gap * n_within - 49)} seconds of speech")
+    if fixed + 0.5 * n_within < 35: sys.exit(f"SCRIPT TOO SHORT: Shorts are 35-50 s; add about {round(36 - fixed - 0.5 * n_within)} seconds of speech")
+    gap = max(gap, (35.0 - fixed) / max(1, n_within))
+    TOTAL = round((fixed + gap * n_within) * FPS) / FPS
+NFR = int(round(TOTAL * FPS))
+if not SHORT: gap = (TOTAL - speech - intro - outro - seg_gap * (len(SEGMENTS) - 1)) / n_within
+if not SHORT and gap < 0.35: sys.exit(f"SCRIPT TOO LONG: cut about {round((0.55 - gap) * n_within)} seconds of speech")
+if not SHORT and gap > 1.35: sys.exit(f"SCRIPT TOO SHORT: add about {round((gap - 1.1) * n_within)} seconds of speech")
 t = intro
 for i, l in enumerate(lines):
     if i > 0:
@@ -67,7 +76,7 @@ for i, l in enumerate(lines):
     l["start"] = t; t += l["dur"]; l["end"] = t
 seg_start = {}
 for l in lines:
-    seg_start.setdefault(l["seg"], l["start"] - (0.6 if l["seg"] else intro))
+    seg_start.setdefault(l["seg"], l["start"] - ((0.4 if SHORT else 0.6) if l["seg"] else intro))
 seg_start[0] = 0.0
 seg_starts = [seg_start[i] for i in range(len(SEGMENTS))]
 seg_ends = seg_starts[1:] + [TOTAL]
@@ -96,7 +105,7 @@ def sting(at, notes, dur=1.6, vol=0.10):
     sig = sum(np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt) for f in notes)
     s = int(at * SR); audio[s:s + n] += (vol * env * sig / len(notes)).astype(np.float32)[: len(audio) - s]
 
-sting(0.0, [392.0, 493.9, 587.3], 2.0, 0.16)
+if not SHORT: sting(0.0, [392.0, 493.9, 587.3], 2.0, 0.16)   # a Short opens on Marco's voice
 for si in range(1, len(SEGMENTS)):
     sting(seg_start[si], [587.3, 784.0], 0.8, 0.05)
 sting(TOTAL - 2.0, [293.7, 392.0, 493.9], 2.0, 0.14)
@@ -112,7 +121,7 @@ lvl = rms / ref
 import host as hostmod
 STYLE = os.environ.get("STYLE", "scenes" if reelmod.config() else "studio")
 REEL = reelmod.Reel(FMT, W, H, FPS, TOTAL, SEGMENTS, seg_starts, lines, WORK,
-                    seed=int(re.sub(r"\D", "", os.path.basename(sys.argv[1])) or 0)) if STYLE == "scenes" else None
+                    seed=int(re.sub(r"\D", "", os.path.basename(sys.argv[1])) or 0), shot=4.0 if SHORT else None) if STYLE == "scenes" else None
 HOST = hostmod.config() if (REEL is None and os.environ.get("HOST", "1") != "0") else None
 if REEL is not None:
     json.dump(REEL.shots, open(os.path.join(WORK, f"shots_{FMT}.json"), "w"), indent=1)

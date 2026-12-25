@@ -80,7 +80,8 @@ class Clip:
 
 
 class Reel:
-    def __init__(self, fmt, W, H, fps, total, segments, seg_starts, lines, work, seed=0):
+    def __init__(self, fmt, W, H, fps, total, segments, seg_starts, lines, work, seed=0, shot=None):
+        self.SHOT = shot or SHOT                       # a Short changes picture about every 4 s
         self.cfg, self.fmt, self.W, self.H, self.FPS = config(), fmt, W, H, fps
         self.clips, self.variants = {}, {}
         for group in ("solo", "family"):
@@ -102,7 +103,10 @@ class Reel:
 
     def _plan(self, total, segments, seg_starts, lines, seed):
         rng = random.Random(seed)
-        solo = list(self.cfg["solo"]); rng.shuffle(solo)
+        solo = list(self.cfg["solo"])
+        # Every episode opens on the next scene in the library, so neighbouring uploads never share a cover
+        # (24 Dec 2026: two videos in a row showed the same skydive).
+        opener = solo.pop(seed % len(solo)); rng.shuffle(solo); solo.insert(0, opener)
         # time ranges that must show a family scene: lines spoken by a family member
         fam_lines = [(l["start"], l["end"], l["who"]) for l in lines if l.get("who", "marco") != "marco"]
         seg_scene = [s.get("scene") for s in segments]
@@ -113,11 +117,11 @@ class Reel:
             name = None
             cut = None
             for a, b, who in fam_lines:                       # a family member speaks during this shot
-                if a < t + SHOT + 1.0 and b > t and who in self.clips and who != last:
+                if a < t + self.SHOT + 1.0 and b > t and who in self.clips and who != last:
                     if a - t > 2.5: cut = a - 0.5             # too early: show something else, then cut to them as they speak
                     else: name = who
                     break
-            if name is None and cut is None and seg_scene[si] in self.clips and t - seg_starts[si] < SHOT and seg_scene[si] != last:
+            if name is None and cut is None and seg_scene[si] in self.clips and t - seg_starts[si] < self.SHOT and seg_scene[si] != last:
                 name = seg_scene[si]                          # the segment opens on its family scene
             # never the same scene twice in a row (a cross-fade into its own mirror ghosts)
             if name is None:
@@ -127,7 +131,7 @@ class Reel:
             vs = self.variants.get(name, [name])
             key = vs[n % len(vs)]                             # family members with several scenes take turns
             clip = self.clips[key]
-            length = max(2.0, min(clip.dur - 0.15, SHOT + XFADE))
+            length = max(2.0, min(clip.dur - 0.15, self.SHOT + XFADE))
             # a long clip starts somewhere new each time it is used
             span = max(0.0, clip.dur - 0.15 - length)
             offset = span * ((n * 0.618) % 1.0) if span > 1.0 else 0.0

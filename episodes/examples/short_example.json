@@ -1,0 +1,242 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "format": "short",
+ "id": 9001,
+ "slug": "short-example",
+ "title": "A Study I Just Made Up",
+ "trend": "FORMAT EXAMPLE ONLY: never publish this file",
+ "scene": "kitchen_home",
+ "music": "cinematic",
+ "length_reason": "Short: 35-50 s",
+ "youtube_title": "I told Dad a study says I can open one gift tonight. He made that study up first 🎁",
+ "description": "Jordan has a made-up study for every reason to open one present on Christmas Eve. Dad has a made-up study for every reason to say no. Then Grandma remembers who made up the first one.\n\n#cartoon #animation #funny #family #christmas #shorts",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "christmas eve",
+  "dad",
+  "grandma",
+  "presents"
+ ],
+ "tiktok_caption": "a study i just made up says i can open one gift tonight. dad made it up first #cartoon #animation #funny #family #christmas",
+ "cast": [
+  {
+   "id": "jordan",
+   "name": "Jordan",
+   "kind": "person",
+   "age": "teen",
+   "build": "slim",
+   "skin": "#c68e63",
+   "eyes": "#3a2416",
+   "lashes": true,
+   "freckles": true,
+   "jaw": "soft",
+   "hair": {
+    "style": "bob",
+    "color": "#3b2314"
+   },
+   "outfit": {
+    "top": "#3f8f6b",
+    "top_style": "hoodie",
+    "bottom": "#2f3a4a"
+   },
+   "shoes": "#f4efe6",
+   "label_color": "#7fe0b0",
+   "voice": {
+    "id": "af_nova",
+    "pitch": 1,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "curtis",
+   "name": "Dad Curtis",
+   "kind": "person",
+   "age": "adult",
+   "build": "broad",
+   "skin": "#5a3825",
+   "eyes": "#2a1a10",
+   "jaw": "square",
+   "hair": {
+    "style": "bald_fringe",
+    "color": "#1a1410"
+   },
+   "facial_hair": "moustache",
+   "facial_hair_color": "#1a1410",
+   "glasses": "#222222",
+   "outfit": {
+    "top": "#b23a3a",
+    "top_style": "sweater",
+    "pattern": "stripes",
+    "accent": "#f4efe6",
+    "bottom": "#4a4f5a"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#ff8a7a",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "inez",
+   "name": "Grandma Inez",
+   "kind": "person",
+   "age": "elder",
+   "build": "average",
+   "skin": "#a8724e",
+   "eyes": "#3a2416",
+   "lashes": true,
+   "jaw": "soft",
+   "hair": {
+    "style": "silver_bun",
+    "color": "#d9d6d0"
+   },
+   "glasses": "#7a3fa0",
+   "earrings": "#e8c547",
+   "scarf": "#e8c547",
+   "outfit": {
+    "top": "#2f7f86",
+    "top_style": "coat",
+    "bottom": "#3a3340"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#ffd27a",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": -1,
+    "tempo": 0.95
+   }
+  }
+ ],
+ "lines": [
+  {
+   "scene": "kitchen_home",
+   "spk": "jordan",
+   "text": "People who open one present on Christmas Eve are nicer.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "point",
+   "cast": [
+    "jordan",
+    "curtis"
+   ]
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "curtis",
+   "text": "Says who?",
+   "shot": "CU",
+   "gesture": "cross"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "jordan",
+   "text": "A study I just made up.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug",
+   "after": "ding"
+  },
+  {
+   "scene": "kitchen_home",
+   "spk": "curtis",
+   "text": "People who say new study do the dishes. Old study.",
+   "shot": "CU",
+   "gesture": "hips"
+  },
+  {
+   "scene": "city_street",
+   "spk": "inez",
+   "text": "What are you two arguing about?",
+   "shot": "EST",
+   "cast": [
+    "jordan",
+    "curtis",
+    "inez"
+   ]
+  },
+  {
+   "scene": "city_street",
+   "spk": "jordan",
+   "text": "Grandma, kids who open one tonight live longer. It's a study.",
+   "shot": "CU"
+  },
+  {
+   "scene": "city_street",
+   "spk": "inez",
+   "text": "Your father made that study up in nineteen ninety one.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "after": "record_scratch"
+  },
+  {
+   "scene": "city_street",
+   "spk": "jordan",
+   "text": "Dad! You stole my study!",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "jordan",
+   "text": "Fine. Then you open yours. Read it out loud.",
+   "shot": "EST",
+   "emotion": "love",
+   "gesture": "reach",
+   "cast": [
+    "jordan",
+    "curtis",
+    "inez"
+   ]
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "curtis",
+   "text": "Dads who work double shifts sleep until ten on Christmas.",
+   "shot": "CU",
+   "emotion": "surprised"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "curtis",
+   "text": "According to a study I just made up.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "react": {
+    "jordan": "love"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "curtis",
+   "text": "People who make their dad cry get to open one present.",
+   "shot": "TWO",
+   "emotion": "love"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "jordan",
+   "text": "Please don't be socks.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "clap"
+  },
+  {
+   "scene": "cozy_home",
+   "spk": "inez",
+   "text": "It's socks. It runs in the family.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "after": "rimshot"
+  }
+ ]
+}

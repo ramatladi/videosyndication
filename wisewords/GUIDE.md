@@ -1,5 +1,9 @@
 # Wise Words with Marco Reyes — writing guide
 
+**Two formats from 25 Dec 2026 (Sello):** the 20:00 VIDEO keeps the full 2:55 six-quote story described below; the two SHORTS
+(08:00 and 18:00) are 35–50 second one-quote stories, see "Shorts: 35–50 seconds". This overrides any length, word count or quote
+count in a task prompt.
+
 A recurring story video, **exactly 2:55**, rendered in two versions from the same script:
 `out/wwNNN.mp4` (1080×1920) and `out/wwNNN_yt.mp4` (1920×1080).
 Marco Reyes — a round, jolly, old-school storyteller with a white handlebar moustache, red bow tie,
@@ -13,7 +17,7 @@ LIVE pill or lettering of any kind: Marco's voice carries everything. `render.py
 never add text back.
 
 ## Where episodes go (from ww030, 23 Oct 2026)
-- YouTube channel "Marco Reyes - Mr. Wise Words" (@MrWiseWords, Metricool brand 7614792): from 30 Nov 2026 THREE uploads a day (Sello, 29 Nov 2026; it was six), every one a different episode: 2 Shorts (the 1080×1920 file, YouTube type "short") at 08:00 and 18:00 America/New_York, and 1 regular video (the 1920×1080 file, YouTube type "video") at 20:00. The 12:00 Short, 15:00 video and 22:00 Short are retired: never fill them. Why: at six a day the channel averaged about 20 views an upload, and after 15 Nov most uploads got 1–6 views; fewer, stronger episodes get more of YouTube's test audience each.
+- YouTube channel "Marco Reyes - Mr. Wise Words" (@MrWiseWords, Metricool brand 7614792): from 30 Nov 2026 THREE uploads a day (Sello, 29 Nov 2026; it was six), every one a different episode: 2 Shorts (35–50 s, the 1080×1920 file, YouTube type "short") at 08:00 and 18:00 America/New_York, and 1 regular video (the 1920×1080 file, YouTube type "video") at 20:00. The 12:00 Short, 15:00 video and 22:00 Short are retired: never fill them. Why: at six a day the channel averaged about 20 views an upload, and after 15 Nov most uploads got 1–6 views; fewer, stronger episodes get more of YouTube's test audience each.
 - TikTok + Instagram Reels (Metricool brand everythingyouwant_tv, 7321327): only the video-slot episode, as their 1080×1920 version, at the same time as the YouTube video.
 - Nothing goes to the everythingyouwant_tv YouTube channel any more (episodes up to ww029 stay there).
 - Titles and descriptions never carry #shorts.
@@ -33,6 +37,26 @@ Every run works through these steps in order, before starting new work:
 4. **Leftover hosted files.** Remove files on the media branch belonging to this series that are older than 24 hours, once Metricool has its copy (the post exists) or the item is logged as posted. Leave anything newer: it may belong to a run in progress.
 5. **Refused or held steps.** If hosting, scheduling or any other step is refused or held for approval, do not retry it and do not look for another route around it. Leave the item committed but unposted, so step 1 of the next run picks it up, and send ONE PushNotification naming the step and the exact message.
 
+## Shorts: 35–50 seconds (Sello, 25 Dec 2026)
+Why: the 2:55 Shorts lost most viewers early; the big Shorts channels run 28–58 seconds.
+- `"format": "short"` at the top of the episode JSON, `"speed": 0.92`, **three segments, about 90–115 spoken words**. Working example:
+  `wisewords/examples/ww_short_example.json` (40.8 s). `make.sh` then builds only `out/wwNNN.mp4` (1080×1920); check 35–50 s, not 175.
+  The renderer stops with `SCRIPT TOO LONG` / `SCRIPT TOO SHORT` and the seconds to cut or add.
+  1. Open (2–3 lines): the story's most striking moment first, then who it is and the one problem. No greeting, no "Good evening", no
+     introduction of Marco or the show.
+  2. The turn (3–4 lines): what goes wrong, then the ONE quote spoken in full by someone in the story, then what the person does next.
+  3. Close (1–2 lines): how it ends, in one line that lands. No recap, no lesson list, no "Good night".
+- It is a complete small story, never a trailer for the video or a cut of it. One quote only; the accuracy rule and the rule that no
+  author is ever named apply unchanged. No family question. Pick a different person and problem from that day's video.
+- A resumed Short that never aired and was written at 2:55 is first cut down to this format (same person, one quote), then rendered.
+- Log its real length in EPISODES.md ("SHORT 08:00 ET, 0:42").
+
+## Cover pictures never repeat (Sello, 25 Dec 2026)
+Two videos in a row showed the same skydive. `reel.py` now opens every episode on the next scene in the library (18 in turn, by episode
+number), so neighbouring uploads open on different pictures. For every YouTube post, Short or video, also send
+`"videoCoverMilliseconds": 500` in createScheduledPost so the opening picture is the cover. If Metricool rejects the request with
+VIDEO_THUMBNAIL_NOT_APPLICABLE, send it again without that field.
+
 ## Audience and tone
 - **Audience: the USA, 18+ target.** The show is published as NOT "made for kids".
 - **Keep it very simple** — short sentences and everyday words a 10-year-old could follow — but
@@ -48,7 +72,7 @@ No caption, title, description, tag or spoken line may say or hint that AI or a 
 chose anything. Present every video as our own.
 
 ## Quotes
-- Six quotes per episode, mixing eras and kinds of people (scientists, athletes, writers,
+- Six quotes per video (one per Short), mixing eras and kinds of people (scientists, athletes, writers,
   leaders, philosophers, ancient sayings). Take them from BrainyQuote and other reputable
   quote sources (Wikiquote, Quote Investigator, the original speech, book or interview).
 - **Accuracy rule:** use only quotes whose wording and attribution you can confirm. Check every
@@ -69,7 +93,7 @@ chose anything. Present every video as our own.
   `render.py` (run first by `make.sh`) stops with `QUOTE SOURCE REVEALED` if any author's name appears; rewrite
   that line, never blank out the `author` field to get past it.
 
-## Structure: one story told through six quotes
+## Structure of the 2:55 video: one story told through six quotes
 Do NOT read a quote and then explain it. Marco tells ONE continuous story about one ordinary
 American (a name, a town, a job, one problem) across six chapters. In each chapter something
 happens, the character remembers or hears the quote at that moment, and what they do next

@@ -4,12 +4,28 @@ Sello, 12 Dec 2026: a YouTube channel of code-drawn 3D (and other-dimension) exp
 inventions, **2 Shorts + 1 regular video a day**, published through the Google upload app (YouTube Data API), not
 Metricool. https://www.youtube.com/@OnlyNerdsHQ
 
+## Titles, thumbnails and the weekly deep video (Sello, 25 Dec 2026; overrides any older rule or task prompt)
+- **Title (`seo_title`): short, plain and curious, 20–45 characters** (55 is refused). Say the one surprising thing the way you would tell a
+  friend, in a full short sentence or question: "This radar sees inside snow", "Why galaxies grow bars", "A robot learned this in an hour".
+  No colon, no "|", no "Explained", no "in 3D", no name of a method. It must be exactly true. The search phrase people type goes in the
+  first words of `summary` and first in `keywords`, not in the title.
+- **Thumbnail (`thumb`, required):** `{"scene": 3, "text": "SEES INSIDE SNOW", "at": 0.7}`: the scene's number in this plan, 2–5 big words (at
+  most 26 characters, not a copy of the title) and how far into the scene. `thumb.py` draws that scene large on a bright background.
+  Choose a scene that is a picture by itself (globe, robot, surface, lattice, orbits, vortex, race, star, helix…), not stat, bars, curve or
+  versus. Preview in a second: `python3 onlynerds/thumb.py PLAN.json /tmp/thumb.jpg`, look at it with Read, and at 160 px wide too.
+- **Saturday's video is the weekly deep one: `"format": "deep"`, 8–10 minutes** (480–599 s; refused outside that), in the 19:00 slot in
+  place of the regular video; the two Shorts stay. One big question, 22–28 scenes, **1,350–1,500 words**, at least 9 picture types, a
+  chapter on every scene that starts a new part (6–10 chapters). Build it like a story: the puzzle, why it matters, what people tried,
+  how it works step by step, the evidence, what it can't do yet, what comes next. If one article cannot carry it, use two or three
+  published articles from the same field; never stretch or invent. Its narration (about 8,500 characters) cannot fit YouTube's 5,000-character
+  description, so `make.py` publishes the summary, the chapters and the first sentence of every scene instead of the full script.
+
 ## Identity rules
 - The channel is **Only Nerds only**. Never mention, link, credit or show any news site (Global Newsflix included)
   in narration, on screen, in titles, descriptions or tags. Topics come from https://globalnewsflix.com/nerd/
   articles, but that is never visible.
 - Channel standard (11 Dec 2026): 4K, narrator only (no captions or dictation text on screen), the Only Nerds logo
-  throughout, fits every screen. Short <= 2:59 (2160x3840), video <= 5:00 (3840x2160).
+  throughout, fits every screen. Short <= 2:59 (2160x3840), video <= 5:00 (3840x2160); Saturday's deep video 8–10 min.
 - Every picture is drawn in code (`nerd3d.py`); no AI images, no stock footage. Nothing mentions AI.
 - Uploads are public, not made for kids, AI/altered-content label OFF.
 
@@ -35,11 +51,12 @@ branch (the upload run reports "not signed in yet") and post once the sign-in ex
 ## Plan format
 ```json
 {
- "format": "short" | "long",
+ "format": "short" | "long" | "deep",
  "field": "Physics",
  "url": "<source article URL (kept out of every public text)>",
  "title": "on-screen title card: short, plain (<= 70 chars)",
- "seo_title": "YouTube title: descriptive, main search phrase first, 45-90 chars, honest (no clickbait)",
+ "seo_title": "YouTube title: short, curious, true, 20-45 chars (This radar sees inside snow)",
+ "thumb": {"scene": 3, "text": "2-5 BIG WORDS", "at": 0.7},
  "hook": "first spoken line: a question or surprising fact",
  "summary": "first lines of the description: 1-2 sentences that say what it is, with the main search phrase",
  "keywords": ["6-10 search phrases people type, most important first (become tags + hashtags)"],
@@ -64,7 +81,7 @@ steps). The title card and outro are added automatically.
 `make.py` builds the YouTube text from the plan: title = `seo_title` (+ `#shorts` for Shorts); description = summary,
 an "In this video" keyword line, **chapters** (videos: from each scene's `chapter` and its real start time), the
 **full narration** word for word, a channel line with the subscribe link, and 3-6 hashtags; tags = keywords + topic
-tags. Write `seo_title`, `summary` and `keywords` for search: the exact phrase a curious person would type
+tags. Write `summary` and `keywords` for search: the exact phrase a curious person would type
 (e.g. "graphene phonons explained", "robot learns new task fast"), not jargon only experts use.
 
 ## Quality gate (Sello, 12 Dec 2026: must render well on phones and desktops, nothing overlapping or cut off)
@@ -73,7 +90,7 @@ tags. Write `seo_title`, `summary` and `keywords` for search: the exact phrase a
   Labels never overlap each other and are larger in 16:9 videos so they read on a phone held upright.
 - `stage.py` refuses to stage (so nothing uploads) if: a scene had to shrink below 50%, labels could not be kept
   apart, it is not 4K or too long, there is a black stretch >= 1.5 s or a silent gap >= 4 s, loudness is outside
-  -26..-8 LUFS, the title is not 20-100 chars, any narration line is missing from the description, or anything
+  -26..-8 LUFS, the title is not 20-55 chars, there is no `thumb` text, any narration line is missing from the description, or anything
   mentions the news site. Refusals are written to the media branch as `onlynerds/<DATE>/qc-failures.json`.
 - Also refused: wrong codecs (H.264/yuv420p, AAC, 30 fps), audio and picture lengths differing, a file that is not
   fast-start, a bad thumbnail (1280x720 or 720x1280, under 2 MB), loudness away from -14 LUFS or true peak above

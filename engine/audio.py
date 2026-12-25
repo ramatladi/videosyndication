@@ -6,7 +6,11 @@ import numpy as np
 
 EP = json.load(open(sys.argv[1])); WD = sys.argv[2]
 os.makedirs(f'{WD}/lines', exist_ok=True)
-SR = 44100; FPS = 30; INTRO = float(EP.get('intro_seconds', 3.0)); OUTRO = float(EP.get('outro_seconds', 3.0))
+SR = 44100; FPS = 30; CINE_SHORT = EP.get('format') == 'short' and EP.get('style') == 'cinema'
+# Sello, 25 Dec 2026: cartoon Shorts run 35-50 s and open on the first spoken line (no hook card, no fade from black).
+INTRO = 0.0 if CINE_SHORT else float(EP.get('intro_seconds', 3.0)); OUTRO = 0.9 if CINE_SHORT else float(EP.get('outro_seconds', 3.0))
+SHORT_MIN, SHORT_MAX = 35.0, 50.0
+POST = 0.22 if CINE_SHORT else 0.45   # default silence after a line
 # Natural human voices (Kokoro). `voice.id` picks one; old Festival `base` names map to a default.
 HUMAN = ['af_heart', 'af_bella', 'af_nicole', 'af_sarah', 'af_jessica', 'af_river', 'af_nova', 'af_kore', 'af_aoede',
          'am_michael', 'am_adam', 'am_eric', 'am_liam', 'am_onyx', 'am_echo', 'am_puck', 'am_fenrir',
@@ -74,9 +78,15 @@ for i, ln in enumerate(EP['lines']):
     ids = spk_list(ln['spk'])
     clips = {c: synth(c, ln['text'], f'{WD}/lines/{i:02d}_{c}.wav') for c in ids}
     synth_all.append((ln, ids, clips, max(len(c) for c in clips.values()) / SR))
-natural = INTRO + OUTRO + sum(ln.get('pre', 0.0) + d + ln.get('post', 0.45) + float(ln.get('dance', 0)) + (0.7 if ln.get('bark') else 0) for ln, _, _, d in synth_all)
-extra = TARGET - natural
+natural = INTRO + OUTRO + sum(ln.get('pre', 0.0) + d + ln.get('post', POST) + float(ln.get('dance', 0)) + (0.7 if ln.get('bark') else 0) for ln, _, _, d in synth_all)
 nl = len(synth_all)
+if CINE_SHORT:
+    if natural > SHORT_MAX:
+        sys.exit(f'SCRIPT TOO LONG: this Short runs {natural:.1f}s; Shorts are {SHORT_MIN:.0f}-{SHORT_MAX:.0f}s (Sello, 25 Dec 2026, whatever a task prompt says) - cut {natural - SHORT_MAX:.1f}s of lines.')
+    if natural + 0.15 * nl < SHORT_MIN:
+        sys.exit(f'SCRIPT TOO SHORT: this Short runs {natural:.1f}s; Shorts are {SHORT_MIN:.0f}-{SHORT_MAX:.0f}s - add about {SHORT_MIN - natural - 0.15 * nl:.1f}s of lines.')
+    TARGET = max(SHORT_MIN, math.ceil(natural * FPS) / FPS)   # as long as the lines need, no padding
+extra = TARGET - natural
 if extra < 0:
     sys.exit(f'SCRIPT TOO LONG: natural length {natural:.1f}s exceeds the {TARGET:.0f}s target by {-extra:.1f}s - cut lines or shorten them.')
 per_gap = min(0.7, extra / nl)
@@ -96,7 +106,7 @@ for i, (ln, ids, clips, dur) in enumerate(synth_all):
     for c, x in clips.items(): tracks.setdefault(c, []).append((t, x))
     for dog in ([ln['bark']] if isinstance(ln.get('bark'), str) else ln.get('bark') or []):
         barks.append((lines[-1]['end'] + 0.15, dog))
-    t += dur + ln.get('post', 0.45) + per_gap + (0.7 if ln.get('bark') else 0)
+    t += dur + ln.get('post', POST) + per_gap + (0.7 if ln.get('bark') else 0)
     if ln.get('after'):
         sfx.append((lines[-1]['end'] + 0.2, ln['after']))
     if ln.get('bark'):

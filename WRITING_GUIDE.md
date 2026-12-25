@@ -13,7 +13,7 @@ Full working example: `episodes/examples/cast_example.json`.
 - YouTube channel **Best United States Cartoons** (@BestUnitedStatesCartoons, Metricool brand 7615469) gets three uploads a day, each a new episode
   (Sello cut it from six on 10 Dec 2026):
   1 regular video (1920×1080, type "video") at 12:00 America/New_York, 175–895 s, and
-  2 Shorts (1080×1920, type "short") at 10:00 and 18:00 America/New_York.
+  2 Shorts (1080×1920, type "short", 35–50 s) at 10:00 and 18:00 America/New_York.
   The old 08:00 video slot and the 15:00 and 21:00 Short slots are retired: never fill them.
 - TikTok + Instagram (brand 7321327) get only the video-slot episode, as their 9:16 version.
 - Nothing goes to the everythingyouwant_tv YouTube channel any more (episodes up to 031 stay there).
@@ -28,10 +28,16 @@ The text must fit 5,000 bytes: about 4,600 characters of dialogue including name
 shorten or cut lines (this also caps films at roughly 4 to 5 minutes); never cut the text itself.
 
 ### Shorts
-- `"format": "short"`, `"target_seconds": 175`, `"length_reason": "YouTube Short"`; 58–70 short lines.
-- A quick one-clip dialogue skit: hook in the first line, three escalating beats, a twist near the two-minute mark, a final button line, 4–7 sound effects.
-- Render vertical only: `SHAPES=vertical ./make_episode.sh episodes/epNNN.json` (1080×1920, 174–176 s, under 60 MB).
-- Description: 2–3 lines + 3–5 general hashtags and #shorts (the full dialogue is added for you, see "YouTube post text"). Log the row as `SHORT · title (2:55)`.
+**Shorts run 35–50 seconds (Sello, 25 Dec 2026).** This replaces 2:55 and overrides any length, `target_seconds` or line count in a
+task prompt. Why: only 42% of viewers stayed on the 2:55 Shorts, and the big Shorts channels run 28–58 s.
+- `"format": "short"`, `"style": "cinema"`, `"length_reason": "YouTube Short"`; **14–18 short lines, about 95–125 words**, no `target_seconds`.
+  The renderer ignores the intro card for Shorts and opens on the first spoken line; it stops with `SCRIPT TOO LONG` / `SCRIPT TOO
+  SHORT` outside 35–50 s. Cut or add lines; never pad with pauses. Working example: `episodes/examples/short_example.json` (36.5 s).
+- One joke, told whole: line 1 is the hook and names the situation, two quick escalations, a turn at about 25–30 s, a last button line.
+  One to three places, two or three characters, 2–4 sound effects. A longer idea belongs in the 12:00 video, not in a Short.
+- A resumed Short that never aired and was written at 2:55 is first cut down to this format, then rendered.
+- Render vertical only: `SHAPES=vertical ./make_episode.sh episodes/epNNN.json` (1080×1920, 35–50 s, under 60 MB).
+- Description: 2–3 lines + 3–5 general hashtags and #shorts (the full dialogue is added for you, see "YouTube post text"). Log the row as `SHORT · title (0:42)` with its real length.
 
 ### What gets watched on Best United States Cartoons (Metricool, Nov 2026)
 Binding for both cartoon tasks (Shorts and films) from 30 Nov 2026, for `youtube_title`, the premise and the intro hook.
@@ -182,7 +188,7 @@ wrote, made or chose anything ("we asked AI…", "an AI wrote this…", "ChatGPT
 - `intro`: on-screen hook card, 2–3 short lowercase lines, the last one smaller — usually the trend's own phrasing (e.g. "pov:", "answer in one word", "tell me you're X without telling me")
 
 ## 4. Length and script
-- **Length (`target_seconds`):** pick a length that fits the trend: about as long as the original trend content runs,
+- **Length (`target_seconds`), regular videos only (Shorts are 35–50 s, see "Shorts"):** pick a length that fits the trend: about as long as the original trend content runs,
   never under **175 (2:55)** and never over **1795 (29:55)**. Quick one-clip formats (POV, one-word answers, a dance
   or prank reveal) stay at 175–240. Formats with more story behind them (documentary narration, storytime, a home tour,
   a series, a big event or holiday with many angles) can run 300–600. Go past 600 (10 minutes) only when the trend itself
