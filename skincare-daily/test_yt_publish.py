@@ -218,6 +218,21 @@ def main():
     retry = subprocess.run(targeted, env=env3, capture_output=True, text=True)
     assert retry.returncode == 0 and STATE['uploads'] == n_base + 4, (retry.stdout, retry.stderr)
 
+    # A cut-off title is held with its reason and nothing is sent; the corrected manifest goes up on the next run.
+    path, ledger = os.path.join(dv, 'manifest.json'), os.path.join(dv, 'receipt-ledger.json')
+    data, book = json.load(open(path)), json.load(open(ledger))
+    extra = dict(vit, slug='vra950', title='Senior nurse in Austin, bookings in July: a')
+    data['items'].append(extra)
+    book['items'].append({'manifest_slug': 'vra950', 'status': 'staged_awaiting_youtube_receipt', 'youtube_id': None})
+    json.dump(data, open(path, 'w')); json.dump(book, open(ledger, 'w'))
+    held = subprocess.run(cmd + ['--dirs', 'veritas'], env=env3, capture_output=True, text=True)
+    receipt = json.load(open(os.path.join(dv, 'yt', 'vra950.json')))
+    assert held.returncode == 1 and STATE['uploads'] == n_base + 4, (held.stdout, held.stderr)
+    assert receipt['status'] == 'HELD_EDITORIAL' and "ends in 'a'" in receipt['error'], receipt
+    extra['title'] = 'Senior nurse job in Austin'; json.dump(data, open(path, 'w'))
+    freed = subprocess.run(cmd + ['--dirs', 'veritas'], env=env3, capture_output=True, text=True)
+    assert freed.returncode == 0 and STATE['uploads'] == n_base + 5, (freed.stdout, freed.stderr)
+
     print('ALL TESTS PASSED')
 
 
