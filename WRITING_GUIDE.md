@@ -110,7 +110,7 @@ old sets below belong to Best Earthly Memes and must not be used here any more; 
 be clearly different. Aim for a feature-film feel: hilarious where it's funny, touching where it's emotional.
 Full example: `episodes/examples/cinema_example.json` ("Coming Home").
 
-**Places (`scene`, set per line — move between at least 3, mixing indoor and outdoor):**
+**Places (`scene`, set per line — move between at least 3, mixing indoor and outdoor; a Short uses one to three):**
 outdoor `beach` (ocean, waves, sailboat, gulls, kite, beach ball), `snowy_street` (houses with lights, snowfall, passing
 cars with headlights), `city_street` (traffic both ways, traffic light, shops, pedestrians), `park` (swings, slide, a dog
 chasing a ball), `train_station` (a train pulls in with passengers, then leaves; station clock; travellers);
