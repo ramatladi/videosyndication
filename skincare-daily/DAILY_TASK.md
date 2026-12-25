@@ -108,7 +108,7 @@ whose listing doesn't name its contents. Never take kit contents from another pr
    `python3 skincare-daily/sk.py ingest DATE <bundle paths>` (SHA-256 checked per image).
 5. **Look at the images**: build a labelled contact sheet per 6 products from `skwork/DATE/img` and view it. Add any
    before/after, clinical-claim, percentage, review/quote, award or person-of-note image to `skwork/DATE/skip.json`
-   (file names). The packshot must show the exact product and size. Use index 00 unless the dated
+   (exact file names as in `img/`, extension included: some store images are `.jpg`, not `.png`). The packshot must show the exact product and size. Use index 00 unless the dated
    review in `skincare-daily/reviews/` specifies a verified plain shot from that exact listing. For the 13 December
    2026 batch the approved clear 30 mL bottle for SKU 111508 replaces a default image containing promotional text.
    The review selects source images by SKU and SHA-256 for scenes and thumbnails. Reject any outdated packshot,

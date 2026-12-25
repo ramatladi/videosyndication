@@ -308,7 +308,8 @@ def planheal(date, catalog, media):
 def replan(date, media):
     """Slots that `write` could not fill (kit/text/overlap problems) get the next product; everything else stays."""
     w = f'{WORK}/{date}'; pl = json.load(open(f'{w}/plan.json')); probs = json.load(open(f'{w}/write_problems.json'))
-    probs = [p for p in probs if 'fewer than 2 store images' not in p['problem']]  # missing images: run fetchjs again, don't ban the product
+    # missing images (the slot's or a Cape Town companion's): run fetchjs again, don't ban the product (25 Dec 2026)
+    probs = [p for p in probs if not re.search(r'fewer than 2 store images|^companion .* has no reviewed packshot', p['problem'])]
     if not probs: return 0
     bad = {(p['item']['domain'], p['item']['slot']) for p in probs}
     ban = json.load(open(f'{w}/banned.json')) if os.path.exists(f'{w}/banned.json') else {}
