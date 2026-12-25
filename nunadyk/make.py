@@ -120,21 +120,25 @@ def _cards(R, t, p, reveal):
     # extra lines grow upwards too: sit a long question a little lower for a clear gap under the ring
     tall = len(p.get("question", "")) > (80 if wide else 42)
     q_y = (0.36 if tall else 0.35) if wide else (0.284 if tall else 0.275)
-    R.screen_text(p.get("question", ""), 0.5 if wide else 0.45, q_y, q_size,
+    # R.cx already centres phone cards on the safe area, so x = 0.5 (not 0.45) keeps text off its left edge
+    R.screen_text(p.get("question", ""), 0.5, q_y, q_size,
                   "white", N.grow(t, 0.1, 0.5), pill=False, weight="Bold", max_width=0.84 if wide else 0.62)
     # long answers would wrap to three lines in the 2x2 grid and run into the row below: one column instead
-    one_col = wide and max((len(o) for o in opts), default=0) > 28
+    longest = max((len(o) for o in opts), default=0)
+    one_col = wide and longest > 28
+    # long answers on a phone card get a smaller pill, so it stays inside the safe area
+    phone_size = 0.058 if longest <= 16 else 0.050
     for i, o in enumerate(opts):
         if one_col:
             x, y, mw = 0.5, 0.535 + 0.098 * i, 0.86
         elif wide:
             x, y, mw = (0.29 if i % 2 == 0 else 0.71), (0.56 if i < 2 else 0.73), 0.4
         else:
-            x, y, mw = 0.45, 0.41 + 0.088 * i, 0.74
+            x, y, mw = 0.5, 0.41 + 0.088 * i, 0.74
         color = "white"
         if reveal:
             color = "green" if i == ans else "grey"
-        R.screen_text(f"{'ABCD'[i]}.  {o}", x, y, 0.046 if one_col else (0.052 if wide else 0.058), color,
+        R.screen_text(f"{'ABCD'[i]}.  {o}", x, y, 0.046 if one_col else (0.052 if wide else phone_size), color,
                       N.grow(t, 0.4 + 0.25 * i, 0.4) * (1.0 if not reveal or i == ans else 0.55),
                       pill=True, weight="Bold" if reveal and i == ans else "SemiBold", max_width=mw)
 
@@ -239,6 +243,26 @@ def tts(text):
 
 
 M.validate, M.describe, M.tts = validate, describe, tts
+
+
+def _nuna_thumb(plan, tw, th):
+    """Nuna Gaming thumbnail: the opening "Did you know?" card with the Nuna badge, at full brightness (as before
+    25 Dec 2026). The Only Nerds engine's bright thumbnail (onlynerds/thumb.py) carries the Only Nerds wordmark."""
+    import numpy as np
+    from PIL import Image
+    params = validate(plan)[2][0]["params"]
+    T = N.Renderer(tw, th)
+    T.auto_fit(N.SCENES["title"], 6, params)
+    N.SCENES["title"](T, 3.0, 6, params)
+    buf = np.frombuffer(T.frame(), np.uint8).reshape(th, -1)[:, : tw * 4].reshape(th, tw, 4)
+    return Image.fromarray(buf[..., [2, 1, 0]].copy())
+
+
+class _Thumb:
+    draw = staticmethod(_nuna_thumb)
+
+
+M.thumb = _Thumb
 
 if __name__ == "__main__":
     M.main()

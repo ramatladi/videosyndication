@@ -1,0 +1,80 @@
+{
+ "format": "short",
+ "audience": "working",
+ "date": "2026-12-25",
+ "rev": 1,
+ "title": "The first webcam watched a coffee pot",
+ "seo_title": "What Did the First Webcam Show? The Cambridge Coffee Pot, a Tech History Fact and Quiz",
+ "hook": "Did you know the world's first webcam was pointed at a coffee pot?",
+ "summary": "Tech history facts for working life: the first webcam watched a coffee pot. In 1991 computer scientists at the University of Cambridge pointed a camera at the coffee pot in the Trojan Room so they could check it was full before walking down the corridor; in November 1993 the picture went on the web, making it the first webcam, and it was switched off in 2001. Then try a quick quiz question.",
+ "keywords": [
+  "what did the first webcam show",
+  "first webcam coffee pot",
+  "Trojan Room coffee pot Cambridge",
+  "history of the webcam",
+  "internet history facts",
+  "tech facts for work",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-25/",
+ "sources": [
+  {
+   "name": "Guinness World Records",
+   "url": "https://www.guinnessworldrecords.com/world-records/114885-first-webcam"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "chip",
+   "params": {
+    "label": "Trojan Room camera"
+   },
+   "say": "In nineteen ninety-one, computer scientists at the University of Cambridge had a problem. Their coffee pot was in the Trojan Room, down the corridor. So they pointed a camera at it."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "Full pot",
+    "right": "Empty pot",
+    "left_value": 2,
+    "right_value": 1
+   },
+   "say": "The picture showed up on their computers. Now they could check that the pot was full before they walked all the way down the corridor, and nobody had to find an empty pot."
+  },
+  {
+   "type": "network",
+   "params": {},
+   "say": "In November nineteen ninety-three, the picture went on the web, making it the first webcam. It kept watching that coffee until it was switched off in two thousand and one. Now, a quick question for you."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "What did the world's first webcam show?",
+    "options": [
+     "A coffee pot",
+     "A busy street",
+     "A fish tank",
+     "The weather outside"
+    ],
+    "answer": 0
+   },
+   "say": "What did the world's first webcam show? Was it a coffee pot, a busy street, a fish tank, or the weather outside? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "What did the world's first webcam show?",
+    "options": [
+     "A coffee pot",
+     "A busy street",
+     "A fish tank",
+     "The weather outside"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is A coffee pot. The Trojan Room camera at Cambridge showed whether the coffee pot was full, and went on the web in nineteen ninety-three."
+  }
+ ]
+}
