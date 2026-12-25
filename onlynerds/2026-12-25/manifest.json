@@ -297,9 +297,11 @@
    "source_url": "https://globalnewsflix.com/f/fccf580319209298/new-tool-lets-genome-files-keep-every-letter-while-shrinking-in-size",
    "field": "Genetics",
    "seconds": 115.5,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.031
+   "status": "ready",
+   "review": "passed",
+   "speech_error_rate": 0.031,
+   "review_notes": "independent review pass: all scenes A>=4 C>=4 H>=3, facts match article",
+   "reviewed_at": "2026-12-25T05:10+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -337,9 +339,11 @@
    "source_url": "https://globalnewsflix.com/f/e16c002cee33a720/lane-changing-choices-can-reshape-traffic-flow",
    "field": "Transportation",
    "seconds": 99.5,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.012
+   "status": "ready",
+   "review": "passed",
+   "speech_error_rate": 0.012,
+   "review_notes": "independent review pass: all scenes A>=4 C>=3 H>=3, facts match article",
+   "reviewed_at": "2026-12-25T05:10+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -379,9 +383,11 @@
    "source_url": "https://globalnewsflix.com/f/002db83b83ddc38c/proofs-confirm-stable-paths-for-three-body-systems",
    "field": "Astronomy & Space",
    "seconds": 250.1,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.022
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.022,
+   "review_notes": "scene 13: equal-size versus spheres carry no information (Helpful 2); third review fail after two fix rounds, left rejected",
+   "reviewed_at": "2026-12-25T05:10+02:00"
   }
  ]
 }
