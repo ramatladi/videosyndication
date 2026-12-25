@@ -1,0 +1,103 @@
+{
+ "format": "short",
+ "field": "Transportation",
+ "url": "https://globalnewsflix.com/f/e16c002cee33a720/lane-changing-choices-can-reshape-traffic-flow",
+ "title": "How lane changes reshape traffic",
+ "seo_title": "Risky lane changes matter most in jams",
+ "thumb": {
+  "scene": 3,
+  "text": "LANE CHANGES MATTER",
+  "at": 0.7
+ },
+ "hook": "One lane change looks harmless. Thousands of them can change how a whole road flows.",
+ "summary": "Lane changing and traffic jams: a simulation study of automated cars that copy human lane-changing found that how much risk a driver accepts matters most for traffic when the road is congested.",
+ "keywords": [
+  "lane changing traffic",
+  "self-driving car lane change",
+  "traffic jams explained",
+  "automated vehicles traffic",
+  "stop and go traffic",
+  "traffic flow simulation",
+  "driver behavior"
+ ],
+ "scenes": [
+  {
+   "type": "curve",
+   "params": {
+    "kind": "sine",
+    "cycles": 4,
+    "x_start": "time",
+    "x_label": "later",
+    "y_label": "speed",
+    "markers": [
+     {
+      "x": 0.3,
+      "label": "stop-and-go"
+     }
+    ]
+   },
+   "say": "A lane change can make nearby drivers brake or lose speed, and many changes add up. Well timed, they balance speeds across lanes. Badly timed, they can cut flow through a bottleneck as congestion begins, or start stop-and-go traffic."
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "want a better lane",
+     "check the gap",
+     "change or wait"
+    ],
+    "label": "lane change choice"
+   },
+   "say": "Automated cars will have to make these choices too. Researchers split a voluntary lane change into two traits. Gain sensitivity is how strongly a driver chases better conditions. Risk tolerance is how willing they are to accept a riskier gap."
+  },
+  {
+   "type": "network",
+   "params": {
+    "layers": [
+     2,
+     4,
+     3
+    ],
+    "labels": [
+     "2 traits",
+     "4 styles",
+     "3 measures"
+    ]
+   },
+   "say": "Using real-world vehicle paths, they learned the two traits separately and combined them into four driving styles. Then they tested them in traffic simulations, changing how busy the road was and how many cars were automated, and measured stability, safety and efficiency."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "labels": [
+     "gain alone",
+     "gain with risk",
+     "risk"
+    ],
+    "unit": "",
+    "hide_values": true
+   },
+   "say": "In congestion, risk tolerance had the clearest effects on all three. Gain seeking mattered mainly through how it combined with risk."
+  },
+  {
+   "type": "particles",
+   "params": {
+    "mode": "split"
+   },
+   "say": "A surprise: one model that pooled all human behavior together often did as badly as the least favorable styles in congestion, instead of landing in the middle. And results depended on why a lane change happened, not just how often."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "1 rule",
+    "label": "change lanes only for a clear speed gain"
+   },
+   "say": "A simple rule, change lanes only for a clear speed advantage, could benefit traffic. So automated cars may do best by picking which human habits to copy, and checking their wider effects."
+  }
+ ]
+}

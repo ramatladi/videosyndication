@@ -1,0 +1,87 @@
+{
+ "format": "short",
+ "field": "Genetics",
+ "url": "https://globalnewsflix.com/f/fccf580319209298/new-tool-lets-genome-files-keep-every-letter-while-shrinking-in-size",
+ "title": "Shrinking DNA files without losing a letter",
+ "seo_title": "Shrinking DNA files without losing a letter",
+ "thumb": {
+  "scene": 1,
+  "text": "EVERY LETTER KEPT",
+  "at": 0.6
+ },
+ "hook": "Genome files are enormous, and some tools that shrink them quietly throw letters away.",
+ "summary": "DNA data compression without losing a letter: a tool called GenZ separates the rare extra letters in genome files from the common A, C, G and T bases, so files shrink while every character comes back exactly.",
+ "keywords": [
+  "dna data compression",
+  "genome file compression",
+  "FASTQ compression",
+  "FASTA compression",
+  "lossless compression",
+  "genome sequencing data",
+  "bioinformatics",
+  "IUPAC nucleotide code"
+ ],
+ "scenes": [
+  {
+   "type": "helix",
+   "params": {
+    "highlight": true,
+    "label": "A, C, G, T"
+   },
+   "say": "Genomes are mostly written with four letters, A, C, G and T. Sequencing now produces so much of this data that institutions spend millions of dollars storing and moving it, and public repositories hold hundreds of petabytes more."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "A C G T only",
+    "right": "the full letter code",
+    "mode": "size",
+    "left_value": 4,
+    "right_value": 15
+   },
+   "say": "But genome files use more than four letters. A standard code adds extra ones that mark uncertainty, or several possible bases at one spot. Many compression tools accept only A, C, G and T, or those plus N. Some crash on anything else, and others silently drop the extra letters, so data is lost."
+  },
+  {
+   "type": "particles",
+   "params": {
+    "mode": "split"
+   },
+   "say": "The new tool, called GenZ, separates the two. Most of the data is standard bases, and the unusual letters are only a small share, so GenZ pulls them out and handles them on their own."
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "rewrite",
+     "compress",
+     "restore exactly"
+    ],
+    "label": "lossless round trip"
+   },
+   "say": "In one mode, GenZ rewrites a file into a standard form that existing tools can compress, then later restores the original exactly. In tests, it turned every case where five tools lost data into a fully lossless round trip. The cost was at most thirteen percent more run time."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     4.26,
+     8.95
+    ],
+    "labels": [
+     "FASTA files",
+     "FASTQ files"
+    ],
+    "unit": "x"
+   },
+   "say": "In its other mode, GenZ is a compressor by itself, packing each base into just two bits. It made FASTA files up to four point two six times smaller, and FASTQ files up to eight point nine five times smaller."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "37x",
+    "label": "faster with a second stage"
+   },
+   "say": "Adding a second, standard packing stage pushed those to four point five six and ten point two times, and on FASTA files it ran up to thirty seven times faster than that second tool alone. Smaller files, and every letter kept."
+  }
+ ]
+}

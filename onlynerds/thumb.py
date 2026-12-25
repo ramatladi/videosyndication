@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 import nerd3d as N
 
 # scenes that make a picture on their own, best first; text-only scenes (stat, versus) come last
-PICTURES = ["robot", "vortex", "globe", "lattice", "surface", "orbits", "helix", "lorenz", "star", "race", "cone", "shells", "network",
+PICTURES = ["threebody", "robot", "vortex", "globe", "lattice", "surface", "orbits", "helix", "lorenz", "star", "race", "cone", "shells", "network",
             "molecule", "cells", "wave", "signals", "dimensions", "chip", "particles", "trace", "tally", "loop", "curve", "bars", "versus", "stat"]
 # (glow, middle, edge): saturated but dark enough at the edges for white text and light-coloured objects
 GROUNDS = [((0.55, 0.42, 1.0), (0.30, 0.13, 0.86), (0.13, 0.03, 0.48)), ((0.98, 0.42, 0.55), (0.80, 0.09, 0.36), (0.38, 0.02, 0.24)),

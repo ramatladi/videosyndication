@@ -1456,7 +1456,101 @@ def s_vortex(R, t, dur, p):
         R.label((0, 0, 2.5), p.get("label") or ("weak vortex" if w > 0.5 else "strong vortex"), c, 0.034)
 
 
-SCENES = {"signals": s_signals, "lorenz": s_lorenz, "trace": s_trace, "vortex": s_vortex, "loop": s_loop, "race": s_race, "tally": s_tally, "star": s_star,
+def _nb_acc(X, m, soft=1e-4):
+    d = X[None, :, :] - X[:, None, :]
+    r3 = (np.sum(d * d, -1) + soft) ** 1.5
+    np.fill_diagonal(r3, np.inf)
+    return np.sum(m[None, :, None] * d / r3[:, :, None], 1)
+
+
+@lru_cache(maxsize=6)
+def _threebody(kind, steps=6000, dt=0.002, soft=1e-4):
+    """Equal masses, G = 1, integrated with RK4 from real starting values. 'eight': the Moore / Chenciner-Montgomery
+    figure-eight (period about 6.326); 'eight_kick': the same with two bodies moved 0.03 apart; 'chaos' and 'chaos2':
+    an arbitrary start (an uneven triangle turning slowly) and the same start with one body moved by 0.001."""
+    m = np.ones(3)
+    if kind.startswith("eight"):
+        x1 = np.array([0.97000436, -0.24308753]); v3 = np.array([-0.93240737, -0.86473146])
+        X = np.array([x1, -x1, [0.0, 0.0]]); V = np.array([-v3 / 2, -v3 / 2, v3])
+        if kind == "eight_kick":
+            X = X + np.array([[0.03, 0.0], [-0.03, 0.0], [0.0, 0.0]])
+    else:
+        X = np.array([[1.0, 0.3], [-0.8, 0.6], [0.1, -0.9]]); X = X - X.mean(0)
+        V = 0.4 * np.stack([-X[:, 1], X[:, 0]], 1)  # a slow spin, zero total momentum
+        if kind == "chaos2":
+            X = X + np.array([[0.001, 0.0], [0, 0], [0, 0]])
+        steps, dt, soft = 16000, 0.001, 1e-3
+    out = []
+    for _ in range(steps):
+        a1 = _nb_acc(X, m, soft)
+        a2 = _nb_acc(X + dt / 2 * V, m, soft); v2 = V + dt / 2 * a1
+        a3 = _nb_acc(X + dt / 2 * v2, m, soft); v3_ = V + dt / 2 * a2
+        a4 = _nb_acc(X + dt * v3_, m, soft); v4 = V + dt * a3
+        X = X + dt / 6 * (V + 2 * v2 + 2 * v3_ + v4)
+        V = V + dt / 6 * (a1 + 2 * a2 + 2 * a3 + a4)
+        out.append(X.copy())
+    return np.array(out)
+
+
+def _tb_draw(R, t, kind, off=0.0, scale=1.25, rate=380, tail=900, ghost=None, alpha=1.0, colors=("cyan", "amber", "violet"), small=False):
+    P = _threebody(kind)
+    m = min(len(P) - 1, int(t * rate))
+    to3 = lambda q: np.stack([q[..., 0] * scale + off, np.zeros(q.shape[:-1]), -q[..., 1] * scale], -1)
+    if ghost is not None:
+        G = to3(_threebody(ghost)[:3200:8, 0])
+        for a, b in zip(G, G[1:]):
+            R.line(a, b, "grey", 0.008, 0.35)
+    lo = max(0, m - tail)
+    for j in range(3):
+        Q = to3(P[lo:m + 1:6, j])
+        for i in range(len(Q) - 1):
+            R.line(Q[i], Q[i + 1], colors[j], 0.02 if small else 0.026, alpha * (0.15 + 0.85 * i / max(1, len(Q) - 1)))
+        R.sphere(to3(P[m, j]), 0.1 if small else 0.13, colors[j], alpha, glow=True)
+    return to3(P[m])
+
+
+def s_threebody(R, t, dur, p):
+    """Three equal masses moving under their own gravity, integrated from real starting values (top-down in a flat
+    plane). "mode": 'eight' (the famous figure-eight: all three chase each other along one closed curve, a
+    choreography), 'nudge' (the figure-eight beside a copy started slightly off: a stable orbit, the nudged
+    bodies stay close to the same curve), 'chaos' (an unstable start beside the same start moved by 0.001: the two runs
+    soon look nothing alike). Optional "label"."""
+    R.set_camera(yaw=0.25 * math.sin(0.18 * t), pitch=1.0 + 0.08 * math.sin(0.2 * t), dist=6.4)
+    mode = p.get("mode", "eight")
+    wide = R.W >= R.H
+    if mode == "eight":
+        _tb_draw(R, t, "eight", 0, 1.9, ghost="eight", rate=min(330, 5900 / max(1.0, dur)))
+        R.label((0, 0, 1.6), p.get("label", "three bodies, one path"), "white", 0.032)
+    elif mode == "nudge":
+        dx = 1.7 if wide else 0.0
+        if wide:
+            _tb_draw(R, t, "eight", -dx, 1.35, ghost="eight", small=True)
+            _tb_draw(R, t, "eight_kick", dx, 1.35, ghost="eight", small=True)
+            R.label((-dx, 0, 1.2), "exact start", "cyan", 0.03)
+            R.label((dx, 0, 1.2), "start nudged", "amber", 0.03)
+        else:
+            _tb_draw(R, t, "eight", 0, 1.5, ghost="eight", alpha=0.35, colors=("grey", "grey", "grey"), small=True)
+            _tb_draw(R, t, "eight_kick", 0, 1.5, small=True)
+            R.label((0, 0, 1.45), "nudged start stays close", "amber", 0.03)
+        if p.get("label"):
+            R.label((0, 0, -1.35), p["label"], "white", 0.03)
+    else:  # chaos
+        dx = 1.75 if wide else 0.0
+        dz = 0.0 if wide else 1.15
+        rate = 15500 / max(1.0, dur)
+        _tb_draw(R, t, "chaos", -dx, 0.85, rate=rate, tail=2200, small=True)
+        if wide:
+            _tb_draw(R, t, "chaos2", dx, 0.85, rate=rate, tail=2200, small=True)
+            R.label((-dx, 0, -1.6), "start A", "white", 0.03)
+            R.label((dx, 0, -1.6), "A moved 0.001", "white", 0.03)
+        else:
+            _tb_draw(R, t, "chaos2", 0, 0.85, rate=rate, tail=2200, alpha=0.6, colors=("pink", "green", "orange"), small=True)
+            R.label((0, 0, -1.6), "two starts 0.001 apart", "white", 0.03)
+        if p.get("label"):
+            R.label((0, 0, 1.75), p["label"], "white", 0.03)
+
+
+SCENES = {"threebody": s_threebody, "signals": s_signals, "lorenz": s_lorenz, "trace": s_trace, "vortex": s_vortex, "loop": s_loop, "race": s_race, "tally": s_tally, "star": s_star,
     "title": s_title, "outro": s_outro, "lattice": s_lattice, "cone": s_cone, "surface": s_surface, "curve": s_curve,
     "bars": s_bars, "stat": s_stat, "versus": s_versus, "molecule": s_molecule, "orbits": s_orbits, "helix": s_helix,
     "network": s_network, "particles": s_particles, "globe": s_globe, "shells": s_shells, "robot": s_robot,

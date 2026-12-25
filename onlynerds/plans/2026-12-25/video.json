@@ -1,0 +1,151 @@
+{
+ "format": "long",
+ "field": "Astronomy & Space",
+ "url": "https://globalnewsflix.com/f/002db83b83ddc38c/proofs-confirm-stable-paths-for-three-body-systems",
+ "title": "Proving which three-body orbits are stable",
+ "seo_title": "These three-body orbits are proven stable",
+ "thumb": {
+  "scene": 1,
+  "text": "THREE BODIES, ONE PATH",
+  "at": 0.7
+ },
+ "hook": "Three bodies pulling on each other with gravity is one of the hardest problems in physics. Yet some of their paths repeat, again and again.",
+ "summary": "The three-body problem explained in 3D: researchers proved that 154 spatial three-body orbits are stable, including five choreographies where all three bodies share one path, and found that 75 of 185 catalogued orbits were actually unstable.",
+ "keywords": [
+  "three body problem explained",
+  "three body problem",
+  "figure eight orbit",
+  "stable orbits",
+  "periodic orbits",
+  "KAM theory",
+  "celestial mechanics",
+  "orbital mechanics",
+  "chaos in physics"
+ ],
+ "scenes": [
+  {
+   "type": "threebody",
+   "params": {
+    "mode": "eight",
+    "label": "three bodies, one path"
+   },
+   "chapter": "The three-body problem",
+   "say": "Here are three equal masses, pulling on each other with gravity alone. Working out how they move is the famous three-body problem, and most starting points lead to tangled, hard to predict motion. But a few special starts repeat. This one is the figure-eight: all three bodies chase each other around one closed curve."
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "start",
+     "one lap",
+     "same place, same speed"
+    ],
+    "label": "periodic orbit"
+   },
+   "chapter": "Periodic orbits",
+   "say": "Paths like this are called periodic orbits. After one lap, every body is back where it began, moving the same way, so the whole dance starts again. Periodic orbits have long helped researchers study this problem, because they are fixed landmarks in motion that is otherwise hard to follow."
+  },
+  {
+   "type": "dimensions",
+   "params": {
+    "stop": 3,
+    "labels": true
+   },
+   "chapter": "From flat to 3D",
+   "say": "The figure-eight lives in a flat plane. It was first found by computer by Moore, and later proved to exist by Chenciner and Montgomery. The new work goes up a dimension, to spatial orbits, where the three bodies can also move up and down through full three-dimensional space."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "185",
+    "label": "orbits listed as stable"
+   },
+   "chapter": "A catalogue to check",
+   "say": "Earlier computer searches reported many possible spatial orbits. One catalogue, by Li and Liao in twenty twenty six, listed one hundred eighty five equal-mass solutions as linearly stable. The team set out to check each one."
+  },
+  {
+   "type": "threebody",
+   "params": {
+    "mode": "nudge"
+   },
+   "chapter": "What stable means",
+   "say": "So what does stable mean? Give an orbit a tiny push. If the orbit is linearly stable, small disturbances stay small instead of growing. On the right, a copy of the figure-eight starts slightly off, and it keeps tracing nearly the same curve as the original."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "linear test",
+    "right": "KAM test",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 2
+   },
+   "chapter": "A stricter test",
+   "say": "There is also a stricter test, called KAM stability, after Kolmogorov, Arnold and Moser. It asks whether the nearby motion includes a whole family of paths that wind around the orbit without repeating. The team used validated calculations to check, for every orbit, that it really exists, and whether small changes grow or stay bounded."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     75,
+     110
+    ],
+    "labels": [
+     "unstable",
+     "stable entries"
+    ],
+    "unit": ""
+   },
+   "chapter": "The verdict",
+   "say": "The verdict was mixed. An orbit really does exist near every starting point in the catalogue. But seventy five of the one hundred eighty five were actually unstable. One hundred ten entries passed. They turned out to be one hundred eight distinct orbits, each proved both linearly and KAM stable."
+  },
+  {
+   "type": "threebody",
+   "params": {
+    "mode": "chaos",
+    "label": "an unstable start"
+   },
+   "chapter": "Almost stable",
+   "say": "Unstable means a small difference grows. Here, two runs of the same three bodies start just one thousandth apart, and soon they no longer match. Some of the unstable candidates in the catalogue come extremely close to looking stable. Their small differences may take trillions of orbital periods to grow."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "154",
+    "label": "stable spatial orbits"
+   },
+   "chapter": "154 stable orbits",
+   "say": "The team also went looking for new ones. They proved four representative orbits from the rotating figure-eight family stable, and certified forty two more spatial orbits. In total, one hundred fifty four distinct spatial orbits were proved both linearly and KAM stable."
+  },
+  {
+   "type": "threebody",
+   "params": {
+    "mode": "eight",
+    "label": "a choreography: one shared curve"
+   },
+   "chapter": "Choreographies",
+   "say": "Five of those stable orbits are inertial choreographies. In a choreography, all three bodies travel along one shared closed curve, one after another, just like the figure-eight you saw at the start."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "48",
+    "label": "orbits stay stable as masses change"
+   },
+   "chapter": "Unequal masses",
+   "say": "Real bodies are rarely identical, so the researchers also changed the masses. They proved that forty eight orbits stay linearly stable across specified ranges of mass, and they give explicit boundaries where that stability ends."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "equal masses",
+    "right": "one nearly 2x heavier",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 2
+   },
+   "chapter": "What it means",
+   "say": "One family even stays stable when one body is nearly twice as massive as either companion. So instead of a list of orbits that only looked stable in simulations, there is now a set that is proved stable, and a warning that some catalogued ones were not."
+  }
+ ]
+}
