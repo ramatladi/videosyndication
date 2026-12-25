@@ -32,6 +32,9 @@ published again; earlier staged items in the old format must never be uploaded.
   no subtitles, no caption files). Every upload must look and sound different: `veritas/render4k.py` picks the
   palette, animated background, layout, card style, motion, fonts and music per job (see its header).
 - **Global Newsflix:** every edition is narrated in English, including the non-English editions.
+  Since 25 Dec 2026 (Sello: "make captions, except where destructive") its Shorts and videos carry captions of the narrator's words on the
+  picture. This is the only exception to "no text on screen" below for narration; no caption files are uploaded, and recordings of websites
+  get no captions because they would cover the page.
 
 ## Picture
 - **4K only.** Shorts 2160x3840 (9:16); videos 3840x2160 (16:9). Render natively at 4K (no 1080p upscale of
