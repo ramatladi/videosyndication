@@ -1,5 +1,11 @@
 # Wise Words with Marco Reyes — writing guide
 
+**Title check before every post (Sello, 25 Dec 2026; binding, also where a task prompt does not mention it).** Right before each
+`createScheduledPost`, run `python3 title_guard.py "<the exact title>"` from the repo root, for the YouTube title and for a TikTok, Instagram or
+Facebook title if there is one. `HOLD` (exit code 1) means the title is cut off, has broken characters or is unfinished: rewrite it and run the
+check again. Never post a held title and never change the check to let one through. It cannot tell whether a title is true, so read it against the
+video as well.
+
 **Two formats from 25 Dec 2026 (Sello):** the 20:00 VIDEO keeps the full 2:55 six-quote story described below; the two SHORTS
 (08:00 and 18:00) are 35–50 second one-quote stories, see "Shorts: 35–50 seconds". This overrides any length, word count or quote
 count in a task prompt.

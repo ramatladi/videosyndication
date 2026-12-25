@@ -30,7 +30,7 @@ Metricool. https://www.youtube.com/@OnlyNerdsHQ
 - Uploads are public, not made for kids, AI/altered-content label OFF.
 
 ## Pipeline
-1. **Daily Claude scheduled task** (see `DAILY_TASK.md`) picks three new Nerd articles from three different fields
+1. **Daily Claude scheduled task** (see `DAILY_TASK.md`) picks two new Nerd articles from different fields and one science fact (step 2, "SCIENCE FACT SHORT", since 25 Dec 2026)
    and writes `onlynerds/plans/<DATE>/short-1.json`, `video.json`, `short-2.json`, then pushes to main.
 2. **`.github/workflows/onlynerds-build.yml`** (on that push, plus an 11:17 SAST backup) renders each plan in 4K with
    `make.py`, checks it, attaches the MP4 + thumbnail to the release `onlynerds-<DATE>`, and stages it on the media

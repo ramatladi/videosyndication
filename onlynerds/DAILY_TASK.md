@@ -19,6 +19,15 @@ are binding and override anything different in the task prompt.
    Dec after 6-7 minutes with no plans. Do not WebFetch the site for topics.
    If the D1 tool is missing or the query fails, do not end quietly and do not look for a way around it: send one
    PushNotification that starts "Only Nerds: no videos today", names the step and the exact error.
+   SCIENCE FACT SHORT (Sello, 25 Dec 2026: the science facts of his games site moved here). short-2 tells one of those facts instead of an article,
+   so there are two articles and one fact a day. Call add_repo for ramatladi/nunagaming (access "read") and read its knowledge/<DATE>.json files with
+   `gh api repos/ramatladi/nunagaming/contents/knowledge/<DATE>.json --jq .content | base64 -d`, newest first (today's may not exist yet), up to 30 days
+   back. Take a fact about space, physics, chemistry, biology, animals, the human body, earth science, maths or technology that is easy to picture in 3D.
+   Skip one whose source address is already the "url" of any plan, or whose subject was told in the past 30 days. "url" is the fact's own source
+   address. Say only what the fact's text states, plus plain textbook explanation you are sure of: 80-170 words, about 35-75 s, and shorter is fine.
+   Its reviewer gets the fact's text as "the article". Never mention or link the games site, its quiz or its page. If the repo cannot be
+   read or no fact is left, use a third article as before and say so in the report.
+
 3. Write the plans per GUIDE.md "Plan format": short-1 and short-2 with "format": "short" (4-7 scenes, 60-150 s of
    narration, about 150-330 words), video with "format": "long" (9-16 scenes, 3-4.5 min, about 450-650 words).
    SATURDAYS: video is the weekly deep one instead, "format": "deep" (22-28 scenes, 8-10 min, 1,350-1,500 words).

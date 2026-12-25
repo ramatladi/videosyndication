@@ -1,11 +1,15 @@
 # Everything You Want cloud publishing
 
+**Music videos only (Sello, 25 Dec 2026).** This is the channel's one niche. The viral series below has ended: `intake.py` refuses a viral booking and
+`viral_stage.py` refuses a new viral transfer. Do not start, stage or book one, here or directly in Metricool. Existing posts stay as they are, and
+`retire` still cleans up an earlier transfer. To bring the series back, set `SERIES_OPEN` in `everything/intake.py`.
+
 Two scheduled tasks run in Africa/Johannesburg. They choose and verify the content, read the planner, submit approved edits and reconcile delivery. GitHub-hosted Linux runners handle the YouTube bytes. Metricool fetches the social edits directly from their temporary URLs. No desktop uploader is involved.
 
 | Series | Start | YouTube | Metricool brand 7321327 |
 | --- | --- | --- | --- |
 | Music | 02:30 | Full at 12:00 and Short at 18:00 | Instagram and TikTok at the same times |
-| Viral | 10:00 | Separate full video and Short at nonconflicting times | Instagram, TikTok and Facebook |
+| Viral (ended 25 Dec 2026) | 10:00 | Separate full video and Short at nonconflicting times | Instagram, TikTok and Facebook |
 
 Before any write verify Instagram `everythingyouwantglobal`, TikTok `everythingyouwant_tv` and, for viral only, Facebook page `100728725356141`. Exclude YouTube from this Metricool brand. Only channel `UCbAutdaZ5GSTxrA8i8-ayTA` with handle `@EverythingYouWantGlobal` is accepted for YouTube. Keep Mirage and other channels unchanged.
 

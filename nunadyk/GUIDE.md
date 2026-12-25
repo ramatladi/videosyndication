@@ -6,6 +6,20 @@ the Google upload app (YouTube Data API), like Only Nerds. Source of truth for t
 `knowledge/<DATE>.json` (ramatladi/nunagaming, written each morning at 05:13 SAST by the "Did you know?" task).
 Each day has four audiences (primary, high-school, university, working), each with 3 facts and a 5-question quiz.
 
+## Science facts belong to Only Nerds (Sello, 25 Dec 2026)
+From the videos of 26 Dec 2026 this overrides everything below, REVIEW.md and the task prompt where they differ: **no science on Nuna Gaming.**
+Science means space, physics, chemistry, biology, animals and plants, the human body, medicine, earth science and weather, maths, computing and
+technology. Those facts still appear on the website; Only Nerds takes them for its own videos (onlynerds/DAILY_TASK.md step 2).
+- The video takes 3 facts and 5 quiz questions that are NOT science from today's `knowledge/<DATE>.json`: today's audience first, then the next ones
+  in the rotation until there are enough. The Short takes the most surprising remaining non-science fact and one non-science question, never one
+  that the video uses. Do not say "for university" (or another audience) in a title when the facts come from several.
+- If today's file has too few, use non-science facts and questions of the past 14 days that no plan has used. If there are still too few, make only
+  the Short. Never fill up with science.
+- Every plan carries `"subjects"`: one entry for each fact and quiz question, in order, from: history, geography, languages, literature, art, music,
+  film, sport, food, games, money, work, everyday life, culture. The build refuses a plan without it, or with any other subject. Judge by what the
+  fact is really about: "the first webcam" is technology, "Marie Curie's two Nobel Prizes" is science.
+- Titles and keywords name the subject ("History facts and quiz"), never "science facts".
+
 ## Channel rules
 - Channel standard (11 Dec 2026): 4K, one narrator only (no captions, subtitles or dictation text on screen), the
   official Nuna Gaming logo (`brand/nuna/`, made from nunagaming.com's icon.svg), fits every screen.
@@ -45,6 +59,7 @@ walkthroughs). To check an upload, see that repo's "Nuna Gaming Did you know pub
 {
  "format": "short" | "long",
  "audience": "primary" | "high-school" | "university" | "working",
+ "subjects": ["history", "geography", ".."],
  "date": "YYYY-MM-DD",
  "title": "title card: short, plain (<= 70 chars)",
  "seo_title": "YouTube title, main search phrase first, 45-90 chars, honest",
