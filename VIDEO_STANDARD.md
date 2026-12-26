@@ -32,9 +32,21 @@ published again; earlier staged items in the old format must never be uploaded.
   no subtitles, no caption files). Every upload must look and sound different: `veritas/render4k.py` picks the
   palette, animated background, layout, card style, motion, fonts and music per job (see its header).
 - **Global Newsflix:** every edition is narrated in English, including the non-English editions.
-  Since 25 Dec 2026 (Sello: "make captions, except where destructive") its Shorts and videos carry captions of the narrator's words on the
-  picture. This is the only exception to "no text on screen" below for narration; no caption files are uploaded, and recordings of websites
-  get no captions because they would cover the page.
+
+## Captions (Sello, 25 Dec 2026: "make captions, except where destructive")
+Captions are the narrator's own words, a few at a time, drawn on the picture where nothing is hidden. This overrides "no text on
+screen" below for the channels that have them. No caption files are uploaded: each costs 400 quota units.
+
+| Channels | Captions |
+| --- | --- |
+| Global Newsflix (21), MutualChapter article photos | Yes, low in the frame |
+| Six skincare channels, Shorts | Yes, in the free strip between the wordmark and the picture (`skincare-launch/feature.py`) |
+| Friendly College, Best United States Cartoons | Yes, they already had their own |
+| Six skincare channels, landscape videos; Acne Medicine | No: the product and its label fill the frame |
+| Website recordings, game screenshots, product shelves | No: they would cover the page |
+| Only Nerds | No: they would cover or shrink the diagrams and their labels |
+| Veritas | No: the key job facts are already on screen |
+| Marco Reyes, Best Earthly Memes, Beautiful Ladies Only, music channels | No: Sello's own rules for them |
 
 ## Picture
 - **4K only.** Shorts 2160x3840 (9:16); videos 3840x2160 (16:9). Render natively at 4K (no 1080p upscale of

@@ -41,7 +41,8 @@ class Fake(http.server.BaseHTTPRequestHandler):
             self.wfile.write(body); return
         who = self._who()
         if p == '/youtube/v3/channels':
-            return self._json(200, {'items': [{'id': CH[who], 'contentDetails': {'relatedPlaylists': {'uploads': 'UU' + who}}}]})
+            return self._json(200, {'items': [{'id': CH[who], 'status': {'longUploadsStatus': 'eligible' if who == 'VERITAS' else 'allowed'},
+                                                    'contentDetails': {'relatedPlaylists': {'uploads': 'UU' + who}}}]})
         if p == '/youtube/v3/playlistItems':
             items = [{'snippet': {'title': t, 'resourceId': {'videoId': v}}} for v, t in STATE['existing'].get(who, {}).items()]
             items += [{'snippet': {'title': x['title'], 'resourceId': {'videoId': v}}} for v, x in STATE['videos'].items() if x['who'] == who]
@@ -67,6 +68,9 @@ class Fake(http.server.BaseHTTPRequestHandler):
             STATE.setdefault('sessions', {})[sid] = (self._who(), meta)
             return self._json(200, {}, {'Location': f'http://127.0.0.1:{PORT}/session/{sid}'})
         if p == '/upload/youtube/v3/thumbnails/set':
+            if self._who() == 'VERITAS':
+                STATE['refused'] = STATE.get('refused', 0) + 1
+                return self._json(403, {'error': {'status': 'PERMISSION_DENIED', 'errors': [{'reason': 'forbidden'}]}})
             STATE['thumbs'] += 1; return self._json(200, {})
         if p == '/upload/youtube/v3/captions':
             STATE['captions'] += 1; return self._json(200, {})
@@ -199,6 +203,7 @@ def main():
     sh('git', 'add', '.', cwd=media); sh('git', 'commit', '-q', '-m', 'seed 2', cwd=media)
     sh('git', 'push', '-q', 'origin', 'media', cwd=media)
     env3 = dict(env, YT_SK_REFRESH_VERITAS='VERITAS', YT_SK_CHANNEL_VERITAS=CH['VERITAS']); env3.pop('YT_KEEP_SLOTS')
+    thumbs = STATE['thumbs']
     out3 = subprocess.run(cmd + ['--dirs', 'skincare-daily,veritas'], env=env3, capture_output=True, text=True)
     print(out3.stdout, out3.stderr)
     assert out3.returncode == 0 and STATE['uploads'] == n_base + 2, (STATE['uploads'], out3.stdout)
@@ -207,10 +212,16 @@ def main():
     assert titles['Veritas job #shorts']['who'] == 'VERITAS'
     LV = json.load(open(os.path.join(dv, 'receipt-ledger.json')))['items'][0]
     assert LV['youtube_id'] and LV['status'] == 'youtube_scheduled', LV
+    # YouTube's own refusal is kept as evidence, with the hint beside it.
+    assert STATE['thumbs'] == thumbs + 1 and STATE['refused'] == 1, (thumbs, STATE)
+    kept = json.load(open(os.path.join(dv, 'yt', 'vra900.json')))
+    assert 'HTTP 403' in kept['thumbnail'] and 'phone verification' in kept['thumbnail_hint'], kept
+    assert json.load(open(os.path.join(d2, 'yt', 'r5.json')))['thumbnail'] == 'done'
 
     targeted = cmd + ['--publish-veritas-now', 'vra901,vra902']
     out4 = subprocess.run(targeted, env=env3, capture_output=True, text=True)
     assert out4.returncode == 0 and STATE['uploads'] == n_base + 4, (STATE['uploads'], out4.stdout, out4.stderr)
+    assert STATE['refused'] == 2, STATE['refused']        # two uploads in one run, one real try
     immediate = [x for x in STATE['videos'].values() if x['title'].startswith('Veritas immediate')]
     assert len(immediate) == 2
     assert all(x['who'] == 'VERITAS' and x['status'] == {'privacyStatus': 'public'} for x in immediate), immediate

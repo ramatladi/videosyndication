@@ -3,8 +3,10 @@
 Read [VIDEO_STANDARD.md](../VIDEO_STANDARD.md) first. Prepare one Short at 12:00 and one regular video
 at 18:00 SAST for each channel, for a maximum of 12 items a day. This supersedes earlier counts and times.
 Render at 2160×3840 for Shorts and 3840×2160 for regular videos. Use only the narrator, the official site
-wordmark and the reviewed product images. Keep the timing transcript local. No captions, title cards,
-music or added text belong in the video. The separate thumbnail may contain product copy.
+wordmark and the reviewed product images. Keep the timing transcript local. Every Short carries
+captions of the narrator's words, which the renderer writes in the free strip between the wordmark and the picture (Sello, 25 Dec
+2026); reviewers check that they are readable and touch neither. Landscape videos have none: the product fills the frame there. No
+title cards, music or other added text belong in the video, and no caption files are uploaded. The separate thumbnail may contain product copy.
 
 Scheduled run: produce and stage tomorrow's batch for the six
 skincare channels below, then hand it to the publisher through the media-branch manifest and receipt ledger.
