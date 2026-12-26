@@ -1,0 +1,106 @@
+{
+ "format": "short",
+ "audience": "high-school",
+ "date": "2026-12-26",
+ "rev": 1,
+ "subjects": [
+  "literature",
+  "literature"
+ ],
+ "title": "Frankenstein was written by an 18-year-old",
+ "seo_title": "Who Wrote Frankenstein? Mary Shelley Was Just 18, a Book Fact and Quiz",
+ "hook": "Did you know one of the most famous frightening stories ever was written by an eighteen-year-old?",
+ "summary": "Literature facts: who wrote Frankenstein? Mary Shelley was 18 when she began it, near Lake Geneva in the cold, wet summer of 1816, after friends challenged each other to write a frightening tale. Frankenstein was first published without her name in 1818; her name appeared on the second edition in 1823. Then try a quick quiz question.",
+ "keywords": [
+  "who wrote Frankenstein",
+  "Mary Shelley Frankenstein",
+  "Frankenstein written by an 18 year old",
+  "literature facts",
+  "book facts",
+  "general knowledge quiz",
+  "did you know facts",
+  "fun facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-25/",
+ "sources": [
+  {
+   "name": "U.S. National Library of Medicine",
+   "url": "https://www.nlm.nih.gov/frankenstein/exhibition1.html"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": 46.45,
+      "lon": 6.55,
+      "label": "Lake Geneva"
+     }
+    ]
+   },
+   "say": "In the cold, wet summer of eighteen sixteen, a young writer called Mary Shelley stayed near Lake Geneva with friends. They challenged each other to write a frightening tale."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "Mary, aged 18",
+    "right": "Frankenstein",
+    "middle": "wrote",
+    "left_value": 1,
+    "right_value": 2,
+    "spread": 1.0
+   },
+   "say": "Mary was only eighteen years old. And the story she came up with became one of the most famous books ever: Frankenstein."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "step",
+    "x_start": "1816",
+    "x_label": "1823",
+    "markers": [
+     {
+      "x": 0.29,
+      "label": "1818: no name"
+     },
+     {
+      "x": 0.96,
+      "label": "1823: her name"
+     }
+    ]
+   },
+   "say": "It was first published in eighteen eighteen, without her name on it. Her name only appeared on the second edition, in eighteen twenty-three. Now, a quick question for you."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Who wrote the novel Frankenstein?",
+    "options": [
+     "Jane Austen",
+     "Emily Brontë",
+     "Mary Shelley",
+     "Charlotte Brontë"
+    ],
+    "answer": 2
+   },
+   "say": "Who wrote the novel Frankenstein? Was it Jane Austen, Emily Brontë, Mary Shelley, or Charlotte Brontë? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Who wrote the novel Frankenstein?",
+    "options": [
+     "Jane Austen",
+     "Emily Brontë",
+     "Mary Shelley",
+     "Charlotte Brontë"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is Mary Shelley. She began Frankenstein in eighteen sixteen, aged eighteen, and it was first published in eighteen eighteen."
+  }
+ ]
+}

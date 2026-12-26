@@ -1,0 +1,332 @@
+{
+ "format": "long",
+ "audience": "working",
+ "date": "2026-12-26",
+ "rev": 1,
+ "subjects": [
+  "work",
+  "money",
+  "geography",
+  "work",
+  "money",
+  "geography",
+  "money",
+  "literature"
+ ],
+ "title": "The Peter Principle, Africa's oldest central bank and Lesotho",
+ "seo_title": "Work, Money and Geography Facts: The Peter Principle, the SARB and Lesotho, Plus a Quiz",
+ "hook": "Why do some people get promoted into jobs they find hard? Which is the oldest central bank in Africa? And which country's lowest point is more than a kilometre above the sea? Three facts, then a five-question quiz!",
+ "summary": "Work, money and geography facts with a general knowledge quiz: the Peter Principle, set out by educator Laurence J. Peter and writer Raymond Hull in the late 1960s, says that in a hierarchy people tend to rise to their level of incompetence; the South African Reserve Bank opened on 30 June 1921, the oldest central bank in Africa, and issued its first banknotes on 19 April 1922; and Lesotho has the highest low point of any country, about 1,381 metres above sea level where the Orange (Senqu) River leaves it. Then try a five-question quiz.",
+ "keywords": [
+  "what is the Peter Principle",
+  "South African Reserve Bank history",
+  "oldest central bank in Africa",
+  "Lesotho highest low point",
+  "money facts",
+  "work facts",
+  "geography facts",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-26/",
+ "sources": [
+  {
+   "name": "New World Encyclopedia",
+   "url": "https://www.newworldencyclopedia.org/entry/Peter_Principle"
+  },
+  {
+   "name": "South African Reserve Bank",
+   "url": "https://www.resbank.co.za/en/home/about-us/history"
+  },
+  {
+   "name": "Guinness World Records",
+   "url": "https://www.guinnessworldrecords.com/world-records/most-elevated-country"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "labels": [
+     "starter",
+     "team lead",
+     "manager",
+     "director"
+    ],
+    "hide_values": true,
+    "label": "level at work"
+   },
+   "say": "Fact one is about work. In the late nineteen sixties, the educator Laurence J. Peter and the writer Raymond Hull wrote about how people move up through a hierarchy, the ladder of jobs in a company.",
+   "chapter": "The Peter Principle"
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "logistic",
+    "x_start": "first job",
+    "x_label": "more promotions",
+    "y_label": "job level",
+    "markers": [
+     {
+      "x": 0.85,
+      "label": "a role they find hard"
+     }
+    ]
+   },
+   "say": "Their idea goes like this. Someone who is good at one job gets promoted. If they do well again, they get promoted again, and so on, until they reach a role they find hard.",
+   "chapter": "Promoted until it gets hard"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "great at one job",
+    "right": "the next job",
+    "middle": "not the same",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "They called it the Peter Principle: in a hierarchy, people tend to rise to their level of incompetence. It is a reminder that being great at one job does not guarantee success in the next.",
+   "chapter": "Great now, hard next"
+  },
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": -28.5,
+      "lon": 24.7,
+      "label": "South Africa"
+     }
+    ]
+   },
+   "say": "Fact two is about money. The South African Reserve Bank opened for business on the thirtieth of June, nineteen twenty-one. That makes it the oldest central bank on the whole African continent.",
+   "chapter": "Africa's oldest central bank"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "19 April 1922",
+    "label": "first banknotes"
+   },
+   "say": "The next year, on the nineteenth of April nineteen twenty-two, the bank issued its very first banknotes to the public.",
+   "chapter": "The first banknotes"
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "linear",
+    "x_start": "1921",
+    "x_label": "2021",
+    "y_label": "years open",
+    "markers": [
+     {
+      "x": 0.04,
+      "label": "1921: opens"
+     },
+     {
+      "x": 0.96,
+      "label": "2021: 100 years"
+     }
+    ]
+   },
+   "say": "Count forward from nineteen twenty-one, and you will see that the bank marked its one hundredth birthday in twenty twenty-one. That is a whole century of central banking.",
+   "chapter": "A hundred years"
+  },
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": -29.6,
+      "lon": 28.2,
+      "label": "Lesotho"
+     }
+    ]
+   },
+   "say": "Fact three takes us to Lesotho. This country holds a very unusual world record. It has the highest low point of any country in the world.",
+   "chapter": "Lesotho's world record"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     0,
+     1381
+    ],
+    "labels": [
+     "sea level",
+     "Lesotho's lowest point"
+    ],
+    "unit": "m",
+    "label": "height above the sea"
+   },
+   "say": "Lesotho's lowest ground is where the Orange River, also called the Senqu, leaves the country. Even that spot is about one thousand three hundred and eighty-one metres above sea level.",
+   "chapter": "The highest low point"
+  },
+  {
+   "type": "surface",
+   "params": {
+    "kind": "landscape"
+   },
+   "say": "So every part of Lesotho lies well over a kilometre above the sea. Now it is quiz time! Five questions. Keep count of your score.",
+   "chapter": "Over a kilometre up"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "What does the Peter Principle say?",
+    "options": [
+     "Work expands to fill the time available",
+     "About 80% of results come from 20% of the effort",
+     "Meetings always run over time",
+     "In a hierarchy, people tend to rise to their level of incompetence"
+    ],
+    "answer": 3
+   },
+   "say": "Question one. What does the Peter Principle say? Is it: work expands to fill the time available; about eighty percent of results come from twenty percent of the effort; meetings always run over time; or, in a hierarchy, people tend to rise to their level of incompetence? Have a think.",
+   "chapter": "Question 1: the Peter Principle"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "What does the Peter Principle say?",
+    "options": [
+     "Work expands to fill the time available",
+     "About 80% of results come from 20% of the effort",
+     "Meetings always run over time",
+     "In a hierarchy, people tend to rise to their level of incompetence"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is In a hierarchy, people tend to rise to their level of incompetence. Laurence J. Peter argued that people keep being promoted until they reach a job they cannot do well.",
+   "chapter": "Question 1: the Peter Principle"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In which year did the South African Reserve Bank open for business?",
+    "options": [
+     "1910",
+     "1921",
+     "1948",
+     "1961"
+    ],
+    "answer": 1
+   },
+   "say": "Question two. In which year did the South African Reserve Bank open for business? Was it nineteen ten, nineteen twenty-one, nineteen forty-eight, or nineteen sixty-one? Have a think.",
+   "chapter": "Question 2: the Reserve Bank"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In which year did the South African Reserve Bank open for business?",
+    "options": [
+     "1910",
+     "1921",
+     "1948",
+     "1961"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is 1921. The Reserve Bank opened its doors on the thirtieth of June nineteen twenty-one, and it is the oldest central bank in Africa.",
+   "chapter": "Question 2: the Reserve Bank"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Where is the lowest point of Lesotho, the country with the highest low point in the world?",
+    "options": [
+     "On the Limpopo River",
+     "On the Orange (Senqu) River",
+     "On the Zambezi River",
+     "On the Vaal River"
+    ],
+    "answer": 1
+   },
+   "say": "Question three. Where is the lowest point of Lesotho, the country with the highest low point in the world? Is it on the Limpopo River, on the Orange, or Senqu, River, on the Zambezi River, or on the Vaal River? Have a think.",
+   "chapter": "Question 3: Lesotho"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Where is the lowest point of Lesotho, the country with the highest low point in the world?",
+    "options": [
+     "On the Limpopo River",
+     "On the Orange (Senqu) River",
+     "On the Zambezi River",
+     "On the Vaal River"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is On the Orange (Senqu) River. Lesotho's lowest point is the bed of the Orange, or Senqu, River where it leaves the country, about one thousand three hundred and eighty-one metres above sea level.",
+   "chapter": "Question 3: Lesotho"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In which year did the South African Reserve Bank first issue banknotes to the public?",
+    "options": [
+     "1922",
+     "1920",
+     "1931",
+     "1961"
+    ],
+    "answer": 0
+   },
+   "say": "Question four. In which year did the South African Reserve Bank first issue banknotes to the public? Was it nineteen twenty-two, nineteen twenty, nineteen thirty-one, or nineteen sixty-one? Have a think.",
+   "chapter": "Question 4: first banknotes"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In which year did the South African Reserve Bank first issue banknotes to the public?",
+    "options": [
+     "1922",
+     "1920",
+     "1931",
+     "1961"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is 1922. The Reserve Bank issued its first banknotes on the nineteenth of April nineteen twenty-two.",
+   "chapter": "Question 4: first banknotes"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Who wrote the poem The Raven, first published in a collection in 1845?",
+    "options": [
+     "Edgar Allan Poe",
+     "Charles Dickens",
+     "William Wordsworth",
+     "Mark Twain"
+    ],
+    "answer": 0
+   },
+   "say": "Last question, a bonus about books! Who wrote the poem The Raven, first published in a collection in eighteen forty-five? Was it Edgar Allan Poe, Charles Dickens, William Wordsworth, or Mark Twain? Have a think.",
+   "chapter": "Question 5: literature"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Who wrote the poem The Raven, first published in a collection in 1845?",
+    "options": [
+     "Edgar Allan Poe",
+     "Charles Dickens",
+     "William Wordsworth",
+     "Mark Twain"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is Edgar Allan Poe. The Raven is by the American writer Edgar Allan Poe. So, how many did you get right?",
+   "chapter": "Question 5: literature"
+  }
+ ]
+}

@@ -232,7 +232,7 @@ def describe(plan, fmt, title, scenes, total):
 # How the narrator must say a few names; only the voice uses these, all written text keeps the right spelling
 SPOKEN = {"García Márquez": "Garcia Marquez", "Allende": "a yenday", "Betelgeuse": "Beetle juice",
           "Ctrl + C": "control C", "R1,210": "one thousand two hundred and ten rand",
-          "1202": "twelve oh two"}  # the year, as it is said
+          "1202": "twelve oh two", "1921": "nineteen twenty-one", "1922": "nineteen twenty-two"}  # the year, as it is said
 _tts = M.tts
 
 
