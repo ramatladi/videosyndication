@@ -12,6 +12,23 @@ Read the brand settings each time. Brand 7321327 had YouTube channel `UCog0c7ed2
 
 Check each destination separately against `everything-receipts/`, historical `metricool-receipts/`, the planner, `everything/bookings.json` at the repository root and YouTube API records. A previous upload of a track as a lyric video is distinct from its official dance edit. Treat MTR071 and MTR073 as already handled. A missing receipt after a timeout requires checking the provider before retrying. When a partial result exists, submit only the missing post to the missing platform. Never submit a second copy of a published, scheduled or processing upload.
 
+## Never upload a master: GitHub renders it
+
+An approved plan is all a delivery needs. The `stage` request below makes `.github/workflows/mirage-films.yml` download the licensed clips, render
+both masters and host them. On 24 December the film was approved but never delivered, because the run looked for a way to move its own finished
+files to GitHub and found none. There is none and none is needed: commit the plan and the stage request.
+
+If the footage host is blocked where you work, use the draft step instead of stopping. Find clips on pexels.com in a browser, then commit
+`mirage/films/draft-request.json` to main. Nothing it does can publish.
+
+- `{"action":"footage","day":"YYYY-MM-DD","id":"mtrNNN","clips":["https://www.pexels.com/video/...-<id>/", ...]}` (6 to 24 clips) returns
+  `facts.json` with each clip's address, SHA-256, size and duration, the song's hash, tempo, beats and loudness, and a contact sheet per clip.
+- `{"action":"preview","day":"YYYY-MM-DD","id":"mtrNNN"}` renders the dated plan, approved or not, runs `verify.py`, and returns one frame per
+  shot of both edits, the thumbnail and the result. Review these, repair the plan and ask again until it passes.
+
+Results: `https://raw.githubusercontent.com/ramatladi/videosyndication/media/eyw-drafts/<day>/<action>/`. `.github/workflows/eyw-watch.yml` fails at
+20:07 South African time when the next day has no booking, and names the step that stopped. A missed day stays missed.
+
 ## Make each film
 
 1. Select an unused released track with a verifiable original release on Mirage Tropical Records. Check both previous releases and upcoming posts for conflicts. Look up the master in `mirage/ledger.json`. Read the matching song file, listen to the recording and measure the beat and phrasing. `plans.json` contains six initial treatments for inspiration. These are not publishing approvals.
