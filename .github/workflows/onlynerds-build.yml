@@ -70,13 +70,19 @@ jobs:
           cd media
           git add -A --sparse onlynerds
           if ! git diff --cached --quiet; then
-            git commit -q -m "onlynerds: stage new 4K explainers"
+            git reset -q
+            rm -rf /tmp/staged && cp -r onlynerds /tmp/staged
             pushed=no
             for i in 1 2 3 4 5; do
-              if git pull -q --rebase origin media && git push -q origin HEAD:media; then pushed=yes; break; fi
-              git rebase --abort 2>/dev/null || true; sleep 10
+              # start from the newest branch each time and add only the new items, so a review saved meanwhile is kept
+              git fetch -q origin media && git reset -q --hard origin/media && git clean -fdq onlynerds
+              python ../onlynerds/merge_staged.py /tmp/staged onlynerds
+              git add -A --sparse onlynerds
+              if git diff --cached --quiet; then pushed=yes; break; fi
+              git commit -q -m "onlynerds: stage new 4K explainers"
+              if git push -q origin HEAD:media; then pushed=yes; break; fi
+              sleep 10
             done
-            # never lose a staged item silently (e.g. a review edit touched the same manifest at the same moment)
             [ "$pushed" = yes ] || { echo "::error::could not push the staged items to media"; exit 1; }
           fi
           exit $status
