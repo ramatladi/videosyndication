@@ -82,7 +82,10 @@ def main():
         blob = meta['title'] + meta['description'] + srt + ' '.join(meta['tags'])
         blob = re.sub(r'https?://\S+', '', re.sub(r'\s+', ' ', blob))  # store URLs keep the store's spelling
         names = [v['product_name'], v.get('spoken_name', '')]
+        # Cape Town companions' official names too (27 Dec 2026: "powerbright moisturiser spf50" as a routine step)
+        names += [n for c in v.get('companions', []) for n in (c.get('product_name', ''), c.get('title', ''))]
         names += [re.sub(r'\s*spf.*$', '', n, flags=re.I) for n in names]  # caption cues can split a name before "SPF"
+        names = sorted({n for n in names if n}, key=len, reverse=True)
         for nm in names:  # official product names keep their own spelling
             if nm: blob = re.sub(re.escape(nm), '', blob, flags=re.I)
         r['american_english_ok'] = not BANNED.search(blob)
