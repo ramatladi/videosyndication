@@ -9,7 +9,7 @@
   "text": "TWO MAGNETS IN ONE",
   "at": 0.7
  },
- "hook": "This tiny particle hides two magnets inside, and its exact shape decides when they point opposite ways.",
+ "hook": "This tiny particle hides two magnets inside, and its exact shape affects when they point opposite ways.",
  "summary": "Magnetic nanoparticle switching explained in 3D: a three-dimensional model of an iron oxide particle in a silica shell, rebuilt by electron tomography, shows that small surface details change when its two magnetic halves point in opposite directions.",
  "keywords": [
   "magnetic nanoparticles",
@@ -30,7 +30,7 @@
      "silica shell"
     ]
    },
-   "say": "Picture a tiny oval particle: an iron oxide core, wrapped in a protective silica shell."
+   "say": "Picture a tiny particle: an iron oxide core, wrapped in a silica shell."
   },
   {
    "type": "versus",
@@ -65,6 +65,7 @@
   {
    "type": "dimensions",
    "params": {
+    "start": 2,
     "stop": 3,
     "labels": true
    },
@@ -104,5 +105,5 @@
    "say": "Guided by the simulated loop, the team used off-axis electron holography and saw both the parallel and the antiparallel arrangement in a single particle. The lesson: real three-dimensional shapes matter when modeling how tiny magnets reverse."
   }
  ],
- "rev": 1
+ "rev": 2
 }

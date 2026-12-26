@@ -36,6 +36,12 @@
      "outer core",
      "mantle",
      "crust"
+    ],
+    "radii": [
+     0.19,
+     0.55,
+     0.97,
+     1.0
     ]
    },
    "say": "No one has ever drilled more than a tiny way into our planet. Below the thin crust lies the rocky mantle, then an outer core of liquid iron, and a solid inner core at the very center. Almost everything we know about these hidden layers comes from signals that reach the surface. Today we follow two of those signals: tiny tides in gravity, and slow changes in Earth's magnetic field.",
@@ -46,20 +52,24 @@
    "params": {
     "count": 1,
     "center_label": "Earth",
+    "center_color": "blue",
     "labels": [
      "Moon"
     ]
    },
-   "say": "Start with tides. You know the ocean rises and falls, mostly twice a day, as the Moon and the Sun pull on Earth. But the solid planet answers that pull too. The crust and the mantle flex a little, and as they move, they shift mass from place to place. The oceans add their own load as water sloshes back and forth across the sea floor."
+   "say": "Start with tides. You know the ocean rises and falls, mostly twice a day, as the Moon and the Sun pull on Earth. But the solid planet answers that pull too. The crust and the mantle flex a little, and as they move, they shift mass from place to place. The oceans add their own load as water sloshes back and forth across the sea floor.",
+   "chapter": "Tides in solid rock"
   },
   {
-   "type": "globe",
+   "type": "surface",
    "params": {
-    "points": 2,
-    "seed": 834,
-    "label": "mass shifts inside Earth"
+    "kind": "well",
+    "ball": true,
+    "x_label": "place",
+    "z_label": "deeper in gravity"
    },
-   "say": "Shifting mass changes the gravitational potential around the planet, which you can think of as how deep a place sits in Earth's gravity. That is a different signal from the ground itself moving up and down. To catch it directly, you need an instrument that feels gravity, not just motion."
+   "say": "Shifting mass changes the gravitational potential around the planet, which you can think of as how deep a place sits in Earth's gravity. That is a different signal from the ground itself moving up and down. To catch it directly, you need an instrument that feels gravity, not just motion.",
+   "chapter": "Gravity's potential"
   },
   {
    "type": "signals",
@@ -79,7 +89,8 @@
     "motion": "none",
     "label": "atoms held in a grid of light"
    },
-   "say": "The clocks in this study are strontium optical lattice clocks. Laser light forms a grid of tiny traps, a bit like an egg carton made of light, and strontium atoms sit in those traps. The atoms switch between two energy states at an extremely steady frequency, and that frequency is the tick of the clock."
+   "say": "The clocks in this study are strontium optical lattice clocks. Laser light forms a grid of tiny traps, a bit like an egg carton made of light, and strontium atoms sit in those traps. The atoms switch between two energy states at an extremely steady frequency, and that frequency is the tick of the clock.",
+   "chapter": "A grid of light"
   },
   {
    "type": "stat",
@@ -87,13 +98,24 @@
     "value": "3 days",
     "label": "of tides watched by clocks"
    },
-   "say": "Scientists in Japan wanted to know whether clocks like these could follow the tides in Earth's gravity as they happen, over hours rather than years. So they built a test that ran for three days, using clocks at two places far apart."
+   "say": "Scientists in Japan wanted to know whether clocks like these could follow the tides in Earth's gravity as they happen, over hours rather than years. So they built a test that ran for three days, using clocks at two places far apart.",
+   "chapter": "Three days of tides"
   },
   {
    "type": "globe",
    "params": {
-    "points": 2,
-    "seed": 834,
+    "sites": [
+     {
+      "lat": 35.78,
+      "lon": 139.61,
+      "label": "Wako"
+     },
+     {
+      "lat": 39.14,
+      "lon": 141.13,
+      "label": "Mizusawa"
+     }
+    ],
     "label": "two clock sites, 400 km apart"
    },
    "say": "The team set up two pairs of clocks. One pair sits at Wako, and the other pair at Mizusawa, about four hundred kilometers away. Comparing the clocks at the two sites shows how the gravitational potential at one place changes relative to the other as the tides roll through.",
@@ -105,7 +127,8 @@
     "value": "574 km",
     "label": "of phase-stabilized fibre"
    },
-   "say": "The two sites are linked by a fibre optic cable five hundred seventy four kilometers long. The link is phase stabilized, which means the tiny jitter the cable adds along the way is tracked and removed, so the clock signals can be compared without being blurred."
+   "say": "The two sites are linked by a fibre optic cable five hundred seventy four kilometers long. The link is phase stabilized, which means the tiny jitter the cable adds along the way is tracked and removed, so the clock signals can be compared without being blurred.",
+   "chapter": "A 574 km fibre"
   },
   {
    "type": "loop",
@@ -134,7 +157,8 @@
     "hide_values": true,
     "label": "dead time"
    },
-   "say": "During dead time, noise from the clock's laser can creep into the result unnoticed. So within each pair, the team took turns. While one clock was being measured, its partner was being prepared and detected, and then they swapped. This interleaved method gave zero dead time, and it suppressed the laser noise."
+   "say": "During dead time, noise from the clock's laser can creep into the result unnoticed. So within each pair, the team took turns. While one clock was being measured, its partner was being prepared and detected, and then they swapped. This interleaved method gave zero dead time, and it suppressed the laser noise.",
+   "chapter": "Taking turns"
   },
   {
    "type": "stat",
@@ -142,7 +166,8 @@
     "value": "10,000 s",
     "label": "of averaging: about 3 hours"
    },
-   "say": "The result was a remote comparison instability of about five parts in ten billion billion, after averaging for ten thousand seconds, which is close to three hours. In plain words, the two distant sites could compare their clock rates with extreme precision over just a few hours."
+   "say": "The result was a remote comparison instability of about five parts in ten billion billion, after averaging for ten thousand seconds, which is close to three hours. In plain words, the two distant sites could compare their clock rates with extreme precision over just a few hours.",
+   "chapter": "Hours of averaging"
   },
   {
    "type": "curve",
@@ -173,7 +198,8 @@
      "local gravity"
     ]
    },
-   "say": "Next came the real test. The team compared the clock data with a tidal prediction built from models of the solid Earth tide and the ocean tide, plus local gravity measurements. Importantly, they did not adjust the prediction's size or its timing to make it fit the clocks."
+   "say": "Next came the real test. The team compared the clock data with a tidal prediction built from models of the solid Earth tide and the ocean tide, plus local gravity measurements. Importantly, they did not adjust the prediction's size or its timing to make it fit the clocks.",
+   "chapter": "Checking a prediction"
   },
   {
    "type": "stat",
@@ -181,15 +207,26 @@
     "value": "8.4 mm",
     "label": "left over, in geopotential height"
    },
-   "say": "What was left over, the difference between the clocks and the prediction, was equivalent to just eight point four millimeters in geopotential height, for averages of ten thousand seconds. Geopotential height turns gravitational potential into an equivalent height. So the clocks followed the tides to within about a centimeter."
+   "say": "What was left over, the difference between the clocks and the prediction, was equivalent to just eight point four millimeters in geopotential height, for averages of ten thousand seconds. Geopotential height turns gravitational potential into an equivalent height. So the clocks followed the tides to within about a centimeter.",
+   "chapter": "Within a centimeter"
   },
   {
    "type": "globe",
    "params": {
-    "points": 2,
-    "seed": 834,
-    "atmosphere": true,
-    "label": "gravity sensed within a day"
+    "sites": [
+     {
+      "lat": 35.78,
+      "lon": 139.61,
+      "label": "Wako"
+     },
+     {
+      "lat": 39.14,
+      "lon": 141.13,
+      "label": "Mizusawa"
+     }
+    ],
+    "link": true,
+    "label": "clocks joined by light in a fibre"
    },
    "say": "Why does that matter? It shows that linked clocks can sense changes in gravity's potential within a single day, a signal from mass moving inside the planet, separate from the motion of the ground. And it does so with clocks hundreds of kilometers apart, joined only by light in a cable. It is a new way to listen to the solid Earth, using time itself.",
    "chapter": "Why it matters"
@@ -202,6 +239,12 @@
      "outer core",
      "mantle",
      "crust"
+    ],
+    "radii": [
+     0.19,
+     0.55,
+     0.97,
+     1.0
     ]
    },
    "say": "Now let's go deeper, to the outer core. Its liquid iron churns, and that motion generates Earth's magnetic field. The field's main component is called the axial dipole. You can picture it as a giant bar magnet, roughly lined up with the axis Earth spins around.",
@@ -220,7 +263,8 @@
     "x_label": "time",
     "y_label": "dipole direction"
    },
-   "say": "This dipole is not steady. It can weaken, and its direction can flip, so a compass needle would point the other way. These flips are called geomagnetic reversals. Rocks keep a record of them, and each stretch of time with one polarity is called a chron."
+   "say": "This dipole is not steady. It can weaken, and its direction can flip, so a compass needle would point the other way. These flips are called geomagnetic reversals. Rocks keep a record of them, and each stretch of time with one polarity is called a chron.",
+   "chapter": "Reversals"
   },
   {
    "type": "chip",
@@ -234,7 +278,7 @@
     ]
    },
    "say": "Simulating the whole liquid core is enormously expensive. So scientists often model the dipole with simpler tools, called reduced order models. Many of them are stochastic differential equations. In plain terms, these are equations for the dipole that include random noise, which keeps pushing the dipole around. The character of that noise decides how the model field wanders, weakens and flips.",
-   "chapter": "Noise with memory"
+   "chapter": "Models with noise"
   },
   {
    "type": "bars",
@@ -250,7 +294,8 @@
     "unit": " kyr",
     "label": "how long the noise remembers"
    },
-   "say": "That noise is usually assumed to have short memory. It changes quickly, and models often give it a correlation time of at most about one thousand years, one kiloyear. A new study asks a simple question. Is short memory really enough to match Earth's actual magnetic record?"
+   "say": "That noise is usually assumed to have short memory. It changes quickly, and models often give it a correlation time of at most about one thousand years, one kiloyear. A new study asks a simple question. Is short memory really enough to match Earth's actual magnetic record?",
+   "chapter": "Noise with memory"
   },
   {
    "type": "stat",
@@ -278,7 +323,8 @@
     "x_label": "time around a flip",
     "y_label": "field strength"
    },
-   "say": "The second check looks at the strength of the field around reversals, called paleointensity. The data show a slow decline, followed by a fast recovery. The authors compared this pattern with two reconstructions of past field strength, known as Sint two thousand and P A D M two M."
+   "say": "The second check looks at the strength of the field around reversals, called paleointensity. The data show a slow decline, followed by a fast recovery. The authors compared this pattern with two reconstructions of past field strength, known as Sint two thousand and P A D M two M.",
+   "chapter": "Slow fall, fast recovery"
   },
   {
    "type": "tally",
@@ -296,7 +342,8 @@
      "down, down"
     ]
    },
-   "say": "The third check uses ordinal pattern statistics of relative paleointensity records from marine sediments. Ordinal patterns describe only the order of values in a sequence, which goes up, which goes down. For purely random values with no memory, simple math says a rise then a fall turns up twice as often as two rises in a row. Memory changes those counts, so counting patterns reveals how strongly each value remembers the ones before it."
+   "say": "The third check uses ordinal pattern statistics of relative paleointensity records from marine sediments. Ordinal patterns describe only the order of values in a sequence, which goes up, which goes down. For purely random values with no memory, simple math says a rise then a fall turns up twice as often as two rises in a row. Memory changes those counts, so counting patterns reveals how strongly each value remembers the ones before it.",
+   "chapter": "Counting patterns"
   },
   {
    "type": "bars",
@@ -334,10 +381,17 @@
      "outer core",
      "mantle",
      "crust"
+    ],
+    "radii": [
+     0.19,
+     0.55,
+     0.97,
+     1.0
     ]
    },
-   "say": "So, how do you feel the inside of a planet? With clocks that sense the tides in gravity, and with patient statistics on ancient magnetic rocks. Two very different signals, both pointing inward, toward the hidden layers beneath our feet."
+   "say": "So, how do you feel the inside of a planet? With clocks that sense the tides in gravity, and with patient statistics on ancient magnetic rocks. Two very different signals, both pointing inward, toward the hidden layers beneath our feet.",
+   "chapter": "Feeling the inside"
   }
  ],
- "rev": 2
+ "rev": 3
 }

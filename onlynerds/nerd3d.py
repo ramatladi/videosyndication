@@ -890,9 +890,17 @@ def s_particles(R, t, dur, p):
 
 
 def s_globe(R, t, dur, p):
-    """Earth-like globe with latitude/longitude grid, glowing points ("points": count) and an optional atmosphere band."""
-    R.set_camera(yaw=0.25 * t, pitch=0.3, dist=5.4)
+    """Earth-like globe with latitude/longitude grid, glowing points ("points": count) and an optional atmosphere band.
+    "sites": [{"lat":35.8,"lon":139.6,"label":"Wako"},..] marks real places (the camera keeps them facing the viewer,
+    "points" then defaults to 0); "link": true joins the sites with a glowing line (a cable or a baseline)."""
+    sites = [x for x in (p.get("sites") or []) if isinstance(x, dict)][:4]
     r = 1.5
+    if sites:
+        la = sum(math.radians(float(x.get("lat", 0))) for x in sites) / len(sites)
+        lo = sum(math.radians(float(x.get("lon", 0))) for x in sites) / len(sites)
+        R.set_camera(yaw=math.pi / 2 - lo + 0.18 * math.sin(0.25 * t), pitch=max(-1.2, min(1.2, la)) * 0.8, dist=5.4)
+    else:
+        R.set_camera(yaw=0.25 * t, pitch=0.3, dist=5.4)
     for lat in np.linspace(-60, 60, 5):
         a = math.radians(lat)
         ring = [(r * math.cos(a) * math.cos(b), r * math.sin(a), r * math.cos(a) * math.sin(b)) for b in np.linspace(0, 2 * math.pi, 48)]
@@ -903,9 +911,22 @@ def s_globe(R, t, dur, p):
         R.polyline(ring, "blue", 0.01, 0.55, closed=True)
     R.sphere((0, 0, 0), r * 0.985, (0.05, 0.16, 0.32), 0.92)
     rng = np.random.default_rng(int(p.get("seed", 2)))
-    for k in range(int(p.get("points", 14))):
+    for k in range(int(p.get("points", 0 if sites else 14))):
         v = norm(rng.normal(size=3)) * r * 1.01
         R.sphere(v, 0.05 + 0.03 * math.sin(t * 2 + k) ** 2, p.get("point_color", "amber"), glow=True)
+    sv = []
+    for k, x in enumerate(sites):
+        a, b = math.radians(float(x.get("lat", 0))), math.radians(float(x.get("lon", 0)))
+        v = np.array([math.cos(a) * math.cos(b), math.sin(a), math.cos(a) * math.sin(b)]) * r * 1.01
+        sv.append(v)
+        R.sphere(v, 0.07, p.get("point_color", "amber"), glow=True)
+        if x.get("label"):
+            R.label(v * 1.18 + np.array([0, 0.25 if k % 2 == 0 else -0.25, 0]), str(x["label"]), "amber", 0.028)
+    if p.get("link") and len(sv) >= 2:
+        for a_, b_ in zip(sv, sv[1:]):
+            arc = [norm(a_ + (b_ - a_) * u) * r * 1.03 for u in np.linspace(0, grow(t, 0.5, 1.5), 24)]
+            if len(arc) > 1:
+                R.polyline(arc, "cyan", 0.02, 0.95)
     if p.get("atmosphere"):
         ring = [(1.85 * math.cos(b), 0.25 * math.sin(3 * b + t), 1.85 * math.sin(b)) for b in np.linspace(0, 2 * math.pi, 72)]
         R.polyline(ring, "cyan", 0.02, 0.6, closed=True)
@@ -914,13 +935,15 @@ def s_globe(R, t, dur, p):
 
 
 def s_shells(R, t, dur, p):
-    """Layered sphere cut-away (atom, cell, planet, star): {"layers":["core","mantle","crust"]}."""
+    """Layered sphere cut-away (atom, cell, planet, star): {"layers":["core","mantle","crust"]}. Optional "radii": each
+    layer's outer radius as a share of the whole (e.g. Earth [0.19, 0.55, 0.97, 1.0]: true proportions, crust drawn just visible)."""
     orbit_cam(R, t, dur, dist=6.0, pitch=0.4, speed=0.1)
     layers = list(p.get("layers", ["core", "middle", "outer"]))[:5] or ["core"]
     n = len(layers)
     open_ = grow(t, 0.4, 1.6)
     for i in range(n - 1, -1, -1):
-        r = 0.45 + 1.25 * (i + 1) / n
+        radii = p.get("radii") if isinstance(p.get("radii"), list) and len(p.get("radii")) == n else None
+        r = 1.7 * max(0.05, min(1.0, float(radii[i]))) if radii else 0.45 + 1.25 * (i + 1) / n
         c = SEQ[i % len(SEQ)]
         # draw a shell as latitude bands, leaving a wedge open toward the camera
         for la in np.linspace(-80, 80, 9):
@@ -1025,11 +1048,14 @@ def _tesseract(t):
 
 def s_dimensions(R, t, dur, p):
     """Point -> line -> square -> cube -> tesseract (4D, rotating in its fourth dimension). "stop": 1..4 sets the
-    highest dimension reached; "labels" true shows 0D..4D tags."""
+    highest dimension reached; "start": 0..3 the dimension it opens on (e.g. start 2, stop 3: flat square -> cube);
+    "labels" true shows 0D..4D tags."""
     R.set_camera(yaw=0.5 + 0.15 * t, pitch=0.3, dist=7)
     stop = int(p.get("stop", 4))
-    step = min(stop, int(t / max(dur / (stop + 1), 0.5)))
-    u = ease((t % max(dur / (stop + 1), 0.5)) / 0.9)
+    start = max(0, min(stop, int(p.get("start", 0))))
+    seg = max(dur / (stop - start + 1), 0.5)
+    step = start + min(stop - start, int(t / seg))
+    u = ease((t % seg) / 0.9) if step > start else 1.0
     if step >= 4 or stop == 4 and step == 4:
         V, E, w = _tesseract(t)
         for i, j in E:

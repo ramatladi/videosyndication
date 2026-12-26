@@ -9,7 +9,7 @@
   "text": "ONE PATTERN TO MANY",
   "at": 0.7
  },
- "hook": "A newborn brain fires in huge, synchronized bursts. An adult brain does not. So what changes as it grows up?",
+ "hook": "A young brain fires in huge, synchronized bursts. An adult brain does not. So what changes as it grows up?",
  "summary": "Brain development explained in 3D: recordings from young and adult mouse cortex suggest that brain activity shifts from one dominant pattern to many smaller ones, a change from one-mode to many-mode criticality, as inhibition matures.",
  "keywords": [
   "brain development",
@@ -40,16 +40,16 @@
   {
    "type": "curve",
    "params": {
-    "kind": "step",
+    "kind": "logistic",
     "markers": [
      {
-      "x": 0.5,
+      "x": 0.45,
       "label": "critical boundary"
      }
     ],
-    "x_start": "one kind of activity",
+    "x_start": "one kind",
     "x_label": "another kind",
-    "y_label": "activity"
+    "y_label": "kind of activity"
    },
    "say": "The results fit a shift between two forms of criticality. Criticality means a network sits near the boundary between two different kinds of activity. Near that edge, it can show a wide range of collective patterns, and activity can last longer than any single neuron's own timescale."
   },
@@ -57,7 +57,7 @@
    "type": "versus",
    "params": {
     "left": "one big pattern",
-    "right": "many smaller patterns",
+    "right": "one of several smaller ones",
     "mode": "size",
     "left_value": 3,
     "right_value": 1,
@@ -65,7 +65,7 @@
     "spread": 1.2,
     "scale": 0.8
    },
-   "say": "In one-mode criticality, one large collective pattern dominates the activity. In many-mode criticality, several more localized patterns approach instability at the same time. The study proposes that the developing cortex moves from the first to the second."
+   "say": "In one-mode criticality, a single large collective pattern dominates the activity. In many-mode criticality, the activity is shared by several patterns, each more localized, and several of them approach instability at the same time. The study proposes that the developing cortex moves from the first to the second."
   },
   {
    "type": "curve",
@@ -81,5 +81,5 @@
    "say": "In the model, increasing inhibition weakened the dominant pattern and brought several others closer to instability, while changes in how densely neurons connect kept the network stable. And when early, spatially organized inputs faded with age, the model reproduced key features of the adult information patterns. How much of the change comes from fading inputs, rather than the circuit maturing, is still an open question."
   }
  ],
- "rev": 2
+ "rev": 3
 }
