@@ -473,9 +473,11 @@
    "source_url": "https://globalnewsflix.com/f/587401ee83bebd33/a-new-training-method-helps-driving-policies-handle-their-own-mistakes",
    "field": "Robotics",
    "seconds": 543.0,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.025
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.025,
+   "review_notes": "scene 2: phase-shifted waves show no slip off the path; scene 11: 'right arc' label on a left turn; scene 0: generic arm, no copying",
+   "reviewed_at": "2026-12-26T13:20+02:00"
   }
  ]
 }
