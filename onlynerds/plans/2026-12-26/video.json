@@ -121,13 +121,18 @@
    "chapter": "Zero dead time"
   },
   {
-   "type": "versus",
+   "type": "bars",
    "params": {
-    "left": "one clock: gaps",
-    "right": "two clocks: no gaps",
-    "mode": "size",
-    "left_value": 1,
-    "right_value": 2
+    "values": [
+     1,
+     0
+    ],
+    "labels": [
+     "one clock alone",
+     "two clocks taking turns"
+    ],
+    "hide_values": true,
+    "label": "dead time"
    },
    "say": "During dead time, noise from the clock's laser can creep into the result unnoticed. So within each pair, the team took turns. While one clock was being measured, its partner was being prepared and detected, and then they swapped. This interleaved method gave zero dead time, and it suppressed the laser noise."
   },
@@ -158,14 +163,15 @@
    "chapter": "Watching the tides"
   },
   {
-   "type": "versus",
+   "type": "orbits",
    "params": {
-    "left": "tide prediction",
-    "right": "clock data",
-    "mode": "grow",
-    "left_value": 1,
-    "right_value": 1,
-    "middle": "vs"
+    "count": 3,
+    "center_label": "tide prediction",
+    "labels": [
+     "solid Earth tide",
+     "ocean tide",
+     "local gravity"
+    ]
    },
    "say": "Next came the real test. The team compared the clock data with a tidal prediction built from models of the solid Earth tide and the ocean tide, plus local gravity measurements. Importantly, they did not adjust the prediction's size or its timing to make it fit the clocks."
   },
@@ -202,19 +208,30 @@
    "chapter": "The magnetic heart"
   },
   {
-   "type": "versus",
+   "type": "curve",
    "params": {
-    "left": "normal polarity",
-    "right": "reversed polarity",
-    "mode": "spin"
+    "kind": "step",
+    "markers": [
+     {
+      "x": 0.5,
+      "label": "reversal"
+     }
+    ],
+    "x_label": "time",
+    "y_label": "dipole direction"
    },
    "say": "This dipole is not steady. It can weaken, and its direction can flip, so a compass needle would point the other way. These flips are called geomagnetic reversals. Rocks keep a record of them, and each stretch of time with one polarity is called a chron."
   },
   {
-   "type": "particles",
+   "type": "chip",
    "params": {
-    "mode": "gas",
-    "label": "random pushes"
+    "label": "reduced order model",
+    "blocks": [
+     "dipole",
+     "random noise",
+     "equation",
+     "model field"
+    ]
    },
    "say": "Simulating the whole liquid core is enormously expensive. So scientists often model the dipole with simpler tools, called reduced order models. Many of them are stochastic differential equations. In plain terms, these are equations for the dipole that include random noise, which keeps pushing the dipole around. The character of that noise decides how the model field wanders, weakens and flips.",
    "chapter": "Noise with memory"
@@ -236,39 +253,13 @@
    "say": "That noise is usually assumed to have short memory. It changes quickly, and models often give it a correlation time of at most about one thousand years, one kiloyear. A new study asks a simple question. Is short memory really enough to match Earth's actual magnetic record?"
   },
   {
-   "type": "loop",
+   "type": "stat",
    "params": {
-    "steps": [
-     "chron clustering",
-     "strength near flips",
-     "order patterns"
-    ],
-    "label": "three checks"
+    "value": "3 tests",
+    "label": "different statistics, different data"
    },
-   "say": "The authors tested this choice with three checks. Each check uses a different statistic and a different set of data. Together, they ask whether the noise in these models can reproduce the paleomagnetic record, the magnetic history stored in ancient rocks and sediments.",
+   "say": "The authors tested this choice with three checks, each using a different statistic and a different set of data from the paleomagnetic record, the magnetic history stored in ancient rocks and sediments. The first check looks at how consecutive chrons cluster in the geomagnetic polarity timescale, the list of past normal and reversed periods. In a world of truly memoryless noise, the lengths of neighboring chrons should not cluster in any particular way.",
    "chapter": "Three tests"
-  },
-  {
-   "type": "bars",
-   "params": {
-    "values": [
-     6,
-     9,
-     4,
-     8,
-     3
-    ],
-    "labels": [
-     "chron 1",
-     "chron 2",
-     "chron 3",
-     "chron 4",
-     "chron 5"
-    ],
-    "hide_values": true,
-    "label": "sketch: length of each chron"
-   },
-   "say": "The first check looks at how consecutive chrons cluster in the geomagnetic polarity timescale, the list of past normal and reversed periods. In a world of truly memoryless noise, the lengths of neighboring chrons should not cluster in any particular way."
   },
   {
    "type": "curve",
@@ -293,10 +284,10 @@
    "type": "tally",
    "params": {
     "values": [
-     13,
-     7,
-     7,
-     13
+     10,
+     20,
+     20,
+     10
     ],
     "labels": [
      "up, up",
@@ -305,26 +296,32 @@
      "down, down"
     ]
    },
-   "say": "The third check uses ordinal pattern statistics of relative paleointensity records from marine sediments. Ordinal patterns describe only the order of values in a sequence, which goes up, which goes down. Counting how often each up and down pattern turns up can reveal how strongly each value remembers the ones before it."
+   "say": "The third check uses ordinal pattern statistics of relative paleointensity records from marine sediments. Ordinal patterns describe only the order of values in a sequence, which goes up, which goes down. For purely random values with no memory, simple math says a rise then a fall turns up twice as often as two rises in a row. Memory changes those counts, so counting patterns reveals how strongly each value remembers the ones before it."
   },
   {
-   "type": "stat",
+   "type": "bars",
    "params": {
-    "value": "10 kyr",
-    "label": "noise memory that fits best"
+    "values": [
+     1,
+     4,
+     10
+    ],
+    "labels": [
+     "usual models",
+     "at least",
+     "best fit"
+    ],
+    "unit": " kyr",
+    "label": "noise memory"
    },
    "say": "The verdict. All three tests reject memoryless or weakly correlated noise. The noise needs a correlation time of at least about four thousand years, and values of about ten thousand years are most consistent with the observations. That is around ten times longer than many models use.",
    "chapter": "The verdict"
   },
   {
-   "type": "versus",
+   "type": "stat",
    "params": {
-    "left": "clocks: 3 days, 2 sites",
-    "right": "dynamo: simplified models",
-    "mode": "size",
-    "left_value": 1,
-    "right_value": 1,
-    "middle": "limits"
+    "value": "3 days, 2 sites",
+    "label": "how far the clock test went"
    },
    "say": "Both studies have limits. The clocks ran for three days, at two sites, and checked an existing tide prediction rather than revealing something new inside Earth. The magnetic study works with simplified models and tells modelers what their noise must look like to match the record, using three tests on past data. The tests point to long memory, but they do not show what supplies it in the real core.",
    "chapter": "Limits and next steps"
@@ -342,5 +339,5 @@
    "say": "So, how do you feel the inside of a planet? With clocks that sense the tides in gravity, and with patient statistics on ancient magnetic rocks. Two very different signals, both pointing inward, toward the hidden layers beneath our feet."
   }
  ],
- "rev": 1
+ "rev": 2
 }

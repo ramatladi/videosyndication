@@ -78,22 +78,8 @@
     "x_label": "more inhibition",
     "y_label": "nearness to instability"
    },
-   "say": "In the model, increasing inhibition weakened the dominant pattern and brought several others closer to instability, while changes in how densely neurons connect kept the network stable. And when early, spatially organized inputs faded with age, the model reproduced key features of the adult information patterns."
-  },
-  {
-   "type": "versus",
-   "params": {
-    "left": "changing input",
-    "right": "circuit maturing",
-    "mode": "size",
-    "left_value": 1,
-    "right_value": 1,
-    "middle": "or",
-    "spread": 1.2,
-    "scale": 0.75
-   },
-   "say": "One question stays open: how much of the change comes from changing inputs, rather than the circuit maturing, since both may shape it. The recordings and the model do not settle that on their own."
+   "say": "In the model, increasing inhibition weakened the dominant pattern and brought several others closer to instability, while changes in how densely neurons connect kept the network stable. And when early, spatially organized inputs faded with age, the model reproduced key features of the adult information patterns. How much of the change comes from fading inputs, rather than the circuit maturing, is still an open question."
   }
  ],
- "rev": 1
+ "rev": 2
 }
