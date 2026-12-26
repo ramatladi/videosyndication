@@ -105,10 +105,12 @@
    "chapter": "Three days of tides"
   },
   {
-   "type": "stat",
+   "type": "signals",
    "params": {
-    "value": "400 km",
-    "label": "between the clock sites Wako and Mizusawa"
+    "top": "Wako clocks",
+    "bottom": "Mizusawa clocks",
+    "lock": false,
+    "label": "two sites 400 km apart, compared"
    },
    "say": "The team set up two pairs of clocks. One pair sits at Wako, and the other pair at Mizusawa, about four hundred kilometers away. Comparing the clocks at the two sites shows how the gravitational potential at one place changes relative to the other as the tides roll through.",
    "chapter": "Two sites, one cable"
@@ -384,5 +386,5 @@
    "chapter": "Feeling the inside"
   }
  ],
- "rev": 4
+ "rev": 5
 }

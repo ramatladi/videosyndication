@@ -33,10 +33,15 @@
    "say": "In young brains, groups of neurons often fire together in big, highly synchronized bursts. As the brain develops, those large bursts become less common, and activity spreads across smaller groups. In mice this happens around the second week after birth, and in human infants, around birth."
   },
   {
-   "type": "stat",
+   "type": "orbits",
    "params": {
-    "value": "3 ages",
-    "label": "day 7, day 14 and adult mice"
+    "count": 3,
+    "center_label": "mouse touch cortex",
+    "labels": [
+     "day 7",
+     "day 14",
+     "adult"
+    ]
    },
    "say": "Researchers studied calcium imaging recordings, which show neurons lighting up as they fire, from the touch-sensing cortex of mice at seven days old, at fourteen days, and as adults. They also built a minimal model, a sparse network of excitatory and inhibitory neurons."
   },
@@ -78,5 +83,5 @@
    "say": "In the model, increasing inhibition weakened the dominant pattern and brought several others closer to instability, while changes in how densely neurons connect kept the network stable. And when early, spatially organized inputs faded with age, the model reproduced key features of the measured information patterns. How much of the change comes from fading inputs, rather than the circuit maturing, is still an open question."
   }
  ],
- "rev": 4
+ "rev": 5
 }
