@@ -130,8 +130,14 @@ def thumbnail(v, path):
 def check_text(v):
     for sc in v['scenes']:
         blob = ' '.join(str(sc.get(k, '')) for k in ('say', 'headline', 'sub', 'kicker', 'label', 'stat')) + ' '.join(sc.get('items', []))
-        for nm in (v['product_name'], v.get('spoken_name', '')):  # exact official product names keep their own spelling
-            if nm: blob = re.sub(re.escape(nm), '', blob, flags=re.I)
+        # exact official product names keep their own spelling, Cape Town companions' names included (27 Dec 2026:
+        # "powerbright moisturiser spf50" as a routine step tripped the American-spelling guard)
+        names = [v['product_name'], v.get('spoken_name', '')]
+        for c in v.get('companions', []):
+            for nm in (c.get('product_name', ''), c.get('title', '')):
+                names += [nm, re.sub(r'(?i)\s*\bspf\s?\d+\s*$', '', nm)]
+        for nm in sorted({n for n in names if n}, key=len, reverse=True):
+            blob = re.sub(re.escape(nm), '', blob, flags=re.I)
         assert not BANNED.search(blob), (v['slug'], blob[:80])
     assert v.get('spoken_name', v['product_name']).lower() in ' '.join(s['say'].lower() for s in v['scenes']), 'product must be spoken'
     assert v['product_name'].lower() in v['title'].lower(), 'product must be in the title'
