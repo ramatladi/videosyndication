@@ -299,9 +299,11 @@
    "source_url": "https://globalnewsflix.com/f/e8357bdd771dc66c/realistic-particle-shapes-change-how-their-magnetism-switches",
    "field": "Materials Science",
    "seconds": 132.3,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.028
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.028,
+   "review_notes": "scene 1: particle drawn as sphere though nanoellipsoid, shell label on core; scene 2: halves as separate spheres, wide gap vs narrow, no moments",
+   "reviewed_at": "2026-12-26T08:10+02:00"
   }
  ]
 }
