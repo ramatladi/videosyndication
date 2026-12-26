@@ -169,9 +169,11 @@
    "source_url": "https://globalnewsflix.com/f/e8357bdd771dc66c/realistic-particle-shapes-change-how-their-magnetism-switches",
    "field": "Materials Science",
    "seconds": 130.7,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.022
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.022,
+   "review_notes": "scene 4: tomography (many tilt angles to 3D model) still not shown; 2D square turns edge-on under '2D'",
+   "reviewed_at": "2026-12-26T07:27+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -210,9 +212,11 @@
    "source_url": "https://globalnewsflix.com/f/acdda71d669c6a37/developing-brain-activity-shifts-from-one-dominant-pattern-to-many",
    "field": "Neuroscience",
    "seconds": 115.9,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.014
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.014,
+   "review_notes": "scene 1: no change from whole-network burst to small groups; scene 3: both axes 'kind of activity'; scene 4: one small sphere, not many",
+   "reviewed_at": "2026-12-26T07:27+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -252,9 +256,11 @@
    "source_url": "https://globalnewsflix.com/f/625508596efb7f1a/atomic-clocks-400-km-apart-sense-tiny-tidal-changes-in-earth-s-gravity",
    "field": "Earth Science",
    "seconds": 521.2,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.019
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.019,
+   "review_notes": "scene 3: well drawn as hill; 4: no visible rate difference; 7/15: sites merged, no fibre shown; 16: no dipole",
+   "reviewed_at": "2026-12-26T07:27+02:00"
   }
  ]
 }
