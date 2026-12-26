@@ -5,6 +5,11 @@ renders them in 4K and the Google upload app posts them at 15:00 (Short), 19:00 
 Read onlynerds/GUIDE.md first; its identity rules and its "Titles, thumbnails and the weekly deep video" section
 are binding and override anything different in the task prompt.
 
+0. READY-MADE DAYS (Sello, 26 Dec 2026: "one video and one short per day" for the simulation specials). On 2026-12-27 and
+   2026-12-28 the channel publishes only one video and one Short, already made and staged on the media branch by another
+   session (slugs on-<date>-special-video and on-<date>-special-short). On those two dates the main run AND the backup run
+   write no plans, render nothing and approve or reject nothing: stop with a one-line summary and no notification.
+   From 2026-12-29 the normal day below applies again.
 1. If onlynerds/plans/<today>/ already has short-1.json, video.json and short-2.json, stop.
 2. Topics: read the Nerd articles straight from the Global Newsflix database with the Cloudflare D1 tool
    (d1_database_query, database globalnewsflix, id af13219e-ece9-466d-b54d-56a3afd9d3bb), READ-ONLY SELECTs only:
