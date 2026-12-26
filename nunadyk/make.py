@@ -128,9 +128,11 @@ def _cards(R, t, p, reveal):
     one_col = wide and longest > 28
     # long answers on a phone card get a smaller pill, so it stays inside the safe area
     phone_size = 0.058 if longest <= 16 else 0.050
+    # very long answers (over 56 characters) on a wide card: a smaller one-column pill keeps each on one line
+    wide_size = 0.046 if longest <= 56 else 0.038
     for i, o in enumerate(opts):
         if one_col:
-            x, y, mw = 0.5, 0.535 + 0.098 * i, 0.86
+            x, y, mw = (0.5, 0.535 + 0.098 * i, 0.86) if longest <= 56 else (0.5, 0.52 + 0.09 * i, 0.9)
         elif wide:
             x, y, mw = (0.29 if i % 2 == 0 else 0.71), (0.56 if i < 2 else 0.73), 0.4
         else:
@@ -138,7 +140,7 @@ def _cards(R, t, p, reveal):
         color = "white"
         if reveal:
             color = "green" if i == ans else "grey"
-        R.screen_text(f"{'ABCD'[i]}.  {o}", x, y, 0.046 if one_col else (0.052 if wide else phone_size), color,
+        R.screen_text(f"{'ABCD'[i]}.  {o}", x, y, wide_size if one_col else (0.052 if wide else phone_size), color,
                       N.grow(t, 0.4 + 0.25 * i, 0.4) * (1.0 if not reveal or i == ans else 0.55),
                       pill=True, weight="Bold" if reveal and i == ans else "SemiBold", max_width=mw)
 
@@ -232,7 +234,9 @@ def describe(plan, fmt, title, scenes, total):
 # How the narrator must say a few names; only the voice uses these, all written text keeps the right spelling
 SPOKEN = {"García Márquez": "Garcia Marquez", "Allende": "a yenday", "Betelgeuse": "Beetle juice",
           "Ctrl + C": "control C", "R1,210": "one thousand two hundred and ten rand",
-          "1202": "twelve oh two", "1921": "nineteen twenty-one", "1922": "nineteen twenty-two"}  # the year, as it is said
+          "1202": "twelve oh two", "1921": "nineteen twenty-one", "1922": "nineteen twenty-two",
+          "1910": "nineteen ten", "1920": "nineteen twenty", "1931": "nineteen thirty-one", "1948": "nineteen forty-eight",
+          "1961": "nineteen sixty-one", "1845": "eighteen forty-five", "2021": "twenty twenty-one"}  # the year, as it is said
 _tts = M.tts
 
 
