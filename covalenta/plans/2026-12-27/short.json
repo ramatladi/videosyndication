@@ -1,0 +1,143 @@
+{
+ "format": "short",
+ "kicker": "Before you hire",
+ "title": "5 questions to ask a contractor",
+ "thumb": "5 questions to ask first",
+ "icon": "chats",
+ "seo_title": "5 Questions to Ask a Contractor Before You Hire",
+ "summary": "Questions to ask a contractor before hiring: who does the work, what the price includes, when it will be done, how changes are priced and what happens if something goes wrong.",
+ "keywords": [
+  "questions to ask a contractor",
+  "hiring a contractor",
+  "contractor tips",
+  "how to hire a contractor",
+  "home renovation tips",
+  "contractor quote"
+ ],
+ "hook": "Before you hire anyone, ask these five questions.",
+ "scenes": [
+  {
+   "type": "ask",
+   "say": "One. Who will actually do the work? A good answer gives you a name and a license. Be careful if it is, whoever is free that day.",
+   "params": {
+    "question": "Who will actually do the work?",
+    "good": "A name, and their license",
+    "good_cue": "A good answer",
+    "bad": "“Whoever is free that day”",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "doc",
+   "say": "Two. What does the price include? Ask to see materials, labor, clean-up and taxes, each on its own line.",
+   "params": {
+    "title": "Quote",
+    "icon": "receipt",
+    "lines": [
+     {
+      "label": "Materials",
+      "value": "listed",
+      "cue": "materials",
+      "mark": "check"
+     },
+     {
+      "label": "Labor",
+      "value": "listed",
+      "cue": "labor",
+      "mark": "check"
+     },
+     {
+      "label": "Clean-up",
+      "value": "listed",
+      "cue": "clean-up",
+      "mark": "check"
+     },
+     {
+      "label": "Taxes",
+      "value": "listed",
+      "cue": "taxes",
+      "mark": "check"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Three. When will it start, and when will it finish? Get both dates in writing.",
+   "params": {
+    "icon": "calendar-check",
+    "around": [
+     "clock",
+     "hourglass",
+     "flag",
+     "calendar"
+    ],
+    "text": "Two dates, in writing",
+    "cue": "Get both"
+   }
+  },
+  {
+   "type": "compare",
+   "say": "Four. What happens if the job changes? You want a new price, approved before the extra work begins. You do not want a surprise on the final bill.",
+   "params": {
+    "left": {
+     "title": "What you want",
+     "good": true,
+     "items": [
+      "A new price",
+      "Approved before work starts"
+     ],
+     "cues": [
+      "a new price",
+      "approved before"
+     ]
+    },
+    "right": {
+     "title": "What you don’t",
+     "good": false,
+     "items": [
+      "A surprise on the final bill"
+     ],
+     "cues": [
+      "a surprise"
+     ]
+    }
+   }
+  },
+  {
+   "type": "points",
+   "say": "Five. What if something goes wrong? Ask about insurance, ask about the guarantee, and ask who you should call.",
+   "params": {
+    "heading": "If something goes wrong",
+    "icon": "shield-check",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "umbrella",
+      "text": "Insurance",
+      "cue": "insurance"
+     },
+     {
+      "icon": "certificate",
+      "text": "The guarantee",
+      "cue": "the guarantee"
+     },
+     {
+      "icon": "phone",
+      "text": "Who to call",
+      "cue": "who you should call"
+     }
+    ]
+   }
+  },
+  {
+   "type": "big",
+   "say": "Clear answers to all five? That is someone worth hiring.",
+   "params": {
+    "value": "5",
+    "label": "clear answers, and you’re ready to hire",
+    "cue": "someone worth"
+   }
+  }
+ ]
+}
