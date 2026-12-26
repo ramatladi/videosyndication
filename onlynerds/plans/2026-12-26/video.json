@@ -1,390 +1,438 @@
 {
  "format": "deep",
- "field": "Earth Science",
- "url": "https://globalnewsflix.com/f/625508596efb7f1a/atomic-clocks-400-km-apart-sense-tiny-tidal-changes-in-earth-s-gravity",
+ "field": "Robotics",
+ "url": "https://globalnewsflix.com/f/587401ee83bebd33/a-new-training-method-helps-driving-policies-handle-their-own-mistakes",
  "sources": [
   {
-   "url": "https://globalnewsflix.com/f/ea5e767581ffcc72/long-memory-in-noise-may-explain-earth-s-magnetic-field-changes"
+   "url": "https://globalnewsflix.com/f/0dfeb8f180be219a/a-robot-planner-chooses-safe-moves-one-at-a-time"
+  },
+  {
+   "url": "https://globalnewsflix.com/f/c394dd5498cb7818/a-gpu-physics-engine-links-robot-simulations-with-real-machines"
   }
  ],
- "title": "How do you feel the inside of a planet?",
- "seo_title": "Atomic clocks can feel Earth's tides",
+ "title": "How do robots learn from their own mistakes?",
+ "seo_title": "Why robots practice inside a simulator",
  "thumb": {
-  "scene": 2,
-  "text": "TIME TICKS WITH TIDES",
-  "at": 0.7
+  "scene": 10,
+  "text": "LEARNING FROM MISTAKES",
+  "at": 0.75
  },
- "hook": "Twice a day, the solid ground beneath you is pulled by the Moon. Deep below, Earth's magnetic field wanders and sometimes flips. How can anyone measure what happens inside a planet?",
- "summary": "How atomic clocks measure gravity and Earth's tides: two pairs of strontium optical lattice clocks 400 km apart tracked tidal changes in Earth's gravitational potential to within about a centimeter, and a new study finds that models of Earth's magnetic field reversals need noise with thousands of years of memory.",
+ "hook": "How do you teach a machine to cope with the results of its own mistakes?",
+ "summary": "How robots learn from their own mistakes with closed-loop training in simulation: a driving policy post-trained in a simulator, a car-like robot planner that picks one Reeds-Shepp move at a time, and a GPU physics engine that keeps a live digital twin of a real robot arm.",
  "keywords": [
-  "atomic clocks measure gravity",
-  "optical lattice clock",
-  "earth tides",
-  "gravitational redshift",
-  "earth's magnetic field reversal",
-  "geodynamo",
-  "geomagnetic reversal",
-  "earth's core",
-  "inside the earth"
+  "robot learning explained",
+  "closed loop training",
+  "behavior cloning",
+  "self-driving car simulation",
+  "robot motion planning",
+  "reeds shepp path",
+  "digital twin robot",
+  "sim to real robotics",
+  "reinforcement learning robots"
  ],
+ "opening": {
+  "pictures": [
+   {
+    "type": "carpath",
+    "params": {},
+    "dur": 20,
+    "at": [
+     0.3,
+     0.75
+    ],
+    "label": "one move at a time"
+   },
+   {
+    "type": "robot",
+    "params": {
+     "targets": 3
+    },
+    "dur": 20,
+    "at": [
+     0.2,
+     0.6
+    ],
+    "label": "a twin of the real robot"
+   }
+  ]
+ },
+ "rev": 6,
  "scenes": [
   {
-   "type": "shells",
+   "type": "robot",
    "params": {
-    "layers": [
-     "inner core",
-     "outer core",
-     "mantle",
-     "crust"
-    ],
-    "radii": [
-     0.19,
-     0.55,
-     0.97,
-     1.0
-    ]
+    "targets": 3,
+    "label": "a robot that learns by copying"
    },
-   "say": "No one has ever drilled more than a tiny way into our planet. Below the thin crust lies the rocky mantle, then an outer core of liquid iron, and a solid inner core at the very center. Almost everything we know about these hidden layers comes from signals that reach the surface. Today we follow two of those signals: tiny tides in gravity, and slow changes in Earth's magnetic field.",
+   "say": "A robot that learns by copying people can do well, until it makes a small mistake. Then it can end up somewhere its teachers rarely went, with few examples of what to do next. Three recent studies touch on that problem in different ways. How do you teach a machine to cope with the results of its own mistakes?",
    "chapter": "The puzzle"
   },
   {
-   "type": "orbits",
+   "type": "network",
    "params": {
-    "count": 1,
-    "center_label": "Earth",
-    "center_color": "blue",
+    "layers": [
+     4,
+     6,
+     6,
+     3
+    ],
     "labels": [
-     "Moon"
+     "what it sees",
+     "",
+     "",
+     "what it does next"
+    ],
+    "label": "a policy, trained by copying an expert"
+   },
+   "say": "A common recipe is called behavior cloning. You record an expert, such as a human driver, and train the machine to copy what the expert did in each situation. Many end-to-end driving policies learn this way. A policy is simply the rule that turns what the machine sees into what it does next.",
+   "chapter": "Learning by copying"
+  },
+  {
+   "type": "signals",
+   "params": {
+    "top": "the expert's recorded drive",
+    "bottom": "the policy, after a small slip",
+    "lock": false,
+    "label": "illustration: off the recorded path"
+   },
+   "say": "The trouble is that copying mostly covers the places the expert went. A small slip can push the machine off the recorded path, into situations the examples rarely show. One of the studies notes: driving policies trained this way can struggle when their own mistakes take them there."
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "policy drives",
+     "simulator draws new views",
+     "policy learns from it"
+    ],
+    "label": "closed loop"
+   },
+   "say": "One answer is to let the machine practice. In closed-loop training, the policy drives in a simulator, and it learns from the situations it actually runs into, including the ones its own errors create. That can help close the gap between recorded examples and what the policy meets when it drives on its own. But there is a cost. The simulator has to draw fresh camera views as the car moves.",
+   "chapter": "Practice in a simulator",
+   "basis": "Training in a closed loop means the policy drives in a simulator and learns from the situations it encounters"
+  },
+  {
+   "type": "chip",
+   "params": {
+    "label": "AlpaGym",
+    "blocks": [
+     "simulation: AlpaSim",
+     "asking the policy",
+     "training",
+     "Alpamayo, TransFuser"
     ]
    },
-   "say": "Start with tides. You know the ocean rises and falls, mostly twice a day, as the Moon and the Sun pull on Earth. But the solid planet answers that pull too. The crust and the mantle flex a little, and as they move, they shift mass from place to place. The oceans add their own load as water sloshes back and forth across the sea floor.",
-   "chapter": "Tides in solid rock"
+   "say": "One team built a system for exactly this, called AlpaGym. It uses a driving simulator called AlpaSim, and it coordinates three jobs: running the simulation, asking the policy what to do, and training it. It is designed to work with different driving policies, including the Alpamayo series and one called TransFuser."
+  },
+  {
+   "type": "corridor",
+   "params": {
+    "items": [
+     [
+      "Flow GRPO",
+      "improved strong policies"
+     ],
+     [
+      "FPO++",
+      "did not"
+     ],
+     [
+      "their new idea",
+      "Corrected Self-Distillation"
+     ]
+    ],
+    "at": [
+     0.15,
+     0.4,
+     0.6
+    ]
+   },
+   "say": "The team tested training methods. A policy gradient method called Flow G R P O improved strong pretrained policies in their experiments. Another method, called F P O plus plus, did not. Then they introduced their own idea, called Corrected Self-Distillation. Here, the policy is trained on targets made from its own plans.",
+   "chapter": "Learning from its own plans"
+  },
+  {
+   "type": "chip",
+   "params": {
+    "label": "reward self-distillation",
+    "blocks": [
+     "the policy's plan",
+     "scene geometry",
+     "other road users",
+     "keep, correct, replace"
+    ]
+   },
+   "say": "There are two versions. Expert self-distillation builds its targets from expert recordings. Reward self-distillation uses customized rewards instead. It checks each plan the policy makes against the geometry of the scene, and against the recorded futures of other road users. Plans that meet the driving constraints are kept. Failed plans it tries to correct, and it can replace them with an acceptable plan from the same situation."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "2.6x",
+    "label": "distance between at-fault incidents, in simulation"
+   },
+   "say": "Here are the results, all inside the simulator. For a policy called Alpamayo two Edge, the reward version made the average distance traveled between at-fault incidents two point six times longer. At fault means the car itself caused the incident."
+  },
+  {
+   "type": "chip",
+   "params": {
+    "label": "stop signs, Alpamayo 2 Edge",
+    "blocks": [
+     "6x stop-sign success",
+     "under 3% of cloning compute",
+     "in simulation",
+     "reward version"
+    ]
+   },
+   "say": "It also raised stop-and-go success at stop signs six times over. And it did this using less than three percent of the computing budget that behavior cloning used. Remember that these numbers come from the simulator, not from cars on real streets."
+  },
+  {
+   "type": "carpath",
+   "params": {
+    "label": "illustration: a car-like robot in clutter"
+   },
+   "say": "The second study is about a different kind of trouble: getting through clutter. Picture a car-like robot in a crowded space. It must reach a goal without hitting obstacles, and like a real car, it cannot turn tighter than a minimum turning radius.",
+   "chapter": "One move at a time"
+  },
+  {
+   "type": "chip",
+   "params": {
+    "label": "earlier approaches",
+    "blocks": [
+     "search planners",
+     "build paths from allowed motions",
+     "learned planners",
+     "predict states or pick motions"
+    ]
+   },
+   "say": "Earlier approaches include search planners, which build a path out of allowed motions, and learned planners, which predict future states or pick from fixed libraries of motions. The hard part in clutter is making obstacle avoidance work together with the car's limits on how it can move."
+  },
+  {
+   "type": "carpath",
+   "params": {
+    "pieces": true,
+    "label": "illustration: one Reeds Shepp piece at a time"
+   },
+   "say": "This planner builds its path from Reeds Shepp primitives. Each primitive is one simple piece of motion: a straight segment, or an arc at the tightest allowed curve, driven forward or in reverse. At every decision, the planner picks one complete piece and its size, meaning the length of the straight, or the angle of the turn."
   },
   {
    "type": "surface",
    "params": {
     "shape": "well",
     "ball": true,
-    "x_label": "place",
-    "z_label": "gravitational potential"
+    "z_label": "distance-to-go map (illustration)"
    },
-   "say": "Shifting mass changes the gravitational potential around the planet, which you can think of as how deep a place sits in Earth's gravity. That is a different signal from the ground itself moving up and down. To catch it directly, you need an instrument that feels gravity, not just motion.",
-   "chapter": "Gravity's potential"
-  },
-  {
-   "type": "signals",
-   "params": {
-    "top": "clock in weaker gravity: ticks faster",
-    "bottom": "clock deeper in gravity",
-    "rates": [
-     1.35,
-     1.0
-    ],
-    "label": "different tick rates"
-   },
-   "say": "The surprising tool for this job is a clock. Einstein's theory of gravity says time runs a little slower deeper in a gravity field. This is called gravitational redshift. A clock sitting at a different height, or in slightly different gravity, ticks at a slightly different rate. Compare two clocks carefully, and you are measuring gravity.",
-   "chapter": "Clocks that feel gravity"
-  },
-  {
-   "type": "lattice",
-   "params": {
-    "kind": "square",
-    "motion": "none",
-    "label": "atoms held in a grid of light"
-   },
-   "say": "The clocks in this study are strontium optical lattice clocks. Laser light forms a grid of tiny traps, a bit like an egg carton made of light, and strontium atoms sit in those traps. The atoms switch between two energy states at an extremely steady frequency, and that frequency is the tick of the clock.",
-   "chapter": "A grid of light"
-  },
-  {
-   "type": "stat",
-   "params": {
-    "value": "3 days",
-    "label": "of tides watched by clocks"
-   },
-   "say": "Scientists in Japan wanted to know whether clocks like these could follow the tides in Earth's gravity as they happen, over hours rather than years. So they built a test that ran for three days, using clocks at two places far apart.",
-   "chapter": "Three days of tides"
-  },
-  {
-   "type": "signals",
-   "params": {
-    "top": "Wako clocks",
-    "bottom": "Mizusawa clocks",
-    "lock": false,
-    "label": "two sites 400 km apart, compared"
-   },
-   "say": "The team set up two pairs of clocks. One pair sits at Wako, and the other pair at Mizusawa, about four hundred kilometers away. Comparing the clocks at the two sites shows how the gravitational potential at one place changes relative to the other as the tides roll through.",
-   "chapter": "Two sites, one cable"
-  },
-  {
-   "type": "stat",
-   "params": {
-    "value": "574 km",
-    "label": "of phase-stabilized fibre"
-   },
-   "say": "The two sites are linked by a fibre optic cable five hundred seventy four kilometers long. The link is phase stabilized, which means the tiny jitter the cable adds along the way is tracked and removed, so the clock signals can be compared without being blurred.",
-   "chapter": "A 574 km fibre"
+   "say": "A decoder turns the chosen piece into a motion that follows the vehicle's limits. Geometric masks stop the planner from choosing any size of move that would collide with an obstacle. To judge its surroundings, it reads two maps: one shows how far away the nearest obstacle is, and the other how far it still has to go."
   },
   {
    "type": "loop",
    "params": {
     "steps": [
-     "prepare atoms",
-     "measure",
-     "detect"
+     "read the two maps",
+     "pick a piece and its size",
+     "drive it",
+     "new robot-centered view"
     ],
-    "label": "one clock cycle"
+    "label": "one piece per decision"
    },
-   "say": "Comparing distant clocks has been hard for a hidden reason. A clock of this kind works in cycles. It prepares its atoms, measures them, then detects the result. Between one measurement and the next, while atoms are prepared and detected, the clock is not listening. That gap is called dead time, and for comparisons this precise, even short gaps matter.",
-   "chapter": "Zero dead time"
+   "say": "After each accepted move, it builds a fresh view centered on the robot, and chooses again. Straight moves go to a straight expert, and turns go to a shared expert for left and right. Coarse-to-fine bins let it pick from a wide range of lengths and angles, while still allowing fine control.",
+   "basis": "After each accepted primitive, it builds a new robot-centered observation and chooses again"
+  },
+  {
+   "type": "corridor",
+   "params": {
+    "items": [
+     [
+      "stage 1",
+      "behavior cloning",
+      "copy expert decisions"
+     ],
+     [
+      "stage 2",
+      "dataset aggregation",
+      "expert labels its own states"
+     ],
+     [
+      "stage 3",
+      "PPO",
+      "rewards from its own runs"
+     ]
+    ],
+    "at": [
+     0.12,
+     0.32,
+     0.62
+    ]
+   },
+   "say": "Training has three stages. First, behavior cloning from expert decisions. Next, dataset aggregation: the policy drives, and the expert labels the states the policy itself visited, so it learns what to do where its own choices lead. Finally, proximal policy optimization, a kind of reinforcement learning, trains it on rewards from its own closed-loop runs."
   },
   {
    "type": "bars",
    "params": {
     "values": [
-     1,
-     0
+     99.8,
+     81.37
     ],
     "labels": [
-     "one clock alone",
-     "two clocks taking turns"
+     "this planner (mean of 3)",
+     "RRT*, 10 s search"
     ],
-    "hide_values": true,
-    "label": "dead time"
+    "unit": "%",
+    "label": "success on 9,218 held-out scenarios"
    },
-   "say": "During dead time, noise from the clock's laser can creep into the result unnoticed. So within each pair, the team took turns. While one clock was being measured, its partner was being prepared and detected, and then they swapped. This interleaved method gave zero dead time, and it suppressed the laser noise.",
-   "chapter": "Taking turns"
+   "say": "Across three separately trained policies, mean success was ninety nine point eight percent on nine thousand two hundred eighteen held-out scenarios, with different map sizes and turning radii. A well-known search planner, R R T star, given a ten-second search budget, reached eighty one point three seven percent on those same scenarios.",
+   "chapter": "How well it worked",
+   "basis": "Across three independently trained policies, mean success was 99.80% on 9,218 held-out scenarios with different map sizes and turning radii. RRT* reached 81.37% with a 10-second search budget on those scenarios"
   },
   {
    "type": "stat",
    "params": {
-    "value": "10,000 s",
-    "label": "of averaging: about 3 hours"
+    "value": "99.99%",
+    "label": "on 50,000 scenarios (Hybrid A*: 92.44%)"
    },
-   "say": "The result was a remote comparison instability of about five parts in ten billion billion, after averaging for ten thousand seconds, which is close to three hours. In plain words, the two distant sites could compare their clock rates with extreme precision over just a few hours.",
-   "chapter": "Hours of averaging"
+   "say": "On a separate benchmark of fifty thousand scenarios with a fixed turning radius, mean success was ninety nine point nine nine percent. Hybrid A star, another search planner with a ten-second budget, reached ninety two point four four percent. And without retraining, the policies also worked on map families not used in training, on larger worlds, and on finer grids."
   },
   {
-   "type": "curve",
+   "type": "robot",
    "params": {
-    "kind": "sine",
-    "cycles": 6,
-    "x_start": "day 1",
-    "x_label": "day 3",
-    "y_label": "clock rate difference",
-    "markers": [
-     {
-      "x": 0.167,
-      "label": "half a day"
-     }
-    ]
+    "targets": 3,
+    "label": "Metamorphysics: physics on graphics processors"
    },
-   "say": "Then they watched. Over the three days, the comparison rose and fell mostly twice a day. That is the semidiurnal rhythm of the tides, written in the ticking of atoms. The largest shift in the clocks' relative rate was about two parts in a billion billion.",
-   "chapter": "Watching the tides"
+   "say": "The third study works on the gap between simulation and real machines. It is a physics engine that runs on graphics processors, called Metamorphysics. It models real robots, trains policies in simulation, and transfers them to hardware. It combines a physics library called Bullet four with articulated dynamics from the Tiny Differentiable Simulator.",
+   "chapter": "A twin of the real robot"
   },
   {
-   "type": "orbits",
+   "type": "signals",
    "params": {
-    "count": 3,
-    "center_label": "tide prediction",
-    "labels": [
-     "solid Earth tide",
-     "ocean tide",
-     "local gravity"
-    ]
+    "top": "real robot: camera and joints",
+    "bottom": "digital twin: predicted motion",
+    "lock": true,
+    "label": "twin kept in step"
    },
-   "say": "Next came the real test. The team compared the clock data with a tidal prediction built from models of the solid Earth tide and the ocean tide, plus local gravity measurements. Importantly, they did not adjust the prediction's size or its timing to make it fit the clocks.",
-   "chapter": "Checking a prediction"
+   "say": "Researchers often change simulator settings during training, or fit those settings to real robot movements. This engine also keeps using a simulator after training, as a live digital twin: a simulated version of the real robot and its surroundings. It updates the twin while the robot moves, so predicted motion can be checked against camera and joint measurements."
   },
   {
    "type": "stat",
    "params": {
-    "value": "8.4 mm",
-    "label": "left over, in geopotential height"
+    "value": "4,096",
+    "label": "simulations in parallel, from one snapshot"
    },
-   "say": "What was left over, the difference between the clocks and the prediction, was equivalent to just eight point four millimeters in geopotential height, for averages of ten thousand seconds. Geopotential height turns gravitational potential into an equivalent height. So the clocks followed the tides to within about a centimeter.",
-   "chapter": "Within a centimeter"
+   "say": "The test cell holds a robot arm, a gripper, cameras, and a standard task board with loose parts. From one snapshot of the cell, the team ran four thousand ninety six simulations of a gear-lifting policy in parallel. Then they replayed a predicted regrasp with the real arm at half speed."
   },
   {
-   "type": "curve",
+   "type": "bars",
    "params": {
-    "kind": "sine",
-    "cycles": 2,
-    "x_start": "hour 0",
-    "x_label": "hour 24",
-    "y_label": "potential change",
-    "markers": [
-     {
-      "x": 0.5,
-      "label": "12 hours"
-     }
-    ]
-   },
-   "say": "Why does that matter? It shows that linked clocks can sense changes in gravity's potential within a single day, a signal from mass moving inside the planet, separate from the motion of the ground. And it does so with clocks hundreds of kilometers apart, joined only by light in a cable. It is a new way to listen to the solid Earth, using time itself.",
-   "chapter": "Why it matters",
-   "basis": "The clocks tracked predominantly semidiurnal tidal variations over three days"
-  },
-  {
-   "type": "shells",
-   "params": {
-    "layers": [
-     "inner core",
-     "outer core",
-     "mantle",
-     "crust"
+    "values": [
+     21.9,
+     1.08
     ],
-    "radii": [
-     0.19,
-     0.55,
-     0.97,
-     1.0
+    "labels": [
+     "before",
+     "active viewing"
     ],
-    "dipole": "axial dipole: like a bar magnet"
+    "unit": "mm",
+    "label": "median position error (simulated)"
    },
-   "say": "Now let's go deeper, to the outer core. Its liquid iron churns, and that motion generates Earth's magnetic field. The field's main component is called the axial dipole. You can picture it as a giant bar magnet, roughly lined up with the axis Earth spins around.",
-   "chapter": "The magnetic heart"
-  },
-  {
-   "type": "curve",
-   "params": {
-    "kind": "step",
-    "markers": [
-     {
-      "x": 0.5,
-      "label": "reversal"
-     }
-    ],
-    "x_label": "time",
-    "y_label": "dipole direction"
-   },
-   "say": "This dipole is not steady. It can weaken, and its direction can flip, so a compass needle would point the other way. These flips are called geomagnetic reversals. Rocks keep a record of them, and each stretch of time with one polarity is called a chron.",
-   "chapter": "Reversals"
+   "say": "The twin can also help choose a camera view when the gripper hides a part. In simulated tests with the part hidden, this active viewing brought the median position error down from twenty one point nine millimeters to one point zero eight millimeters.",
+   "basis": "In simulated occlusion tests, active viewing brought median translation error down from 21.9 to 1.08 mm"
   },
   {
    "type": "chip",
    "params": {
-    "label": "reduced order model",
+    "label": "one chain of work, one graphics card",
     "blocks": [
-     "dipole",
-     "random noise",
-     "equation",
-     "model field"
+     "physics",
+     "environment",
+     "policy updates",
+     "at least 10x faster"
     ]
    },
-   "say": "Simulating the whole liquid core is enormously expensive. So scientists often model the dipole with simpler tools, called reduced order models. Many of them are stochastic differential equations. In plain terms, these are equations for the dipole that include random noise, which keeps pushing the dipole around. The character of that noise decides how the model field wanders, weakens and flips.",
-   "chapter": "Models with noise"
+   "say": "Practice costs computing time. The team replaced a standard reinforcement learning code with their own version for graphics processors, putting the physics, the environment, and the policy updates into one chain of work on the chip. On one graphics card, training ran at least ten times faster on three tasks, compared with the systems they named.",
+   "chapter": "Faster practice"
+  },
+  {
+   "type": "corridor",
+   "params": {
+    "items": [
+     [
+      "15x",
+      "four-legged walking",
+      "vs one setup"
+     ],
+     [
+      "20.3x",
+      "dexterous lifting",
+      "vs another"
+     ],
+     [
+      "10.2x",
+      "cube turning",
+      "vs another"
+     ]
+    ],
+    "at": [
+     0.1,
+     0.45,
+     0.75
+    ],
+    "note": "each against its own baseline"
+   },
+   "say": "For a four-legged robot learning to walk, it was fifteen times faster than one other setup. Against another, it was twenty point three times faster for a dexterous lifting task, and ten point two times faster for a robot hand turning a cube."
   },
   {
    "type": "bars",
    "params": {
     "values": [
-     1,
-     10
+     35.4,
+     11.1
     ],
     "labels": [
-     "short memory",
-     "long memory"
+     "MicroDuck",
+     "robot hand"
     ],
-    "unit": " kyr",
-    "label": "how long the noise remembers"
+    "unit": "% less",
+    "label": "training time saved, single-seed tests"
    },
-   "say": "That noise is usually assumed to have short memory. It changes quickly, and models often give it a correlation time of at most about one thousand years, one kiloyear. A new study asks a simple question. Is short memory really enough to match Earth's actual magnetic record?",
-   "chapter": "Noise with memory"
+   "say": "They also tried a physics curriculum, which changes how detailed the simulated physics is as a policy learns. In single-seed tests, it took less training time than using the final physics throughout: thirty five point four percent less for a robot called MicroDuck, and eleven point one percent less for a robot hand.",
+   "basis": "In single-seed tests, curriculum training took less time than using final physics throughout, with reductions of 35.4% for MicroDuck and 11.1% for Wuji Hand 2"
   },
   {
-   "type": "stat",
+   "type": "corridor",
    "params": {
-    "value": "3 tests",
-    "label": "different statistics, different data"
-   },
-   "say": "The authors tested this choice with three checks, each using a different statistic and a different set of data from the paleomagnetic record, the magnetic history stored in ancient rocks and sediments. The first check looks at how consecutive chrons cluster in the geomagnetic polarity timescale, the list of past normal and reversed periods. In a world of truly memoryless noise, the lengths of neighboring chrons should not cluster in any particular way.",
-   "chapter": "Three tests"
-  },
-  {
-   "type": "curve",
-   "params": {
-    "kind": "dip",
-    "markers": [
-     {
-      "x": 0.36,
-      "label": "slow decline"
-     },
-     {
-      "x": 0.8,
-      "label": "fast recovery"
-     }
+    "items": [
+     [
+      "driving",
+      "simulation only"
+     ],
+     [
+      "planner",
+      "benchmarks only"
+     ],
+     [
+      "camera",
+      "simulated tests"
+     ],
+     [
+      "curriculum",
+      "single seed"
+     ]
     ],
-    "x_label": "time around a flip",
-    "y_label": "field strength"
-   },
-   "say": "The second check looks at the strength of the field around reversals, called paleointensity. The data show a slow decline, followed by a fast recovery. The authors compared this pattern with two reconstructions of past field strength, known as Sint two thousand and P A D M two M.",
-   "chapter": "Slow fall, fast recovery"
-  },
-  {
-   "type": "tally",
-   "params": {
-    "values": [
-     10,
-     20,
-     20,
-     10
-    ],
-    "labels": [
-     "up, up",
-     "up, down",
-     "down, up",
-     "down, down"
+    "at": [
+     0.12,
+     0.4,
+     0.6,
+     0.75
     ]
    },
-   "say": "The third check uses ordinal pattern statistics of relative paleointensity records from marine sediments. Ordinal patterns describe only the order of values in a sequence, which goes up, which goes down. For purely random values with no memory, simple math says a rise then a fall turns up twice as often as two rises in a row. Memory changes those counts, so counting patterns reveals how strongly each value remembers the ones before it.",
-   "chapter": "Counting patterns"
+   "say": "Now the limits. The driving results come from simulation, and post-training this kind of policy remains challenging and compute hungry. The planner results come only from benchmark scenarios, against search planners given ten seconds. The camera gain comes from simulated tests. And the curriculum results come from single-seed tests that do not settle open questions.",
+   "chapter": "What they can't do yet"
   },
   {
-   "type": "bars",
+   "type": "robot",
    "params": {
-    "values": [
-     1,
-     4,
-     10
-    ],
-    "labels": [
-     "usual models",
-     "at least",
-     "best fit"
-    ],
-    "unit": " kyr",
-    "label": "noise memory"
+    "targets": 3,
+    "label": "practice where its own choices lead"
    },
-   "say": "The verdict. All three tests reject memoryless or weakly correlated noise. The noise needs a correlation time of at least about four thousand years, and values of about ten thousand years are most consistent with the observations. That is around ten times longer than many models use.",
-   "chapter": "The verdict"
-  },
-  {
-   "type": "stat",
-   "params": {
-    "value": "3 days, 2 sites",
-    "label": "how far the clock test went"
-   },
-   "say": "Both studies have limits. The clocks ran for three days, at two sites, and checked an existing tide prediction rather than revealing something new inside Earth. The magnetic study works with simplified models and tells modelers what their noise must look like to match the record, using three tests on past data. The tests point to long memory, but they do not show what supplies it in the real core.",
-   "chapter": "Limits and next steps"
-  },
-  {
-   "type": "shells",
-   "params": {
-    "layers": [
-     "inner core",
-     "outer core",
-     "mantle",
-     "crust"
-    ],
-    "radii": [
-     0.19,
-     0.55,
-     0.97,
-     1.0
-    ]
-   },
-   "say": "So, how do you feel the inside of a planet? With clocks that sense the tides in gravity, and with patient statistics on ancient magnetic rocks. Two very different signals, both pointing inward, toward the hidden layers beneath our feet.",
-   "chapter": "Feeling the inside"
+   "say": "The driving team says it will release AlpaGym, its training recipes, checkpoints, and over thirty thousand scene reconstructions, for others to use. Together, the three studies share an idea: let a machine practice where its own choices lead, check what it does against reality, and it may handle more of its own mistakes.",
+   "chapter": "What comes next"
   }
- ],
- "rev": 5
+ ]
 }

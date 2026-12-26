@@ -835,7 +835,7 @@ def s_opening(R, t, dur, p):
     R.fit_s, R.fit_dx, R.fit_dy = 1., 0., yc * R.H - R.cy
     if o.get("pictures"):
         L = o["pictures"]; i = min(len(L) - 1, int(t / dur * len(L))); u = t / dur * len(L) - i; q = L[i]; d = float(q.get("dur", 20)); a, b = q.get("at", [.4, .6]); R.fit_s = float(q.get("zoom", .8)); R.fit_dy += float(q.get("dy", 0)) * R.H
-        R.plain = True; SCENES[q["type"]](R, d * (a + (b - a) * min(1, u)), d, q.get("params") or {}); R.plain = False      # plain: no label lines
+        R.plain = True; (SCENES.get(q["type"]) or __import__("nerd3d").SCENES[q["type"]])(R, d * (a + (b - a) * min(1, u)), d, q.get("params") or {}); R.plain = False      # plain: no label lines
         R.overlays = []; R.items = [x for x in R.items if x[0] != "label"]; R.fit_box = None; note = q.get("label", "")
     else:
         n = 3000; W = _fan(5, n); k = W.shape[1]; s = R.W / 3840 if w else .55; R.set_camera(yaw=0, pitch=0, dist=6.2); X0, X1 = (-3.75, 2.35) if w else (-1.6, .95)

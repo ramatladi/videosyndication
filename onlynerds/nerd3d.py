@@ -1678,11 +1678,100 @@ def s_threebody(R, t, dur, p):
             R.label((0, 0, 1.75), p["label"], "white", 0.03)
 
 
+def _rs_pose(pose, move, r, u=1.0):
+    """Pose (x, z, heading) after share u of one Reeds-Shepp piece [kind 'S'|'L'|'R', direction +1|-1, size]."""
+    x, z, th = pose
+    kind, d, size = move[0], float(move[1]), float(move[2])
+    if kind == "S":
+        L = d * size * u
+        return (x + L * math.cos(th), z + L * math.sin(th), th)
+    a = d * math.radians(size) * u * (1 if kind == "L" else -1)
+    s = 1 if kind == "L" else -1
+    cx, cz = x - s * r * math.sin(th), z + s * r * math.cos(th)
+    th2 = th + a
+    return (cx + s * r * math.sin(th2), cz - s * r * math.cos(th2), th2)
+
+
+def s_carpath(R, t, dur, p):
+    """A car-like robot (seen from above) driving through clutter one complete Reeds-Shepp piece at a time: a straight or an arc at its
+    tightest turn, forward or in reverse. {"moves":[["S",1,1.1],["R",1,90],["S",-1,0.5],..] (kind S/L/R, direction 1 forward / -1 reverse,
+    length or angle in degrees), "radius": 0.55, "pieces": true (names each piece as it is chosen), "label": ".."}. Each piece is first shown
+    faint (the choice), then driven; obstacles are placed clear of the path. An illustration, not a planner run."""
+    R.set_camera(yaw=0.12 * math.sin(0.25 * t), pitch=0.95, dist=6.6, target=(0, 0, 0))
+    r = float(p.get("radius", 0.55))
+    moves = p.get("moves") or [["S", 1, 1.1], ["R", 1, 90], ["S", 1, 0.7], ["L", 1, 90], ["S", 1, 0.6], ["L", -1, 70], ["S", 1, 0.9]]
+    pose = tuple(p.get("start", (-1.9, 1.0, 0.0)))
+    poses, paths = [pose], []
+    for mv in moves:
+        pts = [_rs_pose(poses[-1], mv, r, u) for u in np.linspace(0, 1, 24)]
+        paths.append(pts)
+        poses.append(pts[-1])
+    allp = np.array([(q[0], q[1]) for pts in paths for q in pts])
+    R.poly([(-2.3, 0, -2.0), (2.3, 0, -2.0), (2.3, 0, 2.0), (-2.3, 0, 2.0)], (0.1, 0.14, 0.22), 0.6, shade=False)
+    rng = np.random.default_rng(int(p.get("seed", 4)))
+    obs = []
+    for _ in range(400):  # obstacles: kept clear of the path and of each other
+        c = rng.uniform((-2.0, -1.7), (2.0, 1.7))
+        rad = rng.uniform(0.12, 0.22)
+        if np.min(np.hypot(*(allp - c).T)) > rad + 0.24 and all(math.hypot(*(c - o[:2])) > rad + o[2] + 0.12 for o in obs):
+            obs.append((c[0], c[1], rad))
+        if len(obs) >= int(p.get("obstacles", 13)):
+            break
+    for ox, oz, rad in obs:
+        ring = [(ox + rad * math.cos(a), 0, oz + rad * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 14)]
+        top = [(q[0], 0.3, q[2]) for q in ring]
+        for a, b, c2, d2 in zip(ring, ring[1:], top[1:], top):
+            R.poly([a, b, c2, d2], (0.45, 0.2, 0.22), 0.95)
+        R.poly(top, "red", 0.9)
+    gx, gz, _ = poses[-1]
+    R.sphere((gx, 0.05, gz), 0.16, "green", glow=True)
+    R.label((gx, 0.05, gz - 0.42), "goal", "green", 0.026)
+    n = len(moves)
+    t0, t1 = dur * 0.08, dur * 0.9
+    slot = (t1 - t0) / n
+    k = max(0, min(n - 1, int((t - t0) // slot))) if t >= t0 else -1
+    for i in range(n):
+        mv, pts = moves[i], paths[i]
+        c = "cyan" if mv[0] == "S" else "amber"
+        if i < k or (t >= t1):
+            done = len(pts)
+        elif i == k:
+            done = int(len(pts) * grow(t, t0 + slot * (i + 0.3), slot * 0.65))
+            R.polyline([(q[0], 0.03, q[1]) for q in pts], c, 0.02, 0.35)  # the chosen piece, before it is driven
+        else:
+            done = 0
+        if done > 1:
+            R.polyline([(q[0], 0.03, q[1]) for q in pts[:done]], c, 0.035 if mv[1] > 0 else 0.022, 0.95 if mv[1] > 0 else 0.6)
+    if t < t0:
+        car = poses[0]
+    elif t >= t1:
+        car = poses[-1]
+    else:
+        u = grow(t, t0 + slot * (k + 0.3), slot * 0.65)
+        car = _rs_pose(poses[k], moves[k], r, u)
+    x, z, th = car
+    fwd, side = np.array([math.cos(th), 0, math.sin(th)]), np.array([-math.sin(th), 0, math.cos(th)])
+    C = np.array([x, 0.0, z])
+    cs = [C + fwd * a + side * b for a, b in ((0.22, 0.12), (0.22, -0.12), (-0.22, -0.12), (-0.22, 0.12))]
+    up = np.array([0, 0.14, 0])
+    for a, b in zip(cs, cs[1:] + cs[:1]):
+        R.poly([a, b, b + up, a + up], (0.2, 0.25, 0.32), 1)
+    R.poly([q + up for q in cs], "white", 0.95)
+    R.arrow(C + up + fwd * 0.05, C + up + fwd * 0.38, "cyan", 0.02, 1, 0.12)
+    if p.get("pieces") and 0 <= k < n and t < t1:
+        mv = moves[k]
+        name = "straight" if mv[0] == "S" else ("left arc" if mv[0] == "L" else "right arc")
+        size = f"length {float(mv[2]):g}" if mv[0] == "S" else f"{float(mv[2]):g} degrees"
+        R.screen_text(f"piece {k + 1}: {name}, {size}, {'forward' if mv[1] > 0 else 'reverse'}", 0.5, 0.82, 0.032, "amber", pill=True)
+    if p.get("label"):
+        R.label((0, 0.05, -2.3), p["label"], "white", 0.03)
+
+
 SCENES = {"threebody": s_threebody, "signals": s_signals, "lorenz": s_lorenz, "trace": s_trace, "vortex": s_vortex, "loop": s_loop, "race": s_race, "tally": s_tally, "star": s_star,
     "title": s_title, "outro": s_outro, "lattice": s_lattice, "cone": s_cone, "surface": s_surface, "curve": s_curve,
     "bars": s_bars, "stat": s_stat, "versus": s_versus, "molecule": s_molecule, "orbits": s_orbits, "helix": s_helix,
     "network": s_network, "particles": s_particles, "globe": s_globe, "shells": s_shells, "robot": s_robot,
-    "chip": s_chip, "dimensions": s_dimensions, "wave": s_wave, "cells": s_cells,
+    "chip": s_chip, "dimensions": s_dimensions, "wave": s_wave, "cells": s_cells, "carpath": s_carpath,
 }
 
 import sims  # noqa: E402  simulated worlds: real runs drawn as particles and planets (26 Dec 2026)
