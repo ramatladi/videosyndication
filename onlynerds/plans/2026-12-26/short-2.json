@@ -25,7 +25,10 @@
   {
    "type": "network",
    "params": {
-    "label": "neurons firing together"
+    "mode": "bursts",
+    "count": 30,
+    "label_a": "young: the whole network bursts",
+    "label_b": "later: small groups fire"
    },
    "say": "In young brains, groups of neurons often fire together in big, highly synchronized bursts. As the brain develops, those large bursts become less common, and activity spreads across smaller groups. In mice this happens around the second week after birth, and in human infants, around birth."
   },
@@ -38,18 +41,10 @@
    "say": "Researchers studied calcium imaging recordings, which show neurons lighting up as they fire, from the touch-sensing cortex of mice at seven days old, at fourteen days, and as adults. They also built a minimal model, a sparse network of excitatory and inhibitory neurons."
   },
   {
-   "type": "curve",
+   "type": "stat",
    "params": {
-    "kind": "logistic",
-    "markers": [
-     {
-      "x": 0.45,
-      "label": "critical boundary"
-     }
-    ],
-    "x_start": "one kind",
-    "x_label": "another kind",
-    "y_label": "kind of activity"
+    "value": "near the edge",
+    "label": "between two kinds of activity"
    },
    "say": "The results fit a shift between two forms of criticality. Criticality means a network sits near the boundary between two different kinds of activity. Near that edge, it can show a wide range of collective patterns, and activity can last longer than any single neuron's own timescale."
   },
@@ -57,15 +52,17 @@
    "type": "versus",
    "params": {
     "left": "one big pattern",
-    "right": "one of several smaller ones",
+    "right": "several smaller ones",
     "mode": "size",
     "left_value": 3,
     "right_value": 1,
+    "right_count": 5,
     "middle": "to",
-    "spread": 1.2,
+    "spread": 1.4,
     "scale": 0.8
    },
-   "say": "In one-mode criticality, a single large collective pattern dominates the activity. In many-mode criticality, the activity is shared by several patterns, each more localized, and several of them approach instability at the same time. The study proposes that the developing cortex moves from the first to the second."
+   "say": "In one-mode criticality, a single large collective pattern dominates the activity. In many-mode criticality, the activity is shared by several patterns, each more localized, and several of them approach instability at the same time. The study proposes that the developing cortex moves from the first to the second.",
+   "basis": "In one-mode criticality, one large collective pattern dominates activity. In many-mode criticality, several more localized patterns approach instability at the same time"
   },
   {
    "type": "curve",
@@ -78,8 +75,8 @@
     "x_label": "more inhibition",
     "y_label": "nearness to instability"
    },
-   "say": "In the model, increasing inhibition weakened the dominant pattern and brought several others closer to instability, while changes in how densely neurons connect kept the network stable. And when early, spatially organized inputs faded with age, the model reproduced key features of the adult information patterns. How much of the change comes from fading inputs, rather than the circuit maturing, is still an open question."
+   "say": "In the model, increasing inhibition weakened the dominant pattern and brought several others closer to instability, while changes in how densely neurons connect kept the network stable. And when early, spatially organized inputs faded with age, the model reproduced key features of the measured information patterns. How much of the change comes from fading inputs, rather than the circuit maturing, is still an open question."
   }
  ],
- "rev": 3
+ "rev": 4
 }

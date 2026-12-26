@@ -63,10 +63,10 @@
   {
    "type": "surface",
    "params": {
-    "kind": "well",
+    "shape": "well",
     "ball": true,
     "x_label": "place",
-    "z_label": "deeper in gravity"
+    "z_label": "gravitational potential"
    },
    "say": "Shifting mass changes the gravitational potential around the planet, which you can think of as how deep a place sits in Earth's gravity. That is a different signal from the ground itself moving up and down. To catch it directly, you need an instrument that feels gravity, not just motion.",
    "chapter": "Gravity's potential"
@@ -74,10 +74,13 @@
   {
    "type": "signals",
    "params": {
-    "top": "higher clock",
-    "bottom": "lower clock",
-    "lock": false,
-    "label": "rates drift apart"
+    "top": "clock in weaker gravity: ticks faster",
+    "bottom": "clock deeper in gravity",
+    "rates": [
+     1.35,
+     1.0
+    ],
+    "label": "different tick rates"
    },
    "say": "The surprising tool for this job is a clock. Einstein's theory of gravity says time runs a little slower deeper in a gravity field. This is called gravitational redshift. A clock sitting at a different height, or in slightly different gravity, ticks at a slightly different rate. Compare two clocks carefully, and you are measuring gravity.",
    "chapter": "Clocks that feel gravity"
@@ -102,21 +105,10 @@
    "chapter": "Three days of tides"
   },
   {
-   "type": "globe",
+   "type": "stat",
    "params": {
-    "sites": [
-     {
-      "lat": 35.78,
-      "lon": 139.61,
-      "label": "Wako"
-     },
-     {
-      "lat": 39.14,
-      "lon": 141.13,
-      "label": "Mizusawa"
-     }
-    ],
-    "label": "two clock sites, 400 km apart"
+    "value": "400 km",
+    "label": "between the clock sites Wako and Mizusawa"
    },
    "say": "The team set up two pairs of clocks. One pair sits at Wako, and the other pair at Mizusawa, about four hundred kilometers away. Comparing the clocks at the two sites shows how the gravitational potential at one place changes relative to the other as the tides roll through.",
    "chapter": "Two sites, one cable"
@@ -211,25 +203,23 @@
    "chapter": "Within a centimeter"
   },
   {
-   "type": "globe",
+   "type": "curve",
    "params": {
-    "sites": [
+    "kind": "sine",
+    "cycles": 2,
+    "x_start": "hour 0",
+    "x_label": "hour 24",
+    "y_label": "potential change",
+    "markers": [
      {
-      "lat": 35.78,
-      "lon": 139.61,
-      "label": "Wako"
-     },
-     {
-      "lat": 39.14,
-      "lon": 141.13,
-      "label": "Mizusawa"
+      "x": 0.5,
+      "label": "12 hours"
      }
-    ],
-    "link": true,
-    "label": "clocks joined by light in a fibre"
+    ]
    },
    "say": "Why does that matter? It shows that linked clocks can sense changes in gravity's potential within a single day, a signal from mass moving inside the planet, separate from the motion of the ground. And it does so with clocks hundreds of kilometers apart, joined only by light in a cable. It is a new way to listen to the solid Earth, using time itself.",
-   "chapter": "Why it matters"
+   "chapter": "Why it matters",
+   "basis": "The clocks tracked predominantly semidiurnal tidal variations over three days"
   },
   {
    "type": "shells",
@@ -245,7 +235,8 @@
      0.55,
      0.97,
      1.0
-    ]
+    ],
+    "dipole": "axial dipole: like a bar magnet"
    },
    "say": "Now let's go deeper, to the outer core. Its liquid iron churns, and that motion generates Earth's magnetic field. The field's main component is called the axial dipole. You can picture it as a giant bar magnet, roughly lined up with the axis Earth spins around.",
    "chapter": "The magnetic heart"
@@ -393,5 +384,5 @@
    "chapter": "Feeling the inside"
   }
  ],
- "rev": 3
+ "rev": 4
 }

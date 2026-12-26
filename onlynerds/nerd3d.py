@@ -690,7 +690,8 @@ def s_stat(R, t, dur, p):
 
 def s_versus(R, t, dur, p):
     """Two things side by side, e.g. clockwise vs anticlockwise: {"left":"..","right":"..","mode":"spin"|"size"|"grow",
-    "left_value":1, "right_value":2}. Optional "middle" (word between them, default "vs"), "spread" (default 1.35) and "scale" (sphere size, default 1)."""
+    "left_value":1, "right_value":2}. Optional "middle" (word between them, default "vs"), "spread" (default 1.35) and "scale" (sphere size, default 1).
+    "right_count": 2..7 (mode "size") draws that many smaller spheres on the right instead of one (one big vs several small)."""
     R.set_camera(yaw=0.14 * math.sin(0.35 * t), pitch=0.3 + 0.05 * math.sin(0.27 * t), dist=4.8)  # never a still frame
     mode = p.get("mode", "spin")
     sp = float(p.get("spread", 1.35))  # half the distance between the two (smaller fits a tall frame better)
@@ -710,6 +711,14 @@ def s_versus(R, t, dur, p):
             v = float(p.get("left_value" if side == 0 else "right_value", 1))
             mx = max(float(p.get("left_value", 1)), float(p.get("right_value", 1)), 1e-6)
             r = float(p.get("scale", 1.0)) * (0.25 + 0.6 * (v / mx) * grow(t, 0.3, 1.2)) * (1 + 0.03 * math.sin(2.2 * t + side))
+            cnt = max(1, min(7, int(p.get("right_count", 1)))) if side == 1 else 1
+            if cnt > 1:  # several smaller ones around the right-hand spot, each pulsing on its own
+                for kk in range(cnt):
+                    b = 2 * math.pi * kk / cnt + 0.15 * t
+                    rk = 0.6 * r * (1 + 0.25 * math.sin(2.6 * t + 1.7 * kk) ** 2)
+                    R.sphere((x + 0.8 * math.cos(b), 0.8 * math.sin(b), 0.2 * math.sin(b + 1)), rk, c, glow=True)
+                R.label((x, -1.15, 0), lab, c, 0.032)
+                continue
             R.sphere((x, 0, 0), r, c, glow=True)
             for k in range(3 + int(3 * v / mx)):  # small orbiting particles keep the comparison alive on screen
                 b = 0.9 * t * sgn + 2 * math.pi * k / (3 + int(3 * v / mx))
@@ -809,7 +818,9 @@ def s_helix(R, t, dur, p):
 
 def s_network(R, t, dur, p):
     """3D network of nodes and links with signals travelling along links (neurons, internet, social or ML models).
-    {"layers": [3,5,5,2]} draws a layered neural network instead of a random cloud; "labels": per layer."""
+    {"layers": [3,5,5,2]} draws a layered neural network instead of a random cloud; "labels": per layer.
+    "mode": "bursts" (random cloud only): in the first half every node flashes at once, in the second half small nearby groups
+    flash each at its own time; "label_a"/"label_b" are shown in the first/second half."""
     layers = p.get("layers")
     orbit_cam(R, t, dur, dist=6.4, pitch=0.25, speed=0.12, yaw0=0.15 if layers else 0.5)
     rng = np.random.default_rng(int(p.get("seed", 5)))
@@ -840,6 +851,20 @@ def s_network(R, t, dur, p):
         if (e * 7) % 3 == 0:
             q = nodes[i] + (nodes[j] - nodes[i]) * ph
             R.sphere(q * k, 0.04, "amber", glow=True)
+    if p.get("mode") == "bursts" and not layers:  # first half: the whole network flashes as one; second half: small groups, each at its own time
+        half = dur * 0.5
+        cents = [nodes[c] for c in range(0, len(nodes), max(1, len(nodes) // 5))][:5]
+        grp = [int(np.argmin([np.linalg.norm(q - c) for c in cents])) for q in nodes]
+        for n_, q in enumerate(nodes):
+            if t < half:
+                on = 1.0  # the whole network lit together, pulsing as one
+            else:
+                on = math.sin(2 * math.pi * (t / 1.4 + grp[n_] / len(cents))) ** 12
+            R.sphere(q * k, 0.1 + 0.07 * on * (0.75 + 0.25 * math.sin(4 * t)), "amber" if on > 0.4 else "blue", glow=on > 0.4)
+        lab = p.get("label_a") if t < half else p.get("label_b")
+        if lab:
+            R.label((0, 2.1, 0), lab, "white", 0.03)
+        return
     for n_, q in enumerate(nodes):
         R.sphere(q * k, 0.1, SEQ[(n_ * 3) % 4])
     if layers and p.get("labels"):
@@ -936,7 +961,8 @@ def s_globe(R, t, dur, p):
 
 def s_shells(R, t, dur, p):
     """Layered sphere cut-away (atom, cell, planet, star): {"layers":["core","mantle","crust"]}. Optional "radii": each
-    layer's outer radius as a share of the whole (e.g. Earth [0.19, 0.55, 0.97, 1.0]: true proportions, crust drawn just visible)."""
+    layer's outer radius as a share of the whole (e.g. Earth [0.19, 0.55, 0.97, 1.0]: true proportions, crust drawn just visible).
+    "dipole": "axial dipole" adds a bar-magnet field: an arrow along the spin axis and field-line loops, with that label."""
     orbit_cam(R, t, dur, dist=6.0, pitch=0.4, speed=0.1)
     layers = list(p.get("layers", ["core", "middle", "outer"]))[:5] or ["core"]
     n = len(layers)
@@ -955,6 +981,17 @@ def s_shells(R, t, dur, p):
                 q = [(r * math.cos(a) * math.cos(b), r * math.sin(a), r * math.cos(a) * math.sin(b)) for a, b in ((a1, b1), (a1, b2), (a2, b2), (a2, b1))]
                 R.poly(q, c, 0.9 if i == 0 else 0.55)
         R.label((r * 0.7 * math.cos(math.radians(45)), 0.15 - 0.3 * i, r * 0.7 * math.sin(math.radians(45))), layers[i], c, 0.026)
+    if p.get("dipole"):  # a bar-magnet field: arrow along the spin axis and field-line loops around it
+        g = grow(t, 1.2, 1.5)
+        R.arrow((0, -2.05, 0), (0, -2.05 + 4.1 * g, 0), "white", 0.035, 0.95, 0.22)
+        for L in (2.3, 3.0):
+            for ph in (0.0, math.pi / 2, math.pi, 1.5 * math.pi):
+                pts = []
+                for th in np.linspace(0.35, math.pi - 0.35, 40):
+                    rr = L * math.sin(th) ** 2
+                    pts.append((rr * math.sin(th) * math.cos(ph + 0.2 * t), rr * math.cos(th), rr * math.sin(th) * math.sin(ph + 0.2 * t)))
+                R.polyline(pts[: max(2, int(len(pts) * g))], "cyan", 0.012, 0.6)
+        R.label((0, 2.35, 0), p["dipole"] if isinstance(p["dipole"], str) else "axial dipole", "white", 0.03)
 
 
 def _arm(R, base, tgt, seg=(1.1, 1.45)):
@@ -1136,15 +1173,20 @@ def s_cells(R, t, dur, p):
 def s_signals(R, t, dur, p):
     """Two signals (brain regions, clocks, oscillators) drawn as glowing traces that drift into step ("lock": true,
     phase difference shrinks over the scene) or out of step ("lock": false). {"top": "frontal", "bottom":
-    "parietal", "lock": true, "label": "in step"}. For synchrony, phase locking, coupling, resonance."""
+    "parietal", "lock": true, "label": "in step"}. For synchrony, phase locking, coupling, resonance.
+    "rates": [1.3, 1.0] draws the two traces ticking at different rates instead (the faster one shows more waves)."""
     R.set_camera(yaw=0.12 * math.sin(0.3 * t), pitch=0.18, dist=5.6, target=(0, 0, 0))
     lock = bool(p.get("lock", True))
     u = ease(min(1.0, t / max(dur * 0.7, 0.1)))
     lag = (1.6 * (1 - u)) if lock else (1.6 * u)
     xs = np.linspace(-2.0, 2.0, 140)
+    rates = p.get("rates") if isinstance(p.get("rates"), list) and len(p.get("rates")) == 2 else None
+    if rates:  # two different tick rates: no phase drift needed, the faster trace shows more waves
+        lag = 0.0
     for row, (name, c, extra) in enumerate(((p.get("top", "signal A"), "cyan", 0.0), (p.get("bottom", "signal B"), "amber", lag))):
         y0 = 0.75 - 1.5 * row
-        pts = [(x, y0 + 0.42 * math.sin(4.2 * x - 2.4 * t + extra), 0) for x in xs]
+        rf = max(0.5, min(2.0, float(rates[row]))) if rates else 1.0
+        pts = [(x, y0 + 0.42 * math.sin(4.2 * rf * x - 2.4 * rf * t + extra), 0) for x in xs]
         for a, b in zip(pts, pts[1:]):
             R.line(a, b, c, 0.03)
         R.sphere(pts[-1], 0.07, c, glow=True)
@@ -1153,6 +1195,9 @@ def s_signals(R, t, dur, p):
     for k in range(4):
         x = -1.5 + k
         R.line((x, -1.25, 0), (x, 1.25, 0), "grey", 0.008, 0.35)
+    if rates:
+        R.label((0, -1.75, 0), p.get("label") or "different rates", "white", 0.03)
+        return
     in_step = lag < 0.35
     tag = p.get("label") or ("in step" if lock else "out of step")
     R.label((0, -1.75, 0), tag if (in_step == lock) else ("drifting into step" if lock else "drifting apart"),
