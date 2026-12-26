@@ -134,7 +134,7 @@
   {
    "scene": "cozy_home",
    "spk": "tasha",
-   "text": "Dad, this is Ethan. Please be normal. It's his first time meeting you.",
+   "text": "Dad, this is Ethan. Please be normal.",
    "cast": [
     "marcus",
     "tasha",
@@ -169,7 +169,7 @@
   {
    "scene": "cozy_home",
    "spk": "marcus",
-   "text": "Every game is big when the refs are this bad. Look at that. Holding? Where?",
+   "text": "Every game is big when the refs are this bad. Holding? Where?",
    "shot": "CU",
    "emotion": "angry",
    "gesture": "point"
@@ -196,8 +196,7 @@
    "text": "I'm sure they're doing their best.",
    "shot": "CU",
    "emotion": "worried",
-   "gesture": "shrug",
-   "pre": 0.6
+   "gesture": "shrug"
   },
   {
    "scene": "cozy_home",
@@ -214,7 +213,7 @@
   {
    "scene": "cozy_home",
    "spk": "tasha",
-   "text": "Okay. Dad. Ethan brought you a gift.",
+   "text": "Ethan brought you a gift.",
    "shot": "CU",
    "emotion": "happy",
    "gesture": "point"
@@ -504,7 +503,7 @@
   {
    "scene": "city_street",
    "spk": "marcus",
-   "text": "He looked right at me and said, sir, I can hear you, and I still have to be right. Who says that?",
+   "text": "He said, sir, I can hear you, and I still have to be right. Who says that?",
    "shot": "TWO",
    "emotion": "surprised",
    "gesture": "shrug",
@@ -512,14 +511,6 @@
     "ethan": "neutral"
    },
    "after": "sting"
-  },
-  {
-   "scene": "city_street",
-   "spk": "ethan",
-   "text": "Huh. Sounds like a brave ref.",
-   "shot": "CU",
-   "emotion": "happy",
-   "gesture": "think"
   },
   {
    "scene": "park",
