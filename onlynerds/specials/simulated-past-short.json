@@ -1,0 +1,127 @@
+{
+ "format": "short",
+ "slot": "15:00",
+ "field": "Deep time",
+ "url": "https://arxiv.org/abs/1109.2949",
+ "title": "Four lost moments, simulated",
+ "cold_open": true,
+ "seo_title": "Did our solar system lose a planet?",
+ "thumb": {
+  "scene": 1,
+  "text": "THE LOST PLANET?",
+  "at": 0.6
+ },
+ "summary": "A lost planet in our solar system, the crash that may have made the Moon, the 18.7-hour day and the point where Earth's past orbit can no longer be computed: four moments of deep time, simulated.",
+ "keywords": [
+  "lost planet solar system",
+  "fifth giant planet",
+  "how the Moon formed",
+  "giant impact Theia",
+  "length of day in the past",
+  "chaos theory planets",
+  "deep time",
+  "history simulation"
+ ],
+ "sponsor": {
+  "name": "Contifield",
+  "logo": "contifield/wordmark-white.png",
+  "site": "contifield.com",
+  "say": "This video was sponsored by Contifield: calculators, experiments and forecasts for curious people, at contifield dot com."
+ },
+ "outro_say": "Follow Only Nerds for a new discovery explained every day.",
+ "scenes": [
+  {
+   "type": "giants",
+   "params": {
+    "wide": 0.492,
+    "clock": [
+     [
+      0.0,
+      612278
+     ],
+     [
+      0.4962,
+      612307
+     ],
+     [
+      0.7347,
+      612327
+     ],
+     [
+      0.8206,
+      612339.5
+     ],
+     [
+      0.8731,
+      612346.9
+     ],
+     [
+      0.916,
+      612352.4
+     ],
+     [
+      0.9494,
+      612358.5
+     ],
+     [
+      1.0,
+      612368
+     ]
+    ]
+   },
+   "say": "Our solar system may have lost a planet. In thousands of published runs, systems that began with today's four giant planets rarely ended up like ours. Starting with five worked better. In this simplified run of our own, the extra ice giant swings in toward Jupiter and Saturn, and is thrown out for good."
+  },
+  {
+   "type": "impact",
+   "params": {
+    "hours": [
+     [
+      0,
+      0
+     ],
+     [
+      0.49,
+      0.42
+     ],
+     [
+      0.63,
+      1.4
+     ],
+     [
+      1,
+      12
+     ]
+    ]
+   },
+   "say": "About four and a half billion years ago, a world the size of Mars probably hit the young Earth. Rock sprays into orbit, and in the classic picture the Moon grew from that debris over months or years. But sharper simulations suggest it could have formed in just hours."
+  },
+  {
+   "type": "shortday",
+   "params": {
+    "days_at": 0.81
+   },
+   "say": "The Moon used to be closer, and over time its tides have slowed Earth's spin. Layers in ancient rock say that one point four billion years ago, a day lasted about eighteen point seven hours. That is roughly four hundred seventy days in every year."
+  },
+  {
+   "type": "ghosts",
+   "params": {
+    "dino_at": 2,
+    "clock": [
+     [
+      0.12,
+      0
+     ],
+     [
+      0.485,
+      60
+     ],
+     [
+      0.78,
+      115
+     ]
+    ]
+   },
+   "say": "But rewinding hits a wall. Planet orbits are chaotic, so any error at the start grows about ten times every ten million years. By that rule alone, one meter becomes a thousand kilometers after sixty million years. Beyond that, tugs from big asteroids mean the exact shape of Earth's orbit can never be computed."
+  }
+ ]
+}

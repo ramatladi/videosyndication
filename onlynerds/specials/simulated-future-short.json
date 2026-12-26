@@ -1,0 +1,84 @@
+{
+ "format": "short",
+ "slot": "15:00",
+ "field": "Forecasting",
+ "url": "https://contifield.com/predictions",
+ "title": "Four futures, simulated",
+ "cold_open": true,
+ "seo_title": "Will 2027 be the hottest on record?",
+ "thumb": {
+  "scene": 1,
+  "text": "94% LIKELY",
+  "at": 0.9
+ },
+ "summary": "Future simulation in up to ten dimensions: a 94% chance that 2027 becomes the warmest year on record, the odds of a strong earthquake near Los Angeles, and when the world is projected to reach 9 billion people.",
+ "keywords": [
+  "future simulation",
+  "warmest year on record 2027",
+  "predicting the future",
+  "earthquake odds Los Angeles",
+  "world population 9 billion",
+  "ten dimensions explained",
+  "future predictions 2027",
+  "higher dimensions"
+ ],
+ "sponsor": {
+  "name": "Contifield",
+  "logo": "contifield/wordmark-white.png",
+  "site": "contifield.com",
+  "say": "This video was sponsored by Contifield. The forecast numbers you just saw come from its tools, at contifield dot com."
+ },
+ "outro_say": "Follow Only Nerds for a new discovery explained every day.",
+ "scenes": [
+  {
+   "type": "beads",
+   "params": {
+    "n": 3000,
+    "mean": 1.39,
+    "lo": 1.3,
+    "hi": 1.49,
+    "record": 1.26,
+    "chance": 0.94
+   },
+   "say": "Twenty twenty seven has a ninety four percent chance of breaking the heat record. Each bead is one possible year, drawn from the forecast and dropped at its global temperature. The blue wall is the record to beat, and it goes back to eighteen fifty."
+  },
+  {
+   "type": "decades",
+   "params": {
+    "cities": [
+     [
+      "Los Angeles",
+      84
+     ]
+    ],
+    "at": [
+     0
+    ]
+   },
+   "say": "Earthquakes are different: nobody can date one. So we use the long run average. Here are one thousand simulated decades near Los Angeles. In about eighty four percent, at least one quake of magnitude six or more strikes within three hundred kilometers."
+  },
+  {
+   "type": "people",
+   "params": {},
+   "say": "Now, people. Each light is one million of us. Today there are about eight point three billion. On the central projection, we pass nine billion around November twenty thirty seven."
+  },
+  {
+   "type": "axes",
+   "params": {
+    "at": [
+     0.1394,
+     0.1884,
+     0.245,
+     0.3015,
+     0.3505
+    ],
+    "stand": 0.456,
+    "line": 0.5276,
+    "all": 0.6219,
+    "more": 0.7199,
+    "billion": 0.8668
+   },
+   "say": "Now make every forecast a dimension. Place takes three. Time, four. The odds, five. Storms, six. Temperature, seven. Sunspots, eight. Earthquakes, nine. People, ten. Stand them side by side, and each line is one whole simulated future. The brighter, the likelier. And you never have to stop at ten. Weather computers juggle up to about a billion numbers at once. That's a billion dimensions."
+  }
+ ]
+}
