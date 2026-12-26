@@ -56,13 +56,66 @@
    }
   ]
  },
- "rev": 6,
+ "rev": 7,
  "scenes": [
   {
-   "type": "robot",
+   "type": "carpath",
    "params": {
-    "targets": 3,
-    "label": "a robot that learns by copying"
+    "expert": [
+     [
+      "S",
+      1,
+      1.2
+     ],
+     [
+      "L",
+      1,
+      60
+     ],
+     [
+      "S",
+      1,
+      0.9
+     ],
+     [
+      "R",
+      1,
+      60
+     ],
+     [
+      "S",
+      1,
+      1.0
+     ]
+    ],
+    "moves": [
+     [
+      "S",
+      1,
+      1.2
+     ],
+     [
+      "L",
+      1,
+      60
+     ],
+     [
+      "S",
+      1,
+      0.9
+     ],
+     [
+      "R",
+      1,
+      60
+     ],
+     [
+      "S",
+      1,
+      1.0
+     ]
+    ],
+    "label": "illustration: copying the expert's path"
    },
    "say": "A robot that learns by copying people can do well, until it makes a small mistake. Then it can end up somewhere its teachers rarely went, with few examples of what to do next. Three recent studies touch on that problem in different ways. How do you teach a machine to cope with the results of its own mistakes?",
    "chapter": "The puzzle"
@@ -88,11 +141,63 @@
    "chapter": "Learning by copying"
   },
   {
-   "type": "signals",
+   "type": "carpath",
    "params": {
-    "top": "the expert's recorded drive",
-    "bottom": "the policy, after a small slip",
-    "lock": false,
+    "expert": [
+     [
+      "S",
+      1,
+      1.2
+     ],
+     [
+      "L",
+      1,
+      60
+     ],
+     [
+      "S",
+      1,
+      0.9
+     ],
+     [
+      "R",
+      1,
+      60
+     ],
+     [
+      "S",
+      1,
+      1.0
+     ]
+    ],
+    "moves": [
+     [
+      "S",
+      1,
+      1.2
+     ],
+     [
+      "L",
+      1,
+      20
+     ],
+     [
+      "S",
+      1,
+      0.5
+     ],
+     [
+      "R",
+      1,
+      50
+     ],
+     [
+      "S",
+      1,
+      1.3
+     ]
+    ],
+    "end_label": "rarely in the examples",
     "label": "illustration: off the recorded path"
    },
    "say": "The trouble is that copying mostly covers the places the expert went. A small slip can push the machine off the recorded path, into situations the examples rarely show. One of the studies notes: driving policies trained this way can struggle when their own mistakes take them there."
@@ -248,7 +353,7 @@
      [
       "stage 2",
       "dataset aggregation",
-      "expert labels its own states"
+      "expert labels the policy's states"
      ],
      [
       "stage 3",
@@ -372,8 +477,7 @@
      0.1,
      0.45,
      0.75
-    ],
-    "note": "each against its own baseline"
+    ]
    },
    "say": "For a four-legged robot learning to walk, it was fifteen times faster than one other setup. Against another, it was twenty point three times faster for a dexterous lifting task, and ten point two times faster for a robot hand turning a cube."
   },

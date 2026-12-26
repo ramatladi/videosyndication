@@ -1685,8 +1685,8 @@ def _rs_pose(pose, move, r, u=1.0):
     if kind == "S":
         L = d * size * u
         return (x + L * math.cos(th), z + L * math.sin(th), th)
-    a = d * math.radians(size) * u * (1 if kind == "L" else -1)
-    s = 1 if kind == "L" else -1
+    a = d * math.radians(size) * u * (-1 if kind == "L" else 1)  # +z points toward the viewer: a left turn lowers the heading
+    s = -1 if kind == "L" else 1
     cx, cz = x - s * r * math.sin(th), z + s * r * math.cos(th)
     th2 = th + a
     return (cx + s * r * math.sin(th2), cz - s * r * math.cos(th2), th2)
@@ -1699,14 +1699,22 @@ def s_carpath(R, t, dur, p):
     faint (the choice), then driven; obstacles are placed clear of the path. An illustration, not a planner run."""
     R.set_camera(yaw=0.12 * math.sin(0.25 * t), pitch=0.95, dist=6.6, target=(0, 0, 0))
     r = float(p.get("radius", 0.55))
-    moves = p.get("moves") or [["S", 1, 1.1], ["R", 1, 90], ["S", 1, 0.7], ["L", 1, 90], ["S", 1, 0.6], ["L", -1, 70], ["S", 1, 0.9]]
+    moves = p.get("moves") or [["S", 1, 1.1], ["L", 1, 90], ["S", 1, 0.7], ["R", 1, 90], ["S", 1, 0.6], ["R", -1, 70], ["S", 1, 0.9]]
     pose = tuple(p.get("start", (-1.9, 1.0, 0.0)))
     poses, paths = [pose], []
     for mv in moves:
         pts = [_rs_pose(poses[-1], mv, r, u) for u in np.linspace(0, 1, 24)]
         paths.append(pts)
         poses.append(pts[-1])
-    allp = np.array([(q[0], q[1]) for pts in paths for q in pts])
+    expert = p.get("expert")  # optional recorded path, drawn as a wide green band, that the driven path follows or leaves
+    epts = []
+    if expert:
+        e = [pose]
+        for mv in expert:
+            seg = [_rs_pose(e[-1], mv, r, u) for u in np.linspace(0, 1, 24)]
+            epts += seg
+            e.append(seg[-1])
+    allp = np.array([(q[0], q[1]) for pts in paths for q in pts] + [(q[0], q[1]) for q in epts])
     R.poly([(-2.3, 0, -2.0), (2.3, 0, -2.0), (2.3, 0, 2.0), (-2.3, 0, 2.0)], (0.1, 0.14, 0.22), 0.6, shade=False)
     rng = np.random.default_rng(int(p.get("seed", 4)))
     obs = []
@@ -1723,7 +1731,12 @@ def s_carpath(R, t, dur, p):
         for a, b, c2, d2 in zip(ring, ring[1:], top[1:], top):
             R.poly([a, b, c2, d2], (0.45, 0.2, 0.22), 0.95)
         R.poly(top, "red", 0.9)
-    gx, gz, _ = poses[-1]
+    if epts:
+        for a, b in zip(epts, epts[1:]):
+            R.line((a[0], 0.015, a[1]), (b[0], 0.015, b[1]), "green", 0.09, 0.35)
+        m = epts[len(epts) // 2]
+        R.label((m[0], 0.02, m[1] - 0.45), p.get("expert_label", "expert's recorded path"), "green", 0.026)
+    gx, gz, _ = epts[-1] if epts else poses[-1]
     R.sphere((gx, 0.05, gz), 0.16, "green", glow=True)
     R.label((gx, 0.05, gz - 0.42), "goal", "green", 0.026)
     n = len(moves)
@@ -1763,6 +1776,8 @@ def s_carpath(R, t, dur, p):
         name = "straight" if mv[0] == "S" else ("left arc" if mv[0] == "L" else "right arc")
         size = f"length {float(mv[2]):g}" if mv[0] == "S" else f"{float(mv[2]):g} degrees"
         R.screen_text(f"piece {k + 1}: {name}, {size}, {'forward' if mv[1] > 0 else 'reverse'}", 0.5, 0.82, 0.032, "amber", pill=True)
+    if p.get("end_label") and t >= t1 - slot * 0.3:
+        R.label((poses[-1][0], 0.05, poses[-1][1] + 0.45), p["end_label"], "amber", 0.026)
     if p.get("label"):
         R.label((0, 0.05, -2.3), p["label"], "white", 0.03)
 
