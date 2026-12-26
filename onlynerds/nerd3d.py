@@ -544,7 +544,7 @@ SURF = {
 
 def s_surface(R, t, dur, p):
     """A 3D surface z = f(x, y): 'gaussian', 'peaks', 'saddle', 'ripple', 'wave', 'well', 'bowl', 'landscape'.
-    Optional ball rolling to the lowest point ('ball': true), axis labels."""
+    Optional ball rolling to the lowest point ('ball': true), axis labels; "round": true cuts it to a round dish.""" 
     orbit_cam(R, t, dur, dist=6.0, pitch=0.5, speed=0.1)
     shape = p.get("shape", "peaks") if p.get("shape") in SURF else "peaks"
     animated = shape in ("ripple", "wave")
@@ -552,6 +552,10 @@ def s_surface(R, t, dur, p):
     n = 26
     xs = np.linspace(-1.8, 1.8, n)
     X, Y = np.meshgrid(xs, xs)
+    if p.get("round"):  # pull the square's outer points onto a circle: a round dish with a smooth rim
+        rr = np.maximum(np.abs(X), np.abs(Y))
+        rn = np.hypot(X, Y) + 1e-9
+        X, Y = X * rr / rn, Y * rr / rn
     Z = SURF[shape](X, Y, k)
     lo, hi = float(Z.min()), float(Z.max()) + 1e-6
     for i in range(n - 1):
