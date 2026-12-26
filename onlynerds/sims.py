@@ -306,10 +306,11 @@ def edge_lat(kp):
 
 def s_aurora(R, t, dur, p):
     """Night-side Earth with the auroral oval growing with storm strength Kp (edge at 66.5 deg geomagnetic at Kp 0, 48 at Kp 9).
-    {"city":"Edinburgh","lon":-3.2,"lat":55.95,"need":5,"kp":[1,6,3.7]} kp = path of the index through the scene."""
+    {"city":"Edinburgh","lon":-3.2,"lat":55.95,"need":5,"kp":[1,6,3.7]} kp = path of the index through the scene, "kp_at" = the share of
+    the scene for each value (evenly spread when left out)."""
     R.set_camera(yaw=0, pitch=.0, dist=5.2)
     r = 1.62; C = np.zeros(3); yaw = math.radians(18) + .10 * math.sin(.22 * t); tilt = .78; B = body(yaw, tilt)
-    kp = float(np.interp(t / dur, np.linspace(.1, .95, len(p["kp"])), p["kp"])) if p.get("kp") else 4.
+    kp = float(np.interp(t / dur, p.get("kp_at") or np.linspace(.1, .95, len(p["kp"])), p["kp"])) if p.get("kp") else 4.
     planet(R, C, r, earth_tex("night"), yaw, tilt, light=(-.6, .35, .5), amb=.45, rimk=.8)
     n, hN = 1500, 26
     rng = np.random.default_rng(1); ph = np.linspace(0, 2 * np.pi, n, endpoint=False)
@@ -340,12 +341,26 @@ def s_aurora(R, t, dur, p):
 
 
 # ------------------------------------------------------------------ warmest year
+def _onehump(mean, lo, hi, rec, target, h=.002):
+    """Smoothest density with a single peak whose 10/50/90% points are lo/mean/hi and with a share `target` below rec. Built from steps that only
+    rise before the peak and only fall after it, so a second hump is impossible. Returns grid edges and the running total (0 to 1)."""
+    from scipy.optimize import lsq_linear
+    g = np.arange(round(rec - .09, 3), hi + .1301, h); c = (g[:-1] + g[1:]) / 2; n = len(c); k = int(np.argmin(np.abs(c - mean + .006)))
+    M = np.zeros((n, n))
+    for j in range(n):
+        M[(slice(j, k + 1) if j <= k else slice(k + 1, j + 1)), j] = 1
+    cum = lambda q: np.clip((q - g[:-1]) / h, 0, 1) * h
+    A = np.stack([cum(q) @ M for q in (rec, lo, mean, hi, g[-1])]) * 3e5; b = np.array([target, .10, .50, .90, 1.]) * 3e5
+    D = np.diff(np.vstack([np.zeros((2, n)), np.eye(n), np.zeros((2, n))]), 3, axis=0) @ M * 8
+    f = M @ lsq_linear(np.vstack([A, D]), np.r_[b, np.zeros(len(D))], bounds=(0, np.inf)).x; F = np.concatenate([[0], np.cumsum(f) * h])
+    return g, F / F[-1]
+
+
 @lru_cache(4)
 def _beads(n, mean, lo, hi, rec, target):
     """n runs of the year drawn from the published forecast: its middle, its 80% range and its chance of a record."""
-    from scipy.interpolate import PchipInterpolator
-    q = PchipInterpolator([0, .02, target, .10, .50, .90, .985, 1], [rec - .07, rec - .03, rec, lo, mean, hi, hi + .08, hi + .13])
-    r = np.random.default_rng(27); v = q(r.permutation((np.arange(n) + .5) / n)); v += np.exp(-((v - mean) / .055) ** 2) * r.normal(size=n) * .024   # round off the middle
+    g, F = _onehump(mean, lo, hi, rec, target); keep = np.r_[True, np.diff(F) > 1e-12]
+    r = np.random.default_rng(27); v = np.interp(r.permutation((np.arange(n) + .5) / n), F[keep], g[keep])
     w = .012; b = np.round(v / w).astype(int); cnt = {}; pos = np.zeros((n, 3)); per = 4
     for i, q in enumerate(b):
         j = cnt.get(q, 0); cnt[q] = j + 1; pos[i] = (q * w, j // per, j % per - 1.5)
@@ -598,7 +613,7 @@ def s_hyper(R, t, dur, p):
 
 # ------------------------------------------------------------------ ten dimensions side by side, then as many as you like
 AX = [("left-right", "", "", ""), ("near-far", "Los Angeles", "", ""), ("up-down", "", "", ""), ("time", "May 2027", "2026", "2037"), ("the odds", "", "rare", "likely"),
-      ("storms", "Kp index", "0", "9"), ("warmth", "°C, 2027", "+1.1", "+1.7"), ("sunspots", "May 2027", "0", "140"), ("quakes", "how many M6+", "0", "8"), ("people", "billions", "8.2", "8.5")]
+      ("storms", "Kp index", "0", "9"), ("warmth", "°C, 2027", "+1.1", "+1.7"), ("sunspots", "May 2027", "0", "140"), ("quakes", "M6+ in 10 years", "0", "8"), ("people", "billions", "8.2", "8.5")]
 AXC = np.array([CYAN, GREEN, (.36, .55, 1.), VIOLET, AMBER, (.30, .95, .62), (1., .42, .20), (1., .86, .35), (.96, .45, .71), (.55, .85, 1.)])
 
 
@@ -695,13 +710,13 @@ def s_axes(R, t, dur, p):
         if al > 0:
             x, y = sh(B[i]); R.screen_text(f"{i + 1}D", max(x, .068), y - .072, .036, ink, al * (keep if i not in (0, 9) else 1))
             if keep > 0:
-                x0, y0 = sh(A[i])
+                x0, y0 = sh(A[i]); dx = {8: .001, 9: .0035}.get(i, 0)          # a little more room between the last words
                 R.screen_text(AX[i][3], x, y - .030, .034, "white", al * keep); R.screen_text(AX[i][2], x0, y0 + .028, .034, "white", al * keep)
                 for k_, q in enumerate(AX[i][0].split("-") if i < 3 else [AX[i][0]]):
-                    R.screen_text(q, x0, .658 + .035 * k_, .0315, ink, al * keep)
-                w_ = {5: ["Kp", "index"], 6: ["°C,", "2027"], 7: ["May", "2027"], 3: ["May", "2027"], 8: ["how many", "M6+"], 9: ["", "billions"]}.get(i, [])
+                    R.screen_text(q, x0 + dx, .658 + .035 * k_, .030 if i in (6, 7) else .0315, ink, al * keep)
+                w_ = {5: ["Kp", "index"], 6: ["°C,", "2027"], 7: ["May", "2027"], 3: ["May", "2027"], 8: ["M6+ in", "10 years"], 9: ["billions"]}.get(i, [])
                 for k_, q in enumerate(w_):
-                    R.screen_text(q, x0, .696 + .035 * k_, .034, (.70, .74, .82), al * keep)
+                    R.screen_text(q, x0 + dx, .696 + .035 * k_, .034, (.70, .74, .82), al * keep)
                 if i == 1:                               # one bracket for the three axes of place
                     k3 = al * keep; yb = -(.724 - .5) * R.H * 8 / R.f; e3 = sp * 1.36
                     for a_, b_ in (((X[1] - e3, yb, Z[1]), (X[1] + e3, yb, Z[1])), ((X[1] - e3, yb, Z[1]), (X[1] - e3, yb + .07, Z[1])), ((X[1] + e3, yb, Z[1]), (X[1] + e3, yb + .07, Z[1]))):
@@ -720,7 +735,7 @@ def s_axes(R, t, dur, p):
 
 
 TAX = [("left-right", "", "", ""), ("near-far", "", "", ""), ("up-down", "", "", ""), ("time", "May 2027", "2026", "2037"), ("the odds", "", "rare", "likely"), ("storms", "Kp index", "0", "9"),
-       ("warmth", "°C, 2027", "+1.1", "+1.7"), ("sunspots", "May 2027", "0", "140"), ("quakes", "how many", "0", "8"), ("people", "billions", "8.2", "8.5")]
+       ("warmth", "°C, 2027", "+1.1", "+1.7"), ("sunspots", "May 2027", "0", "140"), ("quakes", "M6+ in 10 years", "0", "8"), ("people", "billions", "8.2", "8.5")]
 
 
 def t_axes(R, t, dur, p):
@@ -731,7 +746,7 @@ def t_axes(R, t, dur, p):
     lo, hi = -3., 6.; base = np.array([0, -4.5 * sp + .02, 0])
     for _ in range(24):                               # the 1D row stays where it is while the camera leans back
         ty = (lo + hi) / 2; R.set_camera(yaw=.03 * math.sin(.5 * t) * (1 - mv), pitch=-1.213 * mv, dist=8 + .7 * mv, target=(0, ty, 0)); lo, hi = (ty, hi) if at(R, base)[1] < Y1 else (lo, ty)
-    x0, x1 = -.56 * (1 - mv) - 1.28 * mv, 2.10 * (1 - mv) + 1.28 * mv; Y = (j - 4.5) * sp + .02; XX = lambda h: x0 + (x1 - x0) * h
+    x0, x1 = -.35 * (1 - mv) - 1.28 * mv, 2.10 * (1 - mv) + 1.28 * mv; Y = (j - 4.5) * sp + .02; XX = lambda h: x0 + (x1 - x0) * h
     th = -math.pi / 2 - 2 * math.pi * (j + .5) / 10 + .05 * math.sin(.4 * t); wz = .8 * np.where(j % 2, 1, -1) * np.cos(.35 * t + j); org = np.array([0, .06, 0])
     tip = np.stack([1.42 * np.cos(th), org[1] + 1.92 * np.sin(th), wz], -1)
     A = org * (1 - st) + np.stack([np.full(10, x0), Y, 0. * Y], -1) * st; d2 = tip - org; ln = (np.hypot(d2[:, 0], d2[:, 1]) * (1 - st) + (x1 - x0) * st) * (1 - 2.6 * st * (1 - st))      # drawn in while they turn, so that they don't sweep over the words
@@ -774,10 +789,10 @@ def t_axes(R, t, dur, p):
         if f > 0:
             x, y = at(R, org + (tip[i] - org)); ca, sa = math.cos(th[i]), math.sin(th[i]); y -= .037 * sa + (.034 if abs(sa) < .35 else 0); x = min(.735, max(.165, x + (.02 if abs(sa) < .35 else .075) * ca)); put(R, f"{i + 1}D", x, y - .013, .046, ink, f); put(R, TAX[i][0], x, y + .012, .040, ink, f)
         if al > 0:
-            xl, y = at(R, (x0, Y[i], 0)); xr = at(R, (x1, Y[i], 0))[0]; put(R, f"{i + 1}D", .065, y - .011, .042, ink, al, -1); put(R, "quakes M6+" if i == 8 else TAX[i][0], .065, y + .012, .035 if i == 8 else .038, ink, al, -1)
-            put(R, TAX[i][1], .188 if i == 9 else .148 if i == 8 else .16, y - .011, .034, (.66, .70, .79), al, -1); halo(R, TAX[i][2], xl, y + .0145, .034, white, al, -1); halo(R, TAX[i][3], xr, y + .0145, .034, white, al, 1)
+            xl, y = at(R, (x0, Y[i], 0)); xr = at(R, (x1, Y[i], 0))[0]; put(R, f"{i + 1}D", .065, y - .011, .042, ink, al, -1); put(R, TAX[i][0], .148 if i == 8 else .065, y - .011 if i == 8 else y + .012, .038, ink, al, -1)
+            put(R, TAX[i][1], .188 if i == 9 else .065 if i == 8 else .16, y + .012 if i == 8 else y - .011, .034, (.66, .70, .79), al, -1); halo(R, TAX[i][2], xl, y + .0145, .034, white, al, -1); halo(R, TAX[i][3], xr - .02, y + .0145, .034, white, al, 1)
     if al > 0:                                        # where the fixed place and date sit, clear of the line
-        x, y = at(R, (x1, Y[0], 0)); halo(R, "1D to 3D: Los Angeles", x, y + .0145, .034, white, al, 1)
+        x, y = at(R, (x1, Y[0], 0)); halo(R, "1D to 3D: Los Angeles", x - .02, y + .0145, .034, white, al, 1)
     if mv > .6:
         x, y = at(R, (XX(.5), Y[0], 0)); put(R, "1D", x, y + .024, .050, tuple(np.clip(AXC[0] * .75 + .25, 0, 1)), grow(mv, .6, .4))
     d = int(sum(t >= a for a in on)); big = lambda q, a=1.: put(R, q, .45, .738, .046, "amber", a)
@@ -820,7 +835,7 @@ def s_opening(R, t, dur, p):
     R.fit_s, R.fit_dx, R.fit_dy = 1., 0., yc * R.H - R.cy
     if o.get("pictures"):
         L = o["pictures"]; i = min(len(L) - 1, int(t / dur * len(L))); u = t / dur * len(L) - i; q = L[i]; d = float(q.get("dur", 20)); a, b = q.get("at", [.4, .6]); R.fit_s = float(q.get("zoom", .8)); R.fit_dy += float(q.get("dy", 0)) * R.H
-        SCENES[q["type"]](R, d * (a + (b - a) * min(1, u)), d, q.get("params") or {})
+        R.plain = True; SCENES[q["type"]](R, d * (a + (b - a) * min(1, u)), d, q.get("params") or {}); R.plain = False      # plain: no label lines
         R.overlays = []; R.items = [x for x in R.items if x[0] != "label"]; R.fit_box = None; note = q.get("label", "")
     else:
         n = 3000; W = _fan(5, n); k = W.shape[1]; s = R.W / 3840 if w else .55; R.set_camera(yaw=0, pitch=0, dist=6.2); X0, X1 = (-3.75, 2.35) if w else (-1.6, .95)

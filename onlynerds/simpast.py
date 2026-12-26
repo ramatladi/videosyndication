@@ -163,6 +163,11 @@ def t_giants(R, t, dur, p):
         P, m = _even(R, _gpos(ys)[:, j] * k, .7 if j < 4 else .55); fade = (np.linspace(.10, 1, m) if j < 4 else np.linspace(.35, 1, m))[:, None] ** (1.3 if j < 4 else 1)
         c = np.array(cols[j]) * fade * (.42 if j < 4 else .62); c = c * np.clip((S.proj32(R, P)[1] / R.H - .085) / .05, 0, 1)[:, None]               # the path fades before it reaches the logo
         layers.append((P, None, c, 6.5 if j < 4 else 10.))
+    ask = grow(t, .1, .8) * (1 - ease((w - w0 + .078) / .025)); ro = .355 * 12 * R.W / R.f                          # the missing planet: a faint, empty orbit with a question mark
+    if ask > 0:
+        u = np.linspace(0, 2 * np.pi, 2600); u = u[(u * 36 / (2 * np.pi)) % 1 < .55]; layers.append((np.stack([ro * np.cos(u), 0 * u, ro * np.sin(u)], -1), None, np.array(cols[4]) * .42 * ask, 6.))
+        uq = -2.2 + .05 * t; Pq = np.array([ro * math.cos(uq), 0, ro * math.sin(uq)]); layers.append((Pq[None], .42, np.array([cols[4]]) * .55 * ask, None)); x_, y_ = at(R, Pq)
+        halo(R, "?", x_, y_, .100, (1., .62, .66), ask)
     layers.append((np.zeros((1, 3)), .85 * Z, np.array([[1., .75, .35]]) * .6, None)); glow(R, layers); R.sphere((0, 0, 0), .15 * Z, (1., .85, .45), glow=True)
     rad = [.21, .175, .125, .125, .16]; q = _gpos(y)[0] * k; hide = 1 - ease((w - w0 + .078) / .025)
     for j in range(5):
@@ -182,6 +187,7 @@ GLAB = (("Jupiter", .05, (-.80, 1.39)), ("Saturn", .06, (-.87, -.50)), ("ice gia
 
 
 def _lead(R, q, p, r, text, c, a):
+    if getattr(R, "plain", False): return
     d = p - q; d = d / np.linalg.norm(d); R.line(q + d * r * 1.15, p, c, .016, .8 * a); R.label(p, text, c, .027, a)
 
 
@@ -282,13 +288,14 @@ def s_impact(R, t, dur, p):
 # ------------------------------------------------------------------ the short day
 def s_shortday(R, t, dur, p):
     """Two Earths spinning at their true relative speed, each with its Moon at its true relative distance:
-    1.4 billion years ago (18.7-hour day, Moon at 340,900 km) and today (24 h, 384,400 km). Sizes of the Moons' orbits are not to Earth's scale."""
+    1.4 billion years ago (18.7-hour day, Moon at 340,900 km) and today (24 h, 384,400 km). Sizes of the Moons' orbits are not to Earth's scale.
+    The Moons and the "turns" share one clock: 27.3 days a lap today, 22.8 of today's days then (Kepler)."""
     if not wide(R):
         return t_shortday(R, t, dur, p)
     R.set_camera(yaw=0, pitch=0, dist=14, fov=20.14); w = 2 * math.pi / 5.0
     for j, (x, per, dist, tex, name, c) in enumerate(((-1.95, 18.68, 340.9, rock_tex("early"), "1.4 billion years ago", "amber"), (1.95, 23.93, 384.4, earth_tex("day"), "today", "cyan"))):
         a = grow(t, .2 + j * .5); y = .28
-        ang = w * t * 23.93 / per; ro = 1.62 * dist / 384.4; th = .35 + .10 * t / (dist / 384.4) ** 1.5; m = np.array([x + ro * math.cos(th), y + ro * .34 * math.sin(th), 0])
+        ang = w * t * 23.93 / per; ro = 1.62 * dist / 384.4; th = -.62 + w * t / 27.3 * (384.4 / dist) ** 1.5; m = np.array([x + ro * math.cos(th), y + ro * .34 * math.sin(th), 0])
         moon = lambda: planet(R, m, .15, rock_tex("moon"), light=(-.5, .4, .75), amb=.2, rimk=0, alpha=a)
         if math.sin(th) > 0: moon()
         planet(R, (x, y, 0), .78, tex, yaw=ang, tilt=.32, light=(-.5, .4, .75), amb=.25, rimk=.6, alpha=a)
@@ -310,7 +317,7 @@ def t_shortday(R, t, dur, p):
     R.set_camera(yaw=0, pitch=0, dist=14, fov=20.14); om = 2 * math.pi / 5.0; W3 = 14 / R.f; w = t / dur
     b = ease((w - p.get("days_at", .81)) / .03)
     for j, (yc, per, dist, tex, name, c) in enumerate(((.245, 18.68, 340.9, rock_tex("early"), "1.4 billion years ago", "amber"), (.560, 23.93, 384.4, earth_tex("day"), "today", "cyan"))):
-        a = grow(t, .0 + j * .3, .6); y = (R.cy - yc * R.H) * W3; ang = om * t * 23.93 / per; ro = 1.44 * dist / 384.4; th = .55 + .13 * t / (dist / 384.4) ** 1.5; f = .32
+        a = grow(t, .0 + j * .3, .6); y = (R.cy - yc * R.H) * W3; ang = om * t * 23.93 / per; ro = 1.44 * dist / 384.4; th = -.62 + om * t / 27.3 * (384.4 / dist) ** 1.5; f = .32
         m = np.array([ro * math.cos(th), y + ro * f * math.sin(th), 0]); moon = lambda: planet(R, m, .15, rock_tex("moon"), light=(-.5, .4, .75), amb=.25, rimk=0, alpha=a)
         if math.sin(th) > 0: moon()
         planet(R, (0, y, 0), .68, tex, yaw=ang, tilt=.32, light=(-.5, .4, .75), amb=.30, rimk=.6, alpha=a)
@@ -377,7 +384,7 @@ def t_ghosts(R, t, dur, p):
     if solid > 0: R.sphere((rr * math.cos(th0), 0, rr * math.sin(th0)), .13, "cyan", solid, glow=True)
     km = e / 1000; z = lambda v: float(f"{v:.1g}"); s = f"{z(e):.0f} m" if e < 950 else f"{z(km):,.0f} km" if km < 9.5e5 else f"{z(km / 1e6):,.0f} million km"
     put(R, f"{My:.0f}", .45, .151, .120, "amber"); put(R, "million years back", .45, .194, .046); put(R, f"error: {s}", .45, .230, .056, "cyan"); put(R, "(planets only)", .45, .260, .036, (.72, .76, .84))
-    put(R, "orbit spread exaggerated", .45, .550, .034, (.80, .84, .92), b)
+    put(R, "orbit spread exaggerated", .45, .520, .034, (.80, .84, .92), b)
     X = lambda m: .09 + .72 * m / 115; a = grow(My, 60, 4); g = grow(t, .1); yl = .650; di = grow(t, dur * p.get("dino_at", 2), .8)
     _bar(R, X(0), yl - .0018, X(115), yl + .0018, (.55, .60, .70), .55 * g); _bar(R, X(0), yl - .0036, X(My), yl + .0036, AMBER, .95 * g)
     if a: _bar(R, X(60), yl - .0036, X(115), yl + .0036, (.98, .35, .15), .85 * a)
