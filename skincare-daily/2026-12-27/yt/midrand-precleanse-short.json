@@ -10,7 +10,7 @@
   "overdue": false,
   "upload_started": "2026-12-26T18:38:21Z",
   "error": null,
-  "updated": "2026-12-26T18:39:14Z",
+  "updated": "2026-12-26T18:39:15Z",
   "video_id": "lTBumb2eQSk",
   "published_now": null,
   "url": "https://youtube.com/shorts/lTBumb2eQSk",
@@ -22,5 +22,6 @@
     "rejectionReason": null,
     "failureReason": null
   },
-  "thumbnail": "failed: POST /upload/youtube/v3/thumbnails/set -> HTTP 403 forbidden"
+  "thumbnail": "failed: POST /upload/youtube/v3/thumbnails/set -> HTTP 403 forbidden",
+  "thumbnail_hint": "YouTube reports phone verification as available but not done"
 }
