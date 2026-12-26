@@ -21,7 +21,7 @@ For every `ready` manifest item whose ledger row has no youtube_id:
      skincare-daily/<DATE>/yt/<slug>.json, committed and pushed to media after every state change.
 
 Secrets (env): YT_SK_CLIENT_ID, YT_SK_CLIENT_SECRET (the Google app) and, per channel key in CHANNELS.json,
-YT_SK_REFRESH_<KEY> and YT_SK_CHANNEL_<KEY>. A channel without its secrets is skipped (not signed in yet).
+YT_SK_REFRESH_<KEY> and YT_SK_CHANNEL_<KEY> (or a short-lived YT_SK_ACCESS_<KEY>). A channel without its secrets is skipped (not signed in yet).
 
 Result states: UPLOADING (marker tag saved before any bytes) -> UPLOADED -> PENDING -> VERIFIED; ADOPTED (existing
 video found by title); FAILED_PREUPLOAD (nothing sent; retried next run); HELD_EDITORIAL (the title or
@@ -133,20 +133,27 @@ class Channel:
         self.handle, self.key = handle, key
         self.channel_id = os.environ.get(f'YT_SK_CHANNEL_{key}', '').strip()
         self.refresh = os.environ.get(f'YT_SK_REFRESH_{key}', '').strip()
+        # Short-lived access from the browser sign-in page (acnemedicine/cloudflare, /covalenta) instead of a refresh token.
+        self.access = os.environ.get(f'YT_SK_ACCESS_{key}', '').strip()
         self._token, self._uploads, self._titles = None, None, None
 
     def ready(self):
+        if self.channel_id and self.access:
+            return True
         return bool(self.channel_id and self.refresh and os.environ.get('YT_SK_CLIENT_ID')
                     and os.environ.get('YT_SK_CLIENT_SECRET'))
 
     def token(self):
         if self._token:
             return self._token
-        body = urllib.parse.urlencode({'client_id': os.environ['YT_SK_CLIENT_ID'],
-                                       'client_secret': os.environ['YT_SK_CLIENT_SECRET'],
-                                       'refresh_token': self.refresh, 'grant_type': 'refresh_token'}).encode()
-        _, _, raw = req('POST', TOKEN_URL, body, {'Content-Type': 'application/x-www-form-urlencoded'})
-        tok = json.loads(raw).get('access_token')
+        if self.access:
+            tok = self.access
+        else:
+            body = urllib.parse.urlencode({'client_id': os.environ['YT_SK_CLIENT_ID'],
+                                           'client_secret': os.environ['YT_SK_CLIENT_SECRET'],
+                                           'refresh_token': self.refresh, 'grant_type': 'refresh_token'}).encode()
+            _, _, raw = req('POST', TOKEN_URL, body, {'Content-Type': 'application/x-www-form-urlencoded'})
+            tok = json.loads(raw).get('access_token')
         if not tok:
             raise Fail('token endpoint returned no access_token')
         _secrets_seen.add(tok)
