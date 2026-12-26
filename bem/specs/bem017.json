@@ -1,0 +1,479 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9039,
+ "slug": "bem017",
+ "format": "video",
+ "title": "The Bunk Bed",
+ "scene": "flatpack_room",
+ "target_seconds": 120,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.4,
+ "ident_seconds": 1.2,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr024.master.wav",
+ "music_offset": 30,
+ "music_bpm": 124,
+ "dilemma": "do it yourself (instructions are for people who have given up) vs ask for help (when you're stuck, ask somebody who isn't)",
+ "youtube_title": "Dad refused help with the kids' bunk bed. He built it perfectly. In the wrong room 🛏️",
+ "description": "Rudy is building the kids' bunk bed, a hundred and forty pieces, without instructions and without help. His wife Celeste would rather ask the neighbor. Rudy finishes at 3 a.m. Then he tries to move it.\nMoral: doing it yourself builds the bed. Asking first builds it in the right room.\nMusic: \"Basalt Lantern\" by Saltglass Society (Mirage Tropical Records)\n\n#memes #comedy #cartoon #diy #parenting",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "diy",
+  "bunk bed",
+  "flat pack furniture",
+  "dad",
+  "boxing day",
+  "animation"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "rudy",
+   "name": "Rudy",
+   "kind": "human",
+   "color": "#d9a066",
+   "hair": {
+    "style": "short",
+    "color": "#3e2723"
+   },
+   "top": {
+    "color": "#c62828",
+    "pattern": "stripes",
+    "pattern_color": "#ffcdd2"
+   },
+   "bottom": "#1a237e",
+   "accessories": [
+    "beard:#3e2723"
+   ]
+  },
+  {
+   "id": "rudy2",
+   "name": "Rudy",
+   "kind": "human",
+   "color": "#d9a066",
+   "hair": {
+    "style": "short",
+    "color": "#3e2723"
+   },
+   "top": {
+    "color": "#c62828",
+    "pattern": "stripes",
+    "pattern_color": "#ffcdd2"
+   },
+   "bottom": "#1a237e",
+   "accessories": [
+    "beard:#3e2723",
+    "cap:#fdd835"
+   ]
+  },
+  {
+   "id": "celeste",
+   "name": "Celeste",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "ponytail",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#7cb342",
+    "pattern": "hoodie"
+   },
+   "bottom": "#4e342e",
+   "accessories": [
+    "glasses:#6a1b9a"
+   ]
+  },
+  {
+   "id": "bertie",
+   "name": "Bertie",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "curly",
+    "color": "#ef6c00"
+   },
+   "top": {
+    "color": "#5e35b1",
+    "pattern": "apron",
+    "pattern_color": "#ffcc80"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "bow:#26c6da"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Boxing Day. Rudy has a bunk bed for the kids in a hundred and forty pieces, and one rule: he never reads the instructions.",
+   "scene": "flatpack_room",
+   "cast": [
+    "rudy",
+    "celeste"
+   ],
+   "shot": "W",
+   "face": {
+    "rudy": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "celeste": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "To Rudy, instructions are for people who have already given up.",
+   "shot": "rudy",
+   "acts": {
+    "rudy": "hips"
+   },
+   "face": {
+    "rudy": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "His wife Celeste has a different rule. When you're stuck, ask somebody who isn't.",
+   "shot": "celeste",
+   "props": {
+    "celeste": "papers"
+   },
+   "face": {
+    "celeste": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Rudy believes in doing it yourself. Celeste believes in doing it together, ideally with somebody who owns a drill.",
+   "shot": "TWO",
+   "who": [
+    "rudy",
+    "celeste"
+   ],
+   "acts": {
+    "rudy": "cross"
+   },
+   "props": {
+    "celeste": "papers"
+   },
+   "face": {
+    "rudy": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "celeste": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "She offered him the instructions. He put his coffee on them.",
+   "shot": "W",
+   "props": {
+    "rudy": "mug"
+   },
+   "face": {
+    "rudy": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "celeste": {
+     "brows": "worried",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Two hours in, Rudy had built something on the floor. Nobody could agree what.",
+   "shot": "rudy",
+   "acts": {
+    "rudy": "think"
+   },
+   "face": {
+    "rudy": {
+     "brows": "worried",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "So Rudy drove to the hardware store. Not to ask for help. To buy a tool so good he'd never need any.",
+   "scene": "tool_store",
+   "cast": [
+    "rudy2",
+    "bertie"
+   ],
+   "shot": "W",
+   "face": {
+    "rudy2": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "bertie": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He came out with the biggest red toolbox in the shop, and a very serious yellow cap.",
+   "shot": "rudy2",
+   "acts": {
+    "rudy2": "arms_up"
+   },
+   "face": {
+    "rudy2": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "In the checkout line he met the neighbor, Bertie, who only wanted to know which room the bed was for.",
+   "shot": "TWO",
+   "who": [
+    "rudy2",
+    "bertie"
+   ],
+   "acts": {
+    "bertie": "point"
+   },
+   "face": {
+    "bertie": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "rudy2": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Rudy didn't need questions. Rudy had a toolbox.",
+   "shot": "rudy2",
+   "acts": {
+    "rudy2": "cross"
+   },
+   "face": {
+    "rudy2": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Back home, Bertie offered to help. Rudy was going to do this alone, all night if he had to.",
+   "scene": "flatpack_room",
+   "cast": [
+    "rudy2",
+    "bertie"
+   ],
+   "shot": "W",
+   "face": {
+    "rudy2": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "bertie": {
+     "brows": "worried",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He had to. At three in the morning, it was finished. A perfect bunk bed, solid as a bridge.",
+   "scene": "flatpack_built",
+   "cast": [
+    "rudy2"
+   ],
+   "shot": "W",
+   "at": {
+    "rudy2": 960
+   },
+   "acts": {
+    "rudy2": "arms_up"
+   },
+   "face": {
+    "rudy2": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Rudy did a victory dance all the way around his masterpiece,",
+   "shot": "W",
+   "at": {
+    "rudy2": 960
+   },
+   "face": {
+    "rudy2": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 14
+  },
+  {
+   "spk": "nar",
+   "text": "and only stopped when he went to carry it to the kids' room.",
+   "shot": "W",
+   "at": {
+    "rudy2": 960
+   },
+   "face": {
+    "rudy2": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He had built it in the living room. It was taller than the door.",
+   "shot": "W",
+   "at": {
+    "rudy2": 960
+   },
+   "acts": {
+    "rudy2": "facepalm"
+   },
+   "face": {
+    "rudy2": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Celeste just smiled. Bertie had measured that door before Rudy even opened the box.",
+   "cast": [
+    "celeste",
+    "bertie"
+   ],
+   "shot": "W",
+   "at": {
+    "celeste": 40,
+    "bertie": 1000
+   },
+   "props": {
+    "bertie": "papers"
+   },
+   "face": {
+    "celeste": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "bertie": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So now the kids sleep in the living room, and the bunk bed has the best view of the TV in the house.",
+   "scene": "flatpack_morning",
+   "cast": [
+    "rudy2",
+    "celeste"
+   ],
+   "shot": "W",
+   "at": {
+    "rudy2": 30,
+    "celeste": 1010
+   },
+   "face": {
+    "rudy2": {
+     "eye": "sleepy",
+     "mouth": "smile"
+    },
+    "celeste": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Doing it yourself builds the bed. Asking first builds it in the right room.",
+   "shot": "W",
+   "at": {
+    "rudy2": 30,
+    "celeste": 1010
+   },
+   "acts": {
+    "celeste": "shrug"
+   },
+   "face": {
+    "rudy2": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "celeste": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  }
+ ]
+}

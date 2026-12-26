@@ -1,0 +1,274 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9038,
+ "slug": "bem017_s2",
+ "format": "short",
+ "title": "The Routine",
+ "scene": "pj_flat",
+ "target_seconds": 86,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr026.master.wav",
+ "music_offset": 30,
+ "music_bpm": 121,
+ "dilemma": "routine and productivity (a holiday is just a week with less traffic) vs rest (the routine deserves a holiday too)",
+ "youtube_title": "He kept his 6 a.m. routine all holiday week. Then came New Year's Eve 🎆 #shorts",
+ "description": "Wendell keeps his 6 a.m. routine, tie included, through the whole week between Christmas and New Year. His roommate Kit lives in pajamas and eats cheese for breakfast. Then midnight arrives.\nMoral: routine is great, but rest is how you make it to midnight.\nMusic: \"Opaline Harbour\" by Aurelle Vane (Mirage Tropical Records)\n\n#memes #comedy #cartoon #roommates #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "roommates",
+  "new years eve",
+  "holiday week",
+  "routine",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "wendell",
+   "name": "Wendell",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "short",
+    "color": "#5d4037"
+   },
+   "top": {
+    "color": "#1e88e5",
+    "pattern": "suit"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "tie:#c62828"
+   ]
+  },
+  {
+   "id": "kit",
+   "name": "Kit",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "bun",
+    "color": "#212121"
+   },
+   "top": {
+    "color": "#f48fb1",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#ce93d8",
+   "accessories": [
+    "scarf:#ffb74d"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "It's the week between Christmas and New Year, and nobody in this flat knows what day it is. Except Wendell.",
+   "scene": "pj_flat",
+   "cast": [
+    "wendell",
+    "kit"
+   ],
+   "shot": "W",
+   "face": {
+    "wendell": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "kit": {
+     "eye": "sleepy",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Wendell is up at six, in a tie, with a schedule. To Wendell, a holiday is just a week with less traffic.",
+   "shot": "wendell",
+   "props": {
+    "wendell": "papers"
+   },
+   "face": {
+    "wendell": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "His roommate Kit has been in pajamas since Tuesday. Or possibly Friday. Kit has cheese for breakfast and calls it a lifestyle.",
+   "shot": "kit",
+   "face": {
+    "kit": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Wendell believes a good life needs a routine. Kit believes the routine deserves a holiday too.",
+   "shot": "TWO",
+   "who": [
+    "wendell",
+    "kit"
+   ],
+   "acts": {
+    "wendell": "point",
+    "kit": "shrug"
+   },
+   "face": {
+    "wendell": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "kit": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Every morning Wendell runs five miles by the river. Kit comes along, for moral support and the ducks.",
+   "scene": "jog_river",
+   "shot": "W",
+   "face": {
+    "wendell": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "kit": {
+     "eye": "sleepy",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "By Thursday, Wendell had run twenty miles and ironed the same tie four times.",
+   "shot": "wendell",
+   "acts": {
+    "wendell": "arms_up"
+   },
+   "face": {
+    "wendell": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Kit had slept eleven hours a night and eaten all of the cheese.",
+   "shot": "kit",
+   "face": {
+    "kit": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Then came New Year's Eve. Ten minutes to midnight, Wendell closed his eyes for one small second.",
+   "scene": "pj_flat_nye",
+   "shot": "W",
+   "face": {
+    "wendell": {
+     "eye": "sleepy",
+     "mouth": "flat"
+    },
+    "kit": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Kit, fully rested, danced the new year in like a firework,",
+   "shot": "W",
+   "face": {
+    "kit": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "wendell": {
+     "eye": "sleepy",
+     "mouth": "flat"
+    }
+   },
+   "dance": 10,
+   "dance_who": [
+    "kit"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "while Wendell slept through midnight standing up, in his tie, ten minutes early for once.",
+   "shot": "wendell",
+   "face": {
+    "wendell": {
+     "eye": "sleepy",
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Turns out Kit wasn't lazy all week. Kit was in training.",
+   "shot": "TWO",
+   "who": [
+    "wendell",
+    "kit"
+   ],
+   "acts": {
+    "kit": "hips"
+   },
+   "face": {
+    "kit": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "wendell": {
+     "eye": "sleepy",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  }
+ ]
+}

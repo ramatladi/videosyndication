@@ -1,0 +1,319 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9037,
+ "slug": "bem017_s",
+ "format": "short",
+ "title": "The Frame",
+ "scene": "saver_den",
+ "target_seconds": 80,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr025.master.wav",
+ "music_offset": 30,
+ "music_bpm": 126,
+ "dilemma": "saving for something special (money should wait for a special day) vs enjoying it now (every day is special)",
+ "youtube_title": "My uncle has saved a $50 gift card since 2014. Today he finally spent it 🖼️ #shorts",
+ "description": "Uncle Ferris has kept a fifty-dollar gift card in a frame since 2014, waiting for something special. His nephew Tomas spent his in four minutes. A trip to the mall changes everything, sort of.\nMoral: save it for a special day, as long as you let a day be special.\nMusic: \"Lilac Promenade\" by Les Nuits Pastel (Mirage Tropical Records)\n\n#memes #comedy #cartoon #giftcards #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "gift card",
+  "uncle",
+  "saving money",
+  "mall",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "ferris",
+   "name": "Uncle Ferris",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "bald",
+    "color": "#9e9e9e"
+   },
+   "top": {
+    "color": "#8d6e63",
+    "pattern": "suit"
+   },
+   "bottom": "#4e342e",
+   "accessories": [
+    "mustache:#9e9e9e",
+    "glasses:#5d4037",
+    "tie:#2e7d32"
+   ]
+  },
+  {
+   "id": "tomas",
+   "name": "Tomas",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "curly",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#00acc1",
+    "pattern": "hoodie"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "cap:#ff7043"
+   ]
+  },
+  {
+   "id": "tomas2",
+   "name": "Tomas",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "curly",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#00acc1",
+    "pattern": "hoodie"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "cap:#ff7043"
+   ],
+   "shoes": "#76ff03"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Uncle Ferris has been saving a fifty-dollar gift card for something special. Since 2014.",
+   "scene": "saver_den",
+   "cast": [
+    "ferris",
+    "tomas"
+   ],
+   "shot": "W",
+   "face": {
+    "ferris": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "tomas": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "It hangs on the wall in a little gold frame, right next to the good candles nobody is allowed to light.",
+   "shot": "W",
+   "acts": {
+    "ferris": "point"
+   },
+   "face": {
+    "ferris": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "tomas": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "His nephew Tomas got the same card for Christmas yesterday. He spent it in four minutes.",
+   "shot": "tomas",
+   "props": {
+    "tomas": "phone"
+   },
+   "face": {
+    "tomas": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Ferris believes money should wait for a special day. Tomas believes every day is special, especially the ones with a sale.",
+   "shot": "TWO",
+   "who": [
+    "ferris",
+    "tomas"
+   ],
+   "acts": {
+    "ferris": "cross",
+    "tomas": "shrug"
+   },
+   "face": {
+    "ferris": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "tomas": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So Ferris took him to the mall, to show him what patience looks like.",
+   "scene": "mall_court",
+   "shot": "W",
+   "face": {
+    "ferris": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "tomas": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Patience looked in every shop window. Then it went round again. Then it needed a little sit.",
+   "shot": "ferris",
+   "acts": {
+    "ferris": "think"
+   },
+   "face": {
+    "ferris": {
+     "brows": "worried",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Tomas came out of the very first shop in brand new neon-green sneakers,",
+   "cast": [
+    "ferris",
+    "tomas2"
+   ],
+   "shot": "W",
+   "face": {
+    "tomas2": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "ferris": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "and the fountain started dancing with him.",
+   "shot": "W",
+   "at": {
+    "ferris": 120,
+    "tomas2": 960
+   },
+   "face": {
+    "tomas2": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "ferris": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Ferris watched, and for the first time in twelve years, he felt like today might be special.",
+   "shot": "ferris",
+   "face": {
+    "ferris": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So he spent the whole card. On a much bigger frame. For the gift card.",
+   "scene": "saver_den_big",
+   "cast": [
+    "ferris",
+    "tomas2"
+   ],
+   "shot": "W",
+   "acts": {
+    "ferris": "arms_up"
+   },
+   "face": {
+    "ferris": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "tomas2": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Twelve years of waiting, and Ferris finally treated himself. To more waiting.",
+   "shot": "TWO",
+   "who": [
+    "ferris",
+    "tomas2"
+   ],
+   "acts": {
+    "tomas2": "facepalm"
+   },
+   "face": {
+    "ferris": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  }
+ ]
+}
