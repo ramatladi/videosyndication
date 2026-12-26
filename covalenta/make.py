@@ -139,13 +139,15 @@ class Page:
         self.pw = sync_playwright().start()
         self.browser = self.pw.chromium.launch(executable_path=os.environ.get('CHROME') or '/usr/bin/google-chrome', args=['--hide-scrollbars', '--force-color-profile=srgb'])
         w, h = (1080, 1920) if plan['tall'] else (1920, 1080)
-        self.page = self.browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=scale).new_page()
+        self.page = self.browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1).new_page()
+        # Chrome's capture ignores device_scale_factor, so the clip asks for the size: the page is drawn again at that scale, not enlarged.
+        self.clip = {'x': 0, 'y': 0, 'width': w, 'height': h, 'scale': scale}
         self.page.goto(url); self.layout = self.page.evaluate('([p,i])=>load(p,i)', [plan, ICONS])
         self.cdp = self.page.context.new_cdp_session(self.page)
 
     def shot(self, t, quality=92):
         self.page.evaluate('t=>at(t)', t)
-        return base64.b64decode(self.cdp.send('Page.captureScreenshot', {'format': 'jpeg', 'quality': quality, 'optimizeForSpeed': True})['data'])
+        return base64.b64decode(self.cdp.send('Page.captureScreenshot', {'format': 'jpeg', 'quality': quality, 'optimizeForSpeed': True, 'clip': self.clip})['data'])
 
     def close(self):
         self.browser.close(); self.pw.stop()
@@ -153,6 +155,10 @@ class Page:
 
 def film(url, plan, scale, first, last, out):
     page = Page(url, plan, scale)
+    from PIL import Image; import io
+    got, want = Image.open(io.BytesIO(page.shot(first / FPS))).size, (page.clip['width'] * scale, page.clip['height'] * scale)
+    if got != want:      # stop at once rather than after a whole render
+        raise SystemExit(f'frames come out at {got}, not {want}')
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
                             '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'veryfast', '-crf', '18', '-g', '60', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', str(out)], stdin=subprocess.PIPE)
     for f in range(first, last):
