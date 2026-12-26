@@ -419,7 +419,10 @@ def grow(t, start=0.0, length=1.2):
 
 # ------------------------------------------------------------------ scenes
 def s_title(R, t, dur, p):
-    """Opening card: rotating wireframe icosahedron inside a particle ring, the wordmark and the title."""
+    """Opening card: rotating wireframe icosahedron inside a particle ring, the wordmark and the title.
+    The plan's "opening" swaps the icosahedron for pictures from the video itself (sims.s_opening)."""
+    if p.get("opening"):
+        return sims.s_opening(R, t, dur, p)
     R.set_camera(yaw=0.4 + 0.25 * t, pitch=0.3, dist=6.5)
     phi = (1 + 5 ** 0.5) / 2
     V = np.array([(-1, phi, 0), (1, phi, 0), (-1, -phi, 0), (1, -phi, 0), (0, -1, phi), (0, 1, phi), (0, -1, -phi), (0, 1, -phi),
@@ -1266,15 +1269,16 @@ def s_race(R, t, dur, p):
 
 def s_tally(R, t, dur, p):
     """Repeated trials dropping one ball each into its outcome's stack until the shares show: {"values":[50,30,20],
-    "labels":["A","B","C"]} (whole numbers, 120 balls at most in all)."""
+    "labels":["A","B","C"]} (whole numbers, 120 balls at most in all).
+    Optional "unit" (what one ball stands for), "start" and "span" (shares of the scene: first ball, time to drop them all), "dot": false (no idle dot at the end)."""
     R.set_camera(yaw=0.2 + 0.12 * math.sin(0.3 * t), pitch=0.2, dist=6.4, target=(0, 0.9, 0))
     vals = [int(v) for v in p.get("values", [50, 30, 20])][:4]
     order = np.random.default_rng(4).permutation([i for i, v in enumerate(vals) for _ in range(v)])
-    span, fall = dur * 0.72, 0.55
+    span, fall, first = dur * float(p.get("span", 0.72)), 0.55, dur * float(p["start"]) if p.get("start") is not None else 0.3
     n, cnt, landed = len(vals), [0] * len(vals), [0] * len(vals)
     gap, d, per = 3.9 / n, 0.215, 5
     for q, i in enumerate(order):
-        t0 = 0.3 + span * q / len(order)
+        t0 = first + span * q / len(order)
         if t < t0:
             break
         j = cnt[i]; cnt[i] += 1
@@ -1288,7 +1292,13 @@ def s_tally(R, t, dur, p):
         R.line((x - 0.6, -0.02, 0), (x + 0.6, -0.02, 0), "grey", 0.03)
         R.label((x, -0.35, 0), (p.get("labels") or [""] * n)[i], SEQ[i], 0.03)
         R.label((x, 3.1, 0), str(landed[i]), SEQ[i], 0.04)
-    if sum(landed) == len(order):  # keep the finished tally alive
+    if p.get("unit"):
+        if R.W >= R.H:
+            for k, q in enumerate(str(p["unit"]).replace(" = ", " =|").split("|")):
+                R.screen_text(q, 0.82, 0.42 + 0.075 * k, 0.060, "white", grow(t, first - 1.2, 0.6))
+        else:
+            R.screen_text(p["unit"], 0.5, 0.73, 0.046, "white", grow(t, first - 1.2, 0.6)); R.fit_box = (0.06, 0.12, 0.84, 0.70)
+    if sum(landed) == len(order) and p.get("dot", True):  # keep the finished tally alive
         a = 0.8 * t
         R.sphere((1.9 * math.cos(a), -0.02, 0.5 + 0.4 * math.sin(a)), 0.035, "white", 0.8, glow=True)
 

@@ -1,7 +1,7 @@
 name: Only Nerds build
-# Sello, 12 Dec 2026: Only Nerds (@OnlyNerdsHQ) posts 2 Shorts + 1 regular video a day of code-drawn 3D explainers,
+# Sello, 12 Dec 2026: Only Nerds (@OnlyNerdsHQ) posts 1 video + 1 Short a day (26 Dec 2026) of code-drawn 3D explainers,
 # published through the Google upload app (YouTube Data API), not Metricool. A daily Claude scheduled task writes the
-# day's three plans to onlynerds/plans/<DATE>/ (short-1, video, short-2); this renders them in 4K (onlynerds/make.py),
+# day's two plans to onlynerds/plans/<DATE>/ (short-1, video); this renders them in 4K (onlynerds/make.py),
 # attaches the files to the release onlynerds-<DATE> and stages them on the media branch under onlynerds/<DATE>/.
 # onlynerds-upload.yml (hourly, channel key ONLYNERDS) then schedules each upload for its slot. Details: onlynerds/GUIDE.md.
 on:
@@ -35,7 +35,7 @@ jobs:
       - name: Tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libcairo2 >/dev/null
-          python -m pip install --quiet cairocffi numpy pillow soundfile kokoro-onnx faster-whisper 'huggingface_hub<1.0'
+          python -m pip install --quiet cairocffi numpy pillow opencv-python-headless soundfile kokoro-onnx faster-whisper 'huggingface_hub<1.0'
       - uses: actions/cache@v4
         with:
           path: ~/.cache/kokoro
@@ -90,13 +90,18 @@ jobs:
         if: always() && github.event_name == 'schedule'
         run: |
           day=$(TZ=Africa/Johannesburg date +%F); missing=
-          for f in short-1 video short-2; do [ -s "onlynerds/plans/$day/$f.json" ] || missing="$missing $f"; done
+          m="media/onlynerds/$day/manifest.json"   # a day filled by ready-made specials needs no plans
+          for f in short-1 video; do
+            [ -s "onlynerds/plans/$day/$f.json" ] && continue
+            [ -s "$m" ] && jq -e --arg p "on-$day-special-${f%-1}" '[.items[]|select(.slug|startswith($p))]|length>0' "$m" >/dev/null && continue
+            missing="$missing $f"
+          done
           [ -z "$missing" ] || { echo "::error title=Only Nerds has no plan for $day::Missing:$missing. The 03:41 scheduled task ended without writing them; start it again."; exit 1; }
       - name: Say which of today's slots has nothing approved yet (a hold stays a hold)
         if: always() && github.event_name == 'schedule'
         run: |
           day=$(TZ=Africa/Johannesburg date +%F); m="media/onlynerds/$day/manifest.json"
-          for f in short-1 video short-2; do
-            [ -s "$m" ] && jq -e --arg p "on-$day-$f" '[.items[]|select((.slug|startswith($p)) and .review=="passed")]|length>0' "$m" >/dev/null \
+          for f in short-1 video; do
+            [ -s "$m" ] && jq -e --arg p "on-$day-$f" --arg s "on-$day-special-${f%-1}" '[.items[]|select(((.slug|startswith($p)) or (.slug|startswith($s))) and .review=="passed")]|length>0' "$m" >/dev/null \
               || echo "::warning title=Only Nerds $f::No approved item yet for $day: $( [ -s "$m" ] && jq -r --arg p "on-$day-$f" '[.items[]|select(.slug|startswith($p))]|last|"\(.slug // "nothing staged") \(.review // "") \(.review_notes // "")"' "$m" || echo 'nothing staged')"
           done

@@ -1,8 +1,8 @@
 # Only Nerds daily plans (run by a Claude scheduled task, 03:41 SAST)
 
-Write TODAY's three plans (Africa/Johannesburg date) for Only Nerds (@OnlyNerdsHQ) and push them; GitHub Actions
-renders them in 4K and the Google upload app posts them at 15:00 (Short), 19:00 (video) and 23:00 (Short) SAST.
-Read onlynerds/GUIDE.md first; its identity rules and its "Titles, thumbnails and the weekly deep video" section
+Write TODAY's two plans, one video and one Short (Africa/Johannesburg date; Sello, 26 Dec 2026), for Only Nerds (@OnlyNerdsHQ) and push them; GitHub Actions
+renders them in 4K and the Google upload app posts them at 15:00 (Short) and 19:00 (video) SAST.
+Read onlynerds/GUIDE.md and onlynerds/STUDIO.md first; STUDIO.md's specialists and standard apply to every item. GUIDE.md's identity rules and its "Titles, thumbnails and the weekly deep video" section
 are binding and override anything different in the task prompt.
 
 0. READY-MADE DAYS (Sello, 26 Dec 2026: "one video and one short per day" for the simulation specials). On 2026-12-27 and
@@ -10,12 +10,12 @@ are binding and override anything different in the task prompt.
    session (slugs on-<date>-special-video and on-<date>-special-short). On those two dates the main run AND the backup run
    write no plans, render nothing and approve or reject nothing: stop with a one-line summary and no notification.
    From 2026-12-29 the normal day below applies again.
-1. If onlynerds/plans/<today>/ already has short-1.json, video.json and short-2.json, stop.
+1. If onlynerds/plans/<today>/ already has short-1.json and video.json, stop. There is no short-2 any more.
 2. Topics: read the Nerd articles straight from the Global Newsflix database with the Cloudflare D1 tool
    (d1_database_query, database globalnewsflix, id af13219e-ece9-466d-b54d-56a3afd9d3bb), READ-ONLY SELECTs only:
    `SELECT id, field, slug, title, dek, day FROM features WHERE kind='nerd' AND pub_state='live' ORDER BY published_ts DESC LIMIT 60`
    An article's URL is https://globalnewsflix.com/f/<id>/<slug> (the same address the site shows). Skip every URL
-   already used in any onlynerds/plans/*/*.json ("url"). Choose three articles from three DIFFERENT fields, preferring
+   already used in any onlynerds/plans/*/*.json ("url"). Choose the video's article, and on article days (below) the Short's from a DIFFERENT field, preferring
    ones that are easy to picture in 3D and interesting to a general audience; avoid a field used in the last two days
    where possible. For each chosen article get its full facts with
    `SELECT title, dek, body, key_points, facts, sources FROM features WHERE id=?` (body, key_points and facts are the
@@ -24,16 +24,16 @@ are binding and override anything different in the task prompt.
    Dec after 6-7 minutes with no plans. Do not WebFetch the site for topics.
    If the D1 tool is missing or the query fails, do not end quietly and do not look for a way around it: send one
    PushNotification that starts "Only Nerds: no videos today", names the step and the exact error.
-   SCIENCE FACT SHORT (Sello, 25 Dec 2026: the science facts of his games site moved here). short-2 tells one of those facts instead of an article,
-   so there are two articles and one fact a day. Call add_repo for ramatladi/nunagaming (access "read") and read its knowledge/<DATE>.json files with
+   SCIENCE FACT SHORT (Sello, 25 Dec 2026: the science facts of his games site moved here). On days of the month
+   with an odd number, short-1 tells one of those facts instead of an article; on even days it tells an article. Call add_repo for ramatladi/nunagaming (access "read") and read its knowledge/<DATE>.json files with
    `gh api repos/ramatladi/nunagaming/contents/knowledge/<DATE>.json --jq .content | base64 -d`, newest first (today's may not exist yet), up to 30 days
    back. Take a fact about space, physics, chemistry, biology, animals, the human body, earth science, maths or technology that is easy to picture in 3D.
    Skip one whose source address is already the "url" of any plan, or whose subject was told in the past 30 days. "url" is the fact's own source
    address. Say only what the fact's text states, plus plain textbook explanation you are sure of: 80-170 words, about 35-75 s, and shorter is fine.
    Its reviewer gets the fact's text as "the article". Never mention or link the games site, its quiz or its page. If the repo cannot be
-   read or no fact is left, use a third article as before and say so in the report.
+   read or no fact is left, use an article and say so in the report.
 
-3. Write the plans per GUIDE.md "Plan format": short-1 and short-2 with "format": "short" (4-7 scenes, 60-150 s of
+3. Follow STUDIO.md steps 1 to 4 for each item (script, science specialist, animation specialist, picture reviewer). Write the plans per GUIDE.md "Plan format": short-1 with "format": "short" (4-7 scenes, 60-150 s of
    narration, about 150-330 words), video with "format": "long" (9-16 scenes, 3-4.5 min, about 450-650 words).
    SATURDAYS: video is the weekly deep one instead, "format": "deep" (22-28 scenes, 8-10 min, 1,350-1,500 words).
    Write seo_title short and curious (20-45 characters, "This radar sees inside snow") and a "thumb" for every plan;
@@ -42,7 +42,7 @@ are binding and override anything different in the task prompt.
    and param against nerd3d.py (`python3 -c "import nerd3d as N; print(N.SCENE_GUIDE)"` in onlynerds/). Never
    mention or link the news site, never mention AI.
 4. Preview one frame sheet per plan: `PREVIEW=1 python3 onlynerds/make.py <plan> /tmp/<role>` (needs
-   `pip install --break-system-packages cairocffi kokoro-onnx soundfile` and the Kokoro files from setup.sh), take
+   `pip install --break-system-packages cairocffi opencv-python-headless kokoro-onnx soundfile` and the Kokoro files from setup.sh), take
    frames with ffmpeg and look at them with Read: the picture must match the narration, labels readable and not
    overlapping, nothing cut off. Fix the plan and re-preview if not. Check the length is inside the limits.
    Look at each thumbnail too: `python3 onlynerds/thumb.py <plan> /tmp/<role>-thumb.jpg`.
@@ -59,7 +59,7 @@ are binding and override anything different in the task prompt.
 5. Commit onlynerds/plans/<today>/ to main and push (pull --rebase and retry if rejected). The push starts
    .github/workflows/onlynerds-build.yml (render + quality gate, about 20-30 minutes).
 6. Wait for the build: poll the media branch every 5 minutes (up to 45 min) for onlynerds/<today>/manifest.json with
-   all three items. If onlynerds/<today>/qc-failures.json appears, read why, fix those plans (raise "rev") and push
+   both items. If onlynerds/<today>/qc-failures.json appears, read why, fix those plans (raise "rev") and push
    again; at most two rounds.
 7. Visual accuracy review (REVIEW.md, binding): for each staged item still "review": "pending", download
    <slug>-scenes.jpg, <slug>-review.jpg and <slug>-meta.json from

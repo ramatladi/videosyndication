@@ -179,6 +179,30 @@ def tag(R, text, a=1.0):
     R.fit_box = (.05, .10, .95, .765)
 
 
+def put(R, text, x, y, size, color="white", a=1.0, align=0, weight="Bold", max_width=.78):
+    """Text for upright frames: x is a true share of the width (screen_text counts from the middle of the safe area), align -1/0/1 = x is the
+    left edge, the middle or the right edge."""
+    if not text or a <= 0:
+        return
+    if align:
+        import nerd3d
+        x -= align * nerd3d.text_surface(str(text), int(R.unit * size), nerd3d.col(color), weight, False, int(R.W * max_width)).get_width() / 2 / R.W
+    R.screen_text(text, x + .5 - R.cx / R.W, y, size, color, a, weight=weight, max_width=max_width)
+
+
+def halo(R, text, x, y, size, color, a, align=0):
+    """put() with a dark edge, for words that lines pass behind."""
+    for i in range(8):
+        put(R, text, x + .0038 * math.cos(i * math.pi / 4), y + .0021 * math.sin(i * math.pi / 4), size, (.02, .03, .07), a, align)
+    put(R, text, x, y, size, color, a, align)
+
+
+def at(R, P):
+    """Where a point of the scene is in the frame, as shares of width and height."""
+    x, y = R.project(P)[0][0]
+    return x / R.W, y / R.H
+
+
 def curve_pts(P, n=4):
     """Resample polylines (m, k, 3) n times finer along k."""
     m, k, _ = P.shape; u = np.linspace(0, k - 1, (k - 1) * n + 1); i = np.minimum(u.astype(int), k - 2); f = (u - i)[None, :, None]
@@ -329,7 +353,10 @@ def _beads(n, mean, lo, hi, rec, target):
 
 
 def s_beads(R, t, dur, p):
-    """Thousands of simulated years piling up by temperature. {"n":3000,"mean":1.39,"lo":1.30,"hi":1.49,"record":1.26,"chance":0.94}."""
+    """Thousands of simulated years piling up by temperature. {"n":3000,"mean":1.39,"lo":1.30,"hi":1.49,"record":1.26,"chance":0.94}.
+    Upright: "lead" = seconds of beads already fallen in the first frame, "run" = share of the scene over which they fall, "wall_at" = when the wall is named."""
+    if not wide(R):
+        return t_beads(R, t, dur, p)
     n = int(p.get("n", 3000)); rec = p.get("record", 1.26); v, pos, top = _beads(n, p.get("mean", 1.39), p.get("lo", 1.30), p.get("hi", 1.49), rec, 1 - p.get("chance", .94))
     R.set_camera(yaw=.30 + .16 * math.sin(.22 * t), pitch=.20, dist=6.6)
     sx = 5.6 / .48; X = (pos[:, 0] - p.get("mean", 1.39)) * sx; dy = 2.55 / top; r = .068
@@ -353,20 +380,46 @@ def s_beads(R, t, dur, p):
     R.bound((-2.8, 0, 0), .1); R.bound((2.8, 0, 0), .1); R.fit_box = (.05, .10, .95, .755)
 
 
+def t_beads(R, t, dur, p):
+    n = int(p.get("n", 3000)); rec, mean = p.get("record", 1.26), p.get("mean", 1.39); v, pos, top = _beads(n, mean, p.get("lo", 1.30), p.get("hi", 1.49), rec, 1 - p.get("chance", .94))
+    R.set_camera(yaw=.20 + .10 * math.sin(.22 * t), pitch=.12, dist=6.6); sx = 7.0; y0, hh = -1.52, 3.0; r = .043; X = lambda q: (q - mean) * sx - .12
+    P = np.stack([X(pos[:, 0]), y0 + r + pos[:, 1] * hh / top, pos[:, 2] * .092], -1)
+    t0 = np.sort(np.random.default_rng(2).random(n)) * dur * p.get("run", .55) + .3 - p.get("lead", 0); u = (t - t0) / .8; on = u > 0; u = np.clip(u, 0, 1)
+    P[:, 1] += (np.where(pos[:, 0] < 1.325, .74, 1.66) - P[:, 1]) * (1 - u * u); hot = v > rec          # they drop from below the words
+    balls(R, P[on], r, np.where(hot[:, None], (1.0, .42, .12), (.25, .70, 1.0))[on], .42)
+    k = 0 if p.get("wall_at") is None else ease((t / dur - p["wall_at"]) / .02) * (1 - ease((t / dur - p["wall_at"] - .16) / .05)); x0, yt = X(rec), .80
+    R.poly([(x0, y0, -.42), (x0, yt, -.42), (x0, yt, .42), (x0, y0, .42)], "cyan", .24 + .30 * k, shade=False)
+    for z in (-.42, .42):
+        R.line((x0, y0, z), (x0, yt, z), "cyan", .022 + .018 * k)
+    R.line((x0, yt, -.42), (x0, yt, .42), "cyan", .022 + .018 * k)
+    lx, ly = at(R, (x0, yt, 0)); lx = max(.193, lx - .06)
+    for i, (q, z) in enumerate((("record", .044), ("to beat", .044), (f"+{rec:.2f} °C", .050))):
+        put(R, q, lx, ly - .092 + .029 * i, z, "cyan")
+    R.line((X(1.185), y0, .3), (X(1.64), y0, .3), "grey", .02)
+    for q in (1.2, 1.3, 1.4, 1.5, 1.6):
+        x, y = at(R, (X(q), y0, .3)); put(R, f"+{q:.1f}", x, y + .024, .040)
+    put(R, "°C above the 1901–2000 average", .45, .722, .036, (.72, .76, .84))
+    done = int(on.sum()); put(R, f"{int(hot[on].sum()):,} of {done:,}", .45, .148, .088, "orange"); put(R, "runs set a heat record", .45, .191, .050)
+    R.bound((-1.72, 0, 0), .02); R.bound((1.72, 0, 0), .02); R.fit_box = (.04, .12, .86, .70)
+
+
 # ------------------------------------------------------------------ the crescent
 def s_crescent(R, t, dur, p):
     """The very young Moon after sunset, lit from almost behind (elongation in degrees), with the odds of two dates beside it.
     {"elong":11.5,"place":"South Africa","days":[["Mon 8 Feb",51],["Tue 9 Feb",49]],"odds_at":.6}."""
     R.set_camera(yaw=0, pitch=0, dist=14, fov=20.14)
     e = math.radians(p.get("elong", 11.5)); d = np.array([-.88, -.47, 0]); d /= np.linalg.norm(d)   # the Sun is below the horizon, lower left
-    L = math.sin(e) * d + np.array([0, 0, -math.cos(e)])
     a = ease((t - dur * float(p.get("odds_at", .6))) / 1.2); X = 0 - 1.75 * a
     glow(R, [(np.array([[X - 3.4, -5.4, 0]]), 5.2, np.array([[1.0, .42, .12]]) * .55, None), (np.array([[0, -5.5, 0]]), 5.6, np.array([[.6, .25, .55]]) * .35, None)])
     y0 = .42 - .50 * t / dur
-    planet(R, (X, y0, 0), 1.45, rock_tex("moon"), yaw=.4 + .02 * t, light=L, amb=.10, rimk=0)
-    # the lit edge scatters in the camera the way a real thin crescent does
-    ang = np.linspace(-1.25, 1.25, 300); base = math.atan2(d[1], d[0]); q = np.stack([X + 1.44 * np.cos(base + ang), y0 + 1.44 * np.sin(base + ang), np.zeros(300)], -1)
-    glow(R, [(q, .10, np.outer(np.cos(ang / 1.25 * np.pi / 2) ** 1.5, (1., .93, .8)) * .10, None)])
+    planet(R, (X, y0, 0), 1.45, rock_tex("moon"), yaw=.4 + .02 * t, light=(0, 0, -1), amb=.13, rimk=0)
+    # the lit part exactly: between the Moon's edge and the shadow line, 1% of its width at 11.5 degrees from the Sun
+    g_ = np.linspace(-np.pi / 2, np.pi / 2, 260); n_ = np.array([-d[1], d[0], 0]); C_ = np.array([X, y0, 0]); rim_ = lambda k: C_ + 1.45 * (np.outer(np.cos(g_) * k, d) + np.outer(np.sin(g_), n_))
+    R.poly(np.concatenate([rim_(1.), rim_(math.cos(e))[::-1]]), (1., .95, .84), 1.0, shade=False); q = rim_(.5 + .5 * math.cos(e))
+    glow(R, [(q, .035, np.outer(np.cos(g_) ** 1.5, (1., .9, .7)) * .035, None)])
+    da = grow(t, dur * .20, .8) * (1 - a)
+    R.screen_text(p.get("date", ""), .835, .27, .060, "white", da, max_width=.3); R.screen_text(p.get("date_note", ""), .835, .345, .046, "amber", da)
+    a = ease((t - dur * float(p.get("odds_at", .6)) - 1.15) / .9)              # the bars wait until the Moon has moved aside
     R.label((X, y0 - 1.72, 0), p.get("caption", "the Moon, about a day old"), "white", .028, grow(t, 1))
     if a > 0:
         R.label((1.95, 1.45, 0), p.get("place", ""), "white", .036, a)
@@ -394,7 +447,7 @@ def s_sun(R, t, dur, p):
     """The Sun losing its spots toward the next minimum, beside the forecast and its 80% band (solar cycle 25)."""
     R.set_camera(yaw=0, pitch=0, dist=14, fov=20.14)
     u = ease(min(1, max(0, (t - dur * .12) / (dur * .7)))); yr = 2026.4 + (2031.6 - 2026.4) * u; ssn = float(np.interp(yr, MONTHS, MID))
-    H, life, off = _spots(); want = ssn / 85 * 26; sp = []
+    H, life, off = _spots(); want = ssn / 85 * 26 * (1 - ease((yr - 2029.7) / .8)); sp = []          # a clean face from the middle of 2030 on
     lat0 = 16 - 10 * (yr - 2026.4) / 5.2                # Sporer's law: spots drift toward the equator as a cycle ages
     for i in range(60):
         a = min(1, max(0, want - i))
@@ -431,7 +484,10 @@ def s_sun(R, t, dur, p):
 # ------------------------------------------------------------------ earthquakes: odds, not dates
 def s_decades(R, t, dur, p):
     """1,000 simulated decades as a field of beads; the ones with a strong earthquake rise. {"cities":[["Los Angeles",84],["Istanbul",73],
-    ["Johannesburg",6.2]], "at":[0,.4,.7]} percentages = long-run chance of at least one M6+ within 300 km in ten years."""
+    ["Johannesburg",6.2]], "at":[0,.4,.7]} percentages = long-run chance of at least one M6+ within 300 km in ten years.
+    Upright: "build" = share of the scene over which the field fills up."""
+    if not wide(R):
+        return t_decades(R, t, dur, p)
     R.set_camera(yaw=.22 + .16 * math.sin(.15 * t), pitch=.62, dist=6.9)
     C, at = p["cities"], [a * dur for a in p.get("at", [0, .4, .7])]; k = max(i for i, a in enumerate(at) if t >= a); s = t - at[k]
     rng = np.random.default_rng((100, 128, 200)[k % 3]); nx, nz = 50, 20; hit = rng.random(nx * nz) < 1 - math.exp(math.log(1 - C[k][1] / 100)); when = rng.random(nx * nz)
@@ -447,26 +503,68 @@ def s_decades(R, t, dur, p):
     [R.bound((a, -.35, b), .1) for a in (-3.7, 3.7) for b in (-1.4, 1.4)]; R.fit_box = (.05, .28, .95, .79)
 
 
+def t_decades(R, t, dur, p):
+    R.set_camera(yaw=.10 + .10 * math.sin(.16 * t), pitch=.98, dist=7.0)
+    C, at_ = p["cities"], [a * dur for a in p.get("at", [0, .4, .7])]; k = max(i for i, a in enumerate(at_) if t >= a); s = t - at_[k]
+    rng = np.random.default_rng((100, 128, 200)[k % 3]); nx, nz = 25, 40; hit = rng.random(nx * nz) < C[k][1] / 100; when = rng.random(nx * nz)
+    gx, gz = np.meshgrid(np.linspace(-1.68, 1.68, nx), np.linspace(-2.2, 2.2, nz)); gx, gz = gx.ravel(), gz.ravel()
+    seg = (at_[k + 1] if k + 1 < len(at_) else dur) - at_[k]; T1 = float(p.get("start", .02)) * dur if k == 0 else .25; T0 = T1 + when * min(3.2, .42 * seg)
+    u = np.clip((s - T0) / .5, 0, 1); ju = hit * u; amp = np.exp(-np.maximum(0, s - T0 - .3) * 1.6) * (s > T0) * hit
+    d = np.hypot(gx - .5, gz + .4); bt = float(p.get("build", 0)) * dur; sz = np.ones(nx * nz) if not bt or k else np.clip((t + .9 - (.5 - gz / 4.4) * (bt + .9)) / .5, 0, 1)
+    wave = .13 * np.exp(-.35 * d) * np.sin(3.4 * d - 4.5 * t) * min(1, t / 1.) * (1 - ease((s - T1 + .8) / .8)) * (k == 0)          # a tremor runs through the field until the count starts
+    y = ju * (.34 + .16 * amp * np.sin(18 * (s - T0))) + wave
+    c = np.outer(1 - ju, (.20, .42, .76)) * (1 + 2.2 * wave)[:, None] + np.outer(ju, (1., .55, .12)); m = hit & (s > T0); o = sz > 0
+    balls(R, np.stack([gx, y, gz], -1)[o], ((.056 + .014 * ju) * sz)[o], np.clip(c, 0, 1)[o], .45)
+    a = min(1, s / .5) * (min(1, max(0, (at_[k + 1] - t) / .4)) if k + 1 < len(at_) else 1)
+    put(R, C[k][0], .45, .142, .070, "white", a); put(R, f"{int(m.sum())} of 1,000" if m.any() else "1,000", .45, .186, .088, "amber", a); put(R, "simulated decades", .45, .227, .046, "amber", a)
+    put(R, "1 bead = 10 years", .45, .688, .042, (.62, .78, 1.)); put(R, "raised = at least one magnitude 6 or stronger within 300 km", .45, .729, .038, (1., .68, .32), max_width=.76)
+    [R.bound((a, h, b), .06) for a in (-1.7, 1.7) for b, h in ((-2.2, .5), (2.2, .45), (2.2, 0))]; R.fit_box = (.05, .247, .85, .672)
+
+
 # ------------------------------------------------------------------ people
 @lru_cache(1)
 def _people():
     return np.load(DATA / "people.npy")
 
 
+@lru_cache(1)
+def _pdim():
+    """Dimmer lights where they crowd, so that crowded places keep their colours instead of burning out to white."""
+    from scipy.spatial import cKDTree
+    Q = _people(); P = ll(Q[:, 0], Q[:, 1]); T = cKDTree(P); n = np.array(T.query_ball_point(P, .022, return_length=True)); return np.clip(5 / n, .05, 1)[:, None] ** .62
+
+
 def s_people(R, t, dur, p):
-    """One light per million people, 8,318 today to 9,000 in November 2037, placed around each country's cities."""
-    Q = _people(); u = min(1, max(0, (t - dur * .30) / (dur * .5))); r = 1.72; yaw = -math.radians(112 - 96 * ease(t / dur)); tilt = .30
+    """One light per million people, 8,318 today to 9,000 in November 2037, placed around each country's cities.
+    Upright: "from" and "run" = share of the scene when the years start to run, and for how long."""
+    if not wide(R):
+        return t_people(R, t, dur, p)
+    Q = _people(); u = min(1, max(0, (t - dur * .30) / (dur * .5))); r = 1.72; yaw = -math.radians(112 - 62 * ease(t / dur / .86)); tilt = .30          # ends over the Indian Ocean: Africa and South Asia both in view
     R.set_camera(yaw=0, pitch=0, dist=5.6); C = np.zeros(3)
     planet(R, C, r, earth_tex("night"), yaw, tilt, amb=.5, rimk=.7, light=(-.3, .5, .8))
     alive = (Q[:, 2] <= u) & (Q[:, 3] > u) if u < 1 else (Q[:, 2] <= 1) & (Q[:, 3] > 1)
     P = (ll(Q[:, 0], Q[:, 1], np.full(len(Q), r * 1.006)) @ body(yaw, tilt).T); ok = alive & front(R, P, C, r); new = Q[:, 2] > 0
     age = np.clip((u - Q[:, 2]) * dur * .5, 0, 5); c = np.where(new[:, None], (1.0, .28, .55), (1.0, .72, .28))
-    glow(R, [(P[ok], .021, c[ok] * .9, None), (P[ok & new], .055, c[ok & new] * (.22 + 1.2 * np.exp(-age[ok & new] * 2))[:, None], None)])
+    w = _pdim(); glow(R, [(P[ok], .021, c[ok] * .95 * w[ok], None), (P[ok & new], .055, c[ok & new] * w[ok & new] * (.26 + 1.2 * np.exp(-age[ok & new] * 2))[:, None], None)])
     n = int(alive.sum()); yr = 2026.98 + u * (2037.84 - 2026.98)
     R.screen_text(f"{n / 1000:.3f}", .155, .30, .10, "amber", 1, weight="Bold"); R.screen_text("billion people", .155, .385, .030, "white")
     R.screen_text(f"{int(yr)}", .845, .30, .10, "white", 1, weight="Bold")
     R.screen_text("1 light = 1 million", .845, .385, .026, "grey"); R.screen_text("pink = added since 2026", .845, .43, .026, "pink", grow(t, dur * .32), max_width=.25)
     R.fit_box = (.26, .10, .74, .88)
+
+
+def t_people(R, t, dur, p):
+    Q = _people(); f0, f1 = p.get("from", .30), p.get("run", .5); u = min(1, max(0, (t / dur - f0) / f1)); r = 1.72; yaw = -math.radians(112 - 96 * ease(t / dur)); tilt = .30
+    R.set_camera(yaw=0, pitch=0, dist=6.86, target=(0, .03, 0)); C = np.zeros(3)
+    planet(R, C, r, earth_tex("night"), yaw, tilt, amb=.55, rimk=.8, light=(-.3, .5, .8))
+    alive = (Q[:, 2] <= u) & (Q[:, 3] > u) if u < 1 else (Q[:, 2] <= 1) & (Q[:, 3] > 1)
+    P = (ll(Q[:, 0], Q[:, 1], np.full(len(Q), r * 1.006)) @ body(yaw, tilt).T); ok = alive & front(R, P, C, r); new = Q[:, 2] > 0
+    age = np.clip((u - Q[:, 2]) * dur * f1, 0, 5); c = np.where(new[:, None], (1.0, .28, .55), (1.0, .72, .28))
+    w = _pdim(); glow(R, [(P[ok], .021, c[ok] * .95 * w[ok], None), (P[ok & new], .055, c[ok & new] * w[ok & new] * (.26 + 1.2 * np.exp(-age[ok & new] * 2))[:, None], None)])
+    n = int(alive.sum()); yr = 2026.98 + u * (2037.84 - 2026.98); b = grow(u, 0, .04)
+    put(R, f"{n / 1000:.3f}", .27, .148, .108, "amber"); put(R, "billion people", .27, .192, .042)
+    put(R, f"{int(yr)}", .67, .148, .108); put(R, "today", .67, .192, .042, "white", 1 - b); put(R, "projection", .67, .192, .042, "white", b)
+    put(R, "1 light = 1 million people", .45, .695, .044, (1., .80, .45)); put(R, "pink = added since 2026", .45, .731, .044, (1., .55, .76), b)
 
 
 # ------------------------------------------------------------------ more than three dimensions
@@ -500,7 +598,7 @@ def s_hyper(R, t, dur, p):
 
 # ------------------------------------------------------------------ ten dimensions side by side, then as many as you like
 AX = [("left-right", "", "", ""), ("near-far", "Los Angeles", "", ""), ("up-down", "", "", ""), ("time", "May 2027", "2026", "2037"), ("the odds", "", "rare", "likely"),
-      ("storms", "Kp index", "0", "9"), ("warmth", "°C, 2027", "+1.1", "+1.7"), ("sunspots", "May 2027", "0", "140"), ("quakes", "10 years", "0", "8"), ("people", "billions", "8.2", "8.5")]
+      ("storms", "Kp index", "0", "9"), ("warmth", "°C, 2027", "+1.1", "+1.7"), ("sunspots", "May 2027", "0", "140"), ("quakes", "how many M6+", "0", "8"), ("people", "billions", "8.2", "8.5")]
 AXC = np.array([CYAN, GREEN, (.36, .55, 1.), VIOLET, AMBER, (.30, .95, .62), (1., .42, .20), (1., .86, .35), (.96, .45, .71), (.55, .85, 1.)])
 
 
@@ -536,11 +634,14 @@ def _flines():
 
 def s_axes(R, t, dur, p):
     """Ten dimensions as parallel axes: ten directions grow from one point, stand up side by side, and complete simulated futures run across
-    them; then the row of axes runs on without end. {"at":[five shares: axes 6D..10D light], "stand", "line", "all", "more", "billion"} = shares of the scene."""
+    them; then the row of axes runs on without end. {"at":[five shares: axes 6D..10D light], "stand", "line", "all", "more", "billion"} = shares of the scene.
+    Upright: the axes stand as ten rows, one above the other, and "on" = ten shares, one for each dimension as it is named."""
+    if not wide(R):
+        return t_axes(R, t, dur, p)
     T = lambda k, d: float(p.get(k, d)) * dur
     on = [.15 + .28 * i for i in range(5)] + [a * dur for a in p.get("at", [.12, .15, .19, .23, .27])]
     ts, tl, ta, tm, tb = T("stand", .42), T("line", .5), T("all", .6), T("more", .72), T("billion", .93)
-    st = grow(t, ts, 1.7); mv = grow(t, tm - .4, 3.0); sp, h0, h1 = 1.12, -.92, 1.55
+    st = grow(t, ts, 1.7); mv = grow(t, tm - .4, 3.0); sp, h0, h1 = 1.12, -.62, 1.55; tr, te = T("run", .775), T("end", .957)
     # camera: in front of the row, then behind its first axis, looking along it
     R.set_camera(yaw=.022 * math.sin(.5 * t) * (1 - mv) - 1.04 * mv, pitch=.03 + .035 * mv, dist=8 + .75 * mv - .10 * max(0, t - tm) * mv, target=(-1.25 * mv, .16 * mv, 0))
     j = np.arange(10); X = (j - 4.5) * sp; Z = -.10 * np.abs(j - 4.5) * (1 - mv)
@@ -595,17 +696,99 @@ def s_axes(R, t, dur, p):
             x, y = sh(B[i]); R.screen_text(f"{i + 1}D", max(x, .068), y - .072, .036, ink, al * (keep if i not in (0, 9) else 1))
             if keep > 0:
                 x0, y0 = sh(A[i])
-                R.screen_text(AX[i][3], x, y - .030, .026, "white", al * keep); R.screen_text(AX[i][2], x0, y0 + .026, .026, "white", al * keep)
-                R.screen_text(AX[i][0], max(x0, .0945), .703, .030, ink, al * keep); R.screen_text(AX[i][1], x0, .745, .026, "grey", al * keep)
+                R.screen_text(AX[i][3], x, y - .030, .034, "white", al * keep); R.screen_text(AX[i][2], x0, y0 + .028, .034, "white", al * keep)
+                for k_, q in enumerate(AX[i][0].split("-") if i < 3 else [AX[i][0]]):
+                    R.screen_text(q, x0, .658 + .035 * k_, .0315, ink, al * keep)
+                w_ = {5: ["Kp", "index"], 6: ["°C,", "2027"], 7: ["May", "2027"], 3: ["May", "2027"], 8: ["how many", "M6+"], 9: ["", "billions"]}.get(i, [])
+                for k_, q in enumerate(w_):
+                    R.screen_text(q, x0, .696 + .035 * k_, .034, (.70, .74, .82), al * keep)
+                if i == 1:                               # one bracket for the three axes of place
+                    k3 = al * keep; yb = -(.724 - .5) * R.H * 8 / R.f; e3 = sp * 1.36
+                    for a_, b_ in (((X[1] - e3, yb, Z[1]), (X[1] + e3, yb, Z[1])), ((X[1] - e3, yb, Z[1]), (X[1] - e3, yb + .07, Z[1])), ((X[1] + e3, yb, Z[1]), (X[1] + e3, yb + .07, Z[1]))):
+                        R.line(a_, b_, "white", .014, .8 * k3)
+                    R.screen_text("place: Los Angeles", x0, .752, .036, "white", k3)
     d = int(sum(t >= a for a in on))
     if t < ts + .4:
         tag(R, f"{d}D", 1)
-    elif t < tm:
+    elif t < tr:
         tag(R, "10D: one line, one future" if t > tl else "10D", 1)
     else:
-        z = min(1, max(0, (t - tm - 1.9) / (tb - tm - 1.9))); N = int(10 ** (1 + 8 * z)); N = N if N < 1000 else int(float(f"{N:.1e}"))
-        tag(R, "unlimited dimensions" if t < tm + 1.9 else "a billion dimensions" if z >= 1 else f"{N:,}D", 1)
-    R.screen_text("lines drawn at random from each forecast's range", .5, .862, .026, "grey", grow(t, ta, .8) * (1 - grow(t, tm - .3, .6)))
+        z = min(1, max(0, (t - tr) / (tb - tr))); N = max(11, int(10 ** (1 + 8 * z))); N = N if N < 1000 else int(float(f"{N:.1e}"))
+        tag(R, "unlimited dimensions" if t >= te else "a billion dimensions" if z >= 1 else f"{N:,}D", 1)
+    R.screen_text("lines drawn at random from each forecast's range", .5, .866, .034, (.74, .78, .86), grow(t, tl, .8) * (1 - grow(t, tr - .3, .6)))
+    R.fit_box = None
+
+
+TAX = [("left-right", "", "", ""), ("near-far", "", "", ""), ("up-down", "", "", ""), ("time", "May 2027", "2026", "2037"), ("the odds", "", "rare", "likely"), ("storms", "Kp index", "0", "9"),
+       ("warmth", "°C, 2027", "+1.1", "+1.7"), ("sunspots", "May 2027", "0", "140"), ("quakes", "how many", "0", "8"), ("people", "billions", "8.2", "8.5")]
+
+
+def t_axes(R, t, dur, p):
+    T = lambda k, d: float(p.get(k, d)) * dur; on = [a * dur for a in p.get("on") or [.01 + .04 * i for i in range(10)]]
+    ts, tl, ta, tm, tb = T("stand", .42), T("line", .5), T("all", .6), T("more", .72), T("billion", .93); tr, te = T("run", .764), T("end", .955); st, mv = grow(t, ts, 1.5), grow(t, tm - .5, 2.8)
+    sp = .515; Y1 = .680 - .014 * mv; j = np.arange(10); e = max(0, t - tm)
+    # camera: in front of the rows, then low behind the first one, looking up along them
+    lo, hi = -3., 6.; base = np.array([0, -4.5 * sp + .02, 0])
+    for _ in range(24):                               # the 1D row stays where it is while the camera leans back
+        ty = (lo + hi) / 2; R.set_camera(yaw=.03 * math.sin(.5 * t) * (1 - mv), pitch=-1.213 * mv, dist=8 + .7 * mv, target=(0, ty, 0)); lo, hi = (ty, hi) if at(R, base)[1] < Y1 else (lo, ty)
+    x0, x1 = -.56 * (1 - mv) - 1.28 * mv, 2.10 * (1 - mv) + 1.28 * mv; Y = (j - 4.5) * sp + .02; XX = lambda h: x0 + (x1 - x0) * h
+    th = -math.pi / 2 - 2 * math.pi * (j + .5) / 10 + .05 * math.sin(.4 * t); wz = .8 * np.where(j % 2, 1, -1) * np.cos(.35 * t + j); org = np.array([0, .06, 0])
+    tip = np.stack([1.42 * np.cos(th), org[1] + 1.92 * np.sin(th), wz], -1)
+    A = org * (1 - st) + np.stack([np.full(10, x0), Y, 0. * Y], -1) * st; d2 = tip - org; ln = (np.hypot(d2[:, 0], d2[:, 1]) * (1 - st) + (x1 - x0) * st) * (1 - 2.6 * st * (1 - st))      # drawn in while they turn, so that they don't sweep over the words
+    an = np.arctan2(d2[:, 1], d2[:, 0]); an = an * (1 - st); B = A + np.stack([ln * np.cos(an), ln * np.sin(an), wz * (1 - st)], -1)
+    g = np.array([grow(t, a, .5) for a in on]); fl = np.array([math.exp(-max(0, t - a - .3) * 1.8) if t > a else 0 for a in on]); layers = []; s = np.linspace(0, 1, 260)[:, None]
+    dim = 1 - .35 * grow(t, tl, 1.5) * (1 - mv); gh = .16 * grow(t, .1, .6)
+    for i in range(10):
+        if g[i] < 1:                                  # every direction waits, faint, until it is named
+            layers.append((A[i] + (B[i] - A[i]) * s, None, AXC[i] * gh, 7.))
+        if g[i] > 0:
+            layers.append((A[i] + (B[i] - A[i]) * s * g[i], None, AXC[i] * (.50 + 1.1 * fl[i]) * dim, 11.))
+            layers.append((A[i] + (B[i] - A[i]) * s[::4] * g[i], None, AXC[i] * (.06 + .18 * fl[i]) * dim, 40.))
+    if st < 1:
+        layers.append((org[None], None, np.array([.9, .95, 1.]) * (1 - st), 80. + 14 * math.sin(4 * t)))
+    H, like = _futures(); one = int(np.argsort(-like)[18]); head = 9 * grow(t, tl, max(1.2, ta - tl - .2)); yy = lambda u: (u - 4.5) * sp + .02
+    if t > ta:
+        U, V, C, ph = _flines(); ho = 3 + 6.6 * grow(t, ta, 1.6); m = U < ho
+        v = np.clip((ho - U) / .6, 0, 1) * (1 + .9 * np.exp(-((U - (1.9 * t + ph) % 14 + 1) / .22) ** 2)) * (1 - .20 * mv)
+        P = np.empty(U.shape + (3,), np.float32); P[..., 0] = XX(V); P[..., 1] = yy(U); P[..., 2] = 0
+        layers.append((P[m], None, (C[:, None] * v[..., None])[m].astype(np.float32), 5.6 - 1.7 * mv))
+    if t > tl:
+        u1 = np.linspace(0, head, int(700 * head) + 2); a1 = np.minimum(u1.astype(int), 8); f1 = u1 - a1; f1 = f1 * f1 * (3 - 2 * f1); h = H[one]
+        P1 = np.stack([XX(h[a1] * (1 - f1) + h[a1 + 1] * f1), yy(u1), 0 * u1], -1); k1 = np.where(u1 < 3, 1, 1 - .8 * grow(t, ta + .4, 1.4))[:, None]
+        layers.append((P1, None, np.array([1., .97, .9]) * .34 * k1, 8.5))
+        if head < 9:
+            layers.append((P1[-1:], None, np.array([1., .95, .85]), 54.))
+    a = grow(t, ts + 1.3, .6)
+    if a > 0:
+        fx = [0, 1, 2, 3, 9]; layers.append((np.stack([XX(H[0, fx]), Y[fx], 0 * Y[fx]], -1), None, np.array([1., 1., 1.]) * a, 28.))
+    if mv > 0:                                        # rows with no name yet, on and on to the horizon
+        m = np.arange(10, 10 + int(min(420, 6 * math.exp(1.15 * e)))); rise = np.clip(np.log(6 * math.exp(1.15 * e) / np.maximum(1, m - 9)) * 1.4, 0, 1); gy = yy(m); far = np.clip(9 / (gy + 9), .05, 1)
+        half = (x1 - x0) / 2 * rise; mid = (x0 + x1) / 2; P = np.stack(np.broadcast_arrays(mid + half[:, None] * np.linspace(-1, 1, 200)[None], gy[:, None], 0.), -1)
+        hue = .5 + .5 * np.cos(.45 * m[:, None] + np.array([0, 2.1, 4.2])); c = (.45 * hue + .55 * np.array([.45, .75, 1.])) * (.85 * far ** 1.0 * np.clip((len(m) - np.arange(len(m))) / (.4 * len(m)), 0, 1) * (1 + 1.6 * np.exp(-((np.log(m - 8) - (1.5 * e) % 7) / .35) ** 2)))[:, None]
+        sy = proj32(R, np.stack([0 * gy, gy, 0 * gy], -1))[1] / R.H; c = c * np.clip((sy - .125) / .03, 0, 1)[:, None] * grow(t, tm - .1, .7)      # they melt away below the logo
+        layers.append((P.reshape(-1, 3), None, np.repeat(c, 200, 0), np.repeat(np.maximum(1.8, 11 * far), 200)))
+    glow(R, layers)
+    keep = 1 - grow(t, tm - .5, .5); al = grow(t, ts + .9, .6) * keep; white = (.86, .89, .95)
+    for i in range(10):
+        ink = tuple(np.clip(AXC[i] * .75 + .25, 0, 1)); f = grow(t, on[i] + .1, .4) * (1 - grow(t, ts, .4))
+        if f > 0:
+            x, y = at(R, org + (tip[i] - org)); ca, sa = math.cos(th[i]), math.sin(th[i]); y -= .037 * sa + (.034 if abs(sa) < .35 else 0); x = min(.735, max(.165, x + (.02 if abs(sa) < .35 else .075) * ca)); put(R, f"{i + 1}D", x, y - .013, .046, ink, f); put(R, TAX[i][0], x, y + .012, .040, ink, f)
+        if al > 0:
+            xl, y = at(R, (x0, Y[i], 0)); xr = at(R, (x1, Y[i], 0))[0]; put(R, f"{i + 1}D", .065, y - .011, .042, ink, al, -1); put(R, "quakes M6+" if i == 8 else TAX[i][0], .065, y + .012, .035 if i == 8 else .038, ink, al, -1)
+            put(R, TAX[i][1], .188 if i == 9 else .148 if i == 8 else .16, y - .011, .034, (.66, .70, .79), al, -1); halo(R, TAX[i][2], xl, y + .0145, .034, white, al, -1); halo(R, TAX[i][3], xr, y + .0145, .034, white, al, 1)
+    if al > 0:                                        # where the fixed place and date sit, clear of the line
+        x, y = at(R, (x1, Y[0], 0)); halo(R, "1D to 3D: Los Angeles", x, y + .0145, .034, white, al, 1)
+    if mv > .6:
+        x, y = at(R, (XX(.5), Y[0], 0)); put(R, "1D", x, y + .024, .050, tuple(np.clip(AXC[0] * .75 + .25, 0, 1)), grow(mv, .6, .4))
+    d = int(sum(t >= a for a in on)); big = lambda q, a=1.: put(R, q, .45, .738, .046, "amber", a)
+    if t < ts + .3:
+        put(R, f"{d}D" if d else "1 forecast = 1 dimension", .45, .730, .085 if d else .046, "amber")
+    elif t < tr:
+        big("10D: one line, one future" if t > tl else "10D: side by side")
+    else:
+        z = min(1, max(0, (t - tr) / (tb - tr))); N = max(11, int(10 ** (1 + 8 * z))); N = N if N < 1000 else int(float(f"{N:.1e}"))
+        put(R, "unlimited dimensions" if t >= te else "a billion dimensions" if z >= 1 else f"{N:,}D", .45, .730, .058, "amber")
+    put(R, "lines drawn at random from each forecast's range", .45, .143, .036, (.72, .76, .84), grow(t, ts + 1.6, .6) * (1 - grow(t, tm - .3, .5)))
     R.fit_box = None
 
 
@@ -627,6 +810,33 @@ def s_corridor(R, t, dur, p):
             R.label((x, s * .92 + (len(it) - 1 - 2 * j) * .17 + (0 if s > 0 else 0), 0), q, "white" if j else c, (.040 if j == 0 else .027), a)
     if p.get("note"): R.screen_text(p["note"], .5, .84, .026, "grey", grow(t, 1))
     R.bound((-w / 2, 0, 0), .1); R.bound((w / 2, 0, 0), .1)
+
+
+# ------------------------------------------------------------------ opening
+def s_opening(R, t, dur, p):
+    """Title card with pictures from the video. Plan key "opening": {"type":"fan"} = thousands of runs bursting from one point, with a counter, then
+    counted into bars; or {"pictures":[{"type","params","dur","at":[from,to],"label","zoom"},...]} = short looks at real scenes, one after the other."""
+    o = p["opening"]; w = wide(R); yc = .405 if w else .36
+    R.fit_s, R.fit_dx, R.fit_dy = 1., 0., yc * R.H - R.cy
+    if o.get("pictures"):
+        L = o["pictures"]; i = min(len(L) - 1, int(t / dur * len(L))); u = t / dur * len(L) - i; q = L[i]; d = float(q.get("dur", 20)); a, b = q.get("at", [.4, .6]); R.fit_s = float(q.get("zoom", .8)); R.fit_dy += float(q.get("dy", 0)) * R.H
+        SCENES[q["type"]](R, d * (a + (b - a) * min(1, u)), d, q.get("params") or {})
+        R.overlays = []; R.items = [x for x in R.items if x[0] != "label"]; R.fit_box = None; note = q.get("label", "")
+    else:
+        n = 3000; W = _fan(5, n); k = W.shape[1]; s = R.W / 3840 if w else .55; R.set_camera(yaw=0, pitch=0, dist=6.2); X0, X1 = (-3.75, 2.35) if w else (-1.6, .95)
+        born = np.interp(np.arange(n), [0, 60, 400, n - 1], [-1.6, -.75, .22 * dur, .47 * dur]); U = np.clip((t - born) / .75, 0, 1); done = int((U >= 1).sum()); sy = .50 if w else .55
+        P = np.zeros((n, k, 3)); P[..., 0] = np.linspace(X0, X1, k); P[..., 1] = W * sy; Q = curve_pts(P, 4); m = Q.shape[1]; on = np.linspace(0, 1, m)[None] <= U[:, None]
+        rank = np.argsort(np.argsort(W[:, -1])) / (n - 1); mid = 1 - np.abs(rank - .5) * 2; c = np.outer(mid, CYAN) + np.outer(1 - mid, (.75, .35, .95))
+        amp = .045 + .55 / (1 + done / 90); head = np.exp(-((np.linspace(0, 1, m)[None] - U[:, None]) / .02) ** 2) * (U < 1)[:, None]
+        C = c[:, None] * (amp * (1 + 2.5 * head))[..., None]; glow(R, [(Q[on], None, C[on].astype(np.float32), 4.4), (np.array([[X0, 0, 0]]), .5, np.array([[1., .5, .4]]) * .6, None)])
+        R.sphere((X0, 0, 0), .11 + .012 * math.sin(4 * t), "red", glow=True); h = grow(t, .47 * dur, 1.1)
+        if h > 0:                          # count what happens: how many runs end at each height
+            e = np.linspace(-1.3, 1.3, 35); cnt = np.histogram(W[U >= 1, -1] * sy, e)[0]; cnt = cnt / max(1, cnt.max())
+            for a_, b_, v in zip(e, e[1:], cnt):
+                if v > .004: R.poly([(X1 + .10, a_ + .008, 0), (X1 + .10 + 1.30 * v * h, a_ + .008, 0), (X1 + .10 + 1.30 * v * h, b_ - .008, 0), (X1 + .10, b_ - .008, 0)], "amber", .95, shade=False)
+        note = f"{done:,} runs"
+    R.screen_logo("onlynerds/onlynerds-wordmark-white.png", .5, .085 if w else .08, .06)
+    R.screen_text(note, .5, .705 if w else .60, .056, "amber"); R.screen_text(p.get("title", ""), .5, .81 if w else .685, .076 if w else .070, "white", max_width=.9 if w else .78); R.fit_box = None
 
 
 # ------------------------------------------------------------------ sponsor card

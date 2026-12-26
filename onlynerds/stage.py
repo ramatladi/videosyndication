@@ -3,7 +3,7 @@
 
     python3 onlynerds/stage.py MEDIA_CHECKOUT [--date YYYY-MM-DD] [--only slug,slug]
 
-Sello, 12 Dec 2026: Only Nerds (@OnlyNerdsHQ) publishes 2 Shorts + 1 regular video a day through the Google upload
+Sello, 12 Dec 2026: Only Nerds (@OnlyNerdsHQ) publishes 1 video + 1 Short a day (26 Dec 2026) through the Google upload
 app (YouTube Data API, .github/workflows/onlynerds-upload.yml, channel key ONLYNERDS), not Metricool.
 
 For every onlynerds/plans/<DATE>/<slug>.json not yet in MEDIA_CHECKOUT/onlynerds/<DATE>/manifest.json:

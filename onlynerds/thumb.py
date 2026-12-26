@@ -1,7 +1,8 @@
 """Bright, readable Only Nerds thumbnail: one real scene drawn large on a vivid background, with 2-5 big words.
 
 Sello, 25 Dec 2026: the old thumbnail was the dark title card. The plan may choose the picture and the words:
-    "thumb": {"scene": 3, "text": "SEES INSIDE SNOW", "at": 0.7}   ("zoom": 1.5 enlarges a scene whose subject is small in its frame)
+    "thumb": {"scene": 3, "text": "SEES INSIDE SNOW", "at": 0.7}   ("zoom": 1.5 enlarges a scene whose subject is small in its frame;
+    "ground": 0 violet, 1 red, 2 blue, 3 green chooses the background when the usual one is too close to the subject's colour)
 scene = 1-based number in the plan's "scenes"; text = 2-5 words (max 26 characters); at = how far into the scene (0-1).
 Left out, the most picture-like scene and the first words of the on-screen title are used.
 
@@ -51,8 +52,8 @@ def pick(plan):
     return min(sc, key=lambda s: PICTURES.index(s["type"]) if s["type"] in PICTURES else 99)
 
 
-def ground(W, H, cx, cy, key):
-    glow, mid, edge = GROUNDS[sum(map(ord, key)) % len(GROUNDS)]
+def ground(W, H, cx, cy, key, n=None):
+    glow, mid, edge = GROUNDS[(sum(map(ord, key)) if n is None else int(n)) % len(GROUNDS)]
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
     g = cairo.RadialGradient(cx, cy, 0, cx, cy, max(W, H) * 0.85)
     for at, colour in ((0, glow), (0.38, mid), (1, edge)):
@@ -72,7 +73,7 @@ def draw(plan, W, H):
     box = (0.47, 0.05, 0.98, 0.95) if wide else (0.05, 0.36, 0.95, 0.93)
     R = N.Renderer(W, H)
     R.cx, R.cy = W * (box[0] + box[2]) / 2, H * (box[1] + box[3]) / 2
-    R.bg = ground(W, H, R.cx, R.cy, str(plan.get("title")))
+    R.bg = ground(W, H, R.cx, R.cy, str(plan.get("title")), (plan.get("thumb") or {}).get("ground"))
     R.safe = box
     R.label = lambda *a, **k: None                       # labels are unreadable at thumbnail size
     s = pick(plan)

@@ -9,7 +9,8 @@
  "thumb": {
   "scene": 1,
   "text": "THE LOST PLANET?",
-  "at": 0.6
+  "at": 0.845,
+  "ground": 2
  },
  "summary": "A lost planet in our solar system, the crash that may have made the Moon, the 18.7-hour day and the point where Earth's past orbit can no longer be computed: four moments of deep time, simulated.",
  "keywords": [
@@ -80,12 +81,16 @@
       0
      ],
      [
-      0.49,
+      0.29,
       0.42
      ],
      [
-      0.63,
-      1.4
+      0.42,
+      1.1
+     ],
+     [
+      0.72,
+      4
      ],
      [
       1,
@@ -98,7 +103,7 @@
   {
    "type": "shortday",
    "params": {
-    "days_at": 0.81
+    "days_at": 0.825
    },
    "say": "The Moon used to be closer, and over time its tides have slowed Earth's spin. Layers in ancient rock say that one point four billion years ago, a day lasted about eighteen point seven hours. That is roughly four hundred seventy days in every year."
   },
@@ -108,15 +113,23 @@
     "dino_at": 2,
     "clock": [
      [
-      0.12,
+      0.21,
       0
      ],
      [
-      0.485,
+      0.4377,
+      30
+     ],
+     [
+      0.655,
       60
      ],
      [
-      0.78,
+      0.73,
+      64
+     ],
+     [
+      0.9,
       115
      ]
     ]

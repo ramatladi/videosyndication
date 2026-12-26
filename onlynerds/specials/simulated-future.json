@@ -7,7 +7,7 @@
  "thumb": {
   "scene": 8,
   "text": "THE YEAR 2037",
-  "at": 0.62
+  "at": 0.92
  },
  "hook": "You can't see the future. But you can run it thousands of times, and count what happens. Let's simulate the next eleven years.",
  "summary": "The future simulated in 2D to 10D: one night's aurora, the odds that 2027 is the warmest year, the next solar minimum, earthquake odds and the month the world reaches 9 billion people.",
@@ -94,7 +94,9 @@
       49
      ]
     ],
-    "odds_at": 0.7098
+    "odds_at": 0.7098,
+    "date": "7 Feb 2027",
+    "date_note": "sunset"
    },
    "say": "Some of the future is clockwork. We already know where the Moon will stand at sunset on February seventh, twenty twenty seven: a thin crescent, about a day old. In South Africa, Ramadan begins when people confirm that crescent, and people aren't clockwork. So the start date there is almost a coin toss: fifty one percent Monday, forty nine percent Tuesday."
   },
@@ -161,7 +163,11 @@
     "labels": [
      "inside the range",
      "outside"
-    ]
+    ],
+    "unit": "1 ball = 1 past year",
+    "start": 0.328,
+    "span": 0.585,
+    "dot": false
    },
    "say": "How do you check a forecast? Make it predict the past. The temperature model was tested on fifty earlier years, each one forecast from the year before. Its range was set from past misses, to catch at least eighty percent. Checked one year at a time, it held forty out of fifty."
   },
@@ -201,7 +207,9 @@
     "line": 0.5276,
     "all": 0.6219,
     "more": 0.7199,
-    "billion": 0.8668
+    "billion": 0.875,
+    "run": 0.777,
+    "end": 0.957
    },
    "say": "Now add five more forecasts. Solar storms make six. Temperature, seven. Sunspots, eight. Strong earthquakes, nine. People, ten. Nobody can picture ten directions at once, so stand them side by side. Each line is one whole simulated future, and the brighter the line, the likelier it is. And you never have to stop at ten. Weather computers juggle up to about a billion numbers at once. That's a billion dimensions."
   },
@@ -237,5 +245,8 @@
    },
    "say": "So here is the simulated future. A young crescent in February. A very likely record year. A quiet Sun around twenty thirty one. Nine billion people in late twenty thirty seven. None of it is a promise. One big volcano can change the odds, and then you run it all again."
   }
- ]
+ ],
+ "opening": {
+  "type": "fan"
+ }
 }

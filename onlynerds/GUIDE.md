@@ -1,7 +1,7 @@
 # Only Nerds (@OnlyNerdsHQ)
 
 Sello, 12 Dec 2026: a YouTube channel of code-drawn 3D (and other-dimension) explainers of new discoveries and
-inventions, **2 Shorts + 1 regular video a day**, published through the Google upload app (YouTube Data API), not
+inventions, **1 video + 1 Short a day** (Sello, 26 Dec 2026; was 2 Shorts + 1 video), published through the Google upload app (YouTube Data API), not
 Metricool. https://www.youtube.com/@OnlyNerdsHQ
 
 ## Titles, thumbnails and the weekly deep video (Sello, 25 Dec 2026; overrides any older rule or task prompt)
@@ -14,11 +14,15 @@ Metricool. https://www.youtube.com/@OnlyNerdsHQ
   Choose a scene that is a picture by itself (globe, robot, surface, lattice, orbits, vortex, race, star, helix…), not stat, bars, curve or
   versus. Preview in a second: `python3 onlynerds/thumb.py PLAN.json /tmp/thumb.jpg`, look at it with Read, and at 160 px wide too.
 - **Saturday's video is the weekly deep one: `"format": "deep"`, 8–10 minutes** (480–599 s; refused outside that), in the 19:00 slot in
-  place of the regular video; the two Shorts stay. One big question, 22–28 scenes, **1,350–1,500 words**, at least 9 picture types, a
+  place of the regular video; the Short stays. One big question, 22–28 scenes, **1,350–1,500 words**, at least 9 picture types, a
   chapter on every scene that starts a new part (6–10 chapters). Build it like a story: the puzzle, why it matters, what people tried,
   how it works step by step, the evidence, what it can't do yet, what comes next. If one article cannot carry it, use two or three
   published articles from the same field; never stretch or invent. Its narration (about 8,500 characters) cannot fit YouTube's 5,000-character
   description, so `make.py` publishes the summary, the chapters and the first sentence of every scene instead of the full script.
+
+## Studio standard (Sello, 26 Dec 2026: "this level of expertise, quality, best practices, must apply to other videos")
+`specials/simulated-future.json` and `simulated-past.json` are the reference: every video and Short is made the way they were. `STUDIO.md` says how
+and is binding: separate specialist agents for science, animation and picture review, on every item, every day.
 
 ## Identity rules
 - The channel is **Only Nerds only**. Never mention, link, credit or show any news site (Global Newsflix included)
@@ -30,13 +34,13 @@ Metricool. https://www.youtube.com/@OnlyNerdsHQ
 - Uploads are public, not made for kids, AI/altered-content label OFF.
 
 ## Pipeline
-1. **Daily Claude scheduled task** (see `DAILY_TASK.md`) picks two new Nerd articles from different fields and one science fact (step 2, "SCIENCE FACT SHORT", since 25 Dec 2026)
-   and writes `onlynerds/plans/<DATE>/short-1.json`, `video.json`, `short-2.json`, then pushes to main.
+1. **Daily Claude scheduled task** (see `DAILY_TASK.md`) picks a new Nerd article for the video, and for the Short an article from another field or a science fact, on alternate days (step 2)
+   and writes `onlynerds/plans/<DATE>/short-1.json` and `video.json`, then pushes to main.
 2. **`.github/workflows/onlynerds-build.yml`** (on that push, plus an 11:17 SAST backup) renders each plan in 4K with
    `make.py`, checks it, attaches the MP4 + thumbnail to the release `onlynerds-<DATE>`, and stages it on the media
    branch in `onlynerds/<DATE>/manifest.json`.
 3. **`.github/workflows/onlynerds-upload.yml`** (hourly, at :47) uploads each staged item to the channel (key `ONLYNERDS`),
-   scheduled for its slot: Short 1 at 15:00, video at 19:00, Short 2 at 23:00 SAST (08:00, 12:00, 16:00 New York).
+   scheduled for its slot: Short at 15:00, video at 19:00 SAST (08:00, 12:00 New York).
    Overdue items post at once, an hour apart. Results go to `onlynerds/<DATE>/yt/<slug>.json` on media.
 
 ## One-time sign-in (Sello, on his own computer)

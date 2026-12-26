@@ -49,6 +49,10 @@ def validate(plan):
         scenes.append({"type": "sponsor", "params": {k: sp.get(k, "") for k in ("name", "logo", "site")}, "say": sp["say"], "chapter": "Sponsor"})
     outro = {"type": "outro", "params": {}, "say": str(plan.get("outro_say") or "Follow Only Nerds for a new discovery explained every day.")[:200],
              "chapter": "Follow Only Nerds"}
+    if plan.get("opening"):  # the video's own pictures behind the title instead of the wireframe (sims.s_opening), there from the first frame
+        intro["params"]["opening"] = plan["opening"]
+    if plan.get("cold_open"):  # no title card: the hook is the first words of the first scene, and its picture is there in the first frame
+        return fmt, title, scenes + [outro]
     return fmt, title, [intro] + scenes + [outro]
 
 
@@ -194,7 +198,7 @@ def main():
         R.qc = set()
         for i in range(n):
             t = i / FPS
-            fade = min(1.0, t / FADE, (s["dur"] - t) / FADE)
+            fade = min(1.0, 1.0 if (plan.get("cold_open") or plan.get("opening")) and s is scenes[0] else t / FADE, (s["dur"] - t) / FADE)
             fn(R, t, s["dur"], s["params"])
             if s["type"] not in ("title", "outro"):
                 R.screen_logo("onlynerds/onlynerds-wordmark-white.png", 0.5, 0.045 if W >= H else 0.06, 0.035, 0.85)
