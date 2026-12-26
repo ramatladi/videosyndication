@@ -134,6 +134,7 @@ class Channel:
         self.channel_id = os.environ.get(f'YT_SK_CHANNEL_{key}', '').strip()
         self.refresh = os.environ.get(f'YT_SK_REFRESH_{key}', '').strip()
         self._token, self._uploads, self._titles = None, None, None
+        self.thumbnail_refused, self.hint = False, ''
 
     def ready(self):
         return bool(self.channel_id and self.refresh and os.environ.get('YT_SK_CLIENT_ID')
@@ -151,11 +152,15 @@ class Channel:
             raise Fail('token endpoint returned no access_token')
         _secrets_seen.add(tok)
         self._token = tok
-        d = self.get('/youtube/v3/channels', {'part': 'id,contentDetails', 'mine': 'true'})
+        d = self.get('/youtube/v3/channels', {'part': 'id,contentDetails,status', 'mine': 'true'})
         ids = [c['id'] for c in d.get('items', [])]
         if ids != [self.channel_id]:
             self._token = None
             raise Fail(f'{self.handle}: token is for channel(s) {ids}, expected {self.channel_id}; refusing')
+        # Only a hint for a person: Google documents this field for uploads over 15 minutes, not for thumbnails.
+        self.hint = {'eligible': 'YouTube reports phone verification as available but not done',
+                     'disallowed': 'YouTube reports a feature restriction on this channel'}.get(
+                         d['items'][0].get('status', {}).get('longUploadsStatus'), 'no signal from longUploadsStatus')
         self._uploads = d['items'][0].get('contentDetails', {}).get('relatedPlaylists', {}).get('uploads')
         return tok
 
@@ -295,17 +300,6 @@ def upload_video(ch, path, item, marker, publish_at):
 def set_thumbnail(ch, vid, path):
     url = API + '/upload/youtube/v3/thumbnails/set?' + urllib.parse.urlencode({'videoId': vid, 'uploadType': 'media'})
     req('POST', url, open(path, 'rb').read(), {'Authorization': 'Bearer ' + ch.token(), 'Content-Type': 'image/jpeg'})
-
-
-def add_captions(ch, vid, path, lang):
-    boundary = 'skcap' + secrets.token_hex(8)
-    meta = json.dumps({'snippet': {'videoId': vid, 'language': lang, 'name': 'English', 'isDraft': False}})
-    body = (f'--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n'
-            f'--{boundary}\r\nContent-Type: application/octet-stream\r\n\r\n').encode() + open(path, 'rb').read() + \
-        f'\r\n--{boundary}--\r\n'.encode()
-    url = API + '/upload/youtube/v3/captions?' + urllib.parse.urlencode({'part': 'snippet', 'uploadType': 'multipart'})
-    req('POST', url, body, {'Authorization': 'Bearer ' + ch.token(),
-                             'Content-Type': f'multipart/related; boundary={boundary}'})
 
 
 def check_video(ch, vid, want_publish_at):
@@ -491,7 +485,7 @@ def main(argv):
                 t = dt.datetime.strptime(r['publish_at'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=dt.timezone.utc)
                 next_overdue[it['handle']] = max(next_overdue.get(it['handle'], now), t + dt.timedelta(hours=1))
 
-    uploads, needs_person, quota_hit, summary = 0, [], False, []
+    uploads, needs_person, quota_hit, summary, refused = 0, [], False, [], []
     for slot, day, it in work:
         ch = chans[it['handle']]
         ledger_path = os.path.join(root, day, 'receipt-ledger.json')
@@ -614,29 +608,7 @@ def main(argv):
                              else 'https://www.youtube.com/watch?v=') + vid)
                 summary.append(f'{it["handle"]} {it["slot_sast"]} uploaded {vid} '
                                f'({"scheduled " + publish_at if publish_at else "public now"})')
-            # Extras (once each; never blocking)
             if r['status'] != 'ADOPTED':
-                for kind, url_k, sha_k, ext, fn in (
-                        ('thumbnail', 'thumbnail_url', 'thumbnail_sha256', '.jpg',
-                         lambda p: set_thumbnail(ch, r['video_id'], p)),
-                        ('captions', 'captions_url', 'captions_sha256', '.srt',
-                         lambda p: add_captions(ch, r['video_id'], p, it.get('default_language', 'en')))):
-                    if r.get(kind) == 'done' or not it.get(url_k) or quota_hit:
-                        continue
-                    if kind == 'captions':   # standard: no caption files
-                        continue
-                    if kind == 'captions' and os.environ.get('YT_SK_CAPTIONS') != '1':   # 400 quota units each
-                        continue
-                    p = os.path.join(os.environ.get('RUNNER_TEMP', '/tmp'), it['slug'] + ext)
-                    try:
-                        fn(fetch(it[url_k], it.get(sha_k), p)); persist(**{kind: 'done'})
-                    except Quota as e:
-                        quota_hit = True; persist(**{kind: 'quota: retry next run'})
-                    except (Fail, urllib.error.URLError, TimeoutError) as e:
-                        persist(**{kind: 'failed: ' + sanitize(e)})
-                    finally:
-                        if os.path.exists(p):
-                            os.remove(p)
                 status, state = 'PENDING', {}
                 for _ in range(POLL_TRIES):
                     status, state = check_video(ch, r['video_id'], r.get('publish_at'))
@@ -644,6 +616,28 @@ def main(argv):
                         break
                     time.sleep(POLL)
                 persist(status=status, last_state=state, error=None)
+                # The thumbnail, once, never blocking. After the check above: a Short takes one only when YouTube has processed
+                # it (API note, 3 Nov 2026). No caption files are uploaded (VIDEO_STANDARD.md).
+                if it.get('thumbnail_url') and r.get('thumbnail') != 'done' and not quota_hit:
+                    if ch.thumbnail_refused:     # YouTube said no to this channel in this run; another try costs 50 units
+                        persist(thumbnail='skipped after refusal')
+                    elif it.get('format') == 'short' and status != 'VERIFIED':
+                        persist(thumbnail='not processed in time')
+                    else:
+                        p = os.path.join(os.environ.get('RUNNER_TEMP', '/tmp'), it['slug'] + '.jpg')
+                        try:
+                            set_thumbnail(ch, r['video_id'], fetch(it['thumbnail_url'], it.get('thumbnail_sha256'), p))
+                            persist(thumbnail='done')
+                        except Quota:
+                            quota_hit = True; persist(thumbnail='quota used up')
+                        except (Fail, urllib.error.URLError, TimeoutError) as e:
+                            persist(thumbnail='failed: ' + sanitize(e))
+                            if 'HTTP 403' in str(e):
+                                ch.thumbnail_refused = True; persist(thumbnail_hint=ch.hint)
+                                refused.append(f'{it["handle"]} ({ch.hint})')
+                        finally:
+                            if os.path.exists(p):
+                                os.remove(p)
         except WrongVideo as e:
             persist(status='FAILED', error=str(e))
             needs_person.append(f'{day} {it["handle"]} {it["slug"]}: FAILED {sanitize(e)}')
@@ -659,6 +653,8 @@ def main(argv):
             print(f'{it["handle"]} {it["slug"]}: network {type(e).__name__}')
 
     print('\n'.join(summary) or 'nothing new this run')
+    if refused:
+        print('::notice title=Thumbnails::YouTube refused custom thumbnails (403) for ' + ', '.join(refused))
     if quota_hit:
         print('YouTube API quota reached; remaining items continue on the next hourly run.')
     if needs_person:

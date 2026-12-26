@@ -2,7 +2,8 @@
 
     python3 skincare-launch/feature.py <features.json> [slug ...]   -> skincare-launch/out/feature/<slug>.{mp4,jpg,srt,json}
 
-The 4K video contains only reviewed product images and the official site wordmark.
+The 4K video contains only reviewed product images and the official site wordmark. A Short also carries captions of the narrator's
+words in a free strip between the wordmark and the picture (Sello, 25 Dec 2026); a landscape video has no such strip, so it has none.
 Title and product copy belong on the separate thumbnail and in the description.
 Local timing files are for QA only.
 Commission disclosure lives in the YouTube description only and is refused anywhere on screen or in narration.
@@ -13,7 +14,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
-sys.path.insert(0, HERE); sys.path.insert(0, f'{REPO}/acnemedicine')
+sys.path.insert(0, HERE); sys.path.insert(0, f'{REPO}/acnemedicine'); sys.path.append(REPO)
+import captions as on_screen  # noqa: E402
+STRIP = 290   # the caption strip of a Short: two lines, never over the product
 FPS = 30
 INTER = '/usr/share/fonts/opentype/inter/Inter-{}.otf'
 BANNED = re.compile(r'commission|affiliate|moisturis|colour|licence|millilitre', re.I)
@@ -230,6 +233,10 @@ def scene_frame(v, index):
                                            radius=36, fill='white')
     frame.paste(logo, (x, y), logo)
     top = y + logo.height + 28 + (110 if short else 55)
+    strip = None
+    if short and v.get('captions', True):
+        strip = (x0, top - 70, x1, top - 70 + STRIP)
+        top += STRIP - 40
     if len(group) > 1:
         # Two or three products, each whole on its own white card, never overlapping.
         n, gap = len(group), (60 if short else 80)
@@ -263,7 +270,17 @@ def scene_frame(v, index):
     else:
         subject = ImageOps.contain(photo, (x1-x0, y1-top), Image.Resampling.LANCZOS)
         frame.paste(subject, (cx - subject.width//2, top + (y1-top-subject.height)//2))
+    frame.info['strip'] = strip
     return frame
+
+
+def caption_script(frame, say, start, end):
+    """The captions of one scene as an ASS file, or None when the frame has no free strip."""
+    strip = frame.info.get('strip')
+    if not strip:
+        return None
+    light = np.asarray(frame.crop(strip).convert('L').resize((64, 16))).mean() > 150
+    return on_screen.ass(frame.size, strip, on_screen.cues(start, end, say, 48), on_light=bool(light))
 
 
 def build(v, k, outdir):
@@ -272,7 +289,7 @@ def build(v, k, outdir):
     check_text(v)
     o = f'{outdir}/{v["slug"]}'
     with tempfile.TemporaryDirectory() as td:
-        durs, frames, samples = [], [], []
+        durs, samples, words = [], [], []
         for i, sc in enumerate(v['scenes']):
             a, sr = k.create(sc['say'], voice=v['voice'], speed=v.get('speed', 1.0), lang='en-us')
             if sr != 24000 or a.ndim != 1 or not a.size or not np.isfinite(a).all() or np.max(np.abs(a)) < .001:
@@ -280,7 +297,11 @@ def build(v, k, outdir):
             audio = np.pad(a, int(sr * .3))
             samples.append(audio)
             durs.append(len(audio) / sr)
-            scene_frame(v, i).save(f'{td}/{i}.png', compress_level=2)
+            frame = scene_frame(v, i)
+            frame.save(f'{td}/{i}.png', compress_level=2)
+            words.append(caption_script(frame, sc['say'], .3, .3 + len(a) / sr))
+            if words[-1]:
+                open(f'{td}/{i}.ass', 'w').write(words[-1])
         total = sum(durs)
         if not 0 < total <= (179 if v['format'] == 'short' else 300):
             raise ValueError(f'Out-of-range duration: {total}')
@@ -292,9 +313,9 @@ def build(v, k, outdir):
             n = edges[i + 1] - edges[i]
             if n <= 0: continue
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', str(FPS), '-i', f'{td}/{i}.png',
-                            '-frames:v', str(n), '-vf', 'setsar=1,format=yuv420p', '-c:v', 'libx264', '-threads', '4',
+                            '-frames:v', str(n), '-vf', 'setsar=1' + (f',ass={i}.ass' if words[i] else '') + ',format=yuv420p', '-c:v', 'libx264', '-threads', '4',
                             '-profile:v', 'high', '-preset', 'veryfast', '-crf', '18', '-tune', 'stillimage',
-                            '-video_track_timescale', '15360', f'{td}/s{i}.mp4'], check=True)
+                            '-video_track_timescale', '15360', f'{td}/s{i}.mp4'], check=True, cwd=td)
             parts.append(f"file 's{i}.mp4'")
         with open(f'{td}/parts.txt', 'w') as f:
             f.write('\n'.join(parts) + '\n')
