@@ -44,6 +44,13 @@ are binding and override anything different in the task prompt.
    Run the layout check on each plan: `python3 onlynerds/layout_check.py <plan> /tmp/<role>-layout.jpg` (both
    phone and desktop safe areas outlined, every scene at three moments) and look at it with Read: nothing may cross
    the red box, overlap, or be too small to read; change scene params or scene types until it is clean.
+   Then the plan check, with the article's text (body, key_points and facts; for a science fact, the fact's text) saved to a file:
+   `python3 onlynerds/plan_check.py <plan> --article /tmp/<role>-article.txt`. Every scene that draws an amount, an order, a trend or a cycle
+   needs `"basis"`: the article's own words that state it. No such words in the article means another picture, never an invented shape.
+   A scene of one plain fact is better as `stat` or a labelled picture than as `bars` or `versus` made up to fill it.
+4b. Review BEFORE rendering (26 Dec 2026: the first version of nearly every plan failed REVIEW.md after a 30-minute render). Give the layout
+   sheet, the plan and the article's text to a separate general-purpose Agent that did not write the plan, with the rubric of REVIEW.md. Fix what
+   it fails and show it the new sheet, until it passes. These rounds are free: nothing is staged yet, so they are not REVIEW.md fix rounds.
 5. Commit onlynerds/plans/<today>/ to main and push (pull --rebase and retry if rejected). The push starts
    .github/workflows/onlynerds-build.yml (render + quality gate, about 20-30 minutes).
 6. Wait for the build: poll the media branch every 5 minutes (up to 45 min) for onlynerds/<today>/manifest.json with
@@ -55,3 +62,6 @@ are binding and override anything different in the task prompt.
    facts and the rubric to a separate general-purpose Agent that did not write the plans, and approve or reject
    with onlynerds/review.py on a checkout of the media branch, then push media. Fix and re-review rejected ones
    (raise "rev") as REVIEW.md says. Finish this well before 15:00 SAST, the first slot.
+   REPLACE instead of leaving an empty slot: when an item is rejected after its two fix rounds, leave that item rejected and, if its slot is
+   still at least 3 hours away, write a NEW plan about a different article for the same role (next "rev", new "url", title and thumb), pass steps
+   4 and 4b, push it and give it its own full review. One replacement per slot. It must pass like any other; if it does not, the slot stays empty.

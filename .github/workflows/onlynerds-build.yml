@@ -86,3 +86,11 @@ jobs:
           day=$(TZ=Africa/Johannesburg date +%F); missing=
           for f in short-1 video short-2; do [ -s "onlynerds/plans/$day/$f.json" ] || missing="$missing $f"; done
           [ -z "$missing" ] || { echo "::error title=Only Nerds has no plan for $day::Missing:$missing. The 03:41 scheduled task ended without writing them; start it again."; exit 1; }
+      - name: Say which of today's slots has nothing approved yet (a hold stays a hold)
+        if: always() && github.event_name == 'schedule'
+        run: |
+          day=$(TZ=Africa/Johannesburg date +%F); m="media/onlynerds/$day/manifest.json"
+          for f in short-1 video short-2; do
+            [ -s "$m" ] && jq -e --arg p "on-$day-$f" '[.items[]|select((.slug|startswith($p)) and .review=="passed")]|length>0' "$m" >/dev/null \
+              || echo "::warning title=Only Nerds $f::No approved item yet for $day: $( [ -s "$m" ] && jq -r --arg p "on-$day-$f" '[.items[]|select(.slug|startswith($p))]|last|"\(.slug // "nothing staged") \(.review // "") \(.review_notes // "")"' "$m" || echo 'nothing staged')"
+          done
