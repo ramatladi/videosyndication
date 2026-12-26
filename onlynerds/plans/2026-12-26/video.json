@@ -1,0 +1,346 @@
+{
+ "format": "deep",
+ "field": "Earth Science",
+ "url": "https://globalnewsflix.com/f/625508596efb7f1a/atomic-clocks-400-km-apart-sense-tiny-tidal-changes-in-earth-s-gravity",
+ "sources": [
+  {
+   "url": "https://globalnewsflix.com/f/ea5e767581ffcc72/long-memory-in-noise-may-explain-earth-s-magnetic-field-changes"
+  }
+ ],
+ "title": "How do you feel the inside of a planet?",
+ "seo_title": "Atomic clocks can feel Earth's tides",
+ "thumb": {
+  "scene": 2,
+  "text": "TIME TICKS WITH TIDES",
+  "at": 0.7
+ },
+ "hook": "Twice a day, the solid ground beneath you is pulled by the Moon. Deep below, Earth's magnetic field wanders and sometimes flips. How can anyone measure what happens inside a planet?",
+ "summary": "How atomic clocks measure gravity and Earth's tides: two pairs of strontium optical lattice clocks 400 km apart tracked tidal changes in Earth's gravitational potential to within about a centimeter, and a new study finds that models of Earth's magnetic field reversals need noise with thousands of years of memory.",
+ "keywords": [
+  "atomic clocks measure gravity",
+  "optical lattice clock",
+  "earth tides",
+  "gravitational redshift",
+  "earth's magnetic field reversal",
+  "geodynamo",
+  "geomagnetic reversal",
+  "earth's core",
+  "inside the earth"
+ ],
+ "scenes": [
+  {
+   "type": "shells",
+   "params": {
+    "layers": [
+     "inner core",
+     "outer core",
+     "mantle",
+     "crust"
+    ]
+   },
+   "say": "No one has ever drilled more than a tiny way into our planet. Below the thin crust lies the rocky mantle, then an outer core of liquid iron, and a solid inner core at the very center. Almost everything we know about these hidden layers comes from signals that reach the surface. Today we follow two of those signals: tiny tides in gravity, and slow changes in Earth's magnetic field.",
+   "chapter": "The puzzle"
+  },
+  {
+   "type": "orbits",
+   "params": {
+    "count": 1,
+    "center_label": "Earth",
+    "labels": [
+     "Moon"
+    ]
+   },
+   "say": "Start with tides. You know the ocean rises and falls, mostly twice a day, as the Moon and the Sun pull on Earth. But the solid planet answers that pull too. The crust and the mantle flex a little, and as they move, they shift mass from place to place. The oceans add their own load as water sloshes back and forth across the sea floor."
+  },
+  {
+   "type": "globe",
+   "params": {
+    "points": 2,
+    "seed": 834,
+    "label": "mass shifts inside Earth"
+   },
+   "say": "Shifting mass changes the gravitational potential around the planet, which you can think of as how deep a place sits in Earth's gravity. That is a different signal from the ground itself moving up and down. To catch it directly, you need an instrument that feels gravity, not just motion."
+  },
+  {
+   "type": "signals",
+   "params": {
+    "top": "higher clock",
+    "bottom": "lower clock",
+    "lock": false,
+    "label": "rates drift apart"
+   },
+   "say": "The surprising tool for this job is a clock. Einstein's theory of gravity says time runs a little slower deeper in a gravity field. This is called gravitational redshift. A clock sitting at a different height, or in slightly different gravity, ticks at a slightly different rate. Compare two clocks carefully, and you are measuring gravity.",
+   "chapter": "Clocks that feel gravity"
+  },
+  {
+   "type": "lattice",
+   "params": {
+    "kind": "square",
+    "motion": "none",
+    "label": "atoms held in a grid of light"
+   },
+   "say": "The clocks in this study are strontium optical lattice clocks. Laser light forms a grid of tiny traps, a bit like an egg carton made of light, and strontium atoms sit in those traps. The atoms switch between two energy states at an extremely steady frequency, and that frequency is the tick of the clock."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "3 days",
+    "label": "of tides watched by clocks"
+   },
+   "say": "Scientists in Japan wanted to know whether clocks like these could follow the tides in Earth's gravity as they happen, over hours rather than years. So they built a test that ran for three days, using clocks at two places far apart."
+  },
+  {
+   "type": "globe",
+   "params": {
+    "points": 2,
+    "seed": 834,
+    "label": "two clock sites, 400 km apart"
+   },
+   "say": "The team set up two pairs of clocks. One pair sits at Wako, and the other pair at Mizusawa, about four hundred kilometers away. Comparing the clocks at the two sites shows how the gravitational potential at one place changes relative to the other as the tides roll through.",
+   "chapter": "Two sites, one cable"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "574 km",
+    "label": "of phase-stabilized fibre"
+   },
+   "say": "The two sites are linked by a fibre optic cable five hundred seventy four kilometers long. The link is phase stabilized, which means the tiny jitter the cable adds along the way is tracked and removed, so the clock signals can be compared without being blurred."
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "prepare atoms",
+     "measure",
+     "detect"
+    ],
+    "label": "one clock cycle"
+   },
+   "say": "Comparing distant clocks has been hard for a hidden reason. A clock of this kind works in cycles. It prepares its atoms, measures them, then detects the result. Between one measurement and the next, while atoms are prepared and detected, the clock is not listening. That gap is called dead time, and for comparisons this precise, even short gaps matter.",
+   "chapter": "Zero dead time"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "one clock: gaps",
+    "right": "two clocks: no gaps",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 2
+   },
+   "say": "During dead time, noise from the clock's laser can creep into the result unnoticed. So within each pair, the team took turns. While one clock was being measured, its partner was being prepared and detected, and then they swapped. This interleaved method gave zero dead time, and it suppressed the laser noise."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "10,000 s",
+    "label": "of averaging: about 3 hours"
+   },
+   "say": "The result was a remote comparison instability of about five parts in ten billion billion, after averaging for ten thousand seconds, which is close to three hours. In plain words, the two distant sites could compare their clock rates with extreme precision over just a few hours."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "sine",
+    "cycles": 6,
+    "x_start": "day 1",
+    "x_label": "day 3",
+    "y_label": "clock rate difference",
+    "markers": [
+     {
+      "x": 0.167,
+      "label": "half a day"
+     }
+    ]
+   },
+   "say": "Then they watched. Over the three days, the comparison rose and fell mostly twice a day. That is the semidiurnal rhythm of the tides, written in the ticking of atoms. The largest shift in the clocks' relative rate was about two parts in a billion billion.",
+   "chapter": "Watching the tides"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "tide prediction",
+    "right": "clock data",
+    "mode": "grow",
+    "left_value": 1,
+    "right_value": 1,
+    "middle": "vs"
+   },
+   "say": "Next came the real test. The team compared the clock data with a tidal prediction built from models of the solid Earth tide and the ocean tide, plus local gravity measurements. Importantly, they did not adjust the prediction's size or its timing to make it fit the clocks."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "8.4 mm",
+    "label": "left over, in geopotential height"
+   },
+   "say": "What was left over, the difference between the clocks and the prediction, was equivalent to just eight point four millimeters in geopotential height, for averages of ten thousand seconds. Geopotential height turns gravitational potential into an equivalent height. So the clocks followed the tides to within about a centimeter."
+  },
+  {
+   "type": "globe",
+   "params": {
+    "points": 2,
+    "seed": 834,
+    "atmosphere": true,
+    "label": "gravity sensed within a day"
+   },
+   "say": "Why does that matter? It shows that linked clocks can sense changes in gravity's potential within a single day, a signal from mass moving inside the planet, separate from the motion of the ground. And it does so with clocks hundreds of kilometers apart, joined only by light in a cable. It is a new way to listen to the solid Earth, using time itself.",
+   "chapter": "Why it matters"
+  },
+  {
+   "type": "shells",
+   "params": {
+    "layers": [
+     "inner core",
+     "outer core",
+     "mantle",
+     "crust"
+    ]
+   },
+   "say": "Now let's go deeper, to the outer core. Its liquid iron churns, and that motion generates Earth's magnetic field. The field's main component is called the axial dipole. You can picture it as a giant bar magnet, roughly lined up with the axis Earth spins around.",
+   "chapter": "The magnetic heart"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "normal polarity",
+    "right": "reversed polarity",
+    "mode": "spin"
+   },
+   "say": "This dipole is not steady. It can weaken, and its direction can flip, so a compass needle would point the other way. These flips are called geomagnetic reversals. Rocks keep a record of them, and each stretch of time with one polarity is called a chron."
+  },
+  {
+   "type": "particles",
+   "params": {
+    "mode": "gas",
+    "label": "random pushes"
+   },
+   "say": "Simulating the whole liquid core is enormously expensive. So scientists often model the dipole with simpler tools, called reduced order models. Many of them are stochastic differential equations. In plain terms, these are equations for the dipole that include random noise, which keeps pushing the dipole around. The character of that noise decides how the model field wanders, weakens and flips.",
+   "chapter": "Noise with memory"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     1,
+     10
+    ],
+    "labels": [
+     "short memory",
+     "long memory"
+    ],
+    "unit": " kyr",
+    "label": "how long the noise remembers"
+   },
+   "say": "That noise is usually assumed to have short memory. It changes quickly, and models often give it a correlation time of at most about one thousand years, one kiloyear. A new study asks a simple question. Is short memory really enough to match Earth's actual magnetic record?"
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "chron clustering",
+     "strength near flips",
+     "order patterns"
+    ],
+    "label": "three checks"
+   },
+   "say": "The authors tested this choice with three checks. Each check uses a different statistic and a different set of data. Together, they ask whether the noise in these models can reproduce the paleomagnetic record, the magnetic history stored in ancient rocks and sediments.",
+   "chapter": "Three tests"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     6,
+     9,
+     4,
+     8,
+     3
+    ],
+    "labels": [
+     "chron 1",
+     "chron 2",
+     "chron 3",
+     "chron 4",
+     "chron 5"
+    ],
+    "hide_values": true,
+    "label": "sketch: length of each chron"
+   },
+   "say": "The first check looks at how consecutive chrons cluster in the geomagnetic polarity timescale, the list of past normal and reversed periods. In a world of truly memoryless noise, the lengths of neighboring chrons should not cluster in any particular way."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "dip",
+    "markers": [
+     {
+      "x": 0.36,
+      "label": "slow decline"
+     },
+     {
+      "x": 0.8,
+      "label": "fast recovery"
+     }
+    ],
+    "x_label": "time around a flip",
+    "y_label": "field strength"
+   },
+   "say": "The second check looks at the strength of the field around reversals, called paleointensity. The data show a slow decline, followed by a fast recovery. The authors compared this pattern with two reconstructions of past field strength, known as Sint two thousand and P A D M two M."
+  },
+  {
+   "type": "tally",
+   "params": {
+    "values": [
+     13,
+     7,
+     7,
+     13
+    ],
+    "labels": [
+     "up, up",
+     "up, down",
+     "down, up",
+     "down, down"
+    ]
+   },
+   "say": "The third check uses ordinal pattern statistics of relative paleointensity records from marine sediments. Ordinal patterns describe only the order of values in a sequence, which goes up, which goes down. Counting how often each up and down pattern turns up can reveal how strongly each value remembers the ones before it."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "10 kyr",
+    "label": "noise memory that fits best"
+   },
+   "say": "The verdict. All three tests reject memoryless or weakly correlated noise. The noise needs a correlation time of at least about four thousand years, and values of about ten thousand years are most consistent with the observations. That is around ten times longer than many models use.",
+   "chapter": "The verdict"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "clocks: 3 days, 2 sites",
+    "right": "dynamo: simplified models",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 1,
+    "middle": "limits"
+   },
+   "say": "Both studies have limits. The clocks ran for three days, at two sites, and checked an existing tide prediction rather than revealing something new inside Earth. The magnetic study works with simplified models and tells modelers what their noise must look like to match the record, using three tests on past data. The tests point to long memory, but they do not show what supplies it in the real core.",
+   "chapter": "Limits and next steps"
+  },
+  {
+   "type": "shells",
+   "params": {
+    "layers": [
+     "inner core",
+     "outer core",
+     "mantle",
+     "crust"
+    ]
+   },
+   "say": "So, how do you feel the inside of a planet? With clocks that sense the tides in gravity, and with patient statistics on ancient magnetic rocks. Two very different signals, both pointing inward, toward the hidden layers beneath our feet."
+  }
+ ],
+ "rev": 1
+}

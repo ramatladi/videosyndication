@@ -1,0 +1,99 @@
+{
+ "format": "short",
+ "field": "Neuroscience",
+ "url": "https://globalnewsflix.com/f/acdda71d669c6a37/developing-brain-activity-shifts-from-one-dominant-pattern-to-many",
+ "title": "How a young brain stops firing as one",
+ "seo_title": "How a young brain stops firing as one",
+ "thumb": {
+  "scene": 1,
+  "text": "ONE PATTERN TO MANY",
+  "at": 0.7
+ },
+ "hook": "A newborn brain fires in huge, synchronized bursts. An adult brain does not. So what changes as it grows up?",
+ "summary": "Brain development explained in 3D: recordings from young and adult mouse cortex suggest that brain activity shifts from one dominant pattern to many smaller ones, a change from one-mode to many-mode criticality, as inhibition matures.",
+ "keywords": [
+  "brain development",
+  "how the brain develops",
+  "neural activity patterns",
+  "brain criticality",
+  "synchronized neurons",
+  "inhibitory neurons",
+  "neuroscience explained",
+  "somatosensory cortex"
+ ],
+ "scenes": [
+  {
+   "type": "network",
+   "params": {
+    "label": "neurons firing together"
+   },
+   "say": "In young brains, groups of neurons often fire together in big, highly synchronized bursts. As the brain develops, those large bursts become less common, and activity spreads across smaller groups. In mice this happens around the second week after birth, and in human infants, around birth."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "3 ages",
+    "label": "day 7, day 14 and adult mice"
+   },
+   "say": "Researchers studied calcium imaging recordings, which show neurons lighting up as they fire, from the touch-sensing cortex of mice at seven days old, at fourteen days, and as adults. They also built a minimal model, a sparse network of excitatory and inhibitory neurons."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "step",
+    "markers": [
+     {
+      "x": 0.5,
+      "label": "critical boundary"
+     }
+    ],
+    "x_start": "one kind of activity",
+    "x_label": "another kind",
+    "y_label": "activity"
+   },
+   "say": "The results fit a shift between two forms of criticality. Criticality means a network sits near the boundary between two different kinds of activity. Near that edge, it can show a wide range of collective patterns, and activity can last longer than any single neuron's own timescale."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "one big pattern",
+    "right": "many smaller patterns",
+    "mode": "size",
+    "left_value": 3,
+    "right_value": 1,
+    "middle": "to",
+    "spread": 1.2,
+    "scale": 0.8
+   },
+   "say": "In one-mode criticality, one large collective pattern dominates the activity. In many-mode criticality, several more localized patterns approach instability at the same time. The study proposes that the developing cortex moves from the first to the second."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "decay",
+    "kind2": "logistic",
+    "label1": "dominant pattern",
+    "label2": "other patterns",
+    "x_start": "young",
+    "x_label": "more inhibition",
+    "y_label": "nearness to instability"
+   },
+   "say": "In the model, increasing inhibition weakened the dominant pattern and brought several others closer to instability, while changes in how densely neurons connect kept the network stable. And when early, spatially organized inputs faded with age, the model reproduced key features of the adult information patterns."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "changing input",
+    "right": "circuit maturing",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 1,
+    "middle": "or",
+    "spread": 1.2,
+    "scale": 0.75
+   },
+   "say": "One question stays open: how much of the change comes from changing inputs, rather than the circuit maturing, since both may shape it. The recordings and the model do not settle that on their own."
+  }
+ ],
+ "rev": 1
+}

@@ -1,0 +1,108 @@
+{
+ "format": "short",
+ "field": "Materials Science",
+ "url": "https://globalnewsflix.com/f/e8357bdd771dc66c/realistic-particle-shapes-change-how-their-magnetism-switches",
+ "title": "A tiny particle with two magnets inside",
+ "seo_title": "Shape changes how this tiny magnet switches",
+ "thumb": {
+  "scene": 1,
+  "text": "TWO MAGNETS IN ONE",
+  "at": 0.7
+ },
+ "hook": "This tiny particle hides two magnets inside, and its exact shape decides when they point opposite ways.",
+ "summary": "Magnetic nanoparticle switching explained in 3D: a three-dimensional model of an iron oxide particle in a silica shell, rebuilt by electron tomography, shows that small surface details change when its two magnetic halves point in opposite directions.",
+ "keywords": [
+  "magnetic nanoparticles",
+  "how magnets switch",
+  "iron oxide nanoparticle",
+  "magnetic hysteresis loop",
+  "electron tomography",
+  "micromagnetic simulation",
+  "electron holography",
+  "nanomagnetism"
+ ],
+ "scenes": [
+  {
+   "type": "shells",
+   "params": {
+    "layers": [
+     "iron oxide core",
+     "silica shell"
+    ]
+   },
+   "say": "Picture a tiny oval particle: an iron oxide core, wrapped in a protective silica shell."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "left": "magnetic half",
+    "right": "magnetic half",
+    "mode": "size",
+    "left_value": 1,
+    "right_value": 1,
+    "middle": "gap",
+    "spread": 1.15,
+    "scale": 0.8
+   },
+   "say": "Inside, the core is split into two magnetic halves, separated by a narrow gap. Each half has its own magnetic moment, and the two halves interact through dipole-dipole coupling, a little like two bar magnets sitting close together."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     1,
+     2
+    ],
+    "labels": [
+     "antiparallel",
+     "parallel"
+    ],
+    "hide_values": true,
+    "label": "overall magnetic moment"
+   },
+   "say": "When both halves point the same way, the parallel state, the particle's overall magnetic moment is high. When they point in opposite directions, the antiparallel state, the overall moment is reduced. For possible medical uses, researchers want a strong response to an applied field, but weak stray fields once it is removed, because lingering pulls between particles can make them clump together."
+  },
+  {
+   "type": "dimensions",
+   "params": {
+    "stop": 3,
+    "labels": true
+   },
+   "say": "Earlier models were built from flat, two-dimensional electron microscope images. They captured the two halves, but not the true surface shape, the curvature, or how the gap changes. So the team used electron tomography, imaging one particle from many tilt angles and rebuilding it in three dimensions as a digital model."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     1,
+     3
+    ],
+    "labels": [
+     "3D shape model",
+     "earlier 2D model"
+    ],
+    "hide_values": true,
+    "label": "field range of the antiparallel state"
+   },
+   "say": "They ran micromagnetic simulations of that digital particle along a hysteresis loop, which tracks how magnetization changes as an applied field is varied. The realistic model held the antiparallel state over a much narrower range of fields than the earlier model did."
+  },
+  {
+   "type": "surface",
+   "params": {
+    "kind": "landscape",
+    "x_label": "across the surface",
+    "z_label": "bumps and curves"
+   },
+   "say": "Why? Switching depends on a balance between the coupling of the two halves and shape anisotropy, the way a shape favors one direction of magnetization. Curved surfaces and small bumps also change the local demagnetizing fields, and they steer the path the switching takes."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "both states",
+    "label": "seen in one real particle"
+   },
+   "say": "Guided by the simulated loop, the team used off-axis electron holography and saw both the parallel and the antiparallel arrangement in a single particle. The lesson: real three-dimensional shapes matter when modeling how tiny magnets reverse."
+  }
+ ],
+ "rev": 1
+}
