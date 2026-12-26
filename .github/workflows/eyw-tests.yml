@@ -2,9 +2,9 @@ name: Everything You Want offline checks
 on:
   push:
     branches: [main]
-    paths: ['everything/*.py', '.github/workflows/eyw-*.yml', 'mirage/films/metricool_stage.py']
+    paths: ['everything/*.py', '.github/workflows/eyw-*.yml', 'mirage/films/*.py']
   pull_request:
-    paths: ['everything/*.py', '.github/workflows/eyw-*.yml', 'mirage/films/metricool_stage.py']
+    paths: ['everything/*.py', '.github/workflows/eyw-*.yml', 'mirage/films/*.py']
 permissions:
   contents: read
 jobs:

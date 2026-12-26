@@ -1,0 +1,56 @@
+name: Everything You Want film drafts (publishes nothing)
+# Footage hosts are blocked in the agents' own workspaces, so clips are fetched and plans are rendered here. The result is a set of small review
+# pictures on the media branch (eyw-drafts/<day>/). No YouTube, Metricool or social credentials are available to this workflow.
+on:
+  push:
+    branches: [main, music-drafts]
+    paths: ['mirage/films/draft-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: eyw-drafts
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            mirage/films
+            mirage/ledger.json
+          sparse-checkout-cone-mode: false
+      - name: Install render tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-dejavu-extra python3-pil python3-numpy
+      - name: Validate the request
+        id: req
+        run: /usr/bin/python3 mirage/films/draft.py validate >> "$GITHUB_OUTPUT"
+      - name: Fetch footage or render the plan
+        run: /usr/bin/python3 mirage/films/draft.py run draft-out/result
+      - name: Put the review pictures on the media branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ steps.req.outputs.day }}
+          ACTION: ${{ steps.req.outputs.action }}
+        run: |
+          git clone -q --filter=blob:none --no-checkout --depth 1 -b media "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" media
+          cd media
+          git sparse-checkout set --no-cone '/eyw-drafts/'
+          git checkout -q media
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf "eyw-drafts/$DAY/$ACTION"; mkdir -p "eyw-drafts/$DAY/$ACTION"
+          cp ../draft-out/result/* "eyw-drafts/$DAY/$ACTION/"
+          # drafts older than two weeks go, so the branch stays small
+          for d in eyw-drafts/20*; do [[ "$(basename "$d")" < "$(date -d '14 days ago' +%F)" ]] && git rm -rq --sparse "$d" || true; done
+          git add -A --sparse eyw-drafts
+          git diff --cached --quiet && exit 0
+          git commit -q -m "eyw-drafts: $DAY $ACTION"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin media && git push -q origin HEAD:media && exit 0; sleep 8; done
+          exit 1
