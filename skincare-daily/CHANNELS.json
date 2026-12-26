@@ -1,5 +1,5 @@
 {
- "_note": "Channels published by .github/workflows/skincare-upload.yml. Each key names its GitHub secrets: YT_SK_REFRESH_<KEY> (refresh token) and YT_SK_CHANNEL_<KEY> (channel ID), both written by skincare-daily/yt_auth.py. YT_SK_CLIENT_ID / YT_SK_CLIENT_SECRET (the Google app) are shared. Veritas Recruitment Agency was added on 10 Dec 2026 (its uploads are staged under veritas/<DATE>/ on the media branch). American Hip Hop and R&B (@AmericanHipHopAndRandB) was added on 11 Dec 2026: Mirage Tropical Records' Hip Hop and R&B songs, staged under hiphoprnb/<DATE>/ by mirage/hiphoprnb.py (.github/workflows/hiphoprnb-build.yml). Only Nerds (@OnlyNerdsHQ) was added on 12 Dec 2026: code-drawn 4K 3D explainers, 2 Shorts + 1 video a day, staged under onlynerds/<DATE>/ by onlynerds/stage.py (.github/workflows/onlynerds-build.yml) and published by its own .github/workflows/onlynerds-upload.yml. Nuna Gaming (@NunaGamingOfficial) was added on 14 Dec 2026: 4K Did you know? facts-and-quiz videos about nunagaming.com/did-you-know/, 1 Short + 1 video a day, staged under nunadyk/<DATE>/ by nunadyk/stage.py (.github/workflows/nunadyk-build.yml) and published by its own .github/workflows/nunadyk-upload.yml.",
+ "_note": "Channels published by .github/workflows/skincare-upload.yml. Each key names its GitHub secrets: YT_SK_REFRESH_<KEY> (refresh token) and YT_SK_CHANNEL_<KEY> (channel ID), both written by skincare-daily/yt_auth.py. YT_SK_CLIENT_ID / YT_SK_CLIENT_SECRET (the Google app) are shared. Veritas Recruitment Agency was added on 10 Dec 2026 (its uploads are staged under veritas/<DATE>/ on the media branch). American Hip Hop and R&B (@AmericanHipHopAndRandB) was added on 11 Dec 2026: Mirage Tropical Records' Hip Hop and R&B songs, staged under hiphoprnb/<DATE>/ by mirage/hiphoprnb.py (.github/workflows/hiphoprnb-build.yml). Only Nerds (@OnlyNerdsHQ) was added on 12 Dec 2026: code-drawn 4K 3D explainers, 2 Shorts + 1 video a day, staged under onlynerds/<DATE>/ by onlynerds/stage.py (.github/workflows/onlynerds-build.yml) and published by its own .github/workflows/onlynerds-upload.yml. Nuna Gaming (@NunaGamingOfficial) was added on 14 Dec 2026: 4K Did you know? facts-and-quiz videos about nunagaming.com/did-you-know/, 1 Short + 1 video a day, staged under nunadyk/<DATE>/ by nunadyk/stage.py (.github/workflows/nunadyk-build.yml) and published by its own .github/workflows/nunadyk-upload.yml. Covalenta (@CovalentaGlobal) was added on 26 Dec 2026: 1 Short + 1 video a day, staged under covalenta/<DATE>/ and published by .github/workflows/covalenta.yml.",
  "@SkincareJoburgRosebank": {
   "key": "ROSEBANK",
   "domain": "skincare.joburg"
@@ -39,5 +39,9 @@
  "@NunaGamingOfficial": {
   "key": "NUNAGAMING",
   "domain": "nunadyk"
+ },
+ "@CovalentaGlobal": {
+  "key": "COVALENTA",
+  "domain": "covalenta"
  }
 }
