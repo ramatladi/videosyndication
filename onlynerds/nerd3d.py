@@ -130,6 +130,7 @@ class Renderer:
         self.bg = self._background()
         self.items = []
         self.overlays = []
+        self.raster = []  # functions(BGRA array) painted straight onto the background: planets and particle light (sims.py)
         self._lab_shift = {}
         self.qc = set()  # layout problems seen while drawing (checked before upload)
         self.set_camera()
@@ -181,6 +182,10 @@ class Renderer:
     def sphere(self, p, r, color, alpha=1.0, glow=False):
         self.items.append(("sphere", np.asarray(p, float), r, col(color), alpha, glow))
 
+    def bound(self, p, r):
+        """Something painted by self.raster that auto_fit must keep inside the safe area."""
+        self.items.append(("bound", np.asarray(p, float), r))
+
     def line(self, a, b, color, width=0.03, alpha=1.0):
         self.items.append(("line", np.asarray(a, float), np.asarray(b, float), col(color), width, alpha))
 
@@ -225,7 +230,7 @@ class Renderer:
         xs, ys = [], []
         for it in self.items:
             kind = it[0]
-            if kind == "sphere":
+            if kind in ("sphere", "bound"):
                 (xy,), (z,) = self.project(it[1]); rr = self.f * it[2] / z
                 xs += [xy[0] - rr, xy[0] + rr]; ys += [xy[1] - rr, xy[1] + rr]
             elif kind == "line":
@@ -238,7 +243,7 @@ class Renderer:
                 (xy,), _ = self.project(it[1]); w = len(it[2]) * self.unit * it[4] * self.label_k * 0.32; h = self.unit * it[4] * self.label_k * 0.8
                 xs += [xy[0] - w, xy[0] + w]; ys += [xy[1] - h, xy[1] + h]
         box = self.fit_box
-        self.items, self.overlays, self.fit_box = [], [], None
+        self.items, self.overlays, self.fit_box, self.raster = [], [], None, []
         return (min(xs), min(ys), max(xs), max(ys), box) if xs else None
 
     def auto_fit(self, fn, dur, p, samples=14):
@@ -270,6 +275,12 @@ class Renderer:
         c = self.ctx
         c.set_source_surface(self.bg, 0, 0)
         c.paint()
+        if self.raster:
+            self.surface.flush()
+            px = np.frombuffer(self.surface.get_data(), np.uint8).reshape(self.H, -1)
+            for fn in self.raster:
+                fn(px)
+            self.surface.mark_dirty()
         drawn = []
         for it in self.items:
             kind = it[0]
@@ -378,7 +389,7 @@ class Renderer:
         if fade < 1.0:
             c.set_source_surface(self.bg, 0, 0)
             c.paint_with_alpha(1.0 - max(0.0, fade))
-        self.items, self.overlays = [], []
+        self.items, self.overlays, self.raster = [], [], []
         self.surface.flush()
         return self.surface.get_data()
 
@@ -1663,5 +1674,8 @@ SCENES = {"threebody": s_threebody, "signals": s_signals, "lorenz": s_lorenz, "t
     "network": s_network, "particles": s_particles, "globe": s_globe, "shells": s_shells, "robot": s_robot,
     "chip": s_chip, "dimensions": s_dimensions, "wave": s_wave, "cells": s_cells,
 }
+
+import sims  # noqa: E402  simulated worlds: real runs drawn as particles and planets (26 Dec 2026)
+SCENES.update(sims.SCENES)
 
 SCENE_GUIDE = {name: (fn.__doc__ or "").strip().replace("\n", " ") for name, fn in SCENES.items() if name not in ("title", "outro")}

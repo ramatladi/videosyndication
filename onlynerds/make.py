@@ -10,7 +10,7 @@ Usage: python3 onlynerds/make.py PLAN.json OUT_DIR
 Input: PLAN.json  {"format": "short"|"long"|"deep", "title", "field", "hook", "summary", "tags", "scenes": [{"type", "params", "say"}]}
 Output: OUT_DIR/video.mp4, OUT_DIR/thumbnail.jpg, OUT_DIR/meta.json (see GUIDE.md)
 """
-import json, os, re, subprocess, sys, wave
+import hashlib, json, os, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 import nerd3d as N
@@ -31,7 +31,7 @@ def validate(plan):
     fmt = plan.get("format") if plan.get("format") in LIMIT else "short"
     scenes = []
     for s in plan.get("scenes", []):
-        if not isinstance(s, dict) or s.get("type") not in N.SCENES or s.get("type") in ("title", "outro"):
+        if not isinstance(s, dict) or s.get("type") not in N.SCENES or s.get("type") in ("title", "outro", "sponsor"):
             continue
         say = " ".join(str(s.get("say", "")).split())[:600]
         if not say:
@@ -44,6 +44,9 @@ def validate(plan):
     title = " ".join(str(plan.get("title", "")).split())[:110]
     intro = {"type": "title", "params": {"title": title, "field": str(plan.get("field", ""))[:40]},
              "say": " ".join(str(plan.get("hook") or title).split())[:300], "chapter": "Intro"}
+    if plan.get("sponsor"):  # {"name": "Contifield", "logo": "contifield/wordmark-white.png", "site": "contifield.com", "say": "..."}
+        sp = plan["sponsor"]
+        scenes.append({"type": "sponsor", "params": {k: sp.get(k, "") for k in ("name", "logo", "site")}, "say": sp["say"], "chapter": "Sponsor"})
     outro = {"type": "outro", "params": {}, "say": str(plan.get("outro_say") or "Follow Only Nerds for a new discovery explained every day.")[:200],
              "chapter": "Follow Only Nerds"}
     return fmt, title, [intro] + scenes + [outro]
@@ -66,6 +69,8 @@ def describe(plan, fmt, title, scenes, total):
     yt_title = (seo_title[:90] + (" #shorts" if fmt == "short" else ""))[:100]
     summary = " ".join(str(plan.get("summary") or title).split())
     parts = [summary]
+    if plan.get("sponsor"):  # a sponsor is always declared in the text as well as on screen
+        parts.append(f"Sponsored by {plan['sponsor']['name']}: https://{plan['sponsor']['site']}")
     if keywords:
         parts.append("In this " + ("Short" if fmt == "short" else "video") + ": " + ", ".join(keywords[:8]) + ".")
     if fmt != "short":  # YouTube chapters: first at 0:00, at least three, each 10 s or longer
@@ -114,6 +119,18 @@ _kokoro = None
 
 
 def tts(text):
+    """Narration for one line; set TTS_CACHE to a folder to reuse unchanged lines when a plan is rendered again."""
+    cache = os.environ.get("TTS_CACHE")
+    f = Path(cache) / (hashlib.sha256(f"{VOICE}|{text}".encode()).hexdigest()[:24] + ".npy") if cache else None
+    if f and f.exists():
+        return np.load(f)
+    out = _speak(text)
+    if f:
+        f.parent.mkdir(parents=True, exist_ok=True); np.save(f, out)
+    return out
+
+
+def _speak(text):
     global _kokoro
     if _kokoro is None:
         from kokoro_onnx import Kokoro

@@ -373,7 +373,7 @@ def main():
             item = {'handle': HANDLE, 'slot_sast': f'{day} {slot}', 'format': 'short' if fmt == 'short' else 'video',
                     'deep': fmt == 'deep', 'slug': slug, 'title': meta['title'], 'description': meta['description'], 'tags': meta['tags'],
                     'category_id': '28', 'default_language': 'en', 'audio_language': 'en', 'made_for_kids': False,
-                    'paid_promotion': False, 'altered_or_synthetic_content': False,
+                    'paid_promotion': bool(plan.get('sponsor')), 'altered_or_synthetic_content': False,
                     'media_url': base + mp4.name, 'sha256': sha(mp4),
                     'thumbnail_url': base + jpg.name, 'thumbnail_sha256': sha(jpg),
                     'source_url': plan.get('url', ''), 'field': plan.get('field', ''), 'seconds': round(secs, 1),

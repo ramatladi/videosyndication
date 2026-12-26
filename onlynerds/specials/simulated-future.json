@@ -1,0 +1,241 @@
+{
+ "format": "long",
+ "field": "Forecasting",
+ "url": "https://contifield.com/predictions",
+ "title": "The next eleven years, simulated",
+ "seo_title": "We simulated the next 11 years",
+ "thumb": {
+  "scene": 8,
+  "text": "THE YEAR 2037",
+  "at": 0.62
+ },
+ "hook": "You can't see the future. But you can run it thousands of times, and count what happens. Let's simulate the next eleven years.",
+ "summary": "The future simulated in 2D to 10D: one night's aurora, the odds that 2027 is the warmest year, the next solar minimum, earthquake odds and the month the world reaches 9 billion people.",
+ "keywords": [
+  "future simulation",
+  "predicting the future",
+  "future predictions 2027",
+  "warmest year on record 2027",
+  "solar minimum 2031",
+  "world population 9 billion",
+  "earthquake odds",
+  "fourth dimension",
+  "fifth dimension",
+  "ten dimensions explained"
+ ],
+ "sponsor": {
+  "name": "Contifield",
+  "logo": "contifield/wordmark-white.png",
+  "site": "contifield.com",
+  "say": "This video was sponsored by Contifield. The forecast numbers you just saw come from its tools, at contifield dot com."
+ },
+ "outro_say": "Follow Only Nerds for a new discovery explained every day.",
+ "scenes": [
+  {
+   "type": "fan",
+   "chapter": "What a forecast is",
+   "params": {
+    "at": [
+     0.19,
+     0.39,
+     0.6
+    ]
+   },
+   "say": "Right now is a single point: zero dimensions. Add time, and you get a line. But the future isn't one line. It fans out into many, and most of them crowd together. Count how many lines land in each place, and a third dimension rises: the odds. That is what a forecast is."
+  },
+  {
+   "type": "aurora",
+   "chapter": "One night of aurora",
+   "params": {
+    "city": "Edinburgh",
+    "lon": -3.19,
+    "lat": 55.95,
+    "need": 5,
+    "kp": [
+     1,
+     2,
+     6,
+     6,
+     5,
+     3
+    ],
+    "chance": "10%",
+    "chance_label": "chance of Kp 5 that night",
+    "chance_at": 0.8698,
+    "note": "illustration: what a storm would do"
+   },
+   "say": "Start with one night: December twenty sixth, twenty twenty six. This green ring is the aurora, and it grows when a solar storm shakes Earth's magnetic field. Edinburgh sits under it when the storm index reaches about five. Judging by past nights, the chance of that was ten percent."
+  },
+  {
+   "type": "timestack",
+   "chapter": "Into the fourth dimension",
+   "params": {
+    "labels": [
+     "2026",
+     "2037"
+    ],
+    "say4d": 0.44
+   },
+   "say": "One globe is three dimensional. Now line up the same globe, moment after moment. Space plus time makes four dimensions. A forecast lives in all four, because it has to say where, and when."
+  },
+  {
+   "type": "crescent",
+   "chapter": "Clockwork Moon, human date",
+   "params": {
+    "elong": 11.5,
+    "place": "South Africa",
+    "days": [
+     [
+      "Mon 8 Feb",
+      51
+     ],
+     [
+      "Tue 9 Feb",
+      49
+     ]
+    ],
+    "odds_at": 0.7098
+   },
+   "say": "Some of the future is clockwork. We already know where the Moon will stand at sunset on February seventh, twenty twenty seven: a thin crescent, about a day old. In South Africa, Ramadan begins when people confirm that crescent, and people aren't clockwork. So the start date there is almost a coin toss: fifty one percent Monday, forty nine percent Tuesday."
+  },
+  {
+   "type": "beads",
+   "chapter": "Will 2027 be the warmest?",
+   "params": {
+    "n": 3000,
+    "mean": 1.39,
+    "lo": 1.3,
+    "hi": 1.49,
+    "record": 1.26,
+    "chance": 0.94
+   },
+   "say": "Next, the whole of twenty twenty seven. Each bead is one possible year, drawn from the forecast and dropped at its global temperature. The blue wall is the record to beat. In ninety four percent of them, twenty twenty seven becomes the warmest year since the record began in eighteen fifty."
+  },
+  {
+   "type": "sun",
+   "chapter": "The Sun goes quiet",
+   "params": {},
+   "say": "Then watch the Sun. Its dark spots come and go in a cycle of about eleven years, and they are already fading. The forecast has them bottoming out around August twenty thirty one, give or take a year."
+  },
+  {
+   "type": "decades",
+   "chapter": "Earthquake odds",
+   "params": {
+    "cities": [
+     [
+      "Los Angeles",
+      84
+     ],
+     [
+      "Istanbul",
+      73
+     ],
+     [
+      "Johannesburg",
+      6.2
+     ]
+    ],
+    "at": [
+     0,
+     0.6658,
+     0.7768
+    ],
+    "start": 0.263
+   },
+   "say": "Some things nobody can date. Earthquakes are one. What we can use is the long run average. Here are one thousand simulated decades near Los Angeles. In about eighty four percent, at least one quake of magnitude six or more strikes within three hundred kilometers. Near Istanbul, about seventy three percent. Near Johannesburg, only about six. Those are odds. Nobody has a date."
+  },
+  {
+   "type": "people",
+   "chapter": "Nine billion people",
+   "params": {},
+   "say": "Now, people. Each light is one million of us. Today there are about eight point three billion. Every day adds around one hundred eighty six thousand more, births minus deaths. On the central projection, we pass nine billion around November twenty thirty seven. Most of the new lights appear in Africa and South Asia."
+  },
+  {
+   "type": "tally",
+   "chapter": "Testing the forecast",
+   "params": {
+    "values": [
+     40,
+     10
+    ],
+    "labels": [
+     "inside the range",
+     "outside"
+    ]
+   },
+   "say": "How do you check a forecast? Make it predict the past. The temperature model was tested on fifty earlier years, each one forecast from the year before. Its range was set from past misses, to catch at least eighty percent. Checked one year at a time, it held forty out of fifty."
+  },
+  {
+   "type": "hyper",
+   "chapter": "A five-dimensional forecast",
+   "params": {
+    "names": [
+     "left-right",
+     "near-far",
+     "up-down",
+     "time",
+     "the odds"
+    ],
+    "at": [
+     0.12,
+     0.17,
+     0.22,
+     0.31,
+     0.38
+    ]
+   },
+   "say": "So how many dimensions does a forecast need? Three for the place. One for time. And one more for the odds, because every place and moment has its own. That makes five. It isn't a hidden world. A dimension is simply one more number you need. This is the shadow of a five dimensional cube, turning."
+  },
+  {
+   "type": "axes",
+   "chapter": "Ten dimensions and beyond",
+   "params": {
+    "at": [
+     0.1394,
+     0.1884,
+     0.245,
+     0.3015,
+     0.3505
+    ],
+    "stand": 0.456,
+    "line": 0.5276,
+    "all": 0.6219,
+    "more": 0.7199,
+    "billion": 0.8668
+   },
+   "say": "Now add five more forecasts. Solar storms make six. Temperature, seven. Sunspots, eight. Strong earthquakes, nine. People, ten. Nobody can picture ten directions at once, so stand them side by side. Each line is one whole simulated future, and the brighter the line, the likelier it is. And you never have to stop at ten. Weather computers juggle up to about a billion numbers at once. That's a billion dimensions."
+  },
+  {
+   "type": "corridor",
+   "chapter": "The simulated future",
+   "params": {
+    "items": [
+     [
+      "Feb 2027",
+      "a young crescent"
+     ],
+     [
+      "2027",
+      "record warmth: 94%"
+     ],
+     [
+      "2031",
+      "a quiet Sun"
+     ],
+     [
+      "Nov 2037",
+      "nine billion people"
+     ]
+    ],
+    "at": [
+     0.14,
+     0.25,
+     0.34,
+     0.48
+    ],
+    "note": "spacing not to scale"
+   },
+   "say": "So here is the simulated future. A young crescent in February. A very likely record year. A quiet Sun around twenty thirty one. Nine billion people in late twenty thirty seven. None of it is a promise. One big volcano can change the odds, and then you run it all again."
+  }
+ ]
+}

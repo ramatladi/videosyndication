@@ -1,7 +1,7 @@
 """Bright, readable Only Nerds thumbnail: one real scene drawn large on a vivid background, with 2-5 big words.
 
 Sello, 25 Dec 2026: the old thumbnail was the dark title card. The plan may choose the picture and the words:
-    "thumb": {"scene": 3, "text": "SEES INSIDE SNOW", "at": 0.7}
+    "thumb": {"scene": 3, "text": "SEES INSIDE SNOW", "at": 0.7}   ("zoom": 1.5 enlarges a scene whose subject is small in its frame)
 scene = 1-based number in the plan's "scenes"; text = 2-5 words (max 26 characters); at = how far into the scene (0-1).
 Left out, the most picture-like scene and the first words of the on-screen title are used.
 
@@ -88,7 +88,7 @@ def draw(plan, W, H):
     b = R.measure()
     if b:  # as large as the picture's half of the frame allows
         x0, y0, x1, y1 = b[:4]
-        k = min((box[2] - box[0]) * W / max(1, x1 - x0), (box[3] - box[1]) * H / max(1, y1 - y0), 3.0)
+        k = min((box[2] - box[0]) * W / max(1, x1 - x0), (box[3] - box[1]) * H / max(1, y1 - y0), 3.0) * float((plan.get("thumb") or {}).get("zoom") or 1)
         R.fit_s = k
         R.fit_dx, R.fit_dy = -((x0 + x1) / 2 - R.cx) * k, -((y0 + y1) / 2 - R.cy) * k
     fn(R, t, dur, params)
