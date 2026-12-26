@@ -17,6 +17,7 @@ Videos are public, not made for kids, and never labelled as altered/synthetic co
 import argparse, datetime as dt, hashlib, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
+import plan_check
 import thumb
 
 HERE = Path(__file__).resolve().parent
@@ -343,6 +344,9 @@ def main():
             slug = f'on-{day}-{role}' + (f"-r{int(plan['rev'])}" if plan.get('rev') else '')
             if slug in done or (a.only and slug not in a.only.split(',')):
                 continue
+            wrong = plan_check.problems(plan) if plan_check.due(day) else []
+            if wrong:                                  # a minute here instead of half an hour of rendering
+                failed.append(f'{slug}: plan check: ' + '; '.join(wrong)); continue
             fmt = plan['format'] if plan.get('format') in ('long', 'deep') else 'short'
             work = Path(tempfile.mkdtemp())
             r = subprocess.run([sys.executable, str(HERE / 'make.py'), str(plan_path), str(work)], stderr=subprocess.PIPE, text=True)

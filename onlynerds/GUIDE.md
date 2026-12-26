@@ -104,4 +104,5 @@ tags. Write `summary` and `keywords` for search: the exact phrase a curious pers
   independent reviewer checks each scene's real frames against its narration and the article, then
   `review.py approve` releases it to the hourly upload, or `review.py reject` blocks it until the plan is fixed.
 
+Check the plan before rendering: `python3 onlynerds/plan_check.py PLAN.json --article ARTICLE.txt`; the build refuses a plan that fails it.
 Preview locally: `PREVIEW=1 python3 onlynerds/make.py onlynerds/examples/short.json /tmp/on` (one-third size).

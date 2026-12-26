@@ -32,5 +32,5 @@ description and narration agree, no claim beyond the article, no mention of a ne
 - **Fail**: anything below that. `python3 onlynerds/review.py media reject <slug> --notes "<scene n: what is wrong>"`,
   then fix the plan (change the scene type or params, rewrite the line, or cut the scene), raise its `"rev"` by one,
   re-run layout_check.py, push it, wait for the new build and review the new version the same way. At most two
-  fix rounds; if it still fails, leave it rejected (no upload for that slot) and report it.
+  fix rounds; if it still fails, leave it rejected for good and report it. DAILY_TASK.md step 7 says when another article may take the slot.
 Commit and push the media branch after every approve/reject (pull --rebase and retry if rejected).

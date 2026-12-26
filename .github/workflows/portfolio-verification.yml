@@ -18,3 +18,9 @@ jobs:
           python-version: '3.12'
       - name: Test title and post text rules offline
         run: python -B -m unittest -v test_post_text test_title_guard
+      - name: Test the Only Nerds plan check and the caption strip offline
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-dejavu-core libcairo2 >/dev/null
+          python -m pip install --quiet pillow numpy cairocffi
+          python -B -m unittest discover -s onlynerds
+          python -B -m unittest -v test_captions
