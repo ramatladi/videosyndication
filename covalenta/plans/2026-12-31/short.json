@@ -1,0 +1,122 @@
+{
+ "format": "short",
+ "kicker": "Locked out?",
+ "title": "How to avoid a locksmith scam",
+ "thumb": "Locked out? Ask this first",
+ "icon": "key",
+ "seo_title": "Locked Out? How to Avoid a Locksmith Scam",
+ "summary": "How to avoid a locksmith scam when you are locked out: get the business name, ask for the full price by phone, question drilling, check ID on arrival, and get an itemized bill.",
+ "keywords": [
+  "locksmith scam",
+  "how to find a locksmith",
+  "locked out of house",
+  "locksmith near me",
+  "locksmith cost",
+  "avoid locksmith scams"
+ ],
+ "hook": "Locked out of your home? Here are five ways to avoid a locksmith scam.",
+ "scenes": [
+  {
+   "type": "ask",
+   "say": "First, ask for the legal name of the business. A good answer is a real name, and a real location. Be careful if they only say, locksmith service.",
+   "params": {
+    "question": "What is your business’s legal name?",
+    "good": "A real name and location",
+    "good_cue": "A good answer",
+    "bad": "Just “Locksmith service”",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "doc",
+   "say": "Second, get the full price before anyone comes. Ask about the service call, the labor, the parts, and any extra for nights or mileage.",
+   "params": {
+    "title": "Price by phone",
+    "icon": "phone",
+    "lines": [
+     {
+      "label": "Service call",
+      "value": "how much?",
+      "cue": "the service call",
+      "mark": ""
+     },
+     {
+      "label": "Labor",
+      "value": "how much?",
+      "cue": "the labor",
+      "mark": ""
+     },
+     {
+      "label": "Parts",
+      "value": "how much?",
+      "cue": "the parts",
+      "mark": ""
+     },
+     {
+      "label": "Nights, mileage",
+      "value": "any extra?",
+      "cue": "any extra",
+      "mark": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Third, question the drill. An experienced locksmith should be able to open almost any door. If the first idea is to drill your lock, and sell you a new one, call someone else.",
+   "params": {
+    "icon": "lock",
+    "around": [
+     "key",
+     "door",
+     "wrench",
+     "warning"
+    ],
+    "text": "Drilling first? Ask why.",
+    "cue": "question the drill"
+   }
+  },
+  {
+   "type": "compare",
+   "say": "Fourth, when they arrive, ask for ID, and the price again. If the price jumps at the door, you can say no.",
+   "params": {
+    "left": {
+     "title": "Ask for",
+     "good": true,
+     "items": [
+      "ID that matches the business",
+      "The same price"
+     ],
+     "cues": [
+      "ask for ID",
+      "the price again"
+     ]
+    },
+    "right": {
+     "title": "Say no if",
+     "good": false,
+     "items": [
+      "The price jumps"
+     ],
+     "cues": [
+      "the price jumps"
+     ]
+    }
+   }
+  },
+  {
+   "type": "hero",
+   "say": "And last, pay after the work, and get an itemized bill. One more thing. If someone is in danger inside, do not shop around. Call 911.",
+   "params": {
+    "icon": "receipt",
+    "around": [
+     "credit-card",
+     "phone",
+     "clipboard-text"
+    ],
+    "text": "Pay after, with an itemized bill",
+    "cue": "pay after"
+   }
+  }
+ ]
+}

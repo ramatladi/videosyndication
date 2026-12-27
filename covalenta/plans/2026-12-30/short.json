@@ -1,0 +1,124 @@
+{
+ "format": "short",
+ "kicker": "For professionals",
+ "title": "How to follow up on an estimate",
+ "thumb": "They went quiet. Now what?",
+ "icon": "envelope",
+ "seo_title": "How to Follow Up on an Estimate Without Being Pushy",
+ "summary": "How to follow up on an estimate when the customer goes quiet: agree on a date before you leave, ask one easy question, offer choices instead of discounts, and close the file politely.",
+ "keywords": [
+  "how to follow up on an estimate",
+  "contractor business tips",
+  "estimate follow up",
+  "how to win more jobs",
+  "small business tips",
+  "customer follow up message"
+ ],
+ "hook": "You sent the estimate, and then silence. Here is how to follow up without sounding desperate.",
+ "scenes": [
+  {
+   "type": "hero",
+   "say": "Start before you leave the customer's home. Ask, when would be a good time to check in? Now your call is expected, and not a surprise.",
+   "params": {
+    "icon": "calendar-check",
+    "around": [
+     "phone",
+     "clock",
+     "handshake"
+    ],
+    "text": "Agree on a check-in date",
+    "cue": "when would be"
+   }
+  },
+  {
+   "type": "compare",
+   "say": "When that day comes, do not write, just checking in. Ask one question that is easy to answer, like, is the start date still right for you?",
+   "params": {
+    "left": {
+     "title": "Easy to ignore",
+     "good": false,
+     "items": [
+      "“Just checking in”"
+     ],
+     "cues": [
+      "just checking in"
+     ]
+    },
+    "right": {
+     "title": "Easy to answer",
+     "good": true,
+     "items": [
+      "“Is the start date still right?”"
+     ],
+     "cues": [
+      "is the start date"
+     ]
+    }
+   }
+  },
+  {
+   "type": "points",
+   "say": "If they hesitate, find out why before you touch the price. Is it the budget? Is it the timing? Or is something in the estimate unclear?",
+   "params": {
+    "heading": "Find out why",
+    "icon": "question",
+    "tone": "plain",
+    "items": [
+     {
+      "icon": "coins",
+      "text": "The budget?",
+      "cue": "the budget"
+     },
+     {
+      "icon": "calendar",
+      "text": "The timing?",
+      "cue": "the timing"
+     },
+     {
+      "icon": "file-text",
+      "text": "Something unclear?",
+      "cue": "something in the estimate"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "If it is the budget, change the work, and not just the number. Offer a smaller version, or split the job into stages.",
+   "params": {
+    "icon": "steps",
+    "around": [
+     "scales",
+     "list-checks",
+     "coins"
+    ],
+    "text": "Change the work, not just the price",
+    "cue": "change the work"
+   }
+  },
+  {
+   "type": "steps",
+   "say": "Still nothing? Send one last, friendly note. Say when the estimate expires. Say you would be glad to help. Then move on.",
+   "params": {
+    "heading": "The last note",
+    "items": [
+     {
+      "icon": "calendar",
+      "text": "When the estimate expires",
+      "cue": "when the estimate expires"
+     },
+     {
+      "icon": "handshake",
+      "text": "Glad to help",
+      "cue": "be glad to help"
+     },
+     {
+      "icon": "check-circle",
+      "text": "Then move on",
+      "cue": "Then move on"
+     }
+    ]
+   }
+  }
+ ]
+}

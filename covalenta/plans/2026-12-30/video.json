@@ -1,0 +1,344 @@
+{
+ "format": "long",
+ "kicker": "For professionals",
+ "title": "How to price a job",
+ "thumb": "Are you charging enough?",
+ "icon": "calculator",
+ "seo_title": "How to Price a Job: A Simple Guide for Contractors",
+ "summary": "How to price a job as a contractor or service professional: count your real labor hours, add materials and waste, cover your overhead, allow for the unknown, add profit, and check the job afterwards.",
+ "keywords": [
+  "how to price a job",
+  "contractor pricing",
+  "how to estimate a job",
+  "pricing for contractors",
+  "overhead and profit",
+  "small business pricing",
+  "how to bid a job"
+ ],
+ "hook": "You worked hard all month, and there is still not much left in the bank. Often the problem is not the work. It is the price. Here is a simple way to build one.",
+ "scenes": [
+  {
+   "type": "steps",
+   "chapter": "The four building blocks",
+   "say": "Every price has the same building blocks. Your labor. Your materials. Your overhead, which is the cost of being in business. And your profit. Miss one, and you pay for it yourself.",
+   "params": {
+    "heading": "What every price is made of",
+    "items": [
+     {
+      "icon": "clock",
+      "text": "Labor",
+      "cue": "Your labor"
+     },
+     {
+      "icon": "package",
+      "text": "Materials",
+      "cue": "Your materials"
+     },
+     {
+      "icon": "storefront",
+      "text": "Overhead",
+      "cue": "Your overhead"
+     },
+     {
+      "icon": "trend-up",
+      "text": "Profit",
+      "cue": "your profit"
+     }
+    ]
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "1. Labor",
+   "say": "Start with labor, and count every hour, not only the hours on the tools. Add the drive there and back. Add the trip to the store. Add the setup, and the clean-up. Those hours are real, so they belong in the price.",
+   "params": {
+    "heading": "Count every hour",
+    "icon": "clock",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "truck",
+      "text": "The drive",
+      "cue": "the drive"
+     },
+     {
+      "icon": "storefront",
+      "text": "The store run",
+      "cue": "the store"
+     },
+     {
+      "icon": "toolbox",
+      "text": "Setup",
+      "cue": "the setup"
+     },
+     {
+      "icon": "broom",
+      "text": "Clean-up",
+      "cue": "the clean-up"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Then use what an hour really costs you. If you have a team, that is more than the wage. There are payroll taxes, workers' compensation, and paid time off. And if you work alone, pay yourself a wage too. Your time is not free.",
+   "params": {
+    "icon": "users",
+    "around": [
+     "receipt",
+     "umbrella",
+     "calendar",
+     "coins"
+    ],
+    "text": "An hour costs more than the wage",
+    "cue": "more than the wage"
+   }
+  },
+  {
+   "type": "doc",
+   "chapter": "2. Materials",
+   "say": "Next, materials. List everything, even the small things. Allow for waste, because tiles break, and boards get cut. Include delivery. And check today's prices, because last year's number can hurt you.",
+   "params": {
+    "title": "Materials list",
+    "icon": "package",
+    "lines": [
+     {
+      "label": "Small items",
+      "value": "screws, tape, sealant",
+      "cue": "the small things",
+      "mark": "check"
+     },
+     {
+      "label": "Waste",
+      "value": "breakage and scrap",
+      "cue": "waste",
+      "mark": "check"
+     },
+     {
+      "label": "Delivery",
+      "value": "any fee",
+      "cue": "delivery",
+      "mark": "check"
+     },
+     {
+      "label": "Prices",
+      "value": "checked today",
+      "cue": "today's prices",
+      "mark": "check"
+     }
+    ]
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "3. Overhead",
+   "say": "Now overhead. These are the bills that arrive even when you have no work. Your phone. Your business insurance. Your vehicle. Your software and your advertising. No single customer sees them, but every job has to help pay for them.",
+   "params": {
+    "heading": "Bills that never stop",
+    "icon": "buildings",
+    "tone": "plain",
+    "items": [
+     {
+      "icon": "phone",
+      "text": "Phone",
+      "cue": "Your phone"
+     },
+     {
+      "icon": "umbrella",
+      "text": "Business insurance",
+      "cue": "Your business insurance"
+     },
+     {
+      "icon": "truck",
+      "text": "Vehicle",
+      "cue": "Your vehicle"
+     },
+     {
+      "icon": "laptop",
+      "text": "Software, advertising",
+      "cue": "Your software"
+     }
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "say": "Here is one simple way to spread it out. Add up a normal month of overhead. Count the hours you can really bill in that month. Divide the first number by the second. That is what each hour of work has to carry.",
+   "params": {
+    "heading": "Spread out your overhead",
+    "items": [
+     {
+      "icon": "calculator",
+      "text": "Add up a month",
+      "cue": "Add up"
+     },
+     {
+      "icon": "clock",
+      "text": "Count billable hours",
+      "cue": "Count the hours"
+     },
+     {
+      "icon": "percent",
+      "text": "Divide",
+      "cue": "Divide the first"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Be honest about those billable hours. Estimates, phone calls and paperwork all take time that nobody pays for. If you count a full week, when you can only bill part of it, every job will be priced too low.",
+   "params": {
+    "icon": "hourglass",
+    "around": [
+     "phone",
+     "file-text",
+     "calendar"
+    ],
+    "text": "Count only the hours you can bill",
+    "cue": "every job will"
+   }
+  },
+  {
+   "type": "compare",
+   "chapter": "4. Profit",
+   "say": "Then add profit. It is not your wage. It is what lets you replace a tool, survive a slow month, and grow. And watch the math. Say a job costs you one thousand dollars, and you add twenty percent. The price is twelve hundred. But two hundred out of twelve hundred is only about seventeen percent.",
+   "params": {
+    "heading": "Same $200, two different numbers",
+    "left": {
+     "title": "What you added",
+     "good": true,
+     "items": [
+      "20% on top of your cost"
+     ],
+     "cues": [
+      "twenty percent"
+     ]
+    },
+    "right": {
+     "title": "What you keep",
+     "good": true,
+     "items": [
+      "About 17% of the price"
+     ],
+     "cues": [
+      "about seventeen percent"
+     ]
+    }
+   }
+  },
+  {
+   "type": "ask",
+   "chapter": "5. The unknown",
+   "say": "What about the unknown? Old houses hide things. So write down what you assumed, and what happens if it is wrong. A good answer to a customer is, I'll stop, show you, and give you a price first. Be careful with, it should be fine.",
+   "params": {
+    "question": "What if you find a problem?",
+    "good": "“I’ll stop, show you, and price it first”",
+    "good_cue": "A good answer",
+    "bad": "“It should be fine”",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "6. Check the market",
+   "say": "Now look at what others charge in your area, but do not simply copy them. You do not know their costs, or if they are making any money. If your price is higher, be ready to show what the customer gets for it.",
+   "params": {
+    "icon": "storefront",
+    "around": [
+     "magnifying-glass",
+     "map-pin",
+     "scales"
+    ],
+    "text": "Compare, but don’t copy",
+    "cue": "do not simply copy"
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "7. Send it clearly",
+   "say": "When you send the price, make it easy to say yes. Say exactly what is included. Say what is not. Give a date when the price expires. And say how, and when, you want to be paid.",
+   "params": {
+    "heading": "Send it clearly",
+    "icon": "file-text",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "check-circle",
+      "text": "What’s included",
+      "cue": "exactly what is included"
+     },
+     {
+      "icon": "prohibit",
+      "text": "What’s not",
+      "cue": "what is not"
+     },
+     {
+      "icon": "calendar",
+      "text": "When the price expires",
+      "cue": "a date when"
+     },
+     {
+      "icon": "credit-card",
+      "text": "How you get paid",
+      "cue": "how, and when"
+     }
+    ]
+   }
+  },
+  {
+   "type": "shares",
+   "chapter": "8. Learn from every job",
+   "say": "And here is the habit that makes you better at this. After each job, compare the hours you guessed with the hours you worked. In this example, the job ran over. Do it every time, and your next price will be closer to the truth.",
+   "params": {
+    "heading": "Guessed or real?",
+    "icon": "clock",
+    "items": [
+     {
+      "label": "Hours you guessed",
+      "pct": 55,
+      "cue": "you guessed",
+      "show": false
+     },
+     {
+      "label": "Hours you worked",
+      "pct": 80,
+      "cue": "you worked",
+      "show": false
+     }
+    ],
+    "note": "Example only"
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "Quick recap",
+   "say": "So, count every hour. List every material. Spread out your overhead. Then add your profit, and write it all down clearly.",
+   "params": {
+    "heading": "Your price, step by step",
+    "items": [
+     {
+      "icon": "clock",
+      "text": "Hours",
+      "cue": "count every hour"
+     },
+     {
+      "icon": "package",
+      "text": "Materials",
+      "cue": "every material"
+     },
+     {
+      "icon": "buildings",
+      "text": "Overhead",
+      "cue": "your overhead"
+     },
+     {
+      "icon": "trend-up",
+      "text": "Profit",
+      "cue": "your profit"
+     }
+    ]
+   }
+  }
+ ]
+}

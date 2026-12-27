@@ -1,0 +1,284 @@
+{
+ "format": "long",
+ "kicker": "Tax season",
+ "title": "How to choose a tax preparer",
+ "thumb": "Who should do your taxes?",
+ "icon": "bank",
+ "seo_title": "How to Choose a Tax Preparer: Red Flags and Questions to Ask",
+ "summary": "How to choose a tax preparer in the United States: when to start, who can prepare a return, the PTIN every paid preparer needs, how fees should work, red flags to avoid, and what to check before you sign.",
+ "keywords": [
+  "how to choose a tax preparer",
+  "tax preparer red flags",
+  "CPA vs enrolled agent",
+  "how to find an accountant",
+  "tax season tips",
+  "questions to ask a tax preparer",
+  "PTIN"
+ ],
+ "hook": "Someone is about to see your income, your bank details, and your Social Security number. So choose your tax preparer as carefully as you would choose a doctor.",
+ "scenes": [
+  {
+   "type": "hero",
+   "chapter": "Start early",
+   "say": "Start early. When the deadline is close, good preparers are busy, and you may take whoever is free. Choose in January, and you have time to compare a few people, time to ask questions, and time to say no.",
+   "params": {
+    "icon": "calendar",
+    "around": [
+     "clock",
+     "hourglass",
+     "magnifying-glass"
+    ],
+    "text": "Choose early, not in a rush",
+    "cue": "Choose in January"
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "Who is who",
+   "say": "First, know who is who. A CPA, or certified public accountant, is licensed by a state board. An enrolled agent is licensed by the IRS. And a tax attorney is a lawyer. All three can represent you before the IRS, on any tax matter.",
+   "params": {
+    "heading": "Who can speak for you?",
+    "icon": "users",
+    "tone": "plain",
+    "items": [
+     {
+      "icon": "certificate",
+      "text": "CPA: licensed by a state",
+      "cue": "A CPA"
+     },
+     {
+      "icon": "bank",
+      "text": "Enrolled agent: licensed by the IRS",
+      "cue": "An enrolled agent"
+     },
+     {
+      "icon": "scales",
+      "text": "Tax attorney: a lawyer",
+      "cue": "a tax attorney"
+     }
+    ]
+   }
+  },
+  {
+   "type": "compare",
+   "say": "Many other people prepare returns too, and some do it well. But if your return is audited, their right to speak for you is limited, or they may have none. So for a simple return, you have many choices. If you own a business, or had a complicated year, look closely at credentials.",
+   "params": {
+    "heading": "Match the person to the return",
+    "left": {
+     "title": "Simple return",
+     "good": true,
+     "items": [
+      "Many good choices"
+     ],
+     "cues": [
+      "many choices"
+     ]
+    },
+    "right": {
+     "title": "Complicated year",
+     "good": true,
+     "items": [
+      "Look closely at credentials"
+     ],
+     "cues": [
+      "look closely"
+     ]
+    }
+   }
+  },
+  {
+   "type": "big",
+   "chapter": "The number to ask for",
+   "say": "Now, one number to ask for. Anyone who is paid to prepare your federal return must have a P-TIN. That is a Preparer Tax Identification Number. They must put it on your return, and they must sign it too.",
+   "params": {
+    "value": "PTIN",
+    "label": "Every paid preparer needs one",
+    "cue": "must have a"
+   }
+  },
+  {
+   "type": "ask",
+   "say": "So ask, will you sign my return, and add your P-TIN? A good answer is, yes, always. Be careful if they want you to sign it, and say you did it yourself. A preparer who will not sign is a red flag.",
+   "params": {
+    "question": "Will you sign my return?",
+    "good": "“Yes, always”",
+    "good_cue": "A good answer",
+    "bad": "“Just say you did it yourself”",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "Look them up",
+   "say": "You can look people up. The IRS website has a public directory of preparers with credentials. State boards can tell you if a CPA license is active. And search the name online, with the word, complaint. Ten minutes now can save you months of letters.",
+   "params": {
+    "icon": "magnifying-glass",
+    "around": [
+     "bank",
+     "identification-card",
+     "laptop"
+    ],
+    "text": "Look them up before you hire",
+    "cue": "look people up"
+   }
+  },
+  {
+   "type": "compare",
+   "chapter": "How the fee should work",
+   "say": "Next, ask about the fee. A normal fee depends on the work, like the number of forms, or the hours. Walk away if the fee is a percentage of your refund, or if they promise a bigger refund than anyone else, before they have seen your papers.",
+   "params": {
+    "heading": "How is the fee set?",
+    "left": {
+     "title": "Normal",
+     "good": true,
+     "items": [
+      "Based on forms or hours"
+     ],
+     "cues": [
+      "depends on the work"
+     ]
+    },
+    "right": {
+     "title": "Walk away",
+     "good": false,
+     "items": [
+      "A percentage of your refund",
+      "A big refund promise"
+     ],
+     "cues": [
+      "a percentage",
+      "they promise"
+     ]
+    }
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "Good preparers ask questions",
+   "say": "Good preparers ask for proof. They want to see your wage forms, the tax forms from your bank, and receipts for what you claim. They ask about changes in your life. If nobody asks you anything, that may feel quick and easy, but it is a risk to you. Your return is only as good as the facts in it.",
+   "params": {
+    "heading": "Good preparers ask to see",
+    "icon": "file-text",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "file-text",
+      "text": "Your wage forms",
+      "cue": "your wage forms"
+     },
+     {
+      "icon": "bank",
+      "text": "Tax forms from your bank",
+      "cue": "the tax forms"
+     },
+     {
+      "icon": "receipt",
+      "text": "Your receipts",
+      "cue": "receipts for"
+     },
+     {
+      "icon": "chats",
+      "text": "What changed this year",
+      "cue": "changes in your life"
+     }
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "Before you sign",
+   "say": "Before you sign, slow down. Never sign a blank return, or an unfinished one. Read your name, and your numbers. Then check the bank account for your refund. It should be yours, and never the preparer's.",
+   "params": {
+    "heading": "Before you sign",
+    "items": [
+     {
+      "icon": "prohibit",
+      "text": "Never sign a blank return",
+      "cue": "Never sign"
+     },
+     {
+      "icon": "magnifying-glass",
+      "text": "Read every number",
+      "cue": "Read your name"
+     },
+     {
+      "icon": "bank",
+      "text": "Refund goes to your account",
+      "cue": "check the bank account"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Remember who is responsible. Even when somebody else fills in the return, the IRS holds you responsible for what is on it. So if a line makes no sense to you, ask. A good preparer will explain it in plain words, and will not make you feel silly for asking.",
+   "params": {
+    "icon": "user-check",
+    "around": [
+     "question",
+     "chats",
+     "file-text"
+    ],
+    "text": "It’s still your return",
+    "cue": "holds you responsible"
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "After you file",
+   "say": "Think about what happens after filing, too. Ask if they are open all year, and not only in tax season. Ask who will help if a letter arrives. And ask for a full copy of your return, then keep it somewhere safe.",
+   "params": {
+    "heading": "After you file",
+    "icon": "envelope",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "calendar",
+      "text": "Open all year?",
+      "cue": "open all year"
+     },
+     {
+      "icon": "envelope",
+      "text": "Help if a letter arrives?",
+      "cue": "if a letter arrives"
+     },
+     {
+      "icon": "file-text",
+      "text": "A full copy for you",
+      "cue": "a full copy"
+     }
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "Quick recap",
+   "say": "So, start early. Check the credentials, and the P-TIN. Understand the fee. And read everything before you sign.",
+   "params": {
+    "heading": "Choosing a tax preparer",
+    "items": [
+     {
+      "icon": "calendar",
+      "text": "Start early",
+      "cue": "start early"
+     },
+     {
+      "icon": "identification-card",
+      "text": "Check who they are",
+      "cue": "Check the credentials"
+     },
+     {
+      "icon": "coins",
+      "text": "Understand the fee",
+      "cue": "Understand the fee"
+     },
+     {
+      "icon": "signature",
+      "text": "Read, then sign",
+      "cue": "read everything"
+     }
+    ]
+   }
+  }
+ ]
+}
