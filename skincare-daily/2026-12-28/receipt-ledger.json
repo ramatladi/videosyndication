@@ -149,13 +149,14 @@
       "channel": "@SkincareJoburgRosebank",
       "time": "18:00",
       "format": "regular",
-      "status": "staged_awaiting_youtube_receipt",
-      "youtube_id": null,
+      "status": "youtube_scheduled",
+      "youtube_id": "KV_r5MiZbac",
       "sku": "111325",
       "title": "Dermalogica Skin Smoothing Cream: Key Ingredients and How to Use It",
       "manifest_slug": "rosebank-skin-smoothing-cream",
       "media_sha256": "8f7772f3c2ce784d51ea59c825ea6dd0843ec4eb2b17de07bb062bfb5a5ef683",
-      "asset_checksums_verified": true
+      "asset_checksums_verified": true,
+      "publish_at": "2026-12-28T16:00:00Z"
     }
   ],
   "reconciliation": {
@@ -164,5 +165,5 @@
     "youtube_ids_recorded": 0,
     "producer_refreshed": "2026-12-27T20:36+02:00"
   },
-  "youtube_ids_recorded": 11
+  "youtube_ids_recorded": 12
 }
