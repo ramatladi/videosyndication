@@ -1,0 +1,107 @@
+{
+ "format": "short",
+ "kicker": "Who to call",
+ "title": "Handyman or licensed contractor?",
+ "thumb": "Handyman or contractor?",
+ "icon": "toolbox",
+ "seo_title": "Handyman or Contractor? How to Know Who to Hire",
+ "summary": "Handyman or licensed contractor: which small jobs suit a handyman, which work usually needs a license, why job size can matter in some states, and one question to ask before you hire.",
+ "keywords": [
+  "handyman or contractor",
+  "handyman vs contractor",
+  "when to hire a contractor",
+  "handyman jobs",
+  "licensed contractor",
+  "home repair tips"
+ ],
+ "hook": "Do you need a handyman, or a licensed contractor? Here is how to tell.",
+ "scenes": [
+  {
+   "type": "points",
+   "say": "A handyman is great for small, simple jobs. Hanging shelves. Fixing a sticky door. Patching a small hole. Putting furniture together.",
+   "params": {
+    "heading": "Good jobs for a handyman",
+    "icon": "toolbox",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "ruler",
+      "text": "Hanging shelves",
+      "cue": "Hanging shelves"
+     },
+     {
+      "icon": "door",
+      "text": "A sticky door",
+      "cue": "sticky door"
+     },
+     {
+      "icon": "wall",
+      "text": "A small hole",
+      "cue": "small hole"
+     },
+     {
+      "icon": "package",
+      "text": "Building furniture",
+      "cue": "furniture together"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Some work is different. In many areas, electrical, plumbing, gas, and heating or cooling work needs a license, even when the job looks small.",
+   "params": {
+    "icon": "identification-card",
+    "around": [
+     "lightning",
+     "pipe-wrench",
+     "fire",
+     "fan"
+    ],
+    "text": "Some work needs a license",
+    "cue": "needs a license"
+   }
+  },
+  {
+   "type": "points",
+   "say": "Size can matter too. Some states limit how much a job can cost before the person doing it must hold a contractor license. So check your state's rule.",
+   "params": {
+    "heading": "Job size can matter",
+    "icon": "scales",
+    "tone": "plain",
+    "items": [
+     {
+      "icon": "coins",
+      "text": "Some states set a cost limit",
+      "cue": "how much a job"
+     },
+     {
+      "icon": "magnifying-glass",
+      "text": "Check your state’s rule",
+      "cue": "check your state"
+     }
+    ]
+   }
+  },
+  {
+   "type": "ask",
+   "say": "Then ask, are you licensed and insured for this job? A good answer is clear, and comes with proof. Be careful if you hear, you don't need a license for that. Check it yourself.",
+   "params": {
+    "question": "Are you licensed and insured for this?",
+    "good": "A clear answer, with proof",
+    "good_cue": "A good answer",
+    "bad": "“You don’t need a license for that”",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "big",
+   "say": "Small and simple? Call a handyman. Wires, pipes, gas, or walls that hold up the house? Call a licensed professional.",
+   "params": {
+    "value": "2",
+    "label": "kinds of help. Match the job.",
+    "cue": "Call a licensed"
+   }
+  }
+ ]
+}

@@ -1,0 +1,316 @@
+{
+ "format": "long",
+ "kicker": "Know the price",
+ "title": "Why electrician quotes differ",
+ "thumb": "Why is this quote higher?",
+ "icon": "lightning",
+ "seo_title": "Electrician Cost: Why Quotes Differ and How to Compare Them",
+ "summary": "What changes the cost of an electrician: the type of job, how hard the wiring is to reach, the age of the house, permits, timing and minimum charges, plus how to compare electrician quotes and what to ask.",
+ "keywords": [
+  "electrician cost",
+  "how much does an electrician cost",
+  "electrician quote",
+  "how to hire an electrician",
+  "questions to ask an electrician",
+  "electrical panel upgrade cost",
+  "licensed electrician"
+ ],
+ "hook": "Two electricians look at the same job, and one price is far higher. Is somebody overcharging you? Maybe not. Here is what really changes the price, and how to compare.",
+ "scenes": [
+  {
+   "type": "points",
+   "chapter": "When not to wait",
+   "say": "But first, some things should not wait for quotes. A burning smell. An outlet that is hot, or buzzing. Sparks. Stop using it, and call an electrician right away. If you see smoke or fire, or smell burning and cannot find the source, get everyone out, and call 911.",
+   "params": {
+    "heading": "Do not wait for quotes",
+    "icon": "warning",
+    "tone": "warn",
+    "items": [
+     {
+      "icon": "fire",
+      "text": "A burning smell",
+      "cue": "burning smell"
+     },
+     {
+      "icon": "plug",
+      "text": "A hot or buzzing outlet",
+      "cue": "An outlet"
+     },
+     {
+      "icon": "lightning",
+      "text": "Sparks",
+      "cue": "Sparks"
+     },
+     {
+      "icon": "phone",
+      "text": "Smoke or fire: get out, call 911",
+      "cue": "smoke or fire"
+     }
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "1. The job itself",
+   "say": "Now, the price. The biggest factor is the job itself. Changing a light fixture is one thing. Adding a new outlet is more. Replacing the main panel is a different size of job. So always compare the same work.",
+   "params": {
+    "heading": "The job sets the price",
+    "items": [
+     {
+      "icon": "house",
+      "tag": "Smaller",
+      "text": "A light fixture",
+      "cue": "light fixture"
+     },
+     {
+      "icon": "plug",
+      "tag": "Bigger",
+      "text": "A new outlet",
+      "cue": "new outlet"
+     },
+     {
+      "icon": "lightning",
+      "tag": "Much bigger",
+      "text": "The main panel",
+      "cue": "main panel"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "2. How hard it is to reach",
+   "say": "Next is access. A wire that runs through an open basement is easy to reach. The same wire inside a finished wall is not. Somebody has to open that wall, work in a tight space, and be careful of what else is in there. That takes time, and you pay for that time.",
+   "params": {
+    "icon": "wall",
+    "around": [
+     "ladder",
+     "clock",
+     "hammer",
+     "magnifying-glass"
+    ],
+    "text": "Hard to reach means more time",
+    "cue": "That takes time"
+   }
+  },
+  {
+   "type": "compare",
+   "chapter": "3. The age of the house",
+   "say": "The age of the house matters too. In a newer home, the wiring is often close to what today's rules expect. In an older one, the electrician may find old wiring, or no ground wire. New work may have to meet today's rules, and that adds cost.",
+   "params": {
+    "heading": "What’s behind the wall?",
+    "left": {
+     "title": "Newer home",
+     "good": true,
+     "items": [
+      "Often close to today’s rules"
+     ],
+     "cues": [
+      "close to what"
+     ]
+    },
+    "right": {
+     "title": "Older home",
+     "good": true,
+     "items": [
+      "May have old wiring",
+      "May have no ground wire"
+     ],
+     "cues": [
+      "old wiring",
+      "no ground wire"
+     ]
+    }
+   }
+  },
+  {
+   "type": "doc",
+   "chapter": "4. Costs people miss",
+   "say": "Then there are costs you may not see. Many electricians charge a minimum, even for a short visit. There may be a travel fee. Evenings and weekends can cost more. And bigger jobs may need a permit, and an inspection.",
+   "params": {
+    "title": "Costs people miss",
+    "icon": "receipt",
+    "lines": [
+     {
+      "label": "Minimum charge",
+      "value": "even if it’s quick",
+      "cue": "a minimum",
+      "mark": ""
+     },
+     {
+      "label": "Travel",
+      "value": "sometimes a fee",
+      "cue": "a travel fee",
+      "mark": ""
+     },
+     {
+      "label": "Evenings, weekends",
+      "value": "often more",
+      "cue": "Evenings and",
+      "mark": ""
+     },
+     {
+      "label": "Permit, inspection",
+      "value": "for bigger jobs",
+      "cue": "a permit",
+      "mark": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Here is an easy way to save. If there is a minimum charge, make a list. The dead outlet, the broken switch, the porch light. Several small jobs in one visit can cost less than several visits.",
+   "params": {
+    "icon": "list-checks",
+    "around": [
+     "plug",
+     "house",
+     "lightning",
+     "clock"
+    ],
+    "text": "Make a list, book one visit",
+    "cue": "make a list"
+   }
+  },
+  {
+   "type": "ask",
+   "chapter": "How to compare quotes",
+   "say": "When the quote arrives, ask, what would make this price go up? A good answer names the unknowns, like what is behind that wall, and what happens then. Be careful if the answer is, nothing, unless they have looked closely at the job.",
+   "params": {
+    "question": "What would make this price go up?",
+    "good": "The unknowns, named clearly",
+    "good_cue": "A good answer",
+    "bad": "“Nothing,” without looking",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "steps",
+   "say": "Now put the quotes side by side. Do they both include the parts? Do they include the permit? And who repairs the wall afterwards? The cheaper quote may simply be missing a line. If it is, ask them to add it, and then compare again.",
+   "params": {
+    "heading": "Side by side, line by line",
+    "items": [
+     {
+      "icon": "package",
+      "tag": "Check",
+      "text": "The parts",
+      "cue": "include the parts"
+     },
+     {
+      "icon": "file-text",
+      "tag": "Check",
+      "text": "The permit",
+      "cue": "the permit"
+     },
+     {
+      "icon": "wall",
+      "tag": "Check",
+      "text": "The wall repair",
+      "cue": "repairs the wall"
+     }
+    ]
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "Check the person",
+   "say": "Check the person, as well as the price. In many areas, electricians must be licensed. Ask for the license number, and look it up. Ask for proof of insurance. And ask who will actually do the work.",
+   "params": {
+    "heading": "Check the person too",
+    "icon": "user-check",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "identification-card",
+      "text": "License number",
+      "cue": "the license number"
+     },
+     {
+      "icon": "umbrella",
+      "text": "Proof of insurance",
+      "cue": "proof of insurance"
+     },
+     {
+      "icon": "user",
+      "text": "Who does the work",
+      "cue": "who will actually"
+     }
+    ]
+   }
+  },
+  {
+   "type": "compare",
+   "chapter": "Quotes over the phone",
+   "say": "Be careful with a price given over the phone, too. For a simple job, it may be fair. For anything bigger, nobody can see your wiring through a phone. A visit, or at least clear photos, will give you a number you can trust.",
+   "params": {
+    "heading": "A price over the phone?",
+    "left": {
+     "title": "Phone price",
+     "good": true,
+     "items": [
+      "Can be fine for a simple job"
+     ],
+     "cues": [
+      "a simple job"
+     ]
+    },
+    "right": {
+     "title": "Visit or photos",
+     "good": true,
+     "items": [
+      "Better for anything bigger"
+     ],
+     "cues": [
+      "A visit, or"
+     ]
+    }
+   }
+  },
+  {
+   "type": "hero",
+   "say": "One firm rule. Do not do electrical work yourself to save money, and do not let an unlicensed friend do it either. Bad wiring can sit behind a wall for years before it starts a fire.",
+   "params": {
+    "icon": "prohibit",
+    "around": [
+     "lightning",
+     "fire",
+     "wall",
+     "house"
+    ],
+    "text": "Leave the wiring to a professional",
+    "cue": "Do not do"
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "Quick recap",
+   "say": "So, to recap. When two prices look far apart, make sure they cover the same job. Think about access, and the age of the house. Ask what could change the price. And check the license before the work begins.",
+   "params": {
+    "heading": "Comparing electrician quotes",
+    "items": [
+     {
+      "icon": "clipboard-text",
+      "text": "Same job",
+      "cue": "the same job"
+     },
+     {
+      "icon": "wall",
+      "text": "Access and age",
+      "cue": "about access"
+     },
+     {
+      "icon": "question",
+      "text": "What could change?",
+      "cue": "what could change"
+     },
+     {
+      "icon": "identification-card",
+      "text": "Check the license",
+      "cue": "check the license"
+     }
+    ]
+   }
+  }
+ ]
+}

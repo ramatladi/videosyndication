@@ -1,0 +1,125 @@
+{
+ "format": "short",
+ "kicker": "Before you build",
+ "title": "Do you need a permit to renovate?",
+ "thumb": "Do you need a permit?",
+ "icon": "file-text",
+ "seo_title": "Do You Need a Permit to Renovate Your Home?",
+ "summary": "Which home renovations usually need a building permit, which usually do not, what can go wrong if you skip it, and who to ask. Rules differ by place, so check your local building department.",
+ "keywords": [
+  "do I need a permit",
+  "building permit",
+  "home renovation permit",
+  "remodel without a permit",
+  "renovation tips",
+  "permit for kitchen remodel"
+ ],
+ "hook": "Planning a renovation this year? Before anyone picks up a hammer, ask about permits.",
+ "scenes": [
+  {
+   "type": "points",
+   "say": "In many areas, you need a permit to move or remove walls, to add wiring, to move plumbing, or to build an addition.",
+   "params": {
+    "heading": "Often needs a permit",
+    "icon": "file-text",
+    "tone": "warn",
+    "items": [
+     {
+      "icon": "wall",
+      "text": "Moving walls",
+      "cue": "remove walls"
+     },
+     {
+      "icon": "lightning",
+      "text": "New wiring",
+      "cue": "add wiring"
+     },
+     {
+      "icon": "pipe-wrench",
+      "text": "Moving plumbing",
+      "cue": "move plumbing"
+     },
+     {
+      "icon": "house-line",
+      "text": "An addition",
+      "cue": "an addition"
+     }
+    ]
+   }
+  },
+  {
+   "type": "doc",
+   "say": "Smaller jobs often do not. Think of painting inside, or new carpet. But the rules are local, and apartments and historic areas can have their own.",
+   "params": {
+    "title": "Do I need one?",
+    "icon": "file-text",
+    "lines": [
+     {
+      "label": "Painting inside",
+      "value": "often no permit",
+      "cue": "painting inside",
+      "mark": ""
+     },
+     {
+      "label": "New carpet",
+      "value": "often no permit",
+      "cue": "new carpet",
+      "mark": ""
+     },
+     {
+      "label": "Apartments",
+      "value": "check the rules",
+      "cue": "apartments",
+      "mark": ""
+     },
+     {
+      "label": "Historic areas",
+      "value": "check the rules",
+      "cue": "historic areas",
+      "mark": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Why does it matter? Work without a permit can be stopped, and you may be fined. It can cause trouble with insurance, or when you sell.",
+   "params": {
+    "icon": "warning",
+    "around": [
+     "prohibit",
+     "coins",
+     "umbrella",
+     "house"
+    ],
+    "text": "Skipping it can cost you later",
+    "cue": "can be stopped"
+   }
+  },
+  {
+   "type": "ask",
+   "say": "So ask your contractor, who will get the permit? A good answer is, we will, and here is the cost. Be careful if they say, you don't need one, without checking.",
+   "params": {
+    "question": "Who will get the permit?",
+    "good": "“We will, and here’s the cost”",
+    "good_cue": "A good answer",
+    "bad": "“You don’t need one”",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "hero",
+   "say": "And check for yourself. Call your local building department. Tell them what you want to do, and ask what it needs.",
+   "params": {
+    "icon": "phone",
+    "around": [
+     "buildings",
+     "map-pin",
+     "question"
+    ],
+    "text": "Call your local building department",
+    "cue": "your local building department"
+   }
+  }
+ ]
+}
