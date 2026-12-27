@@ -205,14 +205,14 @@
    "chapter": "Which animal on which note"
   },
   {
-   "type": "versus",
+   "type": "loop",
    "params": {
-    "mode": "size",
-    "left": "R10 rhino",
-    "right": "R200 leopard",
-    "middle": "tell apart",
-    "left_value": 1,
-    "right_value": 1
+    "steps": [
+     "turn the note over",
+     "spot the animal",
+     "know the note"
+    ],
+    "label": "counting cash"
    },
    "say": "It is a quick way to tell the notes apart when you are counting cash. So next time you hold a banknote, turn it over and see which animal it shows. Now it is quiz time! Five questions: three about today's facts and two bonus questions. Keep count of your score.",
    "chapter": "Quick to tell apart"
@@ -274,7 +274,7 @@
     ],
     "answer": 3
    },
-   "say": "The answer is thirteen. It has twelve months of thirty days, plus a thirteenth month of five or six days.",
+   "say": "The answer is 13. It has twelve months of thirty days, plus a thirteenth month of five or six days.",
    "chapter": "Question 2: Ethiopia's calendar"
   },
   {
@@ -367,5 +367,6 @@
    "say": "The answer is Harper Lee. Harper Lee's To Kill a Mockingbird was published in 1960. So, how many did you get right?",
    "chapter": "Question 5: books"
   }
- ]
+ ],
+ "rev": 1
 }
