@@ -648,6 +648,40 @@ class Character:
             ctx.arc(0, -150, 26, 0, 6.3); src(ctx, '#bdbdbd'); ctx.set_line_width(8); ctx.stroke()
             rrect(ctx, -40, -130, 80, 120, 26); fs(ctx, '#212121', lw=5)
             for yy in (-100, -60): ctx.arc(0, yy, 12, 0, 6.3); src(ctx, '#e53935'); ctx.fill()
+        elif prop in ('froyo', 'froyo_one', 'froyo_tower'):   # 27 Dec 2026: a froyo cup; one lonely sprinkle; or a towering swirl
+            ctx.scale(2.1, 2.1) if prop == 'froyo_tower' else ctx.scale(1.8, 1.8)
+            ctx.move_to(-56, -70); ctx.line_to(-40, 0); ctx.line_to(40, 0); ctx.line_to(56, -70); ctx.close_path(); fs(ctx, '#ffffff', lw=6)
+            ctx.rectangle(-50, -48, 100, 14); src(ctx, '#f48fb1'); ctx.fill()
+            n = 9 if prop == 'froyo_tower' else 2
+            for k in range(n):
+                ww = 60 - k * (40.0 / n) if prop == 'froyo_tower' else 54 - k * 16
+                ellipse(ctx, 6 * math.sin(t * 3 + k) * (k / 3.0), -82 - k * 34, ww, 24); fs(ctx, ['#f48fb1', '#fff59d', '#ce93d8', '#80deea'][k % 4], lw=5)
+            if prop == 'froyo_tower':
+                for k in range(26):
+                    yy = -90 - (k * 13) % 300; xx = ((k * 37) % 70 - 35) * (1 - (-yy - 90) / 400.0)
+                    ctx.save(); ctx.translate(xx, yy); ctx.rotate(k); rrect(ctx, -9, -3, 18, 6, 3); src(ctx, ['#ff4081', '#ffd740', '#40c4ff', '#69f0ae', '#b388ff'][k % 5]); ctx.fill(); ctx.restore()
+            elif prop == 'froyo_one':
+                ctx.save(); ctx.translate(4, -146); ctx.rotate(0.5); rrect(ctx, -20, -7, 40, 14, 7); src(ctx, '#ff1744'); ctx.fill(); ctx.restore()
+        elif prop == 'party_hat':   # 27 Dec 2026: a striped cone party hat with a pompom, held up
+            ctx.scale(1.4, 1.4)
+            ctx.move_to(-60, -20); ctx.line_to(0, -230); ctx.line_to(60, -20); ctx.close_path(); fs(ctx, '#ff4081', lw=6)
+            for k in range(3): ctx.move_to(-48 + k * 14, -50 - k * 50); ctx.line_to(48 - k * 14, -50 - k * 50); src(ctx, '#ffd740'); ctx.set_line_width(12); ctx.stroke()
+            ctx.arc(0, -236, 22, 0, 6.3); fs(ctx, '#ffffff', lw=5)
+        elif prop == 'noisemaker':   # 27 Dec 2026: a party horn, its curl popping out on a beat
+            ctx.scale(1.4, 1.4); ctx.rotate(-0.6); rrect(ctx, -20, -150, 40, 120, 12); fs(ctx, '#40c4ff', lw=6)
+            ctx.move_to(-20, -150); ctx.line_to(-50, -210); ctx.line_to(50, -210); ctx.line_to(20, -150); ctx.close_path(); fs(ctx, '#ffd740', lw=6)
+            u = abs(math.sin(t * 4)); ctx.move_to(0, -210); ctx.curve_to(0, -260 - 80 * u, 60 + 60 * u, -280 - 60 * u, 40 * u, -230 - 60 * u); src(ctx, '#ff4081'); ctx.set_line_width(14); ctx.stroke()
+        elif prop == 'card':   # 27 Dec 2026: a cream thank-you card with a red heart, held up (no lettering)
+            rrect(ctx, -80, -220, 160, 210, 8); fs(ctx, '#fff8e1', lw=6)
+            ctx.move_to(0, -70); ctx.curve_to(-70, -120, -40, -180, 0, -150); ctx.curve_to(40, -180, 70, -120, 0, -70); src(ctx, '#e53935'); ctx.fill()
+        elif prop == 'phone_hearts':   # 27 Dec 2026: a phone showing the photo of the card, hearts streaming up out of it
+            rrect(ctx, -70, -250, 140, 260, 20); fs(ctx, '#263238', lw=6); rrect(ctx, -58, -236, 116, 230, 8); src(ctx, '#e8f5e9'); ctx.fill()
+            rrect(ctx, -36, -200, 72, 96, 6); fs(ctx, '#fff8e1', lw=3)
+            ctx.move_to(0, -132); ctx.curve_to(-26, -150, -16, -176, 0, -164); ctx.curve_to(16, -176, 26, -150, 0, -132); src(ctx, '#e53935'); ctx.fill()
+            for k in range(10):
+                ph = (t * 0.6 + k / 10.0) % 1; hx = -40 + (k * 29) % 90 + 20 * math.sin(t * 2 + k); hy = -260 - ph * 320; r = 12 + 6 * (k % 3)
+                ctx.move_to(hx, hy + r); ctx.curve_to(hx - r * 1.6, hy - r * 0.2, hx - r * 0.6, hy - r * 1.4, hx, hy - r * 0.4)
+                ctx.curve_to(hx + r * 0.6, hy - r * 1.4, hx + r * 1.6, hy - r * 0.2, hx, hy + r); src(ctx, ['#ff1744', '#ff4081', '#f50057'][k % 3], 1 - ph * 0.7); ctx.fill()
         elif prop == 'paddle':
             rrect(ctx, -11, -330, 22, 420, 10); fs(ctx, '#8d6e63', lw=6)
             for yy in (-400, 70): ellipse(ctx, 0, yy, 56, 96); fs(ctx, '#ffca28', lw=7)

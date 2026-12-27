@@ -1,0 +1,321 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9039,
+ "slug": "bem018_s",
+ "format": "short",
+ "title": "The Tip",
+ "scene": "smoothie_bar",
+ "target_seconds": 81,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr027.master.wav",
+ "music_offset": 30,
+ "music_bpm": 136,
+ "dilemma": "generosity (tip everyone, it's just being a nice human) vs thrift (a tip is a thank-you for service)",
+ "youtube_title": "My friend tips 30% on everything. She even tipped the self-serve froyo machine 🍦 #shorts",
+ "description": "Juniper tips thirty percent on everything. Hector only tips for service, so he takes her to the one place with nobody to tip: the self-serve froyo bar.\nMoral: tip because you're kind, not because you're counting. The machine can tell.\nMusic: \"Saffron Updraft\" by Seraphine Tide (Mirage Tropical Records)\n\n#memes #comedy #cartoon #tipping #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "tipping",
+  "froyo",
+  "friends",
+  "money",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "juniper",
+   "name": "Juniper",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "long",
+    "color": "#ff7043"
+   },
+   "top": {
+    "color": "#b39ddb",
+    "pattern": "dots",
+    "pattern_color": "#fff59d"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "glasses:#e91e63"
+   ]
+  },
+  {
+   "id": "hector",
+   "name": "Hector",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "spiky",
+    "color": "#4e342e"
+   },
+   "top": {
+    "color": "#263238",
+    "pattern": "stripes",
+    "pattern_color": "#90caf9"
+   },
+   "bottom": "#5d4037",
+   "accessories": [
+    "beanie:#43a047"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Juniper tips thirty percent on everything. If it smiles at her, it gets a tip.",
+   "scene": "smoothie_bar",
+   "cast": [
+    "juniper",
+    "hector"
+   ],
+   "shot": "W",
+   "acts": {
+    "juniper": "arms_up"
+   },
+   "face": {
+    "juniper": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "hector": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Her friend Hector tips for service. No service, no tip. Hector has never once been accused of overtipping. Or tipping.",
+   "shot": "hector",
+   "acts": {
+    "hector": "cross"
+   },
+   "face": {
+    "hector": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "At the smoothie bar, the screen spun round and offered three big buttons. Hector stared it down like a poker player.",
+   "shot": "W",
+   "face": {
+    "hector": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "juniper": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Juniper had already pressed the big red generous one.",
+   "shot": "juniper",
+   "acts": {
+    "juniper": "point"
+   },
+   "face": {
+    "juniper": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "jump": [
+    "juniper"
+   ],
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Juniper tips to be nice. Hector tips for results. So far, nobody had given him any.",
+   "shot": "TWO",
+   "who": [
+    "juniper",
+    "hector"
+   ],
+   "acts": {
+    "juniper": "shrug",
+    "hector": "think"
+   },
+   "face": {
+    "juniper": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "hector": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So Hector took her where there is nobody to tip: the self-serve froyo bar. You pour it, you top it, you weigh it.",
+   "scene": "froyo_bar",
+   "shot": "W",
+   "acts": {
+    "hector": "hips"
+   },
+   "face": {
+    "hector": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "juniper": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Juniper tipped the machine anyway.",
+   "shot": "juniper",
+   "props": {
+    "juniper": "phone"
+   },
+   "face": {
+    "juniper": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "The machine lit up, played a little tune, and poured in time while Juniper danced.",
+   "shot": "W",
+   "face": {
+    "juniper": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "hector": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Her cup came back with a tower on it.",
+   "shot": "W",
+   "at": {
+    "juniper": 290,
+    "hector": 910
+   },
+   "props": {
+    "juniper": "froyo_tower"
+   },
+   "face": {
+    "juniper": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Hector had paid four dollars for a small cup. Juniper paid six for a skyscraper. Hector did the math. The math did not help.",
+   "shot": "TWO",
+   "who": [
+    "juniper",
+    "hector"
+   ],
+   "at": {
+    "juniper": 290,
+    "hector": 910
+   },
+   "props": {
+    "hector": "froyo",
+    "juniper": "froyo_tower"
+   },
+   "face": {
+    "hector": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "juniper": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So, for the first time in his life, Hector tipped. Three whole dollars.",
+   "shot": "hector",
+   "props": {
+    "hector": "cash"
+   },
+   "face": {
+    "hector": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The machine gave him exactly one sprinkle. It knows an investment when it sees one.",
+   "shot": "TWO",
+   "who": [
+    "juniper",
+    "hector"
+   ],
+   "props": {
+    "hector": "froyo_one"
+   },
+   "acts": {
+    "juniper": "facepalm"
+   },
+   "face": {
+    "hector": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}

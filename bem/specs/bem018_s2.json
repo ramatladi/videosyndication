@@ -1,0 +1,338 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9041,
+ "slug": "bem018_s2",
+ "format": "short",
+ "title": "The Thank-You Card",
+ "scene": "card_table",
+ "target_seconds": 77,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr029.master.wav",
+ "music_offset": 30,
+ "music_bpm": 117,
+ "dilemma": "effort (a thank-you should take effort, by hand) vs efficiency (a thank-you should just arrive)",
+ "youtube_title": "Mom made me hand-write a thank-you card. Grandma put it in the group chat ✉️ #shorts",
+ "description": "Ozzie thanked Grandma for her sweater with a thumbs-up. His mom sat him down to write a real card by hand. Then Grandma Lucille got her phone out.\nMoral: a thank-you that takes effort gets noticed, one way or another.\nMusic: \"Cobalt Carousel\" by Disco Lantern Club (Mirage Tropical Records)\n\n#memes #comedy #cartoon #family #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "thank you card",
+  "grandma",
+  "mom",
+  "family group chat",
+  "christmas",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "ozzie",
+   "name": "Ozzie",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "spiky",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#c62828",
+    "pattern": "stripes",
+    "pattern_color": "#fff59d"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "headphones:#7e57c2"
+   ]
+  },
+  {
+   "id": "bern",
+   "name": "Bernadette",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "bun",
+    "color": "#5d4037"
+   },
+   "top": {
+    "color": "#00897b",
+    "pattern": "stripes",
+    "pattern_color": "#e0f2f1"
+   },
+   "bottom": "#4e342e",
+   "accessories": [
+    "glasses:#d84315"
+   ]
+  },
+  {
+   "id": "wren",
+   "name": "Grandma Lucille",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "curly",
+    "color": "#eeeeee"
+   },
+   "top": {
+    "color": "#f48fb1",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#6a1b9a",
+   "accessories": [
+    "glasses:#7b1fa2",
+    "scarf:#ffd54f"
+   ]
+  },
+  {
+   "id": "waffles",
+   "name": "Waffles",
+   "kind": "animal",
+   "color": "#ffa726",
+   "eye": "happy",
+   "scale": 0.7,
+   "ears": "cat",
+   "inner": "#ffccbc"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Grandma knitted Ozzie this sweater for Christmas. Ozzie said thank you the modern way. A thumbs-up, in under a second.",
+   "scene": "card_table",
+   "cast": [
+    "ozzie",
+    "bern"
+   ],
+   "shot": "W",
+   "props": {
+    "ozzie": "phone"
+   },
+   "face": {
+    "ozzie": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "bern": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "His mom saw it and sat him down at the kitchen table. In this house, a thank-you is written by hand.",
+   "shot": "bern",
+   "acts": {
+    "bern": "point"
+   },
+   "face": {
+    "bern": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Mom believes a thank-you should take effort. Ozzie believes a thank-you should just arrive.",
+   "shot": "TWO",
+   "who": [
+    "ozzie",
+    "bern"
+   ],
+   "acts": {
+    "ozzie": "shrug",
+    "bern": "cross"
+   },
+   "face": {
+    "ozzie": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "bern": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Three hours. Four drafts. One very sore hand. Ozzie's hand had not worked this hard since his last group chat argument.",
+   "shot": "W",
+   "acts": {
+    "ozzie": "facepalm"
+   },
+   "face": {
+    "ozzie": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "bern": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Then they walked it through the snow to the mailbox, because Mom wanted to see it go in.",
+   "scene": "mailbox_corner",
+   "shot": "W",
+   "props": {
+    "ozzie": "envelope"
+   },
+   "face": {
+    "ozzie": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "bern": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Ozzie mailed it and did a victory dance, like a man who had just run a marathon with a pen.",
+   "shot": "W",
+   "face": {
+    "ozzie": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "bern": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Five days later, it reached Grandma Lucille. Waffles the cat inspected it first.",
+   "scene": "gran_flat",
+   "cast": [
+    "wren",
+    "waffles"
+   ],
+   "shot": "W",
+   "props": {
+    "wren": "envelope"
+   },
+   "face": {
+    "wren": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "She read it twice, cried a little, and hugged it like a grandchild.",
+   "shot": "W",
+   "props": {
+    "wren": "card"
+   },
+   "face": {
+    "wren": {
+     "eye": "happy",
+     "mouth": "smile",
+     "tears": true
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Then she took a photo of it and sent it to the family group chat.",
+   "shot": "W",
+   "props": {
+    "wren": "phone_hearts"
+   },
+   "face": {
+    "wren": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Ozzie's card got forty hearts in an hour. His thumbs-up never got one.",
+   "scene": "card_table",
+   "cast": [
+    "ozzie",
+    "bern"
+   ],
+   "shot": "W",
+   "props": {
+    "ozzie": "phone_hearts"
+   },
+   "face": {
+    "ozzie": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "bern": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Mom says it proves a card still matters. Ozzie says it proves the group chat does.",
+   "shot": "TWO",
+   "who": [
+    "ozzie",
+    "bern"
+   ],
+   "acts": {
+    "bern": "hips",
+    "ozzie": "shrug"
+   },
+   "face": {
+    "bern": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "ozzie": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  }
+ ]
+}

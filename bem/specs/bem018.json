@@ -1,0 +1,451 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9040,
+ "slug": "bem018",
+ "format": "video",
+ "title": "The Pier Price War",
+ "scene": "pier_day",
+ "target_seconds": 130,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr028.master.wav",
+ "music_offset": 30,
+ "music_bpm": 122,
+ "dilemma": "competition (win every customer, beat the rival) vs cooperation (there's enough pier for everybody)",
+ "youtube_title": "The cart next to mine started a price war. Four days later we were business partners 🎉",
+ "description": "Delphine sells party hats, Augustin sells party horns, and their carts share one pier four days before New Year's Eve. A price war takes them down to a dollar a hat. A dance-off changes the plan.\nMoral: fight your rival and you split the pier. Dance with your rival and you sell out the pier.\nMusic: \"Ochre Riverbend\" by Sahel Bloom (Mirage Tropical Records)\n\n#memes #comedy #cartoon #smallbusiness #newyearseve",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "price war",
+  "small business",
+  "competition",
+  "new years eve",
+  "side hustle",
+  "animation"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "delphine",
+   "name": "Delphine",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "bun",
+    "color": "#3e2723"
+   },
+   "top": {
+    "color": "#e53935",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "bow:#ffd740",
+    "scarf:#fafafa"
+   ]
+  },
+  {
+   "id": "augustin",
+   "name": "Augustin",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "curly",
+    "color": "#d84315"
+   },
+   "top": {
+    "color": "#1e88e5",
+    "pattern": "hoodie"
+   },
+   "bottom": "#4e342e",
+   "accessories": [
+    "beard:#d84315",
+    "glasses:#263238"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Two carts. One pier. Delphine sells party hats, Augustin sells party horns, and only one of them can win New Year's Eve.",
+   "scene": "pier_day",
+   "cast": [
+    "delphine",
+    "augustin"
+   ],
+   "shot": "W",
+   "acts": {
+    "delphine": "hips",
+    "augustin": "cross"
+   },
+   "face": {
+    "delphine": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "augustin": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Delphine believes in winning. If there is one customer on this pier, he is wearing her hat.",
+   "shot": "delphine",
+   "props": {
+    "delphine": "party_hat"
+   },
+   "face": {
+    "delphine": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Augustin believes there's enough pier for everybody. Delphine has done the math. There isn't.",
+   "shot": "augustin",
+   "props": {
+    "augustin": "noisemaker"
+   },
+   "face": {
+    "augustin": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "On Monday, Delphine cut her hats to three dollars. On Tuesday, Augustin cut his horns to two, so she wouldn't feel lonely.",
+   "shot": "TWO",
+   "who": [
+    "delphine",
+    "augustin"
+   ],
+   "acts": {
+    "delphine": "point",
+    "augustin": "point"
+   },
+   "face": {
+    "delphine": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "augustin": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "By Tuesday night, a hat cost one dollar, a horn cost fifty cents, and neither of them could afford lunch.",
+   "shot": "W",
+   "acts": {
+    "delphine": "facepalm",
+    "augustin": "shrug"
+   },
+   "face": {
+    "delphine": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "augustin": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "That night they both went to the party store for more stock, and met in the same aisle, pretending not to see each other.",
+   "scene": "party_store",
+   "shot": "W",
+   "acts": {
+    "delphine": "cross",
+    "augustin": "cross"
+   },
+   "face": {
+    "delphine": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "augustin": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Delphine bought the pointiest hats in the shop. Augustin bought the loudest horns. Both paid full price. It hurt.",
+   "shot": "TWO",
+   "who": [
+    "delphine",
+    "augustin"
+   ],
+   "props": {
+    "delphine": "party_hat",
+    "augustin": "noisemaker"
+   },
+   "face": {
+    "delphine": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "augustin": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "The confetti cannon kept puffing confetti right between them. Neither of them blinked.",
+   "shot": "W",
+   "face": {
+    "delphine": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "augustin": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "delphine",
+    "augustin"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "New Year's Eve Eve. The pier was packed, and nobody was buying. Everybody was waiting for a show.",
+   "scene": "pier_dusk",
+   "shot": "W",
+   "face": {
+    "delphine": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "augustin": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So Delphine danced to sell hats, and Augustin danced to sell horns, each one trying to out-dance the other.",
+   "shot": "W",
+   "acts": {
+    "delphine": "arms_up",
+    "augustin": "arms_up"
+   },
+   "face": {
+    "delphine": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "augustin": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The crowd went wild. Not for the hats. Not for the horns. For the dance-off.",
+   "shot": "W",
+   "at": {
+    "delphine": 40,
+    "augustin": 1040
+   },
+   "face": {
+    "delphine": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "augustin": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 14
+  },
+  {
+   "spk": "nar",
+   "text": "Somewhere in the middle, they did the exact same move at the exact same time, and the whole pier begged for more.",
+   "shot": "W",
+   "at": {
+    "delphine": 40,
+    "augustin": 1040
+   },
+   "acts": {
+    "delphine": "arms_up",
+    "augustin": "arms_up"
+   },
+   "face": {
+    "delphine": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "augustin": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "jump": [
+    "delphine",
+    "augustin"
+   ],
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Now everybody wanted a hat and a horn, from the two dancers. Together.",
+   "shot": "TWO",
+   "who": [
+    "delphine",
+    "augustin"
+   ],
+   "props": {
+    "delphine": "party_hat",
+    "augustin": "noisemaker"
+   },
+   "face": {
+    "delphine": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "augustin": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Delphine looked at her cart. Then at his. Then, very slowly, she started pushing.",
+   "shot": "delphine",
+   "acts": {
+    "delphine": "think"
+   },
+   "face": {
+    "delphine": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "On New Year's Eve, there was one big cart on the pier, two owners, and a crowd cheering for both of them.",
+   "scene": "pier_night",
+   "shot": "W",
+   "at": {
+    "delphine": -60,
+    "augustin": 1140
+   },
+   "acts": {
+    "delphine": "wave",
+    "augustin": "wave"
+   },
+   "face": {
+    "delphine": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "augustin": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "They sold out by nine. Every hat, every horn, and nobody asked for a discount.",
+   "scene": "pier_night_sold",
+   "shot": "W",
+   "at": {
+    "delphine": -60,
+    "augustin": 1140
+   },
+   "acts": {
+    "delphine": "arms_up",
+    "augustin": "arms_up"
+   },
+   "face": {
+    "delphine": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "augustin": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Then Delphine counted. Augustin had sold one more than she had. The price war is over. The dance war starts in January.",
+   "shot": "W",
+   "at": {
+    "delphine": -60,
+    "augustin": 1140
+   },
+   "acts": {
+    "delphine": "hips"
+   },
+   "face": {
+    "delphine": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "augustin": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}
