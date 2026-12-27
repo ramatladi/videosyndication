@@ -212,14 +212,6 @@
    "jump": true
   },
   {
-   "spk": "earl",
-   "text": "I know wearing. I've been wearing. What's the other one?",
-   "scene": "cozy_home",
-   "shot": "TWO",
-   "emotion": "worried",
-   "gesture": "think"
-  },
-  {
    "spk": "priya",
    "text": "Wearing is you right now. Zipped to the chin. Indoors. Next to a fire.",
    "scene": "cozy_home",
@@ -341,14 +333,6 @@
    }
   },
   {
-   "spk": "priya",
-   "text": "Now stop, turn, and look back at me. Like a mystery.",
-   "scene": "snowy_street",
-   "shot": "TWO",
-   "emotion": "happy",
-   "gesture": "talk"
-  },
-  {
    "spk": "earl",
    "text": "Is that Mister Dominguez? He's waving at me.",
    "scene": "snowy_street",
@@ -389,31 +373,15 @@
    }
   },
   {
-   "spk": "priya",
-   "text": "He's fine, Mister Dominguez. He's a mystery now.",
-   "scene": "snowy_street",
-   "shot": "TWO",
-   "emotion": "laugh",
-   "gesture": "hold"
-  },
-  {
    "spk": "hector",
    "text": "Thirty years on this street. I have never seen that zipper down.",
    "scene": "snowy_street",
-   "shot": "CU",
+   "shot": "W",
    "emotion": "surprised",
    "gesture": "arms_up",
-   "after": "record_scratch"
-  },
-  {
-   "spk": "earl",
-   "text": "The zipper has seen a lot today.",
-   "scene": "snowy_street",
-   "shot": "W",
-   "emotion": "neutral",
-   "gesture": "shrug",
+   "after": "record_scratch",
    "react": {
-    "hector": "laugh",
+    "earl": "neutral",
     "priya": "laugh"
    }
   },
@@ -532,42 +500,6 @@
    "gesture": "heart"
   },
   {
-   "spk": "priya",
-   "text": "Why that coat?",
-   "scene": "park",
-   "shot": "TWO",
-   "emotion": "neutral",
-   "gesture": "think"
-  },
-  {
-   "spk": "earl",
-   "text": "She said it made me look like a man who fixes your car for free.",
-   "scene": "park",
-   "shot": "CU",
-   "emotion": "laugh",
-   "gesture": "shrug"
-  },
-  {
-   "spk": "priya",
-   "text": "Did you fix cars?",
-   "scene": "park",
-   "shot": "TWO",
-   "emotion": "surprised",
-   "gesture": "talk"
-  },
-  {
-   "spk": "earl",
-   "text": "Never. People kept asking anyway.",
-   "scene": "park",
-   "shot": "CU",
-   "emotion": "laugh",
-   "gesture": "facepalm",
-   "after": "rimshot",
-   "react": {
-    "priya": "laugh"
-   }
-  },
-  {
    "spk": "earl",
    "text": "She styled it too, you know. Collar up. Sleeves pushed. Every Sunday.",
    "scene": "park",
@@ -623,14 +555,6 @@
    }
   },
   {
-   "spk": "priya",
-   "text": "Two? Where's the other one?",
-   "scene": "cozy_home",
-   "shot": "TWO",
-   "emotion": "surprised",
-   "gesture": "shrug"
-  },
-  {
    "spk": "earl",
    "text": "In the closet. Thirty one years. She said, one is for whoever is cold.",
    "scene": "cozy_home",
@@ -641,14 +565,6 @@
    "react": {
     "rachel": "cry"
    }
-  },
-  {
-   "spk": "rachel",
-   "text": "He never let anybody touch it. Not even me.",
-   "scene": "cozy_home",
-   "shot": "CU",
-   "emotion": "sad",
-   "gesture": "heart"
   },
   {
    "spk": "priya",
