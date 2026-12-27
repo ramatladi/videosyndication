@@ -33,7 +33,7 @@ def font(name, size):
     p = os.path.join(FONTS, name)
     if not os.path.exists(p) and name in FONT_URLS:      # fonts are gitignored: fetch on a fresh clone
         import subprocess; os.makedirs(FONTS, exist_ok=True)
-        subprocess.run(['curl', '-sSLf', '-o', p, FONT_URLS[name]], check=True)
+        subprocess.run(['curl', '-sSLf', '--retry', '5', '-o', p, FONT_URLS[name]], check=True)
     return ImageFont.truetype(p, size)
 
 

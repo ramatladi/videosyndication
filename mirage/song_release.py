@@ -175,7 +175,7 @@ def build(a):
     if err: print('REFUSED:', *err, sep='\n - '); sys.exit(2)
     if spec.get('source'):
         src = base + '.gen.mp3'
-        subprocess.run(['curl', '-sSLf', '-o', src, spec['source']['audio_url']], check=True)
+        subprocess.run(['curl', '-sSLf', '--retry', '5', '-o', src, spec['source']['audio_url']], check=True)
         r = subprocess.run([sys.executable, os.path.join(HERE, 'gen_master.py'), src, base + '.master.wav', base + '.meta.json', '--style', spec['style']],
                            capture_output=True, text=True)
         if r.returncode: raise SystemExit((r.stdout + r.stderr).strip()[-400:])

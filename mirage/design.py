@@ -71,7 +71,7 @@ def font(name, size):
     p = os.path.join(FONT_DIR, name)
     if not os.path.exists(p):
         os.makedirs(FONT_DIR, exist_ok=True)
-        subprocess.run(['curl', '-sSLf', '-o', p, FONT_URLS[name]], check=True)
+        subprocess.run(['curl', '-sSLf', '--retry', '5', '-o', p, FONT_URLS[name]], check=True)
     return ImageFont.truetype(p, size)
 
 

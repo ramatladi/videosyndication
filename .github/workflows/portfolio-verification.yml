@@ -24,3 +24,5 @@ jobs:
           python -m pip install --quiet pillow numpy cairocffi
           python -B -m unittest discover -s onlynerds
           python -B -m unittest -v test_captions
+      - name: Test that a passing download fault does not end a song build
+        run: python -B -m unittest -v mirage/test_font_download.py mirage/test_hiphoprnb.py

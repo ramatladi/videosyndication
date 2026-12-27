@@ -42,7 +42,7 @@ def written_lines(lyrics):
 
 def load_words(src):
     if re.match(r'https?://', src):
-        d = json.loads(subprocess.run(['curl', '-sSLf', src], capture_output=True, check=True).stdout)
+        d = json.loads(subprocess.run(['curl', '-sSLf', '--retry', '5', src], capture_output=True, check=True).stdout)
     else:
         d = json.load(open(src))
     ws = d['words'] if isinstance(d, dict) else d
