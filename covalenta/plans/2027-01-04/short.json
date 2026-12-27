@@ -1,0 +1,130 @@
+{
+ "format": "short",
+ "kicker": "Home help",
+ "title": "What to ask a house cleaner",
+ "thumb": "Ask a house cleaner this",
+ "icon": "broom",
+ "seo_title": "How to Hire a House Cleaner: 5 Questions to Ask First",
+ "summary": "How to hire a house cleaner: ask what is included, who brings the supplies, who will come, what happens if something breaks, and how keys and access are handled.",
+ "keywords": [
+  "how to hire a house cleaner",
+  "house cleaning tips",
+  "questions to ask a cleaner",
+  "cleaning service",
+  "house cleaner near me",
+  "home cleaning checklist"
+ ],
+ "hook": "Letting someone clean your home takes trust. Ask these five questions first.",
+ "scenes": [
+  {
+   "type": "doc",
+   "say": "One. What is included? Do not guess. Ask about the oven, the inside of the fridge, the windows, and the laundry.",
+   "params": {
+    "title": "What is included?",
+    "icon": "clipboard-text",
+    "lines": [
+     {
+      "label": "Oven",
+      "value": "ask",
+      "cue": "the oven",
+      "mark": ""
+     },
+     {
+      "label": "Inside the fridge",
+      "value": "ask",
+      "cue": "the fridge",
+      "mark": ""
+     },
+     {
+      "label": "Windows",
+      "value": "ask",
+      "cue": "the windows",
+      "mark": ""
+     },
+     {
+      "label": "Laundry",
+      "value": "ask",
+      "cue": "the laundry",
+      "mark": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Two. Who brings the supplies? Tell them about pets, children, and any surface that needs special care, like natural stone.",
+   "params": {
+    "icon": "drop",
+    "around": [
+     "broom",
+     "house",
+     "users"
+    ],
+    "text": "Who brings the supplies?",
+    "cue": "Who brings"
+   }
+  },
+  {
+   "type": "ask",
+   "say": "Three. Will the same person come each time? A good answer is a name, and a plan for sick days. Be careful if it is, whoever we can find.",
+   "params": {
+    "question": "Will the same person come each time?",
+    "good": "A name, and a backup plan",
+    "good_cue": "A good answer",
+    "bad": "“Whoever we can find”",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "compare",
+   "say": "Four. What if something breaks? Ask if they are insured. Agree to tell each other the same day, and put away anything you could not replace.",
+   "params": {
+    "left": {
+     "title": "Ask and agree",
+     "good": true,
+     "items": [
+      "Ask about insurance",
+      "Tell each other the same day"
+     ],
+     "cues": [
+      "insured",
+      "the same day"
+     ]
+    },
+    "right": {
+     "title": "Before they come",
+     "good": true,
+     "items": [
+      "Put away what you can’t replace"
+     ],
+     "cues": [
+      "put away"
+     ]
+    }
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Five. How will they get in? Agree on keys, codes, and alarms. And change the code if you stop using the service.",
+   "params": {
+    "icon": "key",
+    "around": [
+     "door",
+     "lock",
+     "shield-check"
+    ],
+    "text": "Agree on keys and codes",
+    "cue": "Agree on keys"
+   }
+  },
+  {
+   "type": "big",
+   "say": "Then try one visit before you book every week. Walk through the rooms together, and say what you liked, and what you would change.",
+   "params": {
+    "value": "1",
+    "label": "trial visit before you commit",
+    "cue": "one visit"
+   }
+  }
+ ]
+}

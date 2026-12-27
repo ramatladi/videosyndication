@@ -1,0 +1,290 @@
+{
+ "format": "long",
+ "kicker": "For professionals",
+ "title": "When customers ask for free extras",
+ "thumb": "Stop working for free",
+ "icon": "prohibit",
+ "seo_title": "Scope Creep: What to Do When a Customer Wants Free Extras",
+ "summary": "What scope creep is and how contractors and service professionals can handle it: a clear estimate, a friendly way to answer, when to say yes, how to price the extra and how to put it in writing.",
+ "keywords": [
+  "scope creep",
+  "customer wants extra work",
+  "contractor change order",
+  "how to say no to customers",
+  "contractor business tips",
+  "small business advice",
+  "difficult customers"
+ ],
+ "hook": "While you're here, could you just. Every professional knows those words. One small favor becomes five, and soon you are working for free. Here is how to handle it, and keep the customer happy.",
+ "scenes": [
+  {
+   "type": "hero",
+   "chapter": "What scope creep is",
+   "say": "It has a name. Scope creep. The job slowly grows, but the price stays the same. Usually, nobody is trying to cheat you. The customer simply does not know where the job ends, because nobody showed them.",
+   "params": {
+    "icon": "trend-up",
+    "around": [
+     "clock",
+     "coins",
+     "hammer",
+     "question"
+    ],
+    "text": "The job grows. The price doesn’t.",
+    "cue": "the price stays"
+   }
+  },
+  {
+   "type": "shares",
+   "chapter": "Why small favors cost you",
+   "say": "And small things add up. In this example, you planned a day of work. Then came a shelf, a door, and a bit of paint. The extra time was never paid, and tomorrow's customer is waiting.",
+   "params": {
+    "heading": "Where the day went",
+    "icon": "clock",
+    "items": [
+     {
+      "label": "Work you priced",
+      "pct": 60,
+      "cue": "you planned",
+      "show": false
+     },
+     {
+      "label": "Extras nobody priced",
+      "pct": 40,
+      "cue": "a shelf",
+      "show": false
+     }
+    ],
+    "note": "Example only"
+   }
+  },
+  {
+   "type": "doc",
+   "chapter": "Prevent it in the estimate",
+   "say": "So start before the job does. Your estimate should say what is included. It should say what is not. And add one line about changes. Extra work is priced, and approved, before it starts.",
+   "params": {
+    "title": "Your estimate",
+    "icon": "file-text",
+    "lines": [
+     {
+      "label": "Included",
+      "value": "listed clearly",
+      "cue": "what is included",
+      "mark": "check"
+     },
+     {
+      "label": "Not included",
+      "value": "listed too",
+      "cue": "what is not",
+      "mark": "check"
+     },
+     {
+      "label": "Changes",
+      "value": "priced first",
+      "cue": "Extra work is priced",
+      "mark": "check"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Then walk through it together on the first day. Two minutes is enough. Stand in the room, point, and say it out loud. Here is what we are doing today, and here is what we are not. Now the edges of the job are clear to both of you, and any new request stands out.",
+   "params": {
+    "icon": "handshake",
+    "around": [
+     "list-checks",
+     "house",
+     "clock"
+    ],
+    "text": "Walk through it on day one",
+    "cue": "walk through it"
+   }
+  },
+  {
+   "type": "compare",
+   "chapter": "What to say",
+   "say": "When the question comes, watch your first words. Sure, no problem, sounds kind, but it gives your time away. A flat no sounds cold. Try this instead. Happy to help. Let me price that for you.",
+   "params": {
+    "heading": "Your first words matter",
+    "left": {
+     "title": "Avoid",
+     "good": false,
+     "items": [
+      "“Sure, no problem”",
+      "A flat no"
+     ],
+     "cues": [
+      "Sure, no problem",
+      "A flat no"
+     ]
+    },
+    "right": {
+     "title": "Try this",
+     "good": true,
+     "items": [
+      "“Happy to help. Let me price that.”"
+     ],
+     "cues": [
+      "Happy to help"
+     ]
+    }
+   }
+  },
+  {
+   "type": "hero",
+   "say": "That answer is friendly, and it is honest. You did not refuse. You simply said the work has a value, and that you want to be fair to both of you. And many customers will simply say, oh, of course. If they decide they do not want to pay for it, that is fine too. You just saved yourself an hour.",
+   "params": {
+    "icon": "chats",
+    "around": [
+     "handshake",
+     "thumbs-up",
+     "receipt"
+    ],
+    "text": "Friendly, and honest",
+    "cue": "friendly, and it is honest"
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "How to price it",
+   "say": "Next, work it out quickly. How much time will it take? What materials do you need? Will it move the finish date? Then give them one clear price, and the new date. Do it before you pick up a tool, because after the work is done, it is much harder to ask.",
+   "params": {
+    "heading": "Price the extra",
+    "items": [
+     {
+      "icon": "clock",
+      "text": "Time",
+      "cue": "How much time"
+     },
+     {
+      "icon": "package",
+      "text": "Materials",
+      "cue": "What materials"
+     },
+     {
+      "icon": "calendar",
+      "text": "The new date",
+      "cue": "the finish date"
+     },
+     {
+      "icon": "receipt",
+      "text": "One clear price",
+      "cue": "one clear price"
+     }
+    ]
+   }
+  },
+  {
+   "type": "ask",
+   "chapter": "Get a yes in writing",
+   "say": "Get a yes in writing. It can be a short message. Extra shelf, this price, finished on Thursday. Is that okay? A good answer is a clear yes that you can save. Be careful with a nod in the hallway. Nobody remembers it the same way, and that is how arguments start.",
+   "params": {
+    "question": "Extra shelf, this price, by Thursday. OK?",
+    "good": "A written yes you can save",
+    "good_cue": "A good answer",
+    "bad": "A nod in the hallway",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "When to say yes",
+   "say": "Should you ever do it for free? Sometimes. If it takes a few minutes, it is safe, and it is work you are allowed to do, it can be a nice touch. But say that it is a gift, and say it with a smile.",
+   "params": {
+    "heading": "When a free extra is fine",
+    "icon": "thumbs-up",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "clock",
+      "text": "It takes a few minutes",
+      "cue": "a few minutes"
+     },
+     {
+      "icon": "shield-check",
+      "text": "It’s safe",
+      "cue": "it is safe"
+     },
+     {
+      "icon": "identification-card",
+      "text": "You’re allowed to do it",
+      "cue": "you are allowed"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Then put it on the invoice anyway, with no charge next to it. The customer sees what they received. And they understand that next time, it may have a price.",
+   "params": {
+    "icon": "receipt",
+    "around": [
+     "star",
+     "coins",
+     "check-circle"
+    ],
+    "text": "Show the gift on the invoice",
+    "cue": "on the invoice"
+   }
+  },
+  {
+   "type": "compare",
+   "chapter": "When to say no",
+   "say": "And sometimes the answer should be no. If the work needs a license you do not hold, or it would not be safe, do not do it, for any price. Say so kindly, and suggest they call the right professional. They will trust you more for it.",
+   "params": {
+    "left": {
+     "title": "Say no to",
+     "good": false,
+     "items": [
+      "Work you’re not licensed for",
+      "Anything unsafe"
+     ],
+     "cues": [
+      "needs a license",
+      "would not be safe"
+     ]
+    },
+    "right": {
+     "title": "Then",
+     "good": true,
+     "items": [
+      "Suggest the right professional"
+     ],
+     "cues": [
+      "suggest they call"
+     ]
+    }
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "Quick recap",
+   "say": "So, remember the pattern. Be clear at the start. Stay friendly. Price it. And get it in writing. You keep the customer, you keep your evening, and the next job starts on time.",
+   "params": {
+    "heading": "Keep the customer, and your time",
+    "items": [
+     {
+      "icon": "file-text",
+      "text": "Be clear",
+      "cue": "Be clear"
+     },
+     {
+      "icon": "chats",
+      "text": "Stay friendly",
+      "cue": "Stay friendly"
+     },
+     {
+      "icon": "receipt",
+      "text": "Price it",
+      "cue": "Price it"
+     },
+     {
+      "icon": "signature",
+      "text": "Get it in writing",
+      "cue": "get it in writing"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,320 @@
+{
+ "format": "long",
+ "kicker": "Before you sign",
+ "title": "What a renovation contract needs",
+ "thumb": "Don’t sign without these",
+ "icon": "signature",
+ "seo_title": "Home Renovation Contract: What to Check Before You Sign",
+ "summary": "What a home renovation contract should include: who you are hiring, the full scope, the price and payments, dates, changes, permits, insurance, warranties and how either side can end it. General guidance, not legal advice.",
+ "keywords": [
+  "home renovation contract",
+  "contractor contract",
+  "what should a contractor contract include",
+  "remodeling contract",
+  "construction contract",
+  "contractor agreement",
+  "home renovation tips"
+ ],
+ "hook": "The contractor is friendly, the price is good, and there is a pen in your hand. Stop there. Here is what to check before you sign a renovation contract.",
+ "scenes": [
+  {
+   "type": "doc",
+   "chapter": "1. Who you are hiring",
+   "say": "Start at the top. Who are you hiring? You want the legal name of the business. A real address. A phone number. And the license number, if your area requires one. Look that number up before you go any further. Your state or local licensing office can help.",
+   "params": {
+    "title": "Contract",
+    "icon": "file-text",
+    "lines": [
+     {
+      "label": "Business name",
+      "value": "the legal one",
+      "cue": "the legal name",
+      "mark": "check"
+     },
+     {
+      "label": "Address",
+      "value": "a real one",
+      "cue": "A real address",
+      "mark": "check"
+     },
+     {
+      "label": "Phone",
+      "value": "listed",
+      "cue": "A phone number",
+      "mark": "check"
+     },
+     {
+      "label": "License",
+      "value": "if required",
+      "cue": "the license number",
+      "mark": "check"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "2. The work",
+   "say": "Next, the work itself. A single line like, remodel kitchen, protects nobody. The contract should describe the job in detail, or have the scope of work attached. If it was promised out loud, it belongs on the page.",
+   "params": {
+    "icon": "clipboard-text",
+    "around": [
+     "hammer",
+     "chats",
+     "pencil-ruler"
+    ],
+    "text": "If it was promised, write it down",
+    "cue": "belongs on the page"
+   }
+  },
+  {
+   "type": "compare",
+   "chapter": "3. The materials",
+   "say": "The same goes for materials. White tile could mean almost anything. Ask for the brand, the model, the size, and the color. Then nobody can swap in something cheaper, and call it the same. If you have not chosen yet, ask what amount the price allows for it.",
+   "params": {
+    "heading": "Name the materials",
+    "left": {
+     "title": "Too vague",
+     "good": false,
+     "items": [
+      "“White tile”"
+     ],
+     "cues": [
+      "White tile"
+     ]
+    },
+    "right": {
+     "title": "Clear",
+     "good": true,
+     "items": [
+      "Brand and model",
+      "Size and color"
+     ],
+     "cues": [
+      "the brand",
+      "the size"
+     ]
+    }
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "4. The money",
+   "say": "Now the money. Look for the total price. Look for each payment, and what must be finished before you pay it. Never agree to pay everything up front. Some places also limit how large a deposit can be.",
+   "params": {
+    "heading": "The money",
+    "icon": "coins",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "receipt",
+      "text": "The total price",
+      "cue": "the total price"
+     },
+     {
+      "icon": "list-checks",
+      "text": "What each payment is for",
+      "cue": "each payment"
+     },
+     {
+      "icon": "prohibit",
+      "text": "Never everything up front",
+      "cue": "Never agree"
+     },
+     {
+      "icon": "scales",
+      "text": "Deposit limits in some places",
+      "cue": "how large a deposit"
+     }
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "5. The dates",
+   "say": "Then the dates. When does the work start? When should it finish? And what happens if it runs late? Delays are normal in construction. Silence is not. So agree on how, and how soon, they will tell you.",
+   "params": {
+    "heading": "The dates",
+    "items": [
+     {
+      "icon": "flag",
+      "text": "Start date",
+      "cue": "work start"
+     },
+     {
+      "icon": "calendar-check",
+      "text": "Finish date",
+      "cue": "should it finish"
+     },
+     {
+      "icon": "clock",
+      "text": "What if it’s late?",
+      "cue": "runs late"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "6. Changes",
+   "say": "Find the part about changes. It should say that any extra work is priced, and approved by you in writing, before it begins. If that part is missing, ask for it to be added.",
+   "params": {
+    "icon": "note-pencil",
+    "around": [
+     "receipt",
+     "signature",
+     "warning"
+    ],
+    "text": "Changes: priced and approved first",
+    "cue": "priced, and approved"
+   }
+  },
+  {
+   "type": "ask",
+   "chapter": "7. Permits and insurance",
+   "say": "Who gets the permits? A good answer is that the contractor does, and that the contract says so. Be careful if you are asked to get them yourself. That can be a sign the contractor is not licensed for the job.",
+   "params": {
+    "question": "Who gets the permits?",
+    "good": "“We do. It’s in the contract.”",
+    "good_cue": "A good answer",
+    "bad": "“You should get them yourself”",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "points",
+   "say": "Check who pays if something goes wrong. Ask for proof of liability insurance, and workers' compensation for injured workers. And ask how you will know that suppliers and other trades were paid. In some places, a supplier or subcontractor who was not paid can put a claim on your home, called a lien.",
+   "params": {
+    "heading": "If something goes wrong",
+    "icon": "umbrella",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "umbrella",
+      "text": "Liability insurance",
+      "cue": "liability insurance"
+     },
+     {
+      "icon": "first-aid",
+      "text": "Workers’ compensation",
+      "cue": "injured workers"
+     },
+     {
+      "icon": "truck",
+      "text": "Proof that suppliers were paid",
+      "cue": "suppliers and"
+     }
+    ]
+   }
+  },
+  {
+   "type": "doc",
+   "chapter": "8. Warranty",
+   "say": "Read the warranty. What does it cover? For how long? Who do you call? And what would cancel it? A promise like, we stand behind our work, is nice to hear. A date and a phone number are better.",
+   "params": {
+    "title": "Warranty",
+    "icon": "certificate",
+    "lines": [
+     {
+      "label": "What it covers",
+      "value": "written down",
+      "cue": "What does it",
+      "mark": "check"
+     },
+     {
+      "label": "How long",
+      "value": "a clear end date",
+      "cue": "how long",
+      "mark": "check"
+     },
+     {
+      "label": "Who to call",
+      "value": "a name and number",
+      "cue": "Who do you",
+      "mark": "check"
+     },
+     {
+      "label": "What cancels it",
+      "value": "written down",
+      "cue": "what would cancel",
+      "mark": "check"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "9. Ending the contract",
+   "say": "And know how it can end. Look for how either side can stop the contract, and what is owed if they do. In the United States, a federal rule may give you three business days to cancel some contracts signed at home. But it does not cover every job, so ask before you sign.",
+   "params": {
+    "icon": "door",
+    "around": [
+     "calendar",
+     "scales",
+     "file-text"
+    ],
+    "text": "Know how to get out",
+    "cue": "how it can end"
+   }
+  },
+  {
+   "type": "compare",
+   "chapter": "Before you sign",
+   "say": "Before you sign, look for blanks. Fill them in, or cross them out. Then keep the contract for a day or two, and read it slowly. For a big project, pay a lawyer to read it too. That is a small cost next to a bad contract.",
+   "params": {
+    "left": {
+     "title": "Never",
+     "good": false,
+     "items": [
+      "Sign with blanks"
+     ],
+     "cues": [
+      "look for blanks"
+     ]
+    },
+    "right": {
+     "title": "Instead",
+     "good": true,
+     "items": [
+      "Take a day or two to read it",
+      "Ask a lawyer, for a big project"
+     ],
+     "cues": [
+      "keep the contract",
+      "pay a lawyer"
+     ]
+    }
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "Quick recap",
+   "say": "So, check who, what, how much, and when. Check what happens if things change, or go wrong. Then sign, and keep your own copy somewhere safe. An hour of reading now can save you months of arguing later.",
+   "params": {
+    "heading": "Before you sign",
+    "items": [
+     {
+      "icon": "user-check",
+      "text": "Who and what",
+      "cue": "check who"
+     },
+     {
+      "icon": "coins",
+      "text": "How much, and when",
+      "cue": "how much"
+     },
+     {
+      "icon": "warning",
+      "text": "If things change",
+      "cue": "things change"
+     },
+     {
+      "icon": "file-text",
+      "text": "Keep your copy",
+      "cue": "your own copy"
+     }
+    ]
+   }
+  }
+ ]
+}

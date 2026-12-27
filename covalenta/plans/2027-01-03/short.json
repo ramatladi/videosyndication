@@ -1,0 +1,140 @@
+{
+ "format": "short",
+ "kicker": "For professionals",
+ "title": "5 things on an invoice that gets paid",
+ "thumb": "Get your invoice paid faster",
+ "icon": "receipt",
+ "seo_title": "How to Write an Invoice That Gets Paid Faster",
+ "summary": "How to write an invoice that gets paid faster: send it the same day, describe the work, show one total and one due date, make paying easy and send a friendly reminder.",
+ "keywords": [
+  "how to write an invoice",
+  "get paid faster",
+  "invoice tips",
+  "contractor invoice",
+  "small business tips",
+  "invoice reminder"
+ ],
+ "hook": "Still waiting to be paid? Your invoice might be the problem. Here is how to fix it.",
+ "scenes": [
+  {
+   "type": "hero",
+   "say": "Send it fast. The best day to send an invoice is the day you finish, while the customer is still happy with the work.",
+   "params": {
+    "icon": "rocket-launch",
+    "around": [
+     "calendar-check",
+     "envelope",
+     "thumbs-up"
+    ],
+    "text": "Send it the day you finish",
+    "cue": "the day you finish"
+   }
+  },
+  {
+   "type": "doc",
+   "say": "Then make it clear. Give it a number. Say what you did, and where. Show what was already paid. Then one total, and a real due date.",
+   "params": {
+    "title": "Invoice",
+    "icon": "receipt",
+    "lines": [
+     {
+      "label": "Number",
+      "value": "for your records",
+      "cue": "a number",
+      "mark": "check"
+     },
+     {
+      "label": "The work",
+      "value": "what and where",
+      "cue": "what you did",
+      "mark": "check"
+     },
+     {
+      "label": "Already paid",
+      "value": "the deposit",
+      "cue": "already paid",
+      "mark": "check"
+     },
+     {
+      "label": "Total",
+      "value": "one number",
+      "cue": "one total",
+      "mark": "check"
+     },
+     {
+      "label": "Due",
+      "value": "a real date",
+      "cue": "a real due date",
+      "mark": "check"
+     }
+    ]
+   }
+  },
+  {
+   "type": "compare",
+   "say": "Look at that due date. Due on receipt is easy to ignore. Due Friday, January eighth, is not.",
+   "params": {
+    "left": {
+     "title": "Easy to ignore",
+     "good": false,
+     "items": [
+      "“Due on receipt”"
+     ],
+     "cues": [
+      "Due on receipt"
+     ]
+    },
+    "right": {
+     "title": "Hard to miss",
+     "good": true,
+     "items": [
+      "“Due Friday, January 8”"
+     ],
+     "cues": [
+      "Due Friday"
+     ]
+    }
+   }
+  },
+  {
+   "type": "points",
+   "say": "Make it easy to pay. Put your payment details on the page. Offer more than one way. And give a number to call with questions.",
+   "params": {
+    "heading": "Make it easy to pay",
+    "icon": "credit-card",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "bank",
+      "text": "Payment details on the page",
+      "cue": "payment details"
+     },
+     {
+      "icon": "credit-card",
+      "text": "More than one way",
+      "cue": "more than one way"
+     },
+     {
+      "icon": "phone",
+      "text": "A number to call",
+      "cue": "a number to call"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "If the date passes, send a short, friendly reminder the next day, and attach the invoice again. Often, they simply forgot, so stay polite.",
+   "params": {
+    "icon": "envelope",
+    "around": [
+     "clock",
+     "calendar",
+     "chats"
+    ],
+    "text": "Send a friendly reminder",
+    "cue": "friendly reminder"
+   }
+  }
+ ]
+}
