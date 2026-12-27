@@ -116,10 +116,16 @@ def _cards(R, t, p, reveal):
     opts = [str(x) for x in (p.get("options") or [])][:4]
     ans = int(p.get("answer", -1))
     # a long question on a phone card wraps to four lines: slightly smaller, so it never touches the countdown ring
-    q_size = 0.058 if wide else (0.062 if len(p.get("question", "")) <= 42 else 0.050)
+    qlen = len(p.get("question", ""))
+    q_size = 0.058 if wide else (0.062 if qlen <= 42 else (0.050 if qlen <= 80 else 0.042))
     # extra lines grow upwards too: sit a long question a little lower for a clear gap under the ring
     tall = len(p.get("question", "")) > (80 if wide else 42)
     q_y = (0.36 if tall else 0.35) if wide else (0.284 if tall else 0.275)
+    # a very long question on a phone card (over 80 characters, five or six lines) sits lower, under the ring,
+    # and the answers move down with it so nothing overlaps
+    very_long = not wide and qlen > 80
+    if very_long:
+        q_y = 0.305
     # R.cx already centres phone cards on the safe area, so x = 0.5 (not 0.45) keeps text off its left edge
     R.screen_text(p.get("question", ""), 0.5, q_y, q_size,
                   "white", N.grow(t, 0.1, 0.5), pill=False, weight="Bold", max_width=0.84 if wide else 0.62)
@@ -136,7 +142,7 @@ def _cards(R, t, p, reveal):
         elif wide:
             x, y, mw = (0.29 if i % 2 == 0 else 0.71), (0.56 if i < 2 else 0.73), 0.4
         else:
-            x, y, mw = 0.5, 0.41 + 0.088 * i, 0.74
+            x, y, mw = 0.5, (0.445 if very_long else 0.41) + (0.08 if very_long else 0.088) * i, 0.74
         color = "white"
         if reveal:
             color = "green" if i == ans else "grey"

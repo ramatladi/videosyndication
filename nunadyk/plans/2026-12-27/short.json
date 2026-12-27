@@ -1,0 +1,100 @@
+{
+ "format": "short",
+ "audience": "working",
+ "date": "2026-12-27",
+ "subjects": [
+  "work",
+  "work"
+ ],
+ "title": "The two-minute rule for small jobs",
+ "seo_title": "The Two-Minute Rule: David Allen's Getting Things Done Tip for Small Jobs, Fact and Quiz",
+ "hook": "Got a small job that takes less than two minutes? Here is a simple rule for it.",
+ "summary": "Work facts: the two-minute rule from David Allen's Getting Things Done method. If a task that needs doing will take less than two minutes, do it straight away, because writing it down and coming back to it later would take longer than just finishing it. Small replies and quick filing are good examples. Then try a quick quiz question.",
+ "keywords": [
+  "two minute rule",
+  "David Allen two minute rule",
+  "Getting Things Done",
+  "productivity tips",
+  "work facts",
+  "general knowledge quiz",
+  "did you know facts",
+  "fun facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-27/",
+ "sources": [
+  {
+   "name": "Getting Things Done",
+   "url": "https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "a new task",
+     "under two minutes?",
+     "do it now"
+    ],
+    "label": "the two-minute rule"
+   },
+   "say": "In his Getting Things Done method, David Allen suggests a simple rule. If a task that needs doing will take less than two minutes, do it straight away."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "write it down",
+    "right": "do it now",
+    "middle": "vs",
+    "left_value": 2,
+    "right_value": 1
+   },
+   "say": "Why? Writing it down and coming back to it later would take longer than just finishing it there and then."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     1,
+     1
+    ],
+    "labels": [
+     "a short reply",
+     "quick filing"
+    ],
+    "hide_values": true,
+    "label": "under two minutes"
+   },
+   "say": "Small replies and quick filing are good examples. Now, a quick question for you."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Under David Allen's two-minute rule, what should you do with a task that takes less than two minutes?",
+    "options": [
+     "Do it now",
+     "Add it to a list",
+     "Hand it to someone else",
+     "Leave it for Friday"
+    ],
+    "answer": 0
+   },
+   "say": "Question 0. Under David Allen's two-minute rule, what should you do with a task that takes less than two minutes? Is it do it now, add it to a list, hand it to someone else, or leave it for Friday? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Under David Allen's two-minute rule, what should you do with a task that takes less than two minutes?",
+    "options": [
+     "Do it now",
+     "Add it to a list",
+     "Hand it to someone else",
+     "Leave it for Friday"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is Do it now. If it takes less than two minutes, tracking it would take longer than doing it, so do it straight away."
+  }
+ ]
+}

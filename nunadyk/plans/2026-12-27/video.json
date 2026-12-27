@@ -1,0 +1,371 @@
+{
+ "format": "long",
+ "audience": "high-school",
+ "date": "2026-12-27",
+ "subjects": [
+  "history",
+  "culture",
+  "money",
+  "history",
+  "culture",
+  "money",
+  "music",
+  "literature"
+ ],
+ "title": "The last ancient Wonder, Ethiopia's 13 months and the Big Five notes",
+ "seo_title": "History, Culture and Money Facts: the Great Pyramid, Ethiopia's Calendar and the Big Five, Plus a Quiz",
+ "hook": "Which is the only one of the Seven Wonders still standing? Which country has thirteen months in its year? And which animals are on South Africa's banknotes? Three facts, then a five-question quiz!",
+ "summary": "History, culture and money facts with a general knowledge quiz: the Great Pyramid of Giza in Egypt, built as a tomb for the pharaoh Khufu around 2550 BC and first about 147 metres tall, is the only one of the ancient Seven Wonders of the World still standing; Ethiopia's calendar has 13 months, 12 of 30 days and a short 13th month of 5 days (6 in a leap year), and runs 7 to 8 years behind the Gregorian calendar; and every South African banknote shows one of the Big Five: rhino on the R10, elephant on the R20, lion on the R50, Cape buffalo on the R100 and leopard on the R200. Then try a five-question quiz.",
+ "keywords": [
+  "Seven Wonders of the World",
+  "Great Pyramid of Giza facts",
+  "Ethiopian calendar 13 months",
+  "South African banknotes Big Five",
+  "history facts",
+  "money facts",
+  "general knowledge quiz",
+  "did you know facts",
+  "fun facts and quiz"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-27/",
+ "sources": [
+  {
+   "name": "Archaeology Magazine",
+   "url": "https://archaeology.org/issues/online/collection/great-pyramid-of-giza/secrets-of-the-seven-wonders/"
+  },
+  {
+   "name": "timeanddate.com",
+   "url": "https://www.timeanddate.com/calendar/ethiopia-calendar.html"
+  },
+  {
+   "name": "South African Reserve Bank",
+   "url": "https://www.resbank.co.za/en/home/what-we-do/banknotes-and-coin/Banknotes"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "Seven Wonders",
+    "right": "still standing",
+    "middle": "today",
+    "left_value": 2,
+    "right_value": 1
+   },
+   "say": "Fact one is about history. Long ago, the ancient Greeks made a list of the Seven Wonders of the World. Today, only one of those seven wonders is still standing.",
+   "chapter": "The Seven Wonders"
+  },
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": 29.98,
+      "lon": 31.13,
+      "label": "Giza, Egypt"
+     }
+    ]
+   },
+   "say": "It is also the oldest wonder on the list: the Great Pyramid of Giza, in Egypt. It is the only one of the seven that is left.",
+   "chapter": "The Great Pyramid of Giza"
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "linear",
+    "x_start": "2550 BC",
+    "x_label": "today",
+    "y_label": "years",
+    "markers": [
+     {
+      "x": 0.04,
+      "label": "Khufu's reign"
+     },
+     {
+      "x": 0.96,
+      "label": "today"
+     }
+    ]
+   },
+   "say": "It was built as a tomb for a pharaoh called Khufu, who reigned around two thousand five hundred and fifty BC. That is more than four and a half thousand years ago.",
+   "chapter": "A tomb for Khufu"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "147 m",
+    "label": "first height"
+   },
+   "say": "When it was first built, the Great Pyramid stood about one hundred and forty-seven metres tall.",
+   "chapter": "147 metres tall"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "Great Pyramid",
+    "right": "the other six",
+    "middle": "gone",
+    "left_value": 2,
+    "right_value": 1,
+    "right_count": 6
+   },
+   "say": "Think about that. The other six wonders are all gone, but the Great Pyramid has stood for thousands of years, and it is still there today.",
+   "chapter": "The last one left"
+  },
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": 9.03,
+      "lon": 38.74,
+      "label": "Ethiopia"
+     }
+    ]
+   },
+   "say": "Fact two is about culture, and it takes us to Ethiopia. Ethiopia uses its very own calendar, and that calendar has thirteen months!",
+   "chapter": "Ethiopia's calendar"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     30,
+     5
+    ],
+    "labels": [
+     "each of 12 months",
+     "13th month"
+    ],
+    "unit": "days",
+    "label": "days in a month"
+   },
+   "say": "Twelve of those months have thirty days each. Then comes a short thirteenth month of just five days, or six days in a leap year.",
+   "chapter": "Thirteen months"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "365 days",
+    "label": "a normal year"
+   },
+   "say": "Let us add it up. Twelve months of thirty days make three hundred and sixty days. Add the five days of the short month, and you get three hundred and sixty-five days, just like a normal year. In a leap year, it is three hundred and sixty-six.",
+   "chapter": "Adding up the days"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "Ethiopian",
+    "right": "Gregorian",
+    "middle": "7 to 8 years",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "It also counts the years from a different starting date. So the Ethiopian calendar runs seven to eight years behind the Gregorian calendar, which most of the world uses.",
+   "chapter": "Seven to eight years behind"
+  },
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": -28.5,
+      "lon": 24.7,
+      "label": "South Africa"
+     }
+    ]
+   },
+   "say": "Fact three is about money, here in South Africa. Every South African banknote shows one of the Big Five animals on the back.",
+   "chapter": "The Big Five banknotes"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "labels": [
+     "R10 rhino",
+     "R20 elephant",
+     "R50 lion",
+     "R100 buffalo",
+     "R200 leopard"
+    ],
+    "hide_values": true,
+    "label": "note value"
+   },
+   "say": "The ten rand note has a rhino, and the twenty rand note has an elephant. The fifty rand note has a lion, the one hundred rand note has a Cape buffalo, and the two hundred rand note has a leopard.",
+   "chapter": "Which animal on which note"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "R10 rhino",
+    "right": "R200 leopard",
+    "middle": "tell apart",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "It is a quick way to tell the notes apart when you are counting cash. So next time you hold a banknote, turn it over and see which animal it shows. Now it is quiz time! Five questions: three about today's facts and two bonus questions. Keep count of your score.",
+   "chapter": "Quick to tell apart"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "For which pharaoh was the Great Pyramid of Giza built?",
+    "options": [
+     "Khufu",
+     "Tutankhamun",
+     "Ramesses II",
+     "Cleopatra"
+    ],
+    "answer": 0
+   },
+   "say": "Question one. For which pharaoh was the Great Pyramid of Giza built? Is it Khufu, Tutankhamun, Ramesses the Second, or Cleopatra? Have a think.",
+   "chapter": "Question 1: the Great Pyramid"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "For which pharaoh was the Great Pyramid of Giza built?",
+    "options": [
+     "Khufu",
+     "Tutankhamun",
+     "Ramesses II",
+     "Cleopatra"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is Khufu. The Great Pyramid was built as the tomb of Khufu, who reigned in the twenty-sixth century BC.",
+   "chapter": "Question 1: the Great Pyramid"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "How many months are there in the Ethiopian calendar?",
+    "options": [
+     "10",
+     "12",
+     "14",
+     "13"
+    ],
+    "answer": 3
+   },
+   "say": "Question two. How many months are there in the Ethiopian calendar? Is it ten, twelve, fourteen, or thirteen? Have a think.",
+   "chapter": "Question 2: Ethiopia's calendar"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "How many months are there in the Ethiopian calendar?",
+    "options": [
+     "10",
+     "12",
+     "14",
+     "13"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is thirteen. It has twelve months of thirty days, plus a thirteenth month of five or six days.",
+   "chapter": "Question 2: Ethiopia's calendar"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which animal is on the back of the South African R200 banknote?",
+    "options": [
+     "Lion",
+     "Leopard",
+     "Rhino",
+     "Elephant"
+    ],
+    "answer": 1
+   },
+   "say": "Question three. Which animal is on the back of the South African R200 banknote? Is it a lion, a leopard, a rhino, or an elephant? Have a think.",
+   "chapter": "Question 3: the R200 note"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which animal is on the back of the South African R200 banknote?",
+    "options": [
+     "Lion",
+     "Leopard",
+     "Rhino",
+     "Elephant"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is Leopard. The two hundred rand note shows a leopard. The lion is on the fifty rand note.",
+   "chapter": "Question 3: the R200 note"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "How many strings does a standard guitar have?",
+    "options": [
+     "Four",
+     "Five",
+     "Six",
+     "Eight"
+    ],
+    "answer": 2
+   },
+   "say": "Question four, a bonus about music! How many strings does a standard guitar have? Is it four, five, six, or eight? Have a think.",
+   "chapter": "Question 4: music"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "How many strings does a standard guitar have?",
+    "options": [
+     "Four",
+     "Five",
+     "Six",
+     "Eight"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is Six. A standard guitar has six strings, from the thick low E string to the thin high E string.",
+   "chapter": "Question 4: music"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Who wrote the novel To Kill a Mockingbird?",
+    "options": [
+     "John Steinbeck",
+     "Mark Twain",
+     "Maya Angelou",
+     "Harper Lee"
+    ],
+    "answer": 3
+   },
+   "say": "Last question, a bonus about books! Who wrote the novel To Kill a Mockingbird? Is it John Steinbeck, Mark Twain, Maya Angelou, or Harper Lee? Have a think.",
+   "chapter": "Question 5: books"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Who wrote the novel To Kill a Mockingbird?",
+    "options": [
+     "John Steinbeck",
+     "Mark Twain",
+     "Maya Angelou",
+     "Harper Lee"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is Harper Lee. Harper Lee's To Kill a Mockingbird was published in 1960. So, how many did you get right?",
+   "chapter": "Question 5: books"
+  }
+ ]
+}
