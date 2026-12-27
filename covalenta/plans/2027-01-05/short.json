@@ -1,0 +1,108 @@
+{
+ "format": "short",
+ "kicker": "Repair or replace",
+ "title": "Old AC or furnace: fix it or replace it?",
+ "thumb": "Fix it or replace it?",
+ "icon": "thermometer",
+ "seo_title": "Repair or Replace Your AC or Furnace? How to Decide",
+ "summary": "Should you repair or replace your air conditioner or furnace? Look at its age, how often it breaks and your energy bills, check for duct problems, and ask for both prices before you decide.",
+ "keywords": [
+  "repair or replace AC",
+  "repair or replace furnace",
+  "HVAC replacement",
+  "when to replace furnace",
+  "air conditioner repair",
+  "how to hire an HVAC contractor"
+ ],
+ "hook": "Your heating or cooling just broke. Should you fix it, or replace it? Check these four things first.",
+ "scenes": [
+  {
+   "type": "steps",
+   "say": "Start with age. Energy Star says to think about replacing an air conditioner or heat pump after ten years, and a furnace after fifteen. Not sure how old yours is? Ask the technician.",
+   "params": {
+    "heading": "Start with age",
+    "items": [
+     {
+      "icon": "fan",
+      "tag": "AC or heat pump",
+      "text": "More than 10 years",
+      "cue": "ten years"
+     },
+     {
+      "icon": "fire",
+      "tag": "Furnace",
+      "text": "More than 15 years",
+      "cue": "fifteen"
+     },
+     {
+      "icon": "question",
+      "tag": "Not sure?",
+      "text": "Ask the technician",
+      "cue": "Ask the technician"
+     }
+    ]
+   }
+  },
+  {
+   "type": "points",
+   "say": "Age is not everything. Has it needed repairs again and again? Are your energy bills going up? Together, those signs point to a new one.",
+   "params": {
+    "heading": "Two more signs",
+    "icon": "warning",
+    "tone": "warn",
+    "items": [
+     {
+      "icon": "wrench",
+      "text": "Repairs again and again",
+      "cue": "again and again"
+     },
+     {
+      "icon": "chart-line-up",
+      "text": "Rising energy bills",
+      "cue": "energy bills"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "But if only some rooms are too hot or too cold, the machine may not be the problem. It could be leaky ducts, or poor insulation. Ask them to check.",
+   "params": {
+    "icon": "house-line",
+    "around": [
+     "thermometer",
+     "fan",
+     "wall",
+     "magnifying-glass"
+    ],
+    "text": "It may be the ducts, not the unit",
+    "cue": "leaky ducts"
+   }
+  },
+  {
+   "type": "ask",
+   "say": "Then ask, can you price the repair, and the replacement? A good answer gives you both, in writing, and explains the choice. Be careful if replacing it today is the only option.",
+   "params": {
+    "question": "Can you price both options?",
+    "good": "Both prices, in writing",
+    "good_cue": "A good answer",
+    "bad": "“Replace it today, or nothing”",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "hero",
+   "say": "One safety note. If you smell gas, or a carbon monoxide alarm sounds, get outside first. Then call 911 or the gas company.",
+   "params": {
+    "icon": "warning",
+    "around": [
+     "fire",
+     "phone",
+     "door"
+    ],
+    "text": "Gas smell or CO alarm? Get out, then call.",
+    "cue": "get outside first"
+   }
+  }
+ ]
+}

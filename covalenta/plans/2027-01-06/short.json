@@ -1,0 +1,112 @@
+{
+ "format": "short",
+ "kicker": "For professionals",
+ "title": "How to answer a bad review",
+ "thumb": "Got a bad review? Do this",
+ "icon": "star",
+ "seo_title": "How to Respond to a Bad Review (With an Example)",
+ "summary": "How to respond to a bad review as a small business: wait before you type, thank them, stick to the facts, offer to talk, fix the problem, and never fake or buy your way out of it.",
+ "keywords": [
+  "how to respond to a bad review",
+  "bad review response example",
+  "negative review",
+  "small business tips",
+  "online reviews",
+  "contractor reviews"
+ ],
+ "hook": "One star. It hurts. But your next customers will read your reply, so make it a good one.",
+ "scenes": [
+  {
+   "type": "hero",
+   "say": "First, wait. Do not type while you are angry. Check your notes, and find out what really happened.",
+   "params": {
+    "icon": "hourglass",
+    "around": [
+     "clock",
+     "note-pencil",
+     "magnifying-glass"
+    ],
+    "text": "Wait before you type",
+    "cue": "First, wait"
+   }
+  },
+  {
+   "type": "steps",
+   "say": "Then keep it short. Thank them. Say sorry that it went wrong. And offer to talk.",
+   "params": {
+    "heading": "Keep it short",
+    "items": [
+     {
+      "icon": "handshake",
+      "text": "Thank them",
+      "cue": "Thank them"
+     },
+     {
+      "icon": "chat-circle-text",
+      "text": "Say sorry it went wrong",
+      "cue": "Say sorry"
+     },
+     {
+      "icon": "phone",
+      "text": "Offer to talk",
+      "cue": "offer to talk"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "It can sound like this. Thank you for telling us. We are sorry the door still sticks. Please call us, and we will come back and look at it.",
+   "params": {
+    "icon": "chats",
+    "around": [
+     "door",
+     "phone",
+     "wrench"
+    ],
+    "text": "“Please call us. We’ll come back.”",
+    "cue": "Please call us"
+   }
+  },
+  {
+   "type": "points",
+   "say": "Do not argue. Do not share private details about the customer. And never post fake reviews to push it down. In the United States, that breaks federal rules.",
+   "params": {
+    "heading": "What never to do",
+    "icon": "prohibit",
+    "tone": "cross",
+    "items": [
+     {
+      "icon": "chats",
+      "text": "Argue",
+      "cue": "Do not argue"
+     },
+     {
+      "icon": "lock",
+      "text": "Share private details",
+      "cue": "private details"
+     },
+     {
+      "icon": "star",
+      "text": "Post fake reviews",
+      "cue": "fake reviews"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Last, fix the problem. Then keep asking all your customers for honest reviews, and not only the happy ones.",
+   "params": {
+    "icon": "wrench",
+    "around": [
+     "star",
+     "users",
+     "thumbs-up"
+    ],
+    "text": "Fix it, then ask every customer",
+    "cue": "all your customers"
+   }
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "format": "long",
+ "kicker": "Moving guide",
+ "title": "How to choose a moving company",
+ "thumb": "Don’t get trapped by a mover",
+ "icon": "truck",
+ "seo_title": "How to Choose a Moving Company and Avoid a Moving Scam",
+ "summary": "How to choose a moving company in the United States: get written estimates after an inspection, check the U.S. DOT number, understand binding and non-binding estimates, choose your protection, spot red flags and check your delivery.",
+ "keywords": [
+  "how to choose a moving company",
+  "moving company scams",
+  "moving estimate",
+  "long distance movers",
+  "binding moving estimate",
+  "moving tips",
+  "questions to ask movers"
+ ],
+ "hook": "You are about to put everything you own into a stranger's truck. So let's make sure it is the right truck. Here is how to choose a mover, step by step.",
+ "scenes": [
+  {
+   "type": "hero",
+   "chapter": "Which rules apply",
+   "say": "This guide is for moves from one state to another, in the United States. Federal rules cover those. If you are moving inside one state, that state sets the rules, so check them first.",
+   "params": {
+    "icon": "map-pin",
+    "around": [
+     "truck",
+     "house",
+     "scales"
+    ],
+    "text": "Moving to another state?",
+    "cue": "from one state"
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "1. Get written estimates",
+   "say": "Start with written estimates from several movers. Ask each one to look at what you own, in person, or by video. A price from someone who has not seen your things is only a guess. And you may pay for that guess later.",
+   "params": {
+    "heading": "Get real estimates",
+    "items": [
+     {
+      "icon": "receipt",
+      "text": "Ask several movers",
+      "cue": "several movers"
+     },
+     {
+      "icon": "camera",
+      "text": "Let them see your things",
+      "cue": "in person"
+     },
+     {
+      "icon": "warning",
+      "text": "No look? It’s a guess",
+      "cue": "only a guess"
+     }
+    ]
+   }
+  },
+  {
+   "type": "doc",
+   "chapter": "2. Look up the mover",
+   "say": "Next, look up the mover. To move you to another state, a company needs a federal DOT number. Search for it on the website of the Federal Motor Carrier Safety Administration. You can see if they are allowed to move you, if they are insured, and their history of complaints.",
+   "params": {
+    "title": "Look up the mover",
+    "icon": "magnifying-glass",
+    "lines": [
+     {
+      "label": "U.S. DOT number",
+      "value": "ask for it",
+      "cue": "a company needs",
+      "mark": ""
+     },
+     {
+      "label": "Allowed to move you?",
+      "value": "check",
+      "cue": "allowed to move",
+      "mark": ""
+     },
+     {
+      "label": "Insured?",
+      "value": "check",
+      "cue": "insured",
+      "mark": ""
+     },
+     {
+      "label": "Complaints?",
+      "value": "read them",
+      "cue": "complaints",
+      "mark": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "ask",
+   "say": "Ask, are you the mover, or a broker? A broker finds a mover for you, and may never touch your boxes. A good answer is clear, and names the company with the truck. Be careful if they avoid the question.",
+   "params": {
+    "question": "Are you the mover, or a broker?",
+    "good": "A clear answer, and the mover’s name",
+    "good_cue": "A good answer",
+    "bad": "They avoid the question",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "compare",
+   "chapter": "3. Know your estimate",
+   "say": "Now, the estimate. There are two kinds. With a binding estimate, you pay the price that was agreed, unless you add things, or the job changes. With a non-binding one, the final price can move. But at delivery, they cannot ask for more than ten percent above the estimate, unless you added services, or the job turned out harder than planned.",
+   "params": {
+    "heading": "Two kinds of estimate",
+    "left": {
+     "title": "Binding",
+     "good": true,
+     "items": [
+      "The price that was agreed"
+     ],
+     "cues": [
+      "a binding estimate"
+     ]
+    },
+    "right": {
+     "title": "Non-binding",
+     "good": true,
+     "items": [
+      "The price can change",
+      "At delivery: up to 10% more"
+     ],
+     "cues": [
+      "a non-binding",
+      "ten percent"
+     ]
+    }
+   }
+  },
+  {
+   "type": "hero",
+   "say": "One detail matters here. A non-binding estimate can still end higher than that. The rest is billed later. So before you sign, ask what could push the price up. Stairs, a long walk to the truck, or a piano nobody mentioned are common reasons.",
+   "params": {
+    "icon": "question",
+    "around": [
+     "receipt",
+     "calendar",
+     "coins"
+    ],
+    "text": "Ask what could push the price up",
+    "cue": "what could push"
+   }
+  },
+  {
+   "type": "compare",
+   "chapter": "4. Choose your protection",
+   "say": "Then choose your protection. With full value protection, the mover must repair, replace, or pay for what is lost or damaged. It costs more. The option with no extra cost is called released value. It pays only sixty cents per pound, for each item. You only get it if you sign for it, so read before you sign. A twenty-five pound television would get you fifteen dollars.",
+   "params": {
+    "heading": "If something breaks",
+    "left": {
+     "title": "Full value",
+     "good": true,
+     "items": [
+      "Repair, replace, or pay",
+      "Costs more"
+     ],
+     "cues": [
+      "must repair",
+      "costs more"
+     ]
+    },
+    "right": {
+     "title": "Released value",
+     "good": false,
+     "items": [
+      "60 cents per pound, per item"
+     ],
+     "cues": [
+      "sixty cents"
+     ]
+    }
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "5. Red flags",
+   "say": "Know the red flags. They want a large deposit, or cash, before the move. They will not look at your things. They answer the phone with just, movers, and no company name. Or they ask you to sign papers with blanks in them.",
+   "params": {
+    "heading": "Moving red flags",
+    "icon": "flag",
+    "tone": "warn",
+    "items": [
+     {
+      "icon": "coins",
+      "text": "A large deposit, or cash first",
+      "cue": "a large deposit"
+     },
+     {
+      "icon": "magnifying-glass",
+      "text": "They won’t look at your things",
+      "cue": "will not look"
+     },
+     {
+      "icon": "phone",
+      "text": "No company name",
+      "cue": "no company name"
+     },
+     {
+      "icon": "file-text",
+      "text": "Papers with blanks",
+      "cue": "blanks in them"
+     }
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "6. Moving day",
+   "say": "On moving day, slow down for the paperwork. Read the list of everything they load. Check that it matches, and that damage is described fairly. Keep your copy with you, and not in the truck. And carry medicine, documents, and jewelry yourself. List anything very valuable in writing.",
+   "params": {
+    "heading": "On moving day",
+    "items": [
+     {
+      "icon": "list-checks",
+      "text": "Read the list",
+      "cue": "Read the list"
+     },
+     {
+      "icon": "magnifying-glass",
+      "text": "Check it matches",
+      "cue": "it matches"
+     },
+     {
+      "icon": "file-text",
+      "text": "Keep your copy",
+      "cue": "Keep your copy"
+     },
+     {
+      "icon": "key",
+      "text": "Carry valuables yourself",
+      "cue": "carry medicine"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "7. Delivery",
+   "say": "When the truck arrives, check your things before you sign for them. Write down anything that is missing, or broken. And take photos. Do not sign a paper that says the mover has no more responsibility.",
+   "params": {
+    "icon": "package",
+    "around": [
+     "camera",
+     "note-pencil",
+     "warning"
+    ],
+    "text": "Check first, then sign",
+    "cue": "before you sign"
+   }
+  },
+  {
+   "type": "big",
+   "say": "If something is wrong, make your claim in writing. For a move between states, you have nine months from delivery to do it. But do not wait. Do it that week, while the photos and the facts are fresh.",
+   "params": {
+    "value": "9",
+    "label": "months to make a written claim",
+    "cue": "nine months"
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "Quick recap",
+   "say": "So, get estimates from people who have seen your things. Look up the number. Choose your protection on purpose. And check everything before you sign.",
+   "params": {
+    "heading": "Choosing a mover",
+    "items": [
+     {
+      "icon": "receipt",
+      "text": "Real estimates",
+      "cue": "get estimates"
+     },
+     {
+      "icon": "magnifying-glass",
+      "text": "Look up the number",
+      "cue": "Look up"
+     },
+     {
+      "icon": "umbrella",
+      "text": "Choose protection",
+      "cue": "Choose your"
+     },
+     {
+      "icon": "signature",
+      "text": "Check, then sign",
+      "cue": "check everything"
+     }
+    ]
+   }
+  }
+ ]
+}
