@@ -1,0 +1,354 @@
+{
+ "format": "long",
+ "kicker": "Hiring guide",
+ "title": "How to hire a plumber",
+ "thumb": "Ask this before the work starts",
+ "icon": "pipe-wrench",
+ "seo_title": "How to Hire a Plumber: What to Ask Before Work Starts",
+ "summary": "How to hire a plumber step by step: what to do first in an emergency, what to say when you call, the questions to ask about licenses and fees, what a clear quote shows, and what to check before you pay.",
+ "keywords": [
+  "how to hire a plumber",
+  "questions to ask a plumber",
+  "plumber near me",
+  "plumber cost",
+  "emergency plumber",
+  "plumbing quote",
+  "how to find a good plumber"
+ ],
+ "hook": "Water on the floor is a bad time to choose a plumber. So here is how to hire one well, whether it is an emergency or a job you have planned for months.",
+ "scenes": [
+  {
+   "type": "steps",
+   "chapter": "First, in an emergency",
+   "say": "If water is pouring out right now, start here. Keep away from water that is near outlets or electrical equipment. Turn off the main water valve, if you can reach it safely. Then take photos, and call for help.",
+   "params": {
+    "heading": "If water is pouring out",
+    "items": [
+     {
+      "icon": "lightning",
+      "tag": "First",
+      "text": "Stay clear of electricity",
+      "cue": "Keep away"
+     },
+     {
+      "icon": "drop",
+      "tag": "Next",
+      "text": "Turn off the main valve",
+      "cue": "Turn off"
+     },
+     {
+      "icon": "camera",
+      "tag": "Then",
+      "text": "Take photos, then call",
+      "cue": "take photos"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Do you know where that main valve is? Find it today, while everything is dry, and show everyone who lives with you. It can save a lot of damage later.",
+   "params": {
+    "icon": "house-line",
+    "around": [
+     "drop",
+     "map-pin",
+     "users"
+    ],
+    "text": "Find your main valve today",
+    "cue": "Find it today"
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "What to say when you call",
+   "say": "Now, the call. The better you describe the problem, the better the answer you get. Say what is happening. Say where it is. Say when it started. And say what you have already tried.",
+   "params": {
+    "heading": "What to say when you call",
+    "icon": "phone",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "drop",
+      "text": "What is happening",
+      "cue": "what is happening"
+     },
+     {
+      "icon": "map-pin",
+      "text": "Where it is",
+      "cue": "where it is"
+     },
+     {
+      "icon": "clock",
+      "text": "When it started",
+      "cue": "when it started"
+     },
+     {
+      "icon": "wrench",
+      "text": "What you have tried",
+      "cue": "what you have"
+     }
+    ]
+   }
+  },
+  {
+   "type": "doc",
+   "chapter": "Ask how they charge",
+   "say": "Next, ask how they charge. Is there a service call fee, and does it come off the final price? Do they charge by the hour, or a fixed price for the job? And is it more at night, or on weekends?",
+   "params": {
+    "title": "How do you charge?",
+    "icon": "receipt",
+    "lines": [
+     {
+      "label": "Service call fee",
+      "value": "is it credited?",
+      "cue": "service call fee",
+      "mark": ""
+     },
+     {
+      "label": "By the hour",
+      "value": "or part of an hour?",
+      "cue": "by the hour",
+      "mark": ""
+     },
+     {
+      "label": "Fixed price",
+      "value": "for the whole job?",
+      "cue": "fixed price",
+      "mark": ""
+     },
+     {
+      "label": "Nights, weekends",
+      "value": "is it more?",
+      "cue": "at night",
+      "mark": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "ask",
+   "chapter": "Check the license and insurance",
+   "say": "Then ask about the license. In many areas, plumbers must hold one. A good answer is a license number, and the name it is under. You can look that up with your state or local licensing office. Be careful if they say, you don't need to worry about that.",
+   "params": {
+    "question": "What is your license number?",
+    "good": "A number, and the name on it",
+    "good_cue": "A good answer",
+    "bad": "“You don’t need to worry about that”",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "points",
+   "say": "Ask for proof of insurance too. If a pipe bursts during the work, or a worker is hurt in your home, you want to know who pays. For bigger jobs, ask to see the certificate itself.",
+   "params": {
+    "heading": "Why insurance matters",
+    "icon": "umbrella",
+    "tone": "plain",
+    "items": [
+     {
+      "icon": "drop",
+      "text": "Damage to your home",
+      "cue": "a pipe bursts"
+     },
+     {
+      "icon": "first-aid",
+      "text": "An injured worker",
+      "cue": "a worker is hurt"
+     },
+     {
+      "icon": "certificate",
+      "text": "Ask for the certificate",
+      "cue": "For bigger jobs"
+     }
+    ]
+   }
+  },
+  {
+   "type": "compare",
+   "chapter": "What a clear quote shows",
+   "say": "For anything bigger than a small repair, get more than one quote. And read what each quote says. Replace water heater, one price, tells you very little. A clear quote names the model, the labor, the old unit being taken away, and any permit.",
+   "params": {
+    "heading": "Which quote tells you more?",
+    "left": {
+     "title": "Too vague",
+     "good": false,
+     "items": [
+      "“Replace water heater”"
+     ],
+     "cues": [
+      "Replace water heater"
+     ]
+    },
+    "right": {
+     "title": "Clear",
+     "good": true,
+     "items": [
+      "Model named",
+      "Labor listed",
+      "Old unit removed",
+      "Permit, if needed"
+     ],
+     "cues": [
+      "names the model",
+      "the labor",
+      "the old unit",
+      "any permit"
+     ]
+    }
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "The question people forget",
+   "say": "Here is a question many people forget. Who repairs the wall? Reaching a pipe can mean cutting into drywall, or lifting tile. Often, closing it up again is not in the plumber's price. So ask before anyone starts cutting.",
+   "params": {
+    "icon": "wall",
+    "around": [
+     "hammer",
+     "paint-roller",
+     "question",
+     "receipt"
+    ],
+    "text": "Who repairs the wall?",
+    "cue": "Who repairs"
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "If they find something new",
+   "say": "Now the work begins, and they find something new. That happens. Pipes are hidden. But the order matters. They stop. They show you the problem. They give you a price. And you say yes, before they continue.",
+   "params": {
+    "heading": "If they find something new",
+    "items": [
+     {
+      "icon": "prohibit",
+      "text": "They stop",
+      "cue": "They stop"
+     },
+     {
+      "icon": "magnifying-glass",
+      "text": "They show you",
+      "cue": "They show"
+     },
+     {
+      "icon": "receipt",
+      "text": "They give a price",
+      "cue": "They give"
+     },
+     {
+      "icon": "thumbs-up",
+      "text": "You say yes",
+      "cue": "you say yes"
+     }
+    ]
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "Before you pay",
+   "say": "Before you pay, take five minutes together. Run the water, and look for drips. Flush the toilets. Check that hot water is hot. And ask them to show you how to shut off anything new. If something is not right, say so now, while they are still there.",
+   "params": {
+    "heading": "Before you pay",
+    "icon": "list-checks",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "drop",
+      "text": "Run water, look for drips",
+      "cue": "Run the water"
+     },
+     {
+      "icon": "toilet",
+      "text": "Flush the toilets",
+      "cue": "Flush"
+     },
+     {
+      "icon": "thermometer",
+      "text": "Check the hot water",
+      "cue": "hot water"
+     },
+     {
+      "icon": "key",
+      "text": "Learn the new shut-off",
+      "cue": "shut off"
+     }
+    ]
+   }
+  },
+  {
+   "type": "doc",
+   "say": "Then keep the paperwork. You want an itemized invoice, with the parts, the labor, and the guarantee in writing. Take a photo of it too. If a drip comes back next month, that page is what you will need.",
+   "params": {
+    "title": "Your invoice",
+    "icon": "file-text",
+    "lines": [
+     {
+      "label": "Parts",
+      "value": "listed",
+      "cue": "the parts",
+      "mark": "check"
+     },
+     {
+      "label": "Labor",
+      "value": "listed",
+      "cue": "the labor",
+      "mark": "check"
+     },
+     {
+      "label": "Guarantee",
+      "value": "in writing",
+      "cue": "the guarantee",
+      "mark": "check"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "The best time to look",
+   "say": "One last tip. The best time to find a plumber is before you need one. Choose someone for a small job first. If they turn up on time, explain things clearly, and leave the place clean, save that number.",
+   "params": {
+    "icon": "calendar-check",
+    "around": [
+     "phone",
+     "star",
+     "broom",
+     "clock"
+    ],
+    "text": "Find your plumber before you need one",
+    "cue": "before you need one"
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "Quick recap",
+   "say": "So, to recap. Know your main valve. Describe the problem clearly. Ask about fees and the license. Get a clear quote. And test the work before you pay.",
+   "params": {
+    "heading": "Hiring a plumber, in short",
+    "items": [
+     {
+      "icon": "drop",
+      "text": "Know your valve",
+      "cue": "Know your"
+     },
+     {
+      "icon": "chats",
+      "text": "Ask about fees and license",
+      "cue": "Ask about"
+     },
+     {
+      "icon": "receipt",
+      "text": "Get a clear quote",
+      "cue": "Get a clear"
+     },
+     {
+      "icon": "seal-check",
+      "text": "Test, then pay",
+      "cue": "test the work"
+     }
+    ]
+   }
+  }
+ ]
+}

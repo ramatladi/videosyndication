@@ -1,0 +1,329 @@
+{
+ "format": "long",
+ "kicker": "Hiring guide",
+ "title": "Roof replacement: what to ask first",
+ "thumb": "Ask your roofer this first",
+ "icon": "house-line",
+ "seo_title": "Roof Replacement: 10 Questions to Ask a Roofer Before You Sign",
+ "summary": "Ten questions to ask a roofer before a roof replacement: repair or replace, what is removed, which materials are used, how your yard is protected, what happens if it rains, what hidden damage costs and what each warranty covers.",
+ "keywords": [
+  "roof replacement questions",
+  "questions to ask a roofer",
+  "how to hire a roofer",
+  "roof replacement cost",
+  "roofing contractor",
+  "roofing estimate",
+  "storm damage roof"
+ ],
+ "hook": "A new roof is one of the biggest things you will ever buy for a home. So before you sign anything, ask these ten questions.",
+ "scenes": [
+  {
+   "type": "ask",
+   "chapter": "1. Repair or replace?",
+   "say": "One. Do I need a new roof, or a repair? A good answer comes with photos, and explains why. Be careful if you hear, trust me, it all has to go. A second opinion costs far less than a roof you did not need.",
+   "params": {
+    "question": "Do I need a new roof, or a repair?",
+    "good": "Photos, and clear reasons",
+    "good_cue": "A good answer",
+    "bad": "“Trust me, it all has to go”",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "2. Licensed and insured?",
+   "say": "Two. Are you licensed and insured for roofing here? Rules differ from place to place, so check your local ones. Ask for proof of liability insurance, and workers' compensation, which covers workers who get hurt. Roofs are high, and accidents happen.",
+   "params": {
+    "heading": "Ask for proof",
+    "icon": "shield-check",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "identification-card",
+      "text": "License, where required",
+      "cue": "licensed"
+     },
+     {
+      "icon": "umbrella",
+      "text": "Liability insurance",
+      "cue": "liability insurance"
+     },
+     {
+      "icon": "first-aid",
+      "text": "Workers’ compensation",
+      "cue": "workers' compensation"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "3. Who does the work?",
+   "say": "Three. Who will be on my roof? The person who sells you the job may not be the person who does it. Ask who runs the crew each day, and how you can reach them.",
+   "params": {
+    "icon": "users",
+    "around": [
+     "hard-hat",
+     "ladder",
+     "phone",
+     "user"
+    ],
+    "text": "Who will be on my roof?",
+    "cue": "Who will be"
+   }
+  },
+  {
+   "type": "compare",
+   "chapter": "4. Remove or cover?",
+   "say": "Four. Will you remove the old roof, or cover it? Taking it off lets the crew see the wood underneath. Going over the top may cost less now, but it can hide problems. Your local rules may also limit it. So ask which one is in the price, and why.",
+   "params": {
+    "heading": "Remove it, or cover it?",
+    "left": {
+     "title": "Take it off",
+     "good": true,
+     "items": [
+      "Shows the wood underneath"
+     ],
+     "cues": [
+      "see the wood"
+     ]
+    },
+    "right": {
+     "title": "Go over it",
+     "good": false,
+     "items": [
+      "Can hide problems"
+     ],
+     "cues": [
+      "hide problems"
+     ]
+    }
+   }
+  },
+  {
+   "type": "doc",
+   "chapter": "5. Which materials?",
+   "say": "Five. What exactly are you putting up there? The quote should name the main covering, with the manufacturer and the color. It should also list the layer below it, the metal flashing around chimneys and edges, and the ventilation.",
+   "params": {
+    "title": "Roof quote",
+    "icon": "receipt",
+    "lines": [
+     {
+      "label": "Covering",
+      "value": "brand and color",
+      "cue": "main covering",
+      "mark": "check"
+     },
+     {
+      "label": "Underlayment",
+      "value": "named",
+      "cue": "the layer below",
+      "mark": "check"
+     },
+     {
+      "label": "Flashing",
+      "value": "chimneys, edges",
+      "cue": "flashing",
+      "mark": "check"
+     },
+     {
+      "label": "Ventilation",
+      "value": "listed",
+      "cue": "ventilation",
+      "mark": "check"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "6. What about hidden damage?",
+   "say": "Six. What if you find rotten wood? Nobody can see it all until the old roof is off. So agree on a price now, for each sheet that has to be replaced. Then it is a known cost, and not a surprise.",
+   "params": {
+    "icon": "magnifying-glass",
+    "around": [
+     "house",
+     "wall",
+     "coins",
+     "warning"
+    ],
+    "text": "Agree on a price for hidden damage",
+    "cue": "agree on a price"
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "7. What if it rains?",
+   "say": "Seven. What happens if it rains? Roofing takes time, and weather changes. Ask how much of the roof they open at once. Ask how they cover it overnight. And ask who pays if water gets in.",
+   "params": {
+    "heading": "What if it rains?",
+    "items": [
+     {
+      "icon": "house-line",
+      "tag": "Ask",
+      "text": "How much is open at once?",
+      "cue": "how much of the roof"
+     },
+     {
+      "icon": "umbrella",
+      "tag": "Ask",
+      "text": "How is it covered at night?",
+      "cue": "how they cover"
+     },
+     {
+      "icon": "drop",
+      "tag": "Ask",
+      "text": "Who pays if water gets in?",
+      "cue": "who pays"
+     }
+    ]
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "8. Protecting your home",
+   "say": "Eight. How will you protect the rest of my home? Old roofing falls. Ask how they will protect the gutters, the plants, and the driveway. And ask how they will pick up loose nails, before a child or a tire finds one.",
+   "params": {
+    "heading": "Protect everything below",
+    "icon": "tree",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "house",
+      "text": "Gutters",
+      "cue": "the gutters"
+     },
+     {
+      "icon": "tree",
+      "text": "Plants",
+      "cue": "the plants"
+     },
+     {
+      "icon": "car",
+      "text": "Driveway",
+      "cue": "the driveway"
+     },
+     {
+      "icon": "magnifying-glass",
+      "text": "Loose nails",
+      "cue": "loose nails"
+     }
+    ]
+   }
+  },
+  {
+   "type": "doc",
+   "chapter": "9. Which warranties?",
+   "say": "Nine. What do the warranties cover? There are often two. The manufacturer covers the materials. The roofer covers the work. They are not the same promise. Ask how long each one lasts, and what would cancel it.",
+   "params": {
+    "title": "Two warranties",
+    "icon": "certificate",
+    "lines": [
+     {
+      "label": "Manufacturer’s",
+      "value": "the materials",
+      "cue": "The manufacturer",
+      "mark": "check"
+     },
+     {
+      "label": "The roofer’s",
+      "value": "the work",
+      "cue": "The roofer",
+      "mark": "check"
+     },
+     {
+      "label": "How long?",
+      "value": "ask for both",
+      "cue": "how long",
+      "mark": "check"
+     },
+     {
+      "label": "What cancels it?",
+      "value": "ask for both",
+      "cue": "what would cancel",
+      "mark": "check"
+     }
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "10. How do I pay?",
+   "say": "Ten. How do I pay? Do not pay the whole price up front. A fair plan is a deposit, then a payment once agreed work is finished, and the last part when you have checked the job. Some places limit how big a deposit can be.",
+   "params": {
+    "heading": "How do I pay?",
+    "items": [
+     {
+      "icon": "coins",
+      "tag": "Start",
+      "text": "A deposit",
+      "cue": "a deposit"
+     },
+     {
+      "icon": "list-checks",
+      "tag": "During",
+      "text": "When agreed work is done",
+      "cue": "then a payment"
+     },
+     {
+      "icon": "seal-check",
+      "tag": "End",
+      "text": "After you check",
+      "cue": "the last part"
+     }
+    ]
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "After a storm",
+   "say": "One more warning, for after a storm. Be careful with anyone who knocks, says they can see damage, and wants a signature today. Take their card. Call your insurer yourself. And get your own quotes.",
+   "params": {
+    "heading": "After a storm",
+    "icon": "cloud",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "identification-card",
+      "text": "Take their card",
+      "cue": "Take their card"
+     },
+     {
+      "icon": "phone",
+      "text": "Call your insurer yourself",
+      "cue": "Call your insurer"
+     },
+     {
+      "icon": "receipt",
+      "text": "Get your own quotes",
+      "cue": "your own quotes"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "And please, stay off the roof yourself. Ask for photos instead. A good roofer is happy to show you what they see, before the work, and after it. Keep those photos with your contract, in case you ever need them.",
+   "params": {
+    "icon": "camera",
+    "around": [
+     "house-line",
+     "ladder",
+     "prohibit"
+    ],
+    "text": "Stay on the ground. Ask for photos.",
+    "cue": "Ask for photos"
+   }
+  },
+  {
+   "type": "big",
+   "chapter": "Before you sign",
+   "say": "Ten questions, and one evening of reading quotes. That is a small effort for something that will sit over your family for many years.",
+   "params": {
+    "value": "10",
+    "label": "questions before you sign",
+    "cue": "Ten questions"
+   }
+  }
+ ]
+}

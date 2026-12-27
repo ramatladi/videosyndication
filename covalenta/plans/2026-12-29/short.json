@@ -1,0 +1,140 @@
+{
+ "format": "short",
+ "kicker": "Know the term",
+ "title": "What is a change order?",
+ "thumb": "What is a change order?",
+ "icon": "note-pencil",
+ "seo_title": "What Is a Change Order? Avoid a Surprise Renovation Bill",
+ "summary": "What a change order is, why it matters in a renovation, and the four things it should say before you sign: what changes, the price, the extra days and both signatures.",
+ "keywords": [
+  "what is a change order",
+  "change order construction",
+  "renovation costs",
+  "contractor extra charges",
+  "home renovation tips",
+  "remodeling budget"
+ ],
+ "hook": "Your renovation has started, and you want one more thing. Here is how to stop it from wrecking your budget.",
+ "scenes": [
+  {
+   "type": "hero",
+   "say": "It is called a change order. It is a short written agreement that changes the original plan, and the price that goes with it.",
+   "params": {
+    "icon": "note-pencil",
+    "around": [
+     "file-text",
+     "hammer",
+     "coins",
+     "calendar"
+    ],
+    "text": "A written change to the plan",
+    "cue": "a short written agreement"
+   }
+  },
+  {
+   "type": "points",
+   "say": "You might ask for it, like a second sink. Or the contractor might find a problem, like rot behind a wall. Either one can change the price, so either one needs a change order.",
+   "params": {
+    "heading": "Where changes come from",
+    "icon": "note-pencil",
+    "tone": "plain",
+    "items": [
+     {
+      "icon": "user",
+      "text": "You ask: a second sink",
+      "cue": "a second sink"
+     },
+     {
+      "icon": "magnifying-glass",
+      "text": "They find: rot behind a wall",
+      "cue": "like rot"
+     }
+    ]
+   }
+  },
+  {
+   "type": "doc",
+   "say": "A good change order says four things. What is changing. What it costs. How many days it adds. And it has both signatures.",
+   "params": {
+    "title": "Change order",
+    "icon": "clipboard-text",
+    "lines": [
+     {
+      "label": "The change",
+      "value": "described",
+      "cue": "What is changing",
+      "mark": "check"
+     },
+     {
+      "label": "The cost",
+      "value": "a clear price",
+      "cue": "What it costs",
+      "mark": "check"
+     },
+     {
+      "label": "Extra time",
+      "value": "in days",
+      "cue": "How many days",
+      "mark": "check"
+     },
+     {
+      "label": "Signed",
+      "value": "by both of you",
+      "cue": "both signatures",
+      "mark": "check"
+     }
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "say": "The order matters too. First you get the price. Then you both sign. Only then does the extra work begin.",
+   "params": {
+    "heading": "Get the order right",
+    "items": [
+     {
+      "icon": "receipt",
+      "tag": "First",
+      "text": "The price",
+      "cue": "First you get"
+     },
+     {
+      "icon": "signature",
+      "tag": "Then",
+      "text": "Both sign",
+      "cue": "Then you both"
+     },
+     {
+      "icon": "hammer",
+      "tag": "Last",
+      "text": "The work begins",
+      "cue": "Only then"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "If you hear, we will sort it out at the end, stop there. The end is when surprise bills arrive. Ask for it in writing today.",
+   "params": {
+    "icon": "warning",
+    "around": [
+     "receipt",
+     "question",
+     "calendar"
+    ],
+    "text": "“We’ll sort it out at the end”",
+    "cue": "sort it out"
+   }
+  },
+  {
+   "type": "big",
+   "say": "Remember it this way. No signature, no extra work.",
+   "params": {
+    "value": "0",
+    "label": "extras without a signature",
+    "cue": "no extra work"
+   }
+  }
+ ]
+}

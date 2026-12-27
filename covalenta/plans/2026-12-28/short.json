@@ -1,0 +1,123 @@
+{
+ "format": "short",
+ "kicker": "Spot the signs",
+ "title": "Contractor red flags: 5 signs to walk away",
+ "thumb": "5 signs to walk away",
+ "icon": "warning",
+ "seo_title": "Contractor Red Flags: 5 Signs to Walk Away",
+ "summary": "Contractor red flags to know before you hire: a surprise knock at the door, leftover materials with a today-only price, full payment up front, being asked to get the permits yourself, and nothing in writing.",
+ "keywords": [
+  "contractor red flags",
+  "home repair scams",
+  "how to hire a contractor",
+  "contractor scams",
+  "bad contractor signs",
+  "home improvement scam"
+ ],
+ "hook": "If a contractor does any of these five things, slow down before you pay.",
+ "scenes": [
+  {
+   "type": "hero",
+   "say": "One. They knock on your door, and say they were just in the area. You did not call them, so you owe them nothing.",
+   "params": {
+    "icon": "door",
+    "around": [
+     "user",
+     "truck",
+     "house-line",
+     "question"
+    ],
+    "text": "“We were just in the area”",
+    "cue": "just in the area"
+   }
+  },
+  {
+   "type": "ask",
+   "say": "Two. They have materials left over from another job, and a price just for today. Ask, what if I take a week to decide? A good answer is calm, and comes with a written quote. Be careful if you hear, the deal ends today.",
+   "params": {
+    "question": "What if I take a week to decide?",
+    "good": "“Take your time. Here’s my quote.”",
+    "good_cue": "A good answer",
+    "bad": "“The deal ends today”",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "compare",
+   "say": "Three. They want all the money up front, or cash only. A fair plan ties each payment to finished work.",
+   "params": {
+    "left": {
+     "title": "Red flag",
+     "good": false,
+     "items": [
+      "All the money up front",
+      "Cash only"
+     ],
+     "cues": [
+      "all the money",
+      "cash only"
+     ]
+    },
+    "right": {
+     "title": "Fair plan",
+     "good": true,
+     "items": [
+      "Payments tied to finished work"
+     ],
+     "cues": [
+      "A fair plan"
+     ]
+    }
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Four. They ask you to get the building permits. That can be a sign that they are not licensed for the work.",
+   "params": {
+    "icon": "file-text",
+    "around": [
+     "house",
+     "identification-card",
+     "question"
+    ],
+    "text": "“Can you get the permits?”",
+    "cue": "They ask you"
+   }
+  },
+  {
+   "type": "points",
+   "say": "Five. Nothing is in writing. Before you agree, get the price, the dates, and the full scope of work on paper.",
+   "params": {
+    "heading": "Get it on paper",
+    "icon": "note-pencil",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "currency-circle-dollar",
+      "text": "The price",
+      "cue": "the price"
+     },
+     {
+      "icon": "calendar",
+      "text": "The dates",
+      "cue": "the dates"
+     },
+     {
+      "icon": "list-checks",
+      "text": "The full scope",
+      "cue": "the full scope"
+     }
+    ]
+   }
+  },
+  {
+   "type": "big",
+   "say": "See even one of these? Pause, and get another quote. A good contractor will still be there tomorrow.",
+   "params": {
+    "value": "1",
+    "label": "red flag is enough to pause",
+    "cue": "Pause"
+   }
+  }
+ ]
+}
