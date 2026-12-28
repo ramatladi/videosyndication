@@ -1,0 +1,334 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9043,
+ "slug": "bem019_s",
+ "format": "short",
+ "title": "The Last Piece",
+ "scene": "puzzle_den",
+ "target_seconds": 80,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr012.master.wav",
+ "music_offset": 30,
+ "music_bpm": 122,
+ "dilemma": "persistence (never quit until it's finished) vs balance (quit while you're happy)",
+ "youtube_title": "My aunt spent 3 days on a puzzle. The last piece was my snowman's eye ⛄ #shorts",
+ "description": "Aunt Winifred never quits, so nobody leaves until her two-thousand-piece puzzle is done. Her nephew Jasper quits while he's happy and goes outside to build a snowman.\nMoral: never quitting gets the puzzle done. Quitting while you're happy gets the fun, and sometimes the last piece.\nMusic: \"Lantern Coast\" by Saltglass Society (Mirage Tropical Records)\n\n#memes #comedy #cartoon #family #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "jigsaw puzzle",
+  "aunt",
+  "snowman",
+  "holidays",
+  "family",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "rupert",
+   "name": "Aunt Winifred",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "long",
+    "color": "#eceff1"
+   },
+   "top": {
+    "color": "#6a1b9a",
+    "pattern": "suit",
+    "pattern_color": "#ffd54f"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "glasses:#00897b",
+    "scarf:#ffd54f"
+   ]
+  },
+  {
+   "id": "marlow",
+   "name": "Jasper",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "curly",
+    "color": "#fdd835"
+   },
+   "top": {
+    "color": "#ff7043",
+    "pattern": "hoodie"
+   },
+   "bottom": "#283593",
+   "accessories": [
+    "cap:#1e88e5"
+   ]
+  },
+  {
+   "id": "noodle",
+   "name": "Noodle",
+   "kind": "animal",
+   "color": "#f5f5f5",
+   "eye": "happy",
+   "scale": 0.72,
+   "ears": "dog",
+   "inner": "#bcaaa4"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Aunt Winifred opened a two-thousand-piece puzzle the day after Christmas. Nobody leaves until it's finished.",
+   "scene": "puzzle_den",
+   "cast": [
+    "rupert",
+    "marlow"
+   ],
+   "shot": "W",
+   "acts": {
+    "rupert": "point"
+   },
+   "face": {
+    "rupert": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "marlow": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Winifred never quits. She once finished a crossword at her own wedding.",
+   "shot": "rupert",
+   "face": {
+    "rupert": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Her nephew Jasper believes in quitting while you're happy. After forty minutes and three edge pieces, he was very happy.",
+   "shot": "marlow",
+   "acts": {
+    "marlow": "arms_up"
+   },
+   "face": {
+    "marlow": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So Jasper went outside to build a snowman. Winifred called it giving up. Jasper called it fresh air.",
+   "scene": "snowman_yard",
+   "cast": [
+    "marlow",
+    "noodle"
+   ],
+   "shot": "W",
+   "acts": {
+    "marlow": "wave"
+   },
+   "face": {
+    "marlow": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Winifred didn't move for two days. She ate at the puzzle. She slept at the puzzle.",
+   "scene": "puzzle_den_night",
+   "cast": [
+    "rupert",
+    "noodle"
+   ],
+   "shot": "W",
+   "acts": {
+    "rupert": "think"
+   },
+   "face": {
+    "rupert": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "At three in the morning on day three, it was finished. All except one piece.",
+   "shot": "W",
+   "acts": {
+    "rupert": "arms_up"
+   },
+   "face": {
+    "rupert": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "noodle": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "He searched the rug. He searched the rug again. He searched the dog.",
+   "shot": "W",
+   "jump": [
+    "noodle"
+   ],
+   "acts": {
+    "rupert": "shrug"
+   },
+   "face": {
+    "rupert": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "noodle": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then Jasper came in, and asked her to come and see his snowman.",
+   "cast": [
+    "rupert",
+    "marlow"
+   ],
+   "shot": "W",
+   "acts": {
+    "marlow": "point"
+   },
+   "face": {
+    "marlow": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "rupert": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "It had a carrot nose, a big smile, and one very familiar left eye.",
+   "scene": "snowman_yard_night",
+   "shot": "W",
+   "at": {
+    "rupert": 150,
+    "marlow": 930
+   },
+   "face": {
+    "rupert": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "marlow": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "It had fallen into Jasper's hood on day one.",
+   "shot": "marlow",
+   "acts": {
+    "marlow": "shrug"
+   },
+   "face": {
+    "marlow": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Winifred danced around that snowman until she couldn't feel her feet. Partly joy. Mostly the cold.",
+   "shot": "W",
+   "at": {
+    "rupert": 100,
+    "marlow": 980
+   },
+   "face": {
+    "rupert": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "marlow": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Winifred finished the puzzle at sunrise. The last piece had spent three days outside, having the time of its life.",
+   "scene": "snowman_yard_dawn",
+   "shot": "W",
+   "at": {
+    "rupert": 150,
+    "marlow": 930
+   },
+   "face": {
+    "rupert": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "marlow": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}

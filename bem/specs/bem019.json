@@ -1,0 +1,480 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9042,
+ "slug": "bem019",
+ "format": "video",
+ "title": "Work From Home",
+ "scene": "wfh_flat",
+ "target_seconds": 135,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr013.master.wav",
+ "music_offset": 30,
+ "music_bpm": 120,
+ "dilemma": "comfort and focus (work is something you do, not somewhere you go) vs togetherness (work is wherever your people are)",
+ "youtube_title": "My coworker won the right to work from home. On Friday the whole office came over ☕",
+ "description": "Desmond has worked from home for four years, with a cat, a hoodie and the best coffee in the city. Harriet loves the office. Then the boss calls everybody back in.\nMoral: work wherever you work best. Your people will find you anyway.\nMusic: \"Sunbird Valley\" by Aurelle Vane (Mirage Tropical Records)\n\n#memes #comedy #cartoon #workfromhome #office",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "work from home",
+  "return to office",
+  "office",
+  "coworkers",
+  "coffee",
+  "animation"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "desmond",
+   "name": "Desmond",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "short",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#7986cb",
+    "pattern": "hoodie"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "beard:#1a1a1a"
+   ]
+  },
+  {
+   "id": "harriet",
+   "name": "Harriet",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "curly",
+    "color": "#ff8f00"
+   },
+   "top": {
+    "color": "#ec407a",
+    "pattern": "stripes",
+    "pattern_color": "#fff59d"
+   },
+   "bottom": "#4e342e",
+   "accessories": [
+    "scarf:#26a69a",
+    "glasses:#6a1b9a"
+   ]
+  },
+  {
+   "id": "pruitt",
+   "name": "Ms. Pruitt",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "bun",
+    "color": "#9e9e9e"
+   },
+   "top": {
+    "color": "#263238",
+    "pattern": "suit",
+    "pattern_color": "#ffb300"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "glasses:#c62828"
+   ]
+  },
+  {
+   "id": "pancake",
+   "name": "Mittens",
+   "kind": "animal",
+   "color": "#9e9e9e",
+   "eye": "happy",
+   "scale": 0.7,
+   "ears": "cat",
+   "inner": "#f8bbd0"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Desmond has worked from home for four years. His whole commute is eleven steps, with a coffee stop at step six.",
+   "scene": "wfh_flat",
+   "cast": [
+    "desmond",
+    "pancake"
+   ],
+   "shot": "W",
+   "acts": {
+    "desmond": "point"
+   },
+   "face": {
+    "desmond": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "He has a cat for a coworker, a hoodie for a uniform, and the best coffee in the city.",
+   "shot": "desmond",
+   "props": {
+    "desmond": "mug"
+   },
+   "face": {
+    "desmond": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Across town, Harriet loves the office. She knows every birthday, every plant, and which button on the coffee machine actually works.",
+   "scene": "rto_office",
+   "cast": [
+    "harriet",
+    "pruitt"
+   ],
+   "shot": "W",
+   "acts": {
+    "harriet": "arms_up"
+   },
+   "face": {
+    "harriet": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "pruitt": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then the boss, Ms. Pruitt, made an announcement. Starting Monday, everybody works in the office.",
+   "shot": "pruitt",
+   "props": {
+    "pruitt": "papers"
+   },
+   "face": {
+    "pruitt": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Monday. Desmond put on real trousers for the first time since spring, and walked into the office.",
+   "cast": [
+    "desmond",
+    "harriet"
+   ],
+   "shot": "W",
+   "face": {
+    "desmond": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "harriet": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "acts": {
+    "harriet": "wave"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Desmond believes work is something you do, not somewhere you go. Harriet believes work is wherever your people are.",
+   "shot": "TWO",
+   "who": [
+    "desmond",
+    "harriet"
+   ],
+   "acts": {
+    "desmond": "cross",
+    "harriet": "arms_up"
+   },
+   "face": {
+    "desmond": {
+     "brows": "angry",
+     "mouth": "flat"
+    },
+    "harriet": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The office coffee machine made a noise like a sad goose, and gave him a cup of hot brown water.",
+   "shot": "desmond",
+   "props": {
+    "desmond": "mug"
+   },
+   "face": {
+    "desmond": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "The heating was broken too. Harriet wrapped up in her thickest scarf and called it cozy.",
+   "shot": "harriet",
+   "face": {
+    "harriet": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "acts": {
+    "harriet": "hips"
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "By Wednesday, Desmond had a plan. He showed Ms. Pruitt a chart proving he got twice as much done at home.",
+   "cast": [
+    "desmond",
+    "pruitt"
+   ],
+   "shot": "W",
+   "props": {
+    "desmond": "papers"
+   },
+   "acts": {
+    "pruitt": "think"
+   },
+   "face": {
+    "desmond": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "pruitt": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Ms. Pruitt read it twice. Fine. Desmond could work from home.",
+   "shot": "pruitt",
+   "acts": {
+    "pruitt": "shrug"
+   },
+   "face": {
+    "pruitt": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Desmond walked home like a man who had just won the lottery.",
+   "scene": "wfh_flat",
+   "cast": [
+    "desmond",
+    "pancake"
+   ],
+   "shot": "W",
+   "jump": [
+    "desmond"
+   ],
+   "face": {
+    "desmond": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Friday morning. Coffee on, cat on the rug, not a sound. Perfect. Then the doorbell rang.",
+   "shot": "W",
+   "props": {
+    "desmond": "mug"
+   },
+   "face": {
+    "desmond": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "pancake": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "It was Harriet. And behind Harriet, the whole office.",
+   "scene": "wfh_flat_full",
+   "cast": [
+    "desmond",
+    "harriet"
+   ],
+   "shot": "W",
+   "acts": {
+    "harriet": "wave"
+   },
+   "face": {
+    "desmond": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "harriet": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The office heating was still broken, and Harriet had told everybody about his coffee.",
+   "shot": "harriet",
+   "props": {
+    "harriet": "mug"
+   },
+   "face": {
+    "harriet": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Ms. Pruitt said it was only for one day. She was already on her second cup.",
+   "cast": [
+    "desmond",
+    "pruitt"
+   ],
+   "shot": "W",
+   "props": {
+    "pruitt": "mug"
+   },
+   "acts": {
+    "desmond": "facepalm"
+   },
+   "face": {
+    "pruitt": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "desmond": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "At four o'clock Harriet put on some music, and Friday at Desmond's turned into the best office party the company ever had.",
+   "cast": [
+    "desmond",
+    "harriet"
+   ],
+   "shot": "W",
+   "at": {
+    "desmond": 40,
+    "harriet": 1040
+   },
+   "face": {
+    "desmond": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "harriet": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 14
+  },
+  {
+   "spk": "nar",
+   "text": "Desmond still works from home. So does everybody else. Every Friday. At his place.",
+   "shot": "TWO",
+   "who": [
+    "desmond",
+    "harriet"
+   ],
+   "acts": {
+    "desmond": "shrug",
+    "harriet": "arms_up"
+   },
+   "face": {
+    "desmond": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "harriet": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Desmond fought for four years to keep the office out of his home. He should have bought worse coffee.",
+   "cast": [
+    "desmond",
+    "pancake"
+   ],
+   "shot": "W",
+   "props": {
+    "desmond": "mug"
+   },
+   "face": {
+    "desmond": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}

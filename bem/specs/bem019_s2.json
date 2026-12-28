@@ -1,0 +1,282 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9044,
+ "slug": "bem019_s2",
+ "format": "short",
+ "title": "The Proposal",
+ "scene": "fold_flat",
+ "target_seconds": 75,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr017.master.wav",
+ "music_offset": 30,
+ "music_bpm": 108,
+ "dilemma": "the grand gesture (love deserves a big show) vs the simple moment (love doesn't need an audience or a budget)",
+ "youtube_title": "He planned a $3,000 New Year's Eve proposal. I asked him first, over laundry 💍 #shorts",
+ "description": "Lionel has spent three months planning the perfect New Year's Eve proposal: a boat, a violinist, fireworks. His girlfriend Bree thinks romance is folding laundry together.\nMoral: a big moment is lovely. The right moment is free.\nMusic: \"Papaya Tidepool\" by Coco Meridian (Mirage Tropical Records)\n\n#memes #comedy #cartoon #proposal #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "proposal",
+  "engagement",
+  "new years eve",
+  "couple",
+  "relationships",
+  "animation",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "lionel",
+   "name": "Lionel",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "spiky",
+    "color": "#8d6e63"
+   },
+   "top": {
+    "color": "#1565c0",
+    "pattern": "suit",
+    "pattern_color": "#e53935"
+   },
+   "bottom": "#212121",
+   "accessories": [
+    "tie:#e53935"
+   ]
+  },
+  {
+   "id": "bree",
+   "name": "Bree",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "afro",
+    "color": "#4e342e"
+   },
+   "top": {
+    "color": "#81c784",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#5d4037",
+   "accessories": [
+    "bow:#ffd740"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Lionel spent three months and three thousand dollars planning to propose at midnight on New Year's Eve.",
+   "scene": "fold_flat",
+   "cast": [
+    "lionel",
+    "bree"
+   ],
+   "shot": "W",
+   "face": {
+    "lionel": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "bree": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "He'd planned every second, and practiced kneeling on four different surfaces.",
+   "shot": "lionel",
+   "props": {
+    "lionel": "papers"
+   },
+   "face": {
+    "lionel": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "His girlfriend Bree believes love doesn't need an audience, or a budget. Her idea of romance is folding laundry together.",
+   "shot": "bree",
+   "props": {
+    "bree": "socks"
+   },
+   "face": {
+    "bree": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "On December thirtieth, Lionel was rehearsing his speech under his breath. He had folded the same sock nine times.",
+   "shot": "TWO",
+   "who": [
+    "lionel",
+    "bree"
+   ],
+   "props": {
+    "lionel": "socks"
+   },
+   "acts": {
+    "bree": "think"
+   },
+   "face": {
+    "lionel": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "bree": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So Bree put down the laundry, and asked him to marry her.",
+   "shot": "bree",
+   "face": {
+    "bree": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "acts": {
+    "bree": "arms_up"
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Lionel said yes. Then he panicked. None of it was refundable.",
+   "shot": "lionel",
+   "acts": {
+    "lionel": "facepalm"
+   },
+   "face": {
+    "lionel": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "So at midnight on New Year's Eve he did it all anyway: the boat, the violinist, the fireworks, the works.",
+   "scene": "harbor_nye",
+   "shot": "W",
+   "at": {
+    "lionel": 60,
+    "bree": 1020
+   },
+   "acts": {
+    "lionel": "arms_up"
+   },
+   "face": {
+    "lionel": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "bree": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Bree said yes again. Louder this time.",
+   "shot": "bree",
+   "face": {
+    "bree": {
+     "eye": "happy",
+     "mouth": "smile",
+     "tears": true
+    }
+   },
+   "jump": [
+    "bree"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "They danced on the dock until the fireworks ran out.",
+   "shot": "W",
+   "at": {
+    "lionel": 40,
+    "bree": 1040
+   },
+   "face": {
+    "lionel": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "bree": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Lionel paid three thousand dollars for the perfect yes. Bree still likes the first one better.",
+   "shot": "TWO",
+   "who": [
+    "lionel",
+    "bree"
+   ],
+   "acts": {
+    "bree": "hips",
+    "lionel": "shrug"
+   },
+   "face": {
+    "bree": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "lionel": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}
