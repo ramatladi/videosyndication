@@ -1,0 +1,344 @@
+{
+ "format": "long",
+ "audience": "high-school",
+ "date": "2026-12-28",
+ "rev": 1,
+ "subjects": [
+  "geography",
+  "literature",
+  "work",
+  "geography",
+  "literature",
+  "work",
+  "money",
+  "music"
+ ],
+ "title": "Namibia's fog-shaped dunes, Wordsworth's daffodils and team effort",
+ "seo_title": "Namib Sand Sea, Wordsworth's Daffodils and the Ringelmann Effect: Facts and Quiz",
+ "hook": "Which desert has dunes shaped by fog? How did a stormy walk give us a famous poem? And why do people pull less hard in a bigger team? Three facts, then a five-question quiz!",
+ "summary": "Geography, literature and work facts with a general knowledge quiz: the Namib Sand Sea covers more than three million hectares of Namibia's Atlantic coast and is the only coastal desert with huge dune fields shaped by fog; William Wordsworth wrote I wandered lonely as a Cloud (Daffodils) in 1804 after a stormy walk at Ullswater with his sister Dorothy; and the Ringelmann effect, reported in 1913, shows people pull less hard in a bigger team. Then try a five-question quiz.",
+ "keywords": [
+  "Namib Sand Sea",
+  "Namib desert fog dunes",
+  "Wordsworth Daffodils poem",
+  "I wandered lonely as a cloud",
+  "Ringelmann effect",
+  "social loafing",
+  "geography facts",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-28/",
+ "sources": [
+  {
+   "name": "IUCN World Heritage Outlook",
+   "url": "https://worldheritageoutlook.iucn.org/node/1175"
+  },
+  {
+   "name": "Wordsworth Grasmere",
+   "url": "https://www.wordsworth.org.uk/daffodils.html"
+  },
+  {
+   "name": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ringelmann_effect"
+  },
+  {
+   "name": "TransUnion South Africa",
+   "url": "https://www.transunion.co.za/assistance/free-credit-report"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": -24.8,
+      "lon": 15.3,
+      "label": "Namib Sand Sea"
+     }
+    ]
+   },
+   "chapter": "Namibia's sand sea",
+   "say": "Fact one is about geography, and it takes us to Namibia. Along Namibia's Atlantic coast lies the Namib Sand Sea, a desert of giant dunes right beside the ocean."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "3 million+ hectares",
+    "label": "Namib Sand Sea"
+   },
+   "chapter": "How big is it?",
+   "say": "How big is it? The Namib Sand Sea covers more than three million hectares. That is a huge stretch of sand along the coast."
+  },
+  {
+   "type": "surface",
+   "params": {
+    "kind": "landscape"
+   },
+   "chapter": "Dunes shaped by fog",
+   "say": "What makes it so special is fog. It is the only coastal desert in the world with huge dune fields shaped by fog."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "ancient dunes",
+    "right": "younger dunes",
+    "middle": "under",
+    "left_value": 2,
+    "right_value": 1
+   },
+   "chapter": "Two layers of dunes",
+   "say": "Its dunes also come in two layers. Deep down lies an ancient dune system that has partly hardened. On top sits a younger set of dunes that is still moving."
+  },
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": 54.6,
+      "lon": -2.87,
+      "label": "Ullswater"
+     }
+    ]
+   },
+   "chapter": "A stormy walk",
+   "say": "Fact two is about poetry. The poet William Wordsworth went for a walk beside Ullswater, a lake in England's Lake District, with his sister, Dorothy, on a stormy day."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "step",
+    "x_start": "1802",
+    "x_label": "1815",
+    "markers": [
+     {
+      "x": 0.15,
+      "label": "1804: written"
+     },
+     {
+      "x": 0.38,
+      "label": "1807: published"
+     },
+     {
+      "x": 0.96,
+      "label": "1815: verse four"
+     }
+    ]
+   },
+   "chapter": "Written two years later",
+   "say": "That walk led to the poem I wandered lonely as a Cloud, often called Daffodils. But he did not write it straight away. He wrote it in eighteen oh four, two years after the walk."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     3,
+     4
+    ],
+    "labels": [
+     "1807",
+     "1815"
+    ],
+    "unit": "verses",
+    "label": "verses in the poem"
+   },
+   "chapter": "Three verses, then four",
+   "say": "The poem was first published in eighteen oh seven with three verses. Then, in eighteen fifteen, a fourth verse was added."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "1913",
+    "label": "the rope study"
+   },
+   "chapter": "Pulling a rope",
+   "say": "Fact three is about work. In nineteen thirteen, the French agricultural engineer Maximilien Ringelmann reported something surprising about people pulling a rope."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "decay",
+    "x_start": "pulling alone",
+    "x_label": "bigger team",
+    "y_label": "effort per person"
+   },
+   "chapter": "The Ringelmann effect",
+   "say": "When people pulled together, each person used less effort than when they pulled alone. This is now called the Ringelmann effect."
+  },
+  {
+   "type": "network",
+   "params": {
+    "mode": "bursts",
+    "label_a": "in step",
+    "label_b": "out of step"
+   },
+   "chapter": "Poor coordination",
+   "say": "Part of it comes from poor coordination. In a big team, people do not all pull at exactly the same moment."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "effort you can see",
+    "right": "effort lost in a crowd",
+    "middle": "vs",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "chapter": "Social loafing",
+   "say": "And part comes from social loafing, when people ease off because their own effort is harder to see. Now it is quiz time! Five questions. Keep count of your score."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In which country is the Namib Sand Sea?",
+    "options": [
+     "Namibia",
+     "Botswana",
+     "Angola",
+     "Zambia"
+    ],
+    "answer": 0
+   },
+   "say": "Question one. In which country is the Namib Sand Sea? Is it Namibia, Botswana, Angola, or Zambia? Have a think.",
+   "chapter": "Question 1: geography"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In which country is the Namib Sand Sea?",
+    "options": [
+     "Namibia",
+     "Botswana",
+     "Angola",
+     "Zambia"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is Namibia. The Namib Sand Sea lies along the Atlantic coast of Namibia, and it is a UNESCO World Heritage Site.",
+   "chapter": "Question 1: geography"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Who wrote the poem that begins I wandered lonely as a Cloud?",
+    "options": [
+     "John Keats",
+     "William Wordsworth",
+     "Lord Byron",
+     "William Blake"
+    ],
+    "answer": 1
+   },
+   "say": "Question two. Who wrote the poem that begins, I wandered lonely as a Cloud? Was it John Keats, William Wordsworth, Lord Byron, or William Blake? Have a think.",
+   "chapter": "Question 2: poetry"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Who wrote the poem that begins I wandered lonely as a Cloud?",
+    "options": [
+     "John Keats",
+     "William Wordsworth",
+     "Lord Byron",
+     "William Blake"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is William Wordsworth. He wrote the poem, often called Daffodils, after a walk at Ullswater with his sister.",
+   "chapter": "Question 2: poetry"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "What did Maximilien Ringelmann find when people pulled a rope together?",
+    "options": [
+     "Each person pulled harder than alone",
+     "Each person pulled less hard than alone",
+     "Groups of two always won",
+     "Effort stayed exactly the same"
+    ],
+    "answer": 1
+   },
+   "say": "Question three. What did Maximilien Ringelmann find when people pulled a rope together? Each person pulled harder than alone. Each person pulled less hard than alone. Groups of two always won. Or effort stayed exactly the same? Have a think.",
+   "chapter": "Question 3: work"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "What did Maximilien Ringelmann find when people pulled a rope together?",
+    "options": [
+     "Each person pulled harder than alone",
+     "Each person pulled less hard than alone",
+     "Groups of two always won",
+     "Effort stayed exactly the same"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is each person pulled less hard than alone. Ringelmann found that individual effort dropped as more people joined the rope. We now call it the Ringelmann effect.",
+   "chapter": "Question 3: work"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In South Africa, how often can you get a free credit report from each credit bureau?",
+    "options": [
+     "Once a year",
+     "Once every five years",
+     "Only when you apply for a loan",
+     "Never, it always costs money"
+    ],
+    "answer": 0
+   },
+   "say": "Question four, a bonus about money! In South Africa, how often can you get a free credit report from each credit bureau? Is it once a year, once every five years, only when you apply for a loan, or never, because it always costs money? Have a think.",
+   "chapter": "Question 4: money"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In South Africa, how often can you get a free credit report from each credit bureau?",
+    "options": [
+     "Once a year",
+     "Once every five years",
+     "Only when you apply for a loan",
+     "Never, it always costs money"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is once a year. South African law entitles consumers to a free credit report from every credit bureau each year.",
+   "chapter": "Question 4: money"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which of these musical instruments do you play by blowing into it?",
+    "options": [
+     "Drum",
+     "Flute",
+     "Piano",
+     "Guitar"
+    ],
+    "answer": 1
+   },
+   "say": "Last question, a bonus about music! Which of these musical instruments do you play by blowing into it? Is it the drum, the flute, the piano, or the guitar? Have a think.",
+   "chapter": "Question 5: music"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which of these musical instruments do you play by blowing into it?",
+    "options": [
+     "Drum",
+     "Flute",
+     "Piano",
+     "Guitar"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is flute. You play a flute by blowing across a hole near one end, which makes the air inside vibrate. So, how many did you get right?",
+   "chapter": "Question 5: music"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "format": "short",
+ "audience": "working",
+ "date": "2026-12-28",
+ "rev": 1,
+ "subjects": [
+  "money",
+  "history"
+ ],
+ "title": "Paper money began because iron coins were too heavy",
+ "seo_title": "Where Was Paper Money Invented? China's Jiaozi and Heavy Iron Coins, a Money Fact and Quiz",
+ "hook": "Did you know paper money started because coins were too heavy to carry?",
+ "summary": "Money facts: where was paper money invented? In Sichuan, China, people used heavy iron coins, so wealthy merchants left their money in deposit houses and carried paper receipts. Around 1023 the Song government began issuing its own paper certificates, called jiaozi, among the first government-issued paper money in the world. Then try a quick quiz question.",
+ "keywords": [
+  "where was paper money invented",
+  "history of paper money",
+  "jiaozi Song China",
+  "first paper money",
+  "money facts",
+  "history facts",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-28/",
+ "sources": [
+  {
+   "name": "World History Encyclopedia",
+   "url": "https://www.worldhistory.org/article/3002/paper-money-in-song-china/"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": 30.6,
+      "lon": 104.1,
+      "label": "Sichuan, China"
+     }
+    ]
+   },
+   "say": "Long ago in Sichuan, in China, people paid with heavy iron coins. Carrying lots of them around was hard work."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "heavy iron coins",
+    "right": "paper receipt",
+    "middle": "or",
+    "left_value": 2,
+    "right_value": 1
+   },
+   "say": "So wealthy merchants left their money in deposit houses, and carried light paper receipts instead."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "step",
+    "x_start": "iron coins",
+    "x_label": "paper money",
+    "markers": [
+     {
+      "x": 0.8,
+      "label": "about 1023: jiaozi"
+     }
+    ]
+   },
+   "say": "Then, around the year ten twenty-three, the Song government began issuing its own paper certificates, called jiaozi. These were among the first government-issued paper money in the world. Now, a quick question for you."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In which country did government-issued paper money first appear?",
+    "options": [
+     "Italy",
+     "Egypt",
+     "China",
+     "England"
+    ],
+    "answer": 2
+   },
+   "say": "In which country did government-issued paper money first appear? Was it Italy, Egypt, China, or England? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In which country did government-issued paper money first appear?",
+    "options": [
+     "Italy",
+     "Egypt",
+     "China",
+     "England"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is China. The Song government in China began issuing paper certificates called jiaozi, around the year ten twenty-three."
+  }
+ ]
+}
