@@ -1,0 +1,702 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "id": 260,
+ "slug": "close-enough",
+ "title": "Close Enough",
+ "trend": "Virlo TikTok/Instagram trends Dec 28 2026: 'If y'all ain't matching, y'all ain't together' (Fresh, 184 creators this week, +2967% vs last week, examples 3.9M/1.8M/1M views; you and your partner or family in matching outfits, often holiday pajamas or sweaters), US, told without the audio as a real-life family + new boyfriend story with an all-new cast, no store or brand named",
+ "scene": "cozy_home",
+ "music": "cinematic",
+ "target_seconds": 180,
+ "length_reason": "The matching-outfits clips are quick one-clip reveals of well under a minute, so this sits at the bottom of the 175-240 range: 3:00, which also keeps TikTok and Instagram (3-minute limit).",
+ "intro_seconds": 3.2,
+ "intro": [
+  "her mom's rule:",
+  "if you're not matching",
+  "you're not together"
+ ],
+ "youtube_title": "Her mom said if you're not matching, you're not together. I showed up in green 🎄",
+ "description": "Andre meets Jess's family on the day of the big family picture, and everyone is in matching red sweaters except him. He has until three o'clock to find a red one. Then Jess's dad tells him to look closely at his sweater.\n\n#cartoon #animation #funny #family #comedy",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "boyfriend",
+  "meet the parents",
+  "christmas sweater",
+  "family photo"
+ ],
+ "tiktok_caption": "her mom said if you're not matching, you're not together. i showed up in green #cartoon #funny #family",
+ "cast": [
+  {
+   "id": "andre",
+   "name": "Andre",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#6b4226",
+   "eyes": "#2a1a10",
+   "jaw": "square",
+   "hair": {
+    "style": "short",
+    "color": "#151010"
+   },
+   "facial_hair": "beard",
+   "facial_hair_color": "#151010",
+   "outfit": {
+    "top": "#2e7d4f",
+    "top_style": "sweater",
+    "pattern": "plaid",
+    "accent": "#1f5236",
+    "bottom": "#3b3b45",
+    "bottom_style": "pants"
+   },
+   "shoes": "#5a3a22",
+   "label_color": "#7fd8a0",
+   "voice": {
+    "id": "am_liam",
+    "pitch": 0,
+    "tempo": 1.02
+   }
+  },
+  {
+   "id": "jess",
+   "name": "Jess",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#e0ac8a",
+   "eyes": "#4a7a5a",
+   "lashes": true,
+   "freckles": true,
+   "jaw": "soft",
+   "hair": {
+    "style": "curls",
+    "color": "#8a3b1c"
+   },
+   "earrings": "#e8c547",
+   "outfit": {
+    "top": "#c0392b",
+    "top_style": "sweater",
+    "pattern": "zigzag",
+    "accent": "#f4efe6",
+    "bottom": "#2d3047",
+    "bottom_style": "pants"
+   },
+   "shoes": "#f4efe6",
+   "label_color": "#ffb38a",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 1,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "linda",
+   "name": "Mom Linda",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#e8bfa0",
+   "eyes": "#5a3a1a",
+   "lashes": true,
+   "jaw": "soft",
+   "hair": {
+    "style": "bob",
+    "color": "#b98a5a"
+   },
+   "glasses": "#8a2a3a",
+   "lipstick": "#a8323f",
+   "outfit": {
+    "top": "#c0392b",
+    "top_style": "sweater",
+    "pattern": "zigzag",
+    "accent": "#f4efe6",
+    "bottom": "#4a3a30",
+    "bottom_style": "pants"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#ff8a8a",
+   "voice": {
+    "id": "af_heart",
+    "pitch": -1,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "frank",
+   "name": "Dad Frank",
+   "kind": "person",
+   "age": "elder",
+   "build": "broad",
+   "skin": "#e3b294",
+   "eyes": "#4f7cac",
+   "jaw": "square",
+   "hair": {
+    "style": "bald_fringe",
+    "color": "#cfc8bd"
+   },
+   "facial_hair": "moustache",
+   "facial_hair_color": "#d9d2c6",
+   "outfit": {
+    "top": "#c0392b",
+    "top_style": "sweater",
+    "pattern": "stripes",
+    "accent": "#f4efe6",
+    "bottom": "#6b5a48",
+    "bottom_style": "pants"
+   },
+   "shoes": "#4a3426",
+   "label_color": "#9fd8ff",
+   "voice": {
+    "id": "am_fenrir",
+    "pitch": -1,
+    "tempo": 0.94
+   }
+  },
+  {
+   "id": "pickles",
+   "name": "Pickles",
+   "kind": "dog",
+   "fur": "#e0c08a",
+   "collar": "#c0392b",
+   "label_color": "#f5c27a"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "jess",
+   "text": "Mom, Andre is almost here. Please don't do the sweater thing.",
+   "scene": "cozy_home",
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "reach",
+   "cast": [
+    "jess",
+    "linda",
+    "frank",
+    "pickles"
+   ],
+   "react": {
+    "linda": "happy",
+    "frank": "neutral"
+   }
+  },
+  {
+   "spk": "linda",
+   "text": "In this family, if you're not matching, you're not together.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "spk": "frank",
+   "text": "I've worn this sweater every Christmas since nineteen ninety nine. Not one compliment.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "react": {
+    "linda": "laugh"
+   }
+  },
+  {
+   "spk": "linda",
+   "text": "Matching is the compliment, Frank.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "spk": "linda",
+   "text": "That's him! Everybody smile like a family.",
+   "scene": "cozy_home",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "after": "doorbell"
+  },
+  {
+   "spk": "andre",
+   "text": "Hi! Happy holidays! I brought cookies.",
+   "scene": "cozy_home",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "wave",
+   "cast": [
+    "jess",
+    "linda",
+    "frank",
+    "pickles",
+    "andre"
+   ],
+   "react": {
+    "linda": "surprised",
+    "jess": "worried"
+   }
+  },
+  {
+   "spk": "linda",
+   "text": "Jess. He's green.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point",
+   "after": "record_scratch"
+  },
+  {
+   "spk": "jess",
+   "text": "Mom, he's wearing a sweater. That was the hard part.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "andre",
+   "text": "Is green bad? My mom said green is festive.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug",
+   "react": {
+    "linda": "neutral"
+   }
+  },
+  {
+   "spk": "linda",
+   "text": "Green is festive. Green is not us.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "spk": "frank",
+   "text": "Don't worry, son. She said the same thing to me once.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "talk",
+   "react": {
+    "andre": "worried"
+   }
+  },
+  {
+   "spk": "linda",
+   "text": "Even Pickles is matching. And Pickles is a dog.",
+   "scene": "cozy_home",
+   "shot": "pickles",
+   "emotion": "hips",
+   "gesture": "point",
+   "bark": "pickles"
+  },
+  {
+   "spk": "andre",
+   "text": "In fairness, Pickles has a red collar. That's an accessory.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "jess": "laugh"
+   }
+  },
+  {
+   "spk": "linda",
+   "text": "Family picture at the park at three. You have until three.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "spk": "jess",
+   "text": "Mom, it's the week after Christmas. Every red sweater in town is gone.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "linda",
+   "text": "Then you two had better start walking.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "spk": "andre",
+   "text": "Okay. The plan. We find one red sweater. How hard can it be?",
+   "scene": "snowy_street",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "hips",
+   "cast": [
+    "andre",
+    "jess"
+   ]
+  },
+  {
+   "spk": "jess",
+   "text": "Look around. Every family on this street had the same idea.",
+   "scene": "snowy_street",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point",
+   "after": "car_horn"
+  },
+  {
+   "spk": "andre",
+   "text": "That man is wearing three red sweaters.",
+   "scene": "snowy_street",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "spk": "jess",
+   "text": "That's Mister Patel. He's layering. It's ten degrees.",
+   "scene": "snowy_street",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "jess",
+   "text": "Last store on the street. If they don't have it, you're green forever.",
+   "scene": "city_street",
+   "shot": "EST",
+   "emotion": "worried",
+   "gesture": "point",
+   "cast": [
+    "andre",
+    "jess"
+   ]
+  },
+  {
+   "spk": "jess",
+   "text": "Good news. They have one red sweater left.",
+   "scene": "city_street",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "hold",
+   "props": {
+    "jess": "receipt"
+   }
+  },
+  {
+   "spk": "andre",
+   "text": "Yes! What size?",
+   "scene": "city_street",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "jess",
+   "text": "It says baby's first Christmas.",
+   "scene": "city_street",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "shrug",
+   "react": {
+    "andre": "surprised"
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "andre",
+   "text": "I could wear it as a scarf.",
+   "scene": "city_street",
+   "shot": "CU",
+   "emotion": "think",
+   "gesture": "think"
+  },
+  {
+   "spk": "jess",
+   "text": "You could wear it as a sock.",
+   "scene": "city_street",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "spk": "andre",
+   "text": "Jess, honestly. What happens if I'm not matching?",
+   "scene": "city_street",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "jess",
+   "text": "Mom puts the picture on the fridge. You're on the fridge forever. Green.",
+   "scene": "city_street",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "spk": "andre",
+   "text": "Forever green on the fridge. That's my whole legacy.",
+   "scene": "city_street",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "facepalm",
+   "props": {}
+  },
+  {
+   "spk": "frank",
+   "text": "You're early, son. The girls went home for the tripod.",
+   "scene": "park",
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "wave",
+   "cast": [
+    "frank",
+    "pickles",
+    "andre"
+   ]
+  },
+  {
+   "spk": "andre",
+   "text": "Mister Frank, I failed. The only red sweater left was for a baby.",
+   "scene": "park",
+   "shot": "TWO",
+   "emotion": "sad",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "frank",
+   "text": "Sit down. Pickles will judge you, but quietly.",
+   "scene": "park",
+   "shot": "pickles",
+   "emotion": "laugh",
+   "gesture": "point",
+   "bark": "pickles"
+  },
+  {
+   "spk": "andre",
+   "text": "How do you do it? Twenty six years of matching.",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "talk"
+  },
+  {
+   "spk": "frank",
+   "text": "Can I tell you something? Look at my sweater. Really look.",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "spk": "andre",
+   "text": "It's red. It has the zigzag. Wait. Yours has stripes.",
+   "scene": "park",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "point",
+   "react": {
+    "frank": "laugh"
+   },
+   "after": "sting"
+  },
+  {
+   "spk": "frank",
+   "text": "Stripes. Every year since ninety nine. I have never matched once.",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "andre",
+   "text": "Does Mrs. Linda know?",
+   "scene": "park",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "spk": "frank",
+   "text": "My first Christmas, I showed up in green. Her father didn't talk to me until Easter.",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "frank",
+   "text": "So she found me the closest sweater in the store. Close enough, she said. You showed up.",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "spk": "andre",
+   "text": "So the rule isn't really about matching.",
+   "scene": "park",
+   "shot": "TWO",
+   "emotion": "think",
+   "gesture": "think"
+  },
+  {
+   "spk": "frank",
+   "text": "Matching on the outside. Showing up on the inside. She just says the short version.",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "talk"
+  },
+  {
+   "spk": "andre",
+   "text": "That's a very long version, sir.",
+   "scene": "park",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "talk"
+  },
+  {
+   "spk": "linda",
+   "text": "Three o'clock! Everybody in! Andre, did you find a sweater?",
+   "scene": "park",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "wave",
+   "cast": [
+    "frank",
+    "pickles",
+    "andre",
+    "jess",
+    "linda"
+   ],
+   "react": {
+    "andre": "worried"
+   }
+  },
+  {
+   "spk": "andre",
+   "text": "No. I'm still green. I'm sorry, Mrs. Linda.",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "linda",
+   "text": "Stand next to Frank. He's never matched a day in his life.",
+   "scene": "park",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "frank": "surprised"
+   }
+  },
+  {
+   "spk": "frank",
+   "text": "Linda. You knew?",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "linda",
+   "text": "Frank, I bought the stripes. I know everything.",
+   "scene": "park",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "spk": "jess",
+   "text": "Wait. Dad doesn't match? Twenty six years of pictures?",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up",
+   "react": {
+    "frank": "laugh"
+   }
+  },
+  {
+   "spk": "linda",
+   "text": "Close enough is a family. Stripes is a husband.",
+   "scene": "park",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "spk": "andre",
+   "text": "So what am I?",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "linda",
+   "text": "Today? Close enough.",
+   "scene": "park",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "reach",
+   "react": {
+    "andre": "love",
+    "jess": "cry"
+   }
+  },
+  {
+   "spk": "jess",
+   "text": "Mom, that is the nicest thing you have ever said to a boyfriend.",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe"
+  },
+  {
+   "spk": "linda",
+   "text": "Okay, everybody smile. Pickles, look at the camera.",
+   "scene": "park",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "point",
+   "bark": "pickles"
+  },
+  {
+   "spk": "andre",
+   "text": "Next year, I'm bringing my own red sweater.",
+   "scene": "park",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "hug"
+  },
+  {
+   "spk": "linda",
+   "text": "Next year, you're getting stripes.",
+   "scene": "park",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "frank": "laugh",
+    "andre": "laugh",
+    "jess": "laugh"
+   },
+   "after": "chime"
+  }
+ ]
+}
