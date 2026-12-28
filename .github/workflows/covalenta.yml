@@ -95,5 +95,6 @@ jobs:
           YT_SK_CHANNEL_COVALENTA: ${{ secrets.YT_SK_CHANNEL_COVALENTA }}
         run: |
           # Nothing waiting means no call to YouTube, which spares the allowance all channels share.
-          [ "$(python covalenta/stage.py --waiting media)" = true ] || { echo "Nothing is waiting to be uploaded."; exit 0; }
+          left="$(python covalenta/stage.py --waiting media)"   # fails, saying why, when videos wait and the channel is not signed in
+          [ "$left" = true ] || { echo "Nothing is waiting to be uploaded."; exit 0; }
           python skincare-daily/yt_publish.py media --max-uploads 4 --dirs covalenta --since "$(TZ=Africa/Johannesburg date +%F)"

@@ -2,12 +2,13 @@
 """Render Covalenta's planned video and Short in 4K, check them, and stage them for the Google upload app.
 
     python3 covalenta/stage.py MEDIA_CHECKOUT [--date YYYY-MM-DD]      default: today and tomorrow (South African dates)
-    python3 covalenta/stage.py --waiting MEDIA_CHECKOUT                prints true if something is ready but not uploaded
+    python3 covalenta/stage.py --waiting MEDIA_CHECKOUT                prints true if something is ready but not uploaded;
+                                                               fails if it is and the channel is not signed in
 
 The checks are Nuna Gaming's quality gate (nunadyk/stage.py: 4K, sound level, pace, no frozen or black picture, the narration
 transcribed and compared with the script) plus this channel's own rules. Anything that fails is not staged, so it cannot be published.
 """
-import argparse, datetime as dt, importlib.util, json, re, subprocess, sys, tempfile
+import argparse, datetime as dt, importlib.util, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -76,7 +77,10 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('media'); ap.add_argument('--date'); ap.add_argument('--waiting', action='store_true')
     a = ap.parse_args()
     if a.waiting:
-        print('true' if waiting(a.media) else 'false'); return
+        if (left := waiting(a.media)) and not os.environ.get('YT_SK_REFRESH_COVALENTA'):   # 26-28 Dec 2026: green runs, nothing published
+            sys.exit(f'::error::{HANDLE} is not signed in, so the videos that are ready cannot be uploaded. Sello, once, on the Mac: '
+                     'python3 skincare-daily/yt_auth.py --choose-client COVALENTA --keep-shared-client')
+        print('true' if left else 'false'); return
     now = dt.datetime.now(gate.SAST).date()
     days, failed = [a.date] if a.date else [(now + dt.timedelta(days=i)).isoformat() for i in (0, 1)], []
     for day in days:
