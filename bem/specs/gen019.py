@@ -90,7 +90,7 @@ S1 = [
    scene="puzzle_den_night", cast=["rupert", "noodle"], shot="W", acts={"rupert": "think"}, face={"rupert": WORRY}),
  L("At three in the morning on day three, it was finished. All except one piece.",
    shot="W", acts={"rupert": "arms_up"}, face={"rupert": SHOCK, "noodle": SHOCK}, after="boing"),
- L("He searched the rug. He searched the rug again. He searched the dog.",
+ L("She searched the rug. She searched the rug again. She searched the dog.",
    shot="W", jump=["noodle"], acts={"rupert": "shrug"}, face={"rupert": WORRY, "noodle": SHOCK}),
  L("Then Jasper came in, and asked her to come and see his snowman.",
    cast=["rupert", "marlow"], shot="W", acts={"marlow": "point"}, face={"marlow": SMUG, "rupert": WORRY}),
