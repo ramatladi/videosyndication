@@ -6,9 +6,18 @@
   "Images reviewed on contact sheets for all 12 bundle SKUs in run 52350193188; 25 excluded in skwork skip.json: customer-review and star-rating tiles (111122-04/05), a customer-quote portrait (111508-09), the founder portrait (111122-08), clinical-proof, percentage and '1 use' claim tiles (111508-02/03/04, 111518-02/05), a value-percentage badge (111439-02), routine, comparison and supply charts showing other products or sizes (101511-02/03/04, 102022-02/03/04, 111328-03/04/05, 111439-03/04, 111518-03/04) and listing shots of the 150 mL Antioxidant Hydramist for the planned 30 mL SKU (102022-01/06). Packshots are listing image 00 and match each planned size.",
   "Editorial (unattended run 28 Dec 2026): after write's replans, 811483 and 111013-01 had no images in the bundle and the Mac was not used, so the two slots went back to bundle products 111279 and 111518, whose built-in angles repeated earlier videos (difflib >= 0.9). Fresh question-and-answer copy below uses only each item's own dermalogica.co.za listing (description, benefits, directions, ingredients, FAQ); the 86% regeneration figure, the clinical-study results and all review content are left out.",
   "Editorial (same run): after render QA, three generated scripts were replaced with listing-only copy: 111508 (its benefits line 'barrier resilience age resistance' produced a broken sentence), 111122 (a run-on benefits line) and 111439 (the generated regular video ran 44.3 s, under the 45 s minimum). Review-based FAQ answers ('many users report') are left out.",
-  "Editorial (same run): the split_list fix changed the generated 111342 video script into a near-repeat of an earlier video (1.00) and the replan picked 811483, which has no bundle images; 111342 keeps its slot with the listing-only copy below. The 2.0% salicylic acid concentration from the FAQ is left out of narration."
+  "Editorial (same run): the split_list fix changed the generated 111342 video script into a near-repeat of an earlier video (1.00) and the replan picked 811483, which has no bundle images; 111342 keeps its slot with the listing-only copy below. The 2.0% salicylic acid concentration from the FAQ is left out of narration.",
+  "111508: as in the 13 Dec 2026 review, the plain 30 mL bottle (listing image 01) is the packshot instead of image 00, which carries printed callouts; scenes use 01, 05, 06, 07 and 08 (sha256 listed under products)."
  ],
- "products": {},
+ "products": {
+  "111508": [
+   "9e7cbe553c74f216e5f6e4a9657643f40c653a49dd805a40aefbbb9271df64b1",
+   "4f62144e70b6c1809b6fdf0f9ed4134acb5d71e97f329183da8c6baeda2924b3",
+   "36568c3e00aef00852826567b527a7e7250715eadd8813389b1287f1f3e1ed7e",
+   "dcb448b368b5a968d90e8ebf8b2f8b09718134f8a98eed0b6ff8e7e2f5b9cfbd",
+   "bcb4ee13cb86ea2038f1ce9e5437221a315d88aa07fa75b8c6affb1f49de4dbf"
+  ]
+ },
  "editorial": {
   "111279": {
    "domain": "skincare.joburg",
