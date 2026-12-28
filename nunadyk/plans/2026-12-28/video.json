@@ -2,29 +2,29 @@
  "format": "long",
  "audience": "high-school",
  "date": "2026-12-28",
- "rev": 1,
+ "rev": 2,
  "subjects": [
-  "geography",
-  "literature",
-  "work",
-  "geography",
   "literature",
   "work",
   "money",
+  "literature",
+  "work",
+  "money",
+  "geography",
   "music"
  ],
- "title": "Namibia's fog-shaped dunes, Wordsworth's daffodils and team effort",
- "seo_title": "Namib Sand Sea, Wordsworth's Daffodils and the Ringelmann Effect: Facts and Quiz",
- "hook": "Which desert has dunes shaped by fog? How did a stormy walk give us a famous poem? And why do people pull less hard in a bigger team? Three facts, then a five-question quiz!",
- "summary": "Geography, literature and work facts with a general knowledge quiz: the Namib Sand Sea covers more than three million hectares of Namibia's Atlantic coast and is the only coastal desert with huge dune fields shaped by fog; William Wordsworth wrote I wandered lonely as a Cloud (Daffodils) in 1804 after a stormy walk at Ullswater with his sister Dorothy; and the Ringelmann effect, reported in 1913, shows people pull less hard in a bigger team. Then try a five-question quiz.",
+ "title": "Wordsworth's daffodils, team effort and your free credit report",
+ "seo_title": "Wordsworth's Daffodils, the Ringelmann Effect and Free Credit Reports: Facts and Quiz",
+ "hook": "How did a stormy walk give us a famous poem? Why do people pull less hard in a bigger team? And what can South Africans check for free every year? Three facts, then a five-question quiz!",
+ "summary": "Literature, work and money facts with a general knowledge quiz: William Wordsworth wrote I wandered lonely as a Cloud (Daffodils) in 1804 after a stormy walk at Ullswater with his sister Dorothy; the Ringelmann effect, reported in 1913, shows people pull less hard in a bigger team; and in South Africa you can get a free credit report from every credit bureau once a year. Then try a five-question quiz.",
  "keywords": [
-  "Namib Sand Sea",
-  "Namib desert fog dunes",
   "Wordsworth Daffodils poem",
   "I wandered lonely as a cloud",
   "Ringelmann effect",
   "social loafing",
-  "geography facts",
+  "free credit report South Africa",
+  "literature facts",
+  "money facts",
   "general knowledge quiz",
   "did you know facts"
  ],
@@ -53,50 +53,6 @@
    "params": {
     "sites": [
      {
-      "lat": -24.8,
-      "lon": 15.3,
-      "label": "Namib Sand Sea"
-     }
-    ]
-   },
-   "chapter": "Namibia's sand sea",
-   "say": "Fact one is about geography, and it takes us to Namibia. Along Namibia's Atlantic coast lies the Namib Sand Sea, a desert of giant dunes right beside the ocean."
-  },
-  {
-   "type": "stat",
-   "params": {
-    "value": "3 million+ hectares",
-    "label": "Namib Sand Sea"
-   },
-   "chapter": "How big is it?",
-   "say": "How big is it? The Namib Sand Sea covers more than three million hectares. That is a huge stretch of sand along the coast."
-  },
-  {
-   "type": "surface",
-   "params": {
-    "kind": "landscape"
-   },
-   "chapter": "Dunes shaped by fog",
-   "say": "What makes it so special is fog. It is the only coastal desert in the world with huge dune fields shaped by fog."
-  },
-  {
-   "type": "versus",
-   "params": {
-    "mode": "grow",
-    "left": "ancient dunes",
-    "right": "younger dunes",
-    "middle": "under",
-    "left_value": 2,
-    "right_value": 1
-   },
-   "chapter": "Two layers of dunes",
-   "say": "Its dunes also come in two layers. Deep down lies an ancient dune system that has partly hardened. On top sits a younger set of dunes that is still moving."
-  },
-  {
-   "type": "globe",
-   "params": {
-    "sites": [
-     {
       "lat": 54.6,
       "lon": -2.87,
       "label": "Ullswater"
@@ -104,7 +60,7 @@
     ]
    },
    "chapter": "A stormy walk",
-   "say": "Fact two is about poetry. The poet William Wordsworth went for a walk beside Ullswater, a lake in England's Lake District, with his sister, Dorothy, on a stormy day."
+   "say": "Fact one is about poetry. The poet William Wordsworth went for a walk beside Ullswater, a lake in England's Lake District, with his sister, Dorothy, on a stormy day."
   },
   {
    "type": "curve",
@@ -154,7 +110,7 @@
     "label": "the rope study"
    },
    "chapter": "Pulling a rope",
-   "say": "Fact three is about work. In nineteen thirteen, the French agricultural engineer Maximilien Ringelmann reported something surprising about people pulling a rope."
+   "say": "Fact two is about work. In nineteen thirteen, the French agricultural engineer Maximilien Ringelmann reported something surprising about people pulling a rope."
   },
   {
    "type": "curve",
@@ -188,37 +144,43 @@
     "right_value": 1
    },
    "chapter": "Social loafing",
-   "say": "And part comes from social loafing, when people ease off because their own effort is harder to see. Now it is quiz time! Five questions. Keep count of your score."
+   "say": "And part comes from social loafing, when people ease off because their own effort is harder to see."
   },
   {
-   "type": "quiz",
+   "type": "globe",
    "params": {
-    "question": "In which country is the Namib Sand Sea?",
-    "options": [
-     "Namibia",
-     "Botswana",
-     "Angola",
-     "Zambia"
-    ],
-    "answer": 0
+    "sites": [
+     {
+      "lat": -28.5,
+      "lon": 24.7,
+      "label": "South Africa"
+     }
+    ]
    },
-   "say": "Question one. In which country is the Namib Sand Sea? Is it Namibia, Botswana, Angola, or Zambia? Have a think.",
-   "chapter": "Question 1: geography"
+   "chapter": "Your free credit report",
+   "say": "Fact three is about money, here in South Africa. The law lets you get your credit report free of charge from every credit bureau, once a year."
   },
   {
-   "type": "reveal",
+   "type": "loop",
    "params": {
-    "question": "In which country is the Namib Sand Sea?",
-    "options": [
-     "Namibia",
-     "Botswana",
-     "Angola",
-     "Zambia"
+    "steps": [
+     "get your free report",
+     "check every account",
+     "spot mistakes"
     ],
-    "answer": 0
+    "label": "once a year"
    },
-   "say": "The answer is Namibia. The Namib Sand Sea lies along the Atlantic coast of Namibia, and it is a UNESCO World Heritage Site.",
-   "chapter": "Question 1: geography"
+   "chapter": "Why check it?",
+   "say": "Checking it helps you spot mistakes, or accounts you do not recognise, which can be a sign of fraud."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "fewer than 1 in 20",
+    "label": "use this right"
+   },
+   "chapter": "Few people use it",
+   "say": "Even so, one major credit bureau has found that fewer than one in twenty South Africans use this right. Now it is quiz time! Five questions. Keep count of your score."
   },
   {
    "type": "quiz",
@@ -232,8 +194,8 @@
     ],
     "answer": 1
    },
-   "say": "Question two. Who wrote the poem that begins, I wandered lonely as a Cloud? Was it John Keats, William Wordsworth, Lord Byron, or William Blake? Have a think.",
-   "chapter": "Question 2: poetry"
+   "say": "Question one. Who wrote the poem that begins, I wandered lonely as a Cloud? Was it John Keats, William Wordsworth, Lord Byron, or William Blake? Have a think.",
+   "chapter": "Question 1: poetry"
   },
   {
    "type": "reveal",
@@ -248,7 +210,7 @@
     "answer": 1
    },
    "say": "The answer is William Wordsworth. He wrote the poem, often called Daffodils, after a walk at Ullswater with his sister.",
-   "chapter": "Question 2: poetry"
+   "chapter": "Question 1: poetry"
   },
   {
    "type": "quiz",
@@ -262,8 +224,8 @@
     ],
     "answer": 1
    },
-   "say": "Question three. What did Maximilien Ringelmann find when people pulled a rope together? Each person pulled harder than alone. Each person pulled less hard than alone. Groups of two always won. Or effort stayed exactly the same? Have a think.",
-   "chapter": "Question 3: work"
+   "say": "Question two. What did Maximilien Ringelmann find when people pulled a rope together? Each person pulled harder than alone. Each person pulled less hard than alone. Groups of two always won. Or effort stayed exactly the same? Have a think.",
+   "chapter": "Question 2: work"
   },
   {
    "type": "reveal",
@@ -278,7 +240,7 @@
     "answer": 1
    },
    "say": "The answer is each person pulled less hard than alone. Ringelmann found that individual effort dropped as more people joined the rope. We now call it the Ringelmann effect.",
-   "chapter": "Question 3: work"
+   "chapter": "Question 2: work"
   },
   {
    "type": "quiz",
@@ -292,8 +254,8 @@
     ],
     "answer": 0
    },
-   "say": "Question four, a bonus about money! In South Africa, how often can you get a free credit report from each credit bureau? Is it once a year, once every five years, only when you apply for a loan, or never, because it always costs money? Have a think.",
-   "chapter": "Question 4: money"
+   "say": "Question three. In South Africa, how often can you get a free credit report from each credit bureau? Is it once a year, once every five years, only when you apply for a loan, or never, because it always costs money? Have a think.",
+   "chapter": "Question 3: money"
   },
   {
    "type": "reveal",
@@ -308,7 +270,37 @@
     "answer": 0
    },
    "say": "The answer is once a year. South African law entitles consumers to a free credit report from every credit bureau each year.",
-   "chapter": "Question 4: money"
+   "chapter": "Question 3: money"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In which country is the Namib Sand Sea?",
+    "options": [
+     "Namibia",
+     "Botswana",
+     "Angola",
+     "Zambia"
+    ],
+    "answer": 0
+   },
+   "say": "Question four, a bonus about geography! In which country is the Namib Sand Sea? Is it Namibia, Botswana, Angola, or Zambia? Have a think.",
+   "chapter": "Question 4: geography"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In which country is the Namib Sand Sea?",
+    "options": [
+     "Namibia",
+     "Botswana",
+     "Angola",
+     "Zambia"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is Namibia. The Namib Sand Sea lies along the Atlantic coast of Namibia, and it is a UNESCO World Heritage Site.",
+   "chapter": "Question 4: geography"
   },
   {
    "type": "quiz",
