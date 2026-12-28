@@ -37,7 +37,7 @@ VIDEO_THIN_BAN = {'biolumin-c gel moisturiser'}
 
 # ---------------------------------------------------------------- listing text -> facts
 AMERICAN = [(r'\bmoisturis(e|er|ers|ing|ed|es)\b', r'moisturiz\1'), (r'\bcolour', 'color'), (r'\bageing\b', 'aging'),
-            (r'\b(magnet|minim|optim|revital|util|neutral|stabil|normal|energ|sensit|real|organ|recogn|maxim|harmon|emphas|special|personal|prior|standard|visual|mobil|oxid|immobil|synchron|categor|replen)is(e|ed|es|ing|er|ers|ation|ations)\b', r'\1iz\2'),
+            (r'\b(magnet|minim|optim|revital|util|neutral|stabil|normal|energ|sensit|real|organ|recogn|maxim|harmon|emphas|special|personal|prior|standard|visual|mobil|oxid|immobil|synchron|categor|replen|retextur|textur)is(e|ed|es|ing|er|ers|ation|ations)\b', r'\1iz\2'),
             (r'\bprogramme', 'program'), (r'\bcentre', 'center'), (r'\bfibre', 'fiber'), (r'\bfavour', 'favor'), (r'\bflavour', 'flavor'),
             (r'\bodour', 'odor'), (r'\bbehaviour', 'behavior'), (r'\blicence', 'license'), (r'millilitre', 'milliliter'), (r'\bgrey\b', 'gray'),
             (r'\btravelling', 'traveling'), (r'\bdefence', 'defense'), (r'\bpractise', 'practice'), (r'\bfulfil\b', 'fulfill'), (r'\bdiscolouration', 'discoloration'),
@@ -58,7 +58,11 @@ def split_list(s):
     s = clean(s)
     if '•' in s:
         return [clean(x) for x in s.split('•') if clean(x)]
-    starts = r'(?:[A-Z][a-z\-]+(?:s|es)|Gentle|Visibly|Non-comedogenic|Portable|Ideal|Suitable|Lightweight|Shimmering|SPF\d+|Instantly|Immediately|Long-lasting|Clinically|Formulated|Fragrance-free|Dermatologist|Safe|Perfect|Great|Easy|Brighter|Smoother|Clearer|Firmer|Softer|Deeply|Clear|Improved|Reduced)\b'
+    s = re.sub(r'(?<=[a-z%)])\.(?=[A-Z])', '. ', s)  # "luminosity.Helps prevent" (PowerBright listing, 28 Dec 2026)
+    if re.search(r'[a-z%)]\. [A-Z]', s):
+        parts = [clean(x) for x in re.split(r'(?<=[a-z%)])\.\s+(?=[A-Z])', s)]
+        return list(dict.fromkeys(x for x in parts if x))  # the same listing repeats its first benefit
+    starts = r'(?:[A-Z][a-z\-]+(?:s|es)|Refreshing|Intensely|Gentle|Visibly|Non-comedogenic|Portable|Ideal|Suitable|Lightweight|Shimmering|SPF\d+|Instantly|Immediately|Long-lasting|Clinically|Formulated|Fragrance-free|Dermatologist|Safe|Perfect|Great|Easy|Brighter|Smoother|Clearer|Firmer|Softer|Deeply|Clear|Improved|Reduced)\b'
     parts = re.split(r'(?<=[a-z0-9%)])\s+(?=' + starts + ')', s)
     return [clean(p) for p in parts if clean(p)]
 
