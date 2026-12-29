@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest covalenta/test_covalenta.py covalenta/test_cloud.py
+      - run: python3 -m unittest covalenta/test_covalenta.py covalenta/test_cloud.py covalenta/test_web_copy.py
   daily:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 -m unittest covalenta/test_covalenta.py covalenta/test_cloud.py
+      - run: python3 -m unittest covalenta/test_covalenta.py covalenta/test_cloud.py covalenta/test_web_copy.py
       - name: Tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null

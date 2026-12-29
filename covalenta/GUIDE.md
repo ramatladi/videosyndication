@@ -13,7 +13,7 @@ the Google upload app. The channel (`UCDzutTIwngH6L7mmPuYSjPA`, under ramatladi.
 **Google app.** Covalenta uses the existing upload app: 2 of its 100 uploads a day and about ten other calls. YouTube forbids spreading one
 use over several Google projects to get more allowance; if the app ever runs short, ask YouTube for more with its audit and quota extension form.
 
-**Sign-in, once,** in the cloud (no Mac): `covalenta/CONNECT.md` (Google Cloud Shell, Covalenta's own Web client, secret `COVALENTA_YOUTUBE_OAUTH`; `covalenta/upload.py` uses it for Covalenta's uploads only). The older route, on a Mac with the shared app, still works: `python3 skincare-daily/yt_auth.py --choose-client COVALENTA --keep-shared-client`
+**Sign-in, once,** in the cloud (no Mac): `covalenta/CONNECT.md` (Google Cloud Shell, Covalenta's own Web client, secret `COVALENTA_YOUTUBE_OAUTH`; `covalenta/upload.py` uses it for Covalenta's uploads only; `covalenta/CONNECT_WEB.md` does the same with no GitHub sign-in: copy once, paste into GitHub's secret form). The older route, on a Mac with the shared app, still works: `python3 skincare-daily/yt_auth.py --choose-client COVALENTA --keep-shared-client`
 
 **Voice:** Kokoro `af_heart` (Apache licence). **Music:** made in `make.py`. **Icons:** Phosphor (MIT). Captions show the narrator's words.
 
