@@ -5,6 +5,7 @@ Runs in GitHub Actions (.github/workflows/skincare-upload.yml), hourly. Standard
 
     python3 skincare-daily/yt_publish.py MEDIA_CHECKOUT [--since YYYY-MM-DD] [--max-uploads N] [--dirs skincare-daily,veritas] [--dry-run]
     python3 skincare-daily/yt_publish.py MEDIA_CHECKOUT --publish-veritas-now vra175,vra176
+    python3 covalenta/upload.py MEDIA_CHECKOUT --publish-covalenta-now cov-YYYY-MM-DD-video
 
 MEDIA_CHECKOUT is a checkout of the media branch holding skincare-daily/<DATE>/manifest.json and receipt-ledger.json
 (sparse is fine: videos and thumbnails are downloaded from their raw.githubusercontent.com URLs and checked
@@ -405,7 +406,8 @@ def main(argv):
     root, since, max_up, dry, dirs = argv[0], '2026-11-08', 12, False, ['skincare-daily']
     immediate_slugs = set()
     replace = []   # 'series/day/slug' entries whose current upload is deleted and re-uploaded from the restaged file
-    veritas_handle = '@VeritasRecruitmentAgency'
+    immediate_series, immediate_handle = None, None
+    covalenta_launch_date = None
     a = argv[1:]
     while a:
         k = a.pop(0)
@@ -423,19 +425,42 @@ def main(argv):
                                   for x in replace):
                 sys.exit('--replace takes comma-separated series/YYYY-MM-DD/slug entries')
         elif k == '--publish-veritas-now':
+            if immediate_series:
+                sys.exit('Only one immediate publishing mode may be selected.')
+            immediate_series, immediate_handle = 'veritas', '@VeritasRecruitmentAgency'
             immediate_slugs = {slug.strip() for slug in a.pop(0).split(',')} if a else set()
             if not immediate_slugs or any(not re.fullmatch(r'vra[0-9]+', slug) for slug in immediate_slugs):
                 sys.exit('Provide comma-separated Veritas video IDs, such as vra175,vra176.')
+        elif k == '--publish-covalenta-now':
+            if immediate_series:
+                sys.exit('Only one immediate publishing mode may be selected.')
+            target = a.pop(0) if a else ''
+            m = re.fullmatch(r'cov-(\d{4}-\d{2}-\d{2})-video', target)
+            if not m:
+                sys.exit('Provide exactly one Covalenta landscape slug: cov-YYYY-MM-DD-video.')
+            covalenta_launch_date = m.group(1)
+            try:
+                dt.date.fromisoformat(covalenta_launch_date)
+            except ValueError:
+                sys.exit('Invalid Covalenta launch date.')
+            immediate_series, immediate_handle = 'covalenta', '@CovalentaGlobal'
+            immediate_slugs = {target}
         else:
             sys.exit(f'unknown option {k}')
     if immediate_slugs:
-        dirs = ['veritas']
+        dirs = [immediate_series]
         max_up = len(immediate_slugs)
+        if covalenta_launch_date:
+            if replace:
+                sys.exit('Covalenta immediate mode never deletes or replaces an upload.')
+            since = covalenta_launch_date
     media = Media(root, dry)
     chans = {h: Channel(h, v['key']) for h, v in CHANNELS.items()
-             if not immediate_slugs or h == veritas_handle}
-    if immediate_slugs and not chans[veritas_handle].ready():
-        sys.exit('Veritas YouTube credentials are missing.')
+             if not immediate_slugs or h == immediate_handle}
+    if immediate_slugs and not chans[immediate_handle].ready():
+        sys.exit('Target YouTube channel credentials are missing.')
+    if covalenta_launch_date and chans[immediate_handle].channel_id != 'UCDzutTIwngH6L7mmPuYSjPA':
+        sys.exit('Covalenta immediate publishing requires the exact Covalenta channel ID.')
     not_ready = [h for h, c in chans.items() if not c.ready()]
     if not_ready:
         print('not signed in yet (skipped):', ', '.join(not_ready))
@@ -459,6 +484,9 @@ def main(argv):
                     continue
                 if immediate_slugs and it.get('slug') not in immediate_slugs:
                     continue
+                if covalenta_launch_date and (day != covalenta_launch_date or it.get('format') != 'video'
+                                              or it.get('handle') != immediate_handle):
+                    continue
                 if not immediate_slugs and it.get('manual_only'):
                     continue
                 if it.get('status') == 'ready' and it.get('handle') in chans and \
@@ -472,7 +500,7 @@ def main(argv):
     if immediate_slugs:
         missing_slugs = immediate_slugs - {it['slug'] for _, _, it in work}
         if missing_slugs:
-            sys.exit('Veritas video IDs missing from the ready queue: ' + ', '.join(sorted(missing_slugs)))
+            sys.exit('Immediate video IDs missing from the ready queue: ' + ', '.join(sorted(missing_slugs)))
     work.sort(key=lambda w: (w[0], w[2]['handle']))
 
     # Overdue items are spaced an hour apart per channel; continue after anything already assigned.
