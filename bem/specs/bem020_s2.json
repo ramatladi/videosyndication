@@ -1,0 +1,264 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9047,
+ "slug": "bem020_s2",
+ "format": "short",
+ "title": "The Gingerbread Hustle",
+ "scene": "ginger_kitchen",
+ "target_seconds": 71,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr014.master.wav",
+ "music_offset": 30,
+ "music_bpm": 121,
+ "dilemma": "passion (a hobby should stay a hobby) vs hustle (if you're good at something, never do it for free)",
+ "youtube_title": "My roommate builds gingerbread houses just for fun. I took orders for forty 🍪 #shorts",
+ "description": "Thaddeus builds gingerbread houses just for fun. His roommate Marguerite sees a business with a chimney on it, and sets up a stall.\nMoral: some things are worth more than you could charge. Keep one just for you.\nMusic: \"Marina Embers\" by Northline Arc (Mirage Tropical Records)\n\n#memes #comedy #cartoon #sidehustle #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "gingerbread house",
+  "side hustle",
+  "roommates",
+  "hobby",
+  "baking",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "thaddeus",
+   "name": "Thaddeus",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "curly",
+    "color": "#6d4c41"
+   },
+   "top": {
+    "color": "#43a047",
+    "pattern": "apron",
+    "pattern_color": "#fff8e1"
+   },
+   "bottom": "#4e342e",
+   "accessories": [
+    "beanie:#e53935"
+   ]
+  },
+  {
+   "id": "marguerite",
+   "name": "Marguerite",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "ponytail",
+    "color": "#fdd835"
+   },
+   "top": {
+    "color": "#283593",
+    "pattern": "suit",
+    "pattern_color": "#ffca28"
+   },
+   "bottom": "#1a237e",
+   "accessories": [
+    "glasses:#d81b60"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Thaddeus builds gingerbread houses just for fun. This one has a porch, a chimney, and gumdrops all along the front.",
+   "scene": "ginger_kitchen",
+   "cast": [
+    "thaddeus",
+    "marguerite"
+   ],
+   "shot": "W",
+   "face": {
+    "thaddeus": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "marguerite": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "His roommate Marguerite looked at it, and saw three hundred dollars with a chimney on it.",
+   "shot": "marguerite",
+   "props": {
+    "marguerite": "cash"
+   },
+   "face": {
+    "marguerite": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Thaddeus believes a hobby should stay a hobby. The second somebody pays for it, it's a job.",
+   "shot": "thaddeus",
+   "acts": {
+    "thaddeus": "cross"
+   },
+   "face": {
+    "thaddeus": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Marguerite believes if you're good at something, you never do it for free.",
+   "shot": "marguerite",
+   "acts": {
+    "marguerite": "hips"
+   },
+   "face": {
+    "marguerite": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "By Saturday she had a stall, a line of customers, and orders for forty houses.",
+   "scene": "ginger_stall",
+   "shot": "W",
+   "acts": {
+    "marguerite": "arms_up"
+   },
+   "face": {
+    "marguerite": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "thaddeus": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Thaddeus iced roofs for three days straight. He saw gumdrops every time he closed his eyes.",
+   "shot": "thaddeus",
+   "acts": {
+    "thaddeus": "facepalm"
+   },
+   "face": {
+    "thaddeus": {
+     "eye": "sleepy",
+     "brows": "worried",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "When the very last house sold, they danced right there in the snow.",
+   "shot": "W",
+   "face": {
+    "thaddeus": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "marguerite": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "That night, Thaddeus built one tiny crooked house, just for himself.",
+   "scene": "ginger_kitchen_night",
+   "shot": "W",
+   "face": {
+    "thaddeus": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "marguerite": {
+     "eye": "sleepy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Marguerite sold it by breakfast. Five hundred dollars, for being the only one that leaned.",
+   "scene": "ginger_kitchen_sold",
+   "shot": "W",
+   "props": {
+    "marguerite": "cash"
+   },
+   "face": {
+    "marguerite": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "thaddeus": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "So Thaddeus still builds just for fun. Now he builds them inside the toaster oven, where Marguerite never looks.",
+   "scene": "ginger_kitchen_oven",
+   "shot": "W",
+   "acts": {
+    "thaddeus": "point"
+   },
+   "face": {
+    "thaddeus": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "marguerite": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}

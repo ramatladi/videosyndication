@@ -1,0 +1,284 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9046,
+ "slug": "bem020_s",
+ "format": "short",
+ "title": "The Thermostat",
+ "scene": "thermo_flat",
+ "target_seconds": 73,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr021.master.wav",
+ "music_offset": 40,
+ "music_bpm": 123,
+ "dilemma": "comfort (life is too short to be cold) vs thrift (a sweater is cheaper than a heating bill)",
+ "youtube_title": "He keeps the heat at 62 in a hat and scarf. I keep it at 78. The cat chose 70 🐈 #shorts",
+ "description": "Cornelius keeps the heat at 62 and wears a hat and scarf indoors. His wife Yolanda keeps it at 78 and dresses for the beach. The thermostat hasn't stood still since October.\nMoral: comfort and saving can meet in the middle. Somebody just has to sit on it.\nMusic: \"Amber Porchlight\" by Ellis Honeywell (Mirage Tropical Records)\n\n#memes #comedy #cartoon #marriage #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "thermostat",
+  "heating bill",
+  "marriage",
+  "couple",
+  "winter",
+  "cat",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "cornelius",
+   "name": "Cornelius",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "curly",
+    "color": "#212121"
+   },
+   "top": {
+    "color": "#6d4c41",
+    "pattern": "stripes",
+    "pattern_color": "#ffb74d"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "beanie:#2e7d32",
+    "scarf:#c62828",
+    "beard:#212121"
+   ]
+  },
+  {
+   "id": "yolanda",
+   "name": "Yolanda",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "long",
+    "color": "#d84315"
+   },
+   "top": {
+    "color": "#26c6da",
+    "pattern": "dots",
+    "pattern_color": "#fff176"
+   },
+   "bottom": "#00838f",
+   "accessories": [
+    "sunglasses"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Cornelius keeps the heat at sixty-two degrees. He says a sweater is cheaper than a heating bill. He also wears a hat and a scarf. Indoors.",
+   "scene": "thermo_flat",
+   "cast": [
+    "cornelius",
+    "yolanda"
+   ],
+   "shot": "W",
+   "acts": {
+    "cornelius": "cross"
+   },
+   "face": {
+    "cornelius": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "yolanda": {
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Yolanda, his wife, believes life is too short to be cold. She keeps it at seventy-eight, and dresses for the beach.",
+   "shot": "yolanda",
+   "props": {
+    "yolanda": "sunscreen"
+   },
+   "face": {
+    "yolanda": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Every time she turned the dial up, he turned it right back down. The thermostat hasn't stood still since October.",
+   "shot": "W",
+   "acts": {
+    "cornelius": "point",
+    "yolanda": "point"
+   },
+   "face": {
+    "cornelius": {
+     "brows": "worried",
+     "mouth": "frown"
+    },
+    "yolanda": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "So each of them went shopping for backup.",
+   "scene": "heater_store",
+   "shot": "W",
+   "face": {
+    "cornelius": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "yolanda": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Cornelius bought a puffy jacket.",
+   "shot": "cornelius",
+   "props": {
+    "cornelius": "jacket"
+   },
+   "face": {
+    "cornelius": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Yolanda bought the biggest space heater in the store.",
+   "shot": "W",
+   "acts": {
+    "yolanda": "arms_up"
+   },
+   "face": {
+    "yolanda": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "cornelius": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "That night the heater roared, the dial swung, and the pipes rattled out a beat. For ten whole minutes, nobody argued.",
+   "scene": "thermo_flat_war",
+   "shot": "W",
+   "face": {
+    "cornelius": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "yolanda": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Then Admiral the cat climbed up, sat right on top of the thermostat, and turned it exactly halfway.",
+   "scene": "thermo_flat_cat",
+   "shot": "W",
+   "face": {
+    "cornelius": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "yolanda": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Seventy degrees. Yolanda put on socks. For the first time since October, nobody touched the dial.",
+   "shot": "TWO",
+   "who": [
+    "cornelius",
+    "yolanda"
+   ],
+   "props": {
+    "yolanda": "socks"
+   },
+   "face": {
+    "cornelius": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "yolanda": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Three months of arguing, settled by the only one in the house who has never paid a bill.",
+   "shot": "TWO",
+   "who": [
+    "cornelius",
+    "yolanda"
+   ],
+   "acts": {
+    "cornelius": "shrug",
+    "yolanda": "shrug"
+   },
+   "face": {
+    "cornelius": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "yolanda": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}

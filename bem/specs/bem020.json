@@ -1,0 +1,406 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9045,
+ "slug": "bem020",
+ "format": "video",
+ "title": "The Shortcut",
+ "scene": "country_road",
+ "target_seconds": 114,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr016.master.wav",
+ "music_offset": 12,
+ "music_bpm": 124,
+ "dilemma": "being right (half the fun of driving is being right) vs keeping the peace (a trip is only as good as the mood in the car)",
+ "youtube_title": "My best friend swore she knew a shortcut home. We passed the same cow 4 times 🐄",
+ "description": "Prudence grew up on these roads and knows every shortcut. Her best friend Cosmo would rather be happy than right. The drive home after the holidays takes a shortcut.\nMoral: you can be right, or you can enjoy the ride. Sometimes the wrong road is the best part.\nMusic: \"Sunlit Ferry\" by DJ Saltwater (Mirage Tropical Records)\n\n#memes #comedy #cartoon #roadtrip #friends",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "road trip",
+  "shortcut",
+  "directions",
+  "best friends",
+  "holiday drive",
+  "barn dance",
+  "animation"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "prudence",
+   "name": "Prudence",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "long",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#00897b",
+    "pattern": "suit",
+    "pattern_color": "#ffd54f"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "bow:#ff80ab"
+   ]
+  },
+  {
+   "id": "cosmo",
+   "name": "Cosmo",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "spiky",
+    "color": "#a1887f"
+   },
+   "top": {
+    "color": "#c62828",
+    "pattern": "stripes",
+    "pattern_color": "#212121"
+   },
+   "bottom": "#3e2723",
+   "accessories": [
+    "cap:#2e7d32",
+    "beard:#8d6e63"
+   ]
+  },
+  {
+   "id": "abernathy",
+   "name": "Ms. Abernathy",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "curly",
+    "color": "#eeeeee"
+   },
+   "top": {
+    "color": "#1e88e5",
+    "pattern": "stripes",
+    "pattern_color": "#bbdefb"
+   },
+   "bottom": "#5d4037",
+   "accessories": [
+    "cap:#ff9800",
+    "scarf:#ffeb3b"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Prudence and Cosmo have passed the same calm brown cow four times. Prudence is sure it's a different cow.",
+   "scene": "country_road",
+   "cast": [
+    "prudence",
+    "cosmo"
+   ],
+   "shot": "W",
+   "at": {
+    "prudence": 100,
+    "cosmo": 960
+   },
+   "acts": {
+    "prudence": "point"
+   },
+   "face": {
+    "prudence": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "cosmo": {
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "It started that morning, packing the car at her mom's house for the drive back to the city.",
+   "scene": "pack_drive",
+   "shot": "W",
+   "at": {
+    "prudence": -40,
+    "cosmo": 1120
+   },
+   "face": {
+    "prudence": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "cosmo": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Prudence grew up on these roads. She believes half the fun of driving is being right.",
+   "shot": "prudence",
+   "acts": {
+    "prudence": "hips"
+   },
+   "face": {
+    "prudence": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Her best friend Cosmo believes a road trip is only as good as the mood in the car. He would rather be happy than right.",
+   "shot": "cosmo",
+   "acts": {
+    "cosmo": "think"
+   },
+   "face": {
+    "cosmo": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So when the phone said turn left, and Prudence said she knew a shortcut, Cosmo just put the phone away.",
+   "shot": "TWO",
+   "who": [
+    "prudence",
+    "cosmo"
+   ],
+   "props": {
+    "cosmo": "phone"
+   },
+   "acts": {
+    "prudence": "point"
+   },
+   "face": {
+    "prudence": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "cosmo": {
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Two hours later, Cosmo noticed the cow. He also noticed the phone could get them home in five minutes.",
+   "scene": "country_road",
+   "shot": "W",
+   "at": {
+    "prudence": 100,
+    "cosmo": 960
+   },
+   "props": {
+    "cosmo": "phone"
+   },
+   "face": {
+    "cosmo": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "prudence": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He could be right in five minutes, or keep the peace for the rest of the drive. He kept quiet.",
+   "shot": "cosmo",
+   "face": {
+    "cosmo": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "On the fourth pass, the cow looked at Cosmo. Cosmo looked at the cow. Neither of them said a word.",
+   "shot": "W",
+   "at": {
+    "prudence": 100,
+    "cosmo": 960
+   },
+   "face": {
+    "cosmo": {
+     "mouth": "flat"
+    },
+    "prudence": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "On the fifth pass, a farmer was waiting at the fence, waving them in. Cosmo stayed in the car.",
+   "cast": [
+    "prudence",
+    "abernathy"
+   ],
+   "shot": "W",
+   "at": {
+    "prudence": 100,
+    "abernathy": 960
+   },
+   "acts": {
+    "abernathy": "wave"
+   },
+   "face": {
+    "abernathy": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "prudence": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Her name was Ms. Abernathy. She had watched them circle her farm all afternoon, and assumed they were looking for her barn dance.",
+   "scene": "barn_dance",
+   "cast": [
+    "prudence",
+    "cosmo",
+    "abernathy"
+   ],
+   "shot": "W",
+   "at": {
+    "prudence": -220,
+    "cosmo": 290,
+    "abernathy": 1120
+   },
+   "acts": {
+    "abernathy": "arms_up"
+   },
+   "face": {
+    "abernathy": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "prudence": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "cosmo": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Prudence said that was exactly where the shortcut was going.",
+   "shot": "prudence",
+   "acts": {
+    "prudence": "arms_up"
+   },
+   "face": {
+    "prudence": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "The music started, and the whole barn danced, Prudence and Cosmo too. The calm brown cow had somehow got there first.",
+   "shot": "W",
+   "at": {
+    "prudence": -230,
+    "cosmo": 300,
+    "abernathy": 1160
+   },
+   "face": {
+    "prudence": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "cosmo": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "abernathy": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 14
+  },
+  {
+   "spk": "nar",
+   "text": "They stayed until midnight. Cosmo never once mentioned the phone.",
+   "shot": "cosmo",
+   "face": {
+    "cosmo": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He could have been right in five minutes. Being wrong took four hours, and came with a barn dance.",
+   "shot": "TWO",
+   "who": [
+    "prudence",
+    "cosmo"
+   ],
+   "acts": {
+    "cosmo": "shrug"
+   },
+   "face": {
+    "cosmo": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "prudence": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}
