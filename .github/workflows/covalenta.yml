@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest covalenta/test_covalenta.py
+      - run: python3 -m unittest covalenta/test_covalenta.py covalenta/test_cloud.py
   daily:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 -m unittest covalenta/test_covalenta.py
+      - run: python3 -m unittest covalenta/test_covalenta.py covalenta/test_cloud.py
       - name: Tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
@@ -93,8 +93,10 @@ jobs:
           YT_SK_CLIENT_SECRET: ${{ secrets.YT_SK_CLIENT_SECRET }}
           YT_SK_REFRESH_COVALENTA: ${{ secrets.YT_SK_REFRESH_COVALENTA }}
           YT_SK_CHANNEL_COVALENTA: ${{ secrets.YT_SK_CHANNEL_COVALENTA }}
+          # Covalenta's own registration (covalenta/CONNECT.md); when present, covalenta/upload.py uses it for this run only.
+          COVALENTA_YOUTUBE_OAUTH: ${{ secrets.COVALENTA_YOUTUBE_OAUTH }}
         run: |
           # Nothing waiting means no call to YouTube, which spares the allowance all channels share.
           left="$(python covalenta/stage.py --waiting media)"   # fails, saying why, when videos wait and the channel is not signed in
           [ "$left" = true ] || { echo "Nothing is waiting to be uploaded."; exit 0; }
-          python skincare-daily/yt_publish.py media --max-uploads 4 --dirs covalenta --since "$(TZ=Africa/Johannesburg date +%F)"
+          python covalenta/upload.py media --max-uploads 4 --dirs covalenta --since "$(TZ=Africa/Johannesburg date +%F)"
