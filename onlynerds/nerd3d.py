@@ -1793,3 +1793,766 @@ import sims  # noqa: E402  simulated worlds: real runs drawn as particles and pl
 SCENES.update(sims.SCENES)
 
 SCENE_GUIDE = {name: (fn.__doc__ or "").strip().replace("\n", " ") for name, fn in SCENES.items() if name not in ("title", "outro")}
+
+
+# ------------------------------------------------------------------ earthquake counts (29 Dec 2026): a synthetic catalogue sampled in code
+@lru_cache(maxsize=16)
+def _eq_cat(n=400000, m0=1.0, b=1.0, mc=None, sig=0.25, mx=None, seed=11):
+    """Magnitudes of a synthetic catalogue, really sampled: Gutenberg-Richter with slope b above m0; "mx" tapers the top (tapered
+    Pareto in seismic moment, corner magnitude mx: the minimum of a Pareto and a shifted exponential); "mc" removes small events
+    with a detection chance that rises smoothly through mc (normal CDF, width sig)."""
+    rng = np.random.default_rng(seed)
+    if mx is None:
+        m = m0 + rng.exponential(1 / (b * math.log(10)), n)
+    else:
+        M = lambda q: 10 ** (1.5 * np.asarray(q) + 9.1)
+        Mt, Mk, beta = M(m0), M(mx), 2 * b / 3
+        X = np.minimum(Mt * rng.random(n) ** (-1 / beta), Mt + rng.exponential(Mk, n))
+        m = (np.log10(X) - 9.1) / 1.5
+    if mc is not None:
+        from math import erf
+        keep = rng.random(n) < 0.5 * (1 + np.vectorize(erf)((m - mc) / (sig * math.sqrt(2))))
+        m = m[keep]
+    return m
+
+
+def _eq_cum(m, edges):
+    s = np.sort(m)
+    return len(s) - np.searchsorted(s, edges, side="left")
+
+
+def _eq_axes(R, t, ox, oy, Wd, Ht, m_lo, m_hi, decades, xlab=True):
+    R.arrow((ox, oy, 0), (ox + Wd + 0.25, oy, 0), "grey", 0.018, 0.9, 0.12)
+    if Ht > 0:
+        R.arrow((ox, oy, 0), (ox, oy + Ht + 0.25, 0), "grey", 0.018, 0.9, 0.12)
+    for k in range(int(m_lo), int(m_hi) + 1):
+        x = ox + (k - m_lo) / (m_hi - m_lo) * Wd
+        if ox <= x <= ox + Wd + 1e-6:
+            R.line((x, oy, 0), (x, oy - 0.07, 0), "grey", 0.012, 0.9)
+            if xlab:
+                R.label((x, oy - 0.27, 0), str(k), "grey", 0.022)
+    for d in range(decades + 1 if decades else 0):
+        y = oy + d / decades * Ht
+        R.line((ox, y, -0.01), (ox + Wd, y, -0.01), "grey", 0.004, 0.22)
+
+
+def s_eq_gr(R, t, dur, p):
+    """Gutenberg-Richter counts from a synthetic catalogue SAMPLED IN CODE (400,000 magnitudes, b = 1): dots = number of quakes at or above each
+    magnitude, on a log scale. "mode": 'line' (complete: dots fall on a straight line; "at":[dots, line+slope label]), 'incomplete' (small quakes
+    detected less often below Mc = 2.5: the low end flattens; "at":[dots, Mc marker, 'missing' label]), 'taper' (corner magnitude Mx = 5.5: the top
+    bends down; "at":[dots, bend, Mx marker]), 'mean' (one catalogue above Mc as a strip of dots: small ones near Mc go missing and the average
+    moves up; "at":[strip, missing, average moves, 'b too low']), 'fit' (incomplete and tapered: a model curve for both ends; "at":[dots, top, low end]).
+    Optional "label" (top), "note" (grey footnote, default 'simulated catalogue, sampled in code: b = 1')."""
+    wide = R.W >= R.H
+    mode = p.get("mode", "line")
+    R.set_camera(yaw=0.16 * math.sin(0.25 * t), pitch=0.12, dist=6.4, target=(0, 0.25, 0))
+    at = [a * dur for a in p.get("at", [0.05, 0.4, 0.6, 0.8])] + [dur * 2] * 4
+    Wd, Ht = (4.6, 2.5) if wide else (3.2, 2.6)
+    ox, oy = -Wd / 2, -1.0
+    note = p.get("note", "simulated catalogue, sampled in code: b = 1" if mode != "mean" else
+                  "simulated catalogue, sampled in code: b = 1; dots spread up and down only to show each quake")
+    if mode == "mean":
+        mc0, m_hi = 2.0, 5.0
+        X = lambda m: ox + (np.asarray(m) - mc0) / (m_hi - mc0) * Wd
+        _eq_axes(R, t, ox, oy, Wd, 0, mc0, m_hi, 0)
+        full = _eq_cat(4000, m0=mc0, seed=5)[:700]
+        rng = np.random.default_rng(3)
+        yy = oy + 0.25 + rng.random(len(full)) * 1.5
+        det = rng.random(len(full)) < 0.5 * (1 + np.vectorize(math.erf)((full - 2.45) / (0.18 * math.sqrt(2))))
+        a0 = grow(t, at[0], 1.0)
+        gone = grow(t, at[1], 1.6)
+        show = full < m_hi
+        for m, y, d, s in zip(full, yy, det, show):
+            if not s:
+                continue
+            a = a0 * (1 if d else 1 - 0.85 * gone)
+            R.sphere((float(X(m)), float(y), 0), 0.035, "cyan" if d else ("cyan" if gone < 0.05 else "grey"), a)
+        mu0, mu1 = float(full.mean()), float(full[det].mean())
+        mv = grow(t, at[2], 1.4)
+        mu = mu0 + (mu1 - mu0) * mv
+        if a0 > 0:
+            R.line((float(X(mc0)), oy + 1.95, 0), (float(X(mc0)), oy, 0), "white", 0.016, 0.8 * a0)
+            R.label((float(X(mc0)), oy + 2.15, 0), "Mc", "white", 0.028, a0)
+            R.line((float(X(mu)), oy, 0.02), (float(X(mu)), oy + 1.95, 0.02), "amber", 0.03, a0)
+            R.label((float(X(mu)) + 0.75, oy + 2.15, 0), "average", "amber", 0.028, a0)
+        if gone > 0:
+            R.label((ox + 0.3, oy + 2.75, 0), "small ones missing", "grey", 0.028, gone)
+        if mv > 0.3:
+            R.arrow((float(X(mu0)), oy + 2.45, 0), (float(X(mu1)) + 0.05, oy + 2.45, 0), "amber", 0.025, mv, 0.12)
+        if t > at[3]:
+            R.label((1.0, oy + 2.75, 0), "b comes out too low", "amber", 0.03, grow(t, at[3], 0.6))
+        R.label((ox + Wd + 0.75, oy, 0), "magnitude", "white", 0.024)
+    else:
+        m_lo, m_hi, dec = 1.0, 7.5, 6
+        cat = {"line": dict(), "incomplete": dict(mc=2.5), "taper": dict(mx=5.5), "fit": dict(mc=2.5, mx=5.5)}.get(mode, {})
+        edges = np.arange(m_lo, m_hi, 0.1)
+        X = lambda m: ox + (np.asarray(m) - m_lo) / (m_hi - m_lo) * Wd
+        Y = lambda n: oy + np.log10(np.maximum(n, 1e-9)) / dec * Ht
+        _eq_axes(R, t, ox, oy, Wd, Ht, m_lo, m_hi, dec)
+        for d, txt in ((0, "1"), (2, "100"), (4, "10,000")):
+            R.label((ox - 0.42, oy + d / dec * Ht, 0), txt, "grey", 0.022)
+        R.label((ox + Wd + 0.75, oy, 0), "magnitude", "white", 0.024)
+        R.label((ox + 0.9, oy + Ht + 0.45, 0), "quakes at or above (log scale)", "white", 0.024)
+        N0 = 400000
+        ideal = lambda m: N0 * 10 ** (-(np.asarray(m) - m_lo))
+        ref = mode != "line"
+        if ref:  # the complete, untapered catalogue as a faint reference line
+            q = np.linspace(m_lo, m_lo + dec, 40)
+            R.polyline([(float(X(a)), float(Y(ideal(a))), -0.02) for a in q], "grey", 0.016, 0.45 * grow(t, at[0], 1))
+        if mode == "fit" and t < at[2]:  # complete tapered data while b-tapered is described, then the incomplete list
+            cat = dict(mx=5.5)
+        cnt = _eq_cum(_eq_cat(N0, **cat), edges)
+        k = int(len(edges) * grow(t, at[0], max(1.0, 0.25 * dur)))
+        for i in range(k):
+            if cnt[i] >= 3:  # the last few events are too sparse to plot as a count
+                low = mode in ("incomplete", "fit") and edges[i] < 2.5
+                top = mode in ("taper", "fit") and edges[i] > 5.0
+                c = "amber" if (low and t > (at[2] if mode == "fit" else at[1])) or (top and t > at[1] and mode == "taper") else "cyan"
+                R.sphere((float(X(edges[i])), float(Y(cnt[i])), 0), 0.05, c)
+        if mode == "line" and t > at[1]:
+            g = grow(t, at[1], 1.4)
+            q = np.linspace(m_lo, m_lo + dec * g, 40)
+            R.polyline([(float(X(a)), float(Y(ideal(a))), 0.03) for a in q], "white", 0.02, 0.85)
+            R.label((float(X(4.6)) + 0.4, float(Y(ideal(4.6))) + 0.35, 0), "slope = b-value", "white", 0.03, g)
+        if mode == "incomplete":
+            if t > at[1]:
+                g = grow(t, at[1], 0.6); x = float(X(2.5))
+                R.line((x, oy, 0.02), (x, oy + Ht, 0.02), "amber", 0.018, 0.9 * g)
+                R.label((x + 0.15, oy + Ht + 0.12, 0), "Mc: completeness", "amber", 0.03, g)
+            if t > at[2]:
+                g = grow(t, at[2], 0.6); yl = float(Y(4e4))
+                R.line((float(X(edges[4])), float(Y(cnt[4])), -0.01), (float(X(4.8)), yl, -0.01), "amber", 0.01, 0.8 * g)
+                R.label((float(X(6.15)), yl, 0), "small quakes missing", "amber", 0.028, g)
+        if mode == "taper":
+            if t > at[1]:
+                R.label((float(X(6.6)), float(Y(80)), 0), "bends down", "amber", 0.03, grow(t, at[1], 0.6))
+            if t > at[2]:
+                g = grow(t, at[2], 0.6); x = float(X(5.5))
+                R.line((x, oy, 0.02), (x, oy + Ht * 0.75, 0.02), "amber", 0.018, 0.9 * g)
+                R.label((x - 0.2, oy + Ht * 0.75 + 0.2, 0), "Mx: corner magnitude", "amber", 0.03, g)
+        if mode == "fit":
+            q = np.linspace(m_lo, 7.4, 120)
+            fine = np.linspace(m_lo, 9, 4000)
+            M = lambda a: 10 ** (1.5 * np.asarray(a) + 9.1)
+            surv = (M(m_lo) / M(fine)) ** (2 / 3) * np.exp((M(m_lo) - M(fine)) / M(5.5))
+            pdf = -np.gradient(surv, fine)
+            det = 0.5 * (1 + np.vectorize(math.erf)((fine - 2.5) / (0.25 * math.sqrt(2))))
+            for j, (gate, use_det) in enumerate(((at[1], False), (at[2], True))):
+                if t > gate:
+                    w = pdf * (det if use_det else 1)
+                    cum = N0 * np.cumsum((w * np.gradient(fine))[::-1])[::-1]
+                    exp_ = np.interp(q, fine, cum)
+                    ok = exp_ >= 1
+                    g = grow(t, gate, 1.2)
+                    pts = [(float(X(a)), float(Y(v)), 0.03 + 0.02 * j) for a, v in zip(q[ok], exp_[ok])]
+                    pts = pts[: max(2, int(len(pts) * g))]
+                    R.polyline(pts, "white" if use_det else "violet", 0.022, 0.9)
+            if t > at[1]:
+                g = grow(t, at[1], 0.6); w = pdf; cum = N0 * np.cumsum((w * np.gradient(fine))[::-1])[::-1]
+                yb = float(Y(np.interp(5.6, fine, cum)))
+                R.line((float(X(5.65)), yb + 0.05, 0.05), (float(X(6.2)), yb + 0.55, 0.05), "violet", 0.01, 0.8 * g)
+                R.label((float(X(6.5)), yb + 0.7, 0), "fits b and Mx", "violet", 0.028, g)
+            if t > at[2]:
+                g = grow(t, at[2], 0.6); yl = float(Y(cnt[0])) - 0.95
+                R.line((float(X(edges[4])), float(Y(cnt[4])), -0.01), (float(X(2.2)), yl + 0.1, -0.01), "white", 0.012, 0.9 * g)
+                R.label((float(X(2.45)), yl, 0), "models detection", "white", 0.028, g)
+    if p.get("label"):
+        R.screen_text(p["label"], 0.5, 0.16, 0.034, "white", grow(t, 0.1, 0.6), pill=True, weight="SemiBold")
+    if note:
+        R.screen_text(note, 0.5, 0.855, 0.022, "grey", 1)
+    R.fit_box = (0.05, 0.22 if p.get("label") else 0.12, 0.95, 0.81)
+
+
+def s_eq_seq(R, t, dur, p):
+    """Quakes in time order, magnitude as height, from a catalogue sampled in code. "mode": 'aftershock' (an illustration: after a big quake the
+    smallest quake the list can catch rises, then falls back; quakes under it are drawn hollow and grey, "at":[big quake, hidden ones, recovery]),
+    'diffs' (14 quakes in a row; each rise from one quake to the next is lit green and used, each drop stays grey; "at":[quakes, rises, drops])."""
+    wide = R.W >= R.H
+    mode = p.get("mode", "diffs")
+    R.set_camera(yaw=0.15 * math.sin(0.25 * t), pitch=0.14, dist=6.4, target=(0, 0.2, 0))
+    at = [a * dur for a in p.get("at", [0.1, 0.4, 0.7])] + [dur * 2] * 3
+    Wd = 5.0 if wide else 3.4
+    ox, oy = -Wd / 2, -1.1
+    if mode == "aftershock":
+        rng = np.random.default_rng(21)
+        T0 = 0.18
+        n_bg, n_af = 40, 150
+        tb = rng.random(n_bg)
+        ta = T0 + 0.004 + (0.82) * (rng.random(n_af) ** 2.2)
+        ts = np.concatenate([tb, ta])
+        ms = np.concatenate([1.0 + rng.exponential(1 / math.log(10), n_bg), 1.0 + rng.exponential(1 / math.log(10), n_af)])
+        thr = lambda x: np.where(x < T0, 1.5, 1.5 + 2.0 * np.exp(-np.maximum(x - T0, 0) / 0.18))
+        H = lambda m: oy + (np.asarray(m) - 1.0) / 5.6 * 2.6
+        X = lambda x: ox + np.asarray(x) * Wd
+        R.arrow((ox, oy, 0), (ox + Wd + 0.25, oy, 0), "grey", 0.018, 0.9, 0.12)
+        R.label((ox + Wd, oy - 0.3, 0), "time: hours to days", "white", 0.024)
+        R.label((ox - 0.1, oy + 2.95, 0), "magnitude", "white", 0.024)
+        R.arrow((ox, oy, 0), (ox, oy + 2.75, 0), "grey", 0.018, 0.9, 0.12)
+        sweep = T0 + (1 - T0) * grow(t, at[0] + 0.5, max(1.0, at[2] - at[0]))
+        if t < at[0]:
+            sweep = T0 * grow(t, 0, max(0.3, at[0]))
+        hid = t > at[1]
+        for x, m in zip(ts, ms):
+            if x > sweep:
+                continue
+            miss = m < float(thr(x)) and x > T0
+            c = "grey" if (miss and hid) else "cyan"
+            R.line((float(X(x)), oy, 0), (float(X(x)), float(H(m)), 0), c, 0.01, 0.35 if (miss and hid) else 0.6)
+            R.sphere((float(X(x)), float(H(m)), 0), 0.04, c, 0.35 if (miss and hid) else 1)
+        if t > at[0]:
+            g = grow(t, at[0], 0.4)
+            R.line((float(X(T0)), oy, 0), (float(X(T0)), float(H(6.5)), 0), "red", 0.02, g)
+            R.sphere((float(X(T0)), float(H(6.5)), 0), 0.13, "red", g, glow=True)
+            R.label((float(X(T0)) + 1.4, float(H(6.5)), 0), "a large earthquake", "red", 0.028, g)
+        if hid:
+            g = grow(t, at[1], 0.8)
+            q = np.linspace(0, sweep, 60)
+            R.polyline([(float(X(a)), float(H(thr(a))), 0.02) for a in q], "amber", 0.02, 0.9 * g)
+            R.label((float(X(0.62)), float(H(4.0)) + 0.1, 0), "smallest quake it can catch", "amber", 0.026, g)
+            R.label((float(X(0.32)), oy - 0.35, 0), "grey: hidden, missing from the list", "grey", 0.024, g)
+        R.screen_text("illustration", 0.5, 0.855, 0.022, "grey", 1)
+    else:
+        n = 14
+        m = _eq_cat(2000, m0=1.0, seed=8)[:n]
+        X = lambda i: ox + (i + 0.5) / n * Wd
+        H = lambda v: oy + (v - 0.6) / 2.6 * 2.6
+        R.arrow((ox, oy, 0), (ox + Wd + 0.25, oy, 0), "grey", 0.018, 0.9, 0.12)
+        R.label((ox + Wd, oy - 0.3, 0), "one quake after another", "white", 0.024)
+        k = int(n * grow(t, at[0], max(1.0, at[1] - at[0])))
+        for i in range(k):
+            R.line((X(i), oy, 0), (X(i), H(m[i]), 0), "grey", 0.012, 0.6)
+            R.sphere((X(i), H(m[i]), 0), 0.07, "cyan")
+        for i in range(n - 1):
+            if i + 1 >= k:
+                break
+            up = m[i + 1] > m[i]
+            if up and t > at[1]:
+                g = grow(t, at[1] + 0.12 * i, 0.5)
+                if g > 0:
+                    R.arrow((X(i) + 0.06, H(m[i]), 0.03), (X(i + 1) - 0.06, H(m[i]) + (H(m[i + 1]) - H(m[i])) * g, 0.03), "green", 0.026, g, 0.12)
+            if not up and t > at[2]:
+                g = grow(t, at[2], 0.6)
+                R.line((X(i) + 0.06, H(m[i]), 0.03), (X(i + 1) - 0.06, H(m[i + 1]), 0.03), "grey", 0.012, 0.5 * g)
+        if t > at[1]:
+            R.label((0, oy + 2.9, 0), "rises from one quake to the next: used", "green", 0.03, grow(t, at[1], 0.6))
+        if t > at[2]:
+            R.label((0, oy + 2.45, 0), "drops: left out", "grey", 0.026, grow(t, at[2], 0.6))
+        R.screen_text("magnitudes sampled in code, b = 1", 0.5, 0.855, 0.022, "grey", 1)
+    R.fit_box = (0.05, 0.12, 0.95, 0.82)
+
+
+def s_eq_quakes(R, t, dur, p):
+    """A field of quakes from a catalogue sampled in code (b = 1, magnitude 2 and up): each quake a sphere where it struck, size by magnitude,
+    popping in over the scene; many small ones, few large. "at":[start, 'many small' label, 'b-value' label]. "mode": 'ask' fades the smallest ones
+    and asks about both ends ("labels": [small end, large end]). Optional "label" (top)."""
+    wide = R.W >= R.H
+    R.set_camera(yaw=0.5 + 0.2 * math.sin(0.12 * t), pitch=0.55, dist=6.6, target=(0, -0.2, 0))
+    at = [a * dur for a in p.get("at", [0.02, 0.35, 0.6])] + [dur * 2] * 3
+    m = _eq_cat(2000, m0=2.0, seed=4)[:500]
+    rng = np.random.default_rng(9)
+    xz = np.stack([rng.uniform(-2.6, 2.6, len(m)), rng.uniform(-1.7, 1.7, len(m))], 1)
+    born = at[0] + rng.random(len(m)) * max(1.0, 0.45 * dur)
+    for gx in np.linspace(-2.8, 2.8, 9):
+        R.line((gx, -0.9, -1.9), (gx, -0.9, 1.9), "grey", 0.006, 0.28)
+    for gz in np.linspace(-1.9, 1.9, 6):
+        R.line((-2.8, -0.9, gz), (2.8, -0.9, gz), "grey", 0.006, 0.28)
+    ask = p.get("mode") == "ask"
+    big = int(np.argmax(m))
+    for i in np.argsort(-m):
+        a = grow(t, born[i], 0.5)
+        if a <= 0:
+            continue
+        r = 0.03 * 10 ** (0.36 * (m[i] - 2.0))
+        c = "amber" if m[i] >= 3.5 else "cyan"
+        fade = 1.0
+        if ask and t > at[1] and m[i] < 2.3:
+            fade = 1 - 0.8 * grow(t, at[1], 1.0)
+        R.sphere((xz[i, 0], -0.9 + r, xz[i, 1]), r * (0.6 + 0.4 * a), c, a * fade, glow=m[i] >= 3.5)
+    L = p.get("labels") or (["small end: missing?", "large end: fewer?"] if ask else ["many small quakes", "few large ones"])
+    if t > at[1]:
+        R.label((-1.9, -0.6, 1.6), L[0], "cyan", 0.03, grow(t, at[1], 0.6))
+    if t > at[1] + 0.8 and grow(t, born[big], 0.5) > 0:
+        r = 0.03 * 10 ** (0.36 * (m[big] - 2.0))
+        R.label((xz[big, 0], -0.9 + 2 * r + 0.45, xz[big, 1]), L[1], "amber", 0.03, grow(t, at[1] + 0.8, 0.6))
+    if t > at[2] and p.get("label"):
+        R.screen_text(p["label"], 0.5, 0.16, 0.04, "white", grow(t, at[2], 0.6), pill=True, weight="SemiBold")
+    R.screen_text("simulated catalogue, sampled in code: b = 1", 0.5, 0.855, 0.022, "grey", 1)
+    R.fit_box = (0.05, 0.22, 0.95, 0.80)
+
+
+def s_eq_verdict(R, t, dur, p):
+    """Two panels side by side, complete lists and incomplete lists, each listing which way the methods went wrong, in words only (no sizes).
+    {"left":"complete lists","right":"incomplete lists","rows":[[side 0|1, "methods", "what happened", "up"|"down"|"ok"],...], "at":[shares]}."""
+    R.set_camera(yaw=0.1 * math.sin(0.2 * t), pitch=0.1, dist=5.8)
+    rows = p.get("rows", [])
+    at = p.get("at") or [0.1 + 0.25 * i for i in range(len(rows))]
+    heads = [p.get("left", "complete lists"), p.get("right", "incomplete lists")]
+    for s, (x, c) in enumerate(((-1.65, "cyan"), (1.65, "amber"))):
+        R.poly([(x - 1.58, -1.4, -0.05), (x + 1.58, -1.4, -0.05), (x + 1.58, 1.35, -0.05), (x - 1.58, 1.35, -0.05)], (0.08, 0.12, 0.2), 0.55, shade=False)
+        R.label((x, 1.1, 0), heads[s], c, 0.036, grow(t, 0.1, 0.6))
+    used = [0, 0]
+    for i, r in enumerate(rows):
+        s, who, what, sign = int(r[0]), r[1], r[2], (r[3] if len(r) > 3 else "ok")
+        x = -1.65 if s == 0 else 1.65
+        y = 0.35 - used[s] * 1.1; used[s] += 1
+        a = grow(t, at[i] * dur, 0.6)
+        if a <= 0:
+            continue
+        c = {"up": "orange", "down": "pink", "ok": "green"}.get(sign, "white")
+        ax = x - 1.12
+        if sign == "up":
+            R.arrow((ax, y - 0.3, 0), (ax, y + 0.25, 0), c, 0.05, a, 0.18)
+        elif sign == "down":
+            R.arrow((ax, y + 0.25, 0), (ax, y - 0.3, 0), c, 0.05, a, 0.18)
+        else:
+            R.polyline([(ax - 0.17, y, 0), (ax - 0.04, y - 0.16, 0), (ax + 0.2, y + 0.2, 0)], c, 0.05, a)
+        R.label((x + 0.3, y + 0.17, 0), who, "white", 0.027, a)
+        R.label((x + 0.3, y - 0.21, 0), what, c, 0.027, a)
+    if p.get("note"):
+        R.screen_text(p["note"], 0.5, 0.855, 0.022, "grey", 1)
+
+
+SCENES.update({"eq_gr": s_eq_gr, "eq_seq": s_eq_seq, "eq_quakes": s_eq_quakes, "eq_verdict": s_eq_verdict})
+SCENE_GUIDE.update({k: (SCENES[k].__doc__ or "").strip().replace("\n", " ") for k in ("eq_gr", "eq_seq", "eq_quakes", "eq_verdict")})
+
+
+# ------------------------------------------------------------------ two magnetic halves in one particle (29 Dec 2026)
+# Illustrations, not data: the particle's core is drawn as an upright ellipsoid cut lengthwise into two halves with a narrow
+# gap; each half's magnetic moment is an arrow in front of it. The hysteresis loop is a labelled schematic with no numbers.
+def _mag_at(p, k, default):
+    a = p.get("at") if isinstance(p.get("at"), list) else []
+    return float(a[k]) if len(a) > k else default
+
+
+def _mag_bump(th, ph, bumps):
+    """Surface factor of the core: 1, or gentle bumps and curves (an illustration of a realistic, uneven shape)."""
+    if not bumps:
+        return 1.0
+    return 1.0 + bumps * (0.06 * math.sin(3 * th + 0.7) * math.cos(2 * ph + 0.4) + 0.045 * math.cos(5 * th) * math.sin(3 * ph + 1.1)
+                          + 0.03 * math.sin(7 * th + 2 * ph))
+
+
+def _mag_core(R, o=(0, 0, 0), a=1.5, b=0.78, gap=0.14, colors=("cyan", "amber"), alpha=0.95, bumps=0.0, nth=14, nph=8, grow_=1.0):
+    """The core: an upright ellipsoid (semi-axes b, a, b) cut lengthwise into two halves, `gap` apart."""
+    o = np.asarray(o, float)
+    a, b = a * grow_, b * grow_
+
+    def pt(th, ph, side):
+        k = _mag_bump(th, ph, bumps)
+        return o + np.array([b * k * math.sin(th) * math.cos(ph) + side * gap / 2, a * k * math.cos(th), b * k * math.sin(th) * math.sin(ph)])
+    ths = np.linspace(0, math.pi, nth + 1)
+    for side, c in ((-1, colors[0]), (1, colors[1])):
+        phs = np.linspace(-math.pi / 2, math.pi / 2, nph + 1) + (math.pi if side < 0 else 0.0)
+        for i in range(nth):
+            for j in range(nph):
+                R.poly([pt(ths[i], phs[j], side), pt(ths[i], phs[j + 1], side), pt(ths[i + 1], phs[j + 1], side), pt(ths[i + 1], phs[j], side)][::(1 if i else -1)], c, alpha)
+        R.poly([pt(th, math.pi / 2, side) for th in ths] + [pt(th, -math.pi / 2, side) for th in ths[::-1]], c, alpha * 0.9)
+
+
+def _mag_shell(R, o=(0, 0, 0), a=1.85, b=1.2, alpha=0.5):
+    """The silica shell: a clear ellipsoid drawn as faint rings around the core."""
+    o = np.asarray(o, float)
+    for th in np.linspace(0.35, math.pi - 0.35, 6):
+        R.polyline([o + (b * math.sin(th) * math.cos(f), a * math.cos(th), b * math.sin(th) * math.sin(f)) for f in np.linspace(0, 2 * math.pi, 41)],
+                   "teal", 0.012, alpha)
+    for f in np.linspace(0, math.pi, 5)[:-1]:
+        R.polyline([o + (b * math.sin(th) * math.cos(f), a * math.cos(th), b * math.sin(th) * math.sin(f)) for th in np.linspace(0, 2 * math.pi, 49)],
+                   "teal", 0.012, alpha)
+
+
+def _mag_arrow(R, o, x, ang, L=1.15, front=0.95, color="white", alpha=1.0, w=0.06, head=0.3):
+    """A half's magnetic moment: an arrow in front of it, turned `ang` radians from straight up (pi = down)."""
+    o = np.asarray(o, float)
+    d = np.array([math.sin(ang), math.cos(ang), 0.0])
+    c = o + np.array([x, 0, front])
+    R.arrow(c - d * L, c + d * L, color, w, alpha, head)
+
+
+def _mag_flip(t, t0, span=1.2):
+    return math.pi * ease((t - t0) / span)
+
+
+def s_mag_particle(R, t, dur, p):
+    """Illustration of one iron oxide particle in a silica shell whose core is two magnetic halves (cyan, amber) split by a
+    narrow gap; arrows = each half's magnetic moment. "mode": 'intro' (the shell and core; the halves part and their moments
+    show at "at"[0], one half flips at "at"[1]), 'states' (parallel: both up, higher total moment; at "at"[0] one half turns
+    over: antiparallel, reduced total moment, drawn as a shorter arrow beside it, no numbers), 'both' (the same particle in both
+    states side by side; "notes": two lines shown at "at"[0] and "at"[1]). Always labelled "illustration"."""
+    mode = p.get("mode", "intro")
+    up = R.W < R.H
+    R.screen_text("illustration", 0.5, 0.735 if up else 0.86, 0.03, "grey", 0.9, pill=True, weight="SemiBold")
+    if mode == "intro":
+        R.set_camera(yaw=0.32 * math.sin(0.22 * t), pitch=0.22 + 0.05 * math.sin(0.3 * t), dist=6.3 - 0.4 * ease(t / dur))
+        s0, f0 = dur * _mag_at(p, 0, 0.35), dur * _mag_at(p, 1, 0.7)
+        g = grow(t, s0, 1.0)
+        _mag_shell(R, a=1.95, b=1.15 + 0.1 * g, alpha=0.55)
+        _mag_core(R, gap=0.03 + 0.14 * g, bumps=0.7)
+        R.label((0, 2.3, 0), "silica shell", "teal", 0.036)
+        R.label((0, -2.3, 0), "iron oxide core", "white", 0.036, 1 - 0.0 * g)
+        if g > 0:
+            _mag_arrow(R, (0, 0, 0), -0.42, 0.0, alpha=g)
+            _mag_arrow(R, (0, 0, 0), 0.42, _mag_flip(t, f0, 0.8), alpha=g)
+            R.label((-1.75, 0.2, 0), "half 1", "cyan", 0.034, g)
+            R.label((1.75, 0.2, 0), "half 2", "amber", 0.034, g)
+        R.fit_box = (0.06, 0.12, 0.84, 0.69) if up else None
+    elif mode == "states":
+        R.set_camera(yaw=0.18 * math.sin(0.25 * t), pitch=0.16, dist=6.4)
+        f0 = dur * _mag_at(p, 0, 0.5)
+        ang = _mag_flip(t, f0, 1.4)
+        u = ang / math.pi
+        o = (-0.45, 0, 0)
+        _mag_core(R, o, gap=0.16, bumps=0.4)
+        _mag_arrow(R, o, -0.42, 0.0)
+        _mag_arrow(R, o, 0.42, ang)
+        L = 1.0 - 0.82 * u  # the sum of the two moments: long when they agree, short (not drawn as zero) when they oppose
+        R.arrow((1.2, -L, 0.5), (1.2, L, 0.5), "green", 0.075, 1.0, 0.3 if L > 0.35 else 0.16)
+        R.label((1.2, -1.4, 0.5), "total", "green", 0.036)
+        R.label((1.2, -1.75, 0.5), "moment", "green", 0.036)
+        # one word at a time: the old one fades out, then the new one fades in at the same place
+        for word, al in (("higher", 1 - 2 * u), ("reduced", 2 * u - 1)):
+            if al > 0.01:
+                R.label((1.2, -2.15, 0.5), word, "green", 0.036, al)
+        for word, al in (("parallel", 1 - 2 * u), ("antiparallel", 2 * u - 1)):
+            if al > 0.01:
+                R.label((-0.45, 2.15, 0), word, "white", 0.044, al)
+        R.fit_box = (0.06, 0.12, 0.84, 0.69) if up else None
+    else:  # both: one particle, two states, side by side
+        R.set_camera(yaw=0.15 * math.sin(0.25 * t), pitch=0.15, dist=6.6)
+        sh = grow(t, dur * _mag_at(p, 0, 0.12), 1.0)
+        for k, (x, ang, lab) in enumerate(((-1.05, 0.0, "parallel"), (1.05, math.pi, "antiparallel"))):
+            a = 1.0 if k == 0 else sh
+            if a <= 0:
+                continue
+            _mag_core(R, (x, 0, 0), a=1.2, b=0.56, gap=0.12, bumps=0.6, alpha=0.95 * a)
+            _mag_arrow(R, (x, 0, 0), -0.3, 0.0, L=0.9, front=0.75, alpha=a, w=0.05, head=0.24)
+            _mag_arrow(R, (x, 0, 0), 0.3, ang, L=0.9, front=0.75, alpha=a, w=0.05, head=0.24)
+            R.label((x, 1.5, 0), f"state {k + 1}", "grey", 0.034, a)
+            R.label((x, -1.65, 0), lab, "white", 0.036, a)
+        if sh > 0:  # the same particle switching from one state to the other
+            R.arrow((-0.4, 0, 0.6), (0.4, 0, 0.6), "white", 0.035, sh, 0.18)
+        R.label((0, 2.0, 0), p.get("label", "one particle, two states seen"), "white", 0.034)
+        notes = list(p.get("notes", []))[:2]
+        for i, n in enumerate(notes):
+            R.screen_text(n, 0.5, (0.615 + 0.06 * i) if up else (0.72 + 0.06 * i), 0.032, "amber", grow(t, dur * _mag_at(p, 1 + i, 0.5 + 0.2 * i), 0.6),
+                          pill=True, weight="SemiBold")
+        R.fit_box = (0.1, 0.14, 0.8, 0.575) if up else None
+
+
+def _mag_dipole_line(cx, L, s, front, n=48, lo=0.22):
+    """One field line of an upright dipole at x = cx: r = L sin^2(theta), on the side s (+1 right, -1 left), from north to south."""
+    return [(cx + s * L * math.sin(th) ** 3, L * math.sin(th) ** 2 * math.cos(th) * 1.6, front) for th in np.linspace(lo, math.pi - lo, n)]
+
+
+def s_mag_gap(R, t, dur, p):
+    """Close-up illustration of the two halves: the narrow gap lights up at "at"[0] (label "narrow gap", drawn wider than true,
+    "not to scale"), each half's moment arrow appears at "at"[1], and at "at"[2] each half's dipole field reaches across the
+    gap to the other (field lines with moving dots, label "dipole-dipole coupling")."""
+    up = R.W < R.H
+    R.set_camera(yaw=0.16 * math.sin(0.25 * t), pitch=0.12, dist=5.6)
+    t0, t1, t2 = (dur * _mag_at(p, k, d) for k, d in enumerate((0.2, 0.45, 0.7)))
+    gap = 0.26
+    _mag_core(R, gap=gap, a=1.55, b=0.8, alpha=0.9)
+    gg = grow(t, t0, 0.8)
+    if gg > 0:
+        R.poly([(-gap / 2 + 0.02, -1.5, 0.05), (gap / 2 - 0.02, -1.5, 0.05), (gap / 2 - 0.02, 1.5, 0.05), (-gap / 2 + 0.02, 1.5, 0.05)], "white", 0.55 * gg, shade=False)
+        R.line((0.0, -1.62, 0.86), (0.0, -2.05, 0.86), "white", 0.016, gg)
+        R.label((0, -2.3, 0.86), "narrow gap", "white", 0.038, gg)
+    ga = grow(t, t1, 0.8)
+    if ga > 0:
+        for x in (-0.45, 0.45):
+            _mag_arrow(R, (0, 0, 0), x, 0.0, L=1.1 * (0.4 + 0.6 * ga), front=0.98, alpha=ga)
+        R.label((0, 2.05, 0.9), "magnetic moments", "white", 0.036, ga)
+    gc = grow(t, t2, 1.6)
+    if gc > 0:
+        for cx, s, c in ((-0.45, 1, "cyan"), (0.45, -1, "amber")):
+            for L in (1.5, 2.1):
+                pts = _mag_dipole_line(cx, L, s, 1.08)
+                R.polyline(pts[: max(2, int(len(pts) * gc))], c, 0.03, 0.9)
+                if gc >= 1:
+                    q = pts[int((0.45 * t * len(pts) / 1.0 + 7 * L) % len(pts))]
+                    R.sphere(q, 0.05, c, 1.0, glow=True)
+        R.label((0, 2.5, 0.9), "dipole-dipole coupling", "violet", 0.038, gc)
+    R.screen_text("illustration, not to scale", 0.5, 0.735 if up else 0.86, 0.03, "grey", 0.9, pill=True, weight="SemiBold")
+    R.fit_box = (0.06, 0.12, 0.84, 0.69) if up else None
+
+
+def s_mag_clump(R, t, dur, p):
+    """Illustration of why stray fields matter for possible medical uses: small particles (each with a moment arrow) line up
+    with an applied field at "at"[0]; the field is removed at "at"[1] ("wanted: weak stray fields", arrows shrink); at "at"[2]
+    lasting pulls draw them together into a clump. "label" names the use."""
+    up = R.W < R.H
+    R.set_camera(yaw=0.14 * math.sin(0.25 * t), pitch=0.14, dist=6.4)
+    t0, t1, t2 = (dur * _mag_at(p, k, d) for k, d in enumerate((0.2, 0.5, 0.72)))
+    on = grow(t, t0, 0.9) * (1 - grow(t, t1, 0.9))
+    off = grow(t, t1, 0.9)
+    cl = grow(t, t2, 2.6)
+    rng = np.random.default_rng(5)
+    P = np.array([[-0.5, 1.6], [0.7, 1.25], [-0.1, 0.45], [1.05, -0.05], [-0.75, -0.45], [0.35, -1.05], [-0.25, -1.75], [0.95, -1.75]])
+    C = np.array([[-0.28, 0.25], [0.12, 0.38], [-0.05, 0.0], [0.32, -0.02], [-0.33, -0.18], [0.1, -0.33], [-0.18, -0.55], [0.28, -0.52]]) * 1.35 + [0.0, 0.1]
+    ph = rng.uniform(0, 2 * math.pi, len(P))
+    for k in range(len(P)):
+        xy = P[k] * (1 - cl) + C[k] * cl * 1.0 + 0.05 * np.array([math.sin(0.9 * t + ph[k]), math.cos(0.7 * t + ph[k])]) * (1 - cl)
+        c = (0.35 + xy[0], xy[1], 0.0)
+        R.sphere(c, 0.19, "grey" if k % 2 else "white", 0.95)
+        rand = 1.9 * math.sin(0.5 * t + ph[k]) + ph[k]
+        # field on: all line up; field off: small, scattered moments; lasting pulls (amber): moments stay and pull together
+        ang = rand * (1 - on) if t < t1 else (2.6 * ph[k] + 0.4 * math.sin(0.5 * t + ph[k])) * off * (1 - cl) + 0.35 * math.sin(ph[k]) * cl
+        L = 0.34 * (1 - 0.6 * off * (1 - cl))
+        d = np.array([math.sin(ang), math.cos(ang), 0])
+        R.arrow(np.array(c) - d * L + (0, 0, 0.25), np.array(c) + d * L + (0, 0, 0.25), "amber" if cl > 0.5 else "cyan", 0.03, 1.0, 0.14)
+    a_on = grow(t, t0, 0.9) * (1 - grow(t, t1, 0.5))
+    if a_on > 0.01:
+        R.arrow((-1.55, -1.55, 0), (-1.55, 1.9, 0), "violet", 0.09, a_on, 0.38)
+        R.label((-1.55, -1.9, 0), "applied field", "violet", 0.036, a_on)
+    R.label((0.3, 2.45, 0), p.get("label", "possible medical uses"), "white", 0.038)
+    for text, c, al in (("field removed: want weak stray fields", "cyan", min(grow(t, t1 + 0.5, 0.6), 1 - 2 * cl)), ("lasting pulls: particles clump", "amber", 2 * cl - 1)):
+        if al > 0.01:
+            R.label((0.3, -2.45, 0), text, c, 0.033, al)
+    R.screen_text("illustration", 0.5, 0.735 if up else 0.86, 0.03, "grey", 0.9, pill=True, weight="SemiBold")
+    R.fit_box = (0.06, 0.12, 0.84, 0.69) if up else None
+
+
+def _mag_card(R, o, w, h, tilt, alpha, sil=0.0, bumps=0.0):
+    """A flat image (electron micrograph) with the particle's shadow: two half-ellipses and the gap, the core seen tilted by `tilt`."""
+    o = np.asarray(o, float)
+    R.poly([o + (-w, -h, 0), o + (w, -h, 0), o + (w, h, 0), o + (-w, h, 0)], (0.12, 0.15, 0.22), 0.95 * alpha, edge="grey", shade=False)
+    a, b = 0.78 * h * math.sqrt(math.cos(tilt) ** 2 + 0.27 * math.sin(tilt) ** 2), 0.42 * w
+    for side in (-1, 1):
+        pts = []
+        for th in np.linspace(0, math.pi, 25):
+            k = _mag_bump(th, side * 0.9, bumps)
+            pts.append(o + (side * (0.04 * w + b * k * math.sin(th)), a * k * math.cos(th), 0.06))
+        R.poly(pts, (0.75, 0.8, 0.88), 0.9 * alpha, shade=False)
+
+
+def s_mag_tomo(R, t, dur, p):
+    """Illustration of how the shape was rebuilt. First one flat 2D image ("earlier model: 2D images"; at "at"[0] the note
+    "missed: surface, curves, gap" appears); at "at"[1] a row of five images taken at different tilt angles fills in
+    (electron tomography); at "at"[2] they are rebuilt into one uneven 3D model of a single particle below them."""
+    up = R.W < R.H
+    R.set_camera(yaw=0.12 * math.sin(0.25 * t), pitch=0.1, dist=6.6, target=(0, 0.2, 0))
+    t0, t1, t2 = (dur * _mag_at(p, k, d) for k, d in enumerate((0.25, 0.5, 0.75)))
+    mv = grow(t, t1, 1.0)
+    # the single 2D image: big in the middle, then it moves up into the row of tilt images
+    o = np.array([0, 0.2, 0]) * (1 - mv) + np.array([0, 1.75, 0]) * mv
+    s = 1.0 - 0.62 * mv
+    R.label(o + (0, 1.6 * s + 0.35, 0), "earlier model: 2D images", "grey", 0.036, 1 - mv)
+    R.label(o + (0, -1.6 * s - 0.4, 0), "missed: surface, curves, gap", "amber", 0.034, grow(t, t0, 0.7) * (1 - mv))
+    angs = (-1.0, -0.5, 0.0, 0.5, 1.0)
+    for i, ang in enumerate(angs):
+        if i == 2:
+            _mag_card(R, o, 0.95 * s, 1.35 * s, 0.0, 1.0, bumps=0.6)
+            continue
+        a = grow(t, t1 + 0.35 * abs(i - 2), 0.6)
+        if a > 0:
+            x = (i - 2) * 0.8
+            _mag_card(R, (x, 1.75, -0.15 * abs(i - 2)), 0.36, 0.52, ang, a, bumps=0.6)
+    if mv > 0:
+        R.label((0, 0.88, 0), "images at different tilt angles", "white", 0.034, mv)
+    g = grow(t, t2, 1.4)
+    if g > 0:
+        for i in range(5):
+            R.line(((i - 2) * 0.8 * (1 - 0.6 * g), 0.62, 0), (0, 0.0 * g + 0.4 * (1 - g), 0.3), "grey", 0.012, 0.5 * g)
+        R.set_camera(yaw=0.12 * math.sin(0.25 * t), pitch=0.1, dist=6.6, target=(0, 0.2, 0))
+        spin = 0.45 * math.sin(0.45 * (t - t2))
+        M = rot_y(spin)
+        o3 = np.array([0, -1.15, 0])
+
+        class _Rot:  # draw the core turned about its long axis, so its uneven 3D shape shows
+            def poly(_, pts, c, al=1.0, **kw):
+                R.poly([o3 + M @ (np.asarray(q) - o3) for q in pts], c, al)
+        _mag_core(_Rot(), o3, a=1.05 * g, b=0.6 * g, gap=0.1, bumps=2.6, alpha=0.95, nth=20, nph=10)
+        R.label((0, -2.55, 0), "3D model of one particle", "cyan", 0.036, g)
+    R.screen_text("illustration", 0.5, 0.735 if up else 0.86, 0.03, "grey", 0.9, pill=True, weight="SemiBold")
+    R.fit_box = (0.06, 0.12, 0.84, 0.69) if up else None
+
+
+def _mag_branch(H, w, sgn=1, h0=0.17, lvl=0.13, k=22.0):
+    """Schematic descending branch (sgn 1) of a two-half loop: parallel, then one half flips (antiparallel, reduced moment,
+    for a field range w), then the other; sgn -1 gives the rising branch by symmetry."""
+    H = sgn * H
+    m = 1.0 - (1.0 - lvl) * 0.5 * (1 + math.tanh(k * (-h0 - H))) - (1.0 + lvl) * 0.5 * (1 + math.tanh(k * (-h0 - w - H)))
+    return sgn * m
+
+
+def s_mag_loop(R, t, dur, p):
+    """Schematic hysteresis loop of the two halves (total moment against applied field, no numbers): a dot traces it from the
+    start to "at"[0], with the states marked (parallel up, antiparallel, parallel down). At "at"[1] the antiparallel field range
+    is marked "much narrower" for the realistic shape; at "at"[2] the earlier model's loop (grey, wider antiparallel range) is
+    added. Labelled "simulation results; schematic, not to scale". "w": [realistic, earlier] plateau widths (shares of the axis, qualitative)."""
+    up = R.W < R.H
+    R.set_camera(yaw=0.1 * math.sin(0.25 * t), pitch=0.05, dist=6.4, target=(0, 0.1, 0))
+    t0, t1, t2 = (dur * _mag_at(p, k, d) for k, d in enumerate((0.35, 0.6, 0.75)))
+    w1, w2 = (list(p.get("w", [0.3, 0.95])) + [0.3, 0.95])[:2]
+    X, Y = 1.15, 1.25
+    R.arrow((-1.95, 0, 0), (2.0, 0, 0), "grey", 0.018, 0.9, 0.14)
+    R.arrow((0, -1.75, 0), (0, 1.85, 0), "grey", 0.018, 0.9, 0.14)
+    R.label((1.45, -0.32, 0), "applied field", "grey", 0.032)
+    R.label((0, 2.12, 0), "total moment", "grey", 0.032)
+    Hs = np.linspace(1.6, -1.6, 90)
+    loop = [(X * h, Y * _mag_branch(h, w1), 0.02) for h in Hs] + [(X * h, Y * _mag_branch(h, w1, -1), 0.02) for h in Hs[::-1]]
+    u = ease((t - 0.3) / max(0.5, t0 - 0.3))
+    n = max(2, int(len(loop) * u))
+    R.polyline(loop[:n], "cyan", 0.03, 1.0)
+    R.sphere(loop[min(n, len(loop)) - 1] if u < 1 else loop[int(t * 18) % len(loop)], 0.075, "white", 1.0, glow=True)
+    if t2 > 0:
+        go = grow(t, t2, 1.2)
+        if go > 0:
+            old = [(X * h, Y * _mag_branch(h, w2), -0.02) for h in Hs] + [(X * h, Y * _mag_branch(h, w2, -1), -0.02) for h in Hs[::-1]]
+            m = max(2, int(len(old) * go))
+            for i in range(0, m - 1, 2):  # dashed
+                R.line(old[i], old[i + 1], "white", 0.042, 0.95)
+    # states along the loop: small arrow pairs
+    def pair(x, y, a2, alpha):
+        for dx, c, a in ((-0.13, "cyan", 0.0), (0.13, "amber", a2)):
+            d = np.array([math.sin(a), math.cos(a), 0]) * 0.22
+            R.arrow(np.array([x + dx, y, 0.05]) - d, np.array([x + dx, y, 0.05]) + d, c, 0.03, alpha, 0.11)
+    sa = grow(t, 0.6, 0.6)
+    pair(1.45, 1.72, 0.0, sa)
+    R.label((1.45, 2.12, 0), "parallel", "white", 0.03, sa)
+    pa = ease((u - 0.25) / 0.15)
+    if pa > 0:
+        pair(-X * (0.17 + w1 / 2), 0.75, math.pi, pa)
+        R.label((-1.35, 1.15, 0), "antiparallel", "white", 0.03, pa)
+        R.line((-1.15, 1.0, 0.05), (-0.5, 0.26, 0.05), "white", 0.012, 0.8 * pa)
+    da = ease((u - 0.4) / 0.15)
+    if da > 0:
+        for dx, c in ((-0.13, "cyan"), (0.13, "amber")):
+            R.arrow((-1.65 + dx, -1.5, 0.05), (-1.65 + dx, -1.94, 0.05), c, 0.03, da, 0.11)
+    gb = grow(t, t1, 0.8)
+    if gb > 0:
+        a0, a1 = -X * 0.17, -X * (0.17 + w1)
+        R.line((a1, -0.32, 0.05), (a0, -0.32, 0.05), "cyan", 0.03, gb)
+        for q in (a0, a1):
+            R.line((q, -0.2, 0.05), (q, -0.44, 0.05), "cyan", 0.02, gb)
+        R.line((-0.24, -0.46, 0.05), (0.36, -0.74, 0.05), "cyan", 0.012, 0.8 * gb)  # leader to the label, in the empty space right of the loop
+        R.label((1.06, -0.8, 0.05), "realistic shape", "cyan", 0.03, gb)
+    go = grow(t, t2, 1.2)
+    if go > 0:
+        a0, a1 = -X * 0.17, -X * (0.17 + w2)
+        R.line((a1, -1.0, 0.05), (a0, -1.0, 0.05), "grey", 0.03, go)
+        for q in (a0, a1):
+            R.line((q, -0.88, 0.05), (q, -1.12, 0.05), "grey", 0.02, go)
+        R.line((-0.75, -1.06, 0.05), (-0.75, -1.45, 0.05), "white", 0.012, 0.8 * go)
+        R.label((-0.75, -1.62, 0.05), "earlier model", "white", 0.03, go)
+    top = 0.16 if up else 0.12
+    R.screen_text("simulated hysteresis loop", 0.5, top, 0.04, "white", 1 - gb, pill=True)
+    if gb > 0:
+        R.screen_text("antiparallel range: much narrower", 0.5, top, 0.04, "white", gb, pill=True)
+    R.screen_text("simulation results; schematic, not to scale", 0.5, 0.735 if up else 0.86, 0.03, "grey", 0.9, pill=True, weight="SemiBold")
+    R.fit_box = (0.06, 0.21, 0.84, 0.69) if up else (0.05, 0.19, 0.95, 0.80)
+
+
+SCENES.update({"mag_particle": s_mag_particle, "mag_gap": s_mag_gap, "mag_clump": s_mag_clump, "mag_tomo": s_mag_tomo, "mag_loop": s_mag_loop})
+SCENE_GUIDE.update({k: (SCENES[k].__doc__ or "").strip().replace("\n", " ") for k in ("mag_particle", "mag_gap", "mag_clump", "mag_tomo", "mag_loop")})
+
+
+def s_eq_tally(R, t, dur, p):
+    """Two or three piles of balls dropped one by one in a shuffled order until the counts show (earthquake videos): {"values":[10,1],
+    "labels":["magnitude 4 and up","magnitude 5 and up"], "unit":"one ball = one quake", "start":0.3, "span":0.55} (shares of the scene).
+    Each counter sits right above its own pile and each name right under it."""
+    R.set_camera(yaw=0.12 * math.sin(0.25 * t), pitch=0.22, dist=6.4, target=(0, 0.6, 0))
+    vals = [int(v) for v in p.get("values", [10, 1])][:3]
+    labels = list(p.get("labels", []))
+    n = len(vals); xs = [(i - (n - 1) / 2) * 3.4 for i in range(n)]
+    order = np.random.default_rng(6).permutation([i for i, v in enumerate(vals) for _ in range(v)])
+    first, span, fall, r, per = float(p.get("start", 0.3)) * dur, float(p.get("span", 0.55)) * dur, 0.6, 0.19, 4
+    cnt, landed = [0] * n, [0] * n
+    for q, i in enumerate(order):
+        t0 = first + span * q / max(1, len(order) - 1)
+        if t < t0:
+            break
+        j = cnt[i]; cnt[i] += 1
+        x = xs[i] + (j % per - (per - 1) / 2) * 2.05 * r
+        y = (j // per) * 2.0 * r + r
+        u = min(1.0, (t - t0) / fall)
+        landed[i] += u >= 1
+        R.sphere((x, y + (3.0 - y) * (1 - u * u), 0), r, SEQ[i])
+    top = (max(vals) + per - 1) // per * 2.0 * r
+    for i in range(n):
+        R.line((xs[i] - 0.95, 0, 0), (xs[i] + 0.95, 0, 0), "grey", 0.03)
+        if i < len(labels):
+            R.label((xs[i], -0.4, 0), labels[i], SEQ[i], 0.03)
+        hi = ((vals[i] + per - 1) // per) * 2.0 * r
+        R.label((xs[i], hi + 0.45, 0), str(landed[i]), SEQ[i], 0.045)
+    if p.get("unit"):
+        R.screen_text(p["unit"], 0.5, 0.17, 0.04, "white", grow(t, first - 1.0, 0.6), pill=True, weight="SemiBold")
+    R.bound((0, top + 1.1, 0), 0.05)
+    R.fit_box = (0.05, 0.24, 0.95, 0.86)
+
+
+def s_eq_list(R, t, dur, p):
+    """A lineup, not a timeline: one wide card per item, stacked top to bottom, each lit as it is named and then held.
+    {"items":[["Aki-Utsu"],["b-tapered-incomplete"],["new method","enough events, steady detection"]], "tags":["","new",""], "at":[shares]}:
+    first string = name (left), the rest = a note (right); a tag sits at the right end of its card."""
+    R.set_camera(yaw=0.0, pitch=0.06, dist=5.6)
+    items = p.get("items", []); n = len(items)
+    at = p.get("at") or [0.1 + 0.8 * i / max(1, n) for i in range(n)]
+    tags = list(p.get("tags") or [""] * n)
+    h = min(0.62, 3.0 / max(1, n)); W = 6.2
+    cols = ["amber", "violet", "green", "pink", "orange", "cyan"]
+    for i, it in enumerate(items):
+        y = (n - 1) / 2 * h - i * h; c = cols[i % 6]
+        a = grow(t, at[i] * dur, 0.6)
+        R.poly([(-W / 2, y - 0.42 * h, -0.05), (W / 2, y - 0.42 * h, -0.05), (W / 2, y + 0.42 * h, -0.05), (-W / 2, y + 0.42 * h, -0.05)],
+               (0.07, 0.11, 0.19), 0.6, edge=c if a > 0.5 else None, shade=False)
+        R.sphere((-W / 2 + 0.3, y, 0), 0.11 * (0.6 + 0.4 * a), c, 0.35 + 0.65 * a, glow=a > 0.5)
+        if a <= 0:
+            continue
+        notes = ", ".join(it[1:])
+        R.label((-W / 2 + 0.75 + 0.055 * len(it[0]), y, 0), it[0], c, 0.03, a)
+        if notes:
+            R.label((1.3, y, 0), notes, "white", 0.026, a)
+        if i < len(tags) and tags[i]:
+            R.label((W / 2 - 0.45, y, 0), tags[i], "white", 0.026, a)
+    if p.get("label"):
+        R.screen_text(p["label"], 0.5, 0.17, 0.036, "white", grow(t, 0.1, 0.6), pill=True, weight="SemiBold")
+    if p.get("note"):
+        R.screen_text(p["note"], 0.5, 0.85, 0.024, "grey", 1)
+    R.fit_box = (0.06, 0.24, 0.94, 0.82)
+
+
+SCENES.update({"eq_tally": s_eq_tally, "eq_list": s_eq_list})
+SCENE_GUIDE.update({k: (SCENES[k].__doc__ or "").strip().replace("\n", " ") for k in ("eq_tally", "eq_list")})
+
+
+def s_eq_grid(R, t, dur, p):
+    """The test design as a grid of simulated catalogues, each SAMPLED IN CODE with the same true b = 1 (40,000 quakes each): columns change
+    the corner magnitude (4.5, 5.5, 6.5), rows change completeness (complete, Mc 2, Mc 3). Each cell plots quakes at or above each magnitude
+    on a log scale. "at":[grid, corner-magnitude header, completeness header, 'compare' label] (shares of the scene)."""
+    R.set_camera(yaw=0.1 * math.sin(0.2 * t), pitch=0.08, dist=6.4, target=(-0.45, 0, 0))
+    at = [a * dur for a in p.get("at", [0.1, 0.4, 0.6, 0.8])] + [dur * 2] * 4
+    mxs, mcs = [4.5, 5.5, 6.5], [None, 2.0, 3.0]
+    cw, ch, gx, gy = 1.45, 0.82, 1.7, 1.05
+    edges = np.arange(1.0, 7.0, 0.15)
+    for r, mc in enumerate(mcs):
+        for c, mx in enumerate(mxs):
+            k = r * 3 + c
+            a = grow(t, at[0] + 0.12 * k, 0.6)
+            if a <= 0:
+                continue
+            x0, y0 = -gx * 1.5 + c * gx + 0.25, gy * (1 - r) - ch / 2
+            R.poly([(x0 - 0.05, y0 - 0.05, -0.04), (x0 + cw + 0.05, y0 - 0.05, -0.04), (x0 + cw + 0.05, y0 + ch + 0.05, -0.04), (x0 - 0.05, y0 + ch + 0.05, -0.04)],
+                   (0.07, 0.11, 0.19), 0.6 * a, shade=False)
+            R.line((x0, y0, 0), (x0 + cw, y0, 0), "grey", 0.008, 0.8 * a)
+            R.line((x0, y0, 0), (x0, y0 + ch, 0), "grey", 0.008, 0.8 * a)
+            cnt = _eq_cum(_eq_cat(40000, mc=mc, mx=mx, seed=31 + k), edges)
+            for e, n in zip(edges, cnt):
+                if n >= 10:  # sparse tail left out, as in eq_gr
+                    R.sphere((x0 + (e - 1.0) / 6.0 * cw, y0 + math.log10(n) / 4.7 * ch, 0), 0.024, "amber" if mc is not None and e < mc else "cyan", a)
+    if t > at[1]:
+        g = grow(t, at[1], 0.6)
+        R.label((0.25, gy + ch / 2 + 0.85, 0), "corner magnitude varied across", "violet", 0.028, g)
+        R.label((0.25, gy + ch / 2 + 0.5, 0), "lower Mx  \u2192  higher Mx", "violet", 0.022, g)
+    if t > at[2]:
+        g = grow(t, at[2], 0.6)
+        for r, txt in enumerate(["complete", "missing small", "missing more"]):
+            R.label((-gx * 1.5 - 0.62, gy * (1 - r), 0), txt, "amber" if r else "cyan", 0.026, g)
+    if t > at[3]:
+        R.screen_text("compare each estimate with the true b", 0.5, 0.85, 0.032, "white", grow(t, at[3], 0.6), pill=True, weight="SemiBold")
+    R.screen_text("our own illustration: catalogues sampled in code, b = 1", 0.5, 0.165, 0.026, "grey", 1)
+    R.fit_box = (0.05, 0.2, 0.95, 0.8)
+
+
+SCENES.update({"eq_grid": s_eq_grid})
+SCENE_GUIDE.update({"eq_grid": (s_eq_grid.__doc__ or "").strip().replace("\n", " ")})

@@ -1,0 +1,324 @@
+{
+ "format": "long",
+ "field": "Earth Science",
+ "url": "https://globalnewsflix.com/f/3db1182787b3c5cc/earthquake-estimates-depend-on-missing-events-and-size-limits",
+ "rev": 1,
+ "title": "Which b-value method works best?",
+ "seo_title": "Why measuring earthquake patterns is tricky",
+ "thumb": {
+  "scene": 1,
+  "text": "HOW MANY SMALL QUAKES?",
+  "at": 0.8,
+  "zoom": 1.15
+ },
+ "hook": "For every big earthquake there are many more small ones. But how many more you estimate depends on how you count.",
+ "summary": "Earthquake b-value explained: how seismologists measure the Gutenberg-Richter pattern of small and large quakes, why missing small events and a tapered top bias the estimate, and what tests on simulated catalogues found about five methods.",
+ "keywords": [
+  "earthquake b-value explained",
+  "Gutenberg-Richter law",
+  "earthquake magnitude frequency",
+  "completeness magnitude",
+  "earthquake catalogue",
+  "aftershocks",
+  "corner magnitude",
+  "seismology"
+ ],
+ "opening": {
+  "pictures": [
+   {
+    "type": "eq_quakes",
+    "params": {},
+    "dur": 20,
+    "at": [
+     0.55,
+     0.9
+    ],
+    "label": "many small quakes, few large ones",
+    "zoom": 0.45,
+    "dy": -0.04
+   },
+   {
+    "type": "eq_gr",
+    "params": {
+     "mode": "taper",
+     "at": [
+      0.0,
+      0.3,
+      0.8
+     ]
+    },
+    "dur": 20,
+    "at": [
+     0.6,
+     0.95
+    ],
+    "label": "simulated catalogue: what is it missing?",
+    "zoom": 0.7
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "eq_quakes",
+   "params": {
+    "at": [
+     0.0,
+     0.164,
+     0.226
+    ],
+    "label": "the b-value: one number for the pattern"
+   },
+   "say": "Seismologists put a single number on that pattern, called the b-value. But a new set of tests suggests the estimate you get depends on the method, and on what your earthquake list is like: whether it misses small quakes, and whether it has fewer very large ones than expected.",
+   "chapter": "The puzzle"
+  },
+  {
+   "type": "eq_gr",
+   "params": {
+    "mode": "line",
+    "at": [
+     0.325,
+     0.758
+    ]
+   },
+   "say": "The Gutenberg-Richter law describes how earthquake numbers fall as magnitude rises. Count the quakes at or above each magnitude, plot those counts on a logarithmic scale, and ideally you get a falling straight line. The b-value is the slope of that line.",
+   "chapter": "Counting quakes",
+   "basis": "The Gutenberg-Richter law describes how earthquake numbers fall as magnitude rises"
+  },
+  {
+   "type": "eq_tally",
+   "params": {
+    "values": [
+     10,
+     1
+    ],
+    "labels": [
+     "magnitude 4 and up",
+     "magnitude 5 and up"
+    ],
+    "unit": "one ball = one quake",
+    "start": 0.3,
+    "span": 0.55
+   },
+   "say": "When b is one, the expected number of quakes at or above one magnitude is ten times the expected number at a threshold one magnitude higher. For example, on average, ten at or above magnitude four for every one at or above magnitude five.",
+   "chapter": "Ten for every one",
+   "basis": "When it is 1.0, the expected number of earthquakes at or above one magnitude threshold is ten times the expected number at a threshold one magnitude unit higher"
+  },
+  {
+   "type": "eq_gr",
+   "params": {
+    "mode": "incomplete",
+    "at": [
+     0.03,
+     0.604,
+     0.81
+    ]
+   },
+   "say": "The law only applies where a catalogue is complete, meaning it contains every earthquake above the magnitudes being studied. That threshold is called the completeness magnitude, or M-c. Below it, some small quakes are missing from the list.",
+   "chapter": "What the list misses",
+   "basis": "It applies only where a catalogue is complete, meaning it contains all earthquakes that occurred above the magnitudes being studied"
+  },
+  {
+   "type": "eq_seq",
+   "params": {
+    "mode": "aftershock",
+    "at": [
+     0.288,
+     0.489,
+     0.699
+    ]
+   },
+   "say": "Completeness can also change over time. After a large earthquake, overlapping signals can hide smaller aftershocks for hours to days. So for a while, some of the smaller ones can go missing.",
+   "chapter": "After a big quake",
+   "basis": "After a large earthquake, overlapping signals can hide smaller aftershocks for hours to days"
+  },
+  {
+   "type": "eq_gr",
+   "params": {
+    "mode": "taper",
+    "at": [
+     0.03,
+     0.338,
+     0.83
+    ]
+   },
+   "say": "There is a second problem at the other end. Even in a complete catalogue, the line can bend down at high magnitudes. This tapering reflects an upper limit on how big a rupture can be. The bend happens around a corner magnitude, called M-x.",
+   "chapter": "Bent at the top",
+   "basis": "The Gutenberg-Richter pattern can also bend down at high magnitudes, even in a complete catalogue"
+  },
+  {
+   "type": "eq_list",
+   "params": {
+    "items": [
+     [
+      "Aki-Utsu"
+     ],
+     [
+      "b-positive"
+     ],
+     [
+      "b-more-positive"
+     ],
+     [
+      "b-tapered"
+     ],
+     [
+      "b-tapered-incomplete"
+     ]
+    ],
+    "tags": [
+     "",
+     "",
+     "",
+     "",
+     "new"
+    ],
+    "at": [
+     0.356,
+     0.422,
+     0.533,
+     0.664,
+     0.824
+    ],
+    "label": "five ways to estimate the b-value"
+   },
+   "say": "The researchers compared five ways to estimate the b-value. Aki-Utsu. B-positive. B-more-positive. B-tapered. And a new one, b-tapered-incomplete.",
+   "chapter": "Five estimators"
+  },
+  {
+   "type": "eq_gr",
+   "params": {
+    "mode": "mean",
+    "at": [
+     0.03,
+     0.646,
+     0.76,
+     0.874
+    ]
+   },
+   "say": "Aki-Utsu uses the average amount by which magnitudes exceed the completeness magnitude. If small quakes near that threshold are missing, that average goes up, and the b-value comes out too low.",
+   "chapter": "Aki-Utsu",
+   "basis": "If small earthquakes near that threshold are missing, the average increases and the estimate becomes too low"
+  },
+  {
+   "type": "eq_seq",
+   "params": {
+    "mode": "diffs",
+    "at": [
+     0.03,
+     0.246,
+     0.47
+    ]
+   },
+   "say": "B-positive and b-more-positive look instead at positive differences in magnitude between events. That reduces the effect of changing completeness. B-more-positive was developed to be statistically more efficient.",
+   "chapter": "Positive differences"
+  },
+  {
+   "type": "eq_grid",
+   "params": {
+    "at": [
+     0.05,
+     0.503,
+     0.624,
+     0.754
+    ]
+   },
+   "say": "To see which works best, the team tested the methods on simulated catalogues where the true b-value is known. They varied the corner magnitude and how complete each list was, then compared each method's estimate with the known value.",
+   "chapter": "The test"
+  },
+  {
+   "type": "eq_verdict",
+   "params": {
+    "left": "complete lists",
+    "right": "incomplete lists",
+    "rows": [
+     [
+      0,
+      "b-positive, b-more-positive",
+      "overestimated more than Aki-Utsu",
+      "up"
+     ],
+     [
+      1,
+      "Aki-Utsu",
+      "greatly underestimated",
+      "down"
+     ],
+     [
+      1,
+      "positive-difference methods",
+      "more robust",
+      "ok"
+     ]
+    ],
+    "at": [
+     0.126,
+     0.602,
+     0.759
+    ],
+    "note": "in simulated catalogues; direction only, not size"
+   },
+   "say": "In complete catalogues, b-positive and b-more-positive overestimated the b-value more than Aki-Utsu did. In incomplete catalogues, Aki-Utsu greatly underestimated it, while the two positive-difference methods were more robust.",
+   "chapter": "Results"
+  },
+  {
+   "type": "eq_gr",
+   "params": {
+    "mode": "fit",
+    "at": [
+     0.03,
+     0.06,
+     0.512
+    ]
+   },
+   "say": "B-tapered estimates the b-value and the corner magnitude together, which removed bias in complete catalogues. The new b-tapered-incomplete also models detection. It works when enough events cover both ends of the distribution. But it may underestimate b if detection changes rapidly.",
+   "chapter": "Tapered methods",
+   "basis": "The b-tapered method estimates the b-value and corner magnitude together"
+  },
+  {
+   "type": "eq_list",
+   "params": {
+    "items": [
+     [
+      "no single best",
+      "for every catalogue"
+     ],
+     [
+      "simulated",
+      "known answers"
+     ],
+     [
+      "which way",
+      "not how large"
+     ],
+     [
+      "new method",
+      "enough events",
+      "steady detection"
+     ]
+    ],
+    "at": [
+     0.103,
+     0.37,
+     0.518,
+     0.812
+    ],
+    "label": "what the tests can and cannot say"
+   },
+   "say": "So, according to these tests, no single method gives the best b-value for every earthquake catalogue. And there are limits. These were simulated catalogues with known answers. They show which way each method can go wrong, not how large the error is in any particular real catalogue. And even the new method needs enough events and steady detection.",
+   "chapter": "What it means"
+  },
+  {
+   "type": "eq_quakes",
+   "params": {
+    "mode": "ask",
+    "at": [
+     0.0,
+     0.49,
+     0.95
+    ]
+   },
+   "say": "The lesson: first ask what your list is missing, at the small end and at the large end. Then pick the tool.",
+   "chapter": "The lesson"
+  }
+ ]
+}

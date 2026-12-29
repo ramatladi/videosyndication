@@ -1,0 +1,114 @@
+{
+ "format": "short",
+ "cold_open": true,
+ "field": "Materials",
+ "url": "https://globalnewsflix.com/f/e8357bdd771dc66c/realistic-particle-shapes-change-how-their-magnetism-switches",
+ "title": "Two magnetic halves in one tiny particle",
+ "seo_title": "How shape steers a tiny magnet's flip",
+ "thumb": {
+  "scene": 1,
+  "text": "TWO MAGNETIC HALVES",
+  "at": 0.8
+ },
+ "hook": "This iron oxide particle holds two magnetic halves, and in simulations, small details of its shape change how they flip.",
+ "summary": "Magnetic nanoparticle switching explained: an iron oxide particle in a silica shell holds two magnetic halves split by a narrow gap. Simulations built on its real 3D shape, rebuilt with electron tomography, show that curves and bumps change how the halves flip between parallel and antiparallel states.",
+ "keywords": [
+  "magnetic nanoparticle switching explained",
+  "iron oxide nanoparticles",
+  "hysteresis loop explained",
+  "electron tomography",
+  "micromagnetic simulation",
+  "parallel and antiparallel magnetic states",
+  "dipole-dipole coupling",
+  "electron holography",
+  "magnetic nanoparticles medicine"
+ ],
+ "rev": 1,
+ "scenes": [
+  {
+   "type": "mag_particle",
+   "params": {
+    "mode": "intro",
+    "at": [
+     0.388,
+     0.885
+    ]
+   },
+   "say": "This iron oxide particle, wrapped in a silica shell, holds two magnetic halves. And in simulations, small details of its shape change how they flip."
+  },
+  {
+   "type": "mag_gap",
+   "params": {
+    "at": [
+     0.268,
+     0.444,
+     0.769
+    ]
+   },
+   "say": "The two halves are separated by a narrow gap. Each has its own magnetic moment, and they act on each other through dipole-dipole coupling."
+  },
+  {
+   "type": "mag_particle",
+   "params": {
+    "mode": "states",
+    "at": [
+     0.525
+    ]
+   },
+   "say": "When both halves point the same way, that's the parallel state, with a higher overall moment. When they point opposite ways, it's the antiparallel state, and the overall moment is reduced.",
+   "basis": "In the antiparallel state, the two halves point in opposite directions and have a reduced overall magnetic moment. In the parallel state, they point in the same direction and have a higher overall magnetic moment."
+  },
+  {
+   "type": "mag_clump",
+   "params": {
+    "at": [
+     0.3385,
+     0.5167,
+     0.7026
+    ],
+    "label": "possible medical uses"
+   },
+   "say": "Particles like this matter for possible medical uses. Researchers want a strong response to an applied field, and weak stray fields once it's removed, because lasting pulls between particles can encourage them to clump together.",
+   "basis": "Persistent interactions between particles can encourage them to aggregate."
+  },
+  {
+   "type": "mag_tomo",
+   "params": {
+    "at": [
+     0.339,
+     0.612,
+     0.8125
+    ]
+   },
+   "say": "An earlier model was built from two-dimensional electron microscope images. It caught the two halves, but not the full surface shape, the curves, or how the gap changes. This team used electron tomography: images taken at different tilt angles, rebuilt into a three-dimensional model of one particle."
+  },
+  {
+   "type": "mag_loop",
+   "params": {
+    "at": [
+     0.373,
+     0.6145,
+     0.732
+    ]
+   },
+   "say": "Then they simulated its magnetic states as the applied field was turned up and down, tracing what's called a hysteresis loop. In simulations with the realistic shape, the antiparallel state held over a much narrower range of field than in the older model. Curved surfaces and bumps changed the local fields and the switching path.",
+   "basis": "The simulations found a much narrower field range for the antiparallel state in the tomography-based model than in the earlier model."
+  },
+  {
+   "type": "mag_particle",
+   "params": {
+    "mode": "both",
+    "at": [
+     0.245,
+     0.381,
+     0.623
+    ],
+    "notes": [
+     "both states exist; range not measured",
+     "shape from one particle only"
+    ]
+   },
+   "say": "Guided by the simulations, the team used electron holography and saw both states in one real particle. That shows both states exist; it doesn't measure the narrower range. And the shape came from one particle, so this doesn't tell us how much shapes vary from one particle to the next."
+  }
+ ]
+}
