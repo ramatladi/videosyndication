@@ -15,6 +15,23 @@ class CapeTownFormats(unittest.TestCase):
         self.assertNotRegex(CT.DISCLOSURE.lower(), 'commission|affiliate')
         self.assertIn('not Dermalogica', CT.DISCLOSURE)
 
+    def test_descriptions_never_name_the_operating_company(self):
+        base = {'lead': 'Lead', 'product_name': 'X', 'product_url': 'https://dermatology.capetown/p/x/', 'facts': ['Fact'],
+                'listing_url': 'https://dermalogica.co.za/products/x', 'checked': '2026-12-30', 'hashtags': '#skincare',
+                'domain': CT.CT, 'credential_line': True}
+        for market in ('za', 'na'):
+            text = CT.description(dict(base, market=market), '0:00 Start')
+            self.assertIn(CT.DISCLOSURE, text)
+            self.assertNotRegex(text.lower(), r'royal[\s-]?rs|conglomerate')
+
+    def test_skincare_sources_never_name_the_operating_company(self):
+        import pathlib, re
+        root = pathlib.Path(__file__).resolve().parent.parent
+        files = [f for d in ('skincare-daily', 'skincare-launch') for f in (root / d).rglob('*')
+                 if f.suffix in ('.py', '.json') and not f.name.startswith('test_')]
+        self.assertGreater(len(files), 10)
+        self.assertEqual([str(f) for f in files if re.search(r'royal[\s-]?rs|conglomerate', f.read_text(), re.I)], [])
+
     def test_style_is_stable_per_item_and_varies(self):
         self.assertEqual(CT.style_for('capetown-a', False), CT.style_for('capetown-a', False))
         looks = {tuple(map(str, CT.style_for(f'capetown-{i}', False).values())) for i in range(20)}
