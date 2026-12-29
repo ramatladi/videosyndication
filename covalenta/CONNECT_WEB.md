@@ -19,7 +19,7 @@ may offer to authorize its own API access; this helper does not need it. Run (it
   d=$(mktemp -d)
   trap 'rm -rf -- "$d"' EXIT
   cd "$d"
-  base=https://raw.githubusercontent.com/ramatladi/videosyndication/PINNED_COMMIT/covalenta
+  base=https://raw.githubusercontent.com/ramatladi/videosyndication/84eb06ddebfd9b9bf45ee8f1bd594a4b0b2ee99c/covalenta
   for f in channel.py connect.py connect_web.py; do
     curl -qfsS --proto '=https' "$base/$f" -o "$f"
   done
@@ -32,7 +32,7 @@ HASHES
 )
 ```
 
-`PINNED_COMMIT` is the main commit containing these files with these checksums.
+The pinned commit contains the exact three reviewed helper files with these checksums.
 
 ## 2. Create the Web client
 
