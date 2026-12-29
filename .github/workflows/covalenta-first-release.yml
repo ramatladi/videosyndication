@@ -1,0 +1,75 @@
+name: Covalenta first landscape release
+# One-time owner-approved immediate publication of the staged 30 Dec landscape.
+# No Short, other channel, deletion, or changes to recurring launch slots.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/covalenta-first-release.yml'
+      - 'covalenta/test_upload_e2e.py'
+      - 'skincare-daily/yt_publish.py'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/covalenta-first-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: covalenta-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: false
+jobs:
+  regression:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: |
+          python3 -m unittest covalenta/test_covalenta.py covalenta/test_cloud.py covalenta/test_web_copy.py
+          python3 covalenta/test_upload_e2e.py --immediate
+          python3 covalenta/test_upload_e2e.py
+          python3 skincare-daily/test_yt_publish.py
+  release:
+    if: github.event_name != 'pull_request' && github.repository == 'ramatladi/videosyndication' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Read-only proof of exact Google identity
+        env:
+          COVALENTA_YOUTUBE_OAUTH: ${{ secrets.COVALENTA_YOUTUBE_OAUTH }}
+        run: python3 -I covalenta/channel.py
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Checkout only Covalenta media metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --filter=blob:none --no-checkout -b media "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" media
+          cd media
+          git sparse-checkout set --no-cone '/covalenta/'
+          git checkout -q media
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Immediately publish the single commissioned landscape
+        env:
+          COVALENTA_YOUTUBE_OAUTH: ${{ secrets.COVALENTA_YOUTUBE_OAUTH }}
+        run: python3 covalenta/upload.py media --publish-covalenta-now cov-2026-12-30-video
+      - name: Verify the recorded public video receipt
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          day = Path('media/covalenta/2026-12-30')
+          ledger = json.loads((day/'receipt-ledger.json').read_text())
+          row, = [r for r in ledger['items'] if r.get('manifest_slug') == 'cov-2026-12-30-video']
+          assert row.get('channel') == '@CovalentaGlobal', 'Unexpected channel'
+          assert row.get('status') == 'youtube_published' and row.get('youtube_id'), 'Landscape is not recorded as public'
+          receipt = json.loads((day/'yt/cov-2026-12-30-video.json').read_text())
+          assert receipt.get('video_id') == row['youtube_id'] and receipt.get('status') == 'VERIFIED', 'Upload not yet verified'
+          assert receipt.get('last_state', {}).get('privacyStatus') == 'public', 'Public privacy not verified'
+          print("Verified original Covalenta video: https://www.youtube.com/watch?v=" + row['youtube_id'])
+          PY

@@ -24,7 +24,7 @@ class Fake(T.Fake):
         return super().do_POST()
 
 
-def main():
+def main(immediate=False):
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Fake); T.PORT = srv.server_port
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{T.PORT}'
@@ -42,8 +42,8 @@ def main():
                 'made_for_kids': False, 'altered_or_synthetic_content': False,
                 'media_url': base + ('/files/v.mp4' if fmt == 'short' else '/files/wide.mp4'), 'sha256': sha(body),
                 'thumbnail_url': base + '/files/t.jpg', 'thumbnail_sha256': sha(T.JPG)}
-    items = [item(later(3), 'cov-short', 'Synthetic Covalenta Short #shorts', 'short', T.MP4),
-             item(later(6), 'cov-video', 'Synthetic Covalenta video', 'video', T.WIDE)]
+    items = [item(later(3), f'cov-{day}-short', 'Synthetic Covalenta Short #shorts', 'short', T.MP4),
+             item(later(6), f'cov-{day}-video', 'Synthetic Covalenta video', 'video', T.WIDE)]
     d = Path(media) / 'covalenta' / day; d.mkdir(parents=True)
     (d / 'manifest.json').write_text(json.dumps({'items': items}))
     (d / 'receipt-ledger.json').write_text(json.dumps({'items': [{'manifest_slug': i['slug'], 'status': 'staged'} for i in items]}))
@@ -55,23 +55,41 @@ def main():
                YT_SK_CLIENT_ID='shared-desktop-client', YT_SK_CLIENT_SECRET='GOCSPX-shared-demo',   # must NOT be used
                COVALENTA_YOUTUBE_OAUTH=bundle)
     env.pop('YT_SK_REFRESH_COVALENTA', None); env.pop('YT_SK_CHANNEL_COVALENTA', None)
-    out = subprocess.run([sys.executable, str(HERE / 'upload.py'), media, '--max-uploads', '4', '--dirs', 'covalenta',
-                          '--since', day], env=env, capture_output=True, text=True)
+    cmd = [sys.executable, str(HERE / 'upload.py'), media]
+    if immediate:
+        # Reject invalid or short slugs, and prove no network upload on wrong ID/bad args.
+        for arg in (f'cov-{day}-short', f'cov-{day}-video,vra901', 'cov-2026-02-30-video'):
+            denied = subprocess.run(cmd + ['--publish-covalenta-now', arg], env=env, capture_output=True, text=True)
+            assert denied.returncode != 0 and not T.STATE['videos'], denied.stdout
+        args = ['--publish-covalenta-now', f'cov-{day}-video']
+    else:
+        args = ['--max-uploads', '4', '--dirs', 'covalenta', '--since', day]
+    out = subprocess.run(cmd + args, env=env, capture_output=True, text=True)
     print(out.stdout[-1500:], out.stderr[-1500:])
     assert out.returncode == 0, 'publisher run failed'
     assert SEEN and all(s['client_id'] == 'covalenta-web-client' and s['client_secret'] == 'GOCSPX-covalenta-demo'
                         and s['refresh_token'] == 'COVALENTA' for s in SEEN), SEEN   # dedicated registration only
     vids = list(T.STATE['videos'].values())
-    assert [v['who'] for v in vids] == ['COVALENTA', 'COVALENTA'] and T.CH['COVALENTA'] == COV, vids
-    assert all(v['status']['privacyStatus'] == 'private' and v['status']['publishAt'] for v in vids), vids  # scheduled
+    assert [v['who'] for v in vids] == ['COVALENTA'] * (1 if immediate else 2) and T.CH['COVALENTA'] == COV, vids
+    if immediate:
+        assert vids[0]['title'] == 'Synthetic Covalenta video' and vids[0]['status'] == {'privacyStatus': 'public'}, vids
+        again = subprocess.run(cmd + args, env=env, capture_output=True, text=True)
+        assert again.returncode == 0 and len(T.STATE['videos']) == 1, again.stdout
+    else:
+        assert all(v['status']['privacyStatus'] == 'private' and v['status']['publishAt'] for v in vids), vids
     T.sh('git', 'fetch', '-q', 'origin', cwd=media)
     blob = subprocess.run(['git', 'log', '-p', 'origin/media'], cwd=media, capture_output=True, text=True).stdout
     for secret in ('GOCSPX-covalenta-demo', 'covalenta-web-client', 'GOCSPX-shared-demo'):
         assert secret not in blob and secret not in out.stdout and secret not in out.stderr, secret
     L = {r['manifest_slug']: r for r in json.loads((Path(media) / 'covalenta' / day / 'receipt-ledger.json').read_text())['items']}
-    assert all(r.get('youtube_id') and r.get('status') == 'youtube_scheduled' for r in L.values()), L
-    print('E2E OK: dedicated registration used, 2 uploads scheduled on', COV, ', no credential in logs or ledger')
+    if immediate:
+        assert L[f'cov-{day}-video'].get('youtube_id') and L[f'cov-{day}-video']['status'] == 'youtube_published', L
+        assert L[f'cov-{day}-short']['status'] == 'staged' and not L[f'cov-{day}-short'].get('youtube_id'), L
+        print('E2E OK: one Covalenta landscape published immediately, no Short, repeat is idempotent.')
+    else:
+        assert all(r.get('youtube_id') and r.get('status') == 'youtube_scheduled' for r in L.values()), L
+        print('E2E OK: dedicated registration used, 2 uploads scheduled on', COV, ', no credential in logs or ledger')
 
 
 if __name__ == '__main__':
-    main()
+    main(immediate='--immediate' in sys.argv[1:])
