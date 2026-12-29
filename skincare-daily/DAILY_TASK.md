@@ -40,7 +40,8 @@ formats from a daily rotation (`skincare-daily/capetown.py`): **compare** (two p
 (cleanser, the product, SPF or serum, each from its own directions), **qa** (what is it, who is it for, how to use it) and
 **feature**. Companion products are listed under `companions` in the plan and manifest; their images are collected and
 reviewed like any slot product. Every Cape Town upload links to the store's own product pages
-(`https://dermatology.capetown/p/<handle>/`), carries the store disclosure instead of the commission line, gets
+(`https://dermatology.capetown/p/<handle>/`), carries the store disclosure instead of the commission line (never naming the
+operating company, on any skincare channel: Sello, 30 Dec 2026), gets
 search-first titles, chapters, tags and hashtags, and its own accent, backdrop, layout and voice. Store terms in narration
 (invoice, 3-day EFT window, delivery times and free-delivery threshold) come from `capetown.STORE`; update it whenever
 `config/market-stores.json` in xneelo-site-redesigns changes. Prices and the sale stay out of the narration.

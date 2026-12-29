@@ -31,8 +31,8 @@ STORE = {
            'days_desc': '5 to 8 working days', 'free_desc': 'N$950', 'fee_desc': 'N$125 in Windhoek, N$245 elsewhere'},
     'pay_days': 3,
 }
-DISCLOSURE = ('Dermatology Cape Town is an independent online store run by Royal RS Conglomerate (Pty) Ltd. It is not '
-              'Dermalogica. When you check out, we email your invoice; once it is paid we place the order with Dermalogica '
+# Never name the operating company in a skincare video, title or description (Sello, 30 Dec 2026).
+DISCLOSURE = ('Dermatology Cape Town is an independent online store. It is not Dermalogica. When you check out, we email your invoice; once it is paid we place the order with Dermalogica '
               'South Africa on your behalf.')
 NUM = {2: 'two', 3: 'three', 5: 'five', 7: 'seven'}
 SHORT_ROT = ['compare', 'buy', 'qa', 'routine', 'feature']
