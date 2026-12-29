@@ -77,9 +77,12 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('media'); ap.add_argument('--date'); ap.add_argument('--waiting', action='store_true')
     a = ap.parse_args()
     if a.waiting:
-        if (left := waiting(a.media)) and not os.environ.get('YT_SK_REFRESH_COVALENTA'):   # 26-28 Dec 2026: green runs, nothing published
-            sys.exit(f'::error::{HANDLE} is not signed in, so the videos that are ready cannot be uploaded. Sello, once, on the Mac: '
-                     'python3 skincare-daily/yt_auth.py --choose-client COVALENTA --keep-shared-client')
+        # 26-28 Dec 2026: green runs, nothing published. Signed in = the dedicated registration (covalenta/connect.py, from
+        # Google Cloud Shell) or the shared upload app's YT_SK_REFRESH_COVALENTA.
+        signed_in = os.environ.get('COVALENTA_YOUTUBE_OAUTH', '').strip() or os.environ.get('YT_SK_REFRESH_COVALENTA', '').strip()
+        if (left := waiting(a.media)) and not signed_in:
+            sys.exit(f'::error::{HANDLE} is not signed in, so the videos that are ready cannot be uploaded. Once, in Google Cloud '
+                     'Shell: covalenta/CONNECT.md. Or on a Mac: python3 skincare-daily/yt_auth.py --choose-client COVALENTA --keep-shared-client')
         print('true' if left else 'false'); return
     now = dt.datetime.now(gate.SAST).date()
     days, failed = [a.date] if a.date else [(now + dt.timedelta(days=i)).isoformat() for i in (0, 1)], []
