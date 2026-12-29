@@ -405,7 +405,8 @@ def tcase(name):
 
 
 def spoken(name):
-    s = re.sub(r'\s*\(.*?\)\s*', ' ', name).replace('+', 'plus').replace('&', 'and')
+    s = re.sub(r'\s*\(.*?\)\s*', ' ', name)
+    s = re.sub(r'\s*\[\+\]\s*', ' plus ', s).replace('+', 'plus').replace('&', 'and')  # Magnetic[+] -> Magnetic plus (29 Dec 2026)
     s = re.sub(r'(?i)\bspf\s?(\d+)', lambda m: 'SPF ' + NUMW.get(m.group(1), m.group(1)), s)
     s = re.sub(r'(?i)\b(\d+)\s?ml\b', lambda m: NUMW.get(m.group(1), m.group(1)) + ' milliliters', s)
     return clean(s)
