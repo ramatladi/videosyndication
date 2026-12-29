@@ -16,7 +16,7 @@ publishing project (`globalnewsflix-video`). Run this block. It downloads only t
   d=$(mktemp -d)
   trap 'rm -rf -- "$d"' EXIT
   cd "$d"
-  base=https://raw.githubusercontent.com/ramatladi/videosyndication/PINNED_COMMIT/covalenta
+  base=https://raw.githubusercontent.com/ramatladi/videosyndication/d571475cc7d2b9c943aec0f983fdbeff4f814846/covalenta
   for f in channel.py connect.py; do
     curl -qfsS --proto '=https' "$base/$f" -o "$f"
   done
@@ -28,7 +28,7 @@ HASHES
 )
 ```
 
-`PINNED_COMMIT` is the main commit that contains these two files with these checksums (set when this guide is merged).
+The pinned commit contains the exact two reviewed setup files with these checksums.
 
 ## 2. Register the callback
 
