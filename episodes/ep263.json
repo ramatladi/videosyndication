@@ -1,0 +1,818 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "id": 263,
+ "slug": "me-no-fat-me-fluffy",
+ "title": "He's Not Fat, He's Fluffy",
+ "trend": "Virlo TikTok trends (updated Dec 29 2026, Fresh, 236 creators new this week, examples 12.2M / 9.8M / 6.4M views, US): 'Mommy say me fat, me no fat, me fluffy' chubby-pet-on-a-diet format, told without the audio as a real-life family story with an all-new cast and a silent chubby dog",
+ "target_seconds": 180,
+ "length_reason": "Quick one-joke pet format (original clips run well under a minute); told as a story with three diet beats and two twists, kept at 3:00 so Instagram can take it too",
+ "scene": "snowy_street",
+ "music": "cinematic",
+ "intro_seconds": 3.2,
+ "intro": [
+  "he's not fat",
+  "he's fluffy"
+ ],
+ "youtube_title": "Mom says our dog isn't fat, he's fluffy. Then we found out who's been feeding him 🐶",
+ "description": "The vet next door says Meatball is round. Mom says he's fluffy. One cup of food a day, two walks, no treats, and two weeks later he gains a pound. So who is feeding this dog?\n\n#cartoon #animation #funny #dogs #family",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "dog",
+  "family",
+  "mom",
+  "grandpa",
+  "diet",
+  "neighbors"
+ ],
+ "tiktok_caption": "he's not fat, he's fluffy 🐶 #cartoon #animation #funny #dogs #family",
+ "cast": [
+  {
+   "id": "carla",
+   "name": "Mom Carla",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#c98e6a",
+   "eyes": "#5a3a1a",
+   "hair": {
+    "style": "wavy_long",
+    "color": "#3a1f14"
+   },
+   "outfit": {
+    "top": "#c0392b",
+    "top_style": "coat",
+    "bottom": "#2d3047",
+    "inner": "#f4efe6"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#ff8a8a",
+   "voice": {
+    "id": "af_sarah",
+    "pitch": 0,
+    "tempo": 1.0
+   },
+   "lashes": true,
+   "lipstick": "#a8323f",
+   "earrings": "#e8c547",
+   "scarf": "#f2e3c6"
+  },
+  {
+   "id": "devon",
+   "name": "Devon",
+   "kind": "person",
+   "age": "teen",
+   "build": "slim",
+   "skin": "#7a4a30",
+   "eyes": "#3a2414",
+   "hair": {
+    "style": "curls",
+    "color": "#1d120c"
+   },
+   "outfit": {
+    "top": "#2e8b57",
+    "top_style": "hoodie",
+    "bottom": "#3d4f6b",
+    "accent": "#f2c14e"
+   },
+   "shoes": "#f4f4f4",
+   "label_color": "#9fd8a3",
+   "voice": {
+    "id": "am_puck",
+    "pitch": 1,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "gus",
+   "name": "Grandpa Gus",
+   "kind": "person",
+   "age": "elder",
+   "build": "broad",
+   "skin": "#e3b294",
+   "eyes": "#4f7cac",
+   "hair": {
+    "style": "bald_fringe",
+    "color": "#d9d4cc"
+   },
+   "outfit": {
+    "top": "#6b4a2b",
+    "top_style": "sweater",
+    "pattern": "stripes",
+    "accent": "#e8c547",
+    "bottom": "#55606e"
+   },
+   "shoes": "#4a3426",
+   "label_color": "#f5c27a",
+   "voice": {
+    "id": "am_fenrir",
+    "pitch": -1,
+    "tempo": 0.92
+   },
+   "facial_hair": "moustache",
+   "facial_hair_color": "#e6e1d8",
+   "glasses": "#2a2a2a"
+  },
+  {
+   "id": "kim",
+   "name": "Doctor Kim",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#e8c3a0",
+   "eyes": "#2a1a12",
+   "hair": {
+    "style": "bob",
+    "color": "#141414"
+   },
+   "outfit": {
+    "top": "#4f7cac",
+    "top_style": "coat",
+    "bottom": "#2b2b2b",
+    "inner": "#ffffff"
+   },
+   "shoes": "#2b2b2b",
+   "label_color": "#9cc7f0",
+   "voice": {
+    "id": "af_kore",
+    "pitch": 0,
+    "tempo": 0.98
+   },
+   "lashes": true,
+   "glasses": "#8a5a9a",
+   "scarf": "#e07a5f"
+  },
+  {
+   "id": "meatball",
+   "name": "Meatball",
+   "kind": "dog",
+   "build": "chubby",
+   "fur": "#c98a4b",
+   "collar": "#3d7cc9",
+   "eyes": "#4a2c16",
+   "label_color": "#f5c27a"
+  }
+ ],
+ "lines": [
+  {
+   "scene": "snowy_street",
+   "cast": [
+    "carla",
+    "devon",
+    "meatball",
+    "kim"
+   ],
+   "shot": "EST",
+   "spk": "kim",
+   "text": "Carla, I say this as your neighbor and as a vet. Your dog is round.",
+   "emotion": "surprised",
+   "gesture": "point",
+   "react": {
+    "carla": "angry",
+    "devon": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "CU",
+   "spk": "carla",
+   "text": "He is not fat. He's fluffy.",
+   "emotion": "angry",
+   "gesture": "hips"
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "TWO",
+   "spk": "kim",
+   "text": "Fluff doesn't jiggle when he walks.",
+   "emotion": "neutral",
+   "gesture": "cross",
+   "react": {
+    "devon": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "meatball",
+   "spk": "devon",
+   "text": "He jiggles when he stands still, too.",
+   "emotion": "laugh",
+   "gesture": "point",
+   "bark": "meatball"
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "CU",
+   "spk": "carla",
+   "text": "That's winter fur. He's dressed for the weather.",
+   "emotion": "worried",
+   "gesture": "cross"
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "TWO",
+   "spk": "kim",
+   "text": "He stops at my gate every morning and won't move.",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "CU",
+   "spk": "devon",
+   "text": "He loves you, Doctor Kim. He sits there like he's waiting for a bus.",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "CU",
+   "spk": "kim",
+   "text": "One cup of food a day. Two real walks. No treats.",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "CU",
+   "spk": "carla",
+   "text": "No treats? He'll think we don't love him anymore.",
+   "emotion": "sad",
+   "gesture": "heart",
+   "react": {
+    "devon": "worried"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "cast": [
+    "carla",
+    "devon",
+    "gus",
+    "meatball"
+   ],
+   "shot": "EST",
+   "spk": "devon",
+   "text": "Day one of the diet. One cup. I measured it twice.",
+   "emotion": "happy",
+   "gesture": "hold",
+   "props": {
+    "devon": "cup"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "shot": "TWO",
+   "spk": "gus",
+   "text": "That's not a dinner. That's a coaster.",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "react": {
+    "devon": "laugh"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "shot": "meatball",
+   "spk": "carla",
+   "text": "Look at his face. He's looking at me like I sold the house.",
+   "emotion": "sad",
+   "gesture": "point"
+  },
+  {
+   "scene": "kitchen_home",
+   "shot": "CU",
+   "spk": "devon",
+   "text": "He finished it in four seconds. I counted.",
+   "emotion": "surprised",
+   "gesture": "talk",
+   "bark": "meatball",
+   "props": {}
+  },
+  {
+   "scene": "kitchen_home",
+   "shot": "CU",
+   "spk": "gus",
+   "text": "In my day, dogs ate whatever fell off the table.",
+   "emotion": "happy",
+   "gesture": "cross"
+  },
+  {
+   "scene": "kitchen_home",
+   "shot": "TWO",
+   "spk": "devon",
+   "text": "Grandpa, everything falls off your table.",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "carla": "laugh"
+   },
+   "after": "rimshot"
+  },
+  {
+   "scene": "kitchen_home",
+   "shot": "CU",
+   "spk": "gus",
+   "text": "That's called sharing.",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "scene": "kitchen_home",
+   "shot": "CU",
+   "spk": "carla",
+   "text": "Nobody shares with Meatball. We're a team. We're doing this.",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "react": {
+    "gus": "worried"
+   }
+  },
+  {
+   "scene": "kitchen_home",
+   "shot": "meatball",
+   "spk": "devon",
+   "text": "He's lying on the floor like he's in a sad movie.",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "park",
+   "cast": [
+    "carla",
+    "devon",
+    "gus",
+    "meatball"
+   ],
+   "shot": "EST",
+   "spk": "carla",
+   "text": "Walk number one! Let's go, buddy! Big steps!",
+   "emotion": "laugh",
+   "gesture": "wave",
+   "jump": true
+  },
+  {
+   "scene": "park",
+   "shot": "meatball",
+   "spk": "devon",
+   "text": "We've gone ten steps and he sat down.",
+   "emotion": "neutral",
+   "gesture": "facepalm"
+  },
+  {
+   "scene": "park",
+   "shot": "CU",
+   "spk": "gus",
+   "text": "He's on strike. I respect it.",
+   "emotion": "laugh",
+   "gesture": "clap"
+  },
+  {
+   "scene": "park",
+   "shot": "CU",
+   "spk": "carla",
+   "text": "He's doing a sitting walk. It's a thing.",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "park",
+   "shot": "TWO",
+   "spk": "devon",
+   "text": "Mom, that's called sitting.",
+   "emotion": "laugh",
+   "gesture": "facepalm",
+   "react": {
+    "gus": "laugh"
+   },
+   "after": "boing"
+  },
+  {
+   "scene": "park",
+   "shot": "CU",
+   "spk": "gus",
+   "text": "Look at that dog over there, chasing the ball. Show-off.",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "park",
+   "shot": "meatball",
+   "spk": "devon",
+   "text": "Meatball is watching him like it's television.",
+   "emotion": "laugh",
+   "gesture": "talk"
+  },
+  {
+   "scene": "park",
+   "shot": "CU",
+   "spk": "carla",
+   "text": "He's learning. He's learning by watching.",
+   "emotion": "happy",
+   "gesture": "think"
+  },
+  {
+   "scene": "city_street",
+   "cast": [
+    "carla",
+    "devon",
+    "kim",
+    "meatball"
+   ],
+   "shot": "EST",
+   "spk": "kim",
+   "text": "Two weeks of the diet, Carla. I brought the scale numbers from this morning.",
+   "emotion": "neutral",
+   "gesture": "hold",
+   "props": {
+    "kim": "phone"
+   }
+  },
+  {
+   "scene": "city_street",
+   "shot": "CU",
+   "spk": "kim",
+   "text": "He gained a pound.",
+   "emotion": "surprised",
+   "gesture": "talk",
+   "react": {
+    "carla": "surprised",
+    "devon": "surprised"
+   },
+   "after": "record_scratch"
+  },
+  {
+   "scene": "city_street",
+   "shot": "CU",
+   "spk": "carla",
+   "text": "That's winter fluff. Fluff weighs something.",
+   "emotion": "worried",
+   "gesture": "hips"
+  },
+  {
+   "scene": "city_street",
+   "shot": "TWO",
+   "spk": "kim",
+   "text": "Fluff does not weigh a pound.",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "city_street",
+   "shot": "CU",
+   "spk": "devon",
+   "text": "One cup a day and he got bigger. That's not science.",
+   "emotion": "surprised",
+   "gesture": "think"
+  },
+  {
+   "scene": "city_street",
+   "shot": "CU",
+   "spk": "kim",
+   "text": "That's somebody's science. Somebody is feeding this dog.",
+   "emotion": "angry",
+   "gesture": "point",
+   "react": {
+    "carla": "worried"
+   }
+  },
+  {
+   "scene": "city_street",
+   "shot": "CU",
+   "spk": "carla",
+   "text": "Not in my house. My house is a diet house.",
+   "emotion": "angry",
+   "gesture": "cross"
+  },
+  {
+   "scene": "city_street",
+   "shot": "TWO",
+   "spk": "devon",
+   "text": "Then I'm going to find out who.",
+   "emotion": "angry",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "cast": [
+    "carla",
+    "devon",
+    "gus",
+    "meatball"
+   ],
+   "shot": "EST",
+   "spk": "devon",
+   "text": "Okay. Everybody sit. Nobody leaves until Meatball gets justice.",
+   "emotion": "angry",
+   "gesture": "arms_up",
+   "react": {
+    "gus": "surprised",
+    "carla": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "gus",
+   "spk": "devon",
+   "text": "Grandpa. Where were you this morning at seven?",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "CU",
+   "spk": "gus",
+   "text": "Eating toast. Alone. With nobody.",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "meatball",
+   "spk": "devon",
+   "text": "Then why does Meatball sit by your chair every morning?",
+   "emotion": "neutral",
+   "gesture": "cross"
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "CU",
+   "spk": "gus",
+   "text": "Fine. One bite of toast. For his morale.",
+   "emotion": "sad",
+   "gesture": "facepalm",
+   "react": {
+    "carla": "angry"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "spk": "carla",
+   "text": "Dad! He's on a diet!",
+   "emotion": "angry",
+   "gesture": "hips"
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "CU",
+   "spk": "gus",
+   "text": "So is my morale.",
+   "emotion": "sad",
+   "gesture": "shrug",
+   "react": {
+    "devon": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "carla",
+   "spk": "devon",
+   "text": "Mom. Every time you open the fridge, he runs in. Why?",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "CU",
+   "spk": "carla",
+   "text": "One little piece of cheese. He hears the fridge like it's a doorbell.",
+   "emotion": "worried",
+   "gesture": "facepalm",
+   "react": {
+    "gus": "laugh"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "spk": "gus",
+   "text": "And you yelled at me about toast.",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "devon",
+   "spk": "gus",
+   "text": "Then who keeps bacon in a bag in his hoodie pocket?",
+   "emotion": "happy",
+   "gesture": "point",
+   "react": {
+    "carla": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "CU",
+   "spk": "devon",
+   "text": "That bacon is for emergencies.",
+   "emotion": "worried",
+   "gesture": "shrug"
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "spk": "carla",
+   "text": "What emergency needs bacon in a hoodie?",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "meatball",
+   "spk": "devon",
+   "text": "When he looks at me. That's the emergency.",
+   "emotion": "sad",
+   "gesture": "heart",
+   "bark": "meatball"
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "CU",
+   "spk": "carla",
+   "text": "Toast, cheese and bacon. He's been eating three breakfasts.",
+   "emotion": "sad",
+   "gesture": "facepalm",
+   "react": {
+    "gus": "worried",
+    "devon": "worried"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "CU",
+   "spk": "gus",
+   "text": "Three bites don't make a whole pound.",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "CU",
+   "spk": "devon",
+   "text": "Wait. Every morning he drags me to one gate and won't move.",
+   "emotion": "surprised",
+   "gesture": "point",
+   "react": {
+    "carla": "surprised"
+   }
+  },
+  {
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "spk": "carla",
+   "text": "Doctor Kim's gate.",
+   "emotion": "surprised",
+   "gesture": "talk",
+   "after": "doorbell",
+   "pre": 0.6
+  },
+  {
+   "scene": "snowy_street",
+   "cast": [
+    "carla",
+    "devon",
+    "meatball",
+    "kim"
+   ],
+   "shot": "EST",
+   "spk": "kim",
+   "text": "I heard you're looking for whoever is feeding Meatball.",
+   "emotion": "worried",
+   "gesture": "talk"
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "TWO",
+   "spk": "devon",
+   "text": "Doctor Kim. Why does he sit at your gate every morning?",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "CU",
+   "spk": "kim",
+   "text": "Because I give him one little biscuit. Every time he walks by.",
+   "emotion": "worried",
+   "gesture": "facepalm",
+   "react": {
+    "carla": "surprised",
+    "devon": "surprised"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "CU",
+   "spk": "carla",
+   "text": "He walks by five times a day!",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "CU",
+   "spk": "kim",
+   "text": "He's very good at walking when there's a biscuit.",
+   "emotion": "happy",
+   "gesture": "shrug",
+   "react": {
+    "devon": "laugh"
+   }
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "TWO",
+   "spk": "devon",
+   "text": "The vet who put him on a diet is his best customer.",
+   "emotion": "laugh",
+   "gesture": "point",
+   "after": "rimshot"
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "meatball",
+   "spk": "kim",
+   "text": "I'm a vet, not a monster. Have you seen his face?",
+   "emotion": "love",
+   "gesture": "heart",
+   "bark": "meatball"
+  },
+  {
+   "scene": "snowy_street",
+   "shot": "CU",
+   "spk": "carla",
+   "text": "New rule. One treat a day, and Meatball picks who gives it.",
+   "emotion": "happy",
+   "gesture": "point",
+   "react": {
+    "kim": "laugh",
+    "devon": "happy"
+   }
+  },
+  {
+   "scene": "park",
+   "cast": [
+    "carla",
+    "devon",
+    "gus",
+    "kim",
+    "meatball"
+   ],
+   "shot": "EST",
+   "spk": "kim",
+   "text": "One month. One treat a day. He lost three pounds.",
+   "emotion": "happy",
+   "gesture": "clap",
+   "react": {
+    "carla": "happy",
+    "devon": "happy",
+    "gus": "happy"
+   }
+  },
+  {
+   "scene": "park",
+   "shot": "CU",
+   "spk": "carla",
+   "text": "See? Now he's not fat. Now he's just fluffy.",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "bark": "meatball",
+   "jump": true
+  },
+  {
+   "scene": "park",
+   "shot": "TWO",
+   "spk": "gus",
+   "text": "I did the diet with him. No toast. I lost four pounds.",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "scene": "park",
+   "shot": "CU",
+   "spk": "carla",
+   "text": "Dad, you were never fat.",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "scene": "park",
+   "shot": "W",
+   "spk": "gus",
+   "text": "I know. I'm fluffy.",
+   "emotion": "laugh",
+   "gesture": "shrug",
+   "react": {
+    "carla": "laugh",
+    "devon": "laugh",
+    "kim": "laugh"
+   },
+   "after": "chime"
+  }
+ ]
+}

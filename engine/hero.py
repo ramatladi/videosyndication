@@ -654,9 +654,10 @@ class Hero:
         ctx.save(); ctx.translate(-170, -150); ctx.rotate(-0.9 + wag)
         ctx.new_path(); limb(ctx, [(0, 0), (-60, -60), (-90, -150)], [30, 24, 12], c)
         ctx.restore()
-        shape(ctx, lambda: ellipse(ctx, -50, -150, 150, 140), c)                        # haunch
-        shape(ctx, lambda: ellipse(ctx, 50, -270, 115, 175), c)                         # chest
-        ellipse(ctx, 70, -250, 62, 120); src(ctx, light); ctx.fill()
+        fat = 1.32 if self.s.get('build') == 'chubby' else 1.0                         # "build": "chubby" for a round dog
+        shape(ctx, lambda: ellipse(ctx, -50 - 18 * (fat - 1), -150 - 8 * (fat - 1), 150 * fat, 140 * (1 + (fat - 1) * 0.35)), c)   # haunch
+        shape(ctx, lambda: ellipse(ctx, 50, -270, 115 * fat, 175 * (1 + (fat - 1) * 0.15)), c)                                   # chest
+        ellipse(ctx, 70, -250, 62 * fat, 120); src(ctx, light); ctx.fill()
         for x in (10, 110):                                                             # front legs + paws
             ctx.new_path(); limb(ctx, [(x, -260), (x + 2, -60)], [30, 26], c)
             ellipse(ctx, x + 6, -24, 42, 26); paint(ctx, light)
