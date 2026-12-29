@@ -55,6 +55,9 @@ def main(immediate=False):
                YT_SK_CLIENT_ID='shared-desktop-client', YT_SK_CLIENT_SECRET='GOCSPX-shared-demo',   # must NOT be used
                COVALENTA_YOUTUBE_OAUTH=bundle)
     env.pop('YT_SK_REFRESH_COVALENTA', None); env.pop('YT_SK_CHANNEL_COVALENTA', None)
+    # This is a sandbox subprocess. Real Actions mask directives intentionally contain
+    # the synthetic values on stdout; test_cloud.py verifies that masking separately.
+    env.pop('GITHUB_ACTIONS', None)
     cmd = [sys.executable, str(HERE / 'upload.py'), media]
     if immediate:
         # Reject invalid or short slugs, and prove no network upload on wrong ID/bad args.
