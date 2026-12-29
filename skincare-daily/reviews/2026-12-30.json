@@ -4,7 +4,8 @@
  "reviewed": 102,
  "notes": [
   "Images reviewed on contact sheets for all 13 bundle SKUs in run 52577543261; 36 excluded in skwork skip.json: before/after tiles (111369-04, 111449-06, 111466INT-04, 111478INT-02, 111505INT-04, 111511-04/05/06), clinical-proof and percentage tiles (111369-03/07, 111478INT-05/06/07, 111511-01/03, 111512-02/05, 111519-02/03/04, 111525-03), a '1 use' claim tile (111369-01), a GLP-1 claim tile (111511-08), the founder portrait (111478INT-09), a portrait of a uniformed Dermalogica professional (111462INT-04), a second product in the shot (111369-05), routine, comparison and supply charts showing other products or supply claims (111466INT-03/07/08, 111512-04/07, 111519-07/08, 111525-04/05/07). Packshots are listing image 00 and match each planned size.",
-  "Editorial (unattended run 29 Dec 2026): write found that the built-in angles for 111519 (skincare.joburg Short) and 111512 (dermatologist.joburg Short) repeated earlier videos (difflib 0.92 and 0.94); the replans (111013-01, 111419) had no bundle images and the Mac was not used, and every other bundle product is already in the day. Both slots keep their bundle products with the fresh copy below, written only from each item's own dermalogica.co.za listing (description, benefits, how to use, key ingredients, FAQ). Reviews, ratings, prices and the 10% glycerin figure are left out of narration."
+  "Editorial (unattended run 29 Dec 2026): write found that the built-in angles for 111519 (skincare.joburg Short) and 111512 (dermatologist.joburg Short) repeated earlier videos (difflib 0.92 and 0.94); the replans (111013-01, 111419) had no bundle images and the Mac was not used, and every other bundle product is already in the day. Both slots keep their bundle products with the fresh copy below, written only from each item's own dermalogica.co.za listing (description, benefits, how to use, key ingredients, FAQ). Reviews, ratings, prices and the 10% glycerin figure are left out of narration.",
+  "Render QA (same run): the midrand Intensive Moisture Cleanser video and the Cape Town PoreScreen buy guide failed the batch frame-similarity check (frame dHash distance 8 < 30, both on a centered grey carton). The carton shot 111334-02 was swapped for the listing's texture image 111334-04 and packshot 111334-00 in that video's features; after re-render the minimum frame distance is 38 and all 12 pass."
  ],
  "products": {},
  "editorial": {
@@ -24,11 +25,26 @@
     "Peptide complex with Collagen Amino Acids, Zinc Glycinate and Carnosine helps support collagen and defend against oxidative stress."
    ],
    "segments": [
-    ["Four answers", "Rosebank texture desk, four quick answers on Dermalogica Pro-Collagen Banking Water Cream, the fifty milliliter pump. Every answer comes from its own store page."],
-    ["Can it go with retinol?", "First, actives. The page says yes: it can be used with retinol and exfoliating acids. Those treatments can leave skin drier or more sensitive, so this cream helps keep it hydrated and supports the barrier."],
-    ["What does it feel like?", "Second, the feel. It is a lightweight, fast-absorbing water cream. Marine spring water sets off instant water-burst hydration, so you get moisture without heaviness."],
-    ["How much, and when?", "Third, the routine. Smooth one to two pumps onto clean skin, once or twice a day. Over a serum, apply while skin is still slightly damp, and in the morning follow it with SPF."],
-    ["Who is it for?", "Fourth, skin type. It suits dehydrated, normal, combination and mature skin. Very oily or acne-prone? The page suggests a patch test first. The link is in the description."]
+    [
+     "Four answers",
+     "Rosebank texture desk, four quick answers on Dermalogica Pro-Collagen Banking Water Cream, the fifty milliliter pump. Every answer comes from its own store page."
+    ],
+    [
+     "Can it go with retinol?",
+     "First, actives. The page says yes: it can be used with retinol and exfoliating acids. Those treatments can leave skin drier or more sensitive, so this cream helps keep it hydrated and supports the barrier."
+    ],
+    [
+     "What does it feel like?",
+     "Second, the feel. It is a lightweight, fast-absorbing water cream. Marine spring water sets off instant water-burst hydration, so you get moisture without heaviness."
+    ],
+    [
+     "How much, and when?",
+     "Third, the routine. Smooth one to two pumps onto clean skin, once or twice a day. Over a serum, apply while skin is still slightly damp, and in the morning follow it with SPF."
+    ],
+    [
+     "Who is it for?",
+     "Fourth, skin type. It suits dehydrated, normal, combination and mature skin. Very oily or acne-prone? The page suggests a patch test first. The link is in the description."
+    ]
    ]
   },
   "111512": {
@@ -49,11 +65,26 @@
     "Recommended for all skin types, especially dehydrated skin."
    ],
    "segments": [
-    ["Five questions", "Midrand routine desk, five fast questions about step one: Dermalogica Magnetic Plus AfterGlow Cleanser, the one hundred fifty milliliter bottle. Answers straight from its store page."],
-    ["What is the texture?", "One, texture. It is a moisture-bonding cream cleanser, rich and creamy, made to hydrate while it cleans. Murumuru seed butter and oat soften skin as impurities rinse away."],
-    ["Does it rinse clean?", "Two, the rinse. The page says it rinses off clean, with no greasy residue. Massage it onto a damp face and neck, then rinse with warm water, keeping it out of your eyes."],
-    ["Why magnetic?", "Three, the name. Cellular HydraBond Technology, with positively charged hyaluronic acid, works like a magnet to help skin hold on to moisture, and a lotus root phyto mucin blend helps attract it."],
-    ["Scent and skin type", "Four and five, scent and skin type. Dermalogica never uses artificial fragrance, though botanical oils may leave a subtle natural scent. It suits all skin types, especially dehydrated skin. Stop if you notice redness or itching. The link is in the description."]
+    [
+     "Five questions",
+     "Midrand routine desk, five fast questions about step one: Dermalogica Magnetic Plus AfterGlow Cleanser, the one hundred fifty milliliter bottle. Answers straight from its store page."
+    ],
+    [
+     "What is the texture?",
+     "One, texture. It is a moisture-bonding cream cleanser, rich and creamy, made to hydrate while it cleans. Murumuru seed butter and oat soften skin as impurities rinse away."
+    ],
+    [
+     "Does it rinse clean?",
+     "Two, the rinse. The page says it rinses off clean, with no greasy residue. Massage it onto a damp face and neck, then rinse with warm water, keeping it out of your eyes."
+    ],
+    [
+     "Why magnetic?",
+     "Three, the name. Cellular HydraBond Technology, with positively charged hyaluronic acid, works like a magnet to help skin hold on to moisture, and a lotus root phyto mucin blend helps attract it."
+    ],
+    [
+     "Scent and skin type",
+     "Four and five, scent and skin type. Dermalogica never uses artificial fragrance, though botanical oils may leave a subtle natural scent. It suits all skin types, especially dehydrated skin. Stop if you notice redness or itching. The link is in the description."
+    ]
    ]
   }
  }
