@@ -10,7 +10,7 @@
   "overdue": false,
   "upload_started": "2026-12-29T18:39:47Z",
   "error": null,
-  "updated": "2026-12-29T18:40:48Z",
+  "updated": "2026-12-29T18:40:49Z",
   "video_id": "hlGJRD_VX60",
   "published_now": null,
   "url": "https://youtube.com/shorts/hlGJRD_VX60",
@@ -22,5 +22,6 @@
     "rejectionReason": null,
     "failureReason": null
   },
-  "thumbnail": "failed: POST /upload/youtube/v3/thumbnails/set -> HTTP 403 forbidden"
+  "thumbnail": "failed: POST /upload/youtube/v3/thumbnails/set -> HTTP 403 forbidden",
+  "thumbnail_hint": "YouTube reports phone verification as available but not done"
 }
