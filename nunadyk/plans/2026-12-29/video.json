@@ -1,0 +1,353 @@
+{
+ "format": "long",
+ "audience": "university",
+ "date": "2026-12-29",
+ "rev": 1,
+ "subjects": [
+  "art",
+  "work",
+  "money",
+  "art",
+  "work",
+  "money",
+  "money",
+  "music"
+ ],
+ "title": "Blue from a gemstone, unfinished tasks and Ford's five-dollar day",
+ "seo_title": "Ultramarine, the Zeigarnik Effect and Ford's Five-Dollar Day: Facts and Quiz",
+ "hook": "Which famous blue paint was made from a gemstone? Why do unfinished jobs stick in your mind? And why did Ford double its workers' pay? Three facts, then a five-question quiz!",
+ "summary": "Art, work and money facts with a general knowledge quiz: the pigment ultramarine was made by grinding the gemstone lapis lazuli, brought from Afghanistan by way of Venice, and Johannes Vermeer used it freely; the Zeigarnik effect, reported in 1927, says interrupted tasks are remembered better than finished ones; and on 5 January 1914 Ford announced the five-dollar day, about double the old pay. Then try a five-question quiz.",
+ "keywords": [
+  "ultramarine lapis lazuli",
+  "Vermeer blue paint",
+  "Zeigarnik effect",
+  "unfinished tasks memory",
+  "Ford five dollar day",
+  "art facts",
+  "money facts",
+  "work facts",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-29/",
+ "sources": [
+  {
+   "name": "The National Gallery",
+   "url": "https://www.nationalgallery.org.uk/research/about-research/the-meaning-of-making/vermeer-and-technique/vermeers-palette"
+  },
+  {
+   "name": "Simply Psychology",
+   "url": "https://www.simplypsychology.org/zeigarnik-effect.html"
+  },
+  {
+   "name": "The Henry Ford",
+   "url": "https://www.thehenryford.org/collections/explore/articles/detail/articles/2014/01/03/fords-five-dollar-day"
+  },
+  {
+   "name": "The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/essays/the-piano-the-pianofortes-of-bartolomeo-cristofori-1655-1731"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "lapis lazuli",
+    "right": "ultramarine",
+    "middle": "ground into",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "chapter": "Blue from a stone",
+   "say": "Fact one is about art. For centuries, the deep blue pigment called ultramarine was made by grinding up a semi-precious stone, called lapis lazuli."
+  },
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": 36.7,
+      "lon": 70.8,
+      "label": "Afghanistan"
+     },
+     {
+      "lat": 45.44,
+      "lon": 12.33,
+      "label": "Venice"
+     }
+    ],
+    "link": true
+   },
+   "chapter": "From Afghanistan to Venice",
+   "say": "The stone came a very long way. It travelled from Afghanistan, and reached Europe by way of Venice."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "most costly",
+    "label": "pigment artists could buy"
+   },
+   "chapter": "The priciest pigment",
+   "say": "That made ultramarine by far the most expensive pigment that artists could buy."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "ultramarine",
+    "right": "many colours",
+    "middle": "mixed into",
+    "left_value": 2,
+    "right_value": 1,
+    "right_count": 5
+   },
+   "chapter": "Vermeer's blue",
+   "say": "Even so, the painter Johannes Vermeer used it freely. He mixed it into many of the colours in his paintings, not just the blues."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "1927",
+    "label": "Bluma Zeigarnik's report"
+   },
+   "chapter": "Interrupted tasks",
+   "say": "Fact two is about work. In nineteen twenty-seven, the psychologist Bluma Zeigarnik reported something interesting about the way we remember our jobs."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     1,
+     2
+    ],
+    "labels": [
+     "finished tasks",
+     "interrupted tasks"
+    ],
+    "hide_values": true,
+    "label": "how well people recalled them"
+   },
+   "chapter": "The Zeigarnik effect",
+   "say": "People remembered tasks they had been interrupted in far better than tasks they had finished. This became known as the Zeigarnik effect."
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "unfinished job",
+     "write it down",
+     "clearer head"
+    ],
+    "label": "a simple habit"
+   },
+   "chapter": "Clear your head",
+   "say": "Later studies have not always found the same result. But many people find that writing down their unfinished jobs helps to clear their head."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "step",
+    "x_start": "1913",
+    "x_label": "1914",
+    "markers": [
+     {
+      "x": 0.7,
+      "label": "5 Jan 1914: five dollars a day"
+     }
+    ]
+   },
+   "chapter": "The five-dollar day",
+   "say": "Fact three is about money. On the fifth of January, nineteen fourteen, the Ford Motor Company announced it would pay its workers five dollars a day."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     2.3,
+     5
+    ],
+    "labels": [
+     "old rate",
+     "new rate"
+    ],
+    "unit": "dollars a day",
+    "label": "daily pay at Ford"
+   },
+   "chapter": "Double the pay",
+   "say": "That was about double the old rate, which was two dollars and thirty cents a day."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "370%",
+    "label": "staff turnover in a year"
+   },
+   "chapter": "Why pay more?",
+   "say": "Why do it? So many workers were quitting that the company's staff turnover had reached three hundred and seventy percent a year."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "higher pay",
+    "right": "trained staff stay",
+    "middle": "so",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "chapter": "Keeping trained staff",
+   "say": "The higher pay helped Ford keep its trained staff on the production line. Now, let's see how much you remember!"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "From which stone was the pigment ultramarine traditionally made?",
+    "options": [
+     "Malachite",
+     "Lapis lazuli",
+     "Turquoise",
+     "Sapphire"
+    ],
+    "answer": 1
+   },
+   "say": "Question one, about art. From which stone was the pigment ultramarine traditionally made? Was it malachite, lapis lazuli, turquoise, or sapphire? Have a think.",
+   "chapter": "Question 1: art"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "From which stone was the pigment ultramarine traditionally made?",
+    "options": [
+     "Malachite",
+     "Lapis lazuli",
+     "Turquoise",
+     "Sapphire"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is lapis lazuli. Ultramarine was made from ground lapis lazuli, which was brought to Europe from Afghanistan.",
+   "chapter": "Question 1: art"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "What does the Zeigarnik effect describe?",
+    "options": [
+     "Groups make riskier choices than individuals",
+     "Interrupted tasks are remembered better than finished ones",
+     "Work grows to fill the time available",
+     "People work harder when they are watched"
+    ],
+    "answer": 1
+   },
+   "say": "Question two, about work. What does the Zeigarnik effect describe? Is it that groups make riskier choices than individuals? That interrupted tasks are remembered better than finished ones? That work grows to fill the time available? Or that people work harder when they are watched? Have a think.",
+   "chapter": "Question 2: work"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "What does the Zeigarnik effect describe?",
+    "options": [
+     "Groups make riskier choices than individuals",
+     "Interrupted tasks are remembered better than finished ones",
+     "Work grows to fill the time available",
+     "People work harder when they are watched"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is: interrupted tasks are remembered better than finished ones. Bluma Zeigarnik found that people recalled interrupted tasks better than completed ones.",
+   "chapter": "Question 2: work"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "How much daily pay did Ford Motor Company announce for its workers in January 1914?",
+    "options": [
+     "One dollar",
+     "Two dollars",
+     "Ten dollars",
+     "Five dollars"
+    ],
+    "answer": 3
+   },
+   "say": "Question three, about money. How much daily pay did the Ford Motor Company announce for its workers in January nineteen fourteen? One dollar, two dollars, ten dollars, or five dollars? Have a think.",
+   "chapter": "Question 3: money"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "How much daily pay did Ford Motor Company announce for its workers in January 1914?",
+    "options": [
+     "One dollar",
+     "Two dollars",
+     "Ten dollars",
+     "Five dollars"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is five dollars. Ford announced the five-dollar day on the fifth of January, nineteen fourteen, roughly doubling the old wage.",
+   "chapter": "Question 3: money"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "On a payslip, what is gross pay?",
+    "options": [
+     "Pay after tax and deductions",
+     "Only overtime pay",
+     "Pay before tax and other deductions",
+     "Money paid back by the employer"
+    ],
+    "answer": 2
+   },
+   "say": "Question four, a bonus about money! On a payslip, what is gross pay? Is it pay after tax and deductions, only overtime pay, pay before tax and other deductions, or money paid back by the employer? Have a think.",
+   "chapter": "Question 4: money"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "On a payslip, what is gross pay?",
+    "options": [
+     "Pay after tax and deductions",
+     "Only overtime pay",
+     "Pay before tax and other deductions",
+     "Money paid back by the employer"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is pay before tax and other deductions. Gross pay is the full amount you earn before tax and other deductions. What is left after deductions is your net pay.",
+   "chapter": "Question 4: money"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In which country was the piano invented?",
+    "options": [
+     "England",
+     "Italy",
+     "China",
+     "Egypt"
+    ],
+    "answer": 1
+   },
+   "say": "Last question, a bonus about music! In which country was the piano invented? Was it England, Italy, China, or Egypt? Have a think.",
+   "chapter": "Question 5: music"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In which country was the piano invented?",
+    "options": [
+     "England",
+     "Italy",
+     "China",
+     "Egypt"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is Italy. Bartolomeo Cristofori built the first piano in Florence, Italy, around the year seventeen hundred. So, how many did you get right?",
+   "chapter": "Question 5: music"
+  }
+ ]
+}

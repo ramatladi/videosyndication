@@ -1,0 +1,106 @@
+{
+ "format": "short",
+ "audience": "high-school",
+ "date": "2026-12-29",
+ "rev": 1,
+ "subjects": [
+  "history",
+  "literature"
+ ],
+ "title": "A stage cannon burned down Shakespeare's Globe",
+ "seo_title": "How Did Shakespeare's Globe Theatre Burn Down? A 1613 History Fact and Quiz",
+ "hook": "Did you know a cannon with no cannonball burned down Shakespeare's theatre?",
+ "summary": "History facts: how did Shakespeare's Globe Theatre burn down? On 29 June 1613, during a performance of Henry VIII at the Globe in London, a stage cannon was fired for effect. It had gunpowder but no cannonball, yet sparks set the thatched roof alight and the theatre burned down within an hour. The company rebuilt it the next year. Then try a quick quiz question.",
+ "keywords": [
+  "how did the Globe Theatre burn down",
+  "Shakespeare's Globe fire 1613",
+  "Globe Theatre history",
+  "Henry VIII Shakespeare",
+  "Shakespeare facts",
+  "history facts",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-29/",
+ "sources": [
+  {
+   "name": "Euronews",
+   "url": "https://www.euronews.com/2023/06/29/culture-re-view-on-this-day-in-1613-the-globe-theatre-burns-down"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": 51.508,
+      "lon": -0.097,
+      "label": "the Globe, London"
+     }
+    ]
+   },
+   "say": "On the twenty-ninth of June, sixteen thirteen, Shakespeare's play Henry VIII was on stage at the Globe Theatre in London."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "gunpowder",
+    "right": "no cannonball",
+    "middle": "but",
+    "left_value": 1,
+    "right_value": 1,
+    "spread": 1.0,
+    "scale": 0.8
+   },
+   "say": "During the show, a cannon was fired for effect. It had gunpowder in it, but no cannonball."
+  },
+  {
+   "type": "curve",
+   "params": {
+    "kind": "exp",
+    "x_start": "sparks",
+    "x_label": "within an hour",
+    "y_label": "fire"
+   },
+   "say": "Yet sparks from the cannon set the thatched roof alight, and the whole theatre burned down within an hour."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "1614",
+    "label": "the Globe rebuilt"
+   },
+   "say": "The good news? The company rebuilt the Globe the very next year. Now, a quick question for you."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which Shakespeare play was being performed when the first Globe Theatre burned down in 1613?",
+    "options": [
+     "Hamlet",
+     "Macbeth",
+     "Henry VIII",
+     "The Tempest"
+    ],
+    "answer": 2
+   },
+   "say": "Which Shakespeare play was being performed when the first Globe Theatre burned down in sixteen thirteen? Was it Hamlet, Macbeth, Henry VIII, or The Tempest? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which Shakespeare play was being performed when the first Globe Theatre burned down in 1613?",
+    "options": [
+     "Hamlet",
+     "Macbeth",
+     "Henry VIII",
+     "The Tempest"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is Henry VIII. A cannon fired during Henry VIII set the thatched roof alight, on the twenty-ninth of June, sixteen thirteen."
+  }
+ ]
+}
