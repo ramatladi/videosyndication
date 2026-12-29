@@ -36,11 +36,11 @@
       "disclosed": true,
       "contains_synthetic_media": true,
       "scheduled": "2026-12-29T12:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "video": "inx6lgVasM8",
       "url": "https://www.youtube.com/watch?v=inx6lgVasM8",
       "youtube_verified": true,
-      "privacy": "private",
+      "privacy": "public",
       "publish_at": "2026-12-29T10:00:00Z",
       "upload_status": "processed",
       "sha256": "cd44f8603bf22fe63d8feb89b04c500a3278561dc1269b2fcf4573ebb7ef71e0",
@@ -52,27 +52,29 @@
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-29T12:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "post": 489949676,
       "uuid": "-2760475650341319810",
       "media": "https://static.metricool.com/planner/202612/7321327-file-12164903262457747560.mp4",
-      "provider_status": "PENDING",
-      "provider_id": null,
+      "provider_status": "PUBLISHED",
+      "provider_id": "https://www.instagram.com/reel/Dhh0zR0vtgc/",
       "type": "REEL",
-      "auto_publish": true
+      "auto_publish": true,
+      "url": "https://www.instagram.com/reel/Dhh0zR0vtgc/"
     },
     "tiktok": {
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-29T12:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "post": 489949676,
       "uuid": "-2760475650341319810",
       "media": "https://static.metricool.com/planner/202612/7321327-file-12164903262457747560.mp4",
-      "provider_status": "PENDING",
-      "provider_id": null,
+      "provider_status": "PUBLISHED",
+      "provider_id": "7724665134341164309",
       "auto_add_music": false,
-      "privacy": "PUBLIC_TO_EVERYONE"
+      "privacy": "PUBLIC_TO_EVERYONE",
+      "url": "https://www.tiktok.com/@everythingyouwant_tv/video/7724665134341164309"
     }
   },
   "short": {
@@ -130,8 +132,8 @@
     "status": "success"
   },
   "youtube_inspection": {
-    "commit": "d4326a7fb1f3bd10eee70b8dd6b1eba5ebefbaf3",
-    "workflow_run": 52300878419,
+    "commit": "c55ccca9d10de3d44d5680fd44cba2a6bf76a1c1",
+    "workflow_run": 52527180441,
     "status": "success",
     "upload_performed": false
   },
@@ -167,5 +169,6 @@
       }
     ]
   },
-  "last_reconciled_at": "2026-12-28T15:05:20+02:00"
+  "last_reconciled_at": "2026-12-29T15:12:00+02:00",
+  "remaining": "Short goes out at 18:00 on 29 December. Confirm its three public links, then move this record to everything-receipts and retire the transfer."
 }
