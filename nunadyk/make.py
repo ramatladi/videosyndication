@@ -243,7 +243,8 @@ SPOKEN = {"García Márquez": "Garcia Marquez", "Allende": "a yenday", "Betelgeu
           "1202": "twelve oh two", "1921": "nineteen twenty-one", "1922": "nineteen twenty-two",
           "1910": "nineteen ten", "1920": "nineteen twenty", "1931": "nineteen thirty-one", "1948": "nineteen forty-eight",
           "1961": "nineteen sixty-one", "1845": "eighteen forty-five", "2021": "twenty twenty-one",
-          "Henry VIII": "Henry the Eighth"}  # the year, as it is said
+          "Henry VIII": "Henry the Eighth",
+          "1613": "sixteen thirteen", "1614": "sixteen fourteen"}  # the year, as it is said
 _tts = M.tts
 
 
