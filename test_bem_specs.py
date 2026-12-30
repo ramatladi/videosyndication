@@ -62,5 +62,37 @@ class BemDescriptions(unittest.TestCase):
                 self.assertFalse(ep.get('intro') or ep.get('song_credit'))
 
 
+QUOTE = re.compile(r'["\u201c\u201d]')   # quoted speech reads as character dialogue (reviewer, 25 Dec 2026)
+
+
+def credit_matches_song(ep):
+    """the description's music credit names the song and act of the hand-written Mirage spec that is actually played"""
+    m = re.search(r'mtr\d+', ep.get('music_file', ''))
+    if not m: return False
+    song = json.load(open(os.path.join(ROOT, 'mirage', 'songs', m.group(0) + '.json')))
+    return f'Music: "{song["title"]}" by {song["artist"]} (Mirage Tropical Records)' in ep['description']
+
+
+class BemNarrationAndCredit(unittest.TestCase):   # added 30 Dec 2026
+    def test_narration_never_quotes_a_character(self):
+        for name, ep in specs():
+            if name < 'bem021': continue   # rule enforced from bem021 on
+            with self.subTest(name):
+                for line in ep['lines']: self.assertNotRegex(line['text'], QUOTE)
+
+    def test_quote_check_catches_dialogue(self):   # negative case
+        self.assertRegex('Gideon said, "I know a shortcut."', QUOTE)
+
+    def test_music_credit_matches_the_played_song(self):
+        for name, ep in specs():
+            if name < 'bem021': continue
+            with self.subTest(name):
+                self.assertTrue(credit_matches_song(ep), ep.get('music_file'))
+
+    def test_credit_check_rejects_a_wrong_song(self):   # negative case
+        ep = {'music_file': 'out/mtr015.master.wav', 'description': 'Music: "Silver Tideline" by Northline Arc (Mirage Tropical Records)'}
+        self.assertFalse(credit_matches_song(ep))
+
+
 if __name__ == '__main__':
     unittest.main()

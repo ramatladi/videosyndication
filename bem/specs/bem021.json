@@ -1,0 +1,400 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9048,
+ "slug": "bem021",
+ "format": "video",
+ "title": "Use It or Lose It",
+ "scene": "ye_office",
+ "target_seconds": 120,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr022.master.wav",
+ "music_offset": 30,
+ "music_bpm": 123,
+ "dilemma": "spend it all (an unspent budget is a budget that gets cut) vs give it back (money you don't need goes back where it came from)",
+ "youtube_title": "Our teams each had $5,000 to spend by New Year's. My coworker bought a popcorn machine 🍿",
+ "description": "Marlowe and Fitz each run a team, and each team has five thousand dollars of budget that disappears at midnight on New Year's Eve. Fitz spends it all. Marlowe gives it back.\nMoral: money you were given isn't money you have to spend. Doing the right thing can still come with cake.\nMusic: \"Silver Tideline\" by Northline Arc (Mirage Tropical Records)\n\n#memes #comedy #cartoon #officelife #work",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "office",
+  "budget",
+  "use it or lose it",
+  "coworkers",
+  "work life",
+  "office party",
+  "animation"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "marlowe",
+   "name": "Marlowe",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "ponytail",
+    "color": "#212121"
+   },
+   "top": {
+    "color": "#5e35b1",
+    "pattern": "suit",
+    "pattern_color": "#d1c4e9"
+   },
+   "bottom": "#311b92",
+   "accessories": [
+    "glasses:#e53935"
+   ]
+  },
+  {
+   "id": "fitz",
+   "name": "Fitz",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "curly",
+    "color": "#ef6c00"
+   },
+   "top": {
+    "color": "#43a047",
+    "pattern": "stripes",
+    "pattern_color": "#fff176"
+   },
+   "bottom": "#3e2723",
+   "accessories": [
+    "beard:#ef6c00",
+    "beanie:#1e88e5"
+   ]
+  },
+  {
+   "id": "quimby",
+   "name": "Ms. Quimby",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "short",
+    "color": "#9e9e9e"
+   },
+   "top": {
+    "color": "#00897b",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#004d40",
+   "accessories": [
+    "glasses:#3949ab",
+    "scarf:#f06292"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Fitz has thirty-six hours to spend five thousand dollars. So does Marlowe. Only one of them is going shopping.",
+   "scene": "ye_office",
+   "cast": [
+    "marlowe",
+    "fitz"
+   ],
+   "shot": "W",
+   "props": {
+    "fitz": "cash"
+   },
+   "face": {
+    "marlowe": {
+     "mouth": "flat"
+    },
+    "fitz": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "It's what is left of each team's budget. Whatever isn't spent by midnight on New Year's Eve disappears, and next year's budget shrinks to match.",
+   "shot": "W",
+   "acts": {
+    "marlowe": "think"
+   },
+   "face": {
+    "marlowe": {
+     "mouth": "flat"
+    },
+    "fitz": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Fitz believes an unspent budget is a budget that gets cut. Spend all of it, and next year they'll give you more.",
+   "shot": "fitz",
+   "acts": {
+    "fitz": "arms_up"
+   },
+   "face": {
+    "fitz": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Marlowe believes money you don't need should go back where it came from, even if next year's budget shrinks.",
+   "shot": "marlowe",
+   "acts": {
+    "marlowe": "cross"
+   },
+   "face": {
+    "marlowe": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Before she had finished the sentence, Fitz was at the office supply warehouse.",
+   "scene": "office_mart",
+   "cast": [
+    "fitz"
+   ],
+   "shot": "W",
+   "at": {
+    "fitz": 930
+   },
+   "acts": {
+    "fitz": "point"
+   },
+   "face": {
+    "fitz": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "He bought forty beanbags, a disco ball, and a popcorn machine taller than he is.",
+   "shot": "W",
+   "at": {
+    "fitz": 930
+   },
+   "acts": {
+    "fitz": "arms_up"
+   },
+   "face": {
+    "fitz": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Marlowe called to ask what a popcorn machine had to do with work. Fitz explained that it was for morale, and morale is work.",
+   "shot": "W",
+   "at": {
+    "fitz": 930
+   },
+   "props": {
+    "fitz": "phone"
+   },
+   "face": {
+    "fitz": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "By that evening, his team's desks had disappeared under beanbags.",
+   "scene": "ye_office_full",
+   "cast": [
+    "marlowe",
+    "fitz"
+   ],
+   "shot": "W",
+   "face": {
+    "fitz": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "marlowe": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Marlowe signed her team's five thousand dollars back over to Finance, untouched.",
+   "scene": "finance_floor",
+   "cast": [
+    "marlowe",
+    "quimby"
+   ],
+   "shot": "W",
+   "props": {
+    "marlowe": "papers"
+   },
+   "face": {
+    "marlowe": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "quimby": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Ms. Quimby, the head of Finance, had never seen anybody give money back. She took off her glasses, and put them back on.",
+   "shot": "quimby",
+   "face": {
+    "quimby": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then Finance did what every department does with money it didn't expect. It threw a party.",
+   "scene": "finance_party",
+   "shot": "W",
+   "acts": {
+    "quimby": "arms_up"
+   },
+   "face": {
+    "quimby": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "marlowe": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Marlowe was the guest of honor. It turns out accountants can really dance.",
+   "shot": "W",
+   "face": {
+    "marlowe": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "quimby": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 14,
+   "dance_who": [
+    "marlowe",
+    "quimby"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "Fitz brought the popcorn machine down, and it was a huge hit. Ms. Quimby asked who had paid for it.",
+   "scene": "finance_party_pop",
+   "cast": [
+    "marlowe",
+    "quimby",
+    "fitz"
+   ],
+   "shot": "W",
+   "at": {
+    "marlowe": -200,
+    "quimby": 300,
+    "fitz": 1120
+   },
+   "acts": {
+    "quimby": "point"
+   },
+   "face": {
+    "quimby": {
+     "mouth": "flat"
+    },
+    "fitz": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Technically, Finance had.",
+   "shot": "fitz",
+   "face": {
+    "fitz": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Both budgets ended up at the same party. Only one of them was invited.",
+   "shot": "TWO",
+   "who": [
+    "marlowe",
+    "fitz"
+   ],
+   "acts": {
+    "fitz": "shrug"
+   },
+   "face": {
+    "marlowe": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "fitz": {
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}

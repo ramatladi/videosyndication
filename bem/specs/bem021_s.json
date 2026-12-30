@@ -1,0 +1,274 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9049,
+ "slug": "bem021_s",
+ "format": "short",
+ "title": "The Coupon Binder",
+ "scene": "checkout_lane",
+ "target_seconds": 75,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr015.master.wav",
+ "music_offset": 40,
+ "music_bpm": 121,
+ "dilemma": "saving every penny (a penny saved is a penny earned) vs time is money (four hours of scissors is a lot of money)",
+ "youtube_title": "My roommate took 300 coupons to the store. The register ended up owing HER 🧾 #shorts",
+ "description": "Constance clips coupons for four hours to save every single penny. Her roommate Laszlo believes time is money, and he just wants one soda.\nMoral: time and money are both worth saving. You just can't always save both at once.\nMusic: \"Ember Savanna\" by Sahel Bloom (Mirage Tropical Records)\n\n#memes #comedy #cartoon #coupons #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "coupons",
+  "grocery store",
+  "saving money",
+  "roommates",
+  "frugal",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "constance",
+   "name": "Constance",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "bun",
+    "color": "#3e2723"
+   },
+   "top": {
+    "color": "#8e24aa",
+    "pattern": "dots",
+    "pattern_color": "#ffd54f"
+   },
+   "bottom": "#4a148c",
+   "accessories": [
+    "glasses:#00897b",
+    "scarf:#ff7043"
+   ]
+  },
+  {
+   "id": "laszlo",
+   "name": "Laszlo",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "spiky",
+    "color": "#5d4037"
+   },
+   "top": {
+    "color": "#0288d1",
+    "pattern": "stripes",
+    "pattern_color": "#e1f5fe"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "cap:#ffb300"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Constance brought three hundred coupons to the grocery store. Her roommate Laszlo just came along for the ride.",
+   "scene": "checkout_lane",
+   "cast": [
+    "constance",
+    "laszlo"
+   ],
+   "shot": "W",
+   "props": {
+    "constance": "papers"
+   },
+   "face": {
+    "constance": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "laszlo": {
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "She had spent four hours that morning clipping them at the kitchen table.",
+   "scene": "coupon_flat",
+   "shot": "W",
+   "face": {
+    "constance": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "laszlo": {
+     "eye": "sleepy",
+     "brows": "worried",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Constance believes a penny saved is a penny earned. Every single penny.",
+   "shot": "constance",
+   "acts": {
+    "constance": "hips"
+   },
+   "face": {
+    "constance": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Laszlo believes time is money. And four hours of scissors is a lot of money.",
+   "shot": "laszlo",
+   "acts": {
+    "laszlo": "facepalm"
+   },
+   "face": {
+    "laszlo": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "At the checkout, Constance handed over the first coupon. Then the second. Then the next two hundred and ninety-eight.",
+   "scene": "checkout_lane",
+   "shot": "W",
+   "props": {
+    "constance": "papers"
+   },
+   "face": {
+    "constance": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "laszlo": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Laszlo could have walked home in twenty minutes. But it was snowing, and Constance had the car keys.",
+   "shot": "TWO",
+   "who": [
+    "constance",
+    "laszlo"
+   ],
+   "props": {
+    "constance": "car_key"
+   },
+   "face": {
+    "constance": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "laszlo": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The scanner beeped out a beat, and the line behind them started to sway. By minute twenty, the whole line was dancing.",
+   "shot": "W",
+   "face": {
+    "constance": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "laszlo": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "At minute forty, the register gave a little cough, and its drawer sprang open.",
+   "scene": "checkout_lane_owed",
+   "shot": "W",
+   "face": {
+    "constance": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "laszlo": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "The store owed Constance three dollars and twelve cents.",
+   "shot": "constance",
+   "props": {
+    "constance": "cash"
+   },
+   "face": {
+    "constance": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Five hours of work, and the store paid Constance three dollars and twelve cents. She's calling it a raise. Laszlo is calling a taxi.",
+   "shot": "TWO",
+   "who": [
+    "constance",
+    "laszlo"
+   ],
+   "props": {
+    "laszlo": "phone"
+   },
+   "face": {
+    "constance": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "laszlo": {
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9050,
+ "slug": "bem021_s2",
+ "format": "short",
+ "title": "An Hour Early",
+ "scene": "brunch_early",
+ "target_seconds": 70,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr023.master.wav",
+ "music_offset": 30,
+ "music_bpm": 120,
+ "dilemma": "punctuality (being early shows people you care) vs efficiency (being early just means waiting)",
+ "youtube_title": "My girlfriend shows up an hour early to everything. Even her own surprise party 🎈 #shorts",
+ "description": "Imogen arrives an hour early to everything. Her boyfriend Barnaby arrives exactly on time, which Imogen calls late. For her birthday, he plans a surprise.\nMoral: being early is a kind of love. So is planning around somebody who always is.\nMusic: \"Static Lagoon\" by Neon Tamarind (Mirage Tropical Records)\n\n#memes #comedy #cartoon #relationships #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "surprise party",
+  "birthday",
+  "always early",
+  "couple",
+  "relationships",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "imogen",
+   "name": "Imogen",
+   "kind": "human",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "afro",
+    "color": "#4e342e"
+   },
+   "top": {
+    "color": "#fb8c00",
+    "pattern": "stripes",
+    "pattern_color": "#fff3e0"
+   },
+   "bottom": "#5d4037",
+   "accessories": [
+    "bow:#00acc1"
+   ]
+  },
+  {
+   "id": "barnaby",
+   "name": "Barnaby",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "short",
+    "color": "#fdd835"
+   },
+   "top": {
+    "color": "#d81b60",
+    "pattern": "dots",
+    "pattern_color": "#fce4ec"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "glasses:#212121"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Imogen arrives an hour early to everything. Today she was so early for brunch, the chairs were still upside down. Her boyfriend Barnaby came too, under protest.",
+   "scene": "brunch_early",
+   "cast": [
+    "imogen",
+    "barnaby"
+   ],
+   "shot": "W",
+   "acts": {
+    "imogen": "wave"
+   },
+   "face": {
+    "imogen": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "barnaby": {
+     "eye": "sleepy",
+     "brows": "worried",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Imogen believes being early shows people you care.",
+   "shot": "imogen",
+   "acts": {
+    "imogen": "hips"
+   },
+   "face": {
+    "imogen": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Barnaby believes being early just means waiting for the people you care about.",
+   "shot": "barnaby",
+   "acts": {
+    "barnaby": "shrug"
+   },
+   "face": {
+    "barnaby": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So for her birthday, Barnaby planned a surprise party for eight o'clock, and told her dinner was at nine. He knew she'd come an hour early.",
+   "shot": "TWO",
+   "who": [
+    "imogen",
+    "barnaby"
+   ],
+   "acts": {
+    "barnaby": "think"
+   },
+   "face": {
+    "barnaby": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "imogen": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "She knew he knew. She came at seven. Barnaby had blown up exactly one balloon.",
+   "scene": "party_flat",
+   "shot": "W",
+   "face": {
+    "barnaby": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "imogen": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "So the birthday girl blew up her own balloons, and the two of them danced the streamers up around the room.",
+   "scene": "party_flat_up",
+   "shot": "W",
+   "face": {
+    "imogen": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "barnaby": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "At five to eight, Barnaby ran out for candles. When he came back, twelve guests and the birthday girl jumped out and surprised him.",
+   "scene": "party_flat_full",
+   "shot": "W",
+   "props": {
+    "barnaby": "candle"
+   },
+   "face": {
+    "barnaby": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "imogen": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Now Barnaby tells her everything starts at midnight, and naps until half past eleven. She's there by eleven.",
+   "shot": "TWO",
+   "who": [
+    "imogen",
+    "barnaby"
+   ],
+   "acts": {
+    "barnaby": "facepalm"
+   },
+   "face": {
+    "imogen": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "barnaby": {
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}
