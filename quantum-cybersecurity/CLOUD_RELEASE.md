@@ -1,6 +1,12 @@
-# Quantum Cybersecurity: isolated cloud release contract
+# Post-Quantum Cybersecurity Experts: isolated cloud release contract
 
-This directory supports the owner-authorized Quantum Cybersecurity channel. It must never be activated until the immutable channel ID, display name, handle and dormant-channel selection have been verified in YouTube Studio.
+This directory supports the owner-authorized Post-Quantum Cybersecurity Experts channel (named Quantum Cybersecurity until 30 December 2026). It must never be activated until the immutable channel ID, display name, handle and dormant-channel selection have been verified in YouTube Studio.
+
+## Channel name change, 30 December 2026
+
+The channel ID, handle, grant key, queue table, slugs and storage paths are unchanged. Only the display name changed, and branding follows [branding/BRAND.md](branding/BRAND.md).
+
+The live Worker `acne-youtube-automation` compares the channel title exactly. Until its Quantum overlay carries `QCY_TITLE` from `quantum-route.mjs`, every queued row stops safely at `review` with `blocked at grant`: queue nothing before that deployment. Patch only that overlay in the live bundle, which contains handlers that are not in this repository, and keep all bindings and secrets.
 
 ## Publication boundary
 
