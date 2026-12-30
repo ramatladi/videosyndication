@@ -3,7 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       slug: {description: 'Exact approved qcy-YYYY-MM-DD-video/short-topic slug', required: true, type: string}
-      release_tag: {description: 'Already staged GitHub release tag', required: true, type: string}
+      release_tag: {description: 'Existing verified release tag (choose exactly one source)', required: false, type: string}
+      source_commit: {description: 'Exact Git SHA containing the two approved assets (alternative to release tag)', required: false, type: string}
       video_sha256: {description: 'SHA-256 of approved video', required: true, type: string}
       thumbnail_sha256: {description: 'SHA-256 of approved JPEG thumbnail', required: true, type: string}
 permissions:
@@ -18,19 +19,19 @@ jobs:
     env:
       SLUG: ${{ inputs.slug }}
       RELEASE_TAG: ${{ inputs.release_tag }}
+      SOURCE_COMMIT: ${{ inputs.source_commit }}
       VIDEO_SHA: ${{ inputs.video_sha256 }}
       THUMB_SHA: ${{ inputs.thumbnail_sha256 }}
       GH_TOKEN: ${{ github.token }}
       CHANNEL_ID: 'UCSHzx2UADFeezlB2h3HKuyg'
     steps:
-      - name: Validate inputs and checksum-pin release bytes
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate inputs and checksum-pin approved source bytes
         run: |
           set -euo pipefail
-          [[ "$SLUG" =~ ^qcy-[0-9]{4}-[0-9]{2}-[0-9]{2}-(video|short)-[a-z0-9-]{1,50}$ ]]
-          [[ "$RELEASE_TAG" =~ ^[a-zA-Z0-9_.-]{1,80}$ ]]
-          [[ "$VIDEO_SHA" =~ ^[a-f0-9]{64}$ && "$THUMB_SHA" =~ ^[a-f0-9]{64}$ ]]
-          [[ "$CHANNEL_ID" =~ ^UC[A-Za-z0-9_-]{22}$ ]]
-          base="https://github.com/ramatladi/videosyndication/releases/download/$RELEASE_TAG"
+          base=$(python3 "$GITHUB_WORKSPACE/quantum-cybersecurity/stage_source.py")
           curl --fail --silent --show-error --location --proto '=https' --max-time 180 --max-filesize 536870912 -o "$RUNNER_TEMP/quantum-video.mp4" "$base/$SLUG.mp4"
           curl --fail --silent --show-error --location --proto '=https' --max-time 60 --max-filesize 2097152 -o "$RUNNER_TEMP/quantum-thumbnail.jpg" "$base/$SLUG.jpg"
           cd "$RUNNER_TEMP"
