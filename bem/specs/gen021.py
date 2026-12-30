@@ -28,7 +28,7 @@ def L(text, **kw):
 s1 = base("bem021_s", 9049, "short", "The Coupon Binder", "checkout_lane", 75, "mtr015", 40, 121,
           "saving every penny (a penny saved is a penny earned) vs time is money (four hours of scissors is a lot of money)",
           "My roommate took 300 coupons to the store. The register ended up owing HER 🧾 #shorts",
-          "Constance clips coupons for four hours to save every single penny. Her roommate Laszlo believes time is money, and he just wants one soda.\n"
+          "Constance clips coupons for four hours to save every single penny. Her roommate Laszlo believes time is money, and he only came along for the ride.\n"
           "Moral: time and money are both worth saving. You just can't always save both at once.\n"
           "Music: \"Ember Savanna\" by Sahel Bloom (Mirage Tropical Records)\n\n#memes #comedy #cartoon #coupons #shorts",
           ["memes", "funny cartoon", "coupons", "grocery store", "saving money", "roommates", "frugal", "shorts"])
@@ -50,7 +50,7 @@ s1["lines"] = [
       shot="laszlo", acts={"laszlo": "facepalm"}, face={"laszlo": GLUM}),
     L("At the checkout, Constance handed over the first coupon. Then the second. Then the next two hundred and ninety-eight.",
       scene="checkout_lane", shot="W", props={"constance": "papers"}, face={"constance": GRIN, "laszlo": SHOCK}, after="boing"),
-    L("Laszlo could have walked home in twenty minutes. But it was snowing, and Constance had the car keys.",
+    L("Laszlo could have walked home in twenty minutes. But Constance had the car keys.",
       shot="TWO", who=["constance", "laszlo"], props={"constance": "car_key"}, face={"constance": HAPPY, "laszlo": FLAT}),
     L("The scanner beeped out a beat, and the line behind them started to sway. By minute twenty, the whole line was dancing.",
       shot="W", face={"constance": HAPPY, "laszlo": HAPPY}, dance=10),
@@ -58,7 +58,7 @@ s1["lines"] = [
       scene="checkout_lane_owed", shot="W", face={"constance": SHOCK, "laszlo": SHOCK}, after="ding"),
     L("The store owed Constance three dollars and twelve cents.",
       shot="constance", props={"constance": "cash"}, face={"constance": GRIN}),
-    L("Five hours of work, and the store paid Constance three dollars and twelve cents. She's calling it a raise. Laszlo is calling a taxi.",
+    L("Five hours of work for three dollars. Constance is calling it a raise, and heading for the next store. Laszlo is calling a taxi.",
       shot="TWO", who=["constance", "laszlo"], props={"laszlo": "phone"}, face={"constance": GRIN, "laszlo": FLAT}, after="rimshot"),
 ]
 
@@ -138,7 +138,7 @@ s2["lines"] = [
       shot="barnaby", acts={"barnaby": "shrug"}, face={"barnaby": FLAT}),
     L("So for her birthday, Barnaby planned a surprise party for eight o'clock, and told her dinner was at nine. He knew she'd come an hour early.",
       shot="TWO", who=["imogen", "barnaby"], acts={"barnaby": "think"}, face={"barnaby": GRIN, "imogen": HAPPY}),
-    L("She knew he knew. She came at seven. Barnaby had blown up exactly one balloon.",
+    L("Imogen came at seven. Barnaby had blown up exactly one balloon, and was resting.",
       scene="party_flat", shot="W", face={"barnaby": SHOCK, "imogen": GRIN}, after="boing"),
     L("So the birthday girl blew up her own balloons, and the two of them danced the streamers up around the room.",
       scene="party_flat_up", shot="W", face={"imogen": HAPPY, "barnaby": HAPPY}, dance=10),
