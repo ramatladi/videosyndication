@@ -1,9 +1,10 @@
 # Post-Quantum Cybersecurity Experts: brand kit
 
-Sello renamed the channel on 30 December 2026. Use this kit in every new intro, outro, thumbnail and video description. The former name, Quantum Cybersecurity, does not appear in new material. Do not re-upload a published video for the rename.
+Sello renamed the channel on 30 December 2026. Use this kit in every new intro, outro, thumbnail and video description. The former name, Quantum Cybersecurity, and the former handle, @QuantumCybersecurityHQ, do not appear in new material. Do not re-upload a published video for the rename.
 
 - Name: Post-Quantum Cybersecurity Experts (exactly, with the hyphen)
-- Handle: @QuantumCybersecurityHQ (unchanged)
+- Handle: @postquantumcybersecurity (exactly, lower case)
+- URL: https://www.youtube.com/@postquantumcybersecurity
 - Tagline: Real incidents. Better defenses.
 - Colours: deep navy #061428, mid navy #0c2c54, ice cyan #46e6ff, white #f6fbff, soft text #c3dcea
 - Type: Jost, 700 for POST-QUANTUM and 500 for CYBERSECURITY EXPERTS

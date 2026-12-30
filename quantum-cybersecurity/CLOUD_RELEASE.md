@@ -2,11 +2,11 @@
 
 This directory supports the owner-authorized Post-Quantum Cybersecurity Experts channel (named Quantum Cybersecurity until 30 December 2026). It must never be activated until the immutable channel ID, display name, handle and dormant-channel selection have been verified in YouTube Studio.
 
-## Channel name change, 30 December 2026
+## Channel name and handle change, 30 December 2026
 
-The channel ID, handle, grant key, queue table, slugs and storage paths are unchanged. Only the display name changed, and branding follows [branding/BRAND.md](branding/BRAND.md).
+The display name is now Post-Quantum Cybersecurity Experts and the handle is `@postquantumcybersecurity` (formerly `@QuantumCybersecurityHQ`). The channel ID, grant key, queue table, slugs and storage paths are unchanged. Every manifest must carry the new handle. Branding follows [branding/BRAND.md](branding/BRAND.md).
 
-The live Worker `acne-youtube-automation` compares the channel title exactly. Until its Quantum overlay carries `QCY_TITLE` from `quantum-route.mjs`, every queued row stops safely at `review` with `blocked at grant`: queue nothing before that deployment. Patch only that overlay in the live bundle, which contains handlers that are not in this repository, and keep all bindings and secrets.
+The live Worker `acne-youtube-automation` checks the exact channel title and the handle. Until its Quantum overlay carries `QCY_TITLE` and the new `QCY_HANDLE` from `quantum-route.mjs`, every queued row stops safely at `review`: queue nothing before that deployment. Patch only that overlay in the live bundle, which contains handlers that are not in this repository, and keep all bindings and secrets.
 
 ## Publication boundary
 
