@@ -19,6 +19,8 @@ const request=async(p={},h={})=>new Request(origin+'/covalenta/token',{method:'P
 const keys=async u=>{assert.equal(u,'https://token.actions.githubusercontent.com/.well-known/jwks');return Response.json({keys:[jwk]})};
 test('exact GitHub claims and signature',async()=>{
   await covOidc(await request(),keys,now);
+  await covOidc(await request({sub:'repo:ramatladi@60262099/videosyndication@1411138832:ref:refs/heads/main'}),keys,now);
+  await assert.rejects(covOidc(await request({sub:'repo:ramatladi@60262099/videosyndication@0:ref:refs/heads/main'}),keys,now),/runner required/);
   await covOidc(await request({workflow_ref:repo+'/.github/workflows/covalenta-first-release.yml@refs/heads/main',event_name:'push'}),keys,now);
   for(const p of [{aud:'different'},{repository_id:'0'},{repository_owner_id:'0'},{ref:'refs/heads/test'},{event_name:'pull_request'},{runner_environment:'self-hosted'},{workflow_ref:repo+'/.github/workflows/other.yml@refs/heads/main'},{sub:'wrong'},{exp:now-1},{iat:now+1000},{nbf:now+1000}])await assert.rejects(covOidc(await request(p),keys,now),/runner required/);
   await assert.rejects(covOidc(await request({}, {alg:'none'}),keys,now),/runner required/);

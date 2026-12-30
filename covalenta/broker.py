@@ -33,6 +33,12 @@ def loan(env=None):
     assertion = json.loads(raw).get('value')
     require(isinstance(assertion, str) and SAFE_TOKEN.fullmatch(assertion), 'GitHub OIDC assertion unavailable')
     status, _, raw = http('POST', BROKER, {'Authorization': 'Bearer ' + assertion, 'Content-Type': 'application/json'}, b'{}')
+    if status == 403:
+        check = _.get('X-Covalenta-Auth-Check', '')
+        allowed = {'request','decode','header','clock','jwks-fetch','jwks-match','key-import','signature'}
+        claim_keys = {'issuer','audience','repository','repository_id','owner_id','subject','ref','runner','workflow','event'}
+        if check in allowed or (check.startswith('claim-') and set(check[6:].split('-')) <= claim_keys):
+            raise Blocked('Cloud broker refused request (HTTP 403; check: ' + check + ')')
     require(status == 200, 'Covalenta Google consent pending' if status == 409 else f'Cloud broker refused request (HTTP {status})')
     d = json.loads(raw)
     require(d.get('channel_id') == CHANNEL, 'Broker channel differs')
