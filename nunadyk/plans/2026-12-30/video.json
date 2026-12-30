@@ -1,0 +1,355 @@
+{
+ "format": "long",
+ "audience": "working",
+ "date": "2026-12-30",
+ "rev": 1,
+ "subjects": [
+  "work",
+  "work",
+  "geography",
+  "work",
+  "work",
+  "work",
+  "work",
+  "geography"
+ ],
+ "title": "First offers, Sunday holidays and Africa's biggest lake",
+ "seo_title": "Anchoring Effect, Sunday Public Holidays and Lake Victoria: Facts and Quiz",
+ "hook": "Can one random number change your guess? What happens when a public holiday lands on a Sunday? And which three countries share Africa's biggest lake? Three facts, then a five-question quiz!",
+ "summary": "Work and geography facts with a general knowledge quiz: in a 1974 study, Amos Tversky and Daniel Kahneman showed how a first number pulls later guesses towards it, the anchoring effect that helps first offers shape a negotiation; in South Africa, when a public holiday falls on a Sunday, the next Monday is a public holiday, so in 2027 Monday 22 March is the day off for Human Rights Day; and Lake Victoria, Africa's largest lake, is shared by Tanzania, Uganda and Kenya. Then try a five-question quiz.",
+ "keywords": [
+  "anchoring effect",
+  "anchoring bias negotiation",
+  "Tversky and Kahneman wheel experiment",
+  "South Africa public holidays 2027",
+  "public holiday on a Sunday South Africa",
+  "Human Rights Day 2027",
+  "Lake Victoria facts",
+  "work facts",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-30/",
+ "sources": [
+  {
+   "name": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anchoring_effect"
+  },
+  {
+   "name": "South African Government",
+   "url": "https://www.gov.za/about-sa/public-holidays"
+  },
+  {
+   "name": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lake_Victoria"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "stat",
+   "params": {
+    "value": "1974",
+    "label": "Tversky and Kahneman's study"
+   },
+   "say": "Fact one is about work and money. In nineteen seventy-four, the researchers Amos Tversky and Daniel Kahneman ran an experiment with a spinning wheel.",
+   "chapter": "The wheel study"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "10",
+    "right": "65",
+    "middle": "or",
+    "left_value": 1,
+    "right_value": 2
+   },
+   "say": "The wheel stopped on either ten or sixty-five. Then people were asked what share of the members of the United Nations were African countries.",
+   "chapter": "Ten or sixty-five"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     25,
+     45
+    ],
+    "labels": [
+     "saw 10",
+     "saw 65"
+    ],
+    "unit": "percent",
+    "label": "their guesses"
+   },
+   "say": "People who saw ten guessed about twenty-five percent. But people who saw sixty-five guessed about forty-five percent. The first number pulled their guesses towards it.",
+   "chapter": "The guesses"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "first offer",
+    "right": "final deal",
+    "middle": "shapes",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "This is called the anchoring effect. It is one reason why the first offer often shapes how a negotiation ends.",
+   "chapter": "The anchoring effect"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "Act 36",
+    "label": "Public Holidays Act, 1994"
+   },
+   "say": "Fact two is about working life in South Africa. It comes from the Public Holidays Act, number thirty-six of nineteen ninety-four.",
+   "chapter": "Public Holidays Act"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "Sunday holiday",
+    "right": "Monday off",
+    "middle": "then",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "When a public holiday falls on a Sunday, the next Monday becomes a public holiday as well.",
+   "chapter": "Sunday holidays"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "22 March",
+    "label": "Monday off in 2027"
+   },
+   "say": "In twenty twenty-seven, Human Rights Day, on the twenty-first of March, is a Sunday. So Monday the twenty-second of March will be the day off.",
+   "chapter": "Human Rights Day 2027"
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "check the calendar",
+     "plan your leave",
+     "set deadlines"
+    ],
+    "label": "a good habit"
+   },
+   "say": "So it is worth checking the calendar when you plan your leave, or set your deadlines.",
+   "chapter": "Check the calendar"
+  },
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": -1.0,
+      "lon": 33.0,
+      "label": "Lake Victoria"
+     }
+    ]
+   },
+   "say": "Fact three is about geography. Lake Victoria is the largest lake in Africa. It is also the largest tropical lake in the world.",
+   "chapter": "Africa's biggest lake"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "60,000 km²",
+    "label": "area of Lake Victoria"
+   },
+   "say": "It covers about sixty thousand square kilometres. That is a lot of water!",
+   "chapter": "Sixty thousand square kilometres"
+  },
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": -6.4,
+      "lon": 34.9,
+      "label": "Tanzania"
+     },
+     {
+      "lat": 1.4,
+      "lon": 32.3,
+      "label": "Uganda"
+     },
+     {
+      "lat": 0.2,
+      "lon": 37.9,
+      "label": "Kenya"
+     }
+    ]
+   },
+   "say": "Three countries share it. Tanzania, Uganda and Kenya each have a part of the lake.",
+   "chapter": "Three countries"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "Lake Victoria",
+    "right": "the Nile",
+    "middle": "feeds",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "And the mighty river Nile flows out of Lake Victoria, on its long journey north. Now, let's see how much you remember!",
+   "chapter": "Source of the Nile"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "What is the anchoring effect?",
+    "options": [
+     "Saving money in a fixed deposit",
+     "Refusing to change jobs",
+     "Working from one fixed desk",
+     "Letting an earlier number sway a later judgement"
+    ],
+    "answer": 3
+   },
+   "say": "Question one, about work. What is the anchoring effect? Is it saving money in a fixed deposit? Refusing to change jobs? Working from one fixed desk? Or letting an earlier number sway a later judgement? Have a think.",
+   "chapter": "Question 1: work"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "What is the anchoring effect?",
+    "options": [
+     "Saving money in a fixed deposit",
+     "Refusing to change jobs",
+     "Working from one fixed desk",
+     "Letting an earlier number sway a later judgement"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is: letting an earlier number sway a later judgement. Anchoring happens when a reference number, even one that has nothing to do with the question, pulls a later estimate or decision towards it.",
+   "chapter": "Question 1: work"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In Tversky and Kahneman's wheel study, how did people who saw 65 answer?",
+    "options": [
+     "They guessed lower",
+     "They guessed higher",
+     "They gave the same guesses",
+     "They refused to guess"
+    ],
+    "answer": 1
+   },
+   "say": "Question two, about work. In Tversky and Kahneman's wheel study, how did people who saw sixty-five answer? Did they guess lower, guess higher, give the same guesses, or refuse to guess? Have a think.",
+   "chapter": "Question 2: work"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In Tversky and Kahneman's wheel study, how did people who saw 65 answer?",
+    "options": [
+     "They guessed lower",
+     "They guessed higher",
+     "They gave the same guesses",
+     "They refused to guess"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is: they guessed higher. People shown sixty-five guessed about forty-five percent on average, against about twenty-five percent for those shown ten.",
+   "chapter": "Question 2: work"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In South Africa, what happens when a public holiday falls on a Sunday?",
+    "options": [
+     "Nothing changes",
+     "The Friday before becomes a holiday",
+     "The following Monday becomes a public holiday",
+     "The holiday moves to the next year"
+    ],
+    "answer": 2
+   },
+   "say": "Question three, about work. In South Africa, what happens when a public holiday falls on a Sunday? Does nothing change? Does the Friday before become a holiday? Does the following Monday become a public holiday? Or does the holiday move to the next year? Have a think.",
+   "chapter": "Question 3: work"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In South Africa, what happens when a public holiday falls on a Sunday?",
+    "options": [
+     "Nothing changes",
+     "The Friday before becomes a holiday",
+     "The following Monday becomes a public holiday",
+     "The holiday moves to the next year"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is: the following Monday becomes a public holiday. The Public Holidays Act says the Monday after a Sunday public holiday is also a public holiday.",
+   "chapter": "Question 3: work"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which law lists South Africa's public holidays?",
+    "options": [
+     "The Companies Act",
+     "The Public Holidays Act 36 of 1994",
+     "The National Credit Act",
+     "The Consumer Protection Act"
+    ],
+    "answer": 1
+   },
+   "say": "Question four, about work. Which law lists South Africa's public holidays? Is it the Companies Act, the Public Holidays Act thirty-six of nineteen ninety-four, the National Credit Act, or the Consumer Protection Act? Have a think.",
+   "chapter": "Question 4: work"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which law lists South Africa's public holidays?",
+    "options": [
+     "The Companies Act",
+     "The Public Holidays Act 36 of 1994",
+     "The National Credit Act",
+     "The Consumer Protection Act"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is the Public Holidays Act, Act thirty-six of nineteen ninety-four. That is where South Africa's public holidays are set out.",
+   "chapter": "Question 4: work"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Lake Victoria is the biggest lake on which continent?",
+    "options": [
+     "Asia",
+     "South America",
+     "Europe",
+     "Africa"
+    ],
+    "answer": 3
+   },
+   "say": "Last question, about geography! Lake Victoria is the biggest lake on which continent? Is it Asia, South America, Europe, or Africa? Have a think.",
+   "chapter": "Question 5: geography"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Lake Victoria is the biggest lake on which continent?",
+    "options": [
+     "Asia",
+     "South America",
+     "Europe",
+     "Africa"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is Africa. Lake Victoria is Africa's largest lake. It is shared by Tanzania, Uganda and Kenya. So, how many did you get right?",
+   "chapter": "Question 5: geography"
+  }
+ ]
+}

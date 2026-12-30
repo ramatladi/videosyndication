@@ -1,0 +1,115 @@
+{
+ "format": "short",
+ "audience": "high-school",
+ "date": "2026-12-30",
+ "rev": 1,
+ "subjects": [
+  "history",
+  "history"
+ ],
+ "title": "Why the Gutenberg Bible is called the 42-line Bible",
+ "seo_title": "Why Is the Gutenberg Bible Called the 42-Line Bible? A History Fact and Quiz",
+ "hook": "Did you know Gutenberg's famous Bible is named after the lines on its pages?",
+ "summary": "History facts: why is the Gutenberg Bible called the 42-line Bible? Johann Gutenberg's Bible, finished in Mainz in about 1455, was the first major book printed with movable metal type in Western Europe. About 180 copies were made, and each page has two columns of 42 lines. Korea had used movable metal type about a century earlier. Then try a quick quiz question.",
+ "keywords": [
+  "Gutenberg Bible",
+  "42-line Bible",
+  "Johann Gutenberg printing press",
+  "movable metal type",
+  "Korea movable type",
+  "history of printing",
+  "history facts",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-30/",
+ "sources": [
+  {
+   "name": "Library of Congress",
+   "url": "https://www.loc.gov/exhibits/bibles/interactives/gutenberg/index.html"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": 50.0,
+      "lon": 8.27,
+      "label": "Mainz"
+     }
+    ]
+   },
+   "say": "In about fourteen fifty-five, in the city of Mainz, Johann Gutenberg finished printing his famous Bible."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "180",
+    "label": "copies, roughly"
+   },
+   "say": "It was the first major book printed with movable metal type in Western Europe. About one hundred and eighty copies were made."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "two columns",
+    "right": "42 lines",
+    "middle": "of",
+    "left_value": 1,
+    "right_value": 1,
+    "spread": 1.0,
+    "scale": 0.8
+   },
+   "say": "Each page has two columns of forty-two lines. That is why it is also called the forty-two-line Bible."
+  },
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": 37.5,
+      "lon": 127.0,
+      "label": "Korea"
+     },
+     {
+      "lat": 50.0,
+      "lon": 8.27,
+      "label": "Mainz"
+     }
+    ]
+   },
+   "say": "But here is a surprise. Korea had used movable metal type about a century earlier! Now, a quick question for you."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Where was movable metal type used about a century before Gutenberg?",
+    "options": [
+     "Italy",
+     "Egypt",
+     "Korea",
+     "Brazil"
+    ],
+    "answer": 2
+   },
+   "say": "Where was movable metal type used about a century before Gutenberg? Was it Italy, Egypt, Korea, or Brazil? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Where was movable metal type used about a century before Gutenberg?",
+    "options": [
+     "Italy",
+     "Egypt",
+     "Korea",
+     "Brazil"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is Korea. Printers in Korea were using movable metal type nearly a hundred years before Gutenberg's Bible."
+  }
+ ]
+}
