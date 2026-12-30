@@ -33,7 +33,7 @@ test('isolated Google consent flow and broker',async()=>{
   records.set('config',await seal(env,{client_id:'demo-client.apps.googleusercontent.com',client_secret:'demo-secret'}));
   records.set('youtube',await seal(env,{refresh_token:'do-not-touch'}));records.set('rtl_youtube',await seal(env,{refresh_token:'do-not-touch-rtl'}));
   const other=Array.from(records.entries());let identity=id,tokenRequests=0;
-  globalThis.fetch=async (url,opt)=>{let u=new URL(url);if(u.hostname==='token.actions.githubusercontent.com')return keys(url);
+  globalThis.fetch=async (url,opt)=>{let u=new URL(url);if(u.hostname==='token.actions.githubusercontent.com')return keys(url,opt);
     if(u.hostname==='oauth2.googleapis.com'){tokenRequests++;assert.equal(new URLSearchParams(opt.body).get('client_secret'),'demo-secret');return Response.json({access_token:'test-access',refresh_token:'test-refresh',scope,expires_in:3599})}
     assert.equal(u.hostname,'www.googleapis.com');return Response.json({items:[{id:identity,snippet:{customUrl:'@CovalentaGlobal'},contentDetails:{relatedPlaylists:{uploads:'test-upload'}}}]});
   };
