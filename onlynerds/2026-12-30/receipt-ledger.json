@@ -1,24 +1,27 @@
 {
- "date": "2026-12-30",
- "timezone": "Africa/Johannesburg",
- "items": [
-  {
-   "channel": "@OnlyNerdsHQ",
-   "time": "15:00",
-   "format": "short",
-   "status": "staged",
-   "title": "Quantum chips find edges, tile by tile #shorts",
-   "manifest_slug": "on-2026-12-30-short-1-r1",
-   "media_sha256": "27d65cca6f1bfacdc8a36befce02bd43a11c6f8e1f6130bcbc00d71638583d3a"
-  },
-  {
-   "channel": "@OnlyNerdsHQ",
-   "time": "19:00",
-   "format": "video",
-   "status": "staged",
-   "title": "Laser scans mapped this dish's six mirrors",
-   "manifest_slug": "on-2026-12-30-video-r1",
-   "media_sha256": "8fc65d0e8e1ac3ec7a13df3296806a4f2d53d03f107886dd8656ce375a9924f6"
-  }
- ]
+  "date": "2026-12-30",
+  "timezone": "Africa/Johannesburg",
+  "items": [
+    {
+      "channel": "@OnlyNerdsHQ",
+      "time": "15:00",
+      "format": "short",
+      "status": "youtube_scheduled",
+      "title": "Quantum chips find edges, tile by tile #shorts",
+      "manifest_slug": "on-2026-12-30-short-1-r1",
+      "media_sha256": "27d65cca6f1bfacdc8a36befce02bd43a11c6f8e1f6130bcbc00d71638583d3a",
+      "youtube_id": "vOZfzCVdp0s",
+      "publish_at": "2026-12-30T13:00:00Z"
+    },
+    {
+      "channel": "@OnlyNerdsHQ",
+      "time": "19:00",
+      "format": "video",
+      "status": "staged",
+      "title": "Laser scans mapped this dish's six mirrors",
+      "manifest_slug": "on-2026-12-30-video-r1",
+      "media_sha256": "8fc65d0e8e1ac3ec7a13df3296806a4f2d53d03f107886dd8656ce375a9924f6"
+    }
+  ],
+  "youtube_ids_recorded": 1
 }
