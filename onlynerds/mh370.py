@@ -132,7 +132,7 @@ def s_routes(R, t, dur, p):
     glow(R, L); G.pin(*MEKAR, "white", 1, .022); G.name("last radar contact", *MEKAR, .015, -.028, "white", 1 - e, .038, -1)
     G.name("north also fits the rings...", 88, 33, .030, 0, (.80, .66, 1.), grow(t, c[1] + 1, .6) * (1 - grow(t, c[2] - .3, .6)), .042, -1)
     G.name("near 38° south", 88.3, -38.0, -.025, .0, GOLD, e, .046, 1); G.name("searched: nothing found", 90.2, -36.9, .035, .010, ROSE, g, .042, -1); G.name("Australia", 124, -25, 0, 0, DIM, z, .038)
-    n = int(3e6 * min(1, (t - c[0]) / (c[1] - c[0] - .9)) ** 1.4) if t > c[0] else 0; say(R, t, (c[0] - .4, f"{n:,} simple routes tried", "white"), (c[1], f"{len(F)} cross every ring on time", "white"), (c[3], f"{int(so.sum())} of the {len(F)} end in the south", "white")); note(R, "our own run: one heading, one speed after the last turn, each distance within 25 km", grow(t, c[0]), .033)
+    n = int(3e6 * min(1, (t - c[0]) / (c[1] - c[0] - .9)) ** 1.4) if t > c[0] else 0; say(R, t, (c[0] - .4, f"{n:,} simple routes tried", "white"), (c[1], f"{len(F)} cross every ring on time", "white"), (c[3], f"{int(so.sum())} of the {len(F)} end in the south", "white")); note(R, "our own run: one heading, one speed, each distance within 25 km", grow(t, c[0]), .033)
 
 
 @lru_cache(1)
@@ -167,7 +167,7 @@ def s_dive(R, t, dur, p):
     for y, h, v_, k, g in ((.193, "8:19:29", "3,800 to 14,200 feet a minute", ICE, a1), (.246, "8:19:37", "14,600 to 25,000 feet a minute", ROSE, a2)): put(R, h, .06, y, .040, DIM, g, -1); put(R, v_, .166, y, .040, k, g, -1)
     d, o = grow(t, th + .25, .3), a * (1 - grow(t, th, .25)); put(R, "our example run falls at", .94, .140, .038, DIM, o, 1); put(R, f"{round(v / 100) * 100:,} feet a minute", .94, .203, .054, GOLD, o, 1); put(R, "our example run", .94, .140, .038, DIM, d, 1); put(R, "at the water", .94, .203, .054, GOLD, d, 1)
     say(R, t, (c[0], "the last ring: probably out of fuel", "white"), (c[3], "400 glides: no engines, nobody steering", "white"), (c[4] + .3 * (c[5] - c[4]), "nearly all fell that fast, very few at the right moment", "white"), (c[5], "possible, not proven", "orange"), (c[6], "possible, not proven; some see a controlled descent", "orange"))
-    say(R, t, (c[0], "simplified run; jet drawn far too large", DIM), (c[3], "simplified run, 160 of 400 drawn; jet drawn far too large; we assumed small tilts grow", DIM), y=.880, size=.033)
+    say(R, t, (c[0], "simplified run; jet drawn far too large", DIM), (c[3], "160 of 400 drawn; jet not to scale; we assumed small tilts grow", DIM), y=.880, size=.033)
 
 
 @lru_cache(1)
@@ -208,14 +208,14 @@ def _pose(name, u, x0):
 def s_hit(R, t, dur, p):
     """One lattice airframe meeting water twice: slow and level (left), steep and fast (right). {"at":[show, slow runs, slow result, fast runs, fast result, every version]}"""
     c = [x * dur for x in cues(p, .05, .28, .42, .52, .66, .8)]; z = ease((t - c[3] + 1.6) / 1.4); R.set_camera(yaw=.26 + .008 * t, pitch=.20, dist=7. + 2.6 * z - 1.2 * (e := ease((t - c[4]) / 3)), fov=30.5, target=(-2. + 2. * z, .05 - .33 * z - .17 * e, 0)); L = []
-    for name, x0, t0, t1, col, lab in (("shallow", -2.0, c[1], min(c[2] + .5, c[3] - 1.4), MINT, "slow and level: 160 mph"), ("steep", 2.0, c[3] + .4, c[4] + .8, ROSE, "steep: 675 mph, from our glider runs")):
+    for name, x0, t0, t1, col, lab in (("shallow", -2.0, c[1], min(c[2] + .5, c[3] - 1.4), MINT, "slow and level: 160 mph"), ("steep", 2.0, c[3] + .4, c[4] + .8, ROSE, "steep: 675 mph (our gliders)")):
         a = grow(t, c[0] if x0 < 0 else c[3] - 1.1, 1.)
         if a <= 0 and x0 > 0: continue
         g = np.linspace(-1.85, 1.85, 170); W = np.concatenate([np.stack([g + x0, 0 * g - .12, 0 * g + q], -1) for q in np.linspace(-1.75, 1.75, 13)] + [np.stack([0 * g + q + x0, 0 * g - .12, g], -1) for q in np.linspace(-1.75, 1.75, 13)]); L.append((W, None, np.array((.15, .50, .90)) * (.50 * a * np.clip((1.95 - np.hypot(W[:, 0] - x0, W[:, 2])) / .8, 0, 1))[:, None], 4.6))
         u = min(1, max(0, (t - t0) / (t1 - t0))); P, brk, fr, wet = _pose(name, u, x0); P = P + [0, (1 - a) * (.6 if x0 < 0 else 3.), 0]; k = np.where(brk[:, None], (1., .50, .16), (.86, .90, .97)); k = np.where(wet[:, None], k * np.where(brk[:, None], (.90, .92, 1.), (.62, .80, 1.)), k); balls(R, P, .0172, k, .36)
         xs = .5 + (-.235 * z if x0 < 0 else .235); put(R, lab, xs, .704, .040, col, a); put(R, f"{fr * 100:.0f}% of joints broken", xs, .757, .048, (1., .62, .30), grow(t, t0, .4))
     glow(R, L); say(R, t, (c[0], "one simplified airframe, 7,551 linked points", "white"), (c[5], "in every version we tried, the steep hit broke far more", GOLD))
-    note(R, "slowed down; orange = broken joints; a test of physics, not a picture of what happened", grow(t, c[0]), .033)
+    note(R, "slowed down; orange = broken joints; a physics test, not what happened", grow(t, c[0]), .033)
 
 
 FOUND = ((55.5, -21.0, "Réunion, day 508", 508, .014, .038, -1), (57.6, -20.4, "Mauritius", 793, .016, -.018, -1), (39.75, -5.1, "Pemba, Tanzania", 835, .012, -.030, -1))

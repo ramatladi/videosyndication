@@ -49,3 +49,4 @@ Keep every existing picture unchanged (compare frame hashes), run `python3 -m py
 
 ## Machines and events (30 Dec 2026)
 Rules in GUIDE.md "Two strands beside discoveries". The science specialist also checks a machine's parts, order and ratios against its source, and an event's code, assumptions and tone.
+- Look at one 4K still of every scene (3840x2160) before the push: a line that fits a small preview can wrap at 4K (`test_no_line_wraps_at_4k` in test_mh370.py shows how to test it).

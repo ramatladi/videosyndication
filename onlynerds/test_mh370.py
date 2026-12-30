@@ -30,3 +30,16 @@ def test_script_blames_nobody_and_keeps_its_limits():
 def test_scenes_draw(i):
     s = PLAN["scenes"][i]; R = N.Renderer(320, 180); fn = N.SCENES[s["type"]]; R.auto_fit(fn, 20, s["params"])
     for t in (0, 5, 10, 15, 20): fn(R, t, 20, s["params"]); assert np.frombuffer(R.frame(), np.uint8).max() > 150
+
+
+def test_no_line_wraps_at_4k(monkeypatch):      # 30 Dec 2026: two notes fitted small previews but wrapped over the caption in the 4K film
+    bad = set(); W, H = 3840, 2160
+    def look(self, text, x, y, size=.05, color="white", alpha=1., pill=False, weight="Bold", max_width=.86):
+        if text and N._font(int(H * size), weight).getlength(str(text)) > W * min(max_width, .90): bad.add(str(text))
+    monkeypatch.setattr(N.Renderer, "screen_text", look)
+    class R4(N.Renderer):
+        def _background(self): return None
+    for s in PLAN["scenes"]:
+        R = R4(W, H); fn = N.SCENES[s["type"]]
+        for i in range(41): fn(R, 24 * i / 40, 24, s["params"]); R.items, R.overlays, R.raster = [], [], []
+    assert not bad
