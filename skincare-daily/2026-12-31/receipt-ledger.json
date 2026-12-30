@@ -149,13 +149,14 @@
       "channel": "@SkincareJoburgRosebank",
       "time": "18:00",
       "format": "regular",
-      "status": "staged_awaiting_youtube_receipt",
-      "youtube_id": null,
+      "status": "youtube_scheduled",
+      "youtube_id": "bQBFvB42hiE",
       "sku": "111506INT",
       "title": "What Goes Into Dermalogica Breakout Biotic Moisturiser: Ingredients and Directions",
       "manifest_slug": "rosebank-breakout-biotic-moisturiser",
       "media_sha256": "bbed5d5934aa1c70c40c2c9e7b8cc9f12887a39ce09ea61f3af522e675db03d9",
-      "asset_checksums_verified": true
+      "asset_checksums_verified": true,
+      "publish_at": "2026-12-31T16:00:00Z"
     }
   ],
   "reconciliation": {
@@ -164,5 +165,5 @@
     "youtube_ids_recorded": 0,
     "producer_refreshed": "2026-12-30T20:30+02:00"
   },
-  "youtube_ids_recorded": 11
+  "youtube_ids_recorded": 12
 }
