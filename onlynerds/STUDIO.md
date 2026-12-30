@@ -46,3 +46,6 @@ Only when Sello asks. `"sponsor"` in the plan adds the card and the line, names 
 
 ## New drawing code
 Keep every existing picture unchanged (compare frame hashes), run `python3 -m pytest onlynerds`, and push the code with the plan that uses it.
+
+## Machines and events (30 Dec 2026)
+Rules in GUIDE.md "Two strands beside discoveries". The science specialist also checks a machine's parts, order and ratios against its source, and an event's code, assumptions and tone.

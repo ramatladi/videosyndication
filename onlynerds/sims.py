@@ -869,3 +869,7 @@ SCENES = {"fan": s_fan, "timestack": s_timestack, "aurora": s_aurora, "beads": s
           "people": s_people, "hyper": s_hyper, "axes": s_axes, "corridor": s_corridor, "sponsor": s_sponsor}
 import simpast  # noqa: E402  the past
 SCENES.update(simpast.SCENES)
+import mh370  # noqa: E402  flight MH370 from the evidence (30 Dec 2026)
+SCENES.update(mh370.SCENES)
+import machine  # noqa: E402  machines taken apart and put back together (30 Dec 2026)
+SCENES.update(machine.SCENES)

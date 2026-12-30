@@ -24,6 +24,34 @@ Metricool. https://www.youtube.com/@OnlyNerdsHQ
 `specials/simulated-future.json` and `simulated-past.json` are the reference: every video and Short is made the way they were. `STUDIO.md` says how
 and is binding: separate specialist agents for science, animation and picture review, on every item, every day.
 
+## Two strands beside discoveries (Sello, 30 Dec 2026; binding, overrides any older rule or task prompt on topics)
+**Machines** ("Only Nerds should dismantle and reconstruct complex and everyday machines for educational purposes") and **events** ("simulate popular
+events that recently occurred or those that occurred in the past with limited evidence, apply science and engineering including dismantling on impact and
+other end-to-end considerations"). Still one video and one Short a day; these take the place of the article on their days:
+
+| Day (SAST) | Video 19:00 | Short 15:00 |
+|---|---|---|
+| Monday | machine, everyday (toaster, lock, sewing machine, zip) | as DAILY_TASK.md step 2 |
+| Wednesday | event | as step 2 |
+| Friday | machine, complex (jet engine, lift, MRI scanner, dishwasher pump) | as step 2 |
+| Sunday | article | machine, one mechanism taken apart and rebuilt |
+| other days | article (Saturday: the deep one) | as step 2 |
+
+**Machine rules.** Describe the machine once in `machines/<name>.json` (format and shapes: `machine.py`; example `desk_fan`; `python3 -m pytest onlynerds/test_machine.py`
+checks it) and use `m_run` (it works), `m_apart` (comes apart in the real order, each part named as it leaves: about 2 s a step), `m_part` (what one part does), `m_together` (goes back). Story: what it does for you,
+open it, how each part passes work to the next, the clever idea, rebuild it, what usually fails. Parts, order and gear ratios come from a service manual, patent, maker's
+page or textbook opened that day ("source" and the plan's "url"). Change the generic shapes by a new shape in `machine.py` when they do not show the real part. No brand logos.
+Never teach how to open something that can kill (mains capacitors, microwave ovens, CRTs, gas, airbags, high-pressure tanks) without saying plainly not to do it at home. No
+weapons, explosives, lock-picking or safety-device defeat.
+
+**Event rules.** `mh370.py`, `simruns/mh370.py` and `plans/2026-12-30/mh370.json` are the reference. Choose crashes, collapses, sinkings, explosions, natural disasters or
+feats that people search for, best where evidence is thin or an anniversary is near.
+- Facts only from official investigations and peer-reviewed work opened that day. For an event under 30 days old use only what the investigating body has published; if it has published nothing, choose another.
+- Run real physics (committed in `simruns/`), from cause to aftermath: motion, forces, how the structure breaks on impact, where the pieces go. Vary the assumptions and say what holds in every run.
+- Say on screen what is a model, what is assumed, what is disputed and what is unknown. Never name a cause or blame a person the investigators did not.
+- Real people died in many of these: no people, bodies, cabins, screams, blood or fire for effect; no jokes; a plain title and thumbnail; say the number lost once, with respect.
+- No attacks, murders, suicides or wars, and nothing that shows how to cause harm.
+
 ## Identity rules
 - The channel is **Only Nerds only**. Never mention, link, credit or show any news site (Global Newsflix included)
   in narration, on screen, in titles, descriptions or tags. Topics come from https://globalnewsflix.com/nerd/

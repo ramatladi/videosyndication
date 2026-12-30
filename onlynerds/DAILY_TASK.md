@@ -3,7 +3,7 @@
 Write TODAY's two plans, one video and one Short (Africa/Johannesburg date; Sello, 26 Dec 2026), for Only Nerds (@OnlyNerdsHQ) and push them; GitHub Actions
 renders them in 4K and the Google upload app posts them at 15:00 (Short) and 19:00 (video) SAST.
 Read onlynerds/GUIDE.md and onlynerds/STUDIO.md first; STUDIO.md's specialists and standard apply to every item. GUIDE.md's identity rules and its "Titles, thumbnails and the weekly deep video" section
-are binding and override anything different in the task prompt.
+are binding and override anything different in the task prompt, and so does its section "Two strands beside discoveries" (machines and events).
 
 0. READY-MADE DAYS (Sello, 26 Dec 2026: "one video and one short per day" for the simulation specials). On 2026-12-27 and
    2026-12-28 the channel publishes only one video and one Short, already made and staged on the media branch by another
@@ -11,7 +11,10 @@ are binding and override anything different in the task prompt.
    write no plans, render nothing and approve or reject nothing: stop with a one-line summary and no notification.
    From 2026-12-29 the normal day below applies again.
 1. If onlynerds/plans/<today>/ already has short-1.json and video.json, stop. There is no short-2 any more.
-2. Topics: read the Nerd articles straight from the Global Newsflix database with the Cloudflare D1 tool
+2. TODAY'S STRAND first: GUIDE.md "Two strands beside discoveries" says which days the video or the Short is a machine or an event instead of an article. For those, do not take a
+   database article: choose the subject with WebSearch, never one already in any plan's "title" or "url", save the facts you opened to /tmp/<role>-article.txt and give that to the reviewers as
+   "the article". If the sources cannot be opened, or the item cannot pass, use an article as below and say so in the report. Everything else is unchanged.
+   Article topics: read the Nerd articles straight from the Global Newsflix database with the Cloudflare D1 tool
    (d1_database_query, database globalnewsflix, id af13219e-ece9-466d-b54d-56a3afd9d3bb), READ-ONLY SELECTs only:
    `SELECT id, field, slug, title, dek, day FROM features WHERE kind='nerd' AND pub_state='live' ORDER BY published_ts DESC LIMIT 60`
    An article's URL is https://globalnewsflix.com/f/<id>/<slug> (the same address the site shows). Skip every URL

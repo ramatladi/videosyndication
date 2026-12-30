@@ -1,0 +1,185 @@
+{
+ "format": "long",
+ "field": "Engineering",
+ "slot": "09:00",
+ "url": "https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf",
+ "title": "MH370: what the evidence can tell us",
+ "seo_title": "We tested MH370's clues with physics",
+ "cold_open": true,
+ "thumb": {
+  "scene": 2,
+  "text": "WHERE IS MH370?",
+  "at": 0.95,
+  "ground": 2,
+  "zoom": 0.3
+ },
+ "summary": "MH370's clues, tested with simple physics models: seven satellite rings, three million test routes, four hundred engine-out glides, a wing flap, a water impact test and ocean drift. What the evidence shows about Malaysia Airlines Flight 370, and what it can't.",
+ "keywords": [
+  "MH370",
+  "Malaysia Airlines Flight 370",
+  "MH370 simulation",
+  "MH370 satellite arcs",
+  "MH370 search 2026",
+  "MH370 debris",
+  "Boeing 777",
+  "ocean drift"
+ ],
+ "outro_say": "This is Only Nerds. Thank you for watching.",
+ "scenes": [
+  {
+   "type": "mh_route",
+   "chapter": "The flight",
+   "params": {
+    "at": [
+     0.175,
+     0.459,
+     0.539,
+     0.721
+    ]
+   },
+   "say": "On March eighth, twenty fourteen, a Boeing seven seventy-seven left Kuala Lumpur for Beijing with two hundred thirty-nine people on board. Thirty-nine minutes after takeoff, it dropped off controllers' screens. Military radar traced a jet back across Malaysia and out to sea. Then, nothing. This is flight M H three seventy. No one knows why it turned. But physics left clues about where it went."
+  },
+  {
+   "type": "mh_rings",
+   "chapter": "Clue 1: seven rings",
+   "params": {
+    "at": [
+     0.2,
+     0.298,
+     0.579,
+     0.708
+    ]
+   },
+   "say": "Clue one is time. For hours after that, the jet's satellite unit kept trading automatic check-ins. Each signal arrived with a tiny delay. Delay gives distance. And from one satellite, one distance draws a ring. We recomputed all seven rings from the published delays. At each check-in, the jet was somewhere close to that ring."
+  },
+  {
+   "type": "mh_routes",
+   "chapter": "3 million routes",
+   "params": {
+    "at": [
+     0.1,
+     0.24,
+     0.555,
+     0.645,
+     0.725
+    ]
+   },
+   "say": "So which routes cross every ring on time? We tried three million simple ones: one heading, one speed. Only five hundred twenty-six fit. Some went north, some south. A second clue, tiny shifts in the radio signal's pitch, pointed south. Most of our southern routes end near thirty-eight degrees south. Ships scanned the seabed around there, and found nothing. Maybe the wreck was missed. Maybe it lies outside that strip, or the real flight was not that simple."
+  },
+  {
+   "type": "mh_dive",
+   "chapter": "The last messages",
+   "params": {
+    "at": [
+     0.056,
+     0.141,
+     0.326,
+     0.399,
+     0.562,
+     0.781,
+     0.9
+    ]
+   },
+   "say": "The last ring is probably where the fuel ran out. The final two messages came eight seconds apart, and suggest the jet was falling fast, then even faster. So we flew four hundred simplified gliders: no engines, nobody steering. We assumed small tilts would grow, and they all spiraled down. Nearly all fell that fast at some point, but very few at the right moment. So it is possible, not proven. Some researchers instead see a controlled descent."
+  },
+  {
+   "type": "mh_flap",
+   "chapter": "Clue 2: the flap",
+   "params": {
+    "at": [
+     0.142,
+     0.282,
+     0.446,
+     0.715
+    ]
+   },
+   "say": "Clue two washed ashore: part of a wing flap. For a slow landing, flaps slide out and down. Marks inside this one line up with a support track, but only when the flap is tucked away. So investigators say it was most likely up. If so, the jet was not set for a gentle landing on water. A few critics disagree."
+  },
+  {
+   "type": "mh_hit",
+   "chapter": "Meeting the water",
+   "params": {
+    "at": [
+     0.024,
+     0.347,
+     0.498,
+     0.512,
+     0.629,
+     0.742
+    ]
+   },
+   "say": "What does speed do when metal meets water? Here is one simplified airframe, thousands of linked points, arriving two ways. Slow and level: about four in every hundred joints break. Steep, at the speed our gliders reached: over half the joints snap in under a second. In every version we tried, the steep hit broke far more. This shows what speed does, not what happened."
+  },
+  {
+   "type": "mh_drift",
+   "chapter": "Clue 3: the drift",
+   "params": {
+    "at": [
+     0.023,
+     0.225,
+     0.347,
+     0.713,
+     0.917
+    ]
+   },
+   "say": "The first confirmed piece was found on Réunion Island, five hundred eight days later. Others turned up in Mauritius and Tanzania. We released thousands of floating pieces near thirty-five degrees south, in simple currents we set ourselves. Most went north, then west. Australian scientists used far better currents, and a real wing part. Their best match is near thirty-five south too."
+  },
+  {
+   "type": "mh_seabed",
+   "chapter": "The search goes on",
+   "params": {
+    "at": [
+     0.186,
+     0.475,
+     0.556,
+     0.77,
+     0.879
+    ]
+   },
+   "say": "Likely cabin pieces washed up too, so the jet probably broke apart. In the air, or on the water? Investigators couldn't say. The main wreck could tell. The seabed out there lies up to six thousand meters down. Robots glide above it, sweeping sound to each side. Earlier searches found no wreck. In December twenty twenty-six, the hunt resumed. As we made this video, no find had been announced."
+  },
+  {
+   "type": "corridor",
+   "chapter": "How sure are we?",
+   "params": {
+    "items": [
+     [
+      "strong",
+      "south Indian Ocean"
+     ],
+     [
+      "likely",
+      "fuel ran out"
+     ],
+     [
+      "disputed",
+      "steep dive"
+     ],
+     [
+      "open",
+      "exact place"
+     ],
+     [
+      "unknown",
+      "why it turned"
+     ]
+    ],
+    "colors": [
+     "green",
+     "cyan",
+     "amber",
+     "orange",
+     "pink"
+    ],
+    "at": [
+     0.062,
+     0.193,
+     0.316,
+     0.482,
+     0.566
+    ]
+   },
+   "say": "So how sure are we? It ended in the southern Indian Ocean: strong evidence. The fuel ran out near the last ring: likely. A steep, fast fall: favored by investigators, but disputed. The exact place: still open. And why it turned: unknown. The official investigation could not say, and neither can we. For the families of two hundred thirty-nine people, the full answer may still lie on the seafloor."
+  }
+ ]
+}
