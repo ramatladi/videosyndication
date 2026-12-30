@@ -1,7 +1,7 @@
 // Post-Quantum Cybersecurity Experts (formerly Quantum Cybersecurity): isolated enrollment with the existing Google client.
 // Channel ID and handle must be pinned after the owner-authorized Studio rename.
 const QCY_ID='UCSHzx2UADFeezlB2h3HKuyg';
-const QCY_HANDLE='@QuantumCybersecurityHQ';
+const QCY_HANDLE='@postquantumcybersecurity';
 const QCY_TITLE='Post-Quantum Cybersecurity Experts';
 const QCY_ORIGIN='https://acne-youtube-automation.ramatladi-mphela.workers.dev';
 const QCY_GRANT='quantum_cybersecurity_youtube';
