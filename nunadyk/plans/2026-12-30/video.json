@@ -2,7 +2,7 @@
  "format": "long",
  "audience": "working",
  "date": "2026-12-30",
- "rev": 1,
+ "rev": 2,
  "subjects": [
   "work",
   "work",
@@ -120,10 +120,17 @@
    "chapter": "Sunday holidays"
   },
   {
-   "type": "stat",
+   "type": "curve",
    "params": {
-    "value": "22 March",
-    "label": "Monday off in 2027"
+    "kind": "step",
+    "x_start": "Sun 21 March",
+    "x_label": "Mon 22 March",
+    "markers": [
+     {
+      "x": 0.7,
+      "label": "Monday is the day off"
+     }
+    ]
    },
    "say": "In twenty twenty-seven, Human Rights Day, on the twenty-first of March, is a Sunday. So Monday the twenty-second of March will be the day off.",
    "chapter": "Human Rights Day 2027"
@@ -318,7 +325,7 @@
     ],
     "answer": 1
    },
-   "say": "The answer is the Public Holidays Act, Act thirty-six of nineteen ninety-four. That is where South Africa's public holidays are set out.",
+   "say": "The answer is The Public Holidays Act 36 of 1994. That is the law where South Africa's public holidays are set out.",
    "chapter": "Question 4: work"
   },
   {
