@@ -2556,3 +2556,8 @@ def s_eq_grid(R, t, dur, p):
 
 SCENES.update({"eq_grid": s_eq_grid})
 SCENE_GUIDE.update({"eq_grid": (s_eq_grid.__doc__ or "").strip().replace("\n", " ")})
+
+import scenes_dish, scenes_sobel  # noqa: E402  radio-dish mirrors and quantum Sobel edges (30 Dec 2026)
+for _m in (scenes_dish, scenes_sobel):
+    SCENES.update(_m.SCENES)
+    SCENE_GUIDE.update({k: (f.__doc__ or "").strip().replace("\n", " ") for k, f in _m.SCENES.items()})

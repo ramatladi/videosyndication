@@ -1,0 +1,238 @@
+{
+ "format": "long",
+ "field": "Astronomy & Space",
+ "rev": 1,
+ "url": "https://globalnewsflix.com/f/56788700e21adaef/laser-scans-map-all-six-reflecting-surfaces-of-a-radio-telescope",
+ "title": "The six mirrors of one radio telescope",
+ "seo_title": "Laser scans mapped this dish's six mirrors",
+ "thumb": {
+  "scene": 13,
+  "text": "SIX MIRRORS MAPPED",
+  "at": 0.8
+ },
+ "hook": "This thirty-meter dish was first commissioned in nineteen eighty-four to talk to satellites. Today it's being turned into a radio telescope, and a laser scanner has mapped all six of its mirrors.",
+ "summary": "Radio telescope mirror errors explained: how laser scanning measured all six reflecting surfaces of the Warkworth 30-meter antenna in New Zealand, a telecom dish turned radio telescope, and what millimeter surface errors mean for its estimated surface-error efficiency.",
+ "keywords": [
+  "radio telescope explained",
+  "laser scanning antenna",
+  "Cassegrain antenna",
+  "beam waveguide",
+  "Ruze equation",
+  "antenna surface accuracy",
+  "Warkworth radio telescope",
+  "geodetic VLBI"
+ ],
+ "scenes": [
+  {
+   "type": "dish_hero",
+   "chapter": "A dish with a new job",
+   "say": "It's the Warkworth antenna near Auckland, New Zealand, first used for satellite telecommunications. Old antennas like it are now being turned into radio telescopes. But after decades of use, their surfaces and alignment may have gone unchecked.",
+   "params": {
+    "at": [
+     0.065,
+     0.139,
+     0.296,
+     0.604,
+     0.812
+    ]
+   }
+  },
+  {
+   "type": "dish_path",
+   "chapter": "How the signal travels",
+   "say": "Here's how this kind of antenna works. A big main reflector catches the signal and bounces it up to a smaller sub-reflector. That's called a Cassegrain design. Then four beam-waveguide mirrors route the signal down toward a receiver, which can sit in the pedestal room below.",
+   "params": {
+    "at": [
+     0.192,
+     0.4,
+     0.529,
+     0.625,
+     0.799,
+     0.908
+    ]
+   }
+  },
+  {
+   "type": "dish_six",
+   "chapter": "All six surfaces",
+   "say": "Earlier measurements of this dish covered the main reflector and the sub-reflector. The new work adds the four beam-waveguide mirrors. So all six reflecting surfaces were measured together, in one shared frame, tied to the center point of the main dish, its vertex.",
+   "params": {
+    "at": [
+     0.128,
+     0.174,
+     0.33,
+     0.515,
+     0.705,
+     0.938
+    ]
+   }
+  },
+  {
+   "type": "dish_scan",
+   "chapter": "Scanning with light",
+   "say": "The team used terrestrial laser scanning. A scanner sweeps the visible surfaces and collects dense measurements, without sticking any targets on them. The result is a cloud of points that traces every mirror.",
+   "params": {
+    "at": [
+     0.102,
+     0.282,
+     0.433,
+     0.792,
+     0.902
+    ]
+   }
+  },
+  {
+   "type": "dish_models",
+   "chapter": "The ideal shapes",
+   "say": "Next, they split the points by surface, and compared each surface with a suitable model shape. Depending on the mirror, that was a shaped paraboloid, a shaped hyperboloid, a flat plane, or an off-axis paraboloid.",
+   "params": {
+    "at": [
+     0.085,
+     0.367,
+     0.583,
+     0.683,
+     0.785,
+     0.865
+    ]
+   }
+  },
+  {
+   "type": "dish_residual",
+   "chapter": "Millimeter bumps",
+   "say": "The leftover differences are the surface errors, measured as a root mean square, a kind of average size. Across the six surfaces, they ranged from zero point seven to one point five millimeters.",
+   "params": {
+    "at": [
+     0.161,
+     0.295,
+     0.386,
+     0.728
+    ]
+   },
+   "basis": "The measured surface errors, expressed as root mean square residuals, ranged from 0.7 to 1.5 mm."
+  },
+  {
+   "type": "dish_dims",
+   "chapter": "Checking the drawings",
+   "say": "The mirrors' diameters, and the distances between them, came out within a few percent of the manufacturer's drawing. So the layout stays close to the original plan.",
+   "params": {
+    "at": [
+     0.124,
+     0.236,
+     0.416
+    ]
+   },
+   "basis": "Measured mirror diameters and distances between mirrors were within a few per cent of the manufacturer’s schematic."
+  },
+  {
+   "type": "dish_rays",
+   "chapter": "Following the rays",
+   "say": "Then the team used ray tracing, following the signal's path through the reconstructed mirrors. That gave the mirrors' focal lengths and the focus at the feed, where the receiver picks up the signal. It also checked that the measured layout fits together.",
+   "params": {
+    "at": [
+     0.112,
+     0.238,
+     0.409,
+     0.528,
+     0.814
+    ]
+   }
+  },
+  {
+   "type": "dish_ruze",
+   "chapter": "What bumps cost",
+   "say": "So what do small bumps cost? The Ruze equation estimates how surface errors lower efficiency. For the main reflector alone, at six gigahertz, the estimated surface-error efficiency was about eighty-eight percent.",
+   "params": {
+    "at": [
+     0.204,
+     0.366,
+     0.505,
+     0.876
+    ]
+   },
+   "basis": "For the main reflector alone, the estimated surface-error efficiency was about 88% at 6 GHz"
+  },
+  {
+   "type": "dish_quad",
+   "chapter": "All six together",
+   "say": "Now combine the errors of all six surfaces in quadrature: square each one, add them up, and take the square root. The overall RMS error is about two point three millimeters, and the estimated surface-error efficiency drops to seventy-one point nine percent.",
+   "params": {
+    "at": [
+     0.047,
+     0.252,
+     0.322,
+     0.407,
+     0.585,
+     0.868
+    ]
+   },
+   "basis": "For the main reflector alone, the estimated surface-error efficiency was about 88% at 6 GHz; combining the errors of all six surfaces in quadrature gave an overall RMS of about 2.3 mm and an estimated efficiency of 71.9%."
+  },
+  {
+   "type": "dish_limits",
+   "chapter": "The limits",
+   "say": "These numbers only cover surface errors. They aren't the dish's total efficiency, because they leave out things like feed misalignment, blockage and spillover. And the work doesn't report measurements at other elevations, where the structure can bend and change the main reflector's shape.",
+   "params": {
+    "at": [
+     0.078,
+     0.256,
+     0.416,
+     0.489,
+     0.529,
+     0.711,
+     0.844
+    ]
+   },
+   "basis": "These are surface-error estimates, not total aperture efficiency, because they exclude effects such as feed misalignment, blockage and spillover."
+  },
+  {
+   "type": "dish_vlbi",
+   "chapter": "Why it matters",
+   "say": "Still, the results can help place receivers, plan upgrades to new frequency bands, and support geodesy. In geodetic very long baseline interferometry, telescopes far apart compare when a signal arrives at each, to find the distances between their reference points. That delay model depends on the signal's path to each feed.",
+   "params": {
+    "at": [
+     0.1,
+     0.167,
+     0.302,
+     0.507,
+     0.565,
+     0.625,
+     0.713,
+     0.927
+    ]
+   }
+  },
+  {
+   "type": "dish_close",
+   "chapter": "A full checkup",
+   "say": "So an old satellite dish got a detailed survey: six mirrors, one frame, and an estimate of what its surface errors cost.",
+   "params": {
+    "at": [
+     0.443,
+     0.556,
+     0.695
+    ]
+   }
+  }
+ ],
+ "opening": {
+  "pictures": [
+   {
+    "type": "dish_close",
+    "params": {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "dur": 16,
+    "at": [
+     0.1,
+     0.9
+    ],
+    "zoom": 0.62,
+    "dy": 0.07
+   }
+  ]
+ }
+}

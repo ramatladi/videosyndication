@@ -1,0 +1,115 @@
+{
+ "format": "short",
+ "cold_open": true,
+ "field": "Quantum Technology",
+ "rev": 1,
+ "url": "https://globalnewsflix.com/f/9476a6394c55d4c3/a-quantum-circuit-calculates-sobel-image-edges",
+ "title": "A quantum circuit finds the edges",
+ "seo_title": "Quantum chips find edges, tile by tile",
+ "thumb": {
+  "scene": 1,
+  "text": "QUANTUM EDGES",
+  "at": 0.5
+ },
+ "hook": "Picture edges worked out on real quantum chips, one tiny tile at a time.",
+ "summary": "Quantum edge detection explained: MonSobel uses quantum circuits to estimate Sobel image gradients, tested on small image tiles on three IBM quantum processors, and still far costlier than the classic method.",
+ "keywords": [
+  "quantum edge detection",
+  "Sobel edge detection explained",
+  "quantum image processing",
+  "quantum computing explained",
+  "IBM quantum computer",
+  "image gradient",
+  "NISQ hardware"
+ ],
+ "scenes": [
+  {
+   "type": "sobel_field",
+   "say": "Quantum chips have worked out the edges in a picture, one tiny tile at a time. It's still far costlier than the classic method. But here's how it works.",
+   "params": {
+    "start": 0.45,
+    "at": [
+     0.46,
+     0.59
+    ]
+   }
+  },
+  {
+   "type": "sobel_kernel",
+   "say": "An edge is where brightness changes fast. The classic Sobel method measures that change, left to right and top to bottom, by combining each pixel's neighbors with set weights. It's small, simple and cheap.",
+   "params": {
+    "at": [
+     0.105,
+     0.28,
+     0.43,
+     0.5,
+     0.66,
+     0.725,
+     0.83
+    ]
+   }
+  },
+  {
+   "type": "sobel_circuit",
+   "say": "The new method, called MonSobel, packs six shifted copies of an image patch into one quantum circuit. Then it does the weighted sums on those encoded values. One circuit estimates the horizontal change, or the vertical change, for every pixel in the patch at once. Each direction is a separate job, and an ordinary computer then combines the two.",
+   "params": {
+    "at": [
+     0.135,
+     0.232,
+     0.345,
+     0.525,
+     0.6,
+     0.66,
+     0.81,
+     0.878
+    ]
+   }
+  },
+  {
+   "type": "sobel_tiles",
+   "say": "Today's quantum chips are noisy and can only run short circuits, so a big image is cut into tiny tiles, each run in its own circuit. The team tested this on three IBM quantum processors, with tiles two pixels by two.",
+   "params": {
+    "at": [
+     0.29,
+     0.4,
+     0.47,
+     0.715,
+     0.84
+    ]
+   }
+  },
+  {
+   "type": "sobel_score",
+   "say": "Stitched back into a sixty-four by sixty-four pixel image, the hardware result scored zero point eight two on a similarity scale, where one means an exact match with the classic result. An ideal, noise-free simulation scored zero point nine zero.",
+   "params": {
+    "values": [
+     0.82,
+     0.9
+    ],
+    "at": [
+     0.03,
+     0.2,
+     0.34,
+     0.523,
+     0.878
+    ]
+   },
+   "basis": "A 64 × 64 image made from 2 × 2 hardware tiles reached a structural similarity index measure of 0.82 and a peak signal-to-noise ratio of 24.4 dB against the classical result. Ideal simulation reached 0.90 and 29.8 dB"
+  },
+  {
+   "type": "sobel_verdict",
+   "say": "So is it better? No. The classic method is still far cheaper on today's machines. The authors call it a step toward quantum edge-finding on whole images, as fault-tolerant hardware matures.",
+   "params": {
+    "at": [
+     0.14,
+     0.318,
+     0.575,
+     0.72,
+     0.808
+    ]
+   },
+   "basis": "The method does not yet outperform the classical Sobel operator, which is far cheaper on current hardware"
+  }
+ ],
+ "cues": "at shares measured on the Kokoro audio of each line (energy pauses + character interpolation, /tmp/on/tts/align.py)"
+}
