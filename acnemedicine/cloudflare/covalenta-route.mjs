@@ -36,7 +36,7 @@ export async function covOidc(r, fetchKeys=fetch, now=Math.floor(Date.now()/1000
       event:['push','workflow_dispatch','schedule'].includes(p.event_name)
     };
     const mismatch=Object.keys(claims).filter(k=>!claims[k]);if(mismatch.length){check='claim-'+mismatch.join('-');throw covFail();}
-    check='jwks-fetch';const res=await fetchKeys(COV_ISS+'/.well-known/jwks',{redirect:'error',signal:AbortSignal.timeout(15000)});
+    check='jwks-fetch';const res=await fetchKeys(COV_ISS+'/.well-known/jwks',{redirect:'manual',signal:AbortSignal.timeout(15000)});
     if(!res.ok)throw covFail();
     check='jwks-match';const keys=(await res.json()).keys;
     const match=Array.isArray(keys)?keys.filter(k=>k.kid===h.kid&&k.kty==='RSA'&&(!k.alg||k.alg==='RS256')&&(!k.use||k.use==='sig')):[];

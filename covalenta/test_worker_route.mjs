@@ -16,7 +16,7 @@ const now=Math.floor(Date.now()/1000);
 const claims={iss:'https://token.actions.githubusercontent.com',aud:'urn:royal-rs:youtube:covalenta',sub:'repo:'+repo+':ref:refs/heads/main',repository:repo,repository_id:'1411138832',repository_owner_id:'60262099',ref:'refs/heads/main',runner_environment:'github-hosted',workflow_ref:repo+'/.github/workflows/covalenta.yml@refs/heads/main',event_name:'schedule',exp:now+300,iat:now,nbf:now};
 const jwt=async(p={},h={})=>{const s=b64(JSON.stringify({alg:'RS256',kid:'demo',...h}))+'.'+b64(JSON.stringify({...claims,...p}));return s+'.'+b64(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',kp.privateKey,new TextEncoder().encode(s)))};
 const request=async(p={},h={})=>new Request(origin+'/covalenta/token',{method:'POST',headers:{authorization:'Bearer '+await jwt(p,h)}});
-const keys=async u=>{assert.equal(u,'https://token.actions.githubusercontent.com/.well-known/jwks');return Response.json({keys:[jwk]})};
+const keys=async (u,o)=>{assert.equal(o.redirect,'manual');assert.equal(u,'https://token.actions.githubusercontent.com/.well-known/jwks');return Response.json({keys:[jwk]})};
 test('exact GitHub claims and signature',async()=>{
   await covOidc(await request(),keys,now);
   await covOidc(await request({sub:'repo:ramatladi@60262099/videosyndication@1411138832:ref:refs/heads/main'}),keys,now);

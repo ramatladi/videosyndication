@@ -9,3 +9,11 @@ Deployment: Cloudflare acne-youtube-automation version e01d1681-4da3-4bbc-bec3-1
 D1 covalenta_first_release contains exactly one owner-approved queued slug, with status, video ID, note and updated timestamp. No credentials are present. It must remain an auditable receipt. Do not rerun the GitHub immediate upload concurrently; reconcile the exact public video ID into the canonical media ledger after confirmation. Do not queue a second item through this one-time overlay.
 
 Tests: node --test covalenta/test_first_worker_route.mjs and covalenta/test_worker_route.mjs; exact live base composition separately exercised. The recurring GitHub direct broker still requires connectivity remediation, and its uploads are not currently verified.
+
+## Recurring uploads: one deployment is still needed (30 December 2026)
+
+1. Fixed: `broker.py` now names itself. Cloudflare refused Python's default User-Agent (error 1010) before the Worker ran.
+2. Not deployed: run 52790296022 then reached the Worker and stopped at `check: jwks-fetch`. The live route asks for GitHub's keys with
+   `redirect:'error'`, which Workers reject below compatibility date 2026-12-22 (this Worker: 2026-11-04). `covalenta-route.mjs` now uses
+   `redirect:'manual'`; a redirect still fails closed, because only a 2xx answer is accepted. Change that one word in the live composite,
+   preserving its other overlays, bindings and settings. The next `Covalenta YouTube` run then shows whether uploads work.
