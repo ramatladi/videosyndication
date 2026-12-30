@@ -1,0 +1,119 @@
+{
+ "format": "short",
+ "kicker": "Tree work",
+ "title": "Hiring a tree service? Ask first",
+ "thumb": "Before they cut your tree",
+ "icon": "tree",
+ "seo_title": "How to Hire a Tree Service and Avoid a Storm Scam",
+ "summary": "How to hire a tree service: be careful with door knockers after a storm, ask for proof of insurance and a certified arborist, watch for topping, get the cleanup and stump in writing, and do not pay in advance.",
+ "keywords": [
+  "how to hire a tree service",
+  "tree removal",
+  "tree removal cost",
+  "certified arborist",
+  "storm damage tree",
+  "tree service scams"
+ ],
+ "hook": "A storm hits. Then a stranger knocks, and offers to cut your tree today. Slow down.",
+ "scenes": [
+  {
+   "type": "ask",
+   "say": "Ask for proof of insurance, for damage, and for injured workers. A good answer is a current certificate you can check with the insurer. Be careful if they say, trust me.",
+   "params": {
+    "question": "Can I see your insurance?",
+    "good": "A certificate you can check",
+    "good_cue": "A good answer",
+    "bad": "“Trust me”",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Ask for a certified arborist. That is a trained tree professional. Some trees can be saved, and an honest one will tell you.",
+   "params": {
+    "icon": "certificate",
+    "around": [
+     "tree",
+     "user-check",
+     "chats"
+    ],
+    "text": "Ask for a certified arborist",
+    "cue": "certified arborist"
+   }
+  },
+  {
+   "type": "compare",
+   "say": "Listen for one word. Topping. That means cutting off the whole top of the tree. It can badly hurt the tree. A good arborist will almost never suggest it. Ask about proper pruning instead.",
+   "params": {
+    "left": {
+     "title": "Be careful",
+     "good": false,
+     "items": [
+      "Topping the tree"
+     ],
+     "cues": [
+      "Topping"
+     ]
+    },
+    "right": {
+     "title": "Better",
+     "good": true,
+     "items": [
+      "Proper pruning"
+     ],
+     "cues": [
+      "proper pruning"
+     ]
+    }
+   }
+  },
+  {
+   "type": "doc",
+   "say": "Then get it in writing. Which tree. Who takes the wood away. Whether the stump is included. And the full price.",
+   "params": {
+    "title": "Tree work quote",
+    "icon": "file-text",
+    "lines": [
+     {
+      "label": "Which tree",
+      "value": "named",
+      "cue": "Which tree",
+      "mark": "check"
+     },
+     {
+      "label": "Wood and branches",
+      "value": "who takes them",
+      "cue": "takes the wood",
+      "mark": "check"
+     },
+     {
+      "label": "Stump",
+      "value": "included or not",
+      "cue": "the stump",
+      "mark": "check"
+     },
+     {
+      "label": "Full price",
+      "value": "in writing",
+      "cue": "the full price",
+      "mark": "check"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Compare more than one price, and do not pay before the work is done. And if a tree is near a power line, stay away from it, and call the power company.",
+   "params": {
+    "icon": "lightning",
+    "around": [
+     "warning",
+     "phone",
+     "tree"
+    ],
+    "text": "Near a power line? Stay away",
+    "cue": "near a power line"
+   }
+  }
+ ]
+}

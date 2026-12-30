@@ -1,0 +1,126 @@
+{
+ "format": "short",
+ "kicker": "Paying a pro",
+ "title": "How much deposit is normal?",
+ "thumb": "Paying a deposit? Watch this",
+ "icon": "coins",
+ "seo_title": "How Much Deposit Should You Pay a Contractor?",
+ "summary": "How much deposit to pay a contractor: check your local limit, keep the first payment small, tie the rest to finished work, pay in a way you can trace, and hold the last payment until the job is done.",
+ "keywords": [
+  "contractor deposit",
+  "how much deposit for contractor",
+  "contractor down payment",
+  "paying a contractor",
+  "home renovation tips",
+  "contractor scams"
+ ],
+ "hook": "A contractor wants money before the work starts. How much is too much?",
+ "scenes": [
+  {
+   "type": "hero",
+   "say": "First, check your local rules. Some states limit how much a contractor can ask for up front.",
+   "params": {
+    "icon": "scales",
+    "around": [
+     "map-pin",
+     "bank",
+     "file-text"
+    ],
+    "text": "Some states set a limit",
+    "cue": "Some states"
+   }
+  },
+  {
+   "type": "compare",
+   "say": "A modest deposit can be normal, and special orders may need more. But if someone wants the full price before they start, walk away.",
+   "params": {
+    "left": {
+     "title": "Can be normal",
+     "good": true,
+     "items": [
+      "A modest deposit",
+      "More for special orders"
+     ],
+     "cues": [
+      "A modest deposit",
+      "special orders"
+     ]
+    },
+    "right": {
+     "title": "Walk away",
+     "good": false,
+     "items": [
+      "The full price up front"
+     ],
+     "cues": [
+      "the full price"
+     ]
+    }
+   }
+  },
+  {
+   "type": "steps",
+   "say": "Then tie the rest to the work. Pay a part at the start. A part when an agreed stage is finished. And the last part when everything is done.",
+   "params": {
+    "heading": "Pay as the work gets done",
+    "items": [
+     {
+      "icon": "flag",
+      "text": "At the start",
+      "cue": "at the start"
+     },
+     {
+      "icon": "hammer",
+      "text": "When a stage is finished",
+      "cue": "an agreed stage"
+     },
+     {
+      "icon": "check-circle",
+      "text": "When it is all done",
+      "cue": "the last part"
+     }
+    ]
+   }
+  },
+  {
+   "type": "points",
+   "say": "Pay in a way you can trace, like a credit card, or a check made out to the business. Be careful if they only accept cash. And get a receipt every time.",
+   "params": {
+    "heading": "How to pay",
+    "icon": "credit-card",
+    "tone": "plain",
+    "items": [
+     {
+      "icon": "credit-card",
+      "text": "A way you can trace",
+      "cue": "you can trace"
+     },
+     {
+      "icon": "warning",
+      "text": "Careful with cash only",
+      "cue": "only accept cash"
+     },
+     {
+      "icon": "receipt",
+      "text": "A receipt every time",
+      "cue": "a receipt"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Last, put every payment and date in the contract. And do not make the final payment until the work is done, and you are happy with it.",
+   "params": {
+    "icon": "signature",
+    "around": [
+     "calendar",
+     "receipt",
+     "check-circle"
+    ],
+    "text": "Hold the final payment",
+    "cue": "the final payment"
+   }
+  }
+ ]
+}

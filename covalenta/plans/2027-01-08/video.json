@@ -1,0 +1,297 @@
+{
+ "format": "long",
+ "kicker": "Home buying",
+ "title": "How to choose a home inspector",
+ "thumb": "Buying a home? Ask this",
+ "icon": "magnifying-glass",
+ "seo_title": "How to Choose a Home Inspector: Questions to Ask Before You Buy",
+ "summary": "How to choose a home inspector in the United States: why an inspection is not an appraisal, how to pick someone independent, the questions to ask, what to do on the day, how to read the report, and what you can do next.",
+ "keywords": [
+  "how to choose a home inspector",
+  "home inspection",
+  "questions to ask a home inspector",
+  "home inspection checklist",
+  "first time home buyer",
+  "home inspection cost",
+  "buying a house tips"
+ ],
+ "hook": "You found the house. You love the kitchen. But what about the roof, the wiring, and the pipes? A good home inspector looks where you do not. Here is how to choose one.",
+ "scenes": [
+  {
+   "type": "compare",
+   "chapter": "Inspection or appraisal?",
+   "say": "First, clear up a common mix-up. An appraisal estimates what the home is worth, for your lender. An inspection looks at the condition of the home, for you. One does not replace the other. So even if the appraisal looks fine, the house can still have problems.",
+   "params": {
+    "heading": "Not the same thing",
+    "left": {
+     "title": "Appraisal",
+     "good": true,
+     "items": [
+      "What it is worth",
+      "For the lender"
+     ],
+     "cues": [
+      "is worth",
+      "for your lender"
+     ]
+    },
+    "right": {
+     "title": "Inspection",
+     "good": true,
+     "items": [
+      "What condition it is in",
+      "For you"
+     ],
+     "cues": [
+      "the condition",
+      "for you"
+     ]
+    }
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "1. Get the timing right",
+   "say": "Next, timing. Book the inspection as soon as you can. Before you sign an offer, ask your agent or your lawyer if the deal can depend on the inspection. In many contracts, that gives you a way out if something serious turns up. But there are deadlines, so write them down.",
+   "params": {
+    "icon": "calendar",
+    "around": [
+     "signature",
+     "clock",
+     "file-text"
+    ],
+    "text": "Book early, and know your deadline",
+    "cue": "as soon as you can"
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "2. Choose someone independent",
+   "say": "Now, choose someone who works for you. You can use a name from your agent, but you do not have to. Look for more names yourself. Ask past customers what the inspector found. And check if your state licenses inspectors, because not every state does.",
+   "params": {
+    "heading": "Choose your own inspector",
+    "icon": "user-check",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "magnifying-glass",
+      "text": "Look for more names",
+      "cue": "Look for more names"
+     },
+     {
+      "icon": "chats",
+      "text": "Ask past customers",
+      "cue": "Ask past customers"
+     },
+     {
+      "icon": "certificate",
+      "text": "Check your state’s rules",
+      "cue": "check if your state"
+     }
+    ]
+   }
+  },
+  {
+   "type": "doc",
+   "chapter": "3. Questions to ask",
+   "say": "Then call two or three, and ask the same questions. What does your inspection cover? How many homes like this one have you inspected? How long will it take? And what will it cost? For a typical single-family house, two to three hours on site is common. A very quick visit is worth a question.",
+   "params": {
+    "title": "Ask every inspector",
+    "icon": "clipboard-text",
+    "lines": [
+     {
+      "label": "What is covered?",
+      "value": "ask",
+      "cue": "What does your",
+      "mark": ""
+     },
+     {
+      "label": "Homes like this one?",
+      "value": "ask",
+      "cue": "How many homes",
+      "mark": ""
+     },
+     {
+      "label": "How long?",
+      "value": "ask",
+      "cue": "How long",
+      "mark": ""
+     },
+     {
+      "label": "What will it cost?",
+      "value": "ask",
+      "cue": "what will it cost",
+      "mark": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "ask",
+   "say": "Here is one more. Can I come with you? A good answer is yes, please do. The U.S. housing department, HUD, says a refusal should raise a red flag. Walking through with the inspector makes the report much easier to understand.",
+   "params": {
+    "question": "Can I come with you?",
+    "good": "“Yes, please do”",
+    "good_cue": "A good answer",
+    "bad": "They say no",
+    "bad_cue": "a refusal"
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Ask if they also sell repairs. In some places, inspectors may do that. In others, it is not allowed, because it can be a conflict of interest. You want someone with no reason to make a problem look bigger, or smaller, than it is.",
+   "params": {
+    "icon": "scales",
+    "around": [
+     "wrench",
+     "question",
+     "user-check"
+    ],
+    "text": "Do they also sell repairs?",
+    "cue": "also sell repairs"
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "4. What is not included",
+   "say": "Ask what is not included, too. An inspector checks what can be seen, and does not open the walls. Tests for radon, mold, pests, or lead paint are often separate. Ask which ones make sense for this home, and what they cost.",
+   "params": {
+    "heading": "Often a separate test",
+    "icon": "house-line",
+    "tone": "plain",
+    "items": [
+     {
+      "icon": "fan",
+      "text": "Radon",
+      "cue": "radon"
+     },
+     {
+      "icon": "drop",
+      "text": "Mold",
+      "cue": "mold"
+     },
+     {
+      "icon": "bug",
+      "text": "Pests",
+      "cue": "pests"
+     },
+     {
+      "icon": "paint-brush",
+      "text": "Lead paint",
+      "cue": "lead paint"
+     }
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "5. On the day",
+   "say": "On the day, bring a notebook, and stay close. Ask three simple things about every problem. How serious is it? How soon does it need work? And who should look at it next? Then ask where to find the main water shutoff. You will be glad you know.",
+   "params": {
+    "heading": "On inspection day",
+    "items": [
+     {
+      "icon": "warning",
+      "text": "How serious is it?",
+      "cue": "How serious"
+     },
+     {
+      "icon": "clock",
+      "text": "How soon?",
+      "cue": "How soon"
+     },
+     {
+      "icon": "users",
+      "text": "Who should look next?",
+      "cue": "who should look"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "6. Read the report",
+   "say": "Then comes the report. Do not panic if it is long. Every home has a list, even a new one. Small things, like a loose handle, are normal. Look first for safety, water, the roof, the structure, and the big systems, like heating and electrical.",
+   "params": {
+    "icon": "file-text",
+    "around": [
+     "warning",
+     "drop",
+     "lightning",
+     "thermometer"
+    ],
+    "text": "Look for the big things first",
+    "cue": "Look first"
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "7. What you can do next",
+   "say": "If something big shows up, bring in the right licensed professional for a closer look, and a written price. Then talk to your agent. You may be able to ask for a repair, ask for a lower price, or, if your contract allows it, walk away.",
+   "params": {
+    "heading": "If something big shows up",
+    "items": [
+     {
+      "icon": "user-check",
+      "text": "Get a closer look",
+      "cue": "a closer look"
+     },
+     {
+      "icon": "receipt",
+      "text": "Get a written price",
+      "cue": "a written price"
+     },
+     {
+      "icon": "chats",
+      "text": "Talk about your options",
+      "cue": "talk to your agent"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "And keep the report, even if all is well. It is a to-do list for your first years in the home. It tells you what is getting old, and what to save for.",
+   "params": {
+    "icon": "house",
+    "around": [
+     "list-checks",
+     "coins",
+     "calendar"
+    ],
+    "text": "Keep it as your to-do list",
+    "cue": "to-do list"
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "Quick recap",
+   "say": "So, book early. Choose someone who works for you. Go along, and ask questions. And look for the big things first. A few hours now can save you from an expensive surprise.",
+   "params": {
+    "heading": "Choosing a home inspector",
+    "items": [
+     {
+      "icon": "calendar",
+      "text": "Book early",
+      "cue": "book early"
+     },
+     {
+      "icon": "user-check",
+      "text": "Choose your own",
+      "cue": "Choose someone"
+     },
+     {
+      "icon": "chats",
+      "text": "Go along and ask",
+      "cue": "Go along"
+     },
+     {
+      "icon": "warning",
+      "text": "Big things first",
+      "cue": "the big things"
+     }
+    ]
+   }
+  }
+ ]
+}

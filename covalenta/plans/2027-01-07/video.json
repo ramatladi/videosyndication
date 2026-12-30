@@ -1,0 +1,317 @@
+{
+ "format": "long",
+ "kicker": "Hiring guide",
+ "title": "How to hire a house painter",
+ "thumb": "Before you hire a painter",
+ "icon": "paint-roller",
+ "seo_title": "How to Hire a House Painter: Quotes, Prep and Questions to Ask",
+ "summary": "How to hire a house painter: decide what you want painted, ask for the preparation, paint and coats in writing, compare like with like, know the lead paint question for older homes, agree on payments, and do a final walk-through.",
+ "keywords": [
+  "how to hire a house painter",
+  "house painting cost",
+  "questions to ask a painter",
+  "painting estimate",
+  "interior painting",
+  "exterior house painting",
+  "lead paint"
+ ],
+ "hook": "Two painters look at the same living room. One price is almost half of the other. Is it a bargain, or is something missing? Here is how to tell, before you hire a painter.",
+ "scenes": [
+  {
+   "type": "doc",
+   "chapter": "1. Make one list",
+   "say": "Start with a simple list. Which rooms, or which sides of the house? Do you want the ceilings painted, the trim, and the doors? Is there any damage to repair first? Give every painter the same list, so every price covers the same job.",
+   "params": {
+    "title": "Your painting list",
+    "icon": "clipboard-text",
+    "lines": [
+     {
+      "label": "Rooms or sides",
+      "value": "write them down",
+      "cue": "Which rooms",
+      "mark": ""
+     },
+     {
+      "label": "Ceilings",
+      "value": "yes or no?",
+      "cue": "the ceilings",
+      "mark": ""
+     },
+     {
+      "label": "Trim and doors",
+      "value": "yes or no?",
+      "cue": "the trim",
+      "mark": ""
+     },
+     {
+      "label": "Damage",
+      "value": "what needs repair",
+      "cue": "any damage",
+      "mark": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Then let each painter see the job, and get more than one written price. Someone who has not seen the walls can miss cracks, stains, or old paint that is peeling. And that is where surprises come from.",
+   "params": {
+    "icon": "magnifying-glass",
+    "around": [
+     "wall",
+     "house",
+     "receipt"
+    ],
+    "text": "Let them see the walls",
+    "cue": "see the job"
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "2. Ask about the prep",
+   "say": "Now the big secret of a good paint job. It is the work before the paint. So ask what they will do first. Will they wash the surface? Will they scrape and sand loose paint? Will they fill the holes and cracks? And where will they use primer?",
+   "params": {
+    "heading": "Ask about the prep",
+    "icon": "paint-brush",
+    "tone": "plain",
+    "items": [
+     {
+      "icon": "drop",
+      "text": "Washing",
+      "cue": "wash the surface"
+     },
+     {
+      "icon": "broom",
+      "text": "Scraping and sanding",
+      "cue": "scrape and sand"
+     },
+     {
+      "icon": "wall",
+      "text": "Filling holes and cracks",
+      "cue": "fill the holes"
+     },
+     {
+      "icon": "paint-roller",
+      "text": "Primer",
+      "cue": "use primer"
+     }
+    ]
+   }
+  },
+  {
+   "type": "ask",
+   "say": "Here is a good question. What will you do before you open the paint? A good answer walks you through each step, for your walls. Be careful if you only hear, do not worry, we will cover it. Paint does not hide poor preparation for long.",
+   "params": {
+    "question": "What will you do before you paint?",
+    "good": "Each step, for your walls",
+    "good_cue": "A good answer",
+    "bad": "“Don’t worry, we’ll cover it”",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "doc",
+   "chapter": "3. Get the paint in writing",
+   "say": "Next, get the paint in writing. The brand, and the product name. The color, and the finish. And the number of coats. If one painter plans one coat, and another plans two, those are two different jobs, and the prices will not match.",
+   "params": {
+    "title": "The paint, in writing",
+    "icon": "paint-roller",
+    "lines": [
+     {
+      "label": "Brand and product",
+      "value": "named",
+      "cue": "The brand",
+      "mark": "check"
+     },
+     {
+      "label": "Color and finish",
+      "value": "named",
+      "cue": "The color",
+      "mark": "check"
+     },
+     {
+      "label": "Coats",
+      "value": "how many",
+      "cue": "the number of coats",
+      "mark": "check"
+     }
+    ]
+   }
+  },
+  {
+   "type": "compare",
+   "chapter": "4. Compare like with like",
+   "say": "So go back to our two prices. The low one says, paint the living room. The higher one lists the repairs, the primer, two coats, and the cleanup. Now you can see why. Ask the first painter to price the same list, and then compare again.",
+   "params": {
+    "heading": "Same room, two quotes",
+    "left": {
+     "title": "Low price",
+     "good": false,
+     "items": [
+      "“Paint the living room”"
+     ],
+     "cues": [
+      "paint the living room"
+     ]
+    },
+    "right": {
+     "title": "Higher price",
+     "good": true,
+     "items": [
+      "Repairs and primer",
+      "Two coats",
+      "Cleanup"
+     ],
+     "cues": [
+      "the repairs",
+      "two coats",
+      "the cleanup"
+     ]
+    }
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "5. Older homes and lead",
+   "say": "One question matters a lot for older homes. In the United States, homes built before nineteen seventy-eight are more likely to have lead paint, and the dust can harm people, especially children. So before anyone sands or scrapes, ask for a lead-safe certified firm. You can look one up on the website of the Environmental Protection Agency.",
+   "params": {
+    "icon": "warning",
+    "around": [
+     "house",
+     "shield-check",
+     "certificate"
+    ],
+    "text": "Older home? Ask about lead",
+    "cue": "before nineteen seventy-eight"
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "6. Check who is coming",
+   "say": "Then check who is coming. Ask for proof of insurance, for damage, and for injured workers. Ask for recent customers you can call. And ask who will do the painting, their own team, or someone else.",
+   "params": {
+    "heading": "Check who is coming",
+    "icon": "user-check",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "umbrella",
+      "text": "Proof of insurance",
+      "cue": "proof of insurance"
+     },
+     {
+      "icon": "phone",
+      "text": "Recent customers",
+      "cue": "recent customers"
+     },
+     {
+      "icon": "users",
+      "text": "Who will paint",
+      "cue": "who will do"
+     }
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "7. Agree on payments",
+   "say": "Agree on the money before the first day. Keep the deposit small. Tie the next payment to work you can see. And hold the last payment until the job is finished. Some states limit deposits, so check your local rules.",
+   "params": {
+    "heading": "Agree on payments",
+    "items": [
+     {
+      "icon": "coins",
+      "text": "A small deposit",
+      "cue": "Keep the deposit"
+     },
+     {
+      "icon": "paint-brush",
+      "text": "Then, work you can see",
+      "cue": "the next payment"
+     },
+     {
+      "icon": "check-circle",
+      "text": "The rest at the end",
+      "cue": "the last payment"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Ask about daily life too. What time will they start? Who moves the furniture? How will they protect the floors? And where can the pets go? Ten minutes of talking saves a lot of stress.",
+   "params": {
+    "icon": "calendar",
+    "around": [
+     "clock",
+     "door",
+     "house"
+    ],
+    "text": "Plan the days, not only the paint",
+    "cue": "What time"
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "8. The final walk-through",
+   "say": "At the end, walk through together in good light. Look at the edges, and the corners. Look for drips, and thin spots. Write down what needs a touch-up. And ask for the leftover paint, with the labels on it, for later repairs.",
+   "params": {
+    "heading": "The final walk-through",
+    "icon": "list-checks",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "ruler",
+      "text": "Edges and corners",
+      "cue": "the edges"
+     },
+     {
+      "icon": "drop",
+      "text": "Drips and thin spots",
+      "cue": "for drips"
+     },
+     {
+      "icon": "note-pencil",
+      "text": "A touch-up list",
+      "cue": "Write down"
+     },
+     {
+      "icon": "package",
+      "text": "Leftover paint, labeled",
+      "cue": "leftover paint"
+     }
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "Quick recap",
+   "say": "So, make one list. Ask about the preparation. Get the paint and the coats in writing. And walk through before you pay the rest. Then the best price is easy to see.",
+   "params": {
+    "heading": "Hiring a painter",
+    "items": [
+     {
+      "icon": "clipboard-text",
+      "text": "One list",
+      "cue": "make one list"
+     },
+     {
+      "icon": "paint-brush",
+      "text": "Ask about prep",
+      "cue": "Ask about the preparation"
+     },
+     {
+      "icon": "file-text",
+      "text": "Paint in writing",
+      "cue": "in writing"
+     },
+     {
+      "icon": "check-circle",
+      "text": "Walk through, then pay",
+      "cue": "walk through"
+     }
+    ]
+   }
+  }
+ ]
+}
