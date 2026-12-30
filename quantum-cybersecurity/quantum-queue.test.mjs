@@ -13,7 +13,7 @@ const queue=await fs.readFile(new URL('../acnemedicine/cloudflare/quantum-queue.
 const w=await import('data:text/javascript;base64,'+Buffer.from([base,enrollment,queue].join('\n')).toString('base64'));
 const original=globalThis.fetch;
 async function run({wrong=false,corrupt=false,duplicate=false,sendError=false,badManifest=false,thumbnailFail=false}={}){
-  let rec={slug,status:'queued',video_id:null,note:null,manifest:JSON.stringify(badManifest?{...manifest,channel_id:'wrong'}:manifest)},sends=0,thumbs=0;
+  let rec={slug,title,status:'queued',video_id:null,note:null,manifest:JSON.stringify(badManifest?{...manifest,channel_id:'wrong'}:manifest)},sends=0,thumbs=0;
   const env={VAULT_KEY:Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('base64url')};
   const records=new Map([['config',await w.seal(env,{client_id:'demo',client_secret:'demo'})],['quantum_cybersecurity_youtube',await w.seal(env,{channel:id,refresh_token:'demo-quantum'})],['covalenta_youtube',await w.seal(env,{channel:'other',refresh_token:'unchanged'})]]);
   const other=records.get('covalenta_youtube');
