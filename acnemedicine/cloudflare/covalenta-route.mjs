@@ -16,6 +16,7 @@ function covDecode(part) {
   return JSON.parse(new TextDecoder().decode(un64(part)));
 }
 export async function covOidc(r, fetchKeys=fetch, now=Math.floor(Date.now()/1000)) {
+  let check='request';
   try {
     if(r.method!=='POST'||r.headers.has('origin'))throw covFail();
     const m=(r.headers.get('authorization')||'').match(/^Bearer ([A-Za-z0-9_.-]{1,16000})$/);
@@ -23,23 +24,26 @@ export async function covOidc(r, fetchKeys=fetch, now=Math.floor(Date.now()/1000
     const pieces=m[1].split('.');
     if(pieces.length!==3)throw covFail();
     const [head,payload,signature]=pieces;
-    const h=covDecode(head), p=covDecode(payload);
-    if(h.alg!=='RS256'||typeof h.kid!=='string'||!h.kid||h.kid.length>256)throw covFail();
-    const clocks=[p.exp,p.iat,p.nbf];
+    check='decode';const h=covDecode(head), p=covDecode(payload);
+    check='header';if(h.alg!=='RS256'||typeof h.kid!=='string'||!h.kid||h.kid.length>256)throw covFail();
+    check='clock';const clocks=[p.exp,p.iat,p.nbf];
     if(clocks.some(x=>!Number.isSafeInteger(x))||p.exp<=now||p.nbf>now+30||p.iat>now+30||p.exp-p.iat>600||p.iat<now-600||p.exp-p.iat<=0)throw covFail();
-    if(p.iss!==COV_ISS||p.aud!==COV_AUD||p.repository!==COV_REPO||
-       p.repository_id!=='1411138832'||p.repository_owner_id!=='60262099'||
-       p.sub!=='repo:'+COV_REPO+':ref:refs/heads/main'||p.ref!=='refs/heads/main'||
-       p.runner_environment!=='github-hosted'||!COV_WORKFLOWS.has(p.workflow_ref)||
-       !['push','workflow_dispatch','schedule'].includes(p.event_name))throw covFail();
-    const res=await fetchKeys(COV_ISS+'/.well-known/jwks',{redirect:'error',signal:AbortSignal.timeout(15000)});
+    const claims={
+      issuer:p.iss===COV_ISS,audience:p.aud===COV_AUD,repository:p.repository===COV_REPO,
+      repository_id:p.repository_id==='1411138832',owner_id:p.repository_owner_id==='60262099',
+      subject:['repo:'+COV_REPO+':ref:refs/heads/main','repo:ramatladi@60262099/videosyndication@1411138832:ref:refs/heads/main'].includes(p.sub),
+      ref:p.ref==='refs/heads/main',runner:p.runner_environment==='github-hosted',workflow:COV_WORKFLOWS.has(p.workflow_ref),
+      event:['push','workflow_dispatch','schedule'].includes(p.event_name)
+    };
+    const mismatch=Object.keys(claims).filter(k=>!claims[k]);if(mismatch.length){check='claim-'+mismatch.join('-');throw covFail();}
+    check='jwks-fetch';const res=await fetchKeys(COV_ISS+'/.well-known/jwks',{redirect:'error',signal:AbortSignal.timeout(15000)});
     if(!res.ok)throw covFail();
-    const keys=(await res.json()).keys;
+    check='jwks-match';const keys=(await res.json()).keys;
     const match=Array.isArray(keys)?keys.filter(k=>k.kid===h.kid&&k.kty==='RSA'&&(!k.alg||k.alg==='RS256')&&(!k.use||k.use==='sig')):[];
     if(match.length!==1)throw covFail();
-    const key=await crypto.subtle.importKey('jwk',match[0],{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
-    if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,un64(signature),encoder.encode(head+'.'+payload)))throw covFail();
-  } catch { throw covFail(); }
+    check='key-import';const key=await crypto.subtle.importKey('jwk',match[0],{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+    check='signature';if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,un64(signature),encoder.encode(head+'.'+payload)))throw covFail();
+  } catch { const e=covFail();e.authCheck=check;throw e; }
 }
 async function covIdentity(token){
   const d=await google('https://www.googleapis.com/youtube/v3/channels?part=id,snippet,contentDetails&mine=true',{headers:{Authorization:'Bearer '+token}});
@@ -53,7 +57,7 @@ function covPage(connected){
 export async function covConnect(r,env,u){
   if(u.origin!==COV_ORIGIN)throw new SafeError('Wrong host',403);
   if(u.pathname==='/covalenta/token'){
-    await covOidc(r);
+    try{await covOidc(r);}catch(e){return new Response(JSON.stringify({error:"Authorized Covalenta GitHub runner required"}),{status:403,headers:{...headers,"Content-Type":"application/json","X-Covalenta-Auth-Check":e.authCheck||"request"}});}
     const grant=await readVault(env,COV_GRANT);
     if(!grant||grant.channel!==COV_ID)throw new SafeError('Covalenta connection pending. Approve Google access first.',409);
     const c=await readVault(env,'config');
