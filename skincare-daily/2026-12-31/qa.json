@@ -1,0 +1,923 @@
+{
+ "summary": {
+  "renders": 12,
+  "passed": 12,
+  "fails": [],
+  "unique_products": true,
+  "free_photos_unique": true,
+  "store_images_shared_between_videos": [],
+  "min_thumb_dist": 51,
+  "min_frame_dist": 46,
+  "similarity_fails": []
+ },
+ "renders": [
+  {
+   "slug": "capetown-buy-prisma-protect-spf30-short",
+   "domain": "dermatology.capetown",
+   "format": "short",
+   "product": "prisma protect spf30",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 33.733333,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.38,
+   "true_peak": -1.73,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 74,
+   "desc_bytes": 2478,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.971,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.935,
+   "cover_ok": true,
+   "mp4_sha256": "d9404ebf5a24e935b3745afa24fa77dca1092b3572bcf0fc6e7c5481546639db",
+   "jpg_sha256": "a2db484fa02a0263dc79b65a6e780c4fbae9ae7384562351ec3b50984caec5a9",
+   "srt_sha256": "70fa70b6a38547f6873e2bc769c5e006f0f679efd41315f04af8c8f2b544bde1",
+   "pass": true
+  },
+  {
+   "slug": "westville-stabilizing-repair-face-body-serum-short",
+   "domain": "skincare.durban",
+   "format": "short",
+   "product": "stabilizing repair face + body serum",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 26.349,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.31,
+   "true_peak": -1.48,
+   "loudness_ok": true,
+   "srt_cues": 8,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 80,
+   "desc_bytes": 1359,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.951,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.925,
+   "cover_ok": true,
+   "mp4_sha256": "81e5a2f82b90b7c707c1576222627427275e703f71781dd73eb205c408e938c2",
+   "jpg_sha256": "9f19ac20855a6297a5e8f3cbfa57937f9297bc23e7767c7ebe19c04ff85024a0",
+   "srt_sha256": "0c8b2da8c4a7a3dac248a4fdd93a99b28c25f2cf855a303080a8f798f9c05bc6",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-phyto-nature-lifting-eye-cream-15ml-short",
+   "domain": "skincare.joburg",
+   "format": "short",
+   "product": "phyto nature lifting eye cream 15ml",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 58.033333,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.16,
+   "true_peak": -1.47,
+   "loudness_ok": true,
+   "srt_cues": 17,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 90,
+   "desc_bytes": 2347,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.979,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.986,
+   "cover_ok": true,
+   "mp4_sha256": "87844dd048c9921a2f3b82d9b470f22361e042fdba9d1171584d2aa404904817",
+   "jpg_sha256": "22608b24cddf21d6fef659a865ff68dc686dca9ed7834cd06bb7d9962828aa24",
+   "srt_sha256": "8cf1f7ee6ce76c295f7dfad12360d4906b8fb4ad5570c9634a99ce24c3d0346d",
+   "pass": true
+  },
+  {
+   "slug": "midrand-hyaluronic-ceramide-mist-short",
+   "domain": "dermatologist.joburg",
+   "format": "short",
+   "product": "hyaluronic ceramide mist",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 35.344,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.41,
+   "true_peak": -1.79,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 86,
+   "desc_bytes": 1574,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.966,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.952,
+   "cover_ok": true,
+   "mp4_sha256": "d2adbd98bcb6e7a56582c1b884fa0fd8179bc1233254a28f4325267ce72edadd",
+   "jpg_sha256": "8abb561bd17b7a705e3fdd6eb804ee8caa75163f000ebcbb37cb281c3d001ea1",
+   "srt_sha256": "791dc43b6a441bc0cf2ec5e674a4bb4a93b0ad83980168d285df95f899192d5b",
+   "pass": true
+  },
+  {
+   "slug": "bedfordview-powerbright-dark-spot-peel-50ml-short",
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "product": "powerbright dark spot peel 50ml",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 90.138,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.24,
+   "true_peak": -1.97,
+   "loudness_ok": true,
+   "srt_cues": 17,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 88,
+   "desc_bytes": 2471,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.937,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.918,
+   "cover_ok": true,
+   "mp4_sha256": "045a428eb1d37a903871d88756ee76791e5705f27703343b3766943316014b91",
+   "jpg_sha256": "402bf8f0864b83a9d187f816242a77dc2e912a3b2fa062d1fc9431edd8c21a78",
+   "srt_sha256": "45c792bd48cb726ab4618aabfc6b0bad618b751060e819025ad8930b783a5164",
+   "pass": true
+  },
+  {
+   "slug": "umhlanga-stabilizing-repair-cream-short",
+   "domain": "dermatology.durban",
+   "format": "short",
+   "product": "stabilizing repair cream",
+   "w": 2160,
+   "h": 3840,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 31.333333,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.37,
+   "true_peak": -1.48,
+   "loudness_ok": true,
+   "srt_cues": 10,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 79,
+   "desc_bytes": 1215,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.959,
+   "packshot_ok": true,
+   "cover_frame_stable": true,
+   "cover_packshot_match": 0.922,
+   "cover_ok": true,
+   "mp4_sha256": "49b473b90c7644815f03e0986b45ca933dd8e68cfa90cb0fc9d5f305e96efdbc",
+   "jpg_sha256": "6a2893382e8d8fd13c2a7309faf27038c83cf70a93bdb31fe8bbd1510ac0e451",
+   "srt_sha256": "2b34977ddf1b9ed8f263419aabafdbcbdcbc891491b0dfd38c9cc7c78a003c36",
+   "pass": true
+  },
+  {
+   "slug": "capetown-compare-multivitamin-power-firm-30ml",
+   "domain": "dermatology.capetown",
+   "format": "video",
+   "product": "multivitamin power firm",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 105.1,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.43,
+   "true_peak": -1.36,
+   "loudness_ok": true,
+   "srt_cues": 32,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 88,
+   "desc_bytes": 3838,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.984,
+   "packshot_ok": true,
+   "mp4_sha256": "ddcc20493fe7cbd46932d488b97f3b4386e580103657e5d9a9db34cf690d7ce9",
+   "jpg_sha256": "b9a23453136ddeace91794f5e55207d4eedbe013f60a1016b1682b055b5abc58",
+   "srt_sha256": "f82473ccbb5898b9f06fce4f93a5d8c57f86e4d37c59f40b4b9757cfb4ec5d59",
+   "pass": true
+  },
+  {
+   "slug": "westville-the-body-reset-set-2-full-size",
+   "domain": "skincare.durban",
+   "format": "video",
+   "product": "the body reset set (2 full-size)",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 67.412,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.2,
+   "true_peak": -1.39,
+   "loudness_ok": true,
+   "srt_cues": 19,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 94,
+   "desc_bytes": 2309,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.938,
+   "packshot_ok": true,
+   "mp4_sha256": "b85ec4c0fa9b992a00b604f968a223aad217857c73bb6c6e81658f755593aca4",
+   "jpg_sha256": "c9915e93067e579ac6256168cac82bc382f94520daa1dc48e9431f09a20a1251",
+   "srt_sha256": "36c70635b7126ee3614f49de6b7de09b0c8a73f6a91721e8bafbb7a7ed2a0ea8",
+   "pass": true
+  },
+  {
+   "slug": "rosebank-breakout-biotic-moisturiser",
+   "domain": "skincare.joburg",
+   "format": "video",
+   "product": "breakout biotic moisturiser",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 70.138,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.21,
+   "true_peak": -1.43,
+   "loudness_ok": true,
+   "srt_cues": 17,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 82,
+   "desc_bytes": 2117,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.893,
+   "packshot_ok": true,
+   "mp4_sha256": "bbed5d5934aa1c70c40c2c9e7b8cc9f12887a39ce09ea61f3af522e675db03d9",
+   "jpg_sha256": "1ea53d76dbec4ba38a10fe735b192f1726a6ec854eb0a94a036c7542151c56f1",
+   "srt_sha256": "f6111818e7ba9399c81f23f60b66835d1ee7bd3c7105f57fa004010bee1ab5f5",
+   "pass": true
+  },
+  {
+   "slug": "midrand-expert-barrier-repair-set-3-travel-size",
+   "domain": "dermatologist.joburg",
+   "format": "video",
+   "product": "expert barrier repair set (3 travel-size)",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 57.845,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.37,
+   "true_peak": -1.96,
+   "loudness_ok": true,
+   "srt_cues": 19,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 88,
+   "desc_bytes": 2404,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.898,
+   "packshot_ok": true,
+   "mp4_sha256": "3bca04e6e8ef5ad36dadf126074845927314e3b717651765519a41f99c73b5f9",
+   "jpg_sha256": "35372cacf0e888c3447d19894af9dae8356dda402e9fb836e1235f7fcdde1148",
+   "srt_sha256": "4ab587816e96dc45c51ca1314b84b36e1920836d2a5aeb0c4b1ff2f2d77cb2ed",
+   "pass": true
+  },
+  {
+   "slug": "bedfordview-pro-collagen-banking-serum-59mljumbo",
+   "domain": "dermatology.joburg",
+   "format": "video",
+   "product": "pro-collagen banking serum",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 96.233333,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.24,
+   "true_peak": -1.95,
+   "loudness_ok": true,
+   "srt_cues": 19,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 74,
+   "desc_bytes": 2147,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.963,
+   "packshot_ok": true,
+   "mp4_sha256": "4c6202b729a11af5052093809d3ce3459555a8c931c4e79bac906ea60dbd19a7",
+   "jpg_sha256": "574fae207dba2096bc2ccc1453c5a93b6b849c9f18e98ff05cecb26a80d6943e",
+   "srt_sha256": "88dc19f39ec480edf95e524e18d7beccbf4ae17d6ae738835f1ef9032abba17f",
+   "pass": true
+  },
+  {
+   "slug": "umhlanga-daily-brightness-boosters-kit",
+   "domain": "dermatology.durban",
+   "format": "video",
+   "product": "daily brightness boosters kit",
+   "w": 3840,
+   "h": 2160,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "fps": "30/1",
+   "duration": 99.826,
+   "audio_rate": "48000",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "streams": 2,
+   "size_ok": true,
+   "streams_ok": true,
+   "duration_ok": true,
+   "lufs": -14.34,
+   "true_peak": -1.39,
+   "loudness_ok": true,
+   "srt_cues": 25,
+   "srt_ok": true,
+   "product_in_title": true,
+   "product_spoken": true,
+   "american_english_ok": true,
+   "commission_description_only": true,
+   "title_len": 86,
+   "desc_bytes": 3623,
+   "meta_ok": true,
+   "thumb_size": [
+    1280,
+    720
+   ],
+   "packshot_match": 0.946,
+   "packshot_ok": true,
+   "mp4_sha256": "925fcefdb4de57965298fa904154a9ab50e13ee3fe82f347ff6f4facf262ed56",
+   "jpg_sha256": "e83f57deb2aba9daf8ea0d589439db13ee0ba56b8876f8c9c7bfe04a0f7e197b",
+   "srt_sha256": "cebc748d88b56c1d95345c1e9fecf9fbf54a3953a4e60813b023477bc499d2f9",
+   "pass": true
+  }
+ ],
+ "pairs": [
+  {
+   "a": "capetown-buy-prisma-protect-spf30-short",
+   "b": "westville-stabilizing-repair-face-body-serum-short",
+   "thumb_dist": 80,
+   "frame_dist": 48
+  },
+  {
+   "a": "capetown-buy-prisma-protect-spf30-short",
+   "b": "rosebank-phyto-nature-lifting-eye-cream-15ml-short",
+   "thumb_dist": 71,
+   "frame_dist": 51
+  },
+  {
+   "a": "capetown-buy-prisma-protect-spf30-short",
+   "b": "midrand-hyaluronic-ceramide-mist-short",
+   "thumb_dist": 63,
+   "frame_dist": 70
+  },
+  {
+   "a": "capetown-buy-prisma-protect-spf30-short",
+   "b": "bedfordview-powerbright-dark-spot-peel-50ml-short",
+   "thumb_dist": 74,
+   "frame_dist": 51
+  },
+  {
+   "a": "capetown-buy-prisma-protect-spf30-short",
+   "b": "umhlanga-stabilizing-repair-cream-short",
+   "thumb_dist": 53,
+   "frame_dist": 53
+  },
+  {
+   "a": "capetown-buy-prisma-protect-spf30-short",
+   "b": "capetown-compare-multivitamin-power-firm-30ml",
+   "thumb_dist": 124,
+   "frame_dist": 91
+  },
+  {
+   "a": "capetown-buy-prisma-protect-spf30-short",
+   "b": "westville-the-body-reset-set-2-full-size",
+   "thumb_dist": 91,
+   "frame_dist": 131
+  },
+  {
+   "a": "capetown-buy-prisma-protect-spf30-short",
+   "b": "rosebank-breakout-biotic-moisturiser",
+   "thumb_dist": 69,
+   "frame_dist": 132
+  },
+  {
+   "a": "capetown-buy-prisma-protect-spf30-short",
+   "b": "midrand-expert-barrier-repair-set-3-travel-size",
+   "thumb_dist": 146,
+   "frame_dist": 115
+  },
+  {
+   "a": "capetown-buy-prisma-protect-spf30-short",
+   "b": "bedfordview-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 65,
+   "frame_dist": 52
+  },
+  {
+   "a": "capetown-buy-prisma-protect-spf30-short",
+   "b": "umhlanga-daily-brightness-boosters-kit",
+   "thumb_dist": 65,
+   "frame_dist": 60
+  },
+  {
+   "a": "westville-stabilizing-repair-face-body-serum-short",
+   "b": "rosebank-phyto-nature-lifting-eye-cream-15ml-short",
+   "thumb_dist": 83,
+   "frame_dist": 57
+  },
+  {
+   "a": "westville-stabilizing-repair-face-body-serum-short",
+   "b": "midrand-hyaluronic-ceramide-mist-short",
+   "thumb_dist": 77,
+   "frame_dist": 66
+  },
+  {
+   "a": "westville-stabilizing-repair-face-body-serum-short",
+   "b": "bedfordview-powerbright-dark-spot-peel-50ml-short",
+   "thumb_dist": 80,
+   "frame_dist": 51
+  },
+  {
+   "a": "westville-stabilizing-repair-face-body-serum-short",
+   "b": "umhlanga-stabilizing-repair-cream-short",
+   "thumb_dist": 77,
+   "frame_dist": 51
+  },
+  {
+   "a": "westville-stabilizing-repair-face-body-serum-short",
+   "b": "capetown-compare-multivitamin-power-firm-30ml",
+   "thumb_dist": 118,
+   "frame_dist": 88
+  },
+  {
+   "a": "westville-stabilizing-repair-face-body-serum-short",
+   "b": "westville-the-body-reset-set-2-full-size",
+   "thumb_dist": 85,
+   "frame_dist": 110
+  },
+  {
+   "a": "westville-stabilizing-repair-face-body-serum-short",
+   "b": "rosebank-breakout-biotic-moisturiser",
+   "thumb_dist": 85,
+   "frame_dist": 125
+  },
+  {
+   "a": "westville-stabilizing-repair-face-body-serum-short",
+   "b": "midrand-expert-barrier-repair-set-3-travel-size",
+   "thumb_dist": 140,
+   "frame_dist": 112
+  },
+  {
+   "a": "westville-stabilizing-repair-face-body-serum-short",
+   "b": "bedfordview-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 91,
+   "frame_dist": 46
+  },
+  {
+   "a": "westville-stabilizing-repair-face-body-serum-short",
+   "b": "umhlanga-daily-brightness-boosters-kit",
+   "thumb_dist": 85,
+   "frame_dist": 66
+  },
+  {
+   "a": "rosebank-phyto-nature-lifting-eye-cream-15ml-short",
+   "b": "midrand-hyaluronic-ceramide-mist-short",
+   "thumb_dist": 64,
+   "frame_dist": 73
+  },
+  {
+   "a": "rosebank-phyto-nature-lifting-eye-cream-15ml-short",
+   "b": "bedfordview-powerbright-dark-spot-peel-50ml-short",
+   "thumb_dist": 85,
+   "frame_dist": 64
+  },
+  {
+   "a": "rosebank-phyto-nature-lifting-eye-cream-15ml-short",
+   "b": "umhlanga-stabilizing-repair-cream-short",
+   "thumb_dist": 64,
+   "frame_dist": 66
+  },
+  {
+   "a": "rosebank-phyto-nature-lifting-eye-cream-15ml-short",
+   "b": "capetown-compare-multivitamin-power-firm-30ml",
+   "thumb_dist": 143,
+   "frame_dist": 99
+  },
+  {
+   "a": "rosebank-phyto-nature-lifting-eye-cream-15ml-short",
+   "b": "westville-the-body-reset-set-2-full-size",
+   "thumb_dist": 88,
+   "frame_dist": 120
+  },
+  {
+   "a": "rosebank-phyto-nature-lifting-eye-cream-15ml-short",
+   "b": "rosebank-breakout-biotic-moisturiser",
+   "thumb_dist": 84,
+   "frame_dist": 123
+  },
+  {
+   "a": "rosebank-phyto-nature-lifting-eye-cream-15ml-short",
+   "b": "midrand-expert-barrier-repair-set-3-travel-size",
+   "thumb_dist": 147,
+   "frame_dist": 105
+  },
+  {
+   "a": "rosebank-phyto-nature-lifting-eye-cream-15ml-short",
+   "b": "bedfordview-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 66,
+   "frame_dist": 47
+  },
+  {
+   "a": "rosebank-phyto-nature-lifting-eye-cream-15ml-short",
+   "b": "umhlanga-daily-brightness-boosters-kit",
+   "thumb_dist": 70,
+   "frame_dist": 49
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-short",
+   "b": "bedfordview-powerbright-dark-spot-peel-50ml-short",
+   "thumb_dist": 69,
+   "frame_dist": 55
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-short",
+   "b": "umhlanga-stabilizing-repair-cream-short",
+   "thumb_dist": 60,
+   "frame_dist": 81
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-short",
+   "b": "capetown-compare-multivitamin-power-firm-30ml",
+   "thumb_dist": 131,
+   "frame_dist": 88
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-short",
+   "b": "westville-the-body-reset-set-2-full-size",
+   "thumb_dist": 90,
+   "frame_dist": 115
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-short",
+   "b": "rosebank-breakout-biotic-moisturiser",
+   "thumb_dist": 82,
+   "frame_dist": 126
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-short",
+   "b": "midrand-expert-barrier-repair-set-3-travel-size",
+   "thumb_dist": 151,
+   "frame_dist": 113
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-short",
+   "b": "bedfordview-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 76,
+   "frame_dist": 62
+  },
+  {
+   "a": "midrand-hyaluronic-ceramide-mist-short",
+   "b": "umhlanga-daily-brightness-boosters-kit",
+   "thumb_dist": 90,
+   "frame_dist": 78
+  },
+  {
+   "a": "bedfordview-powerbright-dark-spot-peel-50ml-short",
+   "b": "umhlanga-stabilizing-repair-cream-short",
+   "thumb_dist": 73,
+   "frame_dist": 66
+  },
+  {
+   "a": "bedfordview-powerbright-dark-spot-peel-50ml-short",
+   "b": "capetown-compare-multivitamin-power-firm-30ml",
+   "thumb_dist": 122,
+   "frame_dist": 95
+  },
+  {
+   "a": "bedfordview-powerbright-dark-spot-peel-50ml-short",
+   "b": "westville-the-body-reset-set-2-full-size",
+   "thumb_dist": 91,
+   "frame_dist": 121
+  },
+  {
+   "a": "bedfordview-powerbright-dark-spot-peel-50ml-short",
+   "b": "rosebank-breakout-biotic-moisturiser",
+   "thumb_dist": 91,
+   "frame_dist": 123
+  },
+  {
+   "a": "bedfordview-powerbright-dark-spot-peel-50ml-short",
+   "b": "midrand-expert-barrier-repair-set-3-travel-size",
+   "thumb_dist": 138,
+   "frame_dist": 118
+  },
+  {
+   "a": "bedfordview-powerbright-dark-spot-peel-50ml-short",
+   "b": "bedfordview-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 51,
+   "frame_dist": 63
+  },
+  {
+   "a": "bedfordview-powerbright-dark-spot-peel-50ml-short",
+   "b": "umhlanga-daily-brightness-boosters-kit",
+   "thumb_dist": 75,
+   "frame_dist": 75
+  },
+  {
+   "a": "umhlanga-stabilizing-repair-cream-short",
+   "b": "capetown-compare-multivitamin-power-firm-30ml",
+   "thumb_dist": 129,
+   "frame_dist": 102
+  },
+  {
+   "a": "umhlanga-stabilizing-repair-cream-short",
+   "b": "westville-the-body-reset-set-2-full-size",
+   "thumb_dist": 90,
+   "frame_dist": 118
+  },
+  {
+   "a": "umhlanga-stabilizing-repair-cream-short",
+   "b": "rosebank-breakout-biotic-moisturiser",
+   "thumb_dist": 60,
+   "frame_dist": 133
+  },
+  {
+   "a": "umhlanga-stabilizing-repair-cream-short",
+   "b": "midrand-expert-barrier-repair-set-3-travel-size",
+   "thumb_dist": 149,
+   "frame_dist": 110
+  },
+  {
+   "a": "umhlanga-stabilizing-repair-cream-short",
+   "b": "bedfordview-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 68,
+   "frame_dist": 67
+  },
+  {
+   "a": "umhlanga-stabilizing-repair-cream-short",
+   "b": "umhlanga-daily-brightness-boosters-kit",
+   "thumb_dist": 70,
+   "frame_dist": 73
+  },
+  {
+   "a": "capetown-compare-multivitamin-power-firm-30ml",
+   "b": "westville-the-body-reset-set-2-full-size",
+   "thumb_dist": 117,
+   "frame_dist": 122
+  },
+  {
+   "a": "capetown-compare-multivitamin-power-firm-30ml",
+   "b": "rosebank-breakout-biotic-moisturiser",
+   "thumb_dist": 131,
+   "frame_dist": 118
+  },
+  {
+   "a": "capetown-compare-multivitamin-power-firm-30ml",
+   "b": "midrand-expert-barrier-repair-set-3-travel-size",
+   "thumb_dist": 104,
+   "frame_dist": 116
+  },
+  {
+   "a": "capetown-compare-multivitamin-power-firm-30ml",
+   "b": "bedfordview-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 135,
+   "frame_dist": 86
+  },
+  {
+   "a": "capetown-compare-multivitamin-power-firm-30ml",
+   "b": "umhlanga-daily-brightness-boosters-kit",
+   "thumb_dist": 143,
+   "frame_dist": 105
+  },
+  {
+   "a": "westville-the-body-reset-set-2-full-size",
+   "b": "rosebank-breakout-biotic-moisturiser",
+   "thumb_dist": 88,
+   "frame_dist": 121
+  },
+  {
+   "a": "westville-the-body-reset-set-2-full-size",
+   "b": "midrand-expert-barrier-repair-set-3-travel-size",
+   "thumb_dist": 135,
+   "frame_dist": 64
+  },
+  {
+   "a": "westville-the-body-reset-set-2-full-size",
+   "b": "bedfordview-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 96,
+   "frame_dist": 111
+  },
+  {
+   "a": "westville-the-body-reset-set-2-full-size",
+   "b": "umhlanga-daily-brightness-boosters-kit",
+   "thumb_dist": 94,
+   "frame_dist": 113
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser",
+   "b": "midrand-expert-barrier-repair-set-3-travel-size",
+   "thumb_dist": 149,
+   "frame_dist": 117
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser",
+   "b": "bedfordview-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 84,
+   "frame_dist": 90
+  },
+  {
+   "a": "rosebank-breakout-biotic-moisturiser",
+   "b": "umhlanga-daily-brightness-boosters-kit",
+   "thumb_dist": 90,
+   "frame_dist": 106
+  },
+  {
+   "a": "midrand-expert-barrier-repair-set-3-travel-size",
+   "b": "bedfordview-pro-collagen-banking-serum-59mljumbo",
+   "thumb_dist": 137,
+   "frame_dist": 99
+  },
+  {
+   "a": "midrand-expert-barrier-repair-set-3-travel-size",
+   "b": "umhlanga-daily-brightness-boosters-kit",
+   "thumb_dist": 145,
+   "frame_dist": 103
+  },
+  {
+   "a": "bedfordview-pro-collagen-banking-serum-59mljumbo",
+   "b": "umhlanga-daily-brightness-boosters-kit",
+   "thumb_dist": 74,
+   "frame_dist": 66
+  }
+ ]
+}
