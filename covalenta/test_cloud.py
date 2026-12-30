@@ -153,8 +153,12 @@ class Workflows(unittest.TestCase):
 
     def test_daily_run_hands_the_registration_to_the_wrapper(self):
         y = (self.ROOT / 'covalenta.yml').read_text()
-        self.assertIn('COVALENTA_YOUTUBE_OAUTH: ${{ secrets.COVALENTA_YOUTUBE_OAUTH }}', y)
-        self.assertIn('python covalenta/upload.py media --max-uploads 4 --dirs covalenta', y)
+        before, publish = y.split('  publish:', 1)
+        self.assertNotIn('id-token: write', before)
+        self.assertIn('id-token: write', publish)
+        self.assertIn('python covalenta/upload.py --cloud-broker media --max-uploads 4 --dirs covalenta', publish)
+        self.assertIn('covalenta/stage.py --waiting --cloud-broker media', publish)
+        self.assertNotIn('YT_SK_CLIENT_SECRET:', y)
         self.assertNotIn('python skincare-daily/yt_publish.py', y)
         self.assertIn('covalenta/test_cloud.py', y)
 

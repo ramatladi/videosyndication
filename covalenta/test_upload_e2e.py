@@ -24,7 +24,7 @@ class Fake(T.Fake):
         return super().do_POST()
 
 
-def main(immediate=False):
+def main(immediate=False, broker=False):
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Fake); T.PORT = srv.server_port
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{T.PORT}'
@@ -58,7 +58,12 @@ def main(immediate=False):
     # This is a sandbox subprocess. Real Actions mask directives intentionally contain
     # the synthetic values on stdout; test_cloud.py verifies that masking separately.
     env.pop('GITHUB_ACTIONS', None)
-    cmd = [sys.executable, str(HERE / 'upload.py'), media]
+    if broker:
+        from broker import run_env
+        env = run_env(env, 'ya29.tok-COVALENTA')
+        cmd = [sys.executable, str(HERE.parent / 'skincare-daily' / 'yt_publish.py'), media]
+    else:
+        cmd = [sys.executable, str(HERE / 'upload.py'), media]
     if immediate:
         # Reject invalid or short slugs, and prove no network upload on wrong ID/bad args.
         for arg in (f'cov-{day}-short', f'cov-{day}-video,vra901', 'cov-2026-02-30-video'):
@@ -70,8 +75,11 @@ def main(immediate=False):
     out = subprocess.run(cmd + args, env=env, capture_output=True, text=True)
     print(out.stdout[-1500:], out.stderr[-1500:])
     assert out.returncode == 0, 'publisher run failed'
-    assert SEEN and all(s['client_id'] == 'covalenta-web-client' and s['client_secret'] == 'GOCSPX-covalenta-demo'
-                        and s['refresh_token'] == 'COVALENTA' for s in SEEN), SEEN   # dedicated registration only
+    if broker:
+        assert not SEEN, 'Broker token must not call the refresh endpoint'
+    else:
+        assert SEEN and all(s['client_id'] == 'covalenta-web-client' and s['client_secret'] == 'GOCSPX-covalenta-demo'
+                            and s['refresh_token'] == 'COVALENTA' for s in SEEN), SEEN
     vids = list(T.STATE['videos'].values())
     assert [v['who'] for v in vids] == ['COVALENTA'] * (1 if immediate else 2) and T.CH['COVALENTA'] == COV, vids
     if immediate:
@@ -82,7 +90,7 @@ def main(immediate=False):
         assert all(v['status']['privacyStatus'] == 'private' and v['status']['publishAt'] for v in vids), vids
     T.sh('git', 'fetch', '-q', 'origin', cwd=media)
     blob = subprocess.run(['git', 'log', '-p', 'origin/media'], cwd=media, capture_output=True, text=True).stdout
-    for secret in ('GOCSPX-covalenta-demo', 'covalenta-web-client', 'GOCSPX-shared-demo'):
+    for secret in ('GOCSPX-covalenta-demo', 'covalenta-web-client', 'GOCSPX-shared-demo', 'ya29.tok-COVALENTA'):
         assert secret not in blob and secret not in out.stdout and secret not in out.stderr, secret
     L = {r['manifest_slug']: r for r in json.loads((Path(media) / 'covalenta' / day / 'receipt-ledger.json').read_text())['items']}
     if immediate:
@@ -95,4 +103,4 @@ def main(immediate=False):
 
 
 if __name__ == '__main__':
-    main(immediate='--immediate' in sys.argv[1:])
+    main(immediate='--immediate' in sys.argv[1:], broker='--broker' in sys.argv[1:])

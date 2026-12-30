@@ -86,17 +86,32 @@ jobs:
             [ "$pushed" = yes ] || { echo "::error::could not push the staged items to media"; exit 1; }
           fi
           exit $status
-      - name: Upload what is ready
-        if: ${{ !cancelled() }}
+  publish:
+    needs: daily
+    if: ${{ always() && !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Checkout only Covalenta staged media
         env:
-          YT_SK_CLIENT_ID: ${{ secrets.YT_SK_CLIENT_ID }}
-          YT_SK_CLIENT_SECRET: ${{ secrets.YT_SK_CLIENT_SECRET }}
-          YT_SK_REFRESH_COVALENTA: ${{ secrets.YT_SK_REFRESH_COVALENTA }}
-          YT_SK_CHANNEL_COVALENTA: ${{ secrets.YT_SK_CHANNEL_COVALENTA }}
-          # Covalenta's own registration (covalenta/CONNECT.md); when present, covalenta/upload.py uses it for this run only.
-          COVALENTA_YOUTUBE_OAUTH: ${{ secrets.COVALENTA_YOUTUBE_OAUTH }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --filter=blob:none --no-checkout -b media "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" media
+          cd media
+          git sparse-checkout set --no-cone '/covalenta/'
+          git checkout -q media
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Upload what is ready
         run: |
           # Nothing waiting means no call to YouTube, which spares the allowance all channels share.
-          left="$(python covalenta/stage.py --waiting media)"   # fails, saying why, when videos wait and the channel is not signed in
+          left="$(python covalenta/stage.py --waiting --cloud-broker media)"   # broker validates consent only if an upload is needed
           [ "$left" = true ] || { echo "Nothing is waiting to be uploaded."; exit 0; }
-          python covalenta/upload.py media --max-uploads 4 --dirs covalenta --since "$(TZ=Africa/Johannesburg date +%F)"
+          python covalenta/upload.py --cloud-broker media --max-uploads 4 --dirs covalenta --since "$(TZ=Africa/Johannesburg date +%F)"

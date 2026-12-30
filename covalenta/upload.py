@@ -35,9 +35,18 @@ def environment(env):
 
 def main(argv):
     try:
-        env, values = environment(os.environ)
+        if argv and argv[0] == '--cloud-broker':
+            from broker import loan, run_env
+            argv = argv[1:]
+            # This invocation has no other channel's credentials or token acquisition authority.
+            token = loan()
+            env, values = run_env(os.environ, token), [token]
+        else:
+            env, values = environment(os.environ)
     except Blocked as exc:
         sys.exit(f'::error::Covalenta registration not usable: {exc}. Nothing uploaded.')
+    except Exception:
+        sys.exit('::error::Covalenta cloud registration could not be verified. Nothing uploaded.')
     if os.environ.get('GITHUB_ACTIONS') == 'true':
         for v in values:
             print(f'::add-mask::{v}', flush=True)
