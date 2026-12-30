@@ -1,0 +1,91 @@
+{
+ "format": "short",
+ "incident": "wannacry-nhs-2017",
+ "field": "Incident reconstruction",
+ "title": "The fix came first",
+ "cold_open": true,
+ "seo_title": "This attack had a fix for 59 days",
+ "thumb": {
+  "text": "THE FIX CAME FIRST"
+ },
+ "summary": "The WannaCry attack that hit the NHS in 2017 used a hole Microsoft had already fixed 59 days earlier. A 3D reconstruction from the official audit, and three controls that help.",
+ "keywords": [
+  "WannaCry attack",
+  "ransomware explained",
+  "NHS cyber attack 2017",
+  "patch management",
+  "cybersecurity lessons",
+  "network segmentation"
+ ],
+ "scenes": [
+  {
+   "type": "runway",
+   "status": "confirmed",
+   "source": "Microsoft MS17-010; National Audit Office",
+   "say": "This attack had a fix for fifty-nine days. Microsoft closed the hole in supported Windows on the fourteenth of March, twenty seventeen. On the twelfth of May, ransomware called WannaCry came through it.",
+   "cues": [
+    "fifty-nine days",
+    "fourteenth of March",
+    "twelfth of May",
+    "came through"
+   ]
+  },
+  {
+   "type": "trusts",
+   "status": "confirmed",
+   "source": "National Audit Office, 2018",
+   "say": "In England, it hit the health service. At least eighty of two hundred and thirty-six N H S trusts were affected. Thirty-four were infected, and locked out of devices.",
+   "cues": [
+    "In England",
+    "At least eighty",
+    "Thirty-four"
+   ]
+  },
+  {
+   "type": "way_in",
+   "status": "confirmed",
+   "source": "NHS CIO review, 2018; US-CERT TA17-132A",
+   "say": "The likely way in was not an email. It was probably Windows file sharing, left open to the internet. From there, the worm could copy itself to other unpatched machines. No click needed.",
+   "cues": [
+    "not an email",
+    "Windows file sharing",
+    "open to the internet",
+    "copy itself"
+   ]
+  },
+  {
+   "type": "what_if",
+   "status": "whatif",
+   "source": "Our simulation: 400 runs, invented network",
+   "say": "Here is a what-if, from our own simulation. In an invented network with nothing patched, all two hundred and forty machines lock. Patch eighty-five percent, and on average about ten do. Wall off each department too, and it is about four.",
+   "cues": [
+    "what-if",
+    "nothing patched",
+    "Patch eighty-five percent",
+    "Wall off",
+    "about four"
+   ]
+  },
+  {
+   "type": "actions",
+   "status": "guidance",
+   "source": "NIST SP 800-40r4; CISA; ISO/IEC 27001",
+   "say": "So patch critical flaws fast. Close file sharing to the internet. And divide your network. The update was ready. It just had not been installed everywhere.",
+   "cues": [
+    "patch critical",
+    "Close file sharing",
+    "divide your network"
+   ]
+  }
+ ],
+ "outro_say": "Follow Quantum Cybersecurity for the next incident, rebuilt from the evidence.",
+ "rev": 1,
+ "source_links": [
+  "NAO: https://nao.org.uk/wp-content/uploads/2017/10/Investigation-WannaCry-cyber-attack-and-the-NHS.pdf",
+  "NHS CIO: https://www.england.nhs.uk/wp-content/uploads/2018/02/lessons-learned-review-wannacry-ransomware-cyber-attack-cio-review.pdf",
+  "Microsoft: https://learn.microsoft.com/security-updates/securitybulletins/2017/ms17-010",
+  "CISA: https://www.cisa.gov/stopransomware",
+  "NIST: https://doi.org/10.6028/NIST.SP.800-40r4",
+  "US-CERT: https://www.cisa.gov/ncas/alerts/TA17-132A"
+ ]
+}
