@@ -22,6 +22,7 @@ class Broker(unittest.TestCase):
             self.assertEqual(broker.loan(ENV),TOKEN)
             self.assertIn('audience=urn%3Aroyal-rs%3Ayoutube%3Acovalenta',h.call_args_list[0].args[1])
             self.assertEqual(h.call_args_list[1].args[1],broker.BROKER)
+            self.assertEqual(h.call_args_list[1].args[2]['User-Agent'],broker.AGENT)
             i.assert_called_once_with(TOKEN)
     def test_fail_closed(self):
         for env in ({},{**ENV,'ACTIONS_ID_TOKEN_REQUEST_URL':'https://pipelines.actions.githubusercontent.com.evil.test/'},{**ENV,'ACTIONS_ID_TOKEN_REQUEST_URL':'http://pipelines.actions.githubusercontent.com/request'}):

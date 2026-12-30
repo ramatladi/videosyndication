@@ -14,6 +14,9 @@ from channel import CHANNEL, HANDLE, Blocked, http, identity, require  # noqa: E
 
 BROKER = 'https://acne-youtube-automation.ramatladi-mphela.workers.dev/covalenta/token'
 AUD = 'urn:royal-rs:youtube:covalenta'
+# workers.dev answers Python's default User-Agent with 403 (Cloudflare error 1010) before the Worker runs, so name this client:
+# https://developers.cloudflare.com/workers/configuration/routing/workers-dev/
+AGENT = 'covalenta-publisher/1.0 (+https://github.com/ramatladi/videosyndication)'
 SAFE_TOKEN = re.compile(r'[A-Za-z0-9_.~-]{20,16000}\Z')
 
 
@@ -32,7 +35,8 @@ def loan(env=None):
     require(status == 200, f'GitHub OIDC request failed (HTTP {status})')
     assertion = json.loads(raw).get('value')
     require(isinstance(assertion, str) and SAFE_TOKEN.fullmatch(assertion), 'GitHub OIDC assertion unavailable')
-    status, _, raw = http('POST', BROKER, {'Authorization': 'Bearer ' + assertion, 'Content-Type': 'application/json'}, b'{}')
+    status, _, raw = http('POST', BROKER, {'Authorization': 'Bearer ' + assertion, 'Content-Type': 'application/json',
+                                           'User-Agent': AGENT}, b'{}')
     if status == 403:
         check = _.get('X-Covalenta-Auth-Check', '')
         allowed = {'request','decode','header','clock','jwks-fetch','jwks-match','key-import','signature'}
