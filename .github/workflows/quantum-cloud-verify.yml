@@ -17,4 +17,5 @@ jobs:
         run: |
           node --check acnemedicine/cloudflare/quantum-route.mjs
           node --check acnemedicine/cloudflare/quantum-queue.mjs
+          python3 -m unittest discover -s quantum-cybersecurity -p 'test_stage_source.py'
           node --test quantum-cybersecurity/quantum-route.test.mjs quantum-cybersecurity/quantum-queue.test.mjs
