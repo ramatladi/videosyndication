@@ -134,21 +134,30 @@ class Channel:
         self.handle, self.key = handle, key
         self.channel_id = os.environ.get(f'YT_SK_CHANNEL_{key}', '').strip()
         self.refresh = os.environ.get(f'YT_SK_REFRESH_{key}', '').strip()
+        self.access = (os.environ.get('YT_SK_ACCESS_COVALENTA', '').strip()
+                       if handle == '@CovalentaGlobal' and key == 'COVALENTA' else '')
         self._token, self._uploads, self._titles = None, None, None
         self.thumbnail_refused, self.hint = False, ''
 
     def ready(self):
+        if self.access:
+            return self.channel_id == 'UCDzutTIwngH6L7mmPuYSjPA'
         return bool(self.channel_id and self.refresh and os.environ.get('YT_SK_CLIENT_ID')
                     and os.environ.get('YT_SK_CLIENT_SECRET'))
 
     def token(self):
         if self._token:
             return self._token
-        body = urllib.parse.urlencode({'client_id': os.environ['YT_SK_CLIENT_ID'],
-                                       'client_secret': os.environ['YT_SK_CLIENT_SECRET'],
-                                       'refresh_token': self.refresh, 'grant_type': 'refresh_token'}).encode()
-        _, _, raw = req('POST', TOKEN_URL, body, {'Content-Type': 'application/x-www-form-urlencoded'})
-        tok = json.loads(raw).get('access_token')
+        if self.access:
+            if self.channel_id != 'UCDzutTIwngH6L7mmPuYSjPA':
+                raise Fail('Covalenta cloud access cannot be used for any other channel')
+            tok = self.access
+        else:
+            body = urllib.parse.urlencode({'client_id': os.environ['YT_SK_CLIENT_ID'],
+                                           'client_secret': os.environ['YT_SK_CLIENT_SECRET'],
+                                           'refresh_token': self.refresh, 'grant_type': 'refresh_token'}).encode()
+            _, _, raw = req('POST', TOKEN_URL, body, {'Content-Type': 'application/x-www-form-urlencoded'})
+            tok = json.loads(raw).get('access_token')
         if not tok:
             raise Fail('token endpoint returned no access_token')
         _secrets_seen.add(tok)

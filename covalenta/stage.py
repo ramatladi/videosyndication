@@ -74,13 +74,13 @@ def make(day, role, plan_path, ddir):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('media'); ap.add_argument('--date'); ap.add_argument('--waiting', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('media'); ap.add_argument('--date'); ap.add_argument('--waiting', action='store_true'); ap.add_argument('--cloud-broker', action='store_true')
     a = ap.parse_args()
     if a.waiting:
         # 26-28 Dec 2026: green runs, nothing published. Signed in = the dedicated registration (covalenta/connect.py, from
         # Google Cloud Shell) or the shared upload app's YT_SK_REFRESH_COVALENTA.
         signed_in = os.environ.get('COVALENTA_YOUTUBE_OAUTH', '').strip() or os.environ.get('YT_SK_REFRESH_COVALENTA', '').strip()
-        if (left := waiting(a.media)) and not signed_in:
+        if (left := waiting(a.media)) and not (signed_in or a.cloud_broker):
             sys.exit(f'::error::{HANDLE} is not signed in, so the videos that are ready cannot be uploaded. Once, in Google Cloud '
                      'Shell: covalenta/CONNECT.md. Or on a Mac: python3 skincare-daily/yt_auth.py --choose-client COVALENTA --keep-shared-client')
         print('true' if left else 'false'); return

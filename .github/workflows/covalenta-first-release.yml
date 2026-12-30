@@ -5,7 +5,8 @@ on:
   pull_request:
     paths:
       - '.github/workflows/covalenta-first-release.yml'
-      - 'covalenta/test_upload_e2e.py'
+      - 'covalenta/**'
+      - 'acnemedicine/cloudflare/covalenta-route.mjs'
       - 'skincare-daily/yt_publish.py'
   push:
     branches: [main]
@@ -25,9 +26,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - run: |
-          python3 -m unittest covalenta/test_covalenta.py covalenta/test_cloud.py covalenta/test_web_copy.py
+          python3 -m unittest covalenta/test_covalenta.py covalenta/test_cloud.py covalenta/test_web_copy.py covalenta/test_broker.py
+          node --test covalenta/test_worker_route.mjs
           python3 covalenta/test_upload_e2e.py --immediate
           python3 covalenta/test_upload_e2e.py
+          python3 covalenta/test_upload_e2e.py --broker --immediate
+          python3 covalenta/test_upload_e2e.py --broker
           python3 skincare-daily/test_yt_publish.py
   release:
     if: github.event_name != 'pull_request' && github.repository == 'ramatladi/videosyndication' && github.ref == 'refs/heads/main'
@@ -35,14 +39,13 @@ jobs:
     timeout-minutes: 40
     permissions:
       contents: write
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - name: Read-only proof of exact Google identity
-        env:
-          COVALENTA_YOUTUBE_OAUTH: ${{ secrets.COVALENTA_YOUTUBE_OAUTH }}
-        run: python3 -I covalenta/channel.py
+        run: python3 -I covalenta/broker.py
       - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Checkout only Covalenta media metadata
         env:
@@ -55,9 +58,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Immediately publish the single commissioned landscape
-        env:
-          COVALENTA_YOUTUBE_OAUTH: ${{ secrets.COVALENTA_YOUTUBE_OAUTH }}
-        run: python3 covalenta/upload.py media --publish-covalenta-now cov-2026-12-30-video
+        run: python3 covalenta/upload.py --cloud-broker media --publish-covalenta-now cov-2026-12-30-video
       - name: Verify the recorded public video receipt
         run: |
           python3 - <<'PY'
