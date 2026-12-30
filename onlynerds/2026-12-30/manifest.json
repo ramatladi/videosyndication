@@ -167,9 +167,11 @@
    "source_url": "https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf",
    "field": "Engineering",
    "seconds": 221.6,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.031
+   "status": "ready",
+   "review": "passed",
+   "speech_error_rate": 0.031,
+   "review_notes": "Rev 1: note overlap fixed; independent review PASS, all scenes A>=4 C>=4 H>=3; facts match source",
+   "reviewed_at": "2026-12-30T10:14+02:00"
   }
  ]
 }
