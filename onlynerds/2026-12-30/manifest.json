@@ -124,9 +124,11 @@
    "source_url": "https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf",
    "field": "Engineering",
    "seconds": 221.6,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.031
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.031,
+   "review_notes": "scenes 3 and 5: the small note wraps at 4K and covers the caption; fixed in r1",
+   "reviewed_at": "2026-12-30T09:44+02:00"
   }
  ]
 }
