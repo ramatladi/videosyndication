@@ -38,9 +38,11 @@
    "source_url": "https://globalnewsflix.com/f/9476a6394c55d4c3/a-quantum-circuit-calculates-sobel-image-edges",
    "field": "Quantum Technology",
    "seconds": 97.5,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.008
+   "status": "ready",
+   "review": "passed",
+   "speech_error_rate": 0.008,
+   "review_notes": "Independent review PASS: all 7 scenes A>=4 C>=4 H>=4; 0.82/0.90 bars to scale, classic Sobel stated cheaper",
+   "reviewed_at": "2026-12-30T04:41+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -79,9 +81,11 @@
    "source_url": "https://globalnewsflix.com/f/56788700e21adaef/laser-scans-map-all-six-reflecting-surfaces-of-a-radio-telescope",
    "field": "Astronomy & Space",
    "seconds": 216.6,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.028
+   "status": "ready",
+   "review": "passed",
+   "speech_error_rate": 0.028,
+   "review_notes": "Independent review PASS: all 15 scenes A=5 C>=4 H>=3; Ruze curve, 88%/71.9% bars and VLBI delay geometry correct",
+   "reviewed_at": "2026-12-30T04:41+02:00"
   }
  ]
 }
