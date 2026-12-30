@@ -57,7 +57,7 @@
       "uuid": "-2760475650341319810",
       "media": "https://static.metricool.com/planner/202612/7321327-file-12164903262457747560.mp4",
       "provider_status": "PUBLISHED",
-      "provider_id": "https://www.instagram.com/reel/Dhh0zR0vtgc/",
+      "provider_id": "Dhh0zR0vtgc",
       "type": "REEL",
       "auto_publish": true,
       "url": "https://www.instagram.com/reel/Dhh0zR0vtgc/"
@@ -83,11 +83,11 @@
       "disclosed": true,
       "contains_synthetic_media": true,
       "scheduled": "2026-12-29T18:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "video": "p1NJAB7sqQk",
       "url": "https://www.youtube.com/shorts/p1NJAB7sqQk",
       "youtube_verified": true,
-      "privacy": "private",
+      "privacy": "public",
       "publish_at": "2026-12-29T16:00:00Z",
       "upload_status": "processed",
       "sha256": "2da7a270e85981d61eeeed6c94b6bff20b7557edb7adcc82144b5ce33edf012b",
@@ -98,27 +98,29 @@
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-29T18:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "post": 489950098,
       "uuid": "-2647611351665389605",
       "media": "https://static.metricool.com/planner/202612/7321327-file-9601107293678884243.mp4",
-      "provider_status": "PENDING",
-      "provider_id": null,
+      "provider_status": "PUBLISHED",
+      "provider_id": "DhieTyKMIb5",
       "type": "REEL",
-      "auto_publish": true
+      "auto_publish": true,
+      "url": "https://www.instagram.com/reel/DhieTyKMIb5/"
     },
     "tiktok": {
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-29T18:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "post": 489950098,
       "uuid": "-2647611351665389605",
       "media": "https://static.metricool.com/planner/202612/7321327-file-9601107293678884243.mp4",
-      "provider_status": "PENDING",
-      "provider_id": null,
+      "provider_status": "PUBLISHED",
+      "provider_id": "7724758970514132245",
       "auto_add_music": false,
-      "privacy": "PUBLIC_TO_EVERYONE"
+      "privacy": "PUBLIC_TO_EVERYONE",
+      "url": "https://www.tiktok.com/@everythingyouwant_tv/video/7724758970514132245"
     }
   },
   "youtube_check": {
@@ -132,14 +134,14 @@
     "status": "success"
   },
   "youtube_inspection": {
-    "commit": "c55ccca9d10de3d44d5680fd44cba2a6bf76a1c1",
-    "workflow_run": 52527180441,
+    "commit": "d1eb7d1677fe4b95b20ae0b54662256f66a27e3d",
+    "workflow_run": 52756315858,
     "status": "success",
     "upload_performed": false
   },
   "transfer": {
-    "preserved": true,
-    "retired": false,
+    "preserved": false,
+    "retired": true,
     "release": "https://github.com/ramatladi/videosyndication/releases/tag/mirage-mtr087-6bdcecbcd119d926",
     "assets": [
       {
@@ -169,6 +171,6 @@
       }
     ]
   },
-  "last_reconciled_at": "2026-12-29T15:12:00+02:00",
-  "remaining": "Short goes out at 18:00 on 29 December. Confirm its three public links, then move this record to everything-receipts and retire the transfer."
+  "last_reconciled_at": "2026-12-30T15:15:00+02:00",
+  "remaining": "None. All six are public; the transfer is retired with this receipt."
 }
