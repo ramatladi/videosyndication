@@ -1,0 +1,306 @@
+{
+ "format": "long",
+ "kicker": "For professionals",
+ "title": "How to hire your first employee",
+ "thumb": "Ready to hire your first helper?",
+ "icon": "users",
+ "seo_title": "How to Hire Your First Employee: A Small Business Guide",
+ "summary": "How to hire your first employee in the United States: know if you are ready, tell an employee from a contractor, set up your tax number and insurance, write the job, interview fairly, do the first-day paperwork, and help them stay.",
+ "keywords": [
+  "how to hire your first employee",
+  "hiring employees small business",
+  "employee or independent contractor",
+  "first employee checklist",
+  "small business hiring",
+  "contractor business tips",
+  "new hire paperwork"
+ ],
+ "hook": "You are turning down work, because there is only one of you. Maybe it is time to hire. Here is how to bring in your first employee, in the right order.",
+ "scenes": [
+  {
+   "type": "compare",
+   "chapter": "1. Are you ready?",
+   "say": "First, are you ready? One busy week is not a reason to hire. Months of steady work is. And count the full cost, not only the wage. There are payroll taxes, insurance, tools, and the time you will spend teaching.",
+   "params": {
+    "heading": "Is it time to hire?",
+    "left": {
+     "title": "Wait",
+     "good": false,
+     "items": [
+      "One busy week"
+     ],
+     "cues": [
+      "One busy week"
+     ]
+    },
+    "right": {
+     "title": "Ready",
+     "good": true,
+     "items": [
+      "Months of steady work",
+      "You counted the full cost"
+     ],
+     "cues": [
+      "Months of steady work",
+      "the full cost"
+     ]
+    }
+   }
+  },
+  {
+   "type": "hero",
+   "chapter": "2. Employee or contractor?",
+   "say": "Next, a question that gets many small businesses in trouble. Is this person an employee, or an independent contractor? In the United States, you cannot simply pick the cheaper one. It depends on how you really work together.",
+   "params": {
+    "icon": "scales",
+    "around": [
+     "user",
+     "briefcase",
+     "question"
+    ],
+    "text": "Employee, or contractor?",
+    "cue": "an employee, or"
+   }
+  },
+  {
+   "type": "points",
+   "say": "The tax agency, the I.R.S., looks at three things. Do you control how the work is done? Do you control the money side, like how they are paid, and who buys the tools? And what is the relationship, like a contract, benefits, or work that keeps going? If you get it wrong, you can owe employment taxes. So if you are not sure, ask an accountant.",
+   "params": {
+    "heading": "What the IRS looks at",
+    "icon": "magnifying-glass",
+    "tone": "plain",
+    "items": [
+     {
+      "icon": "wrench",
+      "text": "Control of the work",
+      "cue": "control how the work"
+     },
+     {
+      "icon": "coins",
+      "text": "Control of the money side",
+      "cue": "the money side"
+     },
+     {
+      "icon": "handshake",
+      "text": "The relationship",
+      "cue": "the relationship"
+     }
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "3. Set up the basics",
+   "say": "If it is an employee, set up before the first day. You need a federal employer number, called an E.I.N. You may need state and local tax accounts. And in most states, you need workers’ compensation insurance, which covers people who are hurt at work. The rules differ, so check with your state.",
+   "params": {
+    "heading": "Set up before day one",
+    "items": [
+     {
+      "icon": "identification-card",
+      "text": "A federal employer number",
+      "cue": "a federal employer number"
+     },
+     {
+      "icon": "bank",
+      "text": "State tax accounts",
+      "cue": "state and local tax"
+     },
+     {
+      "icon": "umbrella",
+      "text": "Workers’ compensation",
+      "cue": "compensation insurance"
+     }
+    ]
+   }
+  },
+  {
+   "type": "doc",
+   "chapter": "4. Write the job",
+   "say": "Now write the job on one page. What will they do on a normal day? Which skills are a must, and which can you teach? What are the hours? And what is the pay? Some states say you must show the pay range, and it saves everyone time.",
+   "params": {
+    "title": "The job, on one page",
+    "icon": "clipboard-text",
+    "lines": [
+     {
+      "label": "A normal day",
+      "value": "the real tasks",
+      "cue": "a normal day",
+      "mark": ""
+     },
+     {
+      "label": "Skills",
+      "value": "must have, or can teach",
+      "cue": "Which skills",
+      "mark": ""
+     },
+     {
+      "label": "Hours",
+      "value": "clear",
+      "cue": "the hours",
+      "mark": ""
+     },
+     {
+      "label": "Pay",
+      "value": "clear",
+      "cue": "the pay",
+      "mark": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "ask",
+   "chapter": "5. Interview fairly",
+   "say": "In the interview, ask about real work. Tell me about a job that went wrong, and what you did. A good answer has details, and says what they learned. Be careful if everything was always someone else’s fault. Ask every person the same questions, so you can compare them fairly.",
+   "params": {
+    "question": "Tell me about a job that went wrong",
+    "good": "Details, and what they learned",
+    "good_cue": "A good answer",
+    "bad": "Always someone else’s fault",
+    "bad_cue": "Be careful"
+   }
+  },
+  {
+   "type": "hero",
+   "say": "And keep your questions about the job. Do not ask about age, religion, family plans, or health problems. Those questions can lead to a discrimination claim, and they do not tell you who will do good work.",
+   "params": {
+    "icon": "prohibit",
+    "around": [
+     "chats",
+     "user",
+     "scales"
+    ],
+    "text": "Ask about the job, not private life",
+    "cue": "about the job"
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "6. Check, then offer",
+   "say": "Before you say yes, ask if you may call people they have worked for. If the job needs a license, check that it is current. Then send the offer in writing, with the pay, the hours, and the start date.",
+   "params": {
+    "heading": "Before you say yes",
+    "icon": "check-circle",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "phone",
+      "text": "Call references",
+      "cue": "worked for"
+     },
+     {
+      "icon": "certificate",
+      "text": "Check any license",
+      "cue": "needs a license"
+     },
+     {
+      "icon": "envelope",
+      "text": "Put the offer in writing",
+      "cue": "the offer in writing"
+     }
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "7. First-week paperwork",
+   "say": "Then the paperwork. Your new employee fills out Form W-4, so you know how much tax to withhold. You both complete Form I-9, which shows they may work in the United States. They do their part by the first day. Yours is due within three business days after that. And you report the new hire to your state. Federal law allows up to twenty days, but some states want it sooner.",
+   "params": {
+    "heading": "First-week paperwork",
+    "items": [
+     {
+      "icon": "file-text",
+      "text": "Form W-4, for tax",
+      "cue": "Form W-4"
+     },
+     {
+      "icon": "identification-card",
+      "text": "Form I-9, right to work",
+      "cue": "Form I-9"
+     },
+     {
+      "icon": "buildings",
+      "text": "Report the new hire",
+      "cue": "report the new hire"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Payroll comes next, and it must be right every time. Many owners use a payroll service, or an accountant. Whoever does it, you are still responsible for the taxes. So check that they are really paid.",
+   "params": {
+    "icon": "calculator",
+    "around": [
+     "bank",
+     "calendar",
+     "receipt"
+    ],
+    "text": "Get help with payroll",
+    "cue": "a payroll service"
+   }
+  },
+  {
+   "type": "steps",
+   "chapter": "8. The first week",
+   "say": "Last, plan the first week. Walk through safety before they touch a tool. Show them what a finished job looks like. Then let them do a small part, while you watch. And talk for five minutes at the end of each day.",
+   "params": {
+    "heading": "A good first week",
+    "items": [
+     {
+      "icon": "hard-hat",
+      "text": "Safety first",
+      "cue": "safety before"
+     },
+     {
+      "icon": "star",
+      "text": "Show what good looks like",
+      "cue": "a finished job"
+     },
+     {
+      "icon": "wrench",
+      "text": "Let them try",
+      "cue": "a small part"
+     },
+     {
+      "icon": "chats",
+      "text": "Talk every day",
+      "cue": "five minutes"
+     }
+    ]
+   }
+  },
+  {
+   "type": "points",
+   "chapter": "Quick recap",
+   "say": "So, be sure the work is steady. Know if it is an employee, or a contractor. Do the paperwork on time. And teach before you expect. Your first employee can change your business, so take your time.",
+   "params": {
+    "heading": "Your first employee",
+    "icon": "users",
+    "tone": "check",
+    "items": [
+     {
+      "icon": "trend-up",
+      "text": "Steady work first",
+      "cue": "the work is steady"
+     },
+     {
+      "icon": "scales",
+      "text": "Employee or contractor?",
+      "cue": "Know if it is"
+     },
+     {
+      "icon": "file-text",
+      "text": "Paperwork on time",
+      "cue": "the paperwork"
+     },
+     {
+      "icon": "handshake",
+      "text": "Teach, then expect",
+      "cue": "teach before"
+     }
+    ]
+   }
+  }
+ ]
+}

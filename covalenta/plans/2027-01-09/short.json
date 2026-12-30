@@ -1,0 +1,132 @@
+{
+ "format": "short",
+ "kicker": "For professionals",
+ "title": "The customer has not paid. Now what?",
+ "thumb": "Customer won’t pay? Do this",
+ "icon": "hourglass",
+ "seo_title": "Customer Won’t Pay an Invoice? What to Do First",
+ "summary": "What to do when a customer has not paid your invoice: check your own paperwork, send a friendly reminder, call, offer a written payment plan, follow your contract, and get the right help if it goes further.",
+ "keywords": [
+  "customer won’t pay invoice",
+  "unpaid invoice",
+  "late paying customers",
+  "payment reminder",
+  "small business tips",
+  "contractor business tips"
+ ],
+ "hook": "The job is done. The invoice is late. Before you get angry, do this.",
+ "scenes": [
+  {
+   "type": "points",
+   "say": "First, check your side. Did the invoice go to the right person? Is the amount correct? And is any work still unfinished?",
+   "params": {
+    "heading": "Check your side first",
+    "icon": "magnifying-glass",
+    "tone": "plain",
+    "items": [
+     {
+      "icon": "envelope",
+      "text": "The right person",
+      "cue": "the right person"
+     },
+     {
+      "icon": "calculator",
+      "text": "The correct amount",
+      "cue": "the amount"
+     },
+     {
+      "icon": "hammer",
+      "text": "Unfinished work",
+      "cue": "still unfinished"
+     }
+    ]
+   }
+  },
+  {
+   "type": "doc",
+   "say": "Then send a friendly reminder. Put in the invoice number, the amount, the due date, and how to pay. Often, it was simply missed.",
+   "params": {
+    "title": "A friendly reminder",
+    "icon": "envelope",
+    "lines": [
+     {
+      "label": "Invoice number",
+      "value": "included",
+      "cue": "the invoice number",
+      "mark": "check"
+     },
+     {
+      "label": "Amount",
+      "value": "included",
+      "cue": "the amount",
+      "mark": "check"
+     },
+     {
+      "label": "Due date",
+      "value": "included",
+      "cue": "the due date",
+      "mark": "check"
+     },
+     {
+      "label": "How to pay",
+      "value": "included",
+      "cue": "how to pay",
+      "mark": "check"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "No answer? Call, and ask one calm question. Is there a problem with the work, or with the payment? Then listen.",
+   "params": {
+    "icon": "phone",
+    "around": [
+     "chats",
+     "clock",
+     "question"
+    ],
+    "text": "Call, and ask what is wrong",
+    "cue": "one calm question"
+   }
+  },
+  {
+   "type": "steps",
+   "say": "If money is tight, offer a payment plan, in writing. If more work is planned, check your contract, and tell them in writing before you pause.",
+   "params": {
+    "heading": "Keep it in writing",
+    "items": [
+     {
+      "icon": "calendar",
+      "text": "Offer a payment plan",
+      "cue": "a payment plan"
+     },
+     {
+      "icon": "file-text",
+      "text": "Check your contract",
+      "cue": "check your contract"
+     },
+     {
+      "icon": "envelope",
+      "text": "Write before you pause",
+      "cue": "before you pause"
+     }
+    ]
+   }
+  },
+  {
+   "type": "hero",
+   "say": "Still nothing? Keep every message, never threaten, and ask a lawyer soon, because some deadlines are short. And on the next job, agree on a deposit first, within your local rules.",
+   "params": {
+    "icon": "scales",
+    "around": [
+     "file-text",
+     "chats",
+     "coins"
+    ],
+    "text": "Keep records, and get advice",
+    "cue": "Keep every message"
+   }
+  }
+ ]
+}
