@@ -5,7 +5,7 @@ const qcySQL=(env,sql,...args)=>env.DB.prepare(sql).bind(...args);
 function qcyManifest(row){
   const m=JSON.parse(row.manifest);
   const sha=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
-  if(!/^qcy-\d{4}-\d{2}-\d{2}-(video|short)-[a-z0-9-]{1,50}$/.test(row.slug)||m.slug!==row.slug||
+  if(!/^qcy-\d{4}-\d{2}-\d{2}-(video|short)-[a-z0-9-]{1,50}$/.test(row.slug)||m.slug!==row.slug||m.title!==row.title||
     m.channel_id!==QCY_ID||m.handle!==QCY_HANDLE||!['video','short'].includes(m.format)||!row.slug.includes('-'+m.format+'-')||typeof m.title!=='string'||m.title.length<6||m.title.length>100||
     typeof m.description!=='string'||m.description.length<100||m.description.length>5000||!Array.isArray(m.tags)||m.tags.some(x=>typeof x!=='string'||x.length>100)||m.tags.join(',').length>450||
     m.made_for_kids!==false||typeof m.altered_or_synthetic_content!=='boolean'||!sha(m.sha256)||!sha(m.index_sha256)||!sha(m.thumbnail_sha256)||!/^([0-9a-f]{40})$/.test(m.media_commit)||!Number.isSafeInteger(m.size)||m.size<8||m.size>512*1024*1024)throw Error('manifest-invalid');
@@ -64,7 +64,7 @@ async function qcyCheck(env,auth,m,vid){
 }
 export async function qcyTick(env){
   const q=(sql,...args)=>qcySQL(env,sql,...args);
-  const row=await q("SELECT slug,status,video_id,manifest FROM quantum_release WHERE status IN ('queued','checking') AND due<=? ORDER BY CASE WHEN status='checking' THEN 0 ELSE 1 END,due LIMIT 1",Date.now()).first();
+  const row=await q("SELECT slug,title,status,video_id,manifest FROM quantum_release WHERE status IN ('queued','checking') AND due<=? ORDER BY CASE WHEN status='checking' THEN 0 ELSE 1 END,due LIMIT 1",Date.now()).first();
   if(!row)return;
   let stage='manifest',claimed=false;
   try{
