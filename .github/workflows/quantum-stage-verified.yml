@@ -1,0 +1,79 @@
+name: Quantum Cybersecurity verified media staging
+on:
+  workflow_dispatch:
+    inputs:
+      slug: {description: 'Exact approved qcy-YYYY-MM-DD-video/short-topic slug', required: true, type: string}
+      release_tag: {description: 'Already staged GitHub release tag', required: true, type: string}
+      video_sha256: {description: 'SHA-256 of approved video', required: true, type: string}
+      thumbnail_sha256: {description: 'SHA-256 of approved JPEG thumbnail', required: true, type: string}
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.repository == 'ramatladi/videosyndication' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      SLUG: ${{ inputs.slug }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+      VIDEO_SHA: ${{ inputs.video_sha256 }}
+      THUMB_SHA: ${{ inputs.thumbnail_sha256 }}
+      GH_TOKEN: ${{ github.token }}
+      CHANNEL_ID: 'UCSHzx2UADFeezlB2h3HKuyg'
+    steps:
+      - name: Validate inputs and checksum-pin release bytes
+        run: |
+          set -euo pipefail
+          [[ "$SLUG" =~ ^qcy-[0-9]{4}-[0-9]{2}-[0-9]{2}-(video|short)-[a-z0-9-]{1,50}$ ]]
+          [[ "$RELEASE_TAG" =~ ^[a-zA-Z0-9_.-]{1,80}$ ]]
+          [[ "$VIDEO_SHA" =~ ^[a-f0-9]{64}$ && "$THUMB_SHA" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$CHANNEL_ID" =~ ^UC[A-Za-z0-9_-]{22}$ ]]
+          base="https://github.com/ramatladi/videosyndication/releases/download/$RELEASE_TAG"
+          curl --fail --silent --show-error --location --proto '=https' --max-time 180 --max-filesize 536870912 -o "$RUNNER_TEMP/quantum-video.mp4" "$base/$SLUG.mp4"
+          curl --fail --silent --show-error --location --proto '=https' --max-time 60 --max-filesize 2097152 -o "$RUNNER_TEMP/quantum-thumbnail.jpg" "$base/$SLUG.jpg"
+          cd "$RUNNER_TEMP"
+          printf '%s  quantum-video.mp4\n%s  quantum-thumbnail.jpg\n' "$VIDEO_SHA" "$THUMB_SHA" | sha256sum -c -
+          git clone -q --filter=blob:none --no-checkout -b media "https://x-access-token:${GH_TOKEN}@github.com/ramatladi/videosyndication" quantum-media
+          cd quantum-media
+          git sparse-checkout set --no-cone '/quantum-cybersecurity/'
+          git checkout -q media
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="quantum-cybersecurity/${SLUG:4:10}/worker/$SLUG"
+          mkdir -p "$dest"
+          python3 - <<'PYCODE'
+          import hashlib, json, os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP']); slug=os.environ['SLUG']
+          video=root/'quantum-video.mp4'; thumb=root/'quantum-thumbnail.jpg'
+          dest=Path('quantum-cybersecurity')/slug[4:14]/'worker'/slug
+          def save(path,data):
+              if path.exists(): assert path.read_bytes()==data, 'existing staged bytes differ'
+              else: path.write_bytes(data)
+          idx={'slug':slug,'channel_id':os.environ['CHANNEL_ID'],'size':video.stat().st_size,'sha256':os.environ['VIDEO_SHA'],'parts':[]}
+          h=hashlib.sha256()
+          with video.open('rb') as f:
+              for i,block in enumerate(iter(lambda:f.read(8*1024*1024),b'')):
+                  if i==0: assert block[4:8]==b'ftyp', 'not MP4'
+                  h.update(block); name=f'part-{i:03d}.bin'; save(dest/name,block)
+                  idx['parts'].append({'name':name,'size':len(block),'sha256':hashlib.sha256(block).hexdigest()})
+          assert h.hexdigest()==idx['sha256'] and sum(x['size'] for x in idx['parts'])==idx['size'] and 8<=idx['size']<=512*1024*1024
+          b=thumb.read_bytes(); assert b[:2]==b'\xff\xd8' and hashlib.sha256(b).hexdigest()==os.environ['THUMB_SHA']
+          save(dest/'thumbnail.jpg',b)
+          index=json.dumps(idx,sort_keys=True,separators=(',',':')).encode()
+          save(dest/'index.json',index)
+          print('Quantum verified index',hashlib.sha256(index).hexdigest(),idx['size'],len(idx['parts']))
+          PYCODE
+          git add -f -- "$dest/"
+          if ! git diff --cached --quiet; then
+            git commit -q -m "quantum: checksum-verified media $SLUG"
+            for n in 1 2 3 4; do
+              if git pull -q --rebase origin media && git push -q origin HEAD:media; then git rev-parse HEAD; exit 0; fi
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            exit 1
+          fi
+          git rev-parse HEAD

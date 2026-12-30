@@ -1,0 +1,20 @@
+name: Quantum Cybersecurity isolated cloud publishing verification
+on:
+  pull_request:
+    paths: ['quantum-cybersecurity/**','acnemedicine/cloudflare/quantum-*.mjs','.github/workflows/quantum-cloud-verify.yml','.github/workflows/quantum-stage-verified.yml']
+  push:
+    branches: [main]
+    paths: ['quantum-cybersecurity/**','acnemedicine/cloudflare/quantum-*.mjs','.github/workflows/quantum-cloud-verify.yml','.github/workflows/quantum-stage-verified.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Simulated channel isolation and media-publishing tests
+        run: |
+          node --check acnemedicine/cloudflare/quantum-route.mjs
+          node --check acnemedicine/cloudflare/quantum-queue.mjs
+          node --test quantum-cybersecurity/quantum-route.test.mjs quantum-cybersecurity/quantum-queue.test.mjs
