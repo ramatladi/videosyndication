@@ -1,0 +1,70 @@
+name: Covalenta first video verified raw staging
+on:
+  pull_request:
+    paths: ['.github/workflows/covalenta-first-stage-raw.yml']
+  push:
+    branches: [main]
+    paths: ['.github/workflows/covalenta-first-stage-raw.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: covalenta-first-raw-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Verify exact existing release bytes
+        run: |
+          set -euo pipefail
+          base='https://github.com/ramatladi/videosyndication/releases/download/covalenta-2026-12-30'
+          curl --fail --silent --show-error --location --proto '=https' --max-time 180 --max-filesize 67108864 -o cov-2026-12-30-video.mp4 "$base/cov-2026-12-30-video.mp4"
+          curl --fail --silent --show-error --location --proto '=https' --max-time 60 --max-filesize 2097152 -o cov-2026-12-30-video.jpg "$base/cov-2026-12-30-video.jpg"
+          echo '752ca1098caeed154e4caf94f464a8ac9e7410e2dd93947477a977dfb23a95de  cov-2026-12-30-video.mp4' | sha256sum -c -
+          echo '1832aab52fb8b7be7a8cc0f857cff98b94dd90768704af110b160a35c90a0b78  cov-2026-12-30-video.jpg' | sha256sum -c -
+          stat -c '%n: %s bytes' cov-2026-12-30-video.mp4 cov-2026-12-30-video.jpg
+          test "$(stat -c %s cov-2026-12-30-video.mp4)" -le 67108864
+          test "$(stat -c %s cov-2026-12-30-video.jpg)" -le 2097152
+  stage:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.repository == 'ramatladi/videosyndication' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Stage exact already-public release assets on the media branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base='https://github.com/ramatladi/videosyndication/releases/download/covalenta-2026-12-30'
+          curl --fail --silent --show-error --location --proto '=https' --max-time 180 --max-filesize 67108864 -o "${RUNNER_TEMP}/cov-2026-12-30-video.mp4" "$base/cov-2026-12-30-video.mp4"
+          curl --fail --silent --show-error --location --proto '=https' --max-time 60 --max-filesize 2097152 -o "${RUNNER_TEMP}/cov-2026-12-30-video.jpg" "$base/cov-2026-12-30-video.jpg"
+          cd "${RUNNER_TEMP}"
+          echo '752ca1098caeed154e4caf94f464a8ac9e7410e2dd93947477a977dfb23a95de  cov-2026-12-30-video.mp4' | sha256sum -c -
+          echo '1832aab52fb8b7be7a8cc0f857cff98b94dd90768704af110b160a35c90a0b78  cov-2026-12-30-video.jpg' | sha256sum -c -
+          git clone -q --filter=blob:none --no-checkout -b media "https://x-access-token:${GH_TOKEN}@github.com/ramatladi/videosyndication" media
+          cd media
+          git sparse-checkout set --no-cone '/covalenta/'
+          git checkout -q media
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest=covalenta/2026-12-30/first-worker
+          mkdir -p "$dest"
+          for ext in mp4 jpg; do
+            file="cov-2026-12-30-video.$ext"
+            if test -e "$dest/$file"; then cmp "$dest/$file" "${RUNNER_TEMP}/$file"; else cp "${RUNNER_TEMP}/$file" "$dest/$file"; fi
+            git add -f -- "$dest/$file"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -q -m 'covalenta: checksum-verified first release raw asset copies'
+            for n in 1 2 3 4; do
+              if git pull -q --rebase origin media && git push -q origin HEAD:media; then exit 0; fi
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            exit 1
+          fi
