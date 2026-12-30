@@ -20,12 +20,12 @@ jobs:
         run: |
           set -euo pipefail
           base='https://github.com/ramatladi/videosyndication/releases/download/covalenta-2026-12-30'
-          curl --fail --silent --show-error --location --proto '=https' --max-time 180 --max-filesize 67108864 -o cov-2026-12-30-video.mp4 "$base/cov-2026-12-30-video.mp4"
+          curl --fail --silent --show-error --location --proto '=https' --max-time 180 --max-filesize 536870912 -o cov-2026-12-30-video.mp4 "$base/cov-2026-12-30-video.mp4"
           curl --fail --silent --show-error --location --proto '=https' --max-time 60 --max-filesize 2097152 -o cov-2026-12-30-video.jpg "$base/cov-2026-12-30-video.jpg"
           echo '752ca1098caeed154e4caf94f464a8ac9e7410e2dd93947477a977dfb23a95de  cov-2026-12-30-video.mp4' | sha256sum -c -
           echo '1832aab52fb8b7be7a8cc0f857cff98b94dd90768704af110b160a35c90a0b78  cov-2026-12-30-video.jpg' | sha256sum -c -
           stat -c '%n: %s bytes' cov-2026-12-30-video.mp4 cov-2026-12-30-video.jpg
-          test "$(stat -c %s cov-2026-12-30-video.mp4)" -le 67108864
+          test "$(stat -c %s cov-2026-12-30-video.mp4)" -le 536870912
           test "$(stat -c %s cov-2026-12-30-video.jpg)" -le 2097152
   stage:
     needs: verify
@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           base='https://github.com/ramatladi/videosyndication/releases/download/covalenta-2026-12-30'
-          curl --fail --silent --show-error --location --proto '=https' --max-time 180 --max-filesize 67108864 -o "${RUNNER_TEMP}/cov-2026-12-30-video.mp4" "$base/cov-2026-12-30-video.mp4"
+          curl --fail --silent --show-error --location --proto '=https' --max-time 180 --max-filesize 536870912 -o "${RUNNER_TEMP}/cov-2026-12-30-video.mp4" "$base/cov-2026-12-30-video.mp4"
           curl --fail --silent --show-error --location --proto '=https' --max-time 60 --max-filesize 2097152 -o "${RUNNER_TEMP}/cov-2026-12-30-video.jpg" "$base/cov-2026-12-30-video.jpg"
           cd "${RUNNER_TEMP}"
           echo '752ca1098caeed154e4caf94f464a8ac9e7410e2dd93947477a977dfb23a95de  cov-2026-12-30-video.mp4' | sha256sum -c -
@@ -54,11 +54,33 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           dest=covalenta/2026-12-30/first-worker
           mkdir -p "$dest"
-          for ext in mp4 jpg; do
-            file="cov-2026-12-30-video.$ext"
-            if test -e "$dest/$file"; then cmp "$dest/$file" "${RUNNER_TEMP}/$file"; else cp "${RUNNER_TEMP}/$file" "$dest/$file"; fi
-            git add -f -- "$dest/$file"
-          done
+          python3 - <<'PYCODE'
+          import hashlib, json, os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          video=root/'cov-2026-12-30-video.mp4'
+          thumb=root/'cov-2026-12-30-video.jpg'
+          dest=Path('covalenta/2026-12-30/first-worker')
+          dest.mkdir(parents=True,exist_ok=True)
+          def save(path, data):
+              if path.exists():
+                  assert path.read_bytes()==data,'existing staged asset differs'
+              else:
+                  path.write_bytes(data)
+          idx={'slug':'cov-2026-12-30-video','channel_id':'UCDzutTIwngH6L7mmPuYSjPA','size':video.stat().st_size,'sha256':'752ca1098caeed154e4caf94f464a8ac9e7410e2dd93947477a977dfb23a95de','parts':[]}
+          h=hashlib.sha256()
+          with video.open('rb') as f:
+              for i,block in enumerate(iter(lambda:f.read(8*1024*1024),b'')):
+                  h.update(block)
+                  name=f'part-{i:03d}.bin'
+                  save(dest/name,block)
+                  idx['parts'].append({'name':name,'size':len(block),'sha256':hashlib.sha256(block).hexdigest()})
+          assert h.hexdigest()==idx['sha256'] and sum(x['size'] for x in idx['parts'])==idx['size']
+          save(dest/'cov-2026-12-30-video.jpg',thumb.read_bytes())
+          save(dest/'index.json',json.dumps(idx,sort_keys=True,separators=(',',':')).encode())
+          print('Verified raw index',hashlib.sha256((dest/'index.json').read_bytes()).hexdigest(),idx['size'],len(idx['parts']))
+          PYCODE
+          git add -f -- "$dest/"
           if ! git diff --cached --quiet; then
             git commit -q -m 'covalenta: checksum-verified first release raw asset copies'
             for n in 1 2 3 4; do
