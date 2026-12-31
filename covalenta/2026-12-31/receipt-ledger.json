@@ -1,24 +1,27 @@
 {
- "date": "2026-12-31",
- "timezone": "Africa/Johannesburg",
- "items": [
-  {
-   "channel": "@CovalentaGlobal",
-   "time": "15:30",
-   "format": "short",
-   "status": "staged",
-   "title": "Locked Out? How to Avoid a Locksmith Scam #shorts",
-   "manifest_slug": "cov-2026-12-31-short",
-   "media_sha256": "1ef631f87ab6b2058a0c94249d14d29b57b0594ba2947cf60779235ac37cfe92"
-  },
-  {
-   "channel": "@CovalentaGlobal",
-   "time": "19:30",
-   "format": "video",
-   "status": "staged",
-   "title": "How to Choose a Tax Preparer: Red Flags and Questions to Ask",
-   "manifest_slug": "cov-2026-12-31-video",
-   "media_sha256": "90e4deb772af10949f309f202614232c09406a4f319455432fd4cecde920d5a6"
-  }
- ]
+  "date": "2026-12-31",
+  "timezone": "Africa/Johannesburg",
+  "items": [
+    {
+      "channel": "@CovalentaGlobal",
+      "time": "15:30",
+      "format": "short",
+      "status": "youtube_scheduled",
+      "title": "Locked Out? How to Avoid a Locksmith Scam #shorts",
+      "manifest_slug": "cov-2026-12-31-short",
+      "media_sha256": "1ef631f87ab6b2058a0c94249d14d29b57b0594ba2947cf60779235ac37cfe92",
+      "youtube_id": "xXgFi1jLMv4",
+      "publish_at": "2026-12-31T13:30:00Z"
+    },
+    {
+      "channel": "@CovalentaGlobal",
+      "time": "19:30",
+      "format": "video",
+      "status": "staged",
+      "title": "How to Choose a Tax Preparer: Red Flags and Questions to Ask",
+      "manifest_slug": "cov-2026-12-31-video",
+      "media_sha256": "90e4deb772af10949f309f202614232c09406a4f319455432fd4cecde920d5a6"
+    }
+  ],
+  "youtube_ids_recorded": 1
 }
