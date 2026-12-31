@@ -124,9 +124,11 @@
    "source_url": "https://globalnewsflix.com/f/74646a2c3ff9b5db/a-computer-model-of-the-ear-s-stapedius-reflex-tracks-how-the-muscle-responds-to",
    "field": "Neuroscience",
    "seconds": 202.6,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.021
+   "status": "ready",
+   "review": "passed",
+   "speech_error_rate": 0.021,
+   "review_notes": "r2 fixes ear_match pressure inset (text only, no direction) and ear_why low part; rest unchanged, all pass",
+   "reviewed_at": "2026-12-31T05:06+02:00"
   }
  ]
 }
