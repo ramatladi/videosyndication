@@ -35,6 +35,7 @@ for l in LINES:   # extra per-line fields from the spec
     src_ = EP['lines'][l['i']]
     for k in ('acts', 'laugh', 'who', 'props', 'at', 'frame', 'face'): l[k] = src_.get(k)
     l['jumpers'] = src_.get('jump') if isinstance(src_.get('jump'), list) else []
+    l['skippers'] = src_.get('skip') if isinstance(src_.get('skip'), list) else []   # "skip": [ids] hop all line long (skipping rope, 31 Dec 2026)
     l['shot'] = src_.get('shot', 'W')
 FEET_Y = 1700
 
@@ -74,6 +75,9 @@ def wide(k):
     cx = (min(xs) + max(xs)) / 2 + (0.5 - 0.46) * W / z
     top = FEET_Y - 1080 * s                       # head top (with hair/hats) about 12% down
     return z, cx, top + (0.5 - 0.12) * H / z
+
+
+def ki_skip(cid): return 0.5 * IDS.index(cid)
 
 
 def ease(u): u = clamp(u); return u * u * (3 - 2 * u)
@@ -274,6 +278,8 @@ def draw_world(t):
             if cid in (l.get('jumpers') or []):
                 uj = (t - l['start'] - 0.2) / 0.6
                 if 0 <= uj <= 1: jump = 160 * math.sin(math.pi * uj)
+            if cid in (l.get('skippers') or []) and t >= l['start'] + 0.2:
+                jump = 70 * abs(math.sin(math.pi * (t - l['start']) * 2.2 + ki_skip(cid)))
             if cid in (l.get('laugh') or []) and l['start'] + 0.2 <= t < l['start'] + 2.0:
                 talk = 0.35 + 0.3 * abs(math.sin((t - l['start']) * 14))   # a laugh: ha-ha-ha, not speech
         tgt = 540

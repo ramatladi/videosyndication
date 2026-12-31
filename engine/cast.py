@@ -624,6 +624,11 @@ class Character:
             rrect(ctx, -120, -200, 240, 190, 10); fs(ctx, '#ffffff', lw=6)
             ctx.move_to(0, -200); ctx.line_to(0, -10); ctx.move_to(-120, -105); ctx.line_to(120, -105); src(ctx, '#e53935'); ctx.set_line_width(7); ctx.stroke()
             bakery_icon(ctx, 0, -110, 1.05)
+        elif prop == 'rope':   # 31 Dec 2026: a jump rope, both red handles in the hand, the loop swinging below
+            ctx.scale(1.9, 1.9)
+            sw = 30 * math.sin(t * 6)
+            ctx.move_to(-8, 10); ctx.curve_to(-60 + sw, 150, 80 + sw, 170, 22, 10); src(ctx, '#ffeb3b'); ctx.set_line_width(7); ctx.stroke()
+            for dx in (-8, 22): rrect(ctx, dx - 9, -40, 18, 54, 8); fs(ctx, '#e53935', lw=4)
         elif prop == 'skates':   # 25 Dec 2026: a pair of white ice skates dangling by their laces
             ctx.scale(1.9, 1.9)
             for dx in (-40, 40):

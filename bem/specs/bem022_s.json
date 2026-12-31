@@ -1,0 +1,295 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9052,
+ "slug": "bem022_s",
+ "format": "short",
+ "title": "No-Spend January",
+ "scene": "sib_flat",
+ "target_seconds": 78,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr024.master.wav",
+ "music_offset": 32,
+ "music_bpm": 124,
+ "dilemma": "the letter of the rule (no money changes hands, so trading everything counts) vs the spirit of the rule (the point is to want less)",
+ "youtube_title": "My sister did No-Spend January. She never stopped shopping 🔁 #shorts",
+ "description": "Tilda and her brother Ambrose both try a No-Spend January: thirty-one days, not one dollar. Tilda keeps the rule by trading. Ambrose keeps it by wanting less.\nMoral: not spending money isn't the same as not shopping. Sometimes the best deal is wanting less.\nMusic: \"Basalt Lantern\" by Saltglass Society (Mirage Tropical Records)\n\n#memes #comedy #cartoon #nospend #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "no spend january",
+  "saving money",
+  "siblings",
+  "swap meet",
+  "new year",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "tilda",
+   "name": "Tilda",
+   "kind": "human",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "long",
+    "color": "#d84315"
+   },
+   "top": {
+    "color": "#fdd835",
+    "pattern": "stripes",
+    "pattern_color": "#7e57c2"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "beanie:#43a047"
+   ]
+  },
+  {
+   "id": "ambrose",
+   "name": "Ambrose",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "short",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#00897b",
+    "pattern": "hoodie",
+    "pattern_color": "#4db6ac"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "glasses:#ff7043"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Tilda and her brother Ambrose both started a No-Spend January. Thirty-one days, not one single dollar.",
+   "scene": "sib_flat",
+   "cast": [
+    "tilda",
+    "ambrose"
+   ],
+   "shot": "W",
+   "face": {
+    "tilda": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "ambrose": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Tilda believes a rule is a rule. As long as no money changes hands, she's winning.",
+   "shot": "tilda",
+   "acts": {
+    "tilda": "hips"
+   },
+   "face": {
+    "tilda": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Ambrose believes the whole point is to stop wanting more stuff.",
+   "shot": "ambrose",
+   "acts": {
+    "ambrose": "think"
+   },
+   "face": {
+    "ambrose": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "On day two, Tilda took her bike to the swap market, and traded it for a pair of skates. Ambrose came along to carry things.",
+   "scene": "swap_market",
+   "shot": "W",
+   "props": {
+    "tilda": "skates",
+    "ambrose": "containers"
+   },
+   "face": {
+    "tilda": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "ambrose": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "By day nine, the skates had become a houseplant.",
+   "shot": "W",
+   "props": {
+    "tilda": "houseplant",
+    "ambrose": "containers"
+   },
+   "face": {
+    "tilda": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "ambrose": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "By day twenty, the houseplant had become a very nice jacket. Ambrose had stopped carrying things, and gone home.",
+   "cast": [
+    "tilda"
+   ],
+   "shot": "W",
+   "frame": [
+    150,
+    930
+   ],
+   "at": {
+    "tilda": 205
+   },
+   "props": {
+    "tilda": "jacket"
+   },
+   "face": {
+    "tilda": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Every trade ended in a victory dance, and by week three, the whole swap market was dancing with her.",
+   "scene": "swap_market_dance",
+   "cast": [
+    "tilda"
+   ],
+   "shot": "W",
+   "frame": [
+    150,
+    930
+   ],
+   "at": {
+    "tilda": 205
+   },
+   "face": {
+    "tilda": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Ambrose spent the rest of the month at home with a pot of tea, wanting nothing. He had never felt so rich.",
+   "scene": "sib_flat_nobike",
+   "cast": [
+    "ambrose"
+   ],
+   "shot": "W",
+   "frame": [
+    150,
+    930
+   ],
+   "at": {
+    "ambrose": 875
+   },
+   "props": {
+    "ambrose": "mug"
+   },
+   "face": {
+    "ambrose": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "On day thirty-one, Tilda came home from her final trade. The jacket, for a unicycle. Tilda cannot ride a unicycle.",
+   "scene": "sib_flat_uni",
+   "cast": [
+    "tilda",
+    "ambrose"
+   ],
+   "shot": "W",
+   "face": {
+    "tilda": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "ambrose": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Zero dollars spent. Thirty-one days of shopping.",
+   "shot": "TWO",
+   "who": [
+    "tilda",
+    "ambrose"
+   ],
+   "face": {
+    "tilda": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "ambrose": {
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}

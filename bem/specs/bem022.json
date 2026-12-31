@@ -1,0 +1,354 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9051,
+ "slug": "bem022",
+ "format": "video",
+ "title": "A Year Up Front",
+ "scene": "stair_hall",
+ "target_seconds": 100,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr025.master.wav",
+ "music_offset": 36,
+ "music_bpm": 126,
+ "dilemma": "pay up front for commitment (if it costs a lot, you'll show up) vs start small with what you have (the best gym is the one you already own)",
+ "youtube_title": "My neighbor paid a year up front at the fancy gym. I bought a jump rope 🏋️",
+ "description": "On New Year's Eve, Rocco pays for a whole year at the fanciest gym in town. His neighbor Coral buys a jump rope. Then January the first arrives.\nMoral: what a plan costs doesn't decide whether you stick with it. Starting with what you have often does.\nMusic: \"Lilac Promenade\" by Les Nuits Pastel (Mirage Tropical Records)\n\n#memes #comedy #cartoon #newyear #fitness",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "new year",
+  "gym",
+  "resolutions",
+  "neighbors",
+  "fitness",
+  "january",
+  "animation"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "rocco",
+   "name": "Rocco",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "bald",
+    "color": "#6d4c41"
+   },
+   "top": {
+    "color": "#e53935",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#212121",
+   "accessories": [
+    "beard:#6d4c41",
+    "cap:#212121"
+   ]
+  },
+  {
+   "id": "coral",
+   "name": "Coral",
+   "kind": "human",
+   "color": "#c68642",
+   "hair": {
+    "style": "bun",
+    "color": "#3e2723"
+   },
+   "top": {
+    "color": "#9ccc65",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#33691e",
+   "accessories": [
+    "scarf:#7e57c2"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "On New Year's Eve, Rocco paid for a whole year at the fanciest gym in town, up front. His neighbor Coral bought a jump rope.",
+   "scene": "stair_hall",
+   "cast": [
+    "coral",
+    "rocco"
+   ],
+   "shot": "W",
+   "props": {
+    "rocco": "phone",
+    "coral": "rope"
+   },
+   "face": {
+    "rocco": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "coral": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Rocco believes that if something costs a lot, you show up. Nobody wastes eleven hundred dollars.",
+   "shot": "rocco",
+   "acts": {
+    "rocco": "arms_up"
+   },
+   "face": {
+    "rocco": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Coral believes the best gym is the one you already have. Hers fits in a coat pocket.",
+   "shot": "coral",
+   "props": {
+    "coral": "rope"
+   },
+   "face": {
+    "coral": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "On January the first, Rocco arrived at six in the morning. So did the rest of the town.",
+   "scene": "jan_gym",
+   "cast": [
+    "rocco"
+   ],
+   "shot": "W",
+   "at": {
+    "rocco": 930
+   },
+   "face": {
+    "rocco": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Every treadmill had somebody on it, and a line of people waiting behind them.",
+   "shot": "W",
+   "at": {
+    "rocco": 930
+   },
+   "acts": {
+    "rocco": "facepalm"
+   },
+   "face": {
+    "rocco": {
+     "brows": "worried",
+     "mouth": "frown"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Rocco put his name down for a treadmill. There was a waiting list for the waiting list.",
+   "shot": "W",
+   "at": {
+    "rocco": 930
+   },
+   "acts": {
+    "rocco": "think"
+   },
+   "face": {
+    "rocco": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Forty minutes later, one finally came free. It was time to go to work.",
+   "shot": "W",
+   "at": {
+    "rocco": 930
+   },
+   "acts": {
+    "rocco": "shrug"
+   },
+   "face": {
+    "rocco": {
+     "eye": "sleepy",
+     "brows": "worried",
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  },
+  {
+   "spk": "nar",
+   "text": "Outside, Coral was skipping in the parking lot, because it was free, and nobody else was in it.",
+   "scene": "gym_lot",
+   "cast": [
+    "coral"
+   ],
+   "shot": "W",
+   "at": {
+    "coral": 150
+   },
+   "props": {
+    "coral": "rope"
+   },
+   "skip": [
+    "coral"
+   ],
+   "face": {
+    "coral": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Rocco stormed out to complain to somebody. The only somebody was Coral. She handed him her spare rope.",
+   "cast": [
+    "coral",
+    "rocco"
+   ],
+   "shot": "W",
+   "at": {
+    "coral": 150,
+    "rocco": 930
+   },
+   "props": {
+    "coral": "rope",
+    "rocco": "rope"
+   },
+   "skip": [
+    "coral"
+   ],
+   "face": {
+    "coral": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "rocco": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "The skipping found a beat, and the beat turned into a dance. It was Rocco's first real workout of the year.",
+   "shot": "W",
+   "at": {
+    "coral": 40,
+    "rocco": 1040
+   },
+   "props": {
+    "coral": "rope",
+    "rocco": "rope"
+   },
+   "face": {
+    "coral": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "rocco": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 15
+  },
+  {
+   "spk": "nar",
+   "text": "Now, every morning, Rocco drives to the fanciest gym in town, parks, and skips next to Coral.",
+   "shot": "W",
+   "at": {
+    "coral": 150,
+    "rocco": 930
+   },
+   "props": {
+    "coral": "rope",
+    "rocco": "rope"
+   },
+   "skip": [
+    "coral",
+    "rocco"
+   ],
+   "face": {
+    "coral": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "rocco": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He paid for a whole year at that gym. He spends it in the parking lot.",
+   "shot": "TWO",
+   "who": [
+    "coral",
+    "rocco"
+   ],
+   "at": {
+    "coral": 150,
+    "rocco": 930
+   },
+   "props": {
+    "rocco": "rope"
+   },
+   "acts": {
+    "coral": "hips"
+   },
+   "face": {
+    "coral": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "rocco": {
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}

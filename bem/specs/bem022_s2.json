@@ -1,0 +1,281 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9053,
+ "slug": "bem022_s2",
+ "format": "short",
+ "title": "The Official Midnight",
+ "scene": "nye_den",
+ "target_seconds": 72,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr026.master.wav",
+ "music_offset": 30,
+ "music_bpm": 121,
+ "dilemma": "doing it officially (midnight is when the ball drops on TV, not one second before) vs being together (midnight is when everyone you love is ready to cheer)",
+ "youtube_title": "My husband only counts down with the TV. Our TV was 30 seconds late 🕛 #shorts",
+ "description": "Percival only counts down to the New Year with the ball on TV, the official way. His wife Delia thinks midnight is whenever everyone you love is ready to cheer. This year they host the party.\nMoral: being official is nice. Being there with your people is nicer.\nMusic: \"Opaline Harbour\" by Aurelle Vane (Mirage Tropical Records)\n\n#memes #comedy #cartoon #newyearseve #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "new years eve",
+  "countdown",
+  "midnight",
+  "couple",
+  "party",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "id": "percival",
+   "name": "Percival",
+   "kind": "human",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "short",
+    "color": "#8d6e63"
+   },
+   "top": {
+    "color": "#78909c",
+    "pattern": "suit",
+    "pattern_color": "#eceff1"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "tie:#1e88e5",
+    "mustache:#8d6e63"
+   ]
+  },
+  {
+   "id": "delia",
+   "name": "Delia",
+   "kind": "human",
+   "color": "#8d5524",
+   "hair": {
+    "style": "afro",
+    "color": "#212121"
+   },
+   "top": {
+    "color": "#c2185b",
+    "pattern": "dots",
+    "pattern_color": "#ffd54f"
+   },
+   "bottom": "#4a148c",
+   "accessories": [
+    "bow:#ffd54f"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Percival does New Year's by the book. Midnight is when the ball drops on TV, and not one second before.",
+   "scene": "nye_den",
+   "cast": [
+    "percival",
+    "delia"
+   ],
+   "shot": "W",
+   "acts": {
+    "percival": "point"
+   },
+   "face": {
+    "percival": {
+     "mouth": "flat"
+    },
+    "delia": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Percival believes a countdown should be official. Midnight is midnight.",
+   "shot": "percival",
+   "acts": {
+    "percival": "cross"
+   },
+   "face": {
+    "percival": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "His wife Delia believes midnight is whenever everybody you love is ready to cheer.",
+   "shot": "delia",
+   "acts": {
+    "delia": "hips"
+   },
+   "face": {
+    "delia": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "This year they hosted the party. At a minute to twelve, fireworks lit up outside, and every guest ran out to the balcony.",
+   "scene": "nye_den_fw",
+   "shot": "W",
+   "frame": [
+    150,
+    1250
+   ],
+   "acts": {
+    "delia": "point"
+   },
+   "face": {
+    "delia": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "percival": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Delia and the guests counted down with the fireworks, and cheered.",
+   "scene": "nye_balcony",
+   "cast": [
+    "delia"
+   ],
+   "shot": "W",
+   "frame": [
+    150,
+    930
+   ],
+   "at": {
+    "delia": 205
+   },
+   "acts": {
+    "delia": "arms_up"
+   },
+   "face": {
+    "delia": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Percival stayed with the TV. The TV was thirty seconds behind. He refused to start early.",
+   "scene": "nye_den_alone",
+   "cast": [
+    "percival"
+   ],
+   "shot": "W",
+   "frame": [
+    150,
+    930
+   ],
+   "at": {
+    "percival": 205
+   },
+   "acts": {
+    "percival": "cross"
+   },
+   "face": {
+    "percival": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Thirty seconds later, Percival had the most official midnight in the building. All by himself, with a party horn.",
+   "shot": "W",
+   "frame": [
+    150,
+    930
+   ],
+   "at": {
+    "percival": 205
+   },
+   "props": {
+    "percival": "noisemaker"
+   },
+   "face": {
+    "percival": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "So Delia rewound the TV, brought everybody back inside, and they all did midnight one more time, the official way. Then the whole room danced.",
+   "scene": "nye_den_party",
+   "cast": [
+    "percival",
+    "delia"
+   ],
+   "shot": "W",
+   "face": {
+    "percival": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "delia": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10
+  },
+  {
+   "spk": "nar",
+   "text": "Percival's resolution for next year: a faster TV.",
+   "shot": "TWO",
+   "who": [
+    "percival",
+    "delia"
+   ],
+   "acts": {
+    "percival": "think"
+   },
+   "face": {
+    "delia": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "percival": {
+     "mouth": "flat"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}
