@@ -1,0 +1,448 @@
+{
+ "date": "2027-01-01",
+ "source_run": 53010450773,
+ "reviewed": 12,
+ "notes": [
+  "Unattended run 31 Dec 2026: images reviewed on contact sheets for all 14 bundle SKUs in run 53010450773. The first digest per SKU identifies the exact packshot; the rest are usable supporting photos.",
+  "Excluded (skwork skip.json): before/after panels (111295-01, 111419-05, 111447-01/05, 111504-04, 111515-04, 811049-04), clinical-proof, consumer-insight, percentage and results-in-time tiles (111295-03/04, 111419-03, 111447-03, 111504-06/08, 111515-06/07/08/09, 811049-06), best-seller and award tiles (111419-04, 111295-09), founder tiles (111295-08, 111447-09), supply-estimate and savings tiles (110663-04, 411063-04, 411476-01/06, 811049-09), routine charts, comparison charts and group shots with other products (110716-04, 111474-03/04, 111504-05/07, 411063-03/05/06, 411476-02/03), and photos of another size (110663-01/02/03 large pump bottle vs planned 30 mL; 411063-01 50 mL vs planned 15 mL; 811049-01 and 811049-08 50 mL vs planned 100 mL; 111419-00 6 oz vs planned 295 mL).",
+  "111419 (295 mL): the listing's 10 oz bottle photo (index 01) is the reviewed packshot instead of the default 6 oz bottle, as on 19 Dec 2026.",
+  "411063 (15 mL) keeps only 2 usable store images and 411476 (15 mL) only 3; every other bundle product is already planned for the day and the Mac was not used, so no image-richer substitute was available.",
+  "Editorial (unattended run 31 Dec 2026): write found that the built-in angles for 111386 (skincare.durban Short), 411063 (skincare.joburg Short), 111504 (dermatology.joburg Short) 111295 (dermatology.durban video) and, on the second write, 111474 (dermatologist.joburg Short) repeated earlier videos nearly word for word; the replans (111013-01, 111465) had no bundle images and the Mac was not used. The four slots keep the planner's bundle products with the fresh copy below, written only from each item's own dermalogica.co.za listing (description, benefits, how to use, ingredients, FAQ). Reviews, ratings, prices, best-seller and extra-value badges, and the asterisked overnight clinical claim are left out of narration.",
+  "411063 has a single usable non-packshot image (the cream texture), so its copy is three scenes (packshot, texture, packshot) instead of repeating the texture shot scene after scene.",
+  "After the first render, QA found the Clear Start icon tile (non-comedogenic, fragrance-free, cruelty-free, gluten-free) shared by 111295-07, 111419-09 and 111447-08 made two videos near-identical; it stays only on 111419 and is excluded for 111295 and 111447.",
+  "411476 (skincare.joburg video): the built-in script ran 42.7 s, under the 45 s video minimum, so fresh listing-based copy (description and FAQ; user-report FAQ lines left out) replaces it.",
+  "111387 (skincare.durban video): the built-in script held one image for 29.7 s, over the ~20 s limit, so it is re-cut into shorter scenes with fresh copy from its own listing (description, benefits, how to use, FAQ).",
+  "After the second render: 111447 (dermatology.joburg video) held images for 23 s and 33 s and 111295 (dermatology.durban video) one for 21 s, so 111447 gets fresh scene-by-scene copy from its own listing (consumer-perception percentages and reviewer remarks left out) and 111295's longest scene is split in two."
+ ],
+ "products": {
+  "111412": [
+   "978d94b1a2ad7d44722e9884ea80b545f4c00e09430a777dcdbf7c5be06b839f",
+   "93fce792a6a3aeea8f9b50652c9bfda16413ea6c432b3749c1cc21df1abef54e",
+   "362029010d11017617b2f8098f5e50e97a40fda542bd75d06807d26bdb88fbe5",
+   "5a908705aba7a2634388732fcdb0aa9f88eea37edc402874392e27cbb27b95a1",
+   "fe22ede18fb983dcea86be1ce6f1f339795751f1cf69900453cbab28ea133725",
+   "4c9bc837e5c238601e92c67de2bdc4aa22d8e06acfb44ff8b4028bcdd6f37779",
+   "cb607ee801d947296efff1699f03454468d1deafea678effddd4759b6c029c1b"
+  ],
+  "111386": [
+   "c83d288e50f032a302d0036507c7cf56b3d33d04da6ec1e3d145d0385805b039",
+   "077141daf329906a926715f38253bf5732d2e7f7e64d558937865087a393bbf0",
+   "ad1bca0420b802702fda8fec39a7d2eed7e4836fdd05804d63be35dfdbcdaaee",
+   "44b922ee737517678b4d218e891c8d1995448c68a421b6b177905832f9ab8a7e"
+  ],
+  "411063": [
+   "5a18b8bad13190398c6ada23c181a7d1e8b7bbb782cf28e400ed3b13dd38b63b",
+   "f1a305e68c4d46a8c880172f1438b1158150397eb5d8f75eb8d6e94242046962"
+  ],
+  "111474": [
+   "f3df8ac5cc30039f29372daa89c5a2602fdbcc777a4d77bf43848c3bb3a42730",
+   "604dae784a30f9fc0cf7b0d9d82ead9bf4091d3d32af82a97a54dc4be19255f0",
+   "218ebc52aea12148577670aa8196bd92c063956ab91bf726c55fc806353c91c9"
+  ],
+  "111504": [
+   "909a135e544adb4415cd7105a42c67862afe149b701b6fd457c3224c63d7f691",
+   "12cd08079ff11a3cd84930f8137b8e8ddfa53d0d0d4d3c4341de102ed5c44501",
+   "0b27745aceeaa266694f0b40aa0f4340127800898ddd4182b1901ba506f06b9d",
+   "c92b4e43e9ac7d7cb927e817f7c946cceb4e97db05b3f47bd6c771de7ccc6c6c",
+   "79a803d54aa6e562dd7bbde28d3d9dac07fe9ba57064fac1715b57d879ca407a"
+  ],
+  "110716": [
+   "2866bc0801b40802e489b12f6abb6747aa170f4a6b711446a8461146aca22a5b",
+   "2ea1bd33a7e110dcfccf0cd8c9a76cee35671dcf05f91d635d75e20477d255c7",
+   "18acaa70605040b16790be29fe5adeb538cf6bbdd4ecb657f75e47e86a966dea",
+   "fcd6f05142d4e24d1de92c4ebfcc69e4ad5dbde9d9bc82e31b37e22b6fbf849b"
+  ],
+  "811049": [
+   "eda1482ab6065b5259d302e41c95bad780eb308df0e9afeec8bcbcbb04859eb6",
+   "d3de15f118b469086227084bca195d0af00a68dc97d45a428c2dc95838eae3dd",
+   "a6745a51ea7e815e2f25a97033cee66d79dd60edeb781805363a6e455cfe0b23",
+   "9c4577630d7928b83b5e181b7116586d784165d5d8c369c57093b890b814efdf"
+  ],
+  "110663": [
+   "c789ae9cde603e9adca58b0299b5f0deb23e0b8fc871a9fac39a75f459424bbe",
+   "d1f7996242038bd0eb4d138efa8bfa39bbc468087cc5c56d16cfedb49abc150a",
+   "3e7845321a20e6f89220236bdb9c1a33987629ac1955dcd22dc0e61272b41303",
+   "c03fa93111cba9336990410b25caef6133428cb337c7bc5f5ab4d47705aecbb6"
+  ],
+  "111515": [
+   "f33be3f38141b9bd5ebc10f1abcda4d777c0a31eb7f6433f8b58760ebacb5be0",
+   "ae84e9e7b244cfc4210cca95af9d99a0703247c952eca7d732cac8a40f50a69f",
+   "cf0d0a1afc7c18220aae6a5b49f08b6822f453684f90ca85cb0a973a92d6a094",
+   "d7428af9d1e2fe25407dd51afa8679e87569ce32f892cf21126f06b578b1aebd",
+   "cd25b2f07fc2b8d990353e4318a4dad6e525ca0b26d63def08368c00d91190c0"
+  ],
+  "111387": [
+   "0038783a8ae5cb1d04c04f3bc4ad24321bf6de3292e1c2b15da52d232ae987b2",
+   "d33db4bfe30fafb8382e29854a73c1cc1dd48112f946fb3a32f3b28147bd712b",
+   "908e9107e2278be43def8ff84769be3d04160e830fa677e871ac2f5ad6200424",
+   "928018db7082be4c5568a87b8a9bb8da8248986a2b8a0fa77668e2ddca223ff9",
+   "3f7e0faea9aafef3ef1a5c245337952be1fc82b8ada20907bb6c2ced765b7959"
+  ],
+  "411476": [
+   "5eca1f994bf1e83e39b90cdf6a0d073d7c96ae1c9eba655544ea7e34fc3ee296",
+   "33660df5356e24aa2089214d0c80d074150ffb86ec0863e69595647d5a8b2c3d",
+   "48747edccb679397fa9cb96147cef79372fd224fa7c2290124a96da480945efe"
+  ],
+  "111419": [
+   "15f63f791cf482d51ee2225121ee6abe6e19534ff25e5a58bb0e1047b4af66e9",
+   "b686a66e4050efc2e02a66f77595c8467f314ea011485bc65d290527921dba81",
+   "7a69cd874efc9102d8c5df2a8b3a2a25b120b342499157b5019cee046debe5e1",
+   "4b64127bd348f74746f09a8962d6bd197cd7cafb50ec01c582e873e4f447a908",
+   "670cbdec119f4d74e15ac16dcaa3d4d9cdc03d92857a81a90ec0e8cacdadb1fe",
+   "b9b4de2a0e6c82ca7b145da2024b8872a7ab9c5d72b204bbc38df161c0979e9f"
+  ],
+  "111447": [
+   "793b60664a04f7a0e38cd22ea08bf8758db781ababee1b9efcefe23078e0eb8e",
+   "fb16c51293022181be44f24e4b90bff8530a49263ac4bb784deecca994860e20",
+   "0d8e795f4abc24dab0a1515b84edff2677ea8afa6b265d8956d534e2d979f1d7",
+   "4a3d94d650b5a57f662e6938fbee3e74d39430824abac7e52d3ed7f7eb512cfe",
+   "de9c0fc482885cab2f791e4a49febc307d5978651e93cdad3e37b7c552e96a1d"
+  ],
+  "111295": [
+   "dd10286d97b803e962fcb3b3606789e0d223586c340ca75be2fe580a3a1185af",
+   "9ad5d51cdacc91a37378e6a50ce861bed496c53a21ffc50b94d4dd4d98645c61",
+   "034df9145cfb975038e41518396f361dd8136f034f08bc66ab6c3c5a1561a33f",
+   "429eac7db4f58f5290fa7290ba65db739536092832b418e9f239647a8f4cb02e"
+  ]
+ },
+ "editorial": {
+  "111386": {
+   "domain": "skincare.durban",
+   "format": "short",
+   "variant_id": 46583580459322,
+   "body_sha256": "09dcf188bd2e4941f71eff2fb132f51582184fd6045b7fd62d005ce5fecc3e66",
+   "title": "Dermalogica Body Hydrating Cream 295ml: Scent, Sensitive Skin and Finish #shorts",
+   "cover": "Does it smell?",
+   "lead": "Scent, sensitive skin, finish and timing: four answers about the 295 mL Dermalogica Body Hydrating Cream from its own store listing.",
+   "facts": [
+    "Dermalogica formulas never use artificial fragrances; botanical extracts and essential oils may have a natural scent, and some users may notice a subtle fragrance, including French Lavender and Indonesian Patchouli oils.",
+    "People with sensitive skin can use it, but may wish to patch test first if they have a known sensitivity to a specific ingredient.",
+    "A silky, medium-weight cream that absorbs easily for immediate hydration without heavy residue; naturally-derived Lactic Acid and hydroxy acid extracts from Cane Sugar and Apple smooth skin and relieve dryness.",
+    "Smooth onto the body in the morning and at night; it can be applied after showering or bathing."
+   ],
+   "segments": [
+    [
+     "Does it smell?",
+     "Westville body desk, four quick answers. Dermalogica Body Hydrating Cream, the two hundred ninety-five milliliter pump, and every answer comes straight from its own store page."
+    ],
+    [
+     "The scent question",
+     "First, scent. Dermalogica formulas never use artificial fragrances, but the essential oils inside can carry a natural one, so you may notice a subtle hint of French lavender and Indonesian patchouli."
+    ],
+    [
+     "Sensitive skin?",
+     "Second, sensitive skin. The page says yes, it can be used, though if you know you react to a specific ingredient, do a patch test first."
+    ],
+    [
+     "The finish",
+     "Third, the feel. It is a silky, medium-weight cream that absorbs easily for immediate hydration without a heavy residue, while lactic acid and hydroxy acid extracts from cane sugar and apple smooth dry skin."
+    ],
+    [
+     "When to use it",
+     "Fourth, timing. Smooth it onto the body morning and night, and it can go on right after a shower or a bath. The link is in the description."
+    ]
+   ]
+  },
+  "411063": {
+   "domain": "skincare.joburg",
+   "format": "short",
+   "variant_id": 50408438792506,
+   "body_sha256": "4770f354e78f271eb71b99b566381f805347d75d84be906eaae259816c2f3b08",
+   "title": "Dermalogica Super Rich Repair 15ml: Under Makeup, Oily Skin and How Much to Use #shorts",
+   "cover": "Too rich?",
+   "lead": "Texture, oily skin, makeup and the right amount: four answers about the 15 mL Dermalogica Super Rich Repair from its own store listing.",
+   "facts": [
+    "A heavyweight, rich cream that deeply nourishes; it can feel thick on first application.",
+    "Best for chronically dry or dehydrated skin; it won't cause breakouts, but may be too heavy a moisturizer for oily or acne-prone skin.",
+    "It can be applied as your moisturizer under makeup; apply to face and neck with light, upward strokes and wait for it to absorb before applying additional products.",
+    "A little goes a long way: start with a small amount and smooth over the face, neck and chest as needed; use twice daily."
+   ],
+   "segments": [
+    [
+     "Too rich?",
+     "Rosebank texture desk. Dermalogica Super Rich Repair, the fifteen milliliter size: a heavyweight, rich cream that deeply nourishes, and it can feel thick on the first application."
+    ],
+    [
+     "Oily skin?",
+     "It is made for chronically dry or dehydrated skin. The listing says it won't cause breakouts, but it may be too heavy a moisturizer for oily or acne-prone skin."
+    ],
+    [
+     "Under makeup?",
+     "Yes, it can be your moisturizer under makeup. A little goes a long way: smooth a small amount over face and neck with light, upward strokes, twice a day, and let it absorb. The link is in the description."
+    ]
+   ]
+  },
+  "111504": {
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "variant_id": 49347448865082,
+   "body_sha256": "dc8592f7009b6c226d6c3441a163423c70312de55a15a7da2bc657a2ebd3a8de",
+   "title": "Dermalogica BioLumin-C Night Restore Serum 25ml: The First Six Ingredients on the Label #shorts",
+   "cover": "Six on the label",
+   "lead": "The first six ingredients, the named actives, who it is designed for and where it layers: the 25 mL Dermalogica BioLumin-C Night Restore Serum, from its own store listing.",
+   "facts": [
+    "Ingredient list opens: Water, Glycerin, Propanediol, Tranexamic Acid, Butylene Glycol, Aminopropyl Ascorbyl Phosphate.",
+    "Key actives named by the listing: Ultra-Stable Vitamin C and Pro-Vitamin D Complex, which help restore and reinforce the skin's moisture barrier.",
+    "Designed for dehydration, hyperpigmentation, lackluster skin and a damaged moisture barrier; a rich, silky serum that absorbs quickly.",
+    "After cleansing and toning, dispense 3-4 drops and apply evenly over face and neck before bed; apply before moisturizer; keep out of eyes."
+   ],
+   "segments": [
+    [
+     "Six on the label",
+     "Bedfordview label desk. Dermalogica BioLumin-C Night Restore Serum, twenty-five milliliters, and the top of its ingredient list, read straight from its own store page."
+    ],
+    [
+     "The first six",
+     "The list opens with water, glycerin and propanediol, then tranexamic acid, butylene glycol and aminopropyl ascorbyl phosphate."
+    ],
+    [
+     "The named actives",
+     "The listing names its key actives as ultra-stable vitamin C and a Pro-Vitamin D Complex, which help restore and reinforce the skin's moisture barrier while you sleep."
+    ],
+    [
+     "Designed for",
+     "It is designed for dehydration, hyperpigmentation, lackluster skin and a damaged moisture barrier, in a rich, silky serum that absorbs quickly."
+    ],
+    [
+     "Where it layers",
+     "After cleansing and toning, dispense three to four drops over face and neck before bed, then follow with moisturizer. Keep it out of the eyes. The link is in the description."
+    ]
+   ]
+  },
+  "111295": {
+   "domain": "dermatology.durban",
+   "format": "video",
+   "variant_id": 46583581442362,
+   "body_sha256": "62c4f22159816213a063b80debd0430d44b72117d7d0d91f3739990522a156bc",
+   "title": "Dermalogica Breakout Clearing Booster 30ml: Three Test Days, Dryness and Layering",
+   "cover": "Start slow",
+   "lead": "How to start the 30 mL Dermalogica Breakout Clearing Booster: the three-day test, building up, what keeps it from over-drying and where it sits under moisturizer, from its own store listing.",
+   "facts": [
+    "Formulated for all skin types, with a focus on acne-prone and blemish-prone skin; also suitable for post-breakout marks; designed for teen acne and acne-prone skin as part of a topical routine.",
+    "First-time users: apply to a small area once a day for three days to test for sensitivity; if no discomfort occurs, cover the entire affected area with a thin layer.",
+    "Start with one application daily, then gradually increase to up to two or three times daily if needed; if dryness or peeling occurs, reduce to once a day or every other day; avoid broken, irritated or open skin.",
+    "Salicylic Acid helps combat breakout-causing bacteria; TT Technology and Phytoplankton Extract work with skin's natural microbiome and help prevent over-drying; Niacinamide reinforces skin's defensive barrier; seaweed-derived Chondrus Crispus Extract locks in moisture to help soothe irritated skin.",
+    "Cleanse thoroughly, then apply directly to the blemish or breakout area, or a thin layer over the whole face under moisturizer for breakout prevention; it is designed to layer under moisturizer and makeup; follow with a moisturizer if you notice dryness."
+   ],
+   "segments": [
+    [
+     "Start slow",
+     "uMhlanga layering desk. Tonight, Dermalogica Breakout Clearing Booster, thirty milliliters, and how to start it without drying your skin out, using only the directions on its own store page."
+    ],
+    [
+     "Who it is for",
+     "The listing says it is formulated for all skin types, with a focus on acne-prone and blemish-prone skin, and it is also suitable for post-breakout marks. It is designed for teen acne too, as part of a topical routine."
+    ],
+    [
+     "Three test days",
+     "If you are new to it, start small. Apply it to a small area once a day for three days to check whether you are sensitive. If no discomfort occurs, cover the whole affected area with a thin layer."
+    ],
+    [
+     "Building up",
+     "Begin with one application a day, then gradually increase to two or three times daily if needed. If dryness or peeling shows up, go back to once a day or every other day. And keep it off broken, irritated or open skin."
+    ],
+    [
+     "What keeps it gentle",
+     "Now the hydration side. Salicylic acid helps combat breakout-causing bacteria, while TT Technology and phytoplankton extract work with the skin's natural microbiome to help prevent over-drying."
+    ],
+    [
+     "Moisture and barrier",
+     "Seaweed-derived chondrus crispus extract locks in moisture to help soothe irritated skin, and niacinamide reinforces the skin's defensive barrier and helps even skin tone."
+    ],
+    [
+     "The layering order",
+     "Cleanse thoroughly first. Then apply the booster directly to a blemish, or as a thin layer all over the face under your moisturizer for breakout prevention. It is designed to sit under moisturizer and makeup, and if you notice dryness, follow with moisturizer."
+    ],
+    [
+     "Test, build, layer",
+     "Three test days, one application a day, more only if needed, and moisturizer on top. The store link is in the description."
+    ]
+   ]
+  },
+  "111474": {
+   "domain": "dermatologist.joburg",
+   "format": "short",
+   "variant_id": 46591254921530,
+   "body_sha256": "d06ab39b966b0f71d99ac15bc839155cd4a60851e7d21207840622285f60647a",
+   "title": "Dermalogica Oil to Foam Total Cleanser 250ml: Dry Skin, Scent and Who Might Skip It #shorts",
+   "cover": "Right for you?",
+   "lead": "Who it suits, whether it leaves skin dry, its scent and who might prefer something else: the 250 mL Dermalogica Oil to Foam Total Cleanser, from its own store listing.",
+   "facts": [
+    "Recommended for all skin types.",
+    "Not described as drying: the formula contains a plant-derived prebiotic and Sea Buckthorn Oil and is described as leaving skin feeling soft and smooth.",
+    "Dermalogica formulas never use artificial fragrances; botanical extracts and essential oils may have a natural scent, and some users may notice a subtle fragrance.",
+    "Not ideal for those who prefer a very high-foaming cleanser.",
+    "Slightly dampen face, massage the gel-oil over face and eyes, wet hands and keep massaging into a foam, then rinse with warm water."
+   ],
+   "segments": [
+    [
+     "Right for you?",
+     "Midrand routine desk, step one of the routine. Dermalogica Oil to Foam Total Cleanser, the two hundred fifty milliliter bottle, and four questions to ask before it becomes your cleanser, answered from its own store page."
+    ],
+    [
+     "Skin type",
+     "First, who it suits. The listing recommends it for all skin types, as a dual make-up remover and cleanser in one step."
+    ],
+    [
+     "Will it feel dry?",
+     "Second, dryness. The page says no: a plant-derived prebiotic and sea buckthorn oil are there, and it is described as leaving skin feeling soft and smooth rather than dry."
+    ],
+    [
+     "Scent and foam",
+     "Third, scent: no artificial fragrances, though you may notice a subtle natural one. And fourth, the honest note: it is not ideal if you prefer a very high-foaming cleanser."
+    ],
+    [
+     "Using it",
+     "To use it, slightly dampen your face, massage the gel-oil over face and eyes, wet your hands to turn it into foam, then rinse with warm water. The link is in the description."
+    ]
+   ]
+  },
+  "411476": {
+   "domain": "skincare.joburg",
+   "format": "video",
+   "variant_id": 51202607055162,
+   "body_sha256": "f87fbc49a834dd80644536c30c93651669e28c29236ad7dab8b38255d1ba83e6",
+   "title": "Dermalogica Stabilizing Repair Cream 15ml: Balmy Texture, Sensitive Skin and Who It Suits",
+   "cover": "Balmy, not greasy",
+   "lead": "The balmy texture, who it is for, the calming blend, the Ceramide-Building Complex and who might prefer something lighter: the 15 mL Dermalogica Stabilizing Repair Cream, from its own store listing.",
+   "facts": [
+    "Balmy-cream texture that melts into skin; rich and nourishing but absorbs without feeling greasy for most users.",
+    "Recommended for all skin types, especially sensitive, reactive and redness-prone skin; ideal for sensitive or reactive skin.",
+    "A blend of Resurrection Plant, Tasmania Lanceolota extract and Boerhavia Diffusa Root quickly reduces redness and discomfort.",
+    "A proprietary Ceramide-Building Complex provides nourishing lipids, strengthening skin's barrier to lock in moisture and help keep signs of sensitivity at bay.",
+    "Dermalogica formulas never use artificial fragrances; botanical extracts and essential oils may have a natural scent.",
+    "May be too rich or balmy for people who prefer very lightweight gel moisturizers or who have very oily skin."
+   ],
+   "segments": [
+    [
+     "Balmy, not greasy",
+     "Rosebank texture desk. Dermalogica Stabilizing Repair Cream, the fifteen milliliter size, and what its balmy texture is made to do, read only from its own store listing."
+    ],
+    [
+     "The texture",
+     "The listing describes a balmy-cream texture that melts into skin. It is rich and nourishing, but for most people it absorbs without feeling greasy."
+    ],
+    [
+     "Who it is for",
+     "It is recommended for all skin types, especially sensitive, reactive and redness-prone skin. The page puts it simply: ideal for sensitive or reactive skin."
+    ],
+    [
+     "The calming blend",
+     "The soothing side comes from a blend of resurrection plant, Tasmania lanceolota extract and boerhavia diffusa root, which the listing says quickly reduces redness and discomfort."
+    ],
+    [
+     "Barrier support",
+     "Then there is a proprietary Ceramide-Building Complex. It provides nourishing lipids, strengthening the skin's barrier to lock in moisture and help keep signs of sensitivity at bay."
+    ],
+    [
+     "Scent and skin type",
+     "Dermalogica formulas never use artificial fragrances, though botanical extracts can carry a subtle natural scent. And the honest note: it may be too rich for anyone who prefers a very lightweight gel moisturizer, or who has very oily skin."
+    ],
+    [
+     "Rich, not greasy",
+     "A balmy cream for sensitive, reactive skin, with a calming botanical blend and a ceramide-building complex for the barrier. The store link is in the description."
+    ]
+   ]
+  },
+  "111387": {
+   "domain": "skincare.durban",
+   "format": "video",
+   "variant_id": 46588815540538,
+   "body_sha256": "cbbb44ac4b81d3ee51a4074ea993ee952f445d1179760ac73107f3164459e128",
+   "title": "Dermalogica Conditioning Body Wash 295ml: Soap-Free, the Oils Inside and the Step After",
+   "cover": "Soap-free?",
+   "lead": "Whether it is soap-free, the essential oils inside, who it suits and why a moisturizer still follows: the 295 mL Dermalogica Conditioning Body Wash, from its own store listing.",
+   "facts": [
+    "A soap-free, gently cleansing body wash formulated to condition the skin.",
+    "Inspired by the essential oils diffused in Turkish hammams: French Rosemary and Chinese Eucalyptus with Tea Tree and Lemon oils cleanse skin and awaken the senses.",
+    "Pro-Vitamin B5 with Sandalwood, Lavender and Clary Sage smooth and condition.",
+    "Recommended for all skin types, especially dryness, dehydration and dullness; people with sensitive skin can use it but may want to patch test first if they have a known sensitivity.",
+    "Work into a lather, then rinse; it is still recommended to hydrate with a moisturizer after showering."
+   ],
+   "segments": [
+    [
+     "Soap-free?",
+     "Westville body care desk. Dermalogica Conditioning Body Wash, the two hundred ninety-five milliliter pump, and what happens in the shower, from its own store listing."
+    ],
+    [
+     "Soap-free",
+     "First question: yes, the listing calls it a soap-free, gently cleansing body wash, formulated to condition the skin while it cleanses."
+    ],
+    [
+     "The hammam idea",
+     "The formula is inspired by the essential oils diffused in Turkish hammams."
+    ],
+    [
+     "The fresh oils",
+     "French rosemary and Chinese eucalyptus sit alongside tea tree and lemon oils, to cleanse skin and awaken the senses."
+    ],
+    [
+     "The conditioning side",
+     "Then pro-vitamin B5, with sandalwood, lavender and clary sage, smooths and conditions for a soft finish."
+    ],
+    [
+     "Who it suits",
+     "It is recommended for all skin types, especially dryness, dehydration and dullness. With a known sensitivity to an ingredient, patch test first."
+    ],
+    [
+     "The step after",
+     "To use it, work it into a lather, then rinse. It is still a cleanser, so the page recommends hydrating with a moisturizer after your shower."
+    ],
+    [
+     "Lather, rinse, moisturize",
+     "A soap-free wash with hammam-inspired oils and pro-vitamin B5. The store link is in the description."
+    ]
+   ]
+  },
+  "111447": {
+   "domain": "dermatology.joburg",
+   "format": "video",
+   "variant_id": 46591316132154,
+   "body_sha256": "0e468eb231f76ae736c18967862272479f1e6882b891fb30a263c5035aad2873",
+   "title": "Dermalogica Post-Breakout Fix 15ml: Four Key Ingredients, One Label, Twice a Day",
+   "cover": "Four on the label",
+   "lead": "What the 15 mL Dermalogica Post-Breakout Fix is, the four key ingredients its listing names and how often to use it, from its own store listing.",
+   "facts": [
+    "A gel-cream spot treatment that helps fade and brighten post-inflammatory hyperpigmentation (red and dark spots) left behind by popped pimples; can be used on stubborn marks, new and old.",
+    "Recommended for all skin types, acne and blemishes, hyperpigmentation and uneven skin tone.",
+    "Ingredient list opens: Water, Ethylhexyl Olivate, Pentylene Glycol, Caprylic/Capric Triglyceride, Polyacrylate Crosspolymer-6, Glyceryl Stearate Citrate.",
+    "Hexylresorcinol helps fade post-breakout marks and brighten skin's appearance; salicylic acid gently exfoliates and helps even skin tone; carob seed extract targets skin's natural regeneration process for visibly calmer, clearer-looking skin; squalane helps moisturize and stabilize skin's barrier.",
+    "After cleansing and toning, apply a small amount directly to the post-breakout spot, twice a day or as needed; repeat until the mark fades."
+   ],
+   "segments": [
+    [
+     "Four on the label",
+     "Bedfordview label desk. Dermalogica Post-Breakout Fix, fifteen milliliters, and the four ingredients its own store listing puts front and center."
+    ],
+    [
+     "What it is",
+     "It is a gel-cream spot treatment made for the red and dark spots a breakout can leave behind, which the listing calls post-inflammatory hyperpigmentation. It can go on stubborn marks, both new and old."
+    ],
+    [
+     "Hexylresorcinol",
+     "Ingredient one, hexylresorcinol. The listing says it helps fade post-breakout marks and brighten the skin's appearance."
+    ],
+    [
+     "Salicylic acid",
+     "Ingredient two, salicylic acid, a beta hydroxy acid. Here it gently exfoliates and helps even skin tone."
+    ],
+    [
+     "Carob seed extract",
+     "Ingredient three, carob seed extract, which targets the skin's natural regeneration process for visibly calmer, clearer-looking skin."
+    ],
+    [
+     "Squalane",
+     "Ingredient four, squalane. It helps moisturize and stabilize the skin's barrier, for smoother, softer skin."
+    ],
+    [
+     "How often",
+     "After cleansing and toning, apply a small amount directly to the post-breakout spot, twice a day or as needed, and repeat until the mark fades."
+    ],
+    [
+     "One spot at a time",
+     "Hexylresorcinol, salicylic acid, carob seed extract and squalane, in one small tube. The store link is in the description."
+    ]
+   ]
+  }
+ }
+}
