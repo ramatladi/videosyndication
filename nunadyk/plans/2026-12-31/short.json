@@ -1,0 +1,113 @@
+{
+ "format": "short",
+ "audience": "working",
+ "date": "2026-12-31",
+ "rev": 1,
+ "subjects": [
+  "work",
+  "work"
+ ],
+ "title": "Why a fresh start helps new goals stick",
+ "seo_title": "The Fresh Start Effect: Why New Year Goals Are More Likely to Stick | Work Fact and Quiz",
+ "hook": "Did you know a new year really can help your goals stick?",
+ "summary": "Work facts: the fresh start effect. Researchers Hengchen Dai, Katherine Milkman and Jason Riis found that people are more likely to work on goals after a landmark date: Google searches for diet and university gym visits both rose at the start of a year, month or week. Then try a quick work quiz question: what does EOD mean?",
+ "keywords": [
+  "fresh start effect",
+  "new year resolutions",
+  "why new year goals work",
+  "Katherine Milkman fresh start",
+  "goal setting tips",
+  "motivation at work",
+  "what does EOD mean",
+  "work facts",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-31/",
+ "sources": [
+  {
+   "name": "Knowledge at Wharton",
+   "url": "https://knowledge.wharton.upenn.edu/article/need-fresh-start-heres-begin/"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "curve",
+   "params": {
+    "kind": "step",
+    "x_start": "before",
+    "x_label": "after",
+    "markers": [
+     {
+      "x": 0.5,
+      "label": "landmark date"
+     }
+    ],
+    "y_label": "work on goals"
+   },
+   "say": "Researchers Hengchen Dai, Katherine Milkman and Jason Riis found that people are more likely to work on their goals after a landmark date."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "diet searches",
+    "right": "gym visits",
+    "middle": "and",
+    "left_value": 1,
+    "right_value": 1,
+    "spread": 1.0,
+    "scale": 0.8
+   },
+   "say": "Google searches for diet went up. So did visits to university gyms."
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "new year",
+     "new month",
+     "new week"
+    ],
+    "label": "fresh starts"
+   },
+   "say": "Both rose at the start of a year, at the start of a month, and even at the start of a week."
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "1 January",
+    "label": "a fresh start"
+   },
+   "say": "They called this the fresh start effect. So tomorrow could be a great day to begin a new goal! Now, a quick question for you, about work."
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In a work message, what does EOD usually mean?",
+    "options": [
+     "Every other day",
+     "End of day",
+     "Early on duty",
+     "End of discussion"
+    ],
+    "answer": 1
+   },
+   "say": "Here is one more about working life. In a work message, what does E O D usually mean? Is it every other day, end of day, early on duty, or end of discussion? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In a work message, what does EOD usually mean?",
+    "options": [
+     "Every other day",
+     "End of day",
+     "Early on duty",
+     "End of discussion"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is end of day. So a task that is due E O D should be done before the working day finishes."
+  }
+ ]
+}

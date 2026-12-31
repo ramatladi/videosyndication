@@ -1,0 +1,344 @@
+{
+ "format": "long",
+ "audience": "primary",
+ "date": "2026-12-31",
+ "rev": 1,
+ "subjects": [
+  "geography",
+  "geography",
+  "work",
+  "geography",
+  "geography",
+  "work",
+  "literature",
+  "literature"
+ ],
+ "title": "Who sees New Year first, map tricks and SMART goals",
+ "seo_title": "Who Sees the New Year First? Kiribati, the Mercator Map and SMART Goals: Facts and Quiz",
+ "hook": "Which place sees the new year before anyone else? Why does Greenland look so big on maps? And where do SMART goals come from? Three facts, then a five-question quiz!",
+ "summary": "Geography and work facts with a general knowledge quiz for New Year's Eve: Kiribati's Line Islands set their clocks 14 hours ahead of world time, so they welcome the new year before anyone else; Gerardus Mercator's map of 1569 kept angles true for sailors but makes Greenland look as big as Africa, which is really about 14 times larger; and George T. Doran set out SMART goals in 1981. Then try a five-question quiz.",
+ "keywords": [
+  "who celebrates new year first",
+  "Kiribati Line Islands new year",
+  "Mercator projection Greenland Africa",
+  "why Greenland looks so big on maps",
+  "SMART goals meaning",
+  "George T. Doran SMART goals 1981",
+  "geography facts",
+  "general knowledge quiz",
+  "did you know facts",
+  "fun facts for kids"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2026-12-31/",
+ "sources": [
+  {
+   "name": "Wikipedia: Time in Kiribati",
+   "url": "https://en.wikipedia.org/wiki/Time_in_Kiribati"
+  },
+  {
+   "name": "WorldAtlas",
+   "url": "https://www.worldatlas.com/geography/why-greenland-looks-so-big-on-maps.html"
+  },
+  {
+   "name": "Wikipedia: SMART criteria",
+   "url": "https://en.wikipedia.org/wiki/SMART_criteria"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": 1.87,
+      "lon": -157.4,
+      "label": "Line Islands, Kiribati"
+     }
+    ]
+   },
+   "say": "Fact one is about geography and time, which is perfect for New Year's Eve. Far out in the Pacific Ocean are the Line Islands. They belong to a country called Kiribati.",
+   "chapter": "The Line Islands"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "14 hours",
+    "label": "ahead of world time"
+   },
+   "say": "Their clocks are set fourteen hours ahead of world time. That is more than anywhere else in the world!",
+   "chapter": "Fourteen hours ahead"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "midday in South Africa",
+    "right": "New Year in Kiribati",
+    "middle": "while",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "So when it is only midday on New Year's Eve in South Africa, people on these islands are already cheering the start of the new year.",
+   "chapter": "First to the new year"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "1569",
+    "label": "Mercator's world map"
+   },
+   "say": "Fact two is about maps. Have you ever noticed how big Greenland looks on a world map? There is a reason. In fifteen sixty-nine, Gerardus Mercator made a famous map of the world.",
+   "chapter": "Mercator's map"
+  },
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": 38.7,
+      "lon": -9.1,
+      "label": "Lisbon"
+     },
+     {
+      "lat": -33.9,
+      "lon": 18.4,
+      "label": "Cape Town"
+     }
+    ],
+    "link": true
+   },
+   "say": "His map kept angles and local shapes true. That made it ideal for sailors finding their way at sea.",
+   "chapter": "Made for sailors"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "near the equator",
+    "right": "near the poles",
+    "middle": "vs",
+    "left_value": 1,
+    "right_value": 2
+   },
+   "say": "But there was a price. On his map, areas grow larger and larger towards the poles.",
+   "chapter": "Bigger near the poles"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     2.2,
+     30
+    ],
+    "labels": [
+     "Greenland",
+     "Africa"
+    ],
+    "unit": "million km²",
+    "label": "real area"
+   },
+   "say": "So Greenland, about two point two million square kilometres, can look as big as Africa. But Africa covers more than thirty million!",
+   "chapter": "Greenland and Africa"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "Greenland",
+    "right": "Africa",
+    "middle": "vs",
+    "left_value": 1,
+    "right_value": 14
+   },
+   "say": "In real life, Africa is about fourteen times the size of Greenland. Maps can play tricks on our eyes!",
+   "chapter": "Fourteen times bigger"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "1981",
+    "label": "SMART goals"
+   },
+   "say": "Fact three is about work, and it is handy for New Year plans. George T. Doran introduced SMART goals in the November nineteen eighty-one issue of Management Review.",
+   "chapter": "SMART goals"
+  },
+  {
+   "type": "loop",
+   "params": {
+    "steps": [
+     "specific",
+     "measurable",
+     "assignable",
+     "realistic",
+     "time-related"
+    ],
+    "label": "Doran's 1981 letters"
+   },
+   "say": "His letters stood for specific, measurable, assignable, realistic and time-related.",
+   "chapter": "What the letters meant"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "assignable, realistic",
+    "right": "achievable, relevant",
+    "middle": "today",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "Today, the A and the R are often read as achievable and relevant, and the T as time-bound. Now, let's see how much you remember! Get ready for five questions.",
+   "chapter": "SMART goals today"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which country is among the first in the world to welcome the New Year?",
+    "options": [
+     "Kiribati",
+     "Iceland",
+     "Cape Verde",
+     "Brazil"
+    ],
+    "answer": 0
+   },
+   "say": "Question one, about geography. Which country is among the first in the world to welcome the New Year? Is it Kiribati, Iceland, Cape Verde, or Brazil? Have a think.",
+   "chapter": "Question 1: geography"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which country is among the first in the world to welcome the New Year?",
+    "options": [
+     "Kiribati",
+     "Iceland",
+     "Cape Verde",
+     "Brazil"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is Kiribati. Kiribati's Line Islands set their clocks fourteen hours ahead of world time, so they reach the new year first.",
+   "chapter": "Question 1: geography"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which property does the Mercator projection preserve?",
+    "options": [
+     "Angles and local shapes",
+     "True areas",
+     "True distances from the centre",
+     "The real size of the poles"
+    ],
+    "answer": 0
+   },
+   "say": "Question two, about geography. Which property does the Mercator projection keep true? Is it angles and local shapes, true areas, true distances from the centre, or the real size of the poles? Have a think.",
+   "chapter": "Question 2: geography"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which property does the Mercator projection preserve?",
+    "options": [
+     "Angles and local shapes",
+     "True areas",
+     "True distances from the centre",
+     "The real size of the poles"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is angles and local shapes. Mercator's map keeps angles true, which suits navigation, but it stretches areas near the poles.",
+   "chapter": "Question 2: geography"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In Doran's original SMART goals, what did the S stand for?",
+    "options": [
+     "Specific",
+     "Simple",
+     "Strategic",
+     "Shared"
+    ],
+    "answer": 0
+   },
+   "say": "Question three, about work. In Doran's original SMART goals, what did the S stand for? Was it specific, simple, strategic, or shared? Have a think.",
+   "chapter": "Question 3: work"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In Doran's original SMART goals, what did the S stand for?",
+    "options": [
+     "Specific",
+     "Simple",
+     "Strategic",
+     "Shared"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is specific. Doran's S stood for specific: a goal should aim at one clear area to improve.",
+   "chapter": "Question 3: work"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Who wrote the poem If—, which begins with advice on keeping your head?",
+    "options": [
+     "William Wordsworth",
+     "Rudyard Kipling",
+     "Edgar Allan Poe",
+     "Emily Dickinson"
+    ],
+    "answer": 1
+   },
+   "say": "Question four, about poems. Who wrote the poem called If, which begins with advice on keeping your head? Was it William Wordsworth, Rudyard Kipling, Edgar Allan Poe, or Emily Dickinson? Have a think.",
+   "chapter": "Question 4: literature"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Who wrote the poem If—, which begins with advice on keeping your head?",
+    "options": [
+     "William Wordsworth",
+     "Rudyard Kipling",
+     "Edgar Allan Poe",
+     "Emily Dickinson"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is Rudyard Kipling. The poem If is by the English writer Rudyard Kipling.",
+   "chapter": "Question 4: literature"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Who wrote the novel Crime and Punishment, first published in 1866?",
+    "options": [
+     "Leo Tolstoy",
+     "Anton Chekhov",
+     "Fyodor Dostoevsky",
+     "Nikolai Gogol"
+    ],
+    "answer": 2
+   },
+   "say": "Last question, about books! Who wrote the novel Crime and Punishment, first published in eighteen sixty-six? Was it Leo Tolstoy, Anton Chekhov, Fyodor Dostoevsky, or Nikolai Gogol? Have a think.",
+   "chapter": "Question 5: literature"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Who wrote the novel Crime and Punishment, first published in 1866?",
+    "options": [
+     "Leo Tolstoy",
+     "Anton Chekhov",
+     "Fyodor Dostoevsky",
+     "Nikolai Gogol"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is Fyodor Dostoevsky. His novel Crime and Punishment first came out in parts, in a magazine called The Russian Messenger, in eighteen sixty-six. So, how many did you get right?",
+   "chapter": "Question 5: literature"
+  }
+ ]
+}
