@@ -21,7 +21,7 @@ jobs:
       - name: Test the Only Nerds plan check and the caption strip offline
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-dejavu-core libcairo2 >/dev/null
-          python -m pip install --quiet pillow numpy scipy cairocffi pytest
+          python -m pip install --quiet pillow numpy scipy cairocffi pytest "opencv-python-headless<5"
           python -B -m unittest discover -s onlynerds
           python -B -m pytest -q -p no:cacheprovider $(grep -l pytest onlynerds/test_*.py)
           python -B -m unittest -v test_captions
