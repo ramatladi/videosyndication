@@ -152,6 +152,24 @@ def thumbnail(spec, out, path=lambda p: p):
     im.save(out, quality=90)
 
 
+def is_clip(path):
+    return path.lower().endswith('.mp4')
+
+
+def clip_args(src, mark, wav, dur, W, H):
+    """A free video clip as a scene (Sello, 31 Dec 2026): fills the frame, silent under the narrator, played slower when the
+    sentence is longer than the clip (at most 1.6 times), so it never freezes or jumps."""
+    have = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src],
+                                check=True, capture_output=True, text=True).stdout) - 0.1
+    slow = max(1.0, dur / have)
+    if slow > 1.6:
+        sys.exit(f'{os.path.basename(src)} lasts {have:.0f}s and its sentence {dur:.0f}s: shorten the sentence or use a photo')
+    vf = (f'[0:v]setpts={slow:.4f}*PTS,scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1,fps={FPS}[bg];'
+          '[bg][1:v]overlay=0:0,format=yuv420p[v]')
+    return ['-i', src, '-loop', '1', '-framerate', str(FPS), '-i', mark, '-i', wav, '-filter_complex', vf, '-map', '[v]', '-map', '2:a',
+            '-maxrate', '10M', '-bufsize', '20M', '-t', f'{dur:.3f}']   # keeps the item under the publisher's 90 MB
+
+
 def enc(args, out):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *args, '-c:v', 'libx264', '-profile:v', 'high',
                     '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', str(FPS),
@@ -181,6 +199,10 @@ def main(spec_path, out, thumb_out):
             pad = np.zeros(int(sr * 0.35), dtype=a.dtype)
             audio = np.concatenate([pad, a, pad]); sf.write(f'{td}/{i}.wav', audio, sr)
             dur = len(audio) / sr; durs.append(round(dur, 3))
+            if is_clip(sc['image']):
+                enc(clip_args(path(sc['image']), f'{td}/mark.png', f'{td}/{i}.wav', dur, W, H), f'{td}/{i}.mp4')
+                parts.append(f"file '{td}/{i}.mp4'")
+                continue
             base_frame(path(sc['image']), sc.get('fit', 'auto'), W, H, cx=sc.get('cx', 0.5)).save(f'{td}/{i}.png')
             travel = max(0, int(W * (PAN - 1)) - 2) if W > H else 0
             x = f"{travel}*t/{dur:.3f}" if i % 2 == 0 else f"{travel}-{travel}*t/{dur:.3f}"

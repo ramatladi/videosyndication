@@ -15,7 +15,7 @@ Each run builds and schedules the **next day's** batch: **5 Shorts and 1 video**
 ## What gets views (Metricool, Nov 2026; Sello asked on 1 Dec 2026 for every upload to aim at the most views)
 - Shorts are the channel: they averaged about 450 views, and the best reached 1,000–1,830. The 3-minute videos averaged
   about 65, so the channel now makes 5 Shorts and 1 video a day instead of 4 and 2.
-- Shorts stay **30 seconds** (Sello, 1 Dec 2026): 6 photos x 5 s, the strongest photo first.
+- Shorts stay **30 seconds** (Sello, 1 Dec 2026): 6 pictures x 5 s (4 photos + 2 clips), the strongest photo first.
 - Titles: the best ones named one concrete look or place and carried one emoji: "Pool Days & Ocean Swims 🌊",
   "Beach Day Calm 👒 Summer Dresses & Swimwear", "Turquoise & Sunshine 🌊 Beach & Summer Style" (1,600–1,830 views).
   Write every title that way: a colour, a garment or a setting, one emoji, under 60 characters before " #shorts". Never
@@ -49,8 +49,23 @@ Every run works through these steps in order, before starting new work:
 - YouTube: `madeForKids: false`, `isAiGeneratedContent: false`, category `TRAVEL_EVENTS`, privacy public. Shorts use `type: "short"` with "#shorts" in the title.
 
 ## Formats
-- Short: 1080x1920, 6 photos × 5 s = 30 s ("secs": 5); music starts at the track's chorus, 40–60 s in.
-- Video: 1920x1080, 12 photos × 15 s = 3:00; music starts at 0. A video may reuse photos from that day's Shorts.
+- Short: 1080x1920, 6 pictures (4 photos + 2 clips) × 5 s = 30 s ("secs": 5); music starts at the track's chorus, 40–60 s in.
+- Video: 1920x1080, 12 pictures (9 photos + 3 clips) × 15 s = 3:00; music starts at 0. A video may reuse photos from that day's Shorts.
+
+## Free video clips (Sello, 31 Dec 2026)
+- From now on each Short has **4 photos and 2 clips** (still 6 x 5 s = 30 s) and the video **9 photos and 3 clips**. The first
+  picture of a Short stays the day's strongest photo. If too few good clips turn up, fill the places with photos: clips never hold
+  a post back.
+- Find them with the Pixabay **videos** search, same key as the photo search: `https://pixabay.com/api/videos/?key=…&q=<query>&safesearch=true&video_type=film&per_page=40`.
+  Queries: summer dress, woman beach walk, fashion model, beach fashion, woman sunset, resort, swimwear fashion, sun hat. Never
+  write the key into a file, commit or message. Skip a hit with `isAiGenerated`.
+- **Portrait clips (taller than wide) for Shorts**, landscape for the video; at least 1080 px on the short side, and at least as
+  long as the scene (5 s in a Short, 15 s in the video).
+- The content rules above apply to **every second** of a clip: make a strip of four frames across its whole length and look at it.
+  Clearly adult, full figure or lifestyle, tasteful, no close-ups of the body, no rear-focused shots.
+- Ledger entry, under `photos` like a photo: `"pixabay-video-<id>": {"source": "pixabay-video", "video": "<large url>", "photographer": "<user>", "date": "…"}`.
+  `build.py` downloads it and credits "Video: … / Pixabay" on screen. In the description, credit it with
+  `https://pixabay.com/videos/id-<id>/`. The 60-day no-repeat rule covers clips too.
 
 ## Daily slots (SAST, best YouTube hours from Metricool)
 Shorts at 10:00, 12:00, 14:00, 16:00 and 19:00. The video at 17:00.

@@ -16,6 +16,7 @@ import argparse, json, os, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 REPO = os.path.dirname(HERE)
 # The channel's own official logo (its YouTube avatar, the maroon-and-gold "HIP-HOP & R&B / AMERICAN" seal),
 # downloaded at build time so the videos always carry the logo the channel actually shows.
@@ -268,33 +269,26 @@ def render(spec_path, base, kind, photos, out):
     if not lines:
         raise SystemExit('REFUSED: no timed lyrics; the music channel shows lyrics only')
 
-    # background: each photo full-frame, slow pan, cross-fades
-    imgs = [Image.open(p).convert('RGB') for p in photos][:6]
-    seg = total / len(imgs)
+    # background: each photo full-frame with a slow pan, free video clips between them, cross-fades
+    import slideshow
+    stills = [p for p in photos if not slideshow.is_clip(p)][:6]
+    clips = [p for p in photos if slideshow.is_clip(p)]
+    for n, p in enumerate(stills):
+        fitted(Image.open(p).convert('RGB'), (W, H), kind).save(os.path.join(work, f'bg{n}.jpg'), quality=92)
     parts = []
-    for n, im in enumerate(imgs):
-        bg = os.path.join(work, f'bg{n}.jpg')
-        fitted(im, (W, H), kind).save(bg, quality=92)
-        dur = seg + (1.0 if n < len(imgs) - 1 else 0)
-        x = f"(iw-ow)*t/{dur:.2f}" if n % 2 == 0 else f"(iw-ow)*(1-t/{dur:.2f})"
-        p = os.path.join(work, f'bg{n}.mp4')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(FPS), '-t', f'{dur:.2f}',
-                        '-i', bg, '-vf', f"crop={W}:{H}:x='{x}':y='(ih-oh)/2',setsar=1,format=yuv420p",
-                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', p], check=True)
+    for n, (what, index, dur) in enumerate(slideshow.timeline(len(stills), [slideshow.seconds_of(c) for c in clips], total, xf=1.0)):
+        p = os.path.join(work, f'part{n}.mp4')
+        if what == 'clip':
+            slideshow.encode_clip(clips[index], W, H, FPS, dur, p, crf='18')
+        else:
+            x = f"(iw-ow)*t/{dur:.2f}" if n % 2 == 0 else f"(iw-ow)*(1-t/{dur:.2f})"
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(FPS), '-t', f'{dur:.3f}',
+                            '-i', os.path.join(work, f'bg{index}.jpg'),
+                            '-vf', f"crop={W}:{H}:x='{x}':y='(ih-oh)/2',setsar=1,format=yuv420p",
+                            '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '18', p], check=True)
         parts.append((p, dur))
-    chain, offset, label = '', 0.0, '[0:v]'
-    for n in range(1, len(parts)):
-        offset += parts[n - 1][1] - 1.0
-        chain += f"{label}[{n}:v]xfade=transition=fade:duration=1:offset={offset:.2f}[x{n}];"
-        label = f'[x{n}]'
     background = os.path.join(work, 'background.mp4')
-    cmd = ['ffmpeg', '-v', 'error', '-y']
-    for p, _ in parts:
-        cmd += ['-i', p]
-    if len(parts) > 1:
-        cmd += ['-filter_complex', chain.rstrip(';'), '-map', label]
-    cmd += ['-t', f'{total:.2f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', background]
-    subprocess.run(cmd, check=True)
+    slideshow.join(parts, FPS, total, background, xf=1.0, crf='18', preset='ultrafast')   # encoded again below
 
     # lyric overlay: one PNG per state (line with k words sung), as a timed concat list
     blank = os.path.join(work, 'blank.png')
@@ -322,11 +316,12 @@ def render(spec_path, base, kind, photos, out):
              f"[2:v]format=rgba,split[i1][i2];[i1]fade=t=out:st={IDENT_IN - 0.6}:d=0.6:alpha=1[ia];"
              f"[i2]fade=t=in:st={end:.2f}:d=0.6:alpha=1[ib];"
              f"[b][ia]overlay=0:0[c];[c][ib]overlay=0:0,format=yuv420p[v]")
+    rate = int(86 * 8 * 1048576 / total / 1000) - 256   # moving footage is heavy: GitHub refuses a file over 100 MB
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', background, '-f', 'concat', '-safe', '0', '-i', concat,
                     '-loop', '1', '-framerate', str(FPS), '-t', f'{total:.2f}', '-i', ident,
                     '-loop', '1', '-framerate', str(FPS), '-t', f'{total:.2f}', '-i', bug, '-i', audio,
                     '-filter_complex', graph, '-map', '[v]', '-map', '4:a', '-t', f'{total:.2f}', '-r', str(FPS),
-                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-profile:v', 'high', '-level', '5.1',
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-maxrate', f'{rate}k', '-bufsize', f'{rate}k', '-profile:v', 'high', '-level', '5.1',
                     '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-ar', '48000', '-b:a', '256k', '-movflags', '+faststart', out], check=True)
     sys.path.insert(0, REPO)
     from standard_guard import check

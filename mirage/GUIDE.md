@@ -229,8 +229,17 @@ Every sung Short shows the lyrics karaoke-style: the current line sits above the
 
 The build shifts the timings by the master's cut, so nothing else is needed. Long videos keep the clean look (lyrics in the description only).
 
+### Free clips between the photos (Sello, 31 Dec 2026)
+`song_release.py build` adds **3 free video clips** by itself (`mirage/clips.py` picks them from `clips.json` by theme, format and
+what earlier releases used) and writes them into the spec, so `describe.py` credits them. Nothing to search for; keep choosing the
+4 photos as below. The picture now changes about every 15 seconds: each clip plays once and the photos come round again with
+another camera move. **Commit the spec after the build**, because the clips are recorded there. A clip that cannot be downloaded is
+left out. **The build now takes about 15 minutes: start it in the background and poll until it prints its result**, never as one
+foreground command. `--clips 0` turns them off. To grow the library, add 4K Pixabay clips to `clips.json` after looking at four frames of
+each: adults only, no logos, no readable text, no children anywhere in the frame.
+
 ### Photo rotation (Sello, 29 Nov 2026)
-Every video and Short rotates through **4 photos** (about 45 s each, soft cross-fades, a different slow camera move on
+Every video and Short rotates through **4 photos** (about 15 s at a time, soft cross-fades, a different slow camera move on
 each) instead of one still. `build --photo <lead> --extra-photo <2> --extra-photo <3> --extra-photo <4>`.
 - Photo 1 (the lead, the opening frame): chosen by the existing tiers (bikini, then fashion, then nature). It stays an
   attractive adult woman: every top release so far had one, and the two scenery-only uploads got 18 and 57 views.

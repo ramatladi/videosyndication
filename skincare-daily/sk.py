@@ -208,6 +208,16 @@ def shown_companions(media):
 
 
 # ---------------------------------------------------------------- plan with fallback tiers
+def picture_count(p, sku):
+    try:
+        return len(image_list(p, sku))
+    except IndexError:   # every image is a badge or a review
+        return 0
+
+
+MIN_IMAGES = {'short': 3, 'video': 4}   # store images a product should have; one with fewer is used only when nothing else is left
+
+
 def plan(date, catalog, media, fixed=None, banned=None):
     """fixed: picks to keep as they are (replanning only some slots); banned: {(domain, slot): {sku or product name}}."""
     fixed = fixed or []; banned = banned or {}
@@ -246,7 +256,9 @@ def plan(date, catalog, media, fixed=None, banned=None):
                 else: tier = 'd'
                 bn = set(banned.get((dom, slot), ())) | set(banned.get(('*', '*'), ()))
                 if v['sku'] in bn or name in bn: continue
-                score = ('abcd'.index(tier), fit, -min(last_any.get(name, 99), 99), -min(last_ch.get((dom, name), 99), 99), -min(sku_used.get(v['sku'], 99), 99),
+                # several pictures in every item (Sello, 31 Dec 2026): a kit with one usable store image filled 7 scenes of a video
+                few = picture_count(p, v['sku']) < MIN_IMAGES[fmt]
+                score = (few, 'abcd'.index(tier), fit, -min(last_any.get(name, 99), 99), -min(last_ch.get((dom, name), 99), 99), -min(sku_used.get(v['sku'], 99), 99),
                          0 if (fmt == 'video') == (len(p['images']) >= 5) else 1, p['handle'], v['sku'])
                 if best is None or score < best[0]: best = (score, p, v, tier)
         if best is None:

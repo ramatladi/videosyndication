@@ -65,6 +65,10 @@ spreading the angles and title wordings across the day. The 0.85 script-overlap 
 channel's videos of that product within its 7-day window, never across all channels and all time. Each item records
 `angle`, `script_overlap_max` (all channels) and `script_overlap_channel_7d` in features.json.
 
+Pictures (Sello, 31 Dec 2026): every item shows several different store images. `sk.py plan` therefore prefers products with at least
+3 usable store images for a Short and 4 for a video, and takes a thinner one only when nothing else is left. Never repeat one
+packshot scene after scene. No stock clips here: the videos show the exact product.
+
 Kits: components and sizes come only from the kit's own listing ("What's inside" / "Kit includes"); `sk.py write`
 checks that every component and size appears in the facts and the narration (`kit_check`), and the planner skips kits
 whose listing doesn't name its contents. Never take kit contents from another product's page.

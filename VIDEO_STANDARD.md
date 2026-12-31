@@ -59,6 +59,25 @@ screen" below for the channels that have them. No caption files are uploaded: ea
 - Photos and packshots are shown whole and sharp: if their shape differs from the frame, fit them over a soft,
   darkened blur of themselves rather than cropping people or products.
 
+## Several pictures, and free videos where they fit (Sello, 31 Dec 2026; every channel, including the ones this standard leaves out)
+- A video or Short that uses pictures shows **several different ones**. One picture never fills a whole item, and none stays on
+  screen longer than about 20 seconds. This overrides any fixed photo count in a scheduled task's own prompt.
+- **Free video clips** go in between where they fit the subject: Pixabay or Pexels, free licence, 4K for the 4K channels, adults
+  only, no logos or readable text, never AI-made. Look at four frames across the whole clip before using one, and credit it in
+  the description like a photo. Portrait clips for Shorts, landscape clips for videos.
+- A clip is decoration, not evidence: never show one as if it were the product, the job, the country or the event being described.
+- **Not for:** Global Newsflix (only images from the story's own source), website recordings, the drawn and animated channels
+  (Only Nerds, Best United States Cartoons, Best Earthly Memes, Did you know), Veritas, Covalenta, and Marco Reyes.
+
+| Channel | How it works |
+| --- | --- |
+| Mirage Tropical Records, American Hip Hop & R&B | The build adds 3 reviewed clips from `mirage/clips.json` by itself |
+| Glacier Models, MutualChapter | `daily-brand-videos` adds reviewed photos and clips by itself |
+| Acne Medicine | `clip-…` entries in `acnemedicine/photos/pool.json` |
+| Beautiful Ladies Only | `pixabay-video` entries in its ledger |
+| Six skincare channels | Store images only; `sk.py plan` picks products with enough of them |
+| Everything You Want | Already real footage |
+
 ## Sound and text
 - **Narrator only.** A natural human voice tells the story.
 - **No text on screen** that transcribes or repeats the narration: no captions, no karaoke, no subtitles, no

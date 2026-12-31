@@ -72,11 +72,18 @@ def lyrics_text(spec):
 def photos(spec):
     p = spec.get('photo') or {}
     allp = [p] + list(p.get('extra') or [])
-    allp = [x for x in allp if x.get('url')]
+    allp = [x for x in allp if x.get('url') and x.get('kind') != 'clip']   # this channel picks its own clips (clips_for)
     # start on a different photo than Mirage did (a couple photo when there is one)
     rest = allp[1:]
     first = next((x for x in rest if x.get('kind') == 'couple'), rest[0] if rest else allp[0])
     return [first] + [x for x in allp if x is not first]
+
+
+def clips_for(spec, rid, kind):
+    """Free clips for this channel's version (31 Dec 2026): never the ones in the Mirage upload when others are left."""
+    import clips
+    shown = [x.get('page') for x in (spec.get('photo') or {}).get('extra') or [] if x.get('kind') == 'clip']
+    return clips.pick(f'ahr-{rid}-{kind}', kind, spec.get('theme'), shown)
 
 
 def used_titles(root):
@@ -135,7 +142,9 @@ def texts(spec, rid, root, ph):
     if lyr:
         lines += [f'LYRICS - "{t}"', lyr, '']
     for x in ph:
-        lines.append(f'Photo: {x.get("photographer", "")} on Unsplash - {x.get("page", "")}')
+        what, page = ('Video' if x.get('kind') == 'clip' else 'Photo'), x.get('page') or ''
+        site = next((s for s in ('Pixabay', 'Pexels') if f'{s.lower()}.com' in page), 'Unsplash')
+        lines.append(f'{what}: {x.get("photographer", "")} on {site} - {page}')
     lines += ['', f'#{"hiphop" if st == "hiphop" else "rnb"} #{"rap" if st == "hiphop" else "rnbsoul"} #lovesong '
                   f'#{re.sub(r"[^A-Za-z0-9]", "", a)} #AmericanHipHopAndRnB']
     desc = '\n'.join(lines)
@@ -152,7 +161,7 @@ def build(spec_path, rid, ph, work, kinds):
         dst = os.path.join(work, f'{rid}_{n}.jpg')
         subprocess.run(['curl', '-sSLf', '--retry', '3', '-o', dst, x['url']], check=True); imgs.append(dst)
     cmd = [sys.executable, os.path.join(HERE, 'song_release.py'), 'build', '--spec', spec_copy, '--format', 'video',
-           '--photo', imgs[0], '--photographer', ph[0].get('photographer', ''), '--photo-kind', ph[0].get('kind', 'couple')]
+           '--clips', '0', '--photo', imgs[0], '--photographer', ph[0].get('photographer', ''), '--photo-kind', ph[0].get('kind', 'couple')]
     for i in imgs[1:]:
         cmd += ['--extra-photo', i]
     subprocess.run(cmd, check=True)          # mastering + QC; its 1080p design video is not used
@@ -160,8 +169,10 @@ def build(spec_path, rid, ph, work, kinds):
     out = {}
     for kind in kinds:
         dst = os.path.join(work, f'{rid}-{kind}.mp4')
+        import clips
+        got = clips.fetch(clips_for(json.load(open(spec_path)), rid, kind), work)
         subprocess.run([sys.executable, os.path.join(HERE, 'hiphoprnb_4k.py'), '--spec', spec_copy, '--base', base,
-                        '--kind', kind, '--out', dst] + sum((['--photo', i] for i in imgs), []), check=True)
+                        '--kind', kind, '--out', dst] + sum((['--photo', i] for i in imgs + [p for _, p in got]), []), check=True)
         out[kind] = dst
     return out
 
@@ -237,8 +248,8 @@ def main():
         spec_path = os.path.join(REPO, r['spec']); spec = json.load(open(spec_path))
         ph = photos(spec)
         media = build(spec_path, rid, ph, work, kinds)
-        title, desc, tags = texts(spec, rid, a.media, ph)
         for kind, mp4 in media.items():
+            title, desc, tags = texts(spec, rid, a.media, ph + clips_for(spec, rid, kind))
             slug = f'ahr-{rid}' + ('-short' if kind == 'short' else '')
             dst = os.path.join(ddir, slug + '.mp4'); shutil.copy(mp4, dst)
             sha = hashlib.sha256(open(dst, 'rb').read()).hexdigest()

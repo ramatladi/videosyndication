@@ -3,6 +3,7 @@
 
 Usage: python3 build.py days_YYYY-MM-DD.json [name ...]
 Day file: list of {"name","W","H","secs","track_url","start","photos":[[unsplash_slug, caption], ...]}
+A slug whose ledger entry has source "pixabay-video" is a free video clip: {"video": <cdn.pixabay.com url>, "photographer", ...}.
 Every slug must be in ledger.json "photos" (image id + photographer) before building.
 Outputs go to ./out/<name>.mp4 (git-ignored). Needs ffmpeg + Pillow + Poppins fonts.
 """
@@ -48,26 +49,50 @@ def photo(slug):
     return fetch(f"https://images.unsplash.com/{e['image']}?w=1440&q=85&fm=jpg", p)
 
 
+def is_clip(slug):
+    return LEDGER[slug].get("source") == "pixabay-video"
+
+
+def clip(slug, secs):
+    """A free video clip (Sello, 31 Dec 2026). Must be at least as long as its scene."""
+    url = LEDGER[slug]["video"]
+    if not url.startswith("https://cdn.pixabay.com/"):
+        sys.exit(f"{slug}: clips come from cdn.pixabay.com only")
+    p = fetch(url, os.path.join(WORK, "img", slug + ".mp4"))
+    have = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
+                                check=True, capture_output=True, text=True).stdout)
+    if have < secs:
+        sys.exit(f"{slug} lasts {have:.1f}s, its scene {secs}s: pick a longer clip or use a photo")
+    return p
+
+
 def site(slug):
-    return "Pixabay" if LEDGER[slug].get("source") == "pixabay" else "Unsplash"
+    return "Pixabay" if LEDGER[slug].get("source", "").startswith("pixabay") else "Unsplash"
 
 
 def seg(name, slug, caption, W, H, secs, idx):
     fps, frames = 30, int(secs * 30)
-    src = photo(slug)
-    iw, ih = Image.open(src).size
+    moving = is_clip(slug)
+    if moving:
+        src = clip(slug, secs)
+        iw, ih = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                                          "-of", "csv=p=0", src], check=True, capture_output=True, text=True).stdout.strip().split(",")[:2])
+    else:
+        src = photo(slug)
+        iw, ih = Image.open(src).size
     s = min(W / iw, H / ih)
     fw, fh = int(iw * s) // 2 * 2, int(ih * s) // 2 * 2
     cap_f, cr_f = f"{WORK}/{name}_c{idx}.txt", f"{WORK}/{name}_r{idx}.txt"
     open(cap_f, "w").write(caption)
-    open(cr_f, "w").write(f"Photo: {LEDGER[slug]['photographer']} / {site(slug)}")
+    open(cr_f, "w").write(f"{'Video' if moving else 'Photo'}: {LEDGER[slug]['photographer']} / {site(slug)}")
     vert = H > W
     big, small = (64, 30) if vert else (54, 26)
     ytop = int(H * (0.11 if vert else 0.07))
     z = "min(zoom+0.0007,1.10)" if idx % 2 == 0 else "if(eq(on,0),1.10,max(zoom-0.0007,1.0))"
     fc = (
         f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=40:2,eq=brightness=-0.12,fps={fps}[bg];"
-        f"[1:v]scale={fw*2}:{fh*2},zoompan=z='{z}':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={fw}x{fh}:fps={fps}[fg];"
+        + (f"[1:v]scale={fw}:{fh}:flags=lanczos,setsar=1,fps={fps}[fg];" if moving else
+           f"[1:v]scale={fw*2}:{fh*2},zoompan=z='{z}':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={fw}x{fh}:fps={fps}[fg];") +
         f"[bg][fg]overlay=(W-w)/2:(H-h)/2:shortest=1,"
         f"drawtext=fontfile={FONT_B}:textfile={cap_f}:fontsize={big}:fontcolor=white:borderw=3:bordercolor=black@0.6:"
         f"x=(w-text_w)/2:y={ytop}:alpha='if(lt(t,0.6),t/0.6,if(gt(t,{secs-0.6}),({secs}-t)/0.6,1))',"
@@ -79,7 +104,7 @@ def seg(name, slug, caption, W, H, secs, idx):
     )
     out = f"{WORK}/{name}_s{idx}.mp4"
     # input 0 loops for the blurred background; input 1 is a single frame for zoompan (looping it OOMs)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-t", str(secs), "-i", src, "-i", src,
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *([] if moving else ["-loop", "1"]), "-t", str(secs), "-i", src, "-i", src,
                     "-filter_complex", fc, "-map", "[v]", "-t", str(secs), "-r", str(fps),
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", out], check=True)
     return out

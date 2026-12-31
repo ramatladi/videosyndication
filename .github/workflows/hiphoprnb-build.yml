@@ -25,7 +25,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150   # free video clips in the 4K background (31 Dec 2026)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -58,6 +58,7 @@ jobs:
             done ) &
           python mirage/test_hiphoprnb_4k.py
           python mirage/test_hiphoprnb.py
+          python mirage/test_clips.py
           args=()
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
           if [ -n "$REBUILD" ]; then args=(--rebuild "$REBUILD"); fi

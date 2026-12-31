@@ -141,12 +141,14 @@ def make(title, style, key, bpm, fmt, mood, photographer, photo_page, photo_kind
         '',
     ] + ([f'💔 About: {theme.split(" (")[0]}', ''] if theme else []) + ([f'📝 LYRICS - {title}', lyrics, ''] if lyrics else []) + [
         f'📸 Photo{"s" if extra else ""}: {photographer} on {site_of(photo_page)} - {photo_page}',
-    ] + [f'📸 {e.get("photographer")} on {site_of(e.get("page"))} - {e.get("page")}' for e in extra] + [
+    ] + [f'{"🎥" if e.get("kind") == "clip" else "📸"} {e.get("photographer")} on {site_of(e.get("page"))} - {e.get("page")}' for e in extra] + [
         '',
         f'{g} for {USES.get(style, "summer days, parties and chill sessions")}. Beach vibes, summer mix, '
         f'{g.lower()} {"short" if short else "music"} 2026.',
         '',
         hashtags])
+    if len(text) > 5000:       # the clips' licence asks for no credit: their lines give way before the lyrics or the photos do
+        text = '\n'.join(ln for ln in text.split('\n') if not ln.startswith('🎥 '))
     tag_list = [g.lower(), f'{g.lower()}{" song" if vocals else " instrumental"}', f'{g.lower()} 2026', *(NOT_HOUSE[style] if style in NOT_HOUSE else ['vocal house' if vocals else 'instrumental', 'house music']), 'summer mix', 'beach vibes',
                 artist, 'Mirage Tropical Records', title, f'{artist} {title}', PHOTO_TAG.get(photo_kind, 'summer vibes'), 'summer vibes', key] + (ttags + [f'{title} lyrics'] if theme or lyrics else [])
     if uses:

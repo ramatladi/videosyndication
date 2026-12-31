@@ -33,7 +33,7 @@ def pool():
 
 
 def photo_path(pid):
-    return f'{HERE}/photos/pexels/{pid}.jpg'
+    return f"{HERE}/photos/pexels/{pid}.{'mp4' if pid.startswith('clip-') else 'jpg'}"   # clip-<id>: a free video clip
 
 
 def metadata(plan, it, P, timing=None):
@@ -49,7 +49,8 @@ def metadata(plan, it, P, timing=None):
         credits.setdefault(site, [])
         if P[i]['by'] not in credits[site]:
             credits[site].append(P[i]['by'])
-    credit_lines = [f'Photos from {site} (free license): ' + ', '.join(n) for site, n in credits.items()]
+    moving = {SITES[P[i].get('src', 'pexels')] for i in ids if P[i].get('clip')}
+    credit_lines = [f"{'Photos and videos' if site in moving else 'Photos'} from {site} (free license): " + ', '.join(n) for site, n in credits.items()]
     product = it['product']
     lead = it.get('lead') or f"Dermalogica {product}: {it['hook'][0].lower() + it['hook'][1:]}"
     chap = D.chapters([s['caption'] for s in it['scenes']], timing) if (timing and it['format'] == 'video') else ''
@@ -129,6 +130,7 @@ def build(plan_path):
     for it in plan['items']:
         for s in it['scenes'] + [it['thumb']]:
             assert s['photo'] in P, f"photo {s['photo']} not in pool"
+        assert not P[it['thumb']['photo']].get('clip') and not P[it['scenes'][0]['photo']].get('clip'), 'the first scene and the thumbnail are photos'
         spec = {'id': it['id'], 'format': it['format'], 'voice': 'af_heart', 'product': it['product'],
                 'thumbnail': {'image': photo_path(it['thumb']['photo']), 'title': it['thumb']['title'],
                               'kicker': it['thumb'].get('kicker', '')},
@@ -165,7 +167,7 @@ def fetch(_=None):
         if not os.path.exists(f):
             p = pool()[pid]
             url = p.get('img') or f'https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=1600'
-            subprocess.run(['curl', '-sS', '-m', '60', '-o', f, url], check=True)
+            subprocess.run(['curl', '-sS', '-f', '-m', '240' if p.get('clip') else '60', '-o', f, url], check=True)
     print('photos ready:', len(pool()))
 
 

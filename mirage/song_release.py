@@ -201,6 +201,16 @@ def build(a):
     q = json.load(open(base + '.qc.json'))
     if rc != 0: raise SystemExit(f"QC failed: {[f['check'] for f in q.get('failures', [])]}")
     vs = 'video_short.py' if a.format == 'short' else 'video.py'
+    # free video clips between the photos (Sello, 31 Dec 2026): chosen here, recorded in the spec so describe.py credits them
+    extra = [x for x in (spec.get('photo') or {}).get('extra', []) if x.get('kind') != 'clip']
+    clip_files = []
+    if a.clips:
+        import clips as CL
+        shown = [x.get('page') for r in ledger()['releases'] for x in r.get('extra_photos') or [] if x.get('kind') == 'clip']
+        got = CL.fetch(CL.pick(rid, a.format, spec.get('theme'), shown, a.clips), OUT)
+        clip_files = [p for _, p in got]
+        spec.setdefault('photo', {})['extra'] = extra + [c for c, _ in got]
+        json.dump(spec, open(a.spec, 'w'), indent=1, ensure_ascii=False)
     # unique design per release (Sello, 10 Dec 2026): keep the spec's design if it matches the format, else choose a new one
     import design as DZ
     if not (spec.get('design') and spec['design'].get('format') == a.format):
@@ -220,11 +230,11 @@ def build(a):
                    + (['--vocals'] if spec.get('vocals') else [])
                    + ['--design', json.dumps(spec['design'])]
                    + lyr
-                   + sum((['--extra-image', x] for x in (a.extra_photo or [])), []), check=True)
+                   + sum((['--extra-image', x] for x in (a.extra_photo or []) + clip_files), []), check=True)
     p = {'release': rid, 'title': spec['title'], 'artist': spec['artist'], 'style': spec['style'], 'key': spec['key'], 'bpm': spec['bpm'],
          'photographer': a.photographer, 'photo_page': a.photo_page, 'photo_kind': a.photo_kind, 'format': a.format, 'qc': q['status'],
          'lufs': q['files']['wav']['integrated_lufs'], 'reference': spec.get('reference'),
-         'source': spec.get('source'), 'vocals': bool(spec.get('vocals')), 'photos': 1 + len(a.extra_photo or []),
+         'source': spec.get('source'), 'vocals': bool(spec.get('vocals')), 'photos': 1 + len(a.extra_photo or []), 'clips': len(clip_files),
          'extra_photos': (spec.get('photo') or {}).get('extra', [])}
     try:
         sys.path.insert(0, V2); import ears; ears.ensure_deps()
@@ -264,6 +274,7 @@ if __name__ == '__main__':
     ap.add_argument('--format', choices=['video', 'short'], default='video')
     ap.add_argument('--photo-kind', choices=['bikini', 'fashion', 'couple', 'nature'], default=None)
     ap.add_argument('--extra-photo', action='append', help='build: a further photo for the rotating background (repeat; GUIDE "Photo rotation")')
+    ap.add_argument('--clips', type=int, default=3, help='build: free video clips to mix in (mirage/clips.json); 0 for none')
     a = ap.parse_args()
     if a.cmd == 'next': nxt(a.slot)
     elif a.cmd == 'check':

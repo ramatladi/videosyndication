@@ -23,7 +23,11 @@ Repo: `ramatladi/videosyndication` (clone `--depth 20`). Rules: `acnemedicine/GU
    site directly; never route around that). Use only what the product page says: description, benefits, key
    ingredients, how to use, FAQ cautions. State it directly — never "Dermalogica says". No customer reviews,
    ratings, before/after or percentage claims, nothing invented. Each video ends: "The link is in the description."
-3. **Photos.** Free Pexels photos only (Sello, 6 Nov 2026). Reuse `acnemedicine/photos/pool.json`, and add new ones:
+3. **Photos and clips.** Free video clips since 31 Dec 2026 (Sello): use **1 clip in each Short and 2-3 in the video**, as a scene
+   whose `"photo"` is a `clip-…` id from `pool.json` (washing, foam, cream, water, a clean face). Only where the narrator is
+   talking about that step; never as the product itself. The first scene and the thumbnail stay photos, the sentence over a clip
+   is at most about 1.5 times the clip's `seconds`, and a clip is used once a day. New clips: Pixabay, 4K, looked at from start to
+   end, same rules as the photos; copy the shape of the existing `clip-…` entries. The rest is free photos (Sello, 6 Nov 2026). Reuse `acnemedicine/photos/pool.json`, and add new ones:
    `WebSearch` with `allowed_domains: ["pexels.com"]` for skincare scenes that match the product (washing, cream,
    serum, mask, mirror, body care); take the photo ID (end of the `/photo/...-<id>/` URL) and the photographer from
    the result. Download `https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=1600`
