@@ -38,9 +38,11 @@
    "source_url": "https://globalnewsflix.com/f/b2db152b5dc646d7/a-robot-mapping-system-splits-tracking-from-3d-mapping",
    "field": "Robotics",
    "seconds": 111.4,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.035
+   "status": "ready",
+   "review": "passed",
+   "speech_error_rate": 0.035,
+   "review_notes": "Independent review: all scenes A>=4; ORI R03/R05 2.36-3.02x and 57.9-71.8% bars verified; competitive shown honestly",
+   "reviewed_at": "2026-12-31T04:54+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -79,9 +81,11 @@
    "source_url": "https://globalnewsflix.com/f/74646a2c3ff9b5db/a-computer-model-of-the-ear-s-stapedius-reflex-tracks-how-the-muscle-responds-to",
    "field": "Neuroscience",
    "seconds": 202.6,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.021
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.021,
+   "review_notes": "scene 11 (ear_match): pressure inset implies sign/size order by level the source does not state; scene 5 low noise not visibly reduced",
+   "reviewed_at": "2026-12-31T04:54+02:00"
   }
  ]
 }
