@@ -1,24 +1,27 @@
 {
- "date": "2027-01-02",
- "timezone": "Africa/Johannesburg",
- "items": [
-  {
-   "channel": "@CovalentaGlobal",
-   "time": "15:30",
-   "format": "short",
-   "status": "staged",
-   "title": "Handyman or Contractor? How to Know Who to Hire #shorts",
-   "manifest_slug": "cov-2027-01-02-short",
-   "media_sha256": "cd4e92e4c63b7ca3707471867ab1afc9ace40a7a35fbd7bd75c35871d36fd972"
-  },
-  {
-   "channel": "@CovalentaGlobal",
-   "time": "19:30",
-   "format": "video",
-   "status": "staged",
-   "title": "Electrician Cost: Why Quotes Differ and How to Compare Them",
-   "manifest_slug": "cov-2027-01-02-video",
-   "media_sha256": "86a607e4005d50bf09636c17a89cd875d7fbf44759af4b50cb9b32011499bb4d"
-  }
- ]
+  "date": "2027-01-02",
+  "timezone": "Africa/Johannesburg",
+  "items": [
+    {
+      "channel": "@CovalentaGlobal",
+      "time": "15:30",
+      "format": "short",
+      "status": "youtube_scheduled",
+      "title": "Handyman or Contractor? How to Know Who to Hire #shorts",
+      "manifest_slug": "cov-2027-01-02-short",
+      "media_sha256": "cd4e92e4c63b7ca3707471867ab1afc9ace40a7a35fbd7bd75c35871d36fd972",
+      "youtube_id": "PGueHkLgWTs",
+      "publish_at": "2027-01-02T13:30:00Z"
+    },
+    {
+      "channel": "@CovalentaGlobal",
+      "time": "19:30",
+      "format": "video",
+      "status": "staged",
+      "title": "Electrician Cost: Why Quotes Differ and How to Compare Them",
+      "manifest_slug": "cov-2027-01-02-video",
+      "media_sha256": "86a607e4005d50bf09636c17a89cd875d7fbf44759af4b50cb9b32011499bb4d"
+    }
+  ],
+  "youtube_ids_recorded": 1
 }
