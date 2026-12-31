@@ -86,6 +86,47 @@
    "speech_error_rate": 0.021,
    "review_notes": "scene 11 (ear_match): pressure inset implies sign/size order by level the source does not state; scene 5 low noise not visibly reduced",
    "reviewed_at": "2026-12-31T04:54+02:00"
+  },
+  {
+   "handle": "@OnlyNerdsHQ",
+   "slot_sast": "2026-12-31 19:00",
+   "format": "video",
+   "deep": false,
+   "slug": "on-2026-12-31-video-r2",
+   "title": "The tiny ear muscle that turns down bass",
+   "description": "Stapedius reflex explained: how the middle-ear muscle reflex works, a feedback loop from the inner ear through the brainstem that stiffens the middle-ear bones, and a new computer model that follows it over time and predicts how hearing loss could change it.\n\nIn this video: stapedius reflex explained, middle ear muscle reflex, acoustic reflex, how the ear works, cochlear synaptopathy, hearing loss explained, middle ear bones, hearing loss model.\n\nChapters\n0:00 Intro\n0:17 Inside the middle ear\n0:31 A loop through the brainstem\n0:43 Stiffer bones\n0:54 Why have it?\n1:05 Too slow for a bang\n1:37 Not a simple test\n1:52 Springs and masses\n2:09 Sound to nerve to muscle\n2:25 What it got right\n2:38 What it got wrong\n2:49 Predicting hearing loss\n3:04 How sure are we?\n3:17 Follow Only Nerds\n\nFull narration\nWhat does a tiny muscle in your ear do when the world gets loud?\n\nDeep in your ear, a tiny muscle tightens when sound gets loud. It's called the stapedius. Scientists have built a computer model that follows this reflex over time, from the sound to the muscle.\n\nHere's the setup. Sound shakes your eardrum. Three small bones pass that shaking along, and the last one, the stirrup, or stapes, pushes on the inner ear, the cochlea. The stapedius muscle pulls on that last bone.\n\nThe reflex is a feedback loop. The inner ear turns sound into nerve signals. They travel to the brainstem. From there, nerve fibers run back out to the muscle, and it contracts.\n\nWhen the muscle contracts, the chain of little bones gets stiffer. That changes how sound passes into the inner ear. Mostly, low-pitched sound is turned down.\n\nWhy have a reflex like this? It has been thought to protect the ear from loud sounds. It may also help you hear high-pitched sounds when there's low-pitched noise in the background.\n\nBut the reflex starts slowly. There's a delay before the muscle responds, and that limits how well it can guard against sudden noises, like a bang.\n\nResearchers have another reason to care. The reflex might help look for cochlear synaptopathy. That's an early form of hearing loss that affects the connections between the inner ear's hair cells and its nerve fibers. Scientists think the reflex relies heavily on fibers with low spontaneous rates, ones that fire relatively little in silence.\n\nBut a weaker reflex doesn't, by itself, show that this damage is there. The measured change also depends on the outer hair cells, and on the middle ear itself. So a model that separates these parts could help explain what a measurement means.\n\nThe team used what's called a lumped-element model of the middle ear. It treats the parts as a few simple pieces, like masses and springs. They fitted one stiffness value, called the stapes-cochlear stiffness, to measured changes in pressure in the ear canal.\n\nThen they built that middle ear into a time-based model of the cochlea and its nerve fibers, so the combined model can mimic the reflex over time: sound in, nerve signals, a stiffer middle ear, and a change in the sound reaching the inner ear.\n\nThe combined model matched the reported delay before the reflex starts. It also gave a faster reflex at higher sound levels, and changes in ear-canal pressure that depend on how loud the sound is.\n\nIt isn't perfect. At high sound levels, the model reached its largest reflex earlier than measurements report, so its timing there doesn't yet match real ears.\n\nThe model also predicts how different patterns of hearing loss, like damage to the outer hair cells, or synaptopathy, could change the reflex: the sound level where it starts, and how strongly it grows as sound gets louder.\n\nThose are predictions from a simulation, not results from patients. Tests in real ears would show whether they hold. Still, it's a step toward reading a tiny muscle's reflex as a clue to hearing health.\n\nFollow Only Nerds for a new discovery explained every day.\n\nOnly Nerds explains new discoveries and inventions in neuroscience, science and technology, drawn in 3D. Subscribe for a new discovery explained every day: https://www.youtube.com/@OnlyNerdsHQ\n\n#Neuroscience #StapediusReflexExplained #MiddleEarMuscleReflex #Science #OnlyNerds",
+   "tags": [
+    "stapedius reflex explained",
+    "middle ear muscle reflex",
+    "acoustic reflex",
+    "how the ear works",
+    "cochlear synaptopathy",
+    "hearing loss explained",
+    "middle ear bones",
+    "hearing loss model",
+    "Neuroscience",
+    "science explained",
+    "3D explainer",
+    "science news",
+    "new discovery",
+    "Only Nerds"
+   ],
+   "category_id": "28",
+   "default_language": "en",
+   "audio_language": "en",
+   "made_for_kids": false,
+   "paid_promotion": false,
+   "altered_or_synthetic_content": false,
+   "media_url": "https://github.com/ramatladi/videosyndication/releases/download/onlynerds-2026-12-31/on-2026-12-31-video-r2.mp4",
+   "sha256": "6ebaa22c0c0bfff92c04a6cb91228c6ac6d6890cba227d041ed3fd240004cae7",
+   "thumbnail_url": "https://github.com/ramatladi/videosyndication/releases/download/onlynerds-2026-12-31/on-2026-12-31-video-r2.jpg",
+   "thumbnail_sha256": "a6db89370298efd7f355b15308922f1d36ab4c21583a55df70cc17aef0e65dae",
+   "source_url": "https://globalnewsflix.com/f/74646a2c3ff9b5db/a-computer-model-of-the-ear-s-stapedius-reflex-tracks-how-the-muscle-responds-to",
+   "field": "Neuroscience",
+   "seconds": 202.6,
+   "status": "hold",
+   "review": "pending",
+   "speech_error_rate": 0.021
   }
  ]
 }
