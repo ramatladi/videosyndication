@@ -1,24 +1,27 @@
 {
- "date": "2027-01-01",
- "timezone": "Africa/Johannesburg",
- "items": [
-  {
-   "channel": "@CovalentaGlobal",
-   "time": "15:30",
-   "format": "short",
-   "status": "staged",
-   "title": "Do You Need a Permit to Renovate Your Home? #shorts",
-   "manifest_slug": "cov-2027-01-01-short",
-   "media_sha256": "67220aa38f2bd96a2c1ce3b96acd49c3c04c8ddd9d935fb11a1f1d786d5f1ef3"
-  },
-  {
-   "channel": "@CovalentaGlobal",
-   "time": "19:30",
-   "format": "video",
-   "status": "staged",
-   "title": "How to Write a Scope of Work for a Home Renovation",
-   "manifest_slug": "cov-2027-01-01-video",
-   "media_sha256": "64497b7b6fc6cddd4aa55282ae8ebd86d6a47c021500f1bd084a61afa659c6ec"
-  }
- ]
+  "date": "2027-01-01",
+  "timezone": "Africa/Johannesburg",
+  "items": [
+    {
+      "channel": "@CovalentaGlobal",
+      "time": "15:30",
+      "format": "short",
+      "status": "youtube_scheduled",
+      "title": "Do You Need a Permit to Renovate Your Home? #shorts",
+      "manifest_slug": "cov-2027-01-01-short",
+      "media_sha256": "67220aa38f2bd96a2c1ce3b96acd49c3c04c8ddd9d935fb11a1f1d786d5f1ef3",
+      "youtube_id": "DhW-tuF6BVA",
+      "publish_at": "2027-01-01T13:30:00Z"
+    },
+    {
+      "channel": "@CovalentaGlobal",
+      "time": "19:30",
+      "format": "video",
+      "status": "staged",
+      "title": "How to Write a Scope of Work for a Home Renovation",
+      "manifest_slug": "cov-2027-01-01-video",
+      "media_sha256": "64497b7b6fc6cddd4aa55282ae8ebd86d6a47c021500f1bd084a61afa659c6ec"
+    }
+  ],
+  "youtube_ids_recorded": 1
 }
