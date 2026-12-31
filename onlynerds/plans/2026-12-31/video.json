@@ -1,0 +1,278 @@
+{
+ "format": "long",
+ "field": "Neuroscience",
+ "rev": 1,
+ "url": "https://globalnewsflix.com/f/74646a2c3ff9b5db/a-computer-model-of-the-ear-s-stapedius-reflex-tracks-how-the-muscle-responds-to",
+ "title": "The tiny muscle inside your ear",
+ "seo_title": "The tiny ear muscle that turns down bass",
+ "thumb": {
+  "scene": 1,
+  "text": "YOUR EAR'S TINY MUSCLE",
+  "at": 0.12,
+  "zoom": 1.08
+ },
+ "hook": "What does a tiny muscle in your ear do when the world gets loud?",
+ "summary": "Stapedius reflex explained: how the middle-ear muscle reflex works, a feedback loop from the inner ear through the brainstem that stiffens the middle-ear bones, and a new computer model that follows it over time and predicts how hearing loss could change it.",
+ "keywords": [
+  "stapedius reflex explained",
+  "middle ear muscle reflex",
+  "acoustic reflex",
+  "how the ear works",
+  "cochlear synaptopathy",
+  "hearing loss explained",
+  "middle ear bones",
+  "hearing loss model"
+ ],
+ "scenes": [
+  {
+   "type": "ear_hero",
+   "params": {
+    "at": [
+     0.157,
+     0.189,
+     0.303,
+     0.424,
+     0.608,
+     0.88,
+     0.925
+    ]
+   },
+   "say": "Deep in your ear, a tiny muscle tightens when sound gets loud. It's called the stapedius. Scientists have built a computer model that follows this reflex over time, from the sound to the muscle.",
+   "chapter": "A muscle in your ear"
+  },
+  {
+   "type": "ear_parts",
+   "params": {
+    "at": [
+     0.194,
+     0.258,
+     0.477,
+     0.543,
+     0.611,
+     0.722,
+     0.807,
+     0.869
+    ]
+   },
+   "say": "Here's the setup. Sound shakes your eardrum. Three small bones pass that shaking along, and the last one, the stirrup, or stapes, pushes on the inner ear, the cochlea. The stapedius muscle pulls on that last bone.",
+   "chapter": "Inside the middle ear"
+  },
+  {
+   "type": "ear_loop",
+   "params": {
+    "at": [
+     0.119,
+     0.244,
+     0.369,
+     0.54,
+     0.683,
+     0.904
+    ]
+   },
+   "say": "The reflex is a feedback loop. The inner ear turns sound into nerve signals. They travel to the brainstem. From there, nerve fibers run back out to the muscle, and it contracts.",
+   "basis": "The middle-ear muscle reflex is a feedback loop in the brainstem.",
+   "chapter": "A loop through the brainstem"
+  },
+  {
+   "type": "ear_stiff",
+   "params": {
+    "at": [
+     0.121,
+     0.321,
+     0.435,
+     0.701,
+     0.769
+    ]
+   },
+   "say": "When the muscle contracts, the chain of little bones gets stiffer. That changes how sound passes into the inner ear. Mostly, low-pitched sound is turned down.",
+   "basis": "When this stapedius muscle contracts, the chain of small bones in the middle ear becomes stiffer. This changes how sound passes into the inner ear. Low-frequency sound is mostly reduced.",
+   "chapter": "Stiffer bones"
+  },
+  {
+   "type": "ear_why",
+   "params": {
+    "at": [
+     0.054,
+     0.279,
+     0.416,
+     0.531,
+     0.633,
+     0.779,
+     0.89
+    ]
+   },
+   "say": "Why have a reflex like this? It has been thought to protect the ear from loud sounds. It may also help you hear high-pitched sounds when there's low-pitched noise in the background.",
+   "basis": "It may also help people hear high-pitched sounds when low-pitched background noise is present.",
+   "chapter": "Why have it?"
+  },
+  {
+   "type": "ear_delay",
+   "params": {
+    "at": [
+     0.102,
+     0.327,
+     0.442,
+     0.576,
+     0.905
+    ]
+   },
+   "say": "But the reflex starts slowly. There's a delay before the muscle responds, and that limits how well it can guard against sudden noises, like a bang.",
+   "basis": "Its slow start limits how well it can guard against sudden noises.",
+   "chapter": "Too slow for a bang"
+  },
+  {
+   "type": "ear_synapse",
+   "params": {
+    "at": [
+     0.216,
+     0.32,
+     0.422,
+     0.506,
+     0.551,
+     0.769,
+     0.687,
+     0.878
+    ]
+   },
+   "say": "Researchers have another reason to care. The reflex might help look for cochlear synaptopathy. That's an early form of hearing loss that affects the connections between the inner ear's hair cells and its nerve fibers. Scientists think the reflex relies heavily on fibers with low spontaneous rates, ones that fire relatively little in silence.",
+   "basis": "Scientists think the reflex relies heavily on fibers that have low spontaneous rates.",
+   "chapter": "A hidden kind of damage"
+  },
+  {
+   "type": "ear_mix",
+   "params": {
+    "at": [
+     0.058,
+     0.204,
+     0.495,
+     0.611,
+     0.752
+    ]
+   },
+   "say": "But a weaker reflex doesn't, by itself, show that this damage is there. The measured change also depends on the outer hair cells, and on the middle ear itself. So a model that separates these parts could help explain what a measurement means.",
+   "basis": "The measured change also depends on outer hair cell function and on the middle ear.",
+   "chapter": "Not a simple test"
+  },
+  {
+   "type": "ear_lumped",
+   "params": {
+    "at": [
+     0.12,
+     0.368,
+     0.455,
+     0.497,
+     0.617,
+     0.714,
+     0.818
+    ]
+   },
+   "say": "The team used what's called a lumped-element model of the middle ear. It treats the parts as a few simple pieces, like masses and springs. They fitted one stiffness value, called the stapes-cochlear stiffness, to measured changes in pressure in the ear canal.",
+   "basis": "They fitted a stiffness value, called stapes-cochlear stiffness, to measured changes in ear-canal pressure.",
+   "chapter": "Springs and masses"
+  },
+  {
+   "type": "ear_chain",
+   "params": {
+    "at": [
+     0.104,
+     0.161,
+     0.237,
+     0.288,
+     0.448,
+     0.579,
+     0.643,
+     0.726,
+     0.828
+    ]
+   },
+   "say": "Then they built that middle ear into a time-based model of the cochlea and its nerve fibers, so the combined model can mimic the reflex over time: sound in, nerve signals, a stiffer middle ear, and a change in the sound reaching the inner ear.",
+   "basis": "This model was then built into a time-based model of the cochlea and nerve fibers.",
+   "chapter": "Sound to nerve to muscle"
+  },
+  {
+   "type": "ear_match",
+   "params": {
+    "at": [
+     0.212,
+     0.124,
+     0.454,
+     0.664
+    ]
+   },
+   "say": "The combined model matched the reported delay before the reflex starts. It also gave a faster reflex at higher sound levels, and changes in ear-canal pressure that depend on how loud the sound is.",
+   "basis": "The combined model reproduced the reported delay before the reflex starts. It also showed a faster reflex at higher sound levels, and level-dependent changes in ear-canal pressure.",
+   "chapter": "What it got right"
+  },
+  {
+   "type": "ear_peak",
+   "params": {
+    "at": [
+     0.205,
+     0.341,
+     0.429,
+     0.502,
+     0.628,
+     0.737
+    ]
+   },
+   "say": "It isn't perfect. At high sound levels, the model reached its largest reflex earlier than measurements report, so its timing there doesn't yet match real ears.",
+   "basis": "At high levels, however, the largest reflex was reached earlier than reported.",
+   "chapter": "What it got wrong"
+  },
+  {
+   "type": "ear_predict",
+   "params": {
+    "at": [
+     0.173,
+     0.359,
+     0.453,
+     0.561,
+     0.692,
+     0.809
+    ]
+   },
+   "say": "The model also predicts how different patterns of hearing loss, like damage to the outer hair cells, or synaptopathy, could change the reflex: the sound level where it starts, and how strongly it grows as sound gets louder.",
+   "basis": "The predictions concern reflex thresholds and how the reflex grows with sound level.",
+   "chapter": "Predicting hearing loss"
+  },
+  {
+   "type": "ear_close",
+   "params": {
+    "at": [
+     0.08,
+     0.229,
+     0.36,
+     0.76,
+     0.856
+    ]
+   },
+   "say": "Those are predictions from a simulation, not results from patients. Tests in real ears would show whether they hold. Still, it's a step toward reading a tiny muscle's reflex as a clue to hearing health.",
+   "chapter": "How sure are we?"
+  }
+ ],
+ "opening": {
+  "pictures": [
+   {
+    "type": "ear_hero",
+    "params": {
+     "at": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "dur": 13,
+    "at": [
+     0.2,
+     0.6
+    ],
+    "zoom": 0.6,
+    "dy": 0.03
+   }
+  ]
+ }
+}

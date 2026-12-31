@@ -1,0 +1,119 @@
+{
+ "format": "short",
+ "cold_open": true,
+ "field": "Robotics",
+ "rev": 1,
+ "url": "https://globalnewsflix.com/f/b2db152b5dc646d7/a-robot-mapping-system-splits-tracking-from-3d-mapping",
+ "title": "How a robot maps while it moves",
+ "seo_title": "Robot mapping up to 3x faster in tests",
+ "thumb": {
+  "scene": 3,
+  "text": "MAPS IN BLOBS",
+  "at": 0.75,
+  "ground": 1
+ },
+ "hook": "Up to three times the frame rate, on less than half the graphics memory.",
+ "summary": "Robot SLAM explained: how simultaneous localization and mapping works, and how HyViGS-SLAM splits visual-inertial tracking, dense geometry prediction and 3D Gaussian Splatting mapping into separate modules to run faster with less memory.",
+ "keywords": [
+  "SLAM explained",
+  "robot mapping",
+  "Gaussian splatting SLAM",
+  "visual inertial odometry",
+  "simultaneous localization and mapping",
+  "3D Gaussian splatting",
+  "robot navigation"
+ ],
+ "scenes": [
+  {
+   "type": "slam_room",
+   "params": {
+    "at": [
+     0.13,
+     0.382,
+     0.427,
+     0.645,
+     0.706,
+     0.815,
+     0.853
+    ]
+   },
+   "say": "Up to three times the frame rate, on less than half the graphics memory: that's what the makers of a new robot-mapping system report. A robot in a place it has never seen has to answer two questions at once: where am I, and what does this place look like? That's called SLAM, simultaneous localization and mapping.",
+   "basis": "Across ORI sequences R03, R05, HyViGS-SLAM reported frame rates 2.36 to 3.02 times those of VINGS-Mono and VIGS-SLAM, and peak GPU memory use 57.9% to 71.8% lower."
+  },
+  {
+   "type": "slam_sparse",
+   "params": {
+    "at": [
+     0.141,
+     0.187,
+     0.279,
+     0.408,
+     0.622,
+     0.743,
+     0.908
+    ]
+   },
+   "say": "One classic way uses a camera plus motion sensors, called visual-inertial tracking. It's efficient at working out where the robot is. But it tracks sparse landmark points, which give limited geometric detail for a dense map."
+  },
+  {
+   "type": "slam_splats",
+   "params": {
+    "at": [
+     0.133,
+     0.308,
+     0.441,
+     0.541,
+     0.693,
+     0.804,
+     0.892,
+     0.929
+    ]
+   },
+   "say": "A newer way to build the map, 3D Gaussian Splatting, represents the scene with many fuzzy 3D blobs called Gaussians, and can render photorealistic views. But keeping tracking accurate and the picture detailed, while staying efficient, is hard."
+  },
+  {
+   "type": "slam_lanes",
+   "params": {
+    "at": [
+     0.156,
+     0.332,
+     0.426,
+     0.492,
+     0.624,
+     0.692,
+     0.77,
+     0.84,
+     0.94
+    ]
+   },
+   "say": "The new system, HyViGS-SLAM, splits the work into three modules that run at their own pace. A classic visual-inertial tracker updates the camera's position at high frequency. A pretrained geometry model predicts dense geometry from batches of images. And a mapper uses those predictions: it starts with a sparse set of Gaussians, then expands and optimizes the map after each full batch of keyframes.",
+   "basis": "A classical visual-inertial estimator updates camera poses at high frequency, while a geometric foundation model predicts dense geometric information from images in batches. The Gaussian mapper uses those predictions to build the map incrementally. It starts with a sparse set of Gaussian primitives, then expands and optimizes the map after adding a full batch of keyframes."
+  },
+  {
+   "type": "slam_results",
+   "params": {
+    "at": [
+     0.076,
+     0.164,
+     0.391,
+     0.463,
+     0.606,
+     0.713,
+     0.863,
+     0.948
+    ],
+    "fps": [
+     2.36,
+     3.02
+    ],
+    "mem": [
+     57.9,
+     71.8
+    ]
+   },
+   "say": "On test sequences from the ORI dataset, the authors report two point three six to three point zero two times the frame rate of two earlier systems, VINGS-Mono and VIGS-SLAM, and about fifty-eight to seventy-two percent less peak graphics memory. On real-world indoor and outdoor datasets, they report competitive localization accuracy and high-quality rendering. These are the developers' own results, posted as a preprint, and not yet independently checked.",
+   "basis": "Across ORI sequences R03, R05, HyViGS-SLAM reported frame rates 2.36 to 3.02 times those of VINGS-Mono and VIGS-SLAM, and peak GPU memory use 57.9% to 71.8% lower."
+  }
+ ],
+ "cues": "at shares measured on the Kokoro audio of each line: the trimmed audio of the words before each cue word (prefix synthesis), snapped to the end of the pause that follows punctuation (energy envelope); faster-whisper weights were not available offline"
+}
