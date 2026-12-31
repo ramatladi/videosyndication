@@ -377,14 +377,14 @@ def s_ear_why(R, t, dur, p):
     if two > 0.01:
         hp = 0.3 + 0.7 * grow(t, T[4], 0.5)
         lp = 0.3 + 0.7 * grow(t, T[5], 0.5)
-        cl = grow(t, T[6], 1.0)
+        cl = grow(t, T[5], 1.0)   # the reflex acts: in what reaches the inner ear the low-pitched part is drawn smaller (shape only)
         _wave(R, x0, x1, 1.05, 0.14, 2.6, "cyan", 0.02, two * hp, 3 * ph)
         R.label((x0 + 1.15, 1.45, 0), "high-pitched sound", "cyan", 0.028, two * hp)
         _wave(R, x0, x1, 0.15, 0.36, 0.32, "amber", 0.022, two * lp, ph)
         R.label((x0 + 1.55, 0.7, 0), "low-pitched background noise", "amber", 0.028, two * lp)
         # what reaches the inner ear: the sum, low part turned down as the reflex acts
         xs = np.linspace(x0, x1, 220)
-        y = -0.85 + (0.36 * (1 - 0.7 * cl) * lp) * np.sin(2 * math.pi * 0.32 * (xs - x0) + ph) + 0.14 * hp * np.sin(2 * math.pi * 2.6 * (xs - x0) + 3 * ph)
+        y = -0.85 + (0.36 * (1 - 0.5 * cl) * lp) * np.sin(2 * math.pi * 0.32 * (xs - x0) + ph) + 0.14 * hp * np.sin(2 * math.pi * 2.6 * (xs - x0) + 3 * ph)
         R.polyline([(x, v, 0) for x, v in zip(xs, y)], "white", 0.02, two * max(hp, lp))
         R.label((x0 + 1.4, -1.65, 0), "what reaches the inner ear", "white", 0.028, two * max(hp, lp))
         R.label((1.6, -1.65, 0), "low part turned down", "red", 0.028, two * cl)
@@ -679,8 +679,8 @@ def s_ear_chain(R, t, dur, p):
 def s_ear_match(R, t, dur, p):
     """What the model reproduced (schematic, no values; model curves, not patient data). Left: reflex strength against time after the
     sound starts; the 'reported delay' is shown as a shaded gap and the model curve starts at its end ('model: matches'); then curves
-    for higher sound levels rise faster (steeper; labelled softer / louder). Right: ear-canal pressure change, bigger for louder sound
-    (three bars, direction only). "at": [delay, model curve, higher levels, level-dependent pressure]."""
+    for higher sound levels rise faster (steeper; labelled softer / louder). Right: the words 'ear-canal pressure change: depends on
+    sound level' only (the source gives no shape, sign, size or order). "at": [delay, model curve, higher levels, level-dependent pressure]."""
     T = [dur * _at(p, i, d) for i, d in enumerate((0.17, 0.21, 0.45, 0.66))]
     _flat(R, t, target=(0.05, 0.0, 0))
     ox, oy, Wd, Ht = -3.1, -1.25, 3.5, 2.4
@@ -707,25 +707,11 @@ def s_ear_match(R, t, dur, p):
             R.label((ox + Wd + 0.45, oy + Ht * top, 0), name, c, 0.024, a * grow(t, T[2], 0.5))
     R.label((ox + Wd * 0.55, oy + Ht * 0.25, 0), "model: starts on time", "violet", 0.024, grow(t, T[1] + 0.6, 0.5) * (1 - grow(t, T[2], 0.5)))
     _pill(R, "faster reflex at higher sound levels", 0.16, grow(t, T[2], 0.5) * (1 - grow(t, T[3] - 0.3, 0.4)), "green", 0.032)
-    # ear-canal pressure change: a differently shaped trace at each level (illustration; the source gives no direction or order)
+    # ear-canal pressure change: the source says only that it is level-dependent, so it is named in words, with no shape, sign, size or order
     g = grow(t, T[3], 0.6)
-    bx, Wp = 1.55, 1.9
-    R.label((bx + Wp / 2, 1.45, 0), "ear-canal pressure change", "white", 0.024, g)
-    xs2 = np.linspace(0, 1, 60)
-    shapes = [0.32 * np.sin(math.pi * np.clip((xs2 - 0.2) / 0.7, 0, 1)),
-              -0.28 * (1 - np.exp(-np.clip(xs2 - 0.2, 0, None) / 0.12)) + 0.1 * np.sin(9 * np.clip(xs2 - 0.2, 0, None)),
-              0.22 * np.sin(2.2 * math.pi * np.clip(xs2 - 0.2, 0, None)) * np.exp(-np.clip(xs2 - 0.2, 0, None) / 0.5)]
-    for k, (v, c, name) in enumerate(zip(shapes, ("violet", "cyan", "green"), ("softer", "", "louder"))):
-        a = grow(t, T[3] + 0.3 * k, 0.5)
-        if a <= 0.01:
-            continue
-        y0 = 0.85 - 0.95 * k
-        R.line((bx, y0, 0), (bx + Wp, y0, 0), "grey", 0.008, 0.6 * a)
-        R.polyline([(bx + Wp * x, y0 + y, 0) for x, y in zip(xs2, v)], c, 0.022, a)
-        if name:
-            R.label((bx + Wp + 0.45, y0, 0), name, c, 0.022, a)
-    R.label((bx + Wp / 2, -1.45, 0), "illustration: shape changes with level", "grey", 0.022, g)
-    _pill(R, "pressure change depends on how loud the sound is", 0.16, g, "white", 0.03)
+    R.label((2.55, 0.35, 0), "ear-canal pressure change:", "white", 0.028, g)
+    R.label((2.55, 0.0, 0), "depends on sound level", "cyan", 0.028, g)
+    _pill(R, "the model also matched: pressure change depends on sound level", 0.16, g, "white", 0.03)
     _note(R, "schematic model curves, no values; not patient data")
 
 
