@@ -1,0 +1,27 @@
+name: Apple narrated replacement render
+on:
+  push:
+    branches: [apple-cloud-setup-20270101]
+    paths: ['apple-iphone-macbook/replacement/render.py','.github/workflows/apple-replacement-render.yml']
+permissions:
+  contents: write
+concurrency:
+  group: apple-replacement-render
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage owned fallback narration in cloud
+        run: curl --fail-with-body --retry 2 --max-time 150 -X POST https://apple-channel-stage.ramatladi-mphela.workers.dev/stage-fallback
+      - name: Install cloud media tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python3 -m pip install Pillow==11.3.0 faster-whisper==1.2.1
+      - name: Render and validate audible replacement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 apple-iphone-macbook/replacement/render.py
