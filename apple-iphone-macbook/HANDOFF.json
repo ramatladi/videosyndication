@@ -21,9 +21,9 @@
     "rollback_version": "0f8055aa-5713-46a5-997f-a879e59b4328"
   },
   "verification": {
-    "cloud_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53132030940",
+    "cloud_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53138701380",
     "native_tests": 12,
-    "sqlite_tests": 16,
+    "sqlite_tests": 29,
     "audit_vulnerabilities": 0,
     "credentials_used_in_tests": false
   },
@@ -39,14 +39,14 @@
   "launch": {
     "slug": "aip-2027-01-01-short-cool-macbook",
     "title": "MacBook Running Warm? Start With This #Shorts",
-    "status": "rendered; HELD, not approved, queued or published",
+    "status": "owner-approved silent launch queued; public receipt pending",
     "consent": "Owner completed exact-channel consent; dedicated apple_iphone_macbook_youtube grant confirmed present in cloud D1 on 1 January 2027. No credential values were read or exposed.",
     "render_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53130316040",
     "audio_stems": "private R2 apple-iphone-macbook/production/2027-01-01; continuation .dat private",
-    "review": "Visual review passed across 44 actual master frames at 1fps using @cf/cloudflare/clef-2, 55 criteria all pass probabilities>=0.8. Full1320-frame decode passed; no >=2s freezes. Direct audio review attempted on exact full AAC and overlapping PCM24 final-soundtrack windows with @cf/cloudflare/clef-omni; several cannot_assess/low-confidence responses. Audio/caption-sync gate NOT passed. Do not fabricate approval or ask owner for routine listening. Canonical PCM16 decoded final-soundtrack windows were also directly evaluated; results remain inconclusive, documented in independent-review3.json. No further model retries are running.",
-    "media_commit": "09a52a5ac9cf1d6f3e14fe21a9b308c6ee7cffaf",
-    "media_sha256": "93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501",
-    "size": 12582413,
+    "review": "Owner explicitly approved a silent caption-led first launch. No audio tracks: listening N/A. All1320 decoded video frames match the previously independently reviewed master; all55 visual decisions passed. Full decode and exact preview delivery hash passed. No claim that the former narrated version passed audio review.",
+    "media_commit": "c6497d4a6f8f0b7174b7f86868e96f07bf9e5c78",
+    "media_sha256": "82a01059b4cc495e6851a3213479ee91a834a4f3634e2fab951ceec51e2ed2c1",
+    "size": 11433700,
     "duration_seconds": 44,
     "width": 1080,
     "height": 1920,
@@ -62,7 +62,7 @@
     "silent_preview": {
       "commit": "c6497d4a6f8f0b7174b7f86868e96f07bf9e5c78",
       "sha256": "82a01059b4cc495e6851a3213479ee91a834a4f3634e2fab951ceec51e2ed2c1",
-      "status": "preview only; owner silent-format choice required",
+      "status": "owner approved for this first launch",
       "url": "https://apple-channel-stage.ramatladi-mphela.workers.dev/preview.mp4",
       "frames_identical_to_reviewed_master": true,
       "audio_streams": 0
@@ -72,16 +72,22 @@
       "status": "Connector rejected request before sending",
       "reason": "Connector allows only Workers AI @cf models; third-party models are paid from Unified Billing credits and are not sent.",
       "bypass_attempted": false
-    }
+    },
+    "narrated_original": {
+      "media_commit": "09a52a5ac9cf1d6f3e14fe21a9b308c6ee7cffaf",
+      "media_sha256": "93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501",
+      "status": "unreleased; direct audio review inconclusive; not the selected launch format"
+    },
+    "approval_review_sha256": "fe1cf6076917f50fe488b0018d3c51358c66146035c83598cf3a8558cb7900cd",
+    "approval_review_r2": "apple-iphone-macbook/private/silent-launch-release-review.json"
   },
   "next_actions": [
-    "Keep all work in GitHub/Cloudflare cloud; do not use owner Mac or Higgsfield",
-    "Read cloud-evidence/independent-review.json and independent-review2.json and actual R2 receipts; preserve inconclusive audio results",
-    "After actual QA passes, save real exact-hash review evidence; recheck the already-connected dedicated grant without exposing token values",
-    "Only then insert exact immutable approved manifest and queue once. Check existing release row and YouTube inventory first; no duplicate after ambiguous send.",
-    "Verify actual public processed YouTube receipt and thumbnail/cover outcome. Initial launch exact slug is additional to regular Saturday pair; other weekly rows stay limited one per format.",
-    "Existing Saturday09:00Africa/Johannesburg dutyE remains enabled; no additional task or pause.",
-    "Direct AAC, PCM24 and canonical PCM16 were all inconclusive in Clef-Omni; do not repeat blindly, lower thresholds or fabricate pass. Use another verified authorized audio-capable reviewer or hold/retry within existing cadence as task standard directs. No routine owner listening request."
+    "Reconcile existing apple_release slug aip-2027-01-01-short-cool-macbook until exact YouTube public/processed receipt; it is already queued, never insert or retry a duplicate.",
+    "Selected launch manifest is the silent c6497d4a6f8f0b7174b7f86868e96f07bf9e5c78 artifact, SHA25682a01059b4cc495e6851a3213479ee91a834a4f3634e2fab951ceec51e2ed2c1. Do not substitute the old narrated hash.",
+    "The one-off silent-format permission applies only to this launch. Keep narration and required perceptual QA for recurring weekly work; no Mac or Higgsfield; use free licensed footage.",
+    "Existing Saturday09:00Africa/Johannesburg one-video/one-Short cadence remains enabled, with only this exact launch slug additional to its weekly allowance.",
+    "Google exact-channel grant is connected; do not request consent again unless a fresh check proves it missing/revoked.",
+    "If uploader is sending/checking/ambiguous, reconcile durable transfer and authenticated YouTube inventory, never restart blindly. Verify actual processed/public status and thumbnail/cover result before claiming publication."
   ],
   "updated": "2027-01-01",
   "prohibited_providers": [
