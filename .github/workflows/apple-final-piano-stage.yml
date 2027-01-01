@@ -1,0 +1,16 @@
+name: Apple final piano review staging receipt
+on:
+  push:
+    branches: [apple-cloud-setup-20270101]
+    paths: [.github/workflows/apple-final-piano-stage.yml]
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Stage final immutable review assets with pinned receipt
+        run: |
+          curl --fail-with-body --max-time 180 -X POST -o /tmp/stage.json https://apple-channel-stage.ramatladi-mphela.workers.dev/stage-review-a92b3363
+          python3 -c "import json; r=json.load(open('/tmp/stage.json')); assert r['media_commit']=='a92b3363f690904b14536b073003026bbd4acf13' and r['staged']==4; print(r)"
