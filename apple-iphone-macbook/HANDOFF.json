@@ -21,9 +21,9 @@
     "rollback_version": "0f8055aa-5713-46a5-997f-a879e59b4328"
   },
   "verification": {
-    "cloud_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53142810852",
+    "cloud_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53148243812",
     "native_tests": 12,
-    "sqlite_tests": 36,
+    "sqlite_tests": 60,
     "audit_vulnerabilities": 0,
     "credentials_used_in_tests": false
   },
@@ -84,15 +84,16 @@
     "url": "https://www.youtube.com/shorts/8YdJrrn9LKg",
     "thumbnail_status": "needs review",
     "public_receipt_updated_epoch_ms": 1798807225378,
-    "public_receipt_verification": "Authenticated publisher checked exact video ID, channel ID, title, description, public privacy and processed upload status through YouTube API; cloud D1 public receipt read back."
+    "public_receipt_verification": "Authenticated publisher checked exact video ID, channel ID, title, description, public privacy and processed upload status through YouTube API; cloud D1 public receipt read back.",
+    "current_owner_report": "Deleted by owner before narrated replacement upload; historical public/processed receipt below is not a fresh live-visibility assertion."
   },
   "next_actions": [
-    "Silent original8YdJrrn9LKg remains the only public Apple release. Do not duplicate it or claim the narrated replacement posted.",
-    "Narrated replacement ba82195a3b1bb885dd992e2ac21d08ee09a23a8c7c8a661a95adfcafc9471385 is prepared but held. Use exact saved artifacts and actual final QA evidence; do not claim approval from a render job or ASR alone.",
-    "Resolve genuine final music-balance and caption-sync review; retain correct spoken pronunciation/naturalness checks. Do not keep retrying unchanged media with prompt variants to force a pass. If unavailable, hold and report the blocker without routine owner listening.",
-    "When all required reviews truly pass, use the approved exact manifest and private review digest; apply only the tested exact replacement weekly-index exception and queue once. Reconcile authenticated channel inventory first.",
-    "Keep regular Saturday09:00Africa/Johannesburg one-video/one-Short duty E and all other duties, schedules and credentials. This owner-requested replacement is a one-off launch correction, separate from the weekly pair. Do not run fixed January1 render scripts as weekly content.",
-    "Cloud only, free footage, no Higgsfield or Mac. Google grant remains connected; request reconnection only on fresh evidence missing/revoked. Current grant cannot change visibility of silent original."
+    "Reconcile existing queued/sending/checking replacement slug aip-2027-01-01-short-cool-macbook-audio; owner explicitly instructed immediate upload after disclosed review limits. Never create a second replacement or restart an ambiguous session.",
+    "Wait for authenticated exact-channel processed/public receipt; do not infer publication from queued status or Actions success.",
+    "Record actual new YouTube ID and public receipt. Silent original8YdJrrn9LKg was deleted by owner according to latest instruction; never reupload it.",
+    "Owner release exception is only exact artifact ba82195a3b1bb885dd992e2ac21d08ee09a23a8c7c8a661a95adfcafc9471385 / immutable commit a92b3363f690904b14536b073003026bbd4acf13. Retain actual unverified music-balance/caption findings; no claim all automated QA passed.",
+    "Preserve normal weekly QA and Saturday09:00Africa/Johannesburg one-video/one-Short allowance. Only exact silent launch and this exact launch correction are additional; no other quota exception.",
+    "Cloud only, free licensed footage, no Mac, no Higgsfield, no new OAuth scopes or changes to other channels."
   ],
   "updated": "2027-01-01",
   "prohibited_providers": [
@@ -101,11 +102,11 @@
   "audio_replacement": {
     "slug": "aip-2027-01-01-short-cool-macbook-audio",
     "title": "MacBook Running Warm? Give It Room to Breathe #Shorts",
-    "status": "held: independent music-balance and caption-sync verification remains inconclusive",
+    "status": "queued once on explicit owner instruction after disclosed review limitations",
     "publication_attempted": false,
-    "release_approved": false,
-    "queue_exists": false,
-    "approval_exists": false,
+    "release_approved": true,
+    "queue_exists": true,
+    "approval_exists": true,
     "media_commit": "a92b3363f690904b14536b073003026bbd4acf13",
     "master_sha256": "ba82195a3b1bb885dd992e2ac21d08ee09a23a8c7c8a661a95adfcafc9471385",
     "size": 12557693,
@@ -122,18 +123,19 @@
       "method": "Original Sound gentle piano task audiogen_6b37a9fa5acb60177951b558d0fcf25c, crossfaded continuous bed at -29LUFS before final mix"
     },
     "review": {
-      "hold_evidence_sha256": "e47135b4673ff9c23631ea32efb8fef2f3805a37545c35bb34fa8603767d23df",
-      "key": "apple-iphone-macbook/private/replacement-hold-e47135b4673ff9c23631ea32efb8fef2f3805a37545c35bb34fa8603767d23df.json",
-      "release_approved": false
+      "digest": "4223b6cf71d4d1c355b91c4d6284f35e29961487adb9550a2c475cb8df93f14d",
+      "key": "apple-iphone-macbook/private/owner-authorized-replacement-4223b6cf71d4d1c355b91c4d6284f35e29961487adb9550a2c475cb8df93f14d.json"
     },
     "render_and_audio_review_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53145967769",
     "actual_staging_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53146633651",
     "preview_delivery_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53146335789",
     "old_video_id": "8YdJrrn9LKg",
-    "old_visibility": "public and processed; unchanged",
+    "old_visibility": "Owner reports deleting silent original8YdJrrn9LKg; prior publication receipt retained as history.",
     "visibility_permission": "Current upload+readonly grant does not support videos.update; do not expand scopes or borrow other credentials without owner consent.",
-    "weekly_index": "Exact replacement exception is tested in source (36 SQLite tests) but not yet applied to live D1. Apply only after genuine release approval before queueing.",
+    "weekly_index": "Live exact replacement exception applied;60 isolated SQLite and12 native tests passed, audit0, workflow53148243812.",
     "no_mac": true,
-    "no_higgsfield": true
+    "no_higgsfield": true,
+    "approval_basis": "Owner-authorized one-time release, not a fabricated successful perceptual review",
+    "owner_instruction": "I deleted silent video, so upload now"
   }
 }
