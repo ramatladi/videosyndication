@@ -126,9 +126,11 @@
    "source_url": "https://globalnewsflix.com/f/d872ad078c64ea4d/amoc-resilience-measures-disagree-across-climate-models",
    "field": "Climate",
    "seconds": 135.1,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.02
+   "status": "ready",
+   "review": "passed",
+   "speech_error_rate": 0.02,
+   "review_notes": "Visual review passed: loop direction, four models, caveats and safe area correct; no invented numbers (rev 2)",
+   "reviewed_at": "2027-01-01T05:33+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -168,9 +170,11 @@
    "source_url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/",
    "field": "Engineering",
    "seconds": 233.7,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.014
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.014,
+   "review_notes": "scene 2: moved footnote 'illustration, not to scale' drawn over the caption 'push on the air, the air pushes back'",
+   "reviewed_at": "2027-01-01T05:33+02:00"
   }
  ]
 }
