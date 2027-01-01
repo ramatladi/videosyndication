@@ -23,8 +23,7 @@ fetch(mat.group(1).replace('&amp;','&'),ROOT/'brand.jpg')
 clips=[
  (16446616,'TREEDEO.ST','https://www.pexels.com/video/working-with-a-laptop-apple-16446616/'),
  (12692032,'Anna Shvets','https://www.pexels.com/video/a-person-sitting-at-a-table-using-a-laptop-computer-12692032/'),
- (853765,'Coverr','https://www.pexels.com/video/typing-on-a-macbook-853765/'),
- (4065634,'cottonbro studio','https://www.pexels.com/video/hands-desk-laptop-office-4065634/')]
+ (853765,'Coverr','https://www.pexels.com/video/typing-on-a-macbook-853765/')]
 rights=[]
 for ident,creator,source in clips:
  path=ROOT/(str(ident)+'.mp4')
@@ -35,15 +34,15 @@ for ident,creator,source in clips:
  v=next(s for s in streams if s['codec_type']=='video')
  if float(p['format']['duration'])<7:raise RuntimeError('Stock too short')
  rights.append(dict(id=ident,creator=creator,source=source,licence='https://www.pexels.com/license/',reuse='Pexels permits commercial use and modification; no endorsement implied',sha256=sha(path),width=v['width'],height=v['height'],audio_streams=0))
-# Eight substantially edited shots: five unique real footage sources plus original animated advice.
+# Nine edited shots from three verified silent sources plus original animated advice.
 scenes=[(16446616,0,4.5,'WARM MACBOOK?','Start with where you use it'),
  (12692032,1,5.0,'WARM CAN BE NORMAL','Your setup still matters'),
  (12692032,8,4.9,'CHOOSE A STABLE DESK','Keep good ventilation'),
  (853765,1,4.1,'KEEP THE KEYBOARD CLEAR','No covers while in use'),
- (4065634,1,4.2,'GIVE AIRFLOW ROOM','Keep openings clear, if present'),
+ (853765,4,4.2,'GIVE AIRFLOW ROOM','Keep openings clear, if present'),
  (12692032,7,5.7,'10–35°C','50–95°F ambient temperature'),
  (12692032,12,4.8,'SKIP THE PARKED CAR','Temperatures can exceed the range'),
- (4065634,6,5.8,'CHECK ACTIVITY MONITOR','Look for busy processes'),
+ (853765,7,5.8,'CHECK ACTIVITY MONITOR','Look for busy processes'),
  (16446616,3,5.0,'ROOM TO BREATHE','Persistent issue? Contact Apple')]
 # Source out-points and all durations are checked before rendering.
 W,H=1080,1920
