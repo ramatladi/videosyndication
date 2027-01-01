@@ -1,0 +1,20 @@
+name: Apple Short independent cloud QA
+on:
+  push:
+    branches: [apple-cloud-setup-20270101]
+    paths: ['.github/workflows/apple-short-qa.yml','apple-iphone-macbook/qa/run.py']
+permissions:
+  contents: write
+concurrency:
+  group: apple-short-qa
+  cancel-in-progress: false
+jobs:
+  independent-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Review exact final encoded soundtrack and complete video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 apple-iphone-macbook/qa/run.py
