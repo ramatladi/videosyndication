@@ -3,18 +3,18 @@
   "errors": {
     "audio": {
       "returncode": 22,
-      "body": "error code: 1101\n",
-      "error": "curl: (22) The requested URL returned error: 500\n"
+      "body": "{\"error\":\"Provided readable stream must have a known length (request/response body or readable half of FixedLengthStream)\",\"stack\":\"TypeError: Provided readable stream must have a known length (request/response body or readable half of FixedLengthStream)\\n    at asset (file:///bundle/worker.js:6:187)\\n    at async Object.fetch (file:///bundle/worker.js:12:19)\\n    at async Object.fetch (file:///bundle/worker.js:20:47)\",\"time\":\"2027-01-01T11:19:42.111Z\"}",
+      "error": "curl: (22) The requested URL returned error: 502\n"
     },
     "video0": {
       "returncode": 22,
-      "body": "error code: 1101\n",
-      "error": "curl: (22) The requested URL returned error: 500\n"
+      "body": "{\"error\":\"Provided readable stream must have a known length (request/response body or readable half of FixedLengthStream)\",\"stack\":\"TypeError: Provided readable stream must have a known length (request/response body or readable half of FixedLengthStream)\\n    at asset (file:///bundle/worker.js:6:187)\\n    at async Object.fetch (file:///bundle/worker.js:12:19)\\n    at async Object.fetch (file:///bundle/worker.js:20:47)\",\"time\":\"2027-01-01T11:19:42.899Z\"}",
+      "error": "curl: (22) The requested URL returned error: 502\n"
     },
     "video1": {
       "returncode": 22,
-      "body": "error code: 1101\n",
-      "error": "curl: (22) The requested URL returned error: 500\n"
+      "body": "{\"error\":\"Provided readable stream must have a known length (request/response body or readable half of FixedLengthStream)\",\"stack\":\"TypeError: Provided readable stream must have a known length (request/response body or readable half of FixedLengthStream)\\n    at asset (file:///bundle/worker.js:6:187)\\n    at async Object.fetch (file:///bundle/worker.js:12:19)\\n    at async Object.fetch (file:///bundle/worker.js:20:47)\",\"time\":\"2027-01-01T11:19:43.524Z\"}",
+      "error": "curl: (22) The requested URL returned error: 502\n"
     }
   }
 }
