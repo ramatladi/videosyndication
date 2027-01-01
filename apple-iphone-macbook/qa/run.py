@@ -27,4 +27,4 @@ for name,r in results.items():
  for key,a in assessment['answers'].items():
   if a.get('choice')!='pass' or a.get('probabilities',{}).get('pass',0)<.8:raise RuntimeError('Review held: '+name+'/'+key)
 
-# Cloud endpoint diagnostics enabled; rerun the same exact artifact only.
+# Fixed R2 staging for chunked GitHub responses; artifact unchanged.
