@@ -23,7 +23,6 @@ fetch(mat.group(1).replace('&amp;','&'),ROOT/'brand.jpg')
 clips=[
  (16446616,'TREEDEO.ST','https://www.pexels.com/video/working-with-a-laptop-apple-16446616/'),
  (12692032,'Anna Shvets','https://www.pexels.com/video/a-person-sitting-at-a-table-using-a-laptop-computer-12692032/'),
- (852057,'Life Of Pix','https://www.pexels.com/video/typing-on-keyboard-of-macbook-pro-852057/'),
  (853765,'Coverr','https://www.pexels.com/video/typing-on-a-macbook-853765/'),
  (4065634,'cottonbro studio','https://www.pexels.com/video/hands-desk-laptop-office-4065634/')]
 rights=[]
@@ -39,11 +38,11 @@ for ident,creator,source in clips:
 # Eight substantially edited shots: five unique real footage sources plus original animated advice.
 scenes=[(16446616,0,4.5,'WARM MACBOOK?','Start with where you use it'),
  (12692032,1,5.0,'WARM CAN BE NORMAL','Your setup still matters'),
- (852057,1,4.9,'CHOOSE A STABLE DESK','Keep good ventilation'),
+ (12692032,8,4.9,'CHOOSE A STABLE DESK','Keep good ventilation'),
  (853765,1,4.1,'KEEP THE KEYBOARD CLEAR','No covers while in use'),
  (4065634,1,4.2,'GIVE AIRFLOW ROOM','Keep openings clear, if present'),
  (12692032,7,5.7,'10–35°C','50–95°F ambient temperature'),
- (852057,12,4.8,'SKIP THE PARKED CAR','Temperatures can exceed the range'),
+ (12692032,12,4.8,'SKIP THE PARKED CAR','Temperatures can exceed the range'),
  (4065634,6,5.8,'CHECK ACTIVITY MONITOR','Look for busy processes'),
  (16446616,3,5.0,'ROOM TO BREATHE','Persistent issue? Contact Apple')]
 # Source out-points and all durations are checked before rendering.
@@ -99,7 +98,7 @@ for i in range(0,len(words),5):
  group=words[i:i+5];line=' '.join(x.word.strip() for x in group).replace('macbook','MacBook').replace('{','').replace('}','')
  ass+=f'Dialogue: 0,{astime(group[0].start)},{astime(group[-1].end+.08)},Main,,0,0,0,,{line}\n'
 (ROOT/'captions.ass').write_text(ass)
-run(['ffmpeg','-y','-v','error','-i',ROOT/'picture.mp4','-i',ROOT/'mix.wav','-vf',"ass="+str(ROOT/'captions.ass'),'-map','0:v','-map','1:a','-t','44','-c:v','libx264','-preset','fast','-crf','22','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart','-threads','2',ROOT/'short.mp4'])
+run(['ffmpeg','-y','-v','error','-i',ROOT/'picture.mp4','-i',ROOT/'mix.wav','-vf',"ass="+str(ROOT/'captions.ass'),'-map','0:v','-map','1:a','-t','44','-c:v','libx264','-preset','fast','-crf','22','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart','-force_key_frames','0,22','-threads','2',ROOT/'short.mp4'])
 run(['ffmpeg','-y','-v','error','-i',ROOT/'short.mp4','-f','null','-'])
 run(['ffmpeg','-y','-v','error','-i',ROOT/'short.mp4','-vn','-c:a','copy',ROOT/'final-audio.m4a'])
 for i,(start,dur) in enumerate([(0,22),(22,22)]):
