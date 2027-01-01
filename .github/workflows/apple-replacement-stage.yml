@@ -1,4 +1,4 @@
-name: Apple replacement review staging
+name: Apple corrected soundtrack review staging
 on:
   push:
     branches: [apple-cloud-setup-20270101]
@@ -13,5 +13,5 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Stage immutable verified review files
+      - name: Stage corrected immutable review files
         run: curl --fail-with-body --max-time 180 -X POST https://apple-channel-stage.ramatladi-mphela.workers.dev/stage-review
