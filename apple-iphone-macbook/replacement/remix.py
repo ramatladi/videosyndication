@@ -24,7 +24,7 @@ get('https://apple-channel-stage.ramatladi-mphela.workers.dev/audio/piano.wav',R
 run(['ffmpeg','-y','-v','error','-i',ROOT/'narration.wav','-af','loudnorm=I=-16:TP=-1.5:LRA=9','-ar','48000',ROOT/'speech.wav'])
 # Use only the actual non-silent part of the original Sound score, joined with a smooth crossfade.
 run(['ffmpeg','-y','-v','error','-i',ROOT/'music.wav','-filter_complex','[0:a]atrim=0:27,asetpts=PTS-STARTPTS,asplit=2[a][b];[a][b]acrossfade=d=2:c1=tri:c2=tri,atrim=0:44,loudnorm=I=-29:TP=-6:LRA=9,afade=t=in:st=0:d=0.5,afade=t=out:st=41:d=3[m]','-map','[m]','-ar','48000',ROOT/'music-bed.wav'])
-run(['ffmpeg','-y','-v','error','-i',ROOT/'speech.wav','-i',ROOT/'music-bed.wav','-filter_complex','[0:a][1:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=9[a]','-map','[a]','-t','44','-ar','48000',ROOT/'mix.wav'])
+run(['ffmpeg','-y','-v','error','-i',ROOT/'speech.wav','-i',ROOT/'music-bed.wav','-filter_complex','[0:a][1:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-2.5:LRA=9[a]','-map','[a]','-t','44','-ar','48000',ROOT/'mix.wav'])
 run(['ffmpeg','-y','-v','error','-i',ROOT/'source.mp4','-i',ROOT/'mix.wav','-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-t','44','-movflags','+faststart',ROOT/'short.mp4'])
 master=ROOT/'short.mp4'
 run(['ffmpeg','-v','error','-i',master,'-f','null','-'])
@@ -62,6 +62,7 @@ assert len(asr_words)>=90
 (ROOT/'final-mix-asr.json').write_text(json.dumps({'transcript':transcript,'wer':wer,'words':[{'word':w.word,'start':w.start,'end':w.end} for w in asr_words]},indent=2))
 levels=subprocess.run(['ffmpeg','-hide_banner','-i',str(master),'-af','loudnorm=I=-16:TP=-1.5:LRA=9:print_format=json','-f','null','-'],capture_output=True,text=True,check=True).stderr
 loudness=json.loads(re.search(r'\{\s*"input_i".*?\}',levels,re.S).group())
+print('FINAL_ENCODED_LEVELS',json.dumps(loudness),flush=True)
 assert -17<=float(loudness['input_i'])<=-14 and float(loudness['input_tp'])<=-1
 # Ensure the corrected bed remains present through the final narration; fade only at the end.
 run(['ffmpeg','-y','-v','error','-i',ROOT/'music-bed.wav','-f','f32le','-ac','1','-ar','16000',ROOT/'bed.f32'])
