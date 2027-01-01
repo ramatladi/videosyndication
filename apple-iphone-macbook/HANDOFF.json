@@ -39,7 +39,7 @@
   "launch": {
     "slug": "aip-2027-01-01-short-cool-macbook",
     "title": "MacBook Running Warm? Start With This #Shorts",
-    "status": "owner-approved silent launch queued; public receipt pending",
+    "status": "public and processed",
     "consent": "Owner completed exact-channel consent; dedicated apple_iphone_macbook_youtube grant confirmed present in cloud D1 on 1 January 2027. No credential values were read or exposed.",
     "render_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53130316040",
     "audio_stems": "private R2 apple-iphone-macbook/production/2027-01-01; continuation .dat private",
@@ -62,7 +62,7 @@
     "silent_preview": {
       "commit": "c6497d4a6f8f0b7174b7f86868e96f07bf9e5c78",
       "sha256": "82a01059b4cc495e6851a3213479ee91a834a4f3634e2fab951ceec51e2ed2c1",
-      "status": "owner approved for this first launch",
+      "status": "owner-approved silent launch published",
       "url": "https://apple-channel-stage.ramatladi-mphela.workers.dev/preview.mp4",
       "frames_identical_to_reviewed_master": true,
       "audio_streams": 0
@@ -79,15 +79,19 @@
       "status": "unreleased; direct audio review inconclusive; not the selected launch format"
     },
     "approval_review_sha256": "fe1cf6076917f50fe488b0018d3c51358c66146035c83598cf3a8558cb7900cd",
-    "approval_review_r2": "apple-iphone-macbook/private/silent-launch-release-review.json"
+    "approval_review_r2": "apple-iphone-macbook/private/silent-launch-release-review.json",
+    "video_id": "8YdJrrn9LKg",
+    "url": "https://www.youtube.com/shorts/8YdJrrn9LKg",
+    "thumbnail_status": "needs review",
+    "public_receipt_updated_epoch_ms": 1798807225378,
+    "public_receipt_verification": "Authenticated publisher checked exact video ID, channel ID, title, description, public privacy and processed upload status through YouTube API; cloud D1 public receipt read back."
   },
   "next_actions": [
-    "Reconcile existing apple_release slug aip-2027-01-01-short-cool-macbook until exact YouTube public/processed receipt; it is already queued, never insert or retry a duplicate.",
-    "Selected launch manifest is the silent c6497d4a6f8f0b7174b7f86868e96f07bf9e5c78 artifact, SHA25682a01059b4cc495e6851a3213479ee91a834a4f3634e2fab951ceec51e2ed2c1. Do not substitute the old narrated hash.",
-    "The one-off silent-format permission applies only to this launch. Keep narration and required perceptual QA for recurring weekly work; no Mac or Higgsfield; use free licensed footage.",
-    "Existing Saturday09:00Africa/Johannesburg one-video/one-Short cadence remains enabled, with only this exact launch slug additional to its weekly allowance.",
-    "Google exact-channel grant is connected; do not request consent again unless a fresh check proves it missing/revoked.",
-    "If uploader is sending/checking/ambiguous, reconcile durable transfer and authenticated YouTube inventory, never restart blindly. Verify actual processed/public status and thumbnail/cover result before claiming publication."
+    "Launch is public and processed as8YdJrrn9LKg. Never upload or queue it again; original narrated master stays unreleased.",
+    "Keep the regular existing Saturday09:00Africa/Johannesburg one-video/one-Short run. Only this exact one-off launch is additional to that weekly allowance.",
+    "Future weekly work retains narration and actual required audio review; this owner's silent-format permission applies only to the first launch. No Mac or Higgsfield; use free licensed footage.",
+    "Custom thumbnail/Short cover needs review; do not reupload the published video to fix a cover. Use supported authorized metadata tools only.",
+    "Google exact-channel grant is connected; request reconnection only if a fresh check proves it missing or revoked."
   ],
   "updated": "2027-01-01",
   "prohibited_providers": [

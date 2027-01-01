@@ -1,7 +1,7 @@
 {
   "slug": "aip-2027-01-01-short-cool-macbook",
   "sha256": "93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501",
-  "status": "HELD",
+  "status": "NARRATED_ORIGINAL_UNRELEASED; owner-approved silent variant published",
   "publication_attempted": false,
   "approval_inserted": false,
   "queue_inserted": false,
@@ -14,8 +14,7 @@
   "full_temporal_coverage_attempted": true,
   "release_approved": false,
   "blocking_conditions": [
-    "Google exact-channel authorization pending",
-    "Independent direct audio evidence is inconclusive; release gate not passed"
+    "Original narrated version remains audio-QA-unverified; it is not the selected published launch."
   ],
   "visual_evidence": "cloud-evidence/independent-review2.json visual0..visual10; exact-master frames at0.1,1.1,...43.1sec. Clef2 results all55 pass>=.8; no human audio listening claimed.",
   "audio_evidence": [
@@ -85,5 +84,27 @@
   "higgsfield_used_for_media": false,
   "no_mac_commands_after_cloud_only_instruction": true,
   "canonical_audio_review_commit": "1fd68d86ef8a82f77471ff26b83a85d4011da307",
-  "audio_review_findings": "Perceptual review attempted across fullAAC and overlapping decoded PCM24/PCM16 windows covering0-44seconds. Several pronunciation/mix/tail cannot_assess or low-confidence responses; no actual pass declared. ASR matches script but is not a listening substitute."
+  "audio_review_findings": "Perceptual review attempted across fullAAC and overlapping decoded PCM24/PCM16 windows covering0-44seconds. Several pronunciation/mix/tail cannot_assess or low-confidence responses; no actual pass declared. ASR matches script but is not a listening substitute.",
+  "selected_launch": {
+    "slug": "aip-2027-01-01-short-cool-macbook",
+    "status": "public",
+    "video_id": "8YdJrrn9LKg",
+    "url": "https://www.youtube.com/shorts/8YdJrrn9LKg",
+    "channel_id": "UCsBPaRwzqx6znY7SmYh9ytw",
+    "handle": "@iPhoneMacBookExplained",
+    "title": "MacBook Running Warm? Start With This #Shorts",
+    "media_sha256": "82a01059b4cc495e6851a3213479ee91a834a4f3634e2fab951ceec51e2ed2c1",
+    "media_commit": "c6497d4a6f8f0b7174b7f86868e96f07bf9e5c78",
+    "review_sha256": "fe1cf6076917f50fe488b0018d3c51358c66146035c83598cf3a8558cb7900cd",
+    "mode": "owner-approved silent first launch",
+    "audio_streams": 0,
+    "listening": "N/A: no audio",
+    "receipt_updated_epoch_ms": 1798807225378,
+    "verification": "Authenticated publisher checked exact video ID, channel ID, title, description, public privacy and processed upload status through YouTube API; cloud D1 public receipt read back.",
+    "thumbnail_status": "needs review",
+    "publication_count": 1
+  },
+  "channel_connection": "confirmed",
+  "original_approval_inserted": false,
+  "original_publication_attempted": false
 }
