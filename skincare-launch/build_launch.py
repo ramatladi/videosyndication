@@ -251,7 +251,8 @@ def shorts():
         v.update(s); v['format'] = 'short'
         yield v
 if __name__ == '__main__':
-    from kokoro_onnx import Kokoro
+    sys.path.append(os.path.dirname(HERE))
+    from speech import Kokoro   # says years, money, acronyms and names as people do
     m = os.path.expanduser('~/.cache/kokoro'); k = Kokoro(f'{m}/kokoro.onnx', f'{m}/voices.bin')
     want = sys.argv[1:]
     for v in (list(shorts()) if want[:1] == ['--shorts'] else SPEC['videos']):

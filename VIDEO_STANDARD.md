@@ -78,6 +78,17 @@ screen" below for the channels that have them. No caption files are uploaded: ea
 | Six skincare channels | Store images only; `sk.py plan` picks products with enough of them |
 | Everything You Want | Already real footage |
 
+## Pronunciation (Sello, 1 Jan 2027: everything said the way it is said in real life)
+- Every narrator speaks through the `speech` folder (`from speech import Kokoro`, never `from kokoro_onnx import Kokoro`). It reads
+  years, numbers, money, scores, dates, times, units, abbreviations and acronyms as people say them, and uses the voice's own
+  dictionary, a reviewed list of names and foreign words (`speech/words.txt`) and the sound rules of other languages.
+- **Write scripts normally**: "2026", "$1.5bn", "WHO", "São Paulo", "Mbeki". No made-up spellings ("Covah-lenta", "A P I"): they
+  end up in descriptions and captions. Scripts that spell numbers out in words still work.
+- Before rendering, run `python3 -m speech "<line>"` on any line with a name, foreign word, acronym or figure that is new to the
+  channel. It prints the words and the sounds. If one is wrong, look up how it is really said (broadcaster, dictionary or the
+  organisation itself), add one line to `speech/words.txt`, run `python3 -m unittest speech.test_speech`, and commit it with the video.
+- The same folder lives in `daily-brand-videos/scripts/speech`. A change here is copied there.
+
 ## Sound and text
 - **Narrator only.** A natural human voice tells the story.
 - **No text on screen** that transcribes or repeats the narration: no captions, no karaoke, no subtitles, no

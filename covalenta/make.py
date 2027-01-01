@@ -17,7 +17,6 @@ HANDLE, SITE = '@CovalentaGlobal', 'https://covalenta.com'
 ICONS = {p.stem: p.read_text() for p in (HERE / 'icons').glob('*.svg')}
 TYPES = ('points', 'compare', 'doc', 'steps', 'big', 'shares', 'ask', 'hero')
 GAP, LEAD, TAIL = 0.26, 0.30, 0.55
-SPOKEN = {'Covalenta': 'Covah-lenta', 'covalenta.com': 'Covah-lenta dot com', 'IT ': 'I.T. ', 'VAT': 'V.A.T.'}
 
 
 def cues_of(kind, p):
@@ -37,13 +36,12 @@ def sentences(text):
 
 @functools.lru_cache(None)
 def voice():
-    from kokoro_onnx import Kokoro
+    sys.path.append(str(HERE.parent))
+    from speech import Kokoro   # says years, money, acronyms and names as people do
     return Kokoro(str(KOKORO / 'kokoro.onnx'), str(KOKORO / 'voices.bin'))
 
 
 def speak(text):
-    for a, b in SPOKEN.items():
-        text = text.replace(a, b)
     s, _ = voice().create(text, voice=VOICE, speed=float(os.environ.get('SPEED', '0.98')), lang='en-us')
     s = np.asarray(s, np.float32)
     loud = np.flatnonzero(np.abs(s) > 0.006)

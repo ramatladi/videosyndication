@@ -11,7 +11,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 
 
 def lengths(says, voice, pad):
-    from kokoro_onnx import Kokoro
+    sys.path.append(os.path.dirname(HERE))
+    from speech import Kokoro   # says years, money, acronyms and names as people do
     m = os.path.expanduser('~/.cache/kokoro'); k = Kokoro(f'{m}/kokoro.onnx', f'{m}/voices.bin')
     out = []
     for s in says:

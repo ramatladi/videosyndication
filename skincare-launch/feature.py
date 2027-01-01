@@ -386,7 +386,7 @@ def description(v, durs):
 if __name__ == '__main__':
     spec = json.load(open(sys.argv[1])); want = sys.argv[2:]
     out = os.environ.get('FEATURE_OUT', f'{HERE}/out/feature'); os.makedirs(out, exist_ok=True)
-    from kokoro_onnx import Kokoro
+    from speech import Kokoro   # says years, money, acronyms and names as people do
     m = os.path.expanduser('~/.cache/kokoro'); k = Kokoro(f'{m}/kokoro.onnx', f'{m}/voices.bin')
     for v in spec['videos']:
         if want and v['slug'] not in want:

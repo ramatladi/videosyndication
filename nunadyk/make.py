@@ -247,6 +247,7 @@ SPOKEN = {"García Márquez": "Garcia Marquez", "Allende": "a yenday", "Betelgeu
           "1613": "sixteen thirteen", "1614": "sixteen fourteen",
           "1492": "fourteen ninety-two", "1582": "fifteen eighty-two", "1666": "sixteen sixty-six", "1752": "seventeen fifty-two",
           "1975": "nineteen seventy-five", "1997": "nineteen ninety-seven", "UK monetary": "U K monetary"}  # the year, as it is said
+# since 1 Jan 2027 speech/ says years, rand, kings and foreign names by itself: new names go in speech/words.txt, not here
 _tts = M.tts
 
 

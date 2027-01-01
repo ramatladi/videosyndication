@@ -5,7 +5,8 @@ Writes $WORK/wav/<scene>_<line>.wav and $WORK/lines.json (scene, line, path, dur
 """
 import sys, json, os
 import numpy as np, soundfile as sf
-from kokoro_onnx import Kokoro
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from speech import Kokoro   # says years, money, acronyms and names as people do
 
 JOB = json.load(open(sys.argv[1]))
 WORK = os.environ.get("WORK", "/tmp/veritas_work"); os.makedirs(os.path.join(WORK, "wav"), exist_ok=True)

@@ -1,6 +1,7 @@
 import sys, json, os
 import numpy as np, soundfile as sf
-from kokoro_onnx import Kokoro
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from speech import Kokoro   # says years, money, acronyms and names as people do
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from reel import config as scenes_config, text_of, who_of
 

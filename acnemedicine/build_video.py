@@ -181,7 +181,8 @@ def main(spec_path, out, thumb_out):
     root = os.path.dirname(os.path.abspath(spec_path))
     path = lambda p: p if os.path.isabs(p) else os.path.normpath(os.path.join(root, p))
     logo_image()   # fail fast before any rendering
-    from kokoro_onnx import Kokoro
+    sys.path.append(os.path.dirname(HERE))
+    from speech import Kokoro   # says years, money, acronyms and names as people do
     m = os.path.expanduser('~/.cache/kokoro'); k = Kokoro(f'{m}/kokoro.onnx', f'{m}/voices.bin')
     voice = s.get('voice', 'af_heart')
     assert voice.startswith(('af_', 'bf_')), 'female voices only'

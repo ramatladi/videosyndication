@@ -36,7 +36,8 @@ _K = None
 def kokoro():
     global _K
     if _K is None:
-        from kokoro_onnx import Kokoro
+        sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        from speech import Kokoro   # says years, money, acronyms and names as people do
         m = os.path.expanduser('~/.cache/kokoro')
         _K = Kokoro(f'{m}/kokoro.onnx', f'{m}/voices.bin')
     return _K

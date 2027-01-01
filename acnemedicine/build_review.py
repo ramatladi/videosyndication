@@ -7,7 +7,8 @@ Uses no product photos or third-party imagery: every frame is drawn here. Needs 
 import json, os, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
-from kokoro_onnx import Kokoro
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from speech import Kokoro   # says years, money, acronyms and names as people do
 
 W, H = 1080, 1920
 BG, INK, SOFT, ACCENT = (244, 239, 234), (40, 40, 40), (105, 105, 105), (46, 125, 110)

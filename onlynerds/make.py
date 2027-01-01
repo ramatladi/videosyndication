@@ -122,10 +122,17 @@ def describe(plan, fmt, title, scenes, total):
 _kokoro = None
 
 
+def said(text):
+    """The sounds of a line: a corrected pronunciation makes new audio instead of reusing the old."""
+    sys.path.append(str(HERE.parent))
+    from speech import lines
+    return lines(text) or text
+
+
 def tts(text):
     """Narration for one line; set TTS_CACHE to a folder to reuse unchanged lines when a plan is rendered again."""
     cache = os.environ.get("TTS_CACHE")
-    f = Path(cache) / (hashlib.sha256(f"{VOICE}|{text}".encode()).hexdigest()[:24] + ".npy") if cache else None
+    f = Path(cache) / (hashlib.sha256(f"{VOICE}|{said(text)}".encode()).hexdigest()[:24] + ".npy") if cache else None
     if f and f.exists():
         return np.load(f)
     out = _speak(text)
@@ -137,7 +144,8 @@ def tts(text):
 def _speak(text):
     global _kokoro
     if _kokoro is None:
-        from kokoro_onnx import Kokoro
+        sys.path.append(str(HERE.parent))
+        from speech import Kokoro   # says years, money, acronyms and names as people do
         _kokoro = Kokoro(str(KOKORO_DIR / "kokoro.onnx"), str(KOKORO_DIR / "voices.bin"))
     samples, sr = _kokoro.create(text, voice=VOICE, speed=1.0, lang="en-us")
     if sr != SR:
