@@ -3,6 +3,9 @@ on:
   push:
     branches: [apple-cloud-setup-20270101]
     paths: ['apple-iphone-macbook/cloud/**', '.github/workflows/apple-cloud-verify.yml']
+concurrency:
+  group: apple-cloud-verify
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
