@@ -1,0 +1,56 @@
+{
+  "channel": {
+    "id": "UCsBPaRwzqx6znY7SmYh9ytw",
+    "handle": "@iPhoneMacBookExplained",
+    "name": "Apple iPhone MacBook",
+    "owner": "ramatladi.mphela@gmail.com"
+  },
+  "cloud_only": true,
+  "publisher": {
+    "worker": "acne-youtube-automation",
+    "version": "6de0461c-fd1e-4917-b81b-b63266928cf5",
+    "deployment": "dd121f71-a25b-4b86-bceb-54097b819fd8",
+    "compatibility_date": "2026-11-04",
+    "cron": "*/5 * * * *",
+    "enrollment": "https://acne-youtube-automation.ramatladi-mphela.workers.dev/apple-iphone-macbook",
+    "grant": "apple_iphone_macbook_youtube",
+    "tables": [
+      "apple_approvals",
+      "apple_release",
+      "apple_transfer"
+    ],
+    "rollback_version": "0f8055aa-5713-46a5-997f-a879e59b4328"
+  },
+  "verification": {
+    "cloud_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53128903646",
+    "native_tests": 12,
+    "sqlite_tests": 15,
+    "audit_vulnerabilities": 0,
+    "credentials_used_in_tests": false
+  },
+  "schedule": {
+    "task_id": "Automation_405839bacb488191bbf872d78aedcdb2",
+    "duty": "E",
+    "saturday_time": "09:00 Africa/Johannesburg",
+    "video_per_week": 1,
+    "short_per_week": 1,
+    "launch_short_counts_this_week": true
+  },
+  "launch": {
+    "slug": "aip-2027-01-01-short-cool-macbook",
+    "title": "MacBook Running Warm? Start With This #Shorts",
+    "status": "cloud rendering; not approved, queued or published",
+    "consent": "one-time owner Google consent pending; do not bypass",
+    "render_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53129915145",
+    "audio_stems": "private R2 apple-iphone-macbook/production/2027-01-01; continuation .dat private",
+    "review": "full encoded final visual and independent direct audio review pending; never invent pass"
+  },
+  "next_actions": [
+    "Check renderer cloud run and immutable output commit",
+    "Independently review exact encoded final audio and full video duration, source rights and facts",
+    "Verify dedicated grant name exists; never access credential values in logs or model outputs",
+    "Only after all actual QA gates pass and channel grant exists insert identical approved manifest and queued release; never duplicate",
+    "Let existing five-minute uploader reconcile processing and public receipt; report actual video URL only after authenticated checks"
+  ],
+  "updated": "2027-01-01"
+}
