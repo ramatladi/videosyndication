@@ -1,0 +1,49 @@
+name: Apple continuous music replacement
+on:
+  push:
+    branches: [apple-cloud-setup-20270101]
+    paths: [apple-iphone-macbook/replacement/remix.py, apple-iphone-macbook/replacement/review-final-audio.py, .github/workflows/apple-audio-remix.yml]
+permissions:
+  contents: write
+concurrency:
+  group: apple-corrected-audio-replacement
+  cancel-in-progress: false
+jobs:
+  remix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      media_commit: ${{ steps.render.outputs.media_commit }}
+      master_sha256: ${{ steps.render.outputs.master_sha256 }}
+      audio_sha256: ${{ steps.render.outputs.audio_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install cloud media tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install faster-whisper==1.2.1
+      - name: Correct music bed and validate exact video frames
+        id: render
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 apple-iphone-macbook/replacement/remix.py
+  review:
+    needs: remix
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned audio understanding engine
+        run: |
+          curl --fail --location --max-time 120 -o llama.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b13880/llama-b13880-bin-ubuntu-x64.tar.gz
+          echo '968a0f3ce8e134d4495c13cbe3eedbbbd3f41e5955024181b2bdbf8d9d5cb2f6  llama.tar.gz' | sha256sum --check
+          mkdir llama-bin
+          tar -xzf llama.tar.gz -C llama-bin
+      - name: Direct full final soundtrack review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_MEDIA_COMMIT: ${{ needs.remix.outputs.media_commit }}
+          REVIEW_MASTER_SHA: ${{ needs.remix.outputs.master_sha256 }}
+          REVIEW_PCM_SHA: ${{ needs.remix.outputs.audio_sha256 }}
+        run: python3 apple-iphone-macbook/replacement/review-final-audio.py
