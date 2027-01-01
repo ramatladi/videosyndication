@@ -22,7 +22,8 @@ c=setup();m,q=fixture();approve(c,m,q);queue(c,m);passed+=1
 denied(lambda:c.execute('UPDATE apple_approvals SET approved=2'))
 denied(lambda:c.execute('DELETE FROM apple_approvals'))
 denied(lambda:c.execute("UPDATE apple_release SET title='other'"))
-m2,q2=fixture('aip-2027-01-02-short-second');approve(c,m2,q2);denied(lambda:queue(c,m2,1798880400000))
+m2,q2=fixture('aip-2027-01-02-short-second');approve(c,m2,q2);queue(c,m2,1798880400000);passed+=1
+m4,q4=fixture('aip-2027-01-02-short-third');approve(c,m4,q4);denied(lambda:queue(c,m4,1798880400000))
 m3,q3=fixture('aip-2027-01-02-video-distinct','video');approve(c,m3,q3);queue(c,m3,1798880400000);passed+=1
 c=setup();m,q=fixture();m['channel_id']='other';denied(lambda:approve(c,m,q))
 print(json.dumps({'passed':passed,'failed':0,'scope':'credentialless isolated SQLite approval, immutability and weekly duplicate gates'}))

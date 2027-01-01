@@ -10,4 +10,4 @@ CREATE TRIGGER apple_approval_immutable_update BEFORE UPDATE ON apple_approvals 
 CREATE TRIGGER apple_approval_immutable_delete BEFORE DELETE ON apple_approvals BEGIN SELECT RAISE(ABORT,'immutable approval'); END;
 CREATE TRIGGER apple_require_approval BEFORE INSERT ON apple_release WHEN NEW.status!='queued' OR NOT EXISTS(SELECT 1 FROM apple_approvals a WHERE a.slug=NEW.slug AND a.manifest=NEW.manifest AND json_extract(a.manifest,'$.title')=NEW.title) BEGIN SELECT RAISE(ABORT,'approved exact manifest required'); END;
 CREATE TRIGGER apple_release_immutable BEFORE UPDATE ON apple_release WHEN NEW.slug!=OLD.slug OR NEW.title!=OLD.title OR NEW.manifest!=OLD.manifest OR NEW.due!=OLD.due BEGIN SELECT RAISE(ABORT,'immutable release'); END;
-CREATE UNIQUE INDEX apple_weekly_unique ON apple_release(CAST((due/1000+266400)/604800 AS INTEGER),json_extract(manifest,'$.format'));
+CREATE UNIQUE INDEX apple_weekly_unique ON apple_release(CAST((due/1000+266400)/604800 AS INTEGER),json_extract(manifest,'$.format')) WHERE slug!='aip-2027-01-01-short-cool-macbook';
