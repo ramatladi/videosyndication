@@ -22,9 +22,9 @@
     "rollback_version": "0f8055aa-5713-46a5-997f-a879e59b4328"
   },
   "verification": {
-    "cloud_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53128903646",
+    "cloud_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53132030940",
     "native_tests": 12,
-    "sqlite_tests": 15,
+    "sqlite_tests": 16,
     "audit_vulnerabilities": 0,
     "credentials_used_in_tests": false
   },
@@ -34,23 +34,37 @@
     "saturday_time": "09:00 Africa/Johannesburg",
     "video_per_week": 1,
     "short_per_week": 1,
-    "launch_short_counts_this_week": true
+    "launch_short_counts_this_week": false,
+    "launch_exception_slug": "aip-2027-01-01-short-cool-macbook"
   },
   "launch": {
     "slug": "aip-2027-01-01-short-cool-macbook",
     "title": "MacBook Running Warm? Start With This #Shorts",
-    "status": "cloud rendering; not approved, queued or published",
-    "consent": "one-time owner Google consent pending; do not bypass",
-    "render_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53129915145",
+    "status": "rendered; HELD, not approved, queued or published",
+    "consent": "Dedicated grant apple_iphone_macbook_youtube absent on last check; owner consent pending.",
+    "render_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53130316040",
     "audio_stems": "private R2 apple-iphone-macbook/production/2027-01-01; continuation .dat private",
-    "review": "full encoded final visual and independent direct audio review pending; never invent pass"
+    "review": "Visual review passed across 44 actual master frames at 1fps using @cf/cloudflare/clef-2, 55 criteria all pass probabilities>=0.8. Full1320-frame decode passed; no >=2s freezes. Direct audio review attempted on exact full AAC and overlapping PCM24 final-soundtrack windows with @cf/cloudflare/clef-omni; several cannot_assess/low-confidence responses. Audio/caption-sync gate NOT passed. Do not fabricate approval or ask owner for routine listening.",
+    "media_commit": "09a52a5ac9cf1d6f3e14fe21a9b308c6ee7cffaf",
+    "media_sha256": "93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501",
+    "size": 12582413,
+    "duration_seconds": 44,
+    "width": 1080,
+    "height": 1920,
+    "review_preparation_commit": "88883d22eec85689536ed15a53881b6f0faabc03",
+    "review_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53132509046"
   },
   "next_actions": [
-    "Check renderer cloud run and immutable output commit",
-    "Independently review exact encoded final audio and full video duration, source rights and facts",
-    "Verify dedicated grant name exists; never access credential values in logs or model outputs",
-    "Only after all actual QA gates pass and channel grant exists insert identical approved manifest and queued release; never duplicate",
-    "Let existing five-minute uploader reconcile processing and public receipt; report actual video URL only after authenticated checks"
+    "Keep all work in GitHub/Cloudflare cloud; do not use owner Mac or Higgsfield",
+    "Read cloud-evidence/independent-review.json and independent-review2.json and actual R2 receipts; preserve inconclusive audio results",
+    "Resolve final audio perceptual review with a verified authorized audio-capable path. Canonical PCM16 lossless-decoded review windows may be tested to rule out PCM24 input compatibility; never lower confidence/approval criteria or substitute ASR for listening.",
+    "After actual QA passes, save real exact-hash review evidence; verify dedicated channel grant exists without exposing token values",
+    "Only then insert exact immutable approved manifest and queue once. Check existing release row and YouTube inventory first; no duplicate after ambiguous send.",
+    "Verify actual public processed YouTube receipt and thumbnail/cover outcome. Initial launch exact slug is additional to regular Saturday pair; other weekly rows stay limited one per format.",
+    "Existing Saturday09:00Africa/Johannesburg dutyE remains enabled; no additional task or pause."
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "prohibited_providers": [
+    "Higgsfield"
+  ]
 }
