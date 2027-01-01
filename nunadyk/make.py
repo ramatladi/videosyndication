@@ -244,7 +244,9 @@ SPOKEN = {"García Márquez": "Garcia Marquez", "Allende": "a yenday", "Betelgeu
           "1910": "nineteen ten", "1920": "nineteen twenty", "1931": "nineteen thirty-one", "1948": "nineteen forty-eight",
           "1961": "nineteen sixty-one", "1845": "eighteen forty-five", "2021": "twenty twenty-one",
           "Henry VIII": "Henry the Eighth",
-          "1613": "sixteen thirteen", "1614": "sixteen fourteen"}  # the year, as it is said
+          "1613": "sixteen thirteen", "1614": "sixteen fourteen",
+          "1492": "fourteen ninety-two", "1582": "fifteen eighty-two", "1666": "sixteen sixty-six", "1752": "seventeen fifty-two",
+          "1975": "nineteen seventy-five", "1997": "nineteen ninety-seven", "UK monetary": "U K monetary"}  # the year, as it is said
 _tts = M.tts
 
 
