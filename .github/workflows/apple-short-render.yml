@@ -14,6 +14,10 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Verify cloud enrollment and source staging
+        run: |
+          curl --fail-with-body --retry 2 --max-time 90 https://acne-youtube-automation.ramatladi-mphela.workers.dev/apple-iphone-macbook
+          curl --fail-with-body --retry 2 --max-time 180 -X POST https://apple-channel-stage.ramatladi-mphela.workers.dev/stage
       - name: Install cloud media tools
         run: |
           sudo apt-get update -qq
