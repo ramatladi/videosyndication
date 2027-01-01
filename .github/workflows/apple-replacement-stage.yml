@@ -18,7 +18,7 @@ jobs:
       - name: Verify cloud preview delivers exact audible master and byte ranges
         run: |
           curl --fail --max-time 150 -o /tmp/replacement.mp4 https://apple-channel-stage.ramatladi-mphela.workers.dev/replacement.mp4
-          echo '62c221831a6cbd8c92312e4fe8c26392bf91689c60e9ef8b191ba2a79033b6d9  /tmp/replacement.mp4' | sha256sum --check
+          echo 'ba82195a3b1bb885dd992e2ac21d08ee09a23a8c7c8a661a95adfcafc9471385  /tmp/replacement.mp4' | sha256sum --check
           code=$(curl --fail --max-time 150 -sS -H 'Range: bytes=0-1023' -o /tmp/range.bin -w '%{http_code}' https://apple-channel-stage.ramatladi-mphela.workers.dev/replacement.mp4)
           test "$code" = 206
           test "$(wc -c < /tmp/range.bin)" = 1024
