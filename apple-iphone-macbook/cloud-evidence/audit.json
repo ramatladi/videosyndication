@@ -1,118 +1,14 @@
 {
   "auditReportVersion": 2,
-  "vulnerabilities": {
-    "miniflare": {
-      "name": "miniflare",
-      "severity": "high",
-      "isDirect": true,
-      "via": [
-        "ws"
-      ],
-      "effects": [],
-      "range": "<=0.0.0-fff677e35 || >=3.20250204.0",
-      "nodes": [
-        "node_modules/miniflare"
-      ],
-      "fixAvailable": {
-        "name": "miniflare",
-        "version": "3.20250129.0",
-        "isSemVerMajor": true
-      }
-    },
-    "ws": {
-      "name": "ws",
-      "severity": "high",
-      "isDirect": false,
-      "via": [
-        {
-          "source": 1255200,
-          "name": "ws",
-          "dependency": "ws",
-          "title": "ws: Memory exhaustion DoS via retained backing buffers",
-          "url": "https://github.com/advisories/GHSA-rx28-c24h-x234",
-          "severity": "high",
-          "cwe": [
-            "CWE-400",
-            "CWE-770"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=8.0.0 <8.23.2"
-        },
-        {
-          "source": 1255213,
-          "name": "ws",
-          "dependency": "ws",
-          "title": "ws: DoS via uncaught TypeError when parsing WebSocket frames",
-          "url": "https://github.com/advisories/GHSA-w7p6-25gg-jppr",
-          "severity": "high",
-          "cwe": [
-            "CWE-476"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=8.0.0 <8.23.2"
-        },
-        {
-          "source": 1255226,
-          "name": "ws",
-          "dependency": "ws",
-          "title": "ws: DoS via unaborted decompression after payload limit exceeded",
-          "url": "https://github.com/advisories/GHSA-8862-65x6-997w",
-          "severity": "high",
-          "cwe": [
-            "CWE-409"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=8.0.0 <8.23.4"
-        },
-        {
-          "source": 1255230,
-          "name": "ws",
-          "dependency": "ws",
-          "title": "ws: DoS via event loop blocking when parsing WebSocket frames",
-          "url": "https://github.com/advisories/GHSA-25qv-j4h4-x525",
-          "severity": "high",
-          "cwe": [
-            "CWE-400",
-            "CWE-407"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": ">=8.0.0 <8.23.4"
-        }
-      ],
-      "effects": [
-        "miniflare"
-      ],
-      "range": "8.0.0 - 8.23.3",
-      "nodes": [
-        "node_modules/ws"
-      ],
-      "fixAvailable": {
-        "name": "miniflare",
-        "version": "3.20250129.0",
-        "isSemVerMajor": true
-      }
-    }
-  },
+  "vulnerabilities": {},
   "metadata": {
     "vulnerabilities": {
       "info": 0,
       "low": 0,
       "moderate": 0,
-      "high": 2,
+      "high": 0,
       "critical": 0,
-      "total": 2
+      "total": 0
     },
     "dependencies": {
       "prod": 29,
