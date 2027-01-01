@@ -5,7 +5,7 @@ base='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']
 def api(path,data=None):
  r=urllib.request.Request(base+path,headers=h,data=None if data is None else json.dumps(data).encode(),method='GET' if data is None else 'PUT')
  with urllib.request.urlopen(r) as f:return json.load(f)
-for name in ['result.txt','package-lock.json','audit.json']:
+for name in ['result.txt','package-lock.json','audit.json','api-types.txt','stage.json']:
  p=root/name
  if not p.exists():continue
  path='apple-iphone-macbook/cloud-evidence/'+name
