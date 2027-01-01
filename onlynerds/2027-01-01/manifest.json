@@ -39,9 +39,11 @@
    "source_url": "https://globalnewsflix.com/f/d872ad078c64ea4d/amoc-resilience-measures-disagree-across-climate-models",
    "field": "Climate",
    "seconds": 135.1,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.017
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.017,
+   "review_notes": "scene 2: on-screen 'settling: 0.6 s' is a number in neither narration nor article and implies the AMOC settles in seconds; 'the current's state' label at the left safe-area edge",
+   "reviewed_at": "2027-01-01T05:08+02:00"
   },
   {
    "handle": "@OnlyNerdsHQ",
@@ -81,9 +83,11 @@
    "source_url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/",
    "field": "Engineering",
    "seconds": 233.7,
-   "status": "hold",
-   "review": "pending",
-   "speech_error_rate": 0.012
+   "status": "rejected",
+   "review": "failed",
+   "speech_error_rate": 0.012,
+   "review_notes": "scene 7: caption 'shaft: takes energy from the hot flow' credits the shaft, not the turbine; footnotes 'illustration/not to scale/no values' sit below the phone safe area",
+   "reviewed_at": "2027-01-01T05:08+02:00"
   }
  ]
 }
