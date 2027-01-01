@@ -1,0 +1,848 @@
+{
+  "results": {
+    "audio0": {
+      "model": "@cf/cloudflare/clef-omni",
+      "source_master_sha256": "93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501",
+      "review_commit": "1fd68d86ef8a82f77471ff26b83a85d4011da307",
+      "interval": [
+        0,
+        11.5
+      ],
+      "evidence": [
+        {
+          "name": "audio-0.wav",
+          "sha256": "c8d9dab7babbecf300c158cb7f419b8d80af3d8a75fdab0173a61651fe2644ef",
+          "size": 2208078,
+          "interval": [
+            0,
+            11.5
+          ],
+          "expected_words": [
+            {
+              "start": 0,
+              "end": 0.46,
+              "text": " your"
+            },
+            {
+              "start": 0.46,
+              "end": 0.84,
+              "text": " MacBook"
+            },
+            {
+              "start": 0.84,
+              "end": 1.26,
+              "text": " can"
+            },
+            {
+              "start": 1.26,
+              "end": 1.58,
+              "text": " feel"
+            },
+            {
+              "start": 1.58,
+              "end": 2.06,
+              "text": " warm"
+            },
+            {
+              "start": 2.06,
+              "end": 2.5,
+              "text": " without"
+            },
+            {
+              "start": 2.5,
+              "end": 2.98,
+              "text": " anything"
+            },
+            {
+              "start": 2.98,
+              "end": 3.4,
+              "text": " being"
+            },
+            {
+              "start": 3.4,
+              "end": 3.98,
+              "text": " wrong,"
+            },
+            {
+              "start": 4.32,
+              "end": 4.6,
+              "text": " but"
+            },
+            {
+              "start": 4.6,
+              "end": 5,
+              "text": " where"
+            },
+            {
+              "start": 5,
+              "end": 5.16,
+              "text": " you"
+            },
+            {
+              "start": 5.16,
+              "end": 5.4,
+              "text": " use"
+            },
+            {
+              "start": 5.4,
+              "end": 5.64,
+              "text": " it"
+            },
+            {
+              "start": 5.64,
+              "end": 6.22,
+              "text": " matters,"
+            },
+            {
+              "start": 6.86,
+              "end": 7.02,
+              "text": " Apple"
+            },
+            {
+              "start": 7.02,
+              "end": 7.56,
+              "text": " recommends"
+            },
+            {
+              "start": 7.56,
+              "end": 7.88,
+              "text": " a"
+            },
+            {
+              "start": 7.88,
+              "end": 8.22,
+              "text": " stable"
+            },
+            {
+              "start": 8.22,
+              "end": 8.74,
+              "text": " surface"
+            },
+            {
+              "start": 8.74,
+              "end": 9.12,
+              "text": " with"
+            },
+            {
+              "start": 9.12,
+              "end": 9.42,
+              "text": " good"
+            },
+            {
+              "start": 9.42,
+              "end": 10,
+              "text": " ventilation."
+            },
+            {
+              "start": 10.82,
+              "end": 10.9,
+              "text": " A"
+            },
+            {
+              "start": 10.9,
+              "end": 11.22,
+              "text": " desk"
+            },
+            {
+              "start": 11.22,
+              "end": 11.58,
+              "text": " is"
+            }
+          ]
+        }
+      ],
+      "created": "2027-01-01T11:40:12.831Z",
+      "assessment": {
+        "model": "clef-omni",
+        "answers": {
+          "words": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.418,
+              "fail": 0.2399,
+              "cannot_assess": 0.3421
+            },
+            "confidence": 0.0239
+          },
+          "pronunciation": {
+            "type": "choice",
+            "choice": "cannot_assess",
+            "probabilities": {
+              "pass": 0.2704,
+              "fail": 0.2269,
+              "cannot_assess": 0.5027
+            },
+            "confidence": 0.066
+          },
+          "prosody": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.4661,
+              "fail": 0.2204,
+              "cannot_assess": 0.3135
+            },
+            "confidence": 0.0461
+          },
+          "mix": {
+            "type": "choice",
+            "choice": "cannot_assess",
+            "probabilities": {
+              "pass": 0.391,
+              "fail": 0.1728,
+              "cannot_assess": 0.4362
+            },
+            "confidence": 0.0595
+          },
+          "ending": {
+            "type": "choice",
+            "choice": "cannot_assess",
+            "probabilities": {
+              "pass": 0.0989,
+              "fail": 0.2118,
+              "cannot_assess": 0.6893
+            },
+            "confidence": 0.2946
+          }
+        },
+        "usage": {
+          "input_tokens": 1989,
+          "output_tokens": 0
+        }
+      }
+    },
+    "audio1": {
+      "model": "@cf/cloudflare/clef-omni",
+      "source_master_sha256": "93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501",
+      "review_commit": "1fd68d86ef8a82f77471ff26b83a85d4011da307",
+      "interval": [
+        10.5,
+        22.5
+      ],
+      "evidence": [
+        {
+          "name": "audio-1.wav",
+          "sha256": "0418f9ef55d28839088439df7798730f080580c4fcda8464e7297e05e6193315",
+          "size": 2304078,
+          "interval": [
+            10.5,
+            22.5
+          ],
+          "expected_words": [
+            {
+              "start": 10.82,
+              "end": 10.9,
+              "text": " A"
+            },
+            {
+              "start": 10.9,
+              "end": 11.22,
+              "text": " desk"
+            },
+            {
+              "start": 11.22,
+              "end": 11.58,
+              "text": " is"
+            },
+            {
+              "start": 11.58,
+              "end": 11.7,
+              "text": " a"
+            },
+            {
+              "start": 11.7,
+              "end": 11.92,
+              "text": " better"
+            },
+            {
+              "start": 11.92,
+              "end": 12.34,
+              "text": " choice"
+            },
+            {
+              "start": 12.34,
+              "end": 12.54,
+              "text": " than"
+            },
+            {
+              "start": 12.54,
+              "end": 12.78,
+              "text": " a"
+            },
+            {
+              "start": 12.78,
+              "end": 13,
+              "text": " pillow"
+            },
+            {
+              "start": 13,
+              "end": 13.52,
+              "text": " or"
+            },
+            {
+              "start": 13.52,
+              "end": 14.22,
+              "text": " bedding."
+            },
+            {
+              "start": 14.78,
+              "end": 14.78,
+              "text": " Keep"
+            },
+            {
+              "start": 14.78,
+              "end": 14.98,
+              "text": " the"
+            },
+            {
+              "start": 14.98,
+              "end": 15.48,
+              "text": " keyboard"
+            },
+            {
+              "start": 15.48,
+              "end": 16.24,
+              "text": " uncovered,"
+            },
+            {
+              "start": 17.14,
+              "end": 17.76,
+              "text": " and"
+            },
+            {
+              "start": 17.76,
+              "end": 18.22,
+              "text": " if"
+            },
+            {
+              "start": 18.22,
+              "end": 18.44,
+              "text": " your"
+            },
+            {
+              "start": 18.44,
+              "end": 18.86,
+              "text": " model"
+            },
+            {
+              "start": 18.86,
+              "end": 19.38,
+              "text": " has"
+            },
+            {
+              "start": 19.38,
+              "end": 20.04,
+              "text": " ventilation"
+            },
+            {
+              "start": 20.04,
+              "end": 20.7,
+              "text": " openings,"
+            },
+            {
+              "start": 21.3,
+              "end": 21.52,
+              "text": " keep"
+            },
+            {
+              "start": 21.52,
+              "end": 21.8,
+              "text": " them"
+            },
+            {
+              "start": 21.8,
+              "end": 22.32,
+              "text": " clear."
+            },
+            {
+              "start": 22.32,
+              "end": 23.42,
+              "text": " Apple's"
+            }
+          ]
+        }
+      ],
+      "created": "2027-01-01T11:40:16.669Z",
+      "assessment": {
+        "model": "clef-omni",
+        "answers": {
+          "words": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.7864,
+              "fail": 0.0949,
+              "cannot_assess": 0.1187
+            },
+            "confidence": 0.4624
+          },
+          "pronunciation": {
+            "type": "choice",
+            "choice": "cannot_assess",
+            "probabilities": {
+              "pass": 0.3926,
+              "fail": 0.1877,
+              "cannot_assess": 0.4197
+            },
+            "confidence": 0.0483
+          },
+          "prosody": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.5976,
+              "fail": 0.1931,
+              "cannot_assess": 0.2093
+            },
+            "confidence": 0.1573
+          },
+          "mix": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.5641,
+              "fail": 0.1429,
+              "cannot_assess": 0.293
+            },
+            "confidence": 0.1367
+          },
+          "ending": {
+            "type": "choice",
+            "choice": "cannot_assess",
+            "probabilities": {
+              "pass": 0.2186,
+              "fail": 0.2977,
+              "cannot_assess": 0.4837
+            },
+            "confidence": 0.0555
+          }
+        },
+        "usage": {
+          "input_tokens": 2064,
+          "output_tokens": 0
+        }
+      }
+    },
+    "audio2": {
+      "model": "@cf/cloudflare/clef-omni",
+      "source_master_sha256": "93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501",
+      "review_commit": "1fd68d86ef8a82f77471ff26b83a85d4011da307",
+      "interval": [
+        21.5,
+        33.5
+      ],
+      "evidence": [
+        {
+          "name": "audio-2.wav",
+          "sha256": "1d83222c4ebf3bda3b5a74f5cee33db1cd50b9b1966ff4ec3d54dfaf17eaa13a",
+          "size": 2304078,
+          "interval": [
+            21.5,
+            33.5
+          ],
+          "expected_words": [
+            {
+              "start": 21.3,
+              "end": 21.52,
+              "text": " keep"
+            },
+            {
+              "start": 21.52,
+              "end": 21.8,
+              "text": " them"
+            },
+            {
+              "start": 21.8,
+              "end": 22.32,
+              "text": " clear."
+            },
+            {
+              "start": 22.32,
+              "end": 23.42,
+              "text": " Apple's"
+            },
+            {
+              "start": 23.42,
+              "end": 23.86,
+              "text": " operating"
+            },
+            {
+              "start": 23.86,
+              "end": 24.34,
+              "text": " temperature"
+            },
+            {
+              "start": 24.34,
+              "end": 24.82,
+              "text": " range"
+            },
+            {
+              "start": 24.82,
+              "end": 25.26,
+              "text": " is"
+            },
+            {
+              "start": 25.26,
+              "end": 25.58,
+              "text": " 10"
+            },
+            {
+              "start": 25.58,
+              "end": 25.74,
+              "text": " to"
+            },
+            {
+              "start": 25.74,
+              "end": 26.32,
+              "text": " 35"
+            },
+            {
+              "start": 26.32,
+              "end": 26.76,
+              "text": " degrees"
+            },
+            {
+              "start": 26.76,
+              "end": 27.46,
+              "text": " celsius."
+            },
+            {
+              "start": 27.84,
+              "end": 28.28,
+              "text": " That's"
+            },
+            {
+              "start": 28.28,
+              "end": 28.5,
+              "text": " 50"
+            },
+            {
+              "start": 28.5,
+              "end": 28.8,
+              "text": " to"
+            },
+            {
+              "start": 28.8,
+              "end": 29.34,
+              "text": " 95"
+            },
+            {
+              "start": 29.34,
+              "end": 29.8,
+              "text": " degrees"
+            },
+            {
+              "start": 29.8,
+              "end": 30.24,
+              "text": " Fahrenheit."
+            },
+            {
+              "start": 31.14,
+              "end": 31.38,
+              "text": " Don't"
+            },
+            {
+              "start": 31.38,
+              "end": 31.58,
+              "text": " leave"
+            },
+            {
+              "start": 31.58,
+              "end": 31.76,
+              "text": " it"
+            },
+            {
+              "start": 31.76,
+              "end": 31.88,
+              "text": " in"
+            },
+            {
+              "start": 31.88,
+              "end": 32.04,
+              "text": " a"
+            },
+            {
+              "start": 32.04,
+              "end": 32.24,
+              "text": " parked"
+            },
+            {
+              "start": 32.24,
+              "end": 32.9,
+              "text": " car."
+            },
+            {
+              "start": 33.34,
+              "end": 33.58,
+              "text": " Warm"
+            }
+          ]
+        }
+      ],
+      "created": "2027-01-01T11:40:19.388Z",
+      "assessment": {
+        "model": "clef-omni",
+        "answers": {
+          "words": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.3584,
+              "fail": 0.3257,
+              "cannot_assess": 0.3159
+            },
+            "confidence": 0.0015
+          },
+          "pronunciation": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.6529,
+              "fail": 0.1432,
+              "cannot_assess": 0.2039
+            },
+            "confidence": 0.2326
+          },
+          "prosody": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.4972,
+              "fail": 0.2405,
+              "cannot_assess": 0.2623
+            },
+            "confidence": 0.0608
+          },
+          "mix": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.4368,
+              "fail": 0.1984,
+              "cannot_assess": 0.3648
+            },
+            "confidence": 0.0449
+          },
+          "ending": {
+            "type": "choice",
+            "choice": "cannot_assess",
+            "probabilities": {
+              "pass": 0.1574,
+              "fail": 0.3276,
+              "cannot_assess": 0.515
+            },
+            "confidence": 0.096
+          }
+        },
+        "usage": {
+          "input_tokens": 2105,
+          "output_tokens": 0
+        }
+      }
+    },
+    "audio3": {
+      "model": "@cf/cloudflare/clef-omni",
+      "source_master_sha256": "93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501",
+      "review_commit": "1fd68d86ef8a82f77471ff26b83a85d4011da307",
+      "interval": [
+        32.5,
+        44
+      ],
+      "evidence": [
+        {
+          "name": "audio-3.wav",
+          "sha256": "a9619b78645bcc7abccdd8c7969759729eded4c30df2bf7386260fe3331e7292",
+          "size": 2208078,
+          "interval": [
+            32.5,
+            44
+          ],
+          "expected_words": [
+            {
+              "start": 32.24,
+              "end": 32.9,
+              "text": " car."
+            },
+            {
+              "start": 33.34,
+              "end": 33.58,
+              "text": " Warm"
+            },
+            {
+              "start": 33.58,
+              "end": 33.94,
+              "text": " even"
+            },
+            {
+              "start": 33.94,
+              "end": 34.26,
+              "text": " during"
+            },
+            {
+              "start": 34.26,
+              "end": 34.56,
+              "text": " light"
+            },
+            {
+              "start": 34.56,
+              "end": 35.02,
+              "text": " work,"
+            },
+            {
+              "start": 35.46,
+              "end": 35.52,
+              "text": " check"
+            },
+            {
+              "start": 35.52,
+              "end": 35.94,
+              "text": " activity"
+            },
+            {
+              "start": 35.94,
+              "end": 36.4,
+              "text": " monitor"
+            },
+            {
+              "start": 36.4,
+              "end": 36.76,
+              "text": " for"
+            },
+            {
+              "start": 36.76,
+              "end": 37,
+              "text": " busy"
+            },
+            {
+              "start": 37,
+              "end": 37.54,
+              "text": " processes."
+            },
+            {
+              "start": 38.16,
+              "end": 38.3,
+              "text": " If"
+            },
+            {
+              "start": 38.3,
+              "end": 38.52,
+              "text": " the"
+            },
+            {
+              "start": 38.52,
+              "end": 38.78,
+              "text": " problem"
+            },
+            {
+              "start": 38.78,
+              "end": 39.32,
+              "text": " persists,"
+            },
+            {
+              "start": 40,
+              "end": 40,
+              "text": " contact"
+            },
+            {
+              "start": 40,
+              "end": 40.4,
+              "text": " Apple."
+            },
+            {
+              "start": 41,
+              "end": 41.16,
+              "text": " Give"
+            },
+            {
+              "start": 41.16,
+              "end": 41.38,
+              "text": " your"
+            },
+            {
+              "start": 41.38,
+              "end": 41.62,
+              "text": " MacBook"
+            },
+            {
+              "start": 41.62,
+              "end": 42,
+              "text": " room"
+            },
+            {
+              "start": 42,
+              "end": 42.2,
+              "text": " to"
+            },
+            {
+              "start": 42.2,
+              "end": 42.54,
+              "text": " breathe."
+            }
+          ]
+        }
+      ],
+      "created": "2027-01-01T11:40:22.629Z",
+      "assessment": {
+        "model": "clef-omni",
+        "answers": {
+          "words": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.6364,
+              "fail": 0.187,
+              "cannot_assess": 0.1766
+            },
+            "confidence": 0.2068
+          },
+          "pronunciation": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.7002,
+              "fail": 0.1283,
+              "cannot_assess": 0.1715
+            },
+            "confidence": 0.3042
+          },
+          "prosody": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.5106,
+              "fail": 0.2754,
+              "cannot_assess": 0.214
+            },
+            "confidence": 0.0736
+          },
+          "mix": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.5186,
+              "fail": 0.1993,
+              "cannot_assess": 0.2821
+            },
+            "confidence": 0.0823
+          },
+          "ending": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.6641,
+              "fail": 0.1522,
+              "cannot_assess": 0.1837
+            },
+            "confidence": 0.2469
+          }
+        },
+        "usage": {
+          "input_tokens": 1986,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "errors": {}
+}
