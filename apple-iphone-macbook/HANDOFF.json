@@ -21,9 +21,9 @@
     "rollback_version": "0f8055aa-5713-46a5-997f-a879e59b4328"
   },
   "verification": {
-    "cloud_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53138701380",
+    "cloud_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53142810852",
     "native_tests": 12,
-    "sqlite_tests": 29,
+    "sqlite_tests": 36,
     "audit_vulnerabilities": 0,
     "credentials_used_in_tests": false
   },
@@ -56,7 +56,7 @@
     "audio_review_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53133281245",
     "review_service": {
       "worker": "apple-channel-stage",
-      "status": "read-only receipt server; AI binding removed, no cron",
+      "status": "fixed immutable cloud review-file staging only; no AI binding or cron; temporary Sound signed URLs removed",
       "restore": "Only restore authorized audio review in the cloud from qa/reviewer-worker.js with AI and MEDIA bindings when a supported reviewer path is available. Do not rerun fixed launch renders as weekly content."
     },
     "silent_preview": {
@@ -96,5 +96,29 @@
   "updated": "2027-01-01",
   "prohibited_providers": [
     "Higgsfield"
-  ]
+  ],
+  "audio_replacement": {
+    "slug": "aip-2027-01-01-short-cool-macbook-audio",
+    "status": "rendered; held pending reliable independent audio quality review",
+    "owner_authorization": "Republish with narration and quiet background music; cloud only, free footage, no Higgsfield.",
+    "replaces_video_id": "8YdJrrn9LKg",
+    "media_commit": "01f742c0369ae53051f6cf5b6e0f22ba3fd107cc",
+    "master_sha256": "fcf43c31c9e7b113c35a40505aba3402afd1770b872e2921bb95116f09b12970",
+    "prefix": "apple-iphone-macbook/2027-01-01/worker/aip-2027-01-01-short-cool-macbook-audio",
+    "bytes": 12554805,
+    "duration_seconds": 44,
+    "audio_streams": 1,
+    "voice_id": "voice_vc_e73ffe29789c_d76c5c2ecb4f476abd451b2b1fa88fdf",
+    "sound_task": "audiogen_6b37a13a72732968dff553a103b78ed9",
+    "audio_evidence": {
+      "technical": "full decode pass; one AAC track; transcript WER0; -15.99LUFS / -1.32dBTP",
+      "clef_audio_only": "inconclusive; not an approval",
+      "clef_av": "actual video soundtrack presence pass0.9083; full caption sync pass0.8195; finer mix review remains uncertain",
+      "voxtral": "Rejected: missing transcript, incorrect duration, unsupported no-music finding",
+      "active_review": "https://github.com/ramatladi/videosyndication/actions/runs/53142950247"
+    },
+    "publication_attempted": false,
+    "weekly_exception": "Exact replacement exception tested in source; not yet applied to D1. Must preserve Saturday pair.",
+    "old_upload": "Silent version remains public. Current upload+readonly OAuth scopes do not permit videos.update visibility changes. Do not borrow credentials or bypass scopes."
+  }
 }
