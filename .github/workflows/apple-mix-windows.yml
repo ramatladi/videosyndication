@@ -1,0 +1,29 @@
+name: Apple focused final audio review
+on:
+  push:
+    branches: [apple-cloud-setup-20270101]
+    paths: [apple-iphone-macbook/replacement/review-mix-windows.py, .github/workflows/apple-mix-windows.yml]
+permissions:
+  contents: write
+concurrency:
+  group: apple-final-window-review
+  cancel-in-progress: false
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned audio understanding engine
+        run: |
+          curl --fail --location --max-time 120 -o llama.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b13880/llama-b13880-bin-ubuntu-x64.tar.gz
+          echo '968a0f3ce8e134d4495c13cbe3eedbbbd3f41e5955024181b2bdbf8d9d5cb2f6  llama.tar.gz' | sha256sum --check
+          mkdir llama-bin
+          tar -xzf llama.tar.gz -C llama-bin
+      - name: Assess complete soundtrack in overlapping windows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_MEDIA_COMMIT: 33cae9c27807e8d4ccc2163a6cabe33f20c29a11
+          REVIEW_MASTER_SHA: 62c221831a6cbd8c92312e4fe8c26392bf91689c60e9ef8b191ba2a79033b6d9
+          REVIEW_PCM_SHA: 73f791e83c07371c123dd9ed5acc890b445cad8a7214754ce1b2536d7606f51c
+        run: python3 apple-iphone-macbook/replacement/review-mix-windows.py
