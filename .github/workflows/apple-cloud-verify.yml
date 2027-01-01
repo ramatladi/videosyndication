@@ -21,11 +21,13 @@ jobs:
         working-directory: apple-iphone-macbook/cloud
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
-          npm audit --json > audit.json || true
+          npm audit --json > audit.json
           node -e "const fs=require('fs'); const p='node_modules/miniflare/dist/src/index.d.ts'; const s=fs.readFileSync(p,'utf8'); fs.writeFileSync('api-types.txt',s);"
       - name: Run native and functional tests
         working-directory: apple-iphone-macbook/cloud
-        run: node --test test.mjs > result.txt 2>&1
+        run: |
+          node --test test.mjs > result.txt 2>&1
+          python3 test-schema.py > sql-result.json
       - name: Save cloud-only test evidence
         if: always()
         env:
