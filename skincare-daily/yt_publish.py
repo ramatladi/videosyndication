@@ -24,6 +24,9 @@ For every `ready` manifest item whose ledger row has no youtube_id:
 Secrets (env): YT_SK_CLIENT_ID, YT_SK_CLIENT_SECRET (the Google app) and, per channel key in CHANNELS.json,
 YT_SK_REFRESH_<KEY> and YT_SK_CHANNEL_<KEY>. A channel without its secrets is skipped (not signed in yet).
 
+Every normal run also looks again at uploads whose publishing time has passed (confirm_live): `live_at` in a result file means
+YouTube showed the video as public; `not_live` gives the reason it does not.
+
 Result states: UPLOADING (marker tag saved before any bytes) -> UPLOADED -> PENDING -> VERIFIED; ADOPTED (existing
 video found by title); FAILED_PREUPLOAD (nothing sent; retried next run); HELD_EDITORIAL (the title or
 description is cut off or garbled: nothing sent, and checked again every run, so a corrected manifest goes up by itself);
@@ -409,6 +412,58 @@ def replace_uploads(root, entries, chans, media):
         print(f'REPLACE {entry}: deleted {vid}; re-uploading the restaged file')
 
 
+def confirm_live(root, dirs, since, chans, media, now):
+    """Look again at every upload of the last three days whose time has come, until YouTube shows it as public.
+
+    A receipt used to stay as it was minutes after the upload: a video YouTube was still processing kept PENDING for ever, and a
+    scheduled one was never seen public (Veritas vra214, 31 Dec 2026). Nothing is uploaded or changed here. Returns what a person
+    must see, each fault once; YT_LIVE_* lines are the proof a daily check can read."""
+    faults, changed, counts = [], [], {'live': 0, 'not live': 0}
+    oldest = max(since, (now.astimezone(SAST) - dt.timedelta(days=3)).strftime('%Y-%m-%d'))
+    for series in dirs:
+        base = os.path.join(root, series)
+        days = sorted(os.listdir(base)) if os.path.isdir(base) else []
+        for day in (d for d in days if re.fullmatch(r'\d{4}-\d\d-\d\d', d) and d >= oldest):
+            folder = os.path.join(base, day, 'yt')
+            for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+                path = os.path.join(folder, name)
+                r = json.load(open(path)) if name.endswith('.json') else {}
+                ch = chans.get(r.get('handle'))
+                if r.get('status') not in ('UPLOADED', 'PENDING', 'VERIFIED') or not r.get('video_id') or r.get('live_at') \
+                        or not ch or not ch.ready():
+                    continue
+                due = r.get('publish_at')
+                if due and now < dt.datetime.strptime(due, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=dt.timezone.utc) + dt.timedelta(minutes=10):
+                    continue
+                try:
+                    status, state = check_video(ch, r['video_id'], due)
+                except Quota:
+                    print('YT_LIVE stopped: YouTube API quota reached'); return faults
+                except WrongVideo as e:
+                    status, state = 'FAILED', {'note': sanitize(e)}
+                except (Fail, urllib.error.URLError, TimeoutError) as e:
+                    print(f'YT_LIVE {r["handle"]} {r["slug"]}: could not be read ({sanitize(e)})'); continue
+                before = json.dumps(r, sort_keys=True)
+                if status == 'VERIFIED' and state.get('privacyStatus') == 'public':
+                    r.update(status='VERIFIED', live_at=iso(now), last_state=state, error=None); r.pop('not_live', None)
+                    counts['live'] += 1
+                    print(f'YT_LIVE_OK {r["handle"]} {r.get("slot_sast")} {r["video_id"]}')
+                else:
+                    counts['not live'] += 1
+                    why = state.get('note') or f'upload {state.get("uploadStatus")}, {state.get("privacyStatus")}'
+                    print(f'::warning title=Not live::YT_LIVE_NO {r["handle"]} {r.get("slot_sast")} {r["video_id"]}: {why}')
+                    if r.get('not_live') != why:
+                        r.update(not_live=why, last_state=state)
+                        faults.append(f'{series}/{day} {r["handle"]} {r["slug"]}: NOT LIVE {why}')
+                if json.dumps(r, sort_keys=True) != before:
+                    r['updated'] = iso(now)
+                    json.dump(r, open(path + '.tmp', 'w'), indent=2); os.replace(path + '.tmp', path)
+                    changed.append(os.path.relpath(path, root))
+    if changed:
+        media.push(changed, f'yt: looked again at uploads whose time has come: {counts["live"]} live, {counts["not live"]} not live')
+    return faults
+
+
 def main(argv):
     if not argv or argv[0].startswith('-'):
         sys.exit(__doc__)
@@ -689,6 +744,8 @@ def main(argv):
         except (urllib.error.URLError, TimeoutError) as e:
             print(f'{it["handle"]} {it["slug"]}: network {type(e).__name__}')
 
+    if not (dry or immediate_slugs or replace):
+        needs_person += confirm_live(root, dirs, since, chans, media, now)
     print('\n'.join(summary) or 'nothing new this run')
     if refused:
         print('::notice title=Thumbnails::YouTube refused custom thumbnails (403) for ' + ', '.join(refused))

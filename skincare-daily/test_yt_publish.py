@@ -244,6 +244,24 @@ def main():
     freed = subprocess.run(cmd + ['--dirs', 'veritas'], env=env3, capture_output=True, text=True)
     assert freed.returncode == 0 and STATE['uploads'] == n_base + 5, (freed.stdout, freed.stderr)
 
+    # An upload is only finished when YouTube shows it as public after its time. Left at PENDING while YouTube processed it, it was
+    # never looked at again (vra214, 31 Dec 2026).
+    target = os.path.join(dv, 'yt', 'vra950.json')
+    r = json.load(open(target)); vid = r['video_id']
+    gone_by = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    assert 'live_at' not in r, r                            # its time has not come: left alone
+    r.update(status='PENDING', publish_at=gone_by); json.dump(r, open(target, 'w'))
+    look = lambda: subprocess.run(cmd + ['--dirs', 'veritas'], env=env3, capture_output=True, text=True)
+    STATE['videos'][vid]['status'] = {'privacyStatus': 'private', 'publishAt': gone_by, 'uploadStatus': 'uploaded'}
+    stuck = look()
+    assert stuck.returncode == 1 and 'YT_LIVE_NO' in stuck.stdout and 'NOT LIVE upload uploaded, private' in stuck.stdout, stuck.stdout
+    again = look()
+    assert again.returncode == 0 and 'YT_LIVE_NO' in again.stdout, again.stdout   # said once as a fault, then only a warning
+    STATE['videos'][vid]['status'] = {'privacyStatus': 'public'}
+    fine = look(); r = json.load(open(target))
+    assert fine.returncode == 0 and 'YT_LIVE_OK' in fine.stdout and r['live_at'] and r['status'] == 'VERIFIED' and 'not_live' not in r, r
+    assert 'vra950' not in look().stdout and STATE['uploads'] == n_base + 5       # once is enough, and nothing was uploaded
+
     print('ALL TESTS PASSED')
 
 
