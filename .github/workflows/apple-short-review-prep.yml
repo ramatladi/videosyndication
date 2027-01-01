@@ -1,0 +1,17 @@
+name: Apple final artifact review preparation
+on:
+  push:
+    branches: [apple-cloud-setup-20270101]
+    paths: ['apple-iphone-macbook/qa/refine.py','.github/workflows/apple-short-review-prep.yml']
+permissions:
+  contents: write
+jobs:
+  decode-final-for-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 apple-iphone-macbook/qa/refine.py
