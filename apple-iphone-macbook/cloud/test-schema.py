@@ -26,4 +26,17 @@ m2,q2=fixture('aip-2027-01-02-short-second');approve(c,m2,q2);queue(c,m2,1798880
 m4,q4=fixture('aip-2027-01-02-short-third');approve(c,m4,q4);denied(lambda:queue(c,m4,1798880400000))
 m3,q3=fixture('aip-2027-01-02-video-distinct','video');approve(c,m3,q3);queue(c,m3,1798880400000);passed+=1
 c=setup();m,q=fixture();m['channel_id']='other';denied(lambda:approve(c,m,q))
+# Only the owner-approved exact silent launch may mark listening N/A.
+def silent_fixture():
+ m,q=fixture();m['sha256']='82a01059b4cc495e6851a3213479ee91a834a4f3634e2fab951ceec51e2ed2c1'
+ q.update(sha256=m['sha256'],direct_audio_status='na',audio_mode='silent',audio_streams=0,owner_silent_format_approved=True,all_video_frames_identical_to_reviewed_master=True,visual_source_master_sha256='93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501',silent_technical_evidence_sha256='c'*64)
+ return m,q
+c=setup();m,q=silent_fixture();approve(c,m,q);queue(c,m);passed+=1
+for key in ['audio_mode','audio_streams','owner_silent_format_approved','all_video_frames_identical_to_reviewed_master','visual_source_master_sha256','silent_technical_evidence_sha256']:
+ c=setup();m,q=silent_fixture();q.pop(key);denied(lambda:approve(c,m,q))
+for key,value in [('audio_streams',1),('owner_silent_format_approved',False),('silent_technical_evidence_sha256','x'*64)]:
+ c=setup();m,q=silent_fixture();q[key]=value;denied(lambda:approve(c,m,q))
+c=setup();m,q=silent_fixture();m['sha256']='f'*64;q['sha256']=m['sha256'];denied(lambda:approve(c,m,q))
+c=setup();m,q=silent_fixture();m['slug']='aip-2027-01-02-short-other';denied(lambda:approve(c,m,q))
+c=setup();m,q=silent_fixture();m['format']='video';denied(lambda:approve(c,m,q))
 print(json.dumps({'passed':passed,'failed':0,'scope':'credentialless isolated SQLite approval, immutability and weekly duplicate gates'}))
