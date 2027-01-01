@@ -1,0 +1,128 @@
+{
+ "format": "short",
+ "cold_open": true,
+ "field": "Climate",
+ "rev": 1,
+ "url": "https://globalnewsflix.com/f/d872ad078c64ea4d/amoc-resilience-measures-disagree-across-climate-models",
+ "title": "Why AMOC warning signs disagree",
+ "seo_title": "Climate models disagree on AMOC resilience",
+ "thumb": {
+  "scene": 1,
+  "text": "SIGNS DON'T AGREE",
+  "at": 0.3
+ },
+ "hook": "The warning signs for an Atlantic current collapse don't agree.",
+ "summary": "AMOC collapse explained: how the Atlantic overturning circulation carries heat north, why a tipping point worries scientists, and why early warning signs of resilience disagreed across four climate models, from a three-box model to CLIMBER-X and PlaSim-LSG, in a new preprint.",
+ "keywords": [
+  "AMOC collapse explained",
+  "Atlantic overturning circulation",
+  "AMOC tipping point",
+  "early warning signs",
+  "climate tipping points",
+  "critical slowing down",
+  "ocean circulation",
+  "climate models"
+ ],
+ "scenes": [
+  {
+   "type": "amoc_globe",
+   "params": {
+    "at": [
+     0.432,
+     0.544,
+     0.607,
+     0.748,
+     0.831,
+     0.902
+    ]
+   },
+   "say": "The warning signs for an Atlantic current collapse don't agree, at least not in four climate models. Scientists hope for an early warning before a possible collapse, and a December study tested four ways of measuring the current's resilience. The current is the AMOC, the Atlantic Meridional Overturning Circulation. It carries warm, salty surface water north, and sends cold, deep water back south. It helps give Western Europe its relatively mild climate.",
+   "basis": "carries warm, salty surface water north through the Atlantic and returns cold, deep water south"
+  },
+  {
+   "type": "amoc_pressures",
+   "params": {
+    "at": [
+     0.111,
+     0.175,
+     0.225,
+     0.355,
+     0.488,
+     0.724
+    ]
+   },
+   "say": "Scientists worry that warmer oceans, more rain, and melting ice from Greenland could push it toward a major change. Past climate records show rapid shifts, believed to involve switches between a strong current and a weak or collapsed one.",
+   "basis": "Past climate records show repeated rapid shifts that are believed to have involved transitions between strong and weakened or collapsed circulation."
+  },
+  {
+   "type": "amoc_valley",
+   "params": {
+    "at": [
+     0.173,
+     0.281,
+     0.391,
+     0.512,
+     0.651,
+     0.831
+    ]
+   },
+   "say": "So how do you tell how close it is to a tipping point? Picture a ball resting in a valley. Resilience can mean four things: how well it shrugs off small nudges, how long it takes to settle after a big push, how much of the surrounding ground rolls back into the valley, and the smallest sudden shove that knocks it out of the valley.",
+   "basis": "Local resilience means a system's ability to absorb small disturbances while staying near its stable state. Convergence time means how long it takes to return to that state after a large disturbance."
+  },
+  {
+   "type": "amoc_ladder",
+   "params": {
+    "at": [
+     0.135,
+     0.278,
+     0.378,
+     0.58,
+     0.632,
+     0.768
+    ]
+   },
+   "say": "The team compared four models: a simple three-box model of saltiness, a latitude-depth model, and two Earth system models of intermediate complexity, CLIMBER-X and PlaSim-LSG. In each, they changed the forcing to mimic rising carbon dioxide.",
+   "basis": "Researchers compared four models, from a simple three-box salinity model to a latitude-depth model and two Earth system models of intermediate complexity, CLIMBER-X and PlaSim-LSG."
+  },
+  {
+   "type": "amoc_measures",
+   "params": {
+    "at": [
+     0.034,
+     0.331,
+     0.626,
+     0.747
+    ]
+   },
+   "say": "No measure moved the same way in all four models. Even the classic warning sign, called critical slowing down, where recovery from small nudges gets slower, appeared in only two of the four models. Different measures often disagreed inside a single model, too.",
+   "basis": "no measure changed in the same direction in all four when forcing changes mimicked a CO2 increase. Different measures also often gave conflicting signals within an individual model. Local resilience declined in only two of the four models, matching the expected pattern of critical slowing down."
+  },
+  {
+   "type": "amoc_reasons",
+   "params": {
+    "at": [
+     0.101,
+     0.234,
+     0.455,
+     0.679
+    ]
+   },
+   "say": "The authors say the models may be hard to compare, or physics may push each measure differently. And we rarely get to shove the real ocean to test it, so beyond small changes, its resilience is hard to measure."
+  },
+  {
+   "type": "amoc_chain",
+   "params": {
+    "at": [
+     0.097,
+     0.468,
+     0.606,
+     0.653,
+     0.795
+    ]
+   },
+   "say": "So the disagreements make it harder to carry conclusions from simple models to complex ones, or to the real Atlantic. This is four models and no real-ocean data, in a preprint. It doesn't say whether a collapse is coming, only that spotting one early may be harder than hoped.",
+   "basis": "disagreements make it harder to carry conclusions from simple models to complex models or the real system"
+  }
+ ],
+ "cues": "at shares measured on the Kokoro audio of each line (make.tts, same voice): trimmed length of the audio of the words before each cue word (prefix synthesis), plus the pause after punctuation; scene length = line audio + 2 x 0.55 s pad. The last script block (S6, 31 s) is split into amoc_reasons and amoc_chain at 'So the disagreements', words unchanged."
+}

@@ -30,3 +30,13 @@ def test_together_ends_where_apart_began():
         finally: machine.part = keep
         return dict(seen)
     assert set(spots("m_apart", 0).values()) == {0.} == set(spots("m_together", 12).values()); assert set(spots("m_apart", 12).values()) == {1.} == set(spots("m_together", 0).values())
+
+
+def test_label_at_is_opt_in():      # 1 Jan 2027: "label_at" places a part's name; parts without it keep the default place
+    m = machine.load("turbofan"); q = next(x for x in m["parts"] if x.get("label_at") and not x.get("label_final"))
+    seen = []
+    class R(N.Renderer):
+        def label(self, p, text, *a, **k): seen.append((text, np.round(p, 6)))
+    r = R(320, 180); o = np.array([1., 2., 3.]); machine._label_at(r, q, o, 1.)
+    assert seen and seen[0][0] == q["name"] and np.allclose(seen[0][1], o + q["label_at"])
+    assert not any("label_at" in x for x in machine.load("desk_fan")["parts"])

@@ -1,0 +1,287 @@
+{
+ "format": "long",
+ "field": "Engineering",
+ "rev": 1,
+ "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/",
+ "title": "How a jet engine really works",
+ "seo_title": "Most of an airliner engine's air never burns",
+ "thumb": {
+  "scene": 1,
+  "text": "IT'S MOSTLY A FAN",
+  "at": 0.8,
+  "zoom": 1.15
+ },
+ "hook": "Most of the air that goes into an airliner's jet engine is never burned.",
+ "summary": "How a jet engine works: a turbofan explained part by part, from the fan that splits the air to the compressor, burner, turbines, two shafts and nozzle, and why the bypass ratio lets airliners get more thrust for nearly the same fuel.",
+ "keywords": [
+  "how a jet engine works",
+  "turbofan engine explained",
+  "bypass ratio",
+  "jet engine parts",
+  "how do jet engines work",
+  "high bypass turbofan",
+  "two spool turbofan",
+  "afterburner explained",
+  "aerospace engineering"
+ ],
+ "opening": {
+  "pictures": [
+   {
+    "type": "jet_hero",
+    "params": {
+     "labels": false,
+     "at": [
+      0.0,
+      0.0,
+      0.9
+     ]
+    },
+    "dur": 13,
+    "at": [
+     0.2,
+     0.6
+    ],
+    "zoom": 0.6,
+    "dy": 0.03
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "jet_hero",
+   "params": {
+    "labels": true,
+    "at": [
+     0.058,
+     0.229,
+     0.679
+    ]
+   },
+   "say": "It just goes around. So how does an engine that burns fuel end up working so much like a giant fan? Let's take one apart and find out.",
+   "chapter": "Mostly a fan"
+  },
+  {
+   "type": "jet_flow",
+   "params": {
+    "at": [
+     0.158,
+     0.475,
+     0.619,
+     0.699,
+     0.773
+    ]
+   },
+   "say": "This is a turbofan, a modern kind of gas turbine engine. Its job is to push air backward, so the plane moves forward. That's Newton's third law: push on the air, and the air pushes back.",
+   "chapter": "What it does"
+  },
+  {
+   "type": "m_apart",
+   "params": {
+    "machine": "turbofan",
+    "note": "Exploded view, not a repair order",
+    "at": [
+     0.235,
+     0.432,
+     0.678,
+     0.712,
+     0.74,
+     0.754,
+     0.797,
+     0.83
+    ]
+   },
+   "say": "Let's spread its parts out, front to back. First, the inlet, which is really part of the airplane's body. Then the fan, a ring of wide blades, often made of titanium. Behind it sit the compressor, the burner, two turbines, and the nozzle. Two shafts run down the middle, one inside the other.",
+   "chapter": "Open it up",
+   "basis": "Part of it goes through the fan, into the core compressor, then the burner, where it is mixed with fuel and burned."
+  },
+  {
+   "type": "jet_split",
+   "params": {
+    "at": [
+     0.175,
+     0.212,
+     0.316,
+     0.495,
+     0.562,
+     0.681
+    ]
+   },
+   "say": "Step one, the fan. It pulls the air in and splits it in two. A small part goes into the core, the engine's hot heart. The rest goes around the core, through a duct, a bit like the air behind a propeller.",
+   "chapter": "The fan splits the air",
+   "basis": "It splits the air into a core part and a bypass part."
+  },
+  {
+   "type": "jet_squeeze",
+   "params": {
+    "at": [
+     0.142,
+     0.242,
+     0.478,
+     0.638,
+     0.8,
+     0.922
+    ]
+   },
+   "say": "Step two, the compressor. It's made of many rows of small, wing-shaped blades. The rows that turn are called rotors. The rows that stay still are called stators. Row after row, the air is squeezed into a smaller space, so its pressure climbs.",
+   "chapter": "Squeeze",
+   "basis": "It squeezes air into progressively smaller areas, resulting in an increase in the air pressure."
+  },
+  {
+   "type": "jet_burn",
+   "params": {
+    "at": [
+     0.152,
+     0.32,
+     0.409,
+     0.45,
+     0.596,
+     0.852
+    ]
+   },
+   "say": "Step three, the burner, also called the combustor. Here the squeezed air is sprayed with fuel from a ring of fuel nozzles, and an electric spark lights it at start-up. The inside is often lined with ceramic, to cope with the heat.",
+   "chapter": "Burn",
+   "basis": "there are as many as 20 nozzles to spray fuel into the airstream."
+  },
+  {
+   "type": "jet_turbine",
+   "params": {
+    "at": [
+     0.135,
+     0.182,
+     0.383,
+     0.536,
+     0.739,
+     0.891
+    ]
+   },
+   "say": "Step four, the turbine. The hot, expanding gas rushes through more rows of blades and spins them. And here's the neat part: the turbine takes energy out of the hot flow and uses it to turn the compressor at the front of the core. That's how the engine keeps itself spinning.",
+   "chapter": "Spin",
+   "basis": "The turbine is on the same shaft as the compressor and is spun by the hot gas."
+  },
+  {
+   "type": "jet_spools",
+   "params": {
+    "at": [
+     0.235,
+     0.293,
+     0.423,
+     0.662,
+     0.83
+    ]
+   },
+   "say": "This turbofan has two of these spinning sets, called spools. The core turbine turns the compressor. A second turbine, further back, turns the fan, on a shaft that runs right through the first one. Some advanced engines add more spools, for even higher efficiency.",
+   "chapter": "Two shafts",
+   "basis": "The hot exhaust passes through the core and fan turbines and out the nozzle, as in a basic turbojet."
+  },
+  {
+   "type": "jet_nozzle",
+   "params": {
+    "at": [
+     0.148,
+     0.235,
+     0.354,
+     0.431,
+     0.654
+    ]
+   },
+   "say": "Step five, the nozzle. It's shaped to speed up the hot exhaust, and that makes thrust. It also sets how much air can flow through the whole engine. Some engines mix the hot core air with the cooler bypass air before it leaves, which makes them quieter.",
+   "chapter": "Blow",
+   "basis": "The nozzle is shaped to accelerate the hot exhaust gas to produce thrust, and it sets the mass flow through the engine."
+  },
+  {
+   "type": "jet_bypass",
+   "params": {
+    "at": [
+     0.181,
+     0.286,
+     0.379,
+     0.458,
+     0.648,
+     0.769,
+     0.855
+    ]
+   },
+   "say": "Here's the clever idea. The ratio of the air that goes around the core to the air that goes through it is called the bypass ratio. Adding the fan barely changes how much fuel the core burns, but it moves a lot more air. So you get more thrust for nearly the same fuel.",
+   "chapter": "The clever idea",
+   "basis": "The ratio of the air that goes around the engine to the air that goes through the core is called the bypass ratio."
+  },
+  {
+   "type": "jet_jets",
+   "params": {
+    "at": [
+     0.14,
+     0.228,
+     0.641,
+     0.838
+    ]
+   },
+   "say": "Moving more air a little more slowly is the trick. That's why high-bypass turbofans are nearly as fuel efficient as turboprops, yet they still work well at the high speeds airliners fly.",
+   "chapter": "Why it saves fuel",
+   "basis": "by increasing the total air-mass flow and reducing the velocity."
+  },
+  {
+   "type": "jet_fighter",
+   "params": {
+    "at": [
+     0.036,
+     0.267,
+     0.407,
+     0.492,
+     0.625,
+     0.91
+    ]
+   },
+   "say": "Fighter jets make a different choice. Many use low-bypass turbofans, often with an afterburner that burns extra fuel in the exhaust for more thrust. A low-bypass turbofan is still more efficient than a basic turbojet.",
+   "chapter": "Fighters",
+   "basis": "Many fighters use low-bypass turbofans with afterburners."
+  },
+  {
+   "type": "jet_inlet",
+   "params": {
+    "at": [
+     0.15,
+     0.483,
+     0.632,
+     0.813,
+     0.935
+    ]
+   },
+   "say": "There's also a speed limit on the air coming in. For high efficiency, the air entering the engine must be moving slower than the speed of sound. So on a supersonic plane, the inlet's first job is to slow the air down before it reaches the fan.",
+   "chapter": "The limit",
+   "basis": "Air entering the engine must travel below the speed of sound for high efficiency, so the airplane inlet slows supersonic air."
+  },
+  {
+   "type": "m_together",
+   "params": {
+    "machine": "turbofan",
+    "note": "Exploded view, not a repair order",
+    "at": [
+     0.181,
+     0.207,
+     0.286,
+     0.32,
+     0.345,
+     0.381,
+     0.43,
+     0.469
+    ]
+   },
+   "say": "Now let's put it back together. Nozzle, turbines, burner, compressor, fan, inlet. Air in, squeeze, burn, spin, blow. Five steps, two shafts, and a fan that does much of the pushing.",
+   "chapter": "Rebuild",
+   "basis": "Part of it goes through the fan, into the core compressor, then the burner, where it is mixed with fuel and burned."
+  },
+  {
+   "type": "jet_hero",
+   "params": {
+    "labels": true,
+    "at": [
+     0.045,
+     0.634,
+     0.933
+    ]
+   },
+   "say": "This model is simplified and not to scale, and real engines differ from design to design. But next time you board a plane, look into the engine. Most of what you see is the fan.",
+   "chapter": "What to look for"
+  }
+ ]
+}

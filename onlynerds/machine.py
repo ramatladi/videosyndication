@@ -2,7 +2,10 @@
 
 A part: {"name","shape","at":[x,y,z],"size":[...],"axis":"x"|"y"|"z","color","out":[x,y,z],"step":n,"spin":turns per machine turn,"note":"what it does"}
 Shapes and sizes: cyl [radius,length], ring [outer,inner,length], cone [r1,r2,length], gear [radius,length,teeth], blades [radius,length,count], box [x,y,z],
-ball [radius], spring [radius,length,coils], cage [radius,depth,wires]. "at" = its place when assembled, "out" = how far it moves when taken out, "step" = its turn.
+ball [radius], spring [radius,length,coils], cage [radius,depth,wires],
+rows [front radius,back radius,length,rows] (a drum of blade rows: compressor or turbine), shell [front radius,back radius,length] (an open tube: duct or nozzle). "at" = its place when assembled, "out" = how far it moves when taken out, "step" = its turn.
+Optional "label_at": [dx,dy,dz], where its name sits beside the part ("label_final": true: beside where it ends up;
+"label_wait": true: only once it has arrived; "label_color": its colour); default above or below it, white.
 Real order of assembly, real gear ratios (spin) and real proportions, or a note on screen that says otherwise."""
 import json, math
 from functools import lru_cache
@@ -10,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-SHAPES = {"cyl": 2, "ring": 3, "cone": 3, "gear": 3, "blades": 3, "box": 3, "ball": 1, "spring": 3, "cage": 3}
+SHAPES = {"cyl": 2, "ring": 3, "cone": 3, "gear": 3, "blades": 3, "box": 3, "ball": 1, "spring": 3, "cage": 3, "rows": 4, "shell": 3}
 
 
 def ease(u): u = min(1., max(0., u)); return u * u * (3 - 2 * u)
@@ -59,6 +62,14 @@ def faces(shape, size):
             c, d = math.cos(2 * math.pi * k / s[2]), math.sin(2 * math.pi * k / s[2]); r = s[0] * (.17 + .83 * u); tw = s[1] * (.75 - .35 * u); L = np.stack([r, w, tw], -1); T = np.stack([r, -w, -tw], -1); M = np.array([[c, d, 0], [-d, c, 0], [0, 0, 1]])
             F += [np.array([L[i], L[i + 1], T[i + 1], T[i]]) @ M for i in range(6)]
         return F
+    if shape == "shell": return _tube(s[0], s[1], s[2], 36, False)
+    if shape == "rows":
+        n = max(1, int(s[3])); F = _tube(s[0] * .42, s[1] * .42, s[2], 24); w = .55 * s[2] / n
+        for k in range(n):
+            u = (k + .5) / n; z = -s[2] / 2 + u * s[2]; r = s[0] + (s[1] - s[0]) * u; rh = r * .42; d = .2 * (1 if k % 2 else -1)
+            for a in np.arange(14) * 2 * np.pi / 14:
+                F.append(np.array([[rh * math.cos(a), rh * math.sin(a), z - w / 2], [r * math.cos(a), r * math.sin(a), z - w / 2], [r * math.cos(a + d), r * math.sin(a + d), z + w / 2], [rh * math.cos(a + d), rh * math.sin(a + d), z + w / 2]]))
+        return F
     if shape == "box":
         x, y, z = (q / 2 for q in s); V = np.array([(a, b, c) for a in (-x, x) for b in (-y, y) for c in (-z, z)]); return [V[list(i)] for i in ((0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5))]
     return []
@@ -84,6 +95,18 @@ def part(R, q, move, turn, alpha=1.):
     return o
 
 
+def _label_at(R, q, o, show):
+    """Opt-in label place: a part's "label_at": [dx,dy,dz] from the part (with "label_final": true, from where the part ends up when taken
+    out, so the label waits at its final spot); a thin leader runs from the part's edge on that side to the label."""
+    if q.get("label_wait"): show = ease((show - .8) / .2)          # the name shows only once the part is in place
+    if show <= .01: return
+    f = np.array(q["at"], float) + np.array(q["out"], float) if q.get("label_final") else o; d = np.array(q["label_at"], float); pos = f + d; s = q["size"]
+    r = s[1] / 2 if q["shape"] == "box" else s[0]; L = s[{"cyl": 1, "ring": 2, "cone": 2, "shell": 2, "rows": 2}[q["shape"]]] / 2 if q["shape"] in ("cyl", "ring", "cone", "shell", "rows") else 0
+    k = int(np.argmax(np.abs(d))); e = np.zeros(3); e[k] = np.sign(d[k]) * (L if k == 2 else r); a = o + e; v = pos - a
+    c = q.get("label_color", "white")
+    R.line(a, a + v * (1 - .16 / max(.2, float(np.linalg.norm(v)))), c, .012, .7 * show); R.sphere(a, .04, c, show); R.label(pos, q["name"], c, .028, show)
+
+
 def _scene(R, t, dur, p, how):
     m = load(p["machine"]); Q = sorted(m["parts"], key=lambda q: q["step"]); S = sorted({q["step"] for q in Q}); c = [x * dur for x in p.get("at") or [.08 + .74 * i / len(S) for i in range(len(S))]]; foc = p.get("focus") or []; cam = m.get("camera", {})
     R.set_camera(yaw=cam.get("yaw", .75) + .30 * math.sin(.18 * t), pitch=cam.get("pitch", .28), dist=cam.get("dist", 9.)); turn = float(p.get("speed", .35)) * t if how == "run" else 0.
@@ -91,6 +114,7 @@ def _scene(R, t, dur, p, how):
         i = S.index(q["step"]); i = i if how != "together" else len(S) - 1 - i; g = ease((t - c[min(i, len(c) - 1)]) / 1.4); move = {"apart": g, "together": 1 - g, "run": 0., "part": 1.}[how]; dim = 1. if not foc or q["name"] in foc else .22
         if how == "run" and q.get("cover") and p.get("open", True): dim = min(dim, .16)
         o = part(R, q, move, turn, dim); last = i >= len(c) - 1; gone = 0 if last else ease((t - c[i + 1] - .2) / .6); show = {"apart": g * (1 - gone), "together": 0, "run": 0, "part": 0}[how] if not foc else (ease((t - .5) / .8) if q["name"] in foc else 0)
+        if show > .02 and q.get("label_at"): _label_at(R, q, o, show); continue
         if show > .02 and q["shape"]: r = q["size"][0] if q["shape"] != "box" else q["size"][1] / 2; sg = -1 if n_ % 2 or q["shape"] == "box" else 1; h = sg * (max(r, .3) + .45 + .42 * (n_ // 2 % 2)); R.line(o + [0, sg * r, 0], o + [0, h - sg * .12, 0], "white", .012, .7 * show); R.label(o + [0, h, 0], q["name"], "white", .028, show)
     note = next((q["note"] for q in Q if q["name"] in foc), "") if how == "part" else p.get("note", ""); R.screen_text(note, .5, .835, .042, "amber", ease((t - .4) / .8)); R.screen_text(m.get("scale", ""), .5, .882, .028, "grey", 1); R.fit_box = (.05, .11, .95, .79)
 

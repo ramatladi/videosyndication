@@ -2562,3 +2562,7 @@ import scenes_ear, scenes_slam  # noqa: E402  ear reflex and robot mapping (31 D
 for _m in (scenes_dish, scenes_sobel, scenes_ear, scenes_slam):
     SCENES.update(_m.SCENES)
     SCENE_GUIDE.update({k: (f.__doc__ or "").strip().replace("\n", " ") for k, f in _m.SCENES.items()})
+import scenes_jet, scenes_amoc  # noqa: E402  turbofan jet engine and AMOC resilience (1 Jan 2027)
+for _m in (scenes_jet, scenes_amoc):
+    SCENES.update(_m.SCENES)
+    SCENE_GUIDE.update({k: (f.__doc__ or "").strip().replace("\n", " ") for k, f in _m.SCENES.items()})
