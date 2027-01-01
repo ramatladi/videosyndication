@@ -2,73 +2,73 @@ TAP version 13
 # Subtest: exact manifest and science-technology category
 ok 1 - exact manifest and science-technology category
   ---
-  duration_ms: 1.55629
+  duration_ms: 2.227075
   type: 'test'
   ...
 # Subtest: reject manifest channel_id
 ok 2 - reject manifest channel_id
   ---
-  duration_ms: 0.438614
+  duration_ms: 0.544077
   type: 'test'
   ...
 # Subtest: reject manifest handle
 ok 3 - reject manifest handle
   ---
-  duration_ms: 0.112217
+  duration_ms: 0.140262
   type: 'test'
   ...
 # Subtest: reject manifest format
 ok 4 - reject manifest format
   ---
-  duration_ms: 0.096294
+  duration_ms: 0.12805
   type: 'test'
   ...
 # Subtest: reject manifest made_for_kids
 ok 5 - reject manifest made_for_kids
   ---
-  duration_ms: 0.106209
+  duration_ms: 0.138429
   type: 'test'
   ...
 # Subtest: reject manifest size
 ok 6 - reject manifest size
   ---
-  duration_ms: 0.131566
+  duration_ms: 0.165389
   type: 'test'
   ...
 # Subtest: reject manifest sha256
 ok 7 - reject manifest sha256
   ---
-  duration_ms: 0.091827
+  duration_ms: 0.145372
   type: 'test'
   ...
 # Subtest: exact identity required
 ok 8 - exact identity required
   ---
-  duration_ms: 10.761494
+  duration_ms: 40.230996
   type: 'test'
   ...
 # Subtest: inventory rejects a different description
 ok 9 - inventory rejects a different description
   ---
-  duration_ms: 4.490514
+  duration_ms: 1.297106
   type: 'test'
   ...
 # Subtest: changed media rejected
 ok 10 - changed media rejected
   ---
-  duration_ms: 0.485954
+  duration_ms: 0.543086
   type: 'test'
   ...
 # Subtest: uncertain send returns for same-session reconciliation
 ok 11 - uncertain send returns for same-session reconciliation
   ---
-  duration_ms: 0.479485
+  duration_ms: 0.594492
   type: 'test'
   ...
 # Subtest: native runtime landing route, host, method and prior channel preservation
 ok 12 - native runtime landing route, host, method and prior channel preservation
   ---
-  duration_ms: 549.015323
+  duration_ms: 606.760012
   type: 'test'
   ...
 1..12
@@ -79,4 +79,4 @@ ok 12 - native runtime landing route, host, method and prior channel preservatio
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1018.923292
+# duration_ms 1818.076213
