@@ -1,0 +1,29 @@
+name: Apple independent audio understanding review
+on:
+  push:
+    branches: [apple-cloud-setup-20270101]
+    paths: [apple-iphone-macbook/replacement/review-audio.py, .github/workflows/apple-audio-understanding.yml]
+permissions:
+  contents: write
+concurrency:
+  group: apple-independent-audio-review
+  cancel-in-progress: false
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ggml-org/llama.cpp
+          ref: 7f5d6806daf908a21f9ce87afc5ef23eb6e5086e
+          path: llama
+      - name: Build audio understanding engine in cloud
+        run: |
+          cmake -S llama -B llama/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF
+          cmake --build llama/build --target llama-mtmd-cli -j 4
+      - name: Review exact finished soundtrack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 apple-iphone-macbook/replacement/review-audio.py
