@@ -1,0 +1,258 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9054,
+ "slug": "bem023_s",
+ "format": "short",
+ "title": "The Orange Test",
+ "scene": "orange_kitchen",
+ "target_seconds": 78,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr027.master.wav",
+ "music_offset": 30,
+ "music_bpm": 136,
+ "dilemma": "hints and tests (if you have to ask, it doesn't count) vs saying so (if you want something, just say it)",
+ "youtube_title": "My boyfriend tested my love with one orange. Three weeks later we had sixty 🍊 #shorts",
+ "description": "Anselm read that true love means your partner peels you an orange without being asked. Esme believes that if you want something, you say so. So Anselm starts leaving oranges out.\nMoral: hints can be romantic. Saying what you want gets you sixty oranges' worth of it.\nMusic: \"Saffron Updraft\" by Seraphine Tide (Mirage Tropical Records)\n\n#memes #comedy #cartoon #relationships #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "relationships",
+  "couple",
+  "love test",
+  "oranges",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "kind": "human",
+   "id": "esme",
+   "name": "Esme",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "curly",
+    "color": "#d84315"
+   },
+   "top": {
+    "color": "#26a69a",
+    "pattern": "hoodie",
+    "pattern_color": "#b2dfdb"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "glasses:#fbc02d"
+   ]
+  },
+  {
+   "kind": "human",
+   "id": "anselm",
+   "name": "Anselm",
+   "color": "#c68642",
+   "hair": {
+    "style": "spiky",
+    "color": "#c8a165"
+   },
+   "top": {
+    "color": "#7e57c2",
+    "pattern": "stripes",
+    "pattern_color": "#d1c4e9"
+   },
+   "bottom": "#5d4037",
+   "accessories": [
+    "beard:#8d6e63",
+    "scarf:#fb8c00"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Anselm read online that if your partner peels you an orange without being asked, it's true love. So he put one orange on the table, and waited.",
+   "scene": "orange_kitchen",
+   "cast": [
+    "esme",
+    "anselm"
+   ],
+   "shot": "W",
+   "acts": {
+    "anselm": "point"
+   },
+   "face": {
+    "anselm": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "esme": {
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Esme believes that if you want something, you just say so. She walked right past the orange, whistling.",
+   "shot": "esme",
+   "acts": {
+    "esme": "shrug"
+   },
+   "face": {
+    "esme": {
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Anselm believes that if you have to ask, it doesn't count.",
+   "shot": "anselm",
+   "acts": {
+    "anselm": "cross"
+   },
+   "face": {
+    "anselm": {
+     "brows": "angry",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So on day two, Anselm bought more oranges. On day nine, he came home from the market with a whole tower of them. Esme assumed they were having some kind of vitamin emergency.",
+   "scene": "orange_market",
+   "shot": "W",
+   "acts": {
+    "esme": "think",
+    "anselm": "hips"
+   },
+   "face": {
+    "anselm": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "esme": {
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "By week three, there were sixty oranges in the kitchen. On the floor, on the cupboards, even on the window.",
+   "scene": "orange_kitchen_pile",
+   "shot": "W",
+   "acts": {
+    "esme": "facepalm"
+   },
+   "face": {
+    "anselm": {
+     "mouth": "flat"
+    },
+    "esme": {
+     "eye": "big",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Finally, Esme asked, very politely, why they lived in an orchard now.",
+   "shot": "esme",
+   "acts": {
+    "esme": "shrug"
+   },
+   "face": {
+    "esme": {
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Anselm explained the test. Esme listened very carefully. Then she got to work.",
+   "shot": "TWO",
+   "who": [
+    "esme",
+    "anselm"
+   ],
+   "acts": {
+    "anselm": "think",
+    "esme": "arms_up"
+   },
+   "face": {
+    "anselm": {
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "esme": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "She peeled every orange in the house, and the two of them danced in a blizzard of orange peel.",
+   "scene": "orange_kitchen_peeled",
+   "shot": "W",
+   "face": {
+    "esme": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "anselm": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10,
+   "dance_who": [
+    "esme",
+    "anselm"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "Anselm got his proof of true love. Sixty times over. He hasn't dropped a hint since.",
+   "shot": "TWO",
+   "who": [
+    "esme",
+    "anselm"
+   ],
+   "acts": {
+    "anselm": "facepalm"
+   },
+   "face": {
+    "esme": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "anselm": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}

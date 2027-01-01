@@ -1,0 +1,250 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 25,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9056,
+ "slug": "bem023_s2",
+ "format": "short",
+ "title": "The Curb Tree",
+ "scene": "curb_street",
+ "target_seconds": 70,
+ "intro_seconds": 0.6,
+ "outro_seconds": 2.4,
+ "ident_seconds": 0.9,
+ "outro_card_seconds": 1.8,
+ "music_file": "out/mtr029.master.wav",
+ "music_offset": 30,
+ "music_bpm": 117,
+ "dilemma": "order and schedule (Christmas ends on time) vs joy (a tree stays up as long as it makes you happy)",
+ "youtube_title": "My neighbor put his tree on the curb at 8 a.m. on New Year's Day. I had plans 🎄 #shorts",
+ "description": "Ignatius takes Christmas down first thing on New Year's Day. His neighbor Gwendolyn keeps Christmas going for as long as it makes her happy, usually until March.\nMoral: tidy is good. A little extra joy is worth a few needles on the carpet.\nMusic: \"Cobalt Carousel\" by Disco Lantern Club (Mirage Tropical Records)\n\n#memes #comedy #cartoon #neighbors #shorts",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "neighbors",
+  "christmas tree",
+  "new years day",
+  "holidays",
+  "shorts"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "kind": "human",
+   "id": "ignatius",
+   "name": "Ignatius",
+   "color": "#e0ac69",
+   "hair": {
+    "style": "short",
+    "color": "#eeeeee"
+   },
+   "top": {
+    "color": "#80cbc4",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#37474f",
+   "accessories": [
+    "glasses:#5d4037"
+   ]
+  },
+  {
+   "kind": "human",
+   "id": "gwen",
+   "name": "Gwendolyn",
+   "color": "#8d5524",
+   "hair": {
+    "style": "curly",
+    "color": "#4e342e"
+   },
+   "top": {
+    "color": "#c62828",
+    "pattern": "dots",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#1b5e20",
+   "accessories": [
+    "scarf:#43a047"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Ignatius had his Christmas tree out on the curb by eight a.m. on New Year's Day.",
+   "scene": "curb_street",
+   "cast": [
+    "ignatius",
+    "gwen"
+   ],
+   "shot": "W",
+   "acts": {
+    "ignatius": "point"
+   },
+   "face": {
+    "ignatius": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "gwen": {
+     "eye": "big",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding"
+  },
+  {
+   "spk": "nar",
+   "text": "Ignatius believes Christmas ends on time. On January the first, the tree goes out, and life gets back to normal.",
+   "shot": "ignatius",
+   "acts": {
+    "ignatius": "cross"
+   },
+   "face": {
+    "ignatius": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "His neighbor Gwendolyn believes Christmas should last as long as it makes you happy. Her lights usually stay up until March.",
+   "shot": "gwen",
+   "acts": {
+    "gwen": "hips"
+   },
+   "face": {
+    "gwen": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Gwendolyn looked at his tree lying out on the curb, and gasped like she'd found a lost kitten.",
+   "shot": "W",
+   "jump": [
+    "gwen"
+   ],
+   "face": {
+    "gwen": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "ignatius": {
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "At nine, Ignatius looked outside. The curb was empty, and Gwendolyn was smiling very innocently.",
+   "scene": "curb_street_empty",
+   "shot": "W",
+   "acts": {
+    "ignatius": "think",
+    "gwen": "wave"
+   },
+   "face": {
+    "ignatius": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "gwen": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Inside her house, Gwendolyn now had two Christmas trees, and twice as many reasons to dance.",
+   "scene": "gwen_den",
+   "cast": [
+    "gwen"
+   ],
+   "shot": "W",
+   "at": {
+    "gwen": 205
+   },
+   "frame": [
+    150,
+    930
+   ],
+   "face": {
+    "gwen": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 10,
+   "dance_who": [
+    "gwen"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "At ten, there was a knock. Ignatius had come over, just to check the tree was doing okay.",
+   "cast": [
+    "gwen",
+    "ignatius"
+   ],
+   "shot": "W",
+   "acts": {
+    "ignatius": "shrug"
+   },
+   "face": {
+    "ignatius": {
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "gwen": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Ignatius still ends Christmas on time. He just visits it next door, at ten sharp, every day until March.",
+   "shot": "TWO",
+   "who": [
+    "ignatius",
+    "gwen"
+   ],
+   "acts": {
+    "gwen": "point"
+   },
+   "face": {
+    "ignatius": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "gwen": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}

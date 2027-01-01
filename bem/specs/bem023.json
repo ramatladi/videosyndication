@@ -1,0 +1,391 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 45,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9055,
+ "slug": "bem023",
+ "format": "video",
+ "title": "The Polar Plunge",
+ "scene": "gear_store",
+ "target_seconds": 112,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr028.master.wav",
+ "music_offset": 30,
+ "music_bpm": 122,
+ "dilemma": "boldness (jump into everything, don't overthink it) vs preparation (never jump into anything you haven't read about)",
+ "youtube_title": "My friend signed us up for the New Year's polar plunge. I packed four pairs of socks 🧦",
+ "description": "Dagny signs them both up for the New Year's Day polar plunge. She jumps into everything. Alistair never jumps into anything he hasn't read about first, so he goes shopping.\nMoral: some friends make you jump in. Some friends make sure you're ready. You need both.\nMusic: \"Ochre Riverbend\" by Sahel Bloom (Mirage Tropical Records)\n\n#memes #comedy #cartoon #newyear #friends",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "new year",
+  "polar plunge",
+  "friends",
+  "winter",
+  "comedy"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "kind": "human",
+   "id": "dagny",
+   "name": "Dagny",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "ponytail",
+    "color": "#fbc02d"
+   },
+   "top": {
+    "color": "#e91e63",
+    "pattern": "stripes",
+    "pattern_color": "#ffffff"
+   },
+   "bottom": "#1565c0",
+   "accessories": [
+    "bow:#00e5ff"
+   ]
+  },
+  {
+   "kind": "human",
+   "id": "alistair",
+   "name": "Alistair",
+   "top": {
+    "color": "#5c6bc0",
+    "pattern": "hoodie",
+    "pattern_color": "#c5cae9"
+   },
+   "accessories": [
+    "beanie:#e53935",
+    "glasses:#263238"
+   ],
+   "color": "#8d5524",
+   "hair": {
+    "style": "short",
+    "color": "#3e2723"
+   },
+   "bottom": "#455a64"
+  },
+  {
+   "kind": "human",
+   "id": "alistair2",
+   "name": "Alistair",
+   "top": {
+    "color": "#212121",
+    "pattern": "jersey",
+    "pattern_color": "#fdd835"
+   },
+   "accessories": [
+    "beanie:#e53935",
+    "glasses:#263238"
+   ],
+   "color": "#8d5524",
+   "hair": {
+    "style": "short",
+    "color": "#3e2723"
+   },
+   "bottom": "#212121"
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Dagny signed them both up for the polar plunge on New Year's Day. Alistair went shopping for it like it was a trip to the moon.",
+   "scene": "gear_store",
+   "cast": [
+    "dagny",
+    "alistair"
+   ],
+   "shot": "W",
+   "acts": {
+    "dagny": "arms_up"
+   },
+   "face": {
+    "dagny": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "alistair": {
+     "eye": "big",
+     "mouth": "flat"
+    }
+   },
+   "after": "ding",
+   "at": {
+    "dagny": 60,
+    "alistair": 1020
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Dagny believes you should jump into everything, especially things that are freezing. Life is short, the lake is cold, go.",
+   "shot": "dagny",
+   "acts": {
+    "dagny": "point"
+   },
+   "face": {
+    "dagny": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "at": {
+    "dagny": 60,
+    "alistair": 1020
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Alistair believes you should never jump into anything you haven't read about first. He had read about this lake. Twice.",
+   "shot": "alistair",
+   "acts": {
+    "alistair": "think"
+   },
+   "face": {
+    "alistair": {
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "at": {
+    "dagny": 60,
+    "alistair": 1020
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He bought a wetsuit, and four pairs of wool socks.",
+   "shot": "W",
+   "props": {
+    "alistair": "socks"
+   },
+   "face": {
+    "alistair": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "dagny": {
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "at": {
+    "dagny": 60,
+    "alistair": 1020
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Dagny bought nothing. She planned to wear her favorite stripes, and a lot of enthusiasm.",
+   "shot": "dagny",
+   "acts": {
+    "dagny": "hips"
+   },
+   "face": {
+    "dagny": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing",
+   "at": {
+    "dagny": 60,
+    "alistair": 1020
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "On January the first, a whole crowd stood on a frozen beach, in swimsuits, costumes and regret.",
+   "scene": "plunge_beach",
+   "cast": [
+    "dagny",
+    "alistair2"
+   ],
+   "shot": "W",
+   "acts": {
+    "dagny": "arms_up"
+   },
+   "face": {
+    "dagny": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "alistair2": {
+     "eye": "big",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Alistair arrived looking like a very nervous seal.",
+   "shot": "alistair2",
+   "acts": {
+    "alistair2": "shrug"
+   },
+   "face": {
+    "alistair2": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "When the plunge began, Dagny ran in first, screamed first, and was back out of the water in two seconds flat.",
+   "shot": "dagny",
+   "jump": [
+    "dagny"
+   ],
+   "face": {
+    "dagny": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Alistair walked in slowly, tested the water, and discovered something wonderful. He couldn't feel the cold at all.",
+   "scene": "plunge_water",
+   "cast": [
+    "alistair2"
+   ],
+   "shot": "W",
+   "at": {
+    "alistair2": 540
+   },
+   "acts": {
+    "alistair2": "think"
+   },
+   "face": {
+    "alistair2": {
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So he stayed. Five minutes. Ten. Twenty. The crowd on the beach started to cheer.",
+   "shot": "W",
+   "at": {
+    "alistair2": 540
+   },
+   "acts": {
+    "alistair2": "wave"
+   },
+   "face": {
+    "alistair2": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "After twenty minutes, warm as toast, Alistair finally walked out. He was the very last one in the lake.",
+   "shot": "W",
+   "at": {
+    "alistair2": 540
+   },
+   "acts": {
+    "alistair2": "arms_up"
+   },
+   "face": {
+    "alistair2": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Meanwhile, Dagny was in the warming tent, standing by the heater, still thawing out.",
+   "scene": "warm_tent",
+   "cast": [
+    "dagny"
+   ],
+   "shot": "W",
+   "at": {
+    "dagny": -40
+   },
+   "acts": {
+    "dagny": "cross"
+   },
+   "face": {
+    "dagny": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "When Alistair finally walked in, the whole tent cheered, and danced around him like he'd swum across an ocean.",
+   "cast": [
+    "dagny",
+    "alistair2"
+   ],
+   "shot": "W",
+   "face": {
+    "dagny": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "alistair2": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 14,
+   "dance_who": [
+    "dagny",
+    "alistair2"
+   ]
+  },
+  {
+   "spk": "nar",
+   "text": "The bravest person at the lake was the one in four pairs of socks. And he'd never have gone near it if Dagny hadn't signed him up.",
+   "shot": "TWO",
+   "who": [
+    "dagny",
+    "alistair2"
+   ],
+   "acts": {
+    "alistair2": "arms_up"
+   },
+   "face": {
+    "alistair2": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "dagny": {
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}
