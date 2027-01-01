@@ -27,6 +27,20 @@ run(['ffmpeg','-y','-v','error','-i',ROOT/'music.wav','-filter_complex','[0:a]at
 run(['ffmpeg','-y','-v','error','-i',ROOT/'speech.wav','-i',ROOT/'music-bed.wav','-filter_complex','[0:a][1:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-15.5:TP=-4:LRA=9,aresample=48000,alimiter=limit=0.56:level=false:latency=true[a]','-map','[a]','-t','44','-ar','48000',ROOT/'mix.wav'])
 run(['ffmpeg','-y','-v','error','-i',ROOT/'source.mp4','-i',ROOT/'mix.wav','-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-t','44','-movflags','+faststart',ROOT/'short.mp4'])
 master=ROOT/'short.mp4'
+gain_corrections=[]
+# Calibrate using the decoded AAC, retaining peak margin and the required loudness window.
+for calibration in range(3):
+ measured=subprocess.run(['ffmpeg','-hide_banner','-i',str(master),'-af','loudnorm=I=-16:TP=-1.5:LRA=9:print_format=json','-f','null','-'],capture_output=True,text=True,check=True).stderr
+ actual=json.loads(re.search(r'\{\s*"input_i".*?\}',measured,re.S).group())
+ integrated=float(actual['input_i']);peak=float(actual['input_tp'])
+ print('ENCODED_CALIBRATION',json.dumps({'attempt':calibration,'integrated':integrated,'true_peak':peak}),flush=True)
+ if -17<=integrated<=-14 and peak<=-1:break
+ change=min(-16-integrated,-1.3-peak)
+ if not -17<=integrated+change<=-14:raise RuntimeError('Peak/loudness combination requires mix repair')
+ run(['ffmpeg','-y','-v','error','-i',ROOT/'mix.wav','-af',f'volume={change}dB',ROOT/'adjusted-mix.wav'])
+ (ROOT/'adjusted-mix.wav').replace(ROOT/'mix.wav');gain_corrections.append(change)
+ run(['ffmpeg','-y','-v','error','-i',ROOT/'source.mp4','-i',ROOT/'mix.wav','-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-t','44','-movflags','+faststart',master])
+else:raise RuntimeError('Final encoded levels not verified')
 run(['ffmpeg','-v','error','-i',master,'-f','null','-'])
 def framemd5(p):
  s=run(['ffmpeg','-v','error','-i',p,'-map','0:v:0','-f','framemd5','-']).stdout.decode()
@@ -79,7 +93,7 @@ metadata=json.loads((ROOT/'metadata.json').read_text());metadata.update(sha256=s
 qcframes=oldtech['frames']
 for name,info in qcframes.items():
  get(BASE+name,ROOT/name);assert sha(ROOT/name)==info['sha256']
-tech=dict(oldtech);tech.update(master=probe(master),sha256=sha(master),full_decode='pass',asr=transcript,word_error_rate=wer,audio_levels=loudness,music='Original Sound gentle piano task audiogen_6b37a9fa5acb60177951b558d0fcf25c, crossfaded continuous bed at -29LUFS before final mix',music_source_sha256=sha(ROOT/'music.wav'),music_bed_rms_dbfs_by_second=bed_levels,visual_source_master_sha256='fcf43c31c9e7b113c35a40505aba3402afd1770b872e2921bb95116f09b12970',all_1320_decoded_video_frames_identical=True,freeze_intervals_2s=[],review_files={f:dict(sha256=sha(ROOT/f),size=(ROOT/f).stat().st_size) for f in ['short.mp4','final-audio.m4a','review-0.mp4','review-1.mp4','review-mix-16k.wav']})
+tech=dict(oldtech);tech.update(master=probe(master),sha256=sha(master),full_decode='pass',asr=transcript,word_error_rate=wer,audio_levels=loudness,audio_gain_corrections_db=gain_corrections,music='Original Sound gentle piano task audiogen_6b37a9fa5acb60177951b558d0fcf25c, crossfaded continuous bed at -29LUFS before final mix',music_source_sha256=sha(ROOT/'music.wav'),music_bed_rms_dbfs_by_second=bed_levels,visual_source_master_sha256='fcf43c31c9e7b113c35a40505aba3402afd1770b872e2921bb95116f09b12970',all_1320_decoded_video_frames_identical=True,freeze_intervals_2s=[],review_files={f:dict(sha256=sha(ROOT/f),size=(ROOT/f).stat().st_size) for f in ['short.mp4','final-audio.m4a','review-0.mp4','review-1.mp4','review-mix-16k.wav']})
 (ROOT/'technical.json').write_text(json.dumps(tech,indent=2))
 token=os.environ['GH_TOKEN'];repo=os.environ['GITHUB_REPOSITORY'];branch=os.environ['GITHUB_REF_NAME']
 headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'}
