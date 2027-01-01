@@ -1,0 +1,783 @@
+{
+  "master_sha256": "93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501",
+  "master_commit": "09a52a5ac9cf1d6f3e14fe21a9b308c6ee7cffaf",
+  "final_audio_sha256": "7386c9ba06e9422eca36d71c76c045761119b2bf400a35998ce972d4caf24a84",
+  "process": "Decoded the actual final AAC into PCM24 WAV windows; soundtrack unchanged, overlapping intervals cover 0-44 seconds. Frames decoded from exact master at every second +0.1.",
+  "files": {
+    "audio-0.wav": {
+      "sha256": "615df58c1eaa2a43352b55a93c2f4db00f8a316d220973fc99139f93b2db18f5",
+      "size": 3312102,
+      "interval": [
+        0,
+        11.5
+      ],
+      "expected_words": [
+        {
+          "start": 0.0,
+          "end": 0.46,
+          "text": " your"
+        },
+        {
+          "start": 0.46,
+          "end": 0.84,
+          "text": " MacBook"
+        },
+        {
+          "start": 0.84,
+          "end": 1.26,
+          "text": " can"
+        },
+        {
+          "start": 1.26,
+          "end": 1.58,
+          "text": " feel"
+        },
+        {
+          "start": 1.58,
+          "end": 2.06,
+          "text": " warm"
+        },
+        {
+          "start": 2.06,
+          "end": 2.5,
+          "text": " without"
+        },
+        {
+          "start": 2.5,
+          "end": 2.98,
+          "text": " anything"
+        },
+        {
+          "start": 2.98,
+          "end": 3.4,
+          "text": " being"
+        },
+        {
+          "start": 3.4,
+          "end": 3.98,
+          "text": " wrong,"
+        },
+        {
+          "start": 4.32,
+          "end": 4.6,
+          "text": " but"
+        },
+        {
+          "start": 4.6,
+          "end": 5.0,
+          "text": " where"
+        },
+        {
+          "start": 5.0,
+          "end": 5.16,
+          "text": " you"
+        },
+        {
+          "start": 5.16,
+          "end": 5.4,
+          "text": " use"
+        },
+        {
+          "start": 5.4,
+          "end": 5.64,
+          "text": " it"
+        },
+        {
+          "start": 5.64,
+          "end": 6.22,
+          "text": " matters,"
+        },
+        {
+          "start": 6.86,
+          "end": 7.02,
+          "text": " Apple"
+        },
+        {
+          "start": 7.02,
+          "end": 7.56,
+          "text": " recommends"
+        },
+        {
+          "start": 7.56,
+          "end": 7.88,
+          "text": " a"
+        },
+        {
+          "start": 7.88,
+          "end": 8.22,
+          "text": " stable"
+        },
+        {
+          "start": 8.22,
+          "end": 8.74,
+          "text": " surface"
+        },
+        {
+          "start": 8.74,
+          "end": 9.12,
+          "text": " with"
+        },
+        {
+          "start": 9.12,
+          "end": 9.42,
+          "text": " good"
+        },
+        {
+          "start": 9.42,
+          "end": 10.0,
+          "text": " ventilation."
+        },
+        {
+          "start": 10.82,
+          "end": 10.9,
+          "text": " A"
+        },
+        {
+          "start": 10.9,
+          "end": 11.22,
+          "text": " desk"
+        },
+        {
+          "start": 11.22,
+          "end": 11.58,
+          "text": " is"
+        }
+      ]
+    },
+    "audio-1.wav": {
+      "sha256": "e63dc977aa529fb2a93557313d81fb9fa85d1797ce55eefb51051035ed6d6eb4",
+      "size": 3456102,
+      "interval": [
+        10.5,
+        22.5
+      ],
+      "expected_words": [
+        {
+          "start": 10.82,
+          "end": 10.9,
+          "text": " A"
+        },
+        {
+          "start": 10.9,
+          "end": 11.22,
+          "text": " desk"
+        },
+        {
+          "start": 11.22,
+          "end": 11.58,
+          "text": " is"
+        },
+        {
+          "start": 11.58,
+          "end": 11.7,
+          "text": " a"
+        },
+        {
+          "start": 11.7,
+          "end": 11.92,
+          "text": " better"
+        },
+        {
+          "start": 11.92,
+          "end": 12.34,
+          "text": " choice"
+        },
+        {
+          "start": 12.34,
+          "end": 12.54,
+          "text": " than"
+        },
+        {
+          "start": 12.54,
+          "end": 12.78,
+          "text": " a"
+        },
+        {
+          "start": 12.78,
+          "end": 13.0,
+          "text": " pillow"
+        },
+        {
+          "start": 13.0,
+          "end": 13.52,
+          "text": " or"
+        },
+        {
+          "start": 13.52,
+          "end": 14.22,
+          "text": " bedding."
+        },
+        {
+          "start": 14.78,
+          "end": 14.78,
+          "text": " Keep"
+        },
+        {
+          "start": 14.78,
+          "end": 14.98,
+          "text": " the"
+        },
+        {
+          "start": 14.98,
+          "end": 15.48,
+          "text": " keyboard"
+        },
+        {
+          "start": 15.48,
+          "end": 16.24,
+          "text": " uncovered,"
+        },
+        {
+          "start": 17.14,
+          "end": 17.76,
+          "text": " and"
+        },
+        {
+          "start": 17.76,
+          "end": 18.22,
+          "text": " if"
+        },
+        {
+          "start": 18.22,
+          "end": 18.44,
+          "text": " your"
+        },
+        {
+          "start": 18.44,
+          "end": 18.86,
+          "text": " model"
+        },
+        {
+          "start": 18.86,
+          "end": 19.38,
+          "text": " has"
+        },
+        {
+          "start": 19.38,
+          "end": 20.04,
+          "text": " ventilation"
+        },
+        {
+          "start": 20.04,
+          "end": 20.7,
+          "text": " openings,"
+        },
+        {
+          "start": 21.3,
+          "end": 21.52,
+          "text": " keep"
+        },
+        {
+          "start": 21.52,
+          "end": 21.8,
+          "text": " them"
+        },
+        {
+          "start": 21.8,
+          "end": 22.32,
+          "text": " clear."
+        },
+        {
+          "start": 22.32,
+          "end": 23.42,
+          "text": " Apple's"
+        }
+      ]
+    },
+    "audio-2.wav": {
+      "sha256": "0ce2a3475fddc553747f89ff5d4b0e35f7fc487ff422d07151b8f0059ae338f6",
+      "size": 3456102,
+      "interval": [
+        21.5,
+        33.5
+      ],
+      "expected_words": [
+        {
+          "start": 21.3,
+          "end": 21.52,
+          "text": " keep"
+        },
+        {
+          "start": 21.52,
+          "end": 21.8,
+          "text": " them"
+        },
+        {
+          "start": 21.8,
+          "end": 22.32,
+          "text": " clear."
+        },
+        {
+          "start": 22.32,
+          "end": 23.42,
+          "text": " Apple's"
+        },
+        {
+          "start": 23.42,
+          "end": 23.86,
+          "text": " operating"
+        },
+        {
+          "start": 23.86,
+          "end": 24.34,
+          "text": " temperature"
+        },
+        {
+          "start": 24.34,
+          "end": 24.82,
+          "text": " range"
+        },
+        {
+          "start": 24.82,
+          "end": 25.26,
+          "text": " is"
+        },
+        {
+          "start": 25.26,
+          "end": 25.58,
+          "text": " 10"
+        },
+        {
+          "start": 25.58,
+          "end": 25.74,
+          "text": " to"
+        },
+        {
+          "start": 25.74,
+          "end": 26.32,
+          "text": " 35"
+        },
+        {
+          "start": 26.32,
+          "end": 26.76,
+          "text": " degrees"
+        },
+        {
+          "start": 26.76,
+          "end": 27.46,
+          "text": " celsius."
+        },
+        {
+          "start": 27.84,
+          "end": 28.28,
+          "text": " That's"
+        },
+        {
+          "start": 28.28,
+          "end": 28.5,
+          "text": " 50"
+        },
+        {
+          "start": 28.5,
+          "end": 28.8,
+          "text": " to"
+        },
+        {
+          "start": 28.8,
+          "end": 29.34,
+          "text": " 95"
+        },
+        {
+          "start": 29.34,
+          "end": 29.8,
+          "text": " degrees"
+        },
+        {
+          "start": 29.8,
+          "end": 30.24,
+          "text": " Fahrenheit."
+        },
+        {
+          "start": 31.14,
+          "end": 31.38,
+          "text": " Don't"
+        },
+        {
+          "start": 31.38,
+          "end": 31.58,
+          "text": " leave"
+        },
+        {
+          "start": 31.58,
+          "end": 31.76,
+          "text": " it"
+        },
+        {
+          "start": 31.76,
+          "end": 31.88,
+          "text": " in"
+        },
+        {
+          "start": 31.88,
+          "end": 32.04,
+          "text": " a"
+        },
+        {
+          "start": 32.04,
+          "end": 32.24,
+          "text": " parked"
+        },
+        {
+          "start": 32.24,
+          "end": 32.9,
+          "text": " car."
+        },
+        {
+          "start": 33.34,
+          "end": 33.58,
+          "text": " Warm"
+        }
+      ]
+    },
+    "audio-3.wav": {
+      "sha256": "6639cc5a83558f43a009efb57678b8bed7088e7b54f060f6ac557afd8e59e207",
+      "size": 3312102,
+      "interval": [
+        32.5,
+        44
+      ],
+      "expected_words": [
+        {
+          "start": 32.24,
+          "end": 32.9,
+          "text": " car."
+        },
+        {
+          "start": 33.34,
+          "end": 33.58,
+          "text": " Warm"
+        },
+        {
+          "start": 33.58,
+          "end": 33.94,
+          "text": " even"
+        },
+        {
+          "start": 33.94,
+          "end": 34.26,
+          "text": " during"
+        },
+        {
+          "start": 34.26,
+          "end": 34.56,
+          "text": " light"
+        },
+        {
+          "start": 34.56,
+          "end": 35.02,
+          "text": " work,"
+        },
+        {
+          "start": 35.46,
+          "end": 35.52,
+          "text": " check"
+        },
+        {
+          "start": 35.52,
+          "end": 35.94,
+          "text": " activity"
+        },
+        {
+          "start": 35.94,
+          "end": 36.4,
+          "text": " monitor"
+        },
+        {
+          "start": 36.4,
+          "end": 36.76,
+          "text": " for"
+        },
+        {
+          "start": 36.76,
+          "end": 37.0,
+          "text": " busy"
+        },
+        {
+          "start": 37.0,
+          "end": 37.54,
+          "text": " processes."
+        },
+        {
+          "start": 38.16,
+          "end": 38.3,
+          "text": " If"
+        },
+        {
+          "start": 38.3,
+          "end": 38.52,
+          "text": " the"
+        },
+        {
+          "start": 38.52,
+          "end": 38.78,
+          "text": " problem"
+        },
+        {
+          "start": 38.78,
+          "end": 39.32,
+          "text": " persists,"
+        },
+        {
+          "start": 40.0,
+          "end": 40.0,
+          "text": " contact"
+        },
+        {
+          "start": 40.0,
+          "end": 40.4,
+          "text": " Apple."
+        },
+        {
+          "start": 41.0,
+          "end": 41.16,
+          "text": " Give"
+        },
+        {
+          "start": 41.16,
+          "end": 41.38,
+          "text": " your"
+        },
+        {
+          "start": 41.38,
+          "end": 41.62,
+          "text": " MacBook"
+        },
+        {
+          "start": 41.62,
+          "end": 42.0,
+          "text": " room"
+        },
+        {
+          "start": 42.0,
+          "end": 42.2,
+          "text": " to"
+        },
+        {
+          "start": 42.2,
+          "end": 42.54,
+          "text": " breathe."
+        }
+      ]
+    },
+    "frame-00.jpg": {
+      "sha256": "1c7d6d8088ae661161dd7312bf75c6e24600032a01806f6ca3c58684c9661886",
+      "size": 36444,
+      "at": 0.1
+    },
+    "frame-01.jpg": {
+      "sha256": "546f04238c6e63d7855d946fc8a0604635ace88e9b2b0cfb47f97a6d0583b5e8",
+      "size": 35145,
+      "at": 1.1
+    },
+    "frame-02.jpg": {
+      "sha256": "8e451398b70f577348c517c53cfcde16bd2c26a92ce05cc6586e2141b65be74f",
+      "size": 41333,
+      "at": 2.1
+    },
+    "frame-03.jpg": {
+      "sha256": "9f2eaf7a872cadf95c3798819096f7a6ae2d5b213232354a75f5a4bfc2933998",
+      "size": 37644,
+      "at": 3.1
+    },
+    "frame-04.jpg": {
+      "sha256": "8215247dbfe884eed9ba7cbc9c03f8620240b49c92f416fb6213b1955d06fd53",
+      "size": 37883,
+      "at": 4.1
+    },
+    "frame-05.jpg": {
+      "sha256": "0fdd975c28234513c03ba09ed884d0871e60e0ab2806412ad1a419a3b88ac9c2",
+      "size": 52314,
+      "at": 5.1
+    },
+    "frame-06.jpg": {
+      "sha256": "d0a3ad9c22208336a5184eab75d3c193f29ec385f72aa7eef671c538a451ca97",
+      "size": 52487,
+      "at": 6.1
+    },
+    "frame-07.jpg": {
+      "sha256": "70470c70da70e3e759ed3a0df4a9f8332c7066557a661a6033f4779a006c90b4",
+      "size": 54439,
+      "at": 7.1
+    },
+    "frame-08.jpg": {
+      "sha256": "e690e1b9053948aeb97fefb741323789154a564e9a92e8a44ce256e54fac78f7",
+      "size": 54213,
+      "at": 8.1
+    },
+    "frame-09.jpg": {
+      "sha256": "f5dd3fcac8809d11b6546b146bc5f6b69868841d54e0519c818eecd2b5d21641",
+      "size": 50848,
+      "at": 9.1
+    },
+    "frame-10.jpg": {
+      "sha256": "8d4cc1ed57a8fee8912775d386fac1e75377a7a31300b4ec7127d9003d1096ec",
+      "size": 51431,
+      "at": 10.1
+    },
+    "frame-11.jpg": {
+      "sha256": "269f03105bf4e53d856dff00632bc5d3589dbb6ffd78d71e6e0bd1487b66b497",
+      "size": 51415,
+      "at": 11.1
+    },
+    "frame-12.jpg": {
+      "sha256": "f50ba3e3e4bbf3e6b8d0793924fe88889645e7383adbb639aa588d75698c15bc",
+      "size": 51840,
+      "at": 12.1
+    },
+    "frame-13.jpg": {
+      "sha256": "a9b9550bb755daf5915169583282538056593168a20dffc203cf90331379514c",
+      "size": 51507,
+      "at": 13.1
+    },
+    "frame-14.jpg": {
+      "sha256": "b40e6732e499ad7a00e94c7fccd56f171614b583e546647638e58f62e5f0c4ae",
+      "size": 51550,
+      "at": 14.1
+    },
+    "frame-15.jpg": {
+      "sha256": "f1d98a96ba3bb5a3fc84da9b69ac96a34fc1043e062099684e5cb62fafeceeaa",
+      "size": 46468,
+      "at": 15.1
+    },
+    "frame-16.jpg": {
+      "sha256": "e77eda76ee21b1e7d67164dc8937f745c8e9552f327c4bfdb0c4643664214edf",
+      "size": 46549,
+      "at": 16.1
+    },
+    "frame-17.jpg": {
+      "sha256": "0b6264cb2293c956563187f7284b9e62f36508497314ce6da366f350cd314322",
+      "size": 48137,
+      "at": 17.1
+    },
+    "frame-18.jpg": {
+      "sha256": "facdcfa38de89fc3889a4e946ca869097ebf17685aa7c82742b7ea5d3096e6f2",
+      "size": 47728,
+      "at": 18.1
+    },
+    "frame-19.jpg": {
+      "sha256": "de80941058f4fb9bdc53653378a3ec72db150f8b21058724c161732551481174",
+      "size": 48790,
+      "at": 19.1
+    },
+    "frame-20.jpg": {
+      "sha256": "9ed2cb61af9c6686a73cfde5615c64ff189c038faf52c2b57169c7bae8d28071",
+      "size": 49591,
+      "at": 20.1
+    },
+    "frame-21.jpg": {
+      "sha256": "38f740653416083bb3aa8ba8e32412675e41914c45f9f51c73cff08e0036d9fa",
+      "size": 41596,
+      "at": 21.1
+    },
+    "frame-22.jpg": {
+      "sha256": "e63bb4b20b4b9177fb91c29e57224a81b46c95d94357ce3f7a8352908098b557",
+      "size": 47212,
+      "at": 22.1
+    },
+    "frame-23.jpg": {
+      "sha256": "d49c3b15bc16b9d5925d158dff9584e4f49a2a8f8a0c523b546add6ac5ceda39",
+      "size": 52655,
+      "at": 23.1
+    },
+    "frame-24.jpg": {
+      "sha256": "ae2aedcf220faf5dbdb31da666211f5dde77df2238b94d372de3b786f4aa8f20",
+      "size": 48697,
+      "at": 24.1
+    },
+    "frame-25.jpg": {
+      "sha256": "909fdef1ca1f0a220e0cdd0816ece438f6ed29eab23714ca738acc5b84f7d7c4",
+      "size": 48671,
+      "at": 25.1
+    },
+    "frame-26.jpg": {
+      "sha256": "c504573c221d9ab0a1166c59875bb1e2e59626b9320f385be8baf293f371ba4b",
+      "size": 51314,
+      "at": 26.1
+    },
+    "frame-27.jpg": {
+      "sha256": "0e8a8778c01f6fa001a9463600faf5c4b182d714e98f51bd6fa8290364954619",
+      "size": 51083,
+      "at": 27.1
+    },
+    "frame-28.jpg": {
+      "sha256": "4b93ad04abf48c0726ca5b5da312c510b34443c40b1e8e46cd86972a151f5346",
+      "size": 51199,
+      "at": 28.1
+    },
+    "frame-29.jpg": {
+      "sha256": "835d68708b07799d24abbd9d7b621419e8746f09bf70bd091b5238e7649e2f93",
+      "size": 52309,
+      "at": 29.1
+    },
+    "frame-30.jpg": {
+      "sha256": "c3c78d5382f38fdb319aeee0a9d337a5bbdbf719bce07b545a18674632fad73c",
+      "size": 52408,
+      "at": 30.1
+    },
+    "frame-31.jpg": {
+      "sha256": "bf274c2db6260137cd2d38c32179b4234cc54533271253cb7a02fe222b0cb3d6",
+      "size": 52383,
+      "at": 31.1
+    },
+    "frame-32.jpg": {
+      "sha256": "d93976c2bc54cd068eb87d5e729700025233093db493ba44185733e3ceab769e",
+      "size": 51844,
+      "at": 32.1
+    },
+    "frame-33.jpg": {
+      "sha256": "6cd4a8b29700b5f5336d6d53a6ccb898f42f791edf344b8097b455a95eb77f13",
+      "size": 52206,
+      "at": 33.1
+    },
+    "frame-34.jpg": {
+      "sha256": "6838b65d334324872fb915822297c93b8d61db68dab522104e598d89a6d0790d",
+      "size": 45507,
+      "at": 34.1
+    },
+    "frame-35.jpg": {
+      "sha256": "59bf4e9303611120b9e2d52dcfea4f891f8b5e9987e3e1456d570c305e832f96",
+      "size": 45936,
+      "at": 35.1
+    },
+    "frame-36.jpg": {
+      "sha256": "615f8648f30fdf75847e19bef14697cc056afaae5ceec598a42ec0d3d6e3dd02",
+      "size": 46240,
+      "at": 36.1
+    },
+    "frame-37.jpg": {
+      "sha256": "ac64d045d8b202ad6e5f87281943680e2acae75b64e12be530457054a7056f7e",
+      "size": 46885,
+      "at": 37.1
+    },
+    "frame-38.jpg": {
+      "sha256": "b01c603b0e11aa088e75f4d83b238c423275b6b272a4545fa40ded9f8d58929b",
+      "size": 46704,
+      "at": 38.1
+    },
+    "frame-39.jpg": {
+      "sha256": "a94ab6021ace87b44a55d73b2ba48d92c654f7fcb6cb0e8614f8f20382bdcc79",
+      "size": 38036,
+      "at": 39.1
+    },
+    "frame-40.jpg": {
+      "sha256": "5384c083730b9a799ca05a5f057d44444785243612555455d2ec939d85335ad6",
+      "size": 38191,
+      "at": 40.1
+    },
+    "frame-41.jpg": {
+      "sha256": "ad476f6b897780e018f707310d10a269de30dadf20d67a902f6a16225b357d1b",
+      "size": 38014,
+      "at": 41.1
+    },
+    "frame-42.jpg": {
+      "sha256": "8ce42cc5370134ab895ada560c121e6ade6ba6eac386a8cc8b118b1acd6c5bb8",
+      "size": 36698,
+      "at": 42.1
+    },
+    "frame-43.jpg": {
+      "sha256": "d93e66c1956a68e193ef816254e8ec35a5e694fa005ca37eaab897aaf59d5179",
+      "size": 31651,
+      "at": 43.1
+    }
+  }
+}
