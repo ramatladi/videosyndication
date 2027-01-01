@@ -2,101 +2,81 @@ TAP version 13
 # Subtest: exact manifest and science-technology category
 ok 1 - exact manifest and science-technology category
   ---
-  duration_ms: 2.1178
+  duration_ms: 1.766221
   type: 'test'
   ...
 # Subtest: reject manifest channel_id
 ok 2 - reject manifest channel_id
   ---
-  duration_ms: 0.509834
+  duration_ms: 0.420113
   type: 'test'
   ...
 # Subtest: reject manifest handle
 ok 3 - reject manifest handle
   ---
-  duration_ms: 0.159057
+  duration_ms: 0.10115
   type: 'test'
   ...
 # Subtest: reject manifest format
 ok 4 - reject manifest format
   ---
-  duration_ms: 0.129723
+  duration_ms: 0.087019
   type: 'test'
   ...
 # Subtest: reject manifest made_for_kids
 ok 5 - reject manifest made_for_kids
   ---
-  duration_ms: 0.138419
+  duration_ms: 0.088672
   type: 'test'
   ...
 # Subtest: reject manifest size
 ok 6 - reject manifest size
   ---
-  duration_ms: 0.16546
+  duration_ms: 0.12139
   type: 'test'
   ...
 # Subtest: reject manifest sha256
 ok 7 - reject manifest sha256
   ---
-  duration_ms: 0.128811
+  duration_ms: 0.084455
   type: 'test'
   ...
 # Subtest: exact identity required
 ok 8 - exact identity required
   ---
-  duration_ms: 17.475779
+  duration_ms: 14.423658
   type: 'test'
   ...
 # Subtest: inventory rejects a different description
 ok 9 - inventory rejects a different description
   ---
-  duration_ms: 1.259716
+  duration_ms: 1.031391
   type: 'test'
   ...
 # Subtest: changed media rejected
 ok 10 - changed media rejected
   ---
-  duration_ms: 0.565728
+  duration_ms: 0.427594
   type: 'test'
   ...
 # Subtest: uncertain send returns for same-session reconciliation
 ok 11 - uncertain send returns for same-session reconciliation
   ---
-  duration_ms: 0.553204
+  duration_ms: 0.441965
   type: 'test'
   ...
 # Subtest: native runtime landing route, host, method and prior channel preservation
-not ok 12 - native runtime landing route, host, method and prior channel preservation
+ok 12 - native runtime landing route, host, method and prior channel preservation
   ---
-  duration_ms: 7.183512
+  duration_ms: 465.60337
   type: 'test'
-  location: '/home/runner/work/videosyndication/videosyndication/apple-iphone-macbook/cloud/test.mjs:16:1'
-  failureType: 'testCodeFailure'
-  error: |-
-    Unexpected options passed to `new Miniflare()` constructor:
-    ✖ Unrecognized keys: "name", "modules", "script", "compatibilityDate", "d1Databases", "bindings"
-      → at workers[0]
-    ✖ Invalid input: expected object, received undefined
-      → at workers[0].config
-  code: 'ERR_VALIDATION'
-  name: 'MiniflareCoreError [ERR_VALIDATION]'
-  stack: |-
-    validateOptions (/home/runner/work/videosyndication/videosyndication/apple-iphone-macbook/cloud/node_modules/miniflare/dist/src/index.js:122711:23)
-    new _Miniflare (/home/runner/work/videosyndication/videosyndication/apple-iphone-macbook/cloud/node_modules/miniflare/dist/src/index.js:123170:38)
-    TestContext.<anonymous> (file:///home/runner/work/videosyndication/videosyndication/apple-iphone-macbook/cloud/test.mjs:17:11)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    Test.postRun (node:internal/test_runner/test:1173:19)
-    Test.run (node:internal/test_runner/test:1101:12)
-    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 1..12
 # tests 12
 # suites 0
-# pass 11
-# fail 1
+# pass 12
+# fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 567.306656
+# duration_ms 937.307931
