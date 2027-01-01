@@ -1,0 +1,25 @@
+name: Apple Short cloud render
+on:
+  push:
+    branches: [apple-cloud-setup-20270101]
+    paths: ['apple-iphone-macbook/render/**', '.github/workflows/apple-short-render.yml']
+permissions:
+  contents: write
+concurrency:
+  group: apple-short-render
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install cloud media tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python3 -m pip install Pillow==11.3.0 faster-whisper==1.2.1
+      - name: Render and stage the Short without publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 apple-iphone-macbook/render/render.py
