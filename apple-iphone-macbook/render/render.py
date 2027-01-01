@@ -76,7 +76,10 @@ run(['ffmpeg','-y','-v','error','-i',ROOT/'speech.wav','-i',ROOT/'music.wav','-f
 # Time captions to the actual rendered words, then independently review the encoded audio/video.
 from faster_whisper import WhisperModel
 model=WhisperModel('tiny.en',device='cpu',compute_type='int8')
-segs,inf=model.transcribe(str(ROOT/'speech.wav'),language='en',word_timestamps=True,vad_filter=False,beam_size=5)
+import numpy as np
+run(['ffmpeg','-y','-v','error','-i',ROOT/'speech.wav','-f','f32le','-ac','1','-ar','16000',ROOT/'speech.f32'])
+samples=np.fromfile(ROOT/'speech.f32',dtype=np.float32)
+segs,inf=model.transcribe(samples,language='en',word_timestamps=True,vad_filter=False,beam_size=5)
 words=[w for s in list(segs) for w in (s.words or [])]
 transcript=' '.join(w.word.strip() for w in words)
 if len(words)<65:raise RuntimeError('Missing speech or unreliable ASR')
