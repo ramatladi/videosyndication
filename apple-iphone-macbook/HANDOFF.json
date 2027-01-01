@@ -34,12 +34,13 @@
     "video_per_week": 1,
     "short_per_week": 1,
     "launch_short_counts_this_week": false,
-    "launch_exception_slug": "aip-2027-01-01-short-cool-macbook"
+    "launch_exception_slug": "aip-2027-01-01-short-cool-macbook",
+    "launch_correction_exception_slug": "aip-2027-01-01-short-cool-macbook-audio"
   },
   "launch": {
     "slug": "aip-2027-01-01-short-cool-macbook",
     "title": "MacBook Running Warm? Start With This #Shorts",
-    "status": "public and processed",
+    "status": "Historical silent publication; owner reports deleted",
     "consent": "Owner completed exact-channel consent; dedicated apple_iphone_macbook_youtube grant confirmed present in cloud D1 on 1 January 2027. No credential values were read or exposed.",
     "render_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53130316040",
     "audio_stems": "private R2 apple-iphone-macbook/production/2027-01-01; continuation .dat private",
@@ -62,7 +63,7 @@
     "silent_preview": {
       "commit": "c6497d4a6f8f0b7174b7f86868e96f07bf9e5c78",
       "sha256": "82a01059b4cc495e6851a3213479ee91a834a4f3634e2fab951ceec51e2ed2c1",
-      "status": "owner-approved silent launch published",
+      "status": "Historical silent preview; owner reports deleting its YouTube upload",
       "url": "https://apple-channel-stage.ramatladi-mphela.workers.dev/preview.mp4",
       "frames_identical_to_reviewed_master": true,
       "audio_streams": 0
@@ -85,15 +86,16 @@
     "thumbnail_status": "needs review",
     "public_receipt_updated_epoch_ms": 1798807225378,
     "public_receipt_verification": "Authenticated publisher checked exact video ID, channel ID, title, description, public privacy and processed upload status through YouTube API; cloud D1 public receipt read back.",
-    "current_owner_report": "Deleted by owner before narrated replacement upload; historical public/processed receipt below is not a fresh live-visibility assertion."
+    "current_owner_report": "Deleted by owner before narrated replacement upload; historical public/processed receipt below is not a fresh live-visibility assertion.",
+    "historical_status_at_verification": "public and processed"
   },
   "next_actions": [
-    "Reconcile existing queued/sending/checking replacement slug aip-2027-01-01-short-cool-macbook-audio; owner explicitly instructed immediate upload after disclosed review limits. Never create a second replacement or restart an ambiguous session.",
-    "Wait for authenticated exact-channel processed/public receipt; do not infer publication from queued status or Actions success.",
-    "Record actual new YouTube ID and public receipt. Silent original8YdJrrn9LKg was deleted by owner according to latest instruction; never reupload it.",
-    "Owner release exception is only exact artifact ba82195a3b1bb885dd992e2ac21d08ee09a23a8c7c8a661a95adfcafc9471385 / immutable commit a92b3363f690904b14536b073003026bbd4acf13. Retain actual unverified music-balance/caption findings; no claim all automated QA passed.",
-    "Preserve normal weekly QA and Saturday09:00Africa/Johannesburg one-video/one-Short allowance. Only exact silent launch and this exact launch correction are additional; no other quota exception.",
-    "Cloud only, free licensed footage, no Mac, no Higgsfield, no new OAuth scopes or changes to other channels."
+    "Narrated replacement q08Mq7mDTxk is public and processed. Never upload or queue this artifact again; reconcile its existing immutable release and transfer records only.",
+    "Silent original8YdJrrn9LKg is owner-reported deleted, with historical publication receipt archived. Never recreate it.",
+    "Keep the regular Saturday09:00Africa/Johannesburg one-video/one-Short production duty on a fresh distinct topic. The two exact launch/correction slugs alone remain additional to the ordinary weekly pair.",
+    "Owner explicitly authorized this single replacement despite disclosed music-balance/caption review limitations. Preserve those real findings; do not pretend all automated QA passed or apply the exception to future work.",
+    "Custom thumbnail/Short cover needs review; do not reupload to fix it. Use supported metadata tools only if authorized.",
+    "Cloud only, free licensed footage, no Mac or Higgsfield, no changes to other channels, credentials or cadence. Grant remains connected."
   ],
   "updated": "2027-01-01",
   "prohibited_providers": [
@@ -102,8 +104,8 @@
   "audio_replacement": {
     "slug": "aip-2027-01-01-short-cool-macbook-audio",
     "title": "MacBook Running Warm? Give It Room to Breathe #Shorts",
-    "status": "queued once on explicit owner instruction after disclosed review limitations",
-    "publication_attempted": false,
+    "status": "public and processed",
+    "publication_attempted": true,
     "release_approved": true,
     "queue_exists": true,
     "approval_exists": true,
@@ -136,6 +138,12 @@
     "no_mac": true,
     "no_higgsfield": true,
     "approval_basis": "Owner-authorized one-time release, not a fabricated successful perceptual review",
-    "owner_instruction": "I deleted silent video, so upload now"
+    "owner_instruction": "I deleted silent video, so upload now",
+    "release_row_status": "public",
+    "video_id": "q08Mq7mDTxk",
+    "url": "https://www.youtube.com/shorts/q08Mq7mDTxk",
+    "public_receipt_updated_epoch_ms": 1798812325453,
+    "public_receipt_verification": "Authenticated publisher checked exact video ID, channel ID, title, description, public privacy and processed upload status through YouTube API; cloud D1 public receipt read back.",
+    "thumbnail_status": "needs review"
   }
 }
