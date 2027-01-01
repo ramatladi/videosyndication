@@ -10,7 +10,7 @@
   "overdue": false,
   "upload_started": "2027-01-01T19:43:12Z",
   "error": null,
-  "updated": "2027-01-01T19:43:49Z",
+  "updated": "2027-01-01T19:43:51Z",
   "video_id": "ZiNAsnp94BU",
   "published_now": null,
   "url": "https://youtube.com/shorts/ZiNAsnp94BU",
@@ -22,5 +22,6 @@
     "rejectionReason": null,
     "failureReason": null
   },
-  "thumbnail": "failed: POST /upload/youtube/v3/thumbnails/set -> HTTP 403 forbidden"
+  "thumbnail": "failed: POST /upload/youtube/v3/thumbnails/set -> HTTP 403 forbidden",
+  "thumbnail_hint": "YouTube reports phone verification as available but not done"
 }
