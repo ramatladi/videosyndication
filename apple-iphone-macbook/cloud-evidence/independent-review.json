@@ -2,61 +2,19 @@
   "results": {},
   "errors": {
     "audio": {
-      "status": 403,
-      "body": "error code: 1010\n",
-      "headers": {
-        "Date": "Fri, 01 Jan 2027 11:17:27 GMT",
-        "Content-Type": "text/plain; charset=UTF-8",
-        "Content-Length": "17",
-        "Connection": "close",
-        "Cache-Control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
-        "Expires": "Thu, 01 Jan 1970 00:00:01 GMT",
-        "Referrer-Policy": "same-origin",
-        "X-Frame-Options": "SAMEORIGIN",
-        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://b.nel.cloudflare.com/report?s=v2%3A4mn5vpzbL5LNew3kXGLZoJ5f2JicRfpuHP1AHwqnvkCCS9kr%2Bctyo5FaGrxieavpk4DUXuhmPLpCYzeePOeZ4I8EhVmP3RJOl5Ht95%2FWFJow4c4JYr%2BXyUwKKDGuiuXmSPkH175U7uFEww6YGPfTWIUjUdPk%2FGqxAY%2FeRHGcLPvt7Ig%3D\"}]}",
-        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
-        "Server": "cloudflare",
-        "CF-RAY": "a7311e1bedc7c792-IAD",
-        "alt-svc": "h3=\":443\"; ma=86400"
-      }
+      "returncode": 22,
+      "body": "error code: 1101\n",
+      "error": "curl: (22) The requested URL returned error: 500\n"
     },
     "video0": {
-      "status": 403,
-      "body": "error code: 1010\n",
-      "headers": {
-        "Date": "Fri, 01 Jan 2027 11:17:27 GMT",
-        "Content-Type": "text/plain; charset=UTF-8",
-        "Content-Length": "17",
-        "Connection": "close",
-        "Cache-Control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
-        "Expires": "Thu, 01 Jan 1970 00:00:01 GMT",
-        "Referrer-Policy": "same-origin",
-        "X-Frame-Options": "SAMEORIGIN",
-        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://b.nel.cloudflare.com/report?s=v2%3AveTJJR0QRWm4RKd%2BgG%2FvOdabtsBm54V5yNecy3dDDPcinbV51vnHpdQkym7wb6wsRd8De1RIusgwA9i4nDFS84XHFzUr4S5WVqfczRo5LeUtk%2FyakEvb6oRYHSXWMCAATrxbP%2F7BwPOKvypb%2FeczQFnnOrFrCqMbry2FQG%2F%2FMoXAfmY%3D\"}]}",
-        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
-        "Server": "cloudflare",
-        "CF-RAY": "a7311e1c1f775ae7-IAD",
-        "alt-svc": "h3=\":443\"; ma=86400"
-      }
+      "returncode": 22,
+      "body": "error code: 1101\n",
+      "error": "curl: (22) The requested URL returned error: 500\n"
     },
     "video1": {
-      "status": 403,
-      "body": "error code: 1010\n",
-      "headers": {
-        "Date": "Fri, 01 Jan 2027 11:17:27 GMT",
-        "Content-Type": "text/plain; charset=UTF-8",
-        "Content-Length": "17",
-        "Connection": "close",
-        "Cache-Control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
-        "Expires": "Thu, 01 Jan 1970 00:00:01 GMT",
-        "Referrer-Policy": "same-origin",
-        "X-Frame-Options": "SAMEORIGIN",
-        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://b.nel.cloudflare.com/report?s=v2%3ALfANZjE8Ras%2B4EyiUdoj2zeRUpQrJ2A0vGrSXdQd0nOSqlVsldfJifbVtWDDN7bipZ55geeublKiBrDJ%2F4E1zUfA7l2X8q1Cbqgs4AP7jFmzeNWdU7Bo2MCpgLbagyBiEDd3SgeC6JKX1zFd2Peukyr5r1Dw%2FDjjRfbvZTFLLx%2FdquI%3D\"}]}",
-        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
-        "Server": "cloudflare",
-        "CF-RAY": "a7311e1c4eb37fbe-IAD",
-        "alt-svc": "h3=\":443\"; ma=86400"
-      }
+      "returncode": 22,
+      "body": "error code: 1101\n",
+      "error": "curl: (22) The requested URL returned error: 500\n"
     }
   }
 }
