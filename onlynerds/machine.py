@@ -6,6 +6,7 @@ ball [radius], spring [radius,length,coils], cage [radius,depth,wires],
 rows [front radius,back radius,length,rows] (a drum of blade rows: compressor or turbine), shell [front radius,back radius,length] (an open tube: duct or nozzle). "at" = its place when assembled, "out" = how far it moves when taken out, "step" = its turn.
 Optional "label_at": [dx,dy,dz], where its name sits beside the part ("label_final": true: beside where it ends up;
 "label_wait": true: only once it has arrived; "label_color": its colour); default above or below it, white.
+Machine keys: "title", "source", "scale", "camera", optional "note_y" (height of the bottom note, share of frame; default 0.835).
 Real order of assembly, real gear ratios (spin) and real proportions, or a note on screen that says otherwise."""
 import json, math
 from functools import lru_cache
@@ -116,7 +117,8 @@ def _scene(R, t, dur, p, how):
         o = part(R, q, move, turn, dim); last = i >= len(c) - 1; gone = 0 if last else ease((t - c[i + 1] - .2) / .6); show = {"apart": g * (1 - gone), "together": 0, "run": 0, "part": 0}[how] if not foc else (ease((t - .5) / .8) if q["name"] in foc else 0)
         if show > .02 and q.get("label_at"): _label_at(R, q, o, show); continue
         if show > .02 and q["shape"]: r = q["size"][0] if q["shape"] != "box" else q["size"][1] / 2; sg = -1 if n_ % 2 or q["shape"] == "box" else 1; h = sg * (max(r, .3) + .45 + .42 * (n_ // 2 % 2)); R.line(o + [0, sg * r, 0], o + [0, h - sg * .12, 0], "white", .012, .7 * show); R.label(o + [0, h, 0], q["name"], "white", .028, show)
-    note = next((q["note"] for q in Q if q["name"] in foc), "") if how == "part" else p.get("note", ""); R.screen_text(note, .5, .835, .042, "amber", ease((t - .4) / .8)); R.screen_text(m.get("scale", ""), .5, .882, .028, "grey", 1); R.fit_box = (.05, .11, .95, .79)
+    note = next((q["note"] for q in Q if q["name"] in foc), "") if how == "part" else p.get("note", ""); ny = m.get("note_y"); y0, y1, fb = (ny, ny + .042, ny - .045) if ny else (.835, .882, .79)   # "note_y" (opt-in): move the notes up
+    R.screen_text(note, .5, y0, .042, "amber", ease((t - .4) / .8)); R.screen_text(m.get("scale", ""), .5, y1, .028, "grey", 1); R.fit_box = (.05, .11, .95, fb)
 
 
 def s_apart(R, t, dur, p):

@@ -128,11 +128,11 @@ def s_amoc_globe(R, t, dur, p):
     ea = grow(t, a[5], 0.5)
     _tag(R, eu, eu + np.array([0.35, -0.45, 0.2]), "Western Europe", "white", 0.03, ea)
     _note(R, "helps keep its climate relatively mild", 0.255, 0.028, "white", ea)
-    na = 1 - grow(t, a[1], 0.5)
+    na = 1 - grow(t, a[1] - 0.3, 0.3)          # the opening notes are gone before the title comes in
     _note(R, "warning signs disagree", 0.145, 0.05, "amber", na, "Bold")
     _note(R, "in 4 climate models", 0.2, 0.036, "white", na)
     _note(R, "4 ways to measure resilience, tested", 0.245, 0.03, "cyan", na * grow(t, a[0], 0.25))
-    ta = grow(t, a[1], 0.5)
+    ta = grow(t, a[1], 0.35)
     _note(R, "AMOC", 0.15, 0.06, "white", ta, "Bold")
     _note(R, "Atlantic Meridional Overturning Circulation", 0.21, 0.028, "cyan", grow(t, a[2], 0.5))
     _note(R, "schematic, not to scale", 0.748, 0.026, "grey", 0.9)
@@ -180,7 +180,7 @@ def s_amoc_pressures(R, t, dur, p):
     _note(R, "past climate records: rapid shifts", 0.15, 0.034, "white", pa)
     sa = grow(t, a[5], 0.6)
     _note(R, "strong  \u21c4  weak or collapsed", 0.2, 0.04, "cyan", sa, "Bold")
-    _note(R, "believed to be switches between these", 0.245, 0.026, "grey", sa)
+    _note(R, "believed to be switches between these", 0.248, 0.03, "white", sa)
     _note(R, "schematic, not to scale", 0.735, 0.026, "grey", 0.9)
     R.fit_box = (0.06, 0.29, 0.84, 0.715)
 
@@ -253,7 +253,7 @@ def s_amoc_valley(R, t, dur, p):
     really rolls (damped run, computed). "Illustration only, not study data" on screen throughout. At "at"[0] the ball is tagged "the
     current's state"; at "at"[1] "4 meanings of resilience"; then one by one, each with its line in the list: at "at"[2] small nudges,
     the ball wobbles and settles ("1 local resilience: shrugs off small nudges"); at "at"[3] one big push up the slope, the ball rolls back
-    and a timer runs until it settles ("2 convergence time: how long to settle"); at "at"[4] starting points across the ground, green where
+    and a "settling time" bar with no values fills until it settles ("2 convergence time: how long to settle"); at "at"[4] starting points across the ground, green where
     a run from rest rolls back into the valley, grey beyond the rim ("3 basin volume: share that rolls back"); at "at"[5] a dashed arrow
     from the ball to the rim ("4 minimal critical shock: smallest shove over the rim"), never applied. The valley never flattens and the
     ball never leaves it."""
@@ -265,7 +265,7 @@ def s_amoc_valley(R, t, dur, p):
     xb = float(np.interp(t, np.arange(len(_ball_path(dur, a[2], a[3], a[4]))) / 240, _ball_path(dur, a[2], a[3], a[4])))
     ball = _pt(xb, 0, 0.16)
     R.sphere(ball, 0.16, "amber", 1.0, glow=True)
-    _tag(R, ball + np.array([0, 0.17, 0]), ball + np.array([-0.55, 0.85, 0.2]), "the current's state", "amber", 0.03,
+    _tag(R, ball + np.array([0, 0.17, 0]), ball + np.array([0.4, 0.8, 0.2]), "the current's state", "amber", 0.03,
          grow(t, a[0], 0.5) * (1 - grow(t, a[2], 0.5)))
     # 1: small nudges (drawn as short taps when they happen)
     for i in range(12):
@@ -285,8 +285,14 @@ def s_amoc_valley(R, t, dur, p):
         i0 = int((a[3] + 0.15) * 240)
         settled = next((i for i in range(i0 + 240, len(xp)) if np.abs(xp[i:i + 240] - X_MIN).max() < 0.02), len(xp) - 1)
         el = min(t, settled / 240) - (a[3] + 0.15)
-        if el > 0:
-            R.label(_pt(-1.5, 0, 0.5), f"settling: {el:.1f} s", "pink", 0.03, 1 - grow(t, a[4], 0.6))
+        if el > 0:     # a bar with no values: it fills while the ball settles and stops when it has
+            fa = 1 - grow(t, a[4], 0.6)
+            u = min(1.0, el / max(0.1, settled / 240 - (a[3] + 0.15)))
+            x0, x1, yb = -0.75, 0.35, 0.95
+            R.label((-0.2, yb + 0.2, 0), "settling time", "pink", 0.03, fa)
+            R.polyline([(x0, yb - 0.05, 0), (x1, yb - 0.05, 0), (x1, yb + 0.05, 0), (x0, yb + 0.05, 0)], "pink", 0.008, 0.8 * fa, closed=True)
+            R.poly([(x0, yb - 0.04, 0.001), (x0 + (x1 - x0) * u, yb - 0.04, 0.001), (x0 + (x1 - x0) * u, yb + 0.04, 0.001), (x0, yb + 0.04, 0.001)],
+                   "pink", fa, shade=False)
     # 3: basin of starting points
     ba = grow(t, a[4], 0.8)
     if ba > 0:
@@ -475,7 +481,7 @@ def s_amoc_chain(R, t, dur, p):
         R.arrow((0, ya + (yb - ya) * 0.85, 0), (0, yb, 0), "amber", 0.035, al, head=0.16)
     _note(R, "harder to carry conclusions", 0.15, 0.036, "amber", grow(t, a[0], 0.5), "Bold")
     _note(R, "4 models, no real-ocean data", 0.2, 0.034, "white", grow(t, a[1], 0.5))
-    _note(R, "preprint", 0.245, 0.028, "grey", grow(t, a[2], 0.5))
+    _note(R, "preprint", 0.248, 0.032, "white", grow(t, a[2], 0.5))
     _note(R, "does not say whether a collapse is coming", 0.69, 0.028, "white", grow(t, a[3], 0.5))
     _note(R, "spotting one early: maybe harder than hoped", 0.735, 0.028, "amber", grow(t, a[4], 0.5))
     R.fit_box = (0.06, 0.275, 0.84, 0.665)

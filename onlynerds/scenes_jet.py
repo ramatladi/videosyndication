@@ -16,7 +16,7 @@ import machine
 
 SCENES = {}
 ease, grow = N.ease, N.grow
-BOX = (0.05, 0.215, 0.95, 0.865)   # clear of the pill at the top (0.16) and the note at the bottom (0.9)
+BOX = (0.05, 0.215, 0.95, 0.805)   # clear of the pill at the top (0.16) and the note at the bottom (0.84, inside the safe area)
 FAN, CORE, BURN, BYP, AIR = "green", "violet", "orange", "cyan", "white"
 HOT = (0.98, 0.45, 0.09)
 
@@ -51,7 +51,7 @@ def _pill(R, text, y, a, color="white", size=0.032, x=0.5):
     R.screen_text(text, x, y, size, color, a, pill=True, weight="SemiBold")
 
 
-def _note(R, text="illustration, not to scale", y=0.9, a=1.0):
+def _note(R, text="illustration, not to scale", y=0.84, a=1.0):
     R.screen_text(text, 0.5, y, 0.026, "grey", a, pill=True, weight="SemiBold")
 
 
@@ -431,8 +431,8 @@ def s_jet_burn(R, t, dur, p):
 # ------------------------------------------------------------------ 7. spin
 def s_jet_turbine(R, t, dur, p):
     """Step four, the turbine (illustration, not to scale): the core of the section is lit; hot gas (orange) rushes through the core
-    turbine rows, which light and spin; a glowing pulse runs forward along the outer shaft from the turbine to the compressor, which
-    lights and turns: 'takes energy from the hot flow' and 'turns the compressor'; then 'the engine keeps itself spinning'.
+    turbine rows, which light and spin; 'turbine takes energy from the hot flow'; a glowing pulse runs forward along the outer shaft to
+    the compressor, which lights and turns: 'shaft carries it to the compressor'; then 'the engine keeps itself spinning'.
     "at": [turbine, hot gas, spins, takes energy, turn the compressor, keeps itself spinning]."""
     T = _T(p, dur, (0.08, 0.18, 0.3, 0.5, 0.64, 0.86))
     _cam(R, t, target=(0.2, 0.0, 0), dist=7.6)
@@ -449,8 +449,8 @@ def s_jet_turbine(R, t, dur, p):
         for s in (1, -1):
             R.sphere((x, s * 0.125, 0.03), 0.07, "amber", en, glow=True)
     _tag(R, (XH[0] + 0.1, 0.62, 0.05), (XH[0] + 0.7, RN + 0.95, 0), "turbine: spun by the hot gas", CORE, ht, 0.028)
-    _tag(R, (0.0, -0.13, 0.05), (0.3, -RN - 0.75, 0), "shaft: takes energy from the hot flow", "amber", en, 0.028)
-    _tag(R, (-0.75, 0.125, 0.05), (-1.9, RN + 0.95, 0), "turns the compressor", CORE, cp, 0.028)
+    _tag(R, (XH[1] - 0.05, -0.55, 0.05), (0.9, -RN - 0.75, 0), "turbine takes energy from the hot flow", CORE, en, 0.028)
+    _tag(R, (-0.75, 0.125, 0.05), (-1.9, RN + 0.95, 0), "shaft carries it to the compressor", "amber", cp, 0.028)
     _pill(R, "the engine keeps itself spinning", 0.16, grow(t, T[5], 0.5))
     _note(R)
 
@@ -531,11 +531,11 @@ def s_jet_bypass(R, t, dur, p):
     _pill(R, "bypass ratio = air around the core ÷ air through it", 0.16, grow(t, T[3], 0.5) * (1 - grow(t, T[4] - 0.2, 0.3)), "white", 0.03)
     fu = grow(t, T[4], 0.5)
     if fu > 0.01:   # a small gauge: core fuel with and without the fan, nearly the same
-        gx, gy = XN - 0.4, -RN - 0.3
+        gx, gy = XN - 0.6, -RN + 0.05
         for k, (name, v) in enumerate((("fuel, no fan", 0.62), ("fuel, with fan", 0.64))):
-            y = gy - 0.34 * k
+            y = gy - 0.6 * k
             R.poly([(gx, y - 0.08, 0), (gx + 1.2 * v, y - 0.08, 0), (gx + 1.2 * v, y + 0.08, 0), (gx, y + 0.08, 0)], "amber", 0.85 * fu, shade=False)
-            R.label((gx + 1.2 * v + 0.7, y, 0), name, "amber", 0.022, fu)
+            R.label((gx + 1.2 * v + 0.9, y, 0), name, "amber", 0.027, fu)
         _pill(R, "core fuel: nearly the same", 0.16, fu * (1 - grow(t, T[6] - 0.2, 0.3)), "amber", 0.03)
     ma = grow(t, T[5], 0.8)
     R.arrow((XN + 0.3, RN + 0.45, 0), (XN + 0.3 + 1.4 * ma, RN + 0.45, 0), BYP, 0.08, ma, 0.3)
