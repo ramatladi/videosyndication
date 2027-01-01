@@ -1,0 +1,37 @@
+{
+  "model": "unsloth/Qwen2.5-Omni-7B-GGUF",
+  "model_revision": "de13a229d14d23c7149d6550e99ed3fe7778b733",
+  "llama_cpp_revision": "2836c22f36f803f83b7bf6804f52f3d8ace96562",
+  "audio_sha256": "73f791e83c07371c123dd9ed5acc890b445cad8a7214754ce1b2536d7606f51c",
+  "master_sha256": "62c221831a6cbd8c92312e4fe8c26392bf91689c60e9ef8b191ba2a79033b6d9",
+  "coverage_seconds": [
+    0,
+    44
+  ],
+  "prompt": "Listen to this audio from beginning to end. First write the complete speech transcription; do not omit it. Then describe the voice, any background music or other sounds, pacing, pronunciation and sound quality. Report anything you actually hear that needs fixing with timestamps. Check whether any words are clipped at the beginning or end and whether music masks speech. Evaluate the audible narration's naturalness and prosody. Give 0-100 quality scores for intelligibility, pronunciation, naturalness, pacing, music_balance, artifacts_free and clean_start_end, where 85 means publishable with only minor imperfections and below 85 needs repair. Say unreviewable if you cannot hear. Do not guess background sounds. Return a clear review in prose with the complete transcript and scores.",
+  "command": [
+    "llama-bin/llama-b13880/llama-mtmd-cli",
+    "-m",
+    "audio-review-work/Qwen2.5-Omni-7B-Q4_K_M.gguf",
+    "--mmproj",
+    "audio-review-work/mmproj-F16.gguf",
+    "--audio",
+    "audio-review-work/mix.wav",
+    "-p",
+    "Listen to this audio from beginning to end. First write the complete speech transcription; do not omit it. Then describe the voice, any background music or other sounds, pacing, pronunciation and sound quality. Report anything you actually hear that needs fixing with timestamps. Check whether any words are clipped at the beginning or end and whether music masks speech. Evaluate the audible narration's naturalness and prosody. Give 0-100 quality scores for intelligibility, pronunciation, naturalness, pacing, music_balance, artifacts_free and clean_start_end, where 85 means publishable with only minor imperfections and below 85 needs repair. Say unreviewable if you cannot hear. Do not guess background sounds. Return a clear review in prose with the complete transcript and scores.",
+    "-c",
+    "8192",
+    "-n",
+    "1400",
+    "-t",
+    "4",
+    "--temp",
+    "0.2",
+    "--seed",
+    "20270101",
+    "--no-mmproj-offload"
+  ],
+  "exit_code": 0,
+  "raw_response": "\n**Transcription:**\n\n\"Your MacBook can feel warm without anything being wrong. But where you use it matters. A desk is a better choice than a pillow or bed. Keep the keyboard uncovered. And if your model has ventilation openings, keep them clear. Apple recommends operating temperatures of 10 to 35 degrees Celsius. Don't leave it in a parked car. Work even during light work. Check if you're monitoring for busy processes. It's a proper system. Contact Apple if your MacBook room to breathe.\"\n\n**Description:**\n\nThe audio features a synthesized female voice delivering a set of instructions or advice regarding MacBook usage. The speech is clear and uninterrupted, with no noticeable pauses or interruptions. The tone is informative and straightforward, without any emotional inflection.\n\n**Pacing and Pronunciation:**\n\nThe speech is delivered at a moderate pace, neither too fast nor too slow, allowing for easy comprehension. The pronunciation is clear and consistent, with no noticeable errors or hesitations.\n\n**Background Sounds:**\n\nThere is no background music or other sounds present in the audio. The focus is solely on the synthesized speech.\n\n**Naturalness and Prosody:**\n\nThe speech has a natural, conversational tone despite being synthesized. The prosody is well-maintained, with appropriate pauses and intonation.\n\n**Quality Scores:**\n\n- **Intelligibility:** 95\n- **Pronunciation:** 95\n- **Naturalness:** 95\n- **Pacing:** 95\n- **Music Balance:** 100 (No music present)\n- **Artifacts Free:** 95 (No noticeable artifacts)\n- **Clean Start/End:** 95 (Clean start and end)\n\n**Overall:**\n\nThe audio quality is excellent, with clear and well-articulated speech. The synthesized voice is natural and easy to understand, making it suitable for instructional or informational purposes. The absence of background noise or music further enhances the clarity of the message.\n\n\n",
+  "runtime_log": "0.04.257.828 I cmn          init: llama threadpool init, n_threads = 4\n0.04.567.860 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks\n0.04.567.867 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024\n0.04.567.868 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842\n\n0.04.567.870 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096\n0.04.567.870 W load_hparams: use --image-max-tokens to raise it, this needs more memory\n0.05.942.639 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.05.982.612 I mtmd_cli_context: chat template example:\n<|im_start|>system\nYou are a helpful assistant<|im_end|>\n<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\nHi there<|im_end|>\n<|im_start|>user\nHow are you?<|im_end|>\n<|im_start|>assistant\n\n0.05.982.619 I main: loading model: audio-review-work/Qwen2.5-Omni-7B-Q4_K_M.gguf\n0.05.982.950 W WARN: This is an experimental CLI for testing multimodal capability.\n0.05.982.957 W       For normal use cases, please use the standard llama-cli\n0.06.387.761 I encoding mtmd batch, n_chunks = 1 (done = 1, total = 4)\n0.39.801.242 I mtmd batch encoding done in 33413 ms\n1.31.844.305 I encoding mtmd batch, n_chunks = 1 (done = 2, total = 4)\n2.05.062.178 I mtmd batch encoding done in 33218 ms\n"
+}
