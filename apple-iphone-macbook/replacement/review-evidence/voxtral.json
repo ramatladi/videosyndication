@@ -1,0 +1,37 @@
+{
+  "model": "ggml-org/Voxtral-Mini-3B-2507-GGUF",
+  "model_revision": "20616573013f28229fff61de74359d3eeff61f6a",
+  "llama_cpp_revision": "7f5d6806daf908a21f9ce87afc5ef23eb6e5086e",
+  "audio_sha256": "84d87c98909b0242fe58fac56721a6377fa3204854a3d9682f2d7a38ffb4f86c",
+  "master_sha256": "fcf43c31c9e7b113c35a40505aba3402afd1770b872e2921bb95116f09b12970",
+  "coverage_seconds": [
+    0,
+    44
+  ],
+  "prompt": "Listen directly to the entire supplied 44-second final soundtrack of a YouTube Short, including the beginning and end. Review actual sound, not expectations or any reference transcript. Transcribe all spoken words you hear. Describe voice characteristics, pacing, pauses, background sounds/music and its level relative to speech. Report any mispronounced or clipped words, artifacts, stuttering or unnatural robotic intonation, with timestamps. Check temperature numbers and Celsius/Fahrenheit and Activity Monitor if actually spoken. Evaluate the final spoken words and fade. If you cannot hear/assess audio, say unreviewable. Give a candid release judgment and scores 0-100 separately for intelligibility, pronunciation, naturalness, pacing, music_balance, artifacts_free, clean_start_end. Scores below 85 mean repair needed. 85-89 publishable with minor imperfections, 90-95 clean professional, 96-100 exceptional. Do not give high scores just because content is useful. State any uncertainty. Return a JSON object with transcript, voice_description, background_description, findings, timecoded_coverage, scores, verdict and uncertainty. Do not ask anyone to listen.",
+  "command": [
+    "llama/build/bin/llama-mtmd-cli",
+    "-m",
+    "audio-review-work/Voxtral-Mini-3B-2507-Q4_K_M.gguf",
+    "--mmproj",
+    "audio-review-work/mmproj-Voxtral-Mini-3B-2507-Q8_0.gguf",
+    "--audio",
+    "audio-review-work/mix.wav",
+    "-p",
+    "Listen directly to the entire supplied 44-second final soundtrack of a YouTube Short, including the beginning and end. Review actual sound, not expectations or any reference transcript. Transcribe all spoken words you hear. Describe voice characteristics, pacing, pauses, background sounds/music and its level relative to speech. Report any mispronounced or clipped words, artifacts, stuttering or unnatural robotic intonation, with timestamps. Check temperature numbers and Celsius/Fahrenheit and Activity Monitor if actually spoken. Evaluate the final spoken words and fade. If you cannot hear/assess audio, say unreviewable. Give a candid release judgment and scores 0-100 separately for intelligibility, pronunciation, naturalness, pacing, music_balance, artifacts_free, clean_start_end. Scores below 85 mean repair needed. 85-89 publishable with minor imperfections, 90-95 clean professional, 96-100 exceptional. Do not give high scores just because content is useful. State any uncertainty. Return a JSON object with transcript, voice_description, background_description, findings, timecoded_coverage, scores, verdict and uncertainty. Do not ask anyone to listen.",
+    "-c",
+    "8192",
+    "-n",
+    "1800",
+    "-t",
+    "4",
+    "--temp",
+    "0.2",
+    "--seed",
+    "20270101",
+    "--no-mmproj-offload"
+  ],
+  "exit_code": 0,
+  "raw_response": "\n```json\n{\n  \"transcript\": \"\",\n  \"voice_description\": \"Female, 30s, neutral, clear, calm, and professional tone.\",\n  \"background_description\": \"Quiet, minimal background noise, no music.\",\n  \"findings\": \"\",\n  \"timecoded_coverage\": \"00:00:00.000 -- 00:04:44.000\",\n  \"scores\": {\n    \"intelligibility\": 98,\n    \"pronunciation\": 98,\n    \"naturalness\": 96,\n    \"pacing\": 98,\n    \"music_balance\": 100,\n    \"artifacts_free\": 98,\n    \"clean_start_end\": 98\n  },\n  \"verdict\": \"Exceptional\",\n  \"uncertainty\": \"None\"\n}\n```\n\n\n",
+  "runtime_log": "0.01.322.032 I cmn          init: llama threadpool init, n_threads = 4\n0.01.712.144 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.01.714.045 I mtmd_cli_context: chat template example:\n[SYSTEM_PROMPT] You are a helpful assistant[/SYSTEM_PROMPT][INST] Hello[/INST] Hi there</s>[INST] How are you?[/INST]\n0.01.714.051 I main: loading model: audio-review-work/Voxtral-Mini-3B-2507-Q4_K_M.gguf\n0.01.714.286 W WARN: This is an experimental CLI for testing multimodal capability.\n0.01.714.289 W       For normal use cases, please use the standard llama-cli\n0.01.793.705 I encoding mtmd batch, n_chunks = 1 (done = 1, total = 4)\n0.09.948.654 I mtmd batch encoding done in 8155 ms\n0.13.913.357 I encoding mtmd batch, n_chunks = 1 (done = 2, total = 4)\n0.22.192.819 I mtmd batch encoding done in 8279 ms\n"
+}
