@@ -5,6 +5,7 @@ for name in ['audio','video0','video1']:
  try:
   req=urllib.request.Request('https://apple-channel-stage.ramatladi-mphela.workers.dev/qa/'+name,method='POST')
   with urllib.request.urlopen(req,timeout=600) as r:results[name]=json.load(r)
+ except urllib.error.HTTPError as e:errors[name]={'status':e.code,'body':e.read(4000).decode(errors='replace'),'headers':dict(e.headers)}
  except Exception as e:errors[name]=str(e)
 (root/'independent-review.json').write_text(json.dumps(dict(results=results,errors=errors),indent=2))
 # Store actual cloud reviewer evidence regardless of pass/fail, without altering approval tables.
