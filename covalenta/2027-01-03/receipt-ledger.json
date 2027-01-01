@@ -1,24 +1,27 @@
 {
- "date": "2027-01-03",
- "timezone": "Africa/Johannesburg",
- "items": [
-  {
-   "channel": "@CovalentaGlobal",
-   "time": "15:30",
-   "format": "short",
-   "status": "staged",
-   "title": "How to Write an Invoice That Gets Paid Faster #shorts",
-   "manifest_slug": "cov-2027-01-03-short",
-   "media_sha256": "98a9b42a754e4710f787d53d10e7b0b505a489fbf8bcfe308defb43f4dff95c3"
-  },
-  {
-   "channel": "@CovalentaGlobal",
-   "time": "19:30",
-   "format": "video",
-   "status": "staged",
-   "title": "Scope Creep: What to Do When a Customer Wants Free Extras",
-   "manifest_slug": "cov-2027-01-03-video",
-   "media_sha256": "ad843070a468b765aa5d1009ede474c7af04cae3f3a8fdb8d735cddacfff92fb"
-  }
- ]
+  "date": "2027-01-03",
+  "timezone": "Africa/Johannesburg",
+  "items": [
+    {
+      "channel": "@CovalentaGlobal",
+      "time": "15:30",
+      "format": "short",
+      "status": "youtube_scheduled",
+      "title": "How to Write an Invoice That Gets Paid Faster #shorts",
+      "manifest_slug": "cov-2027-01-03-short",
+      "media_sha256": "98a9b42a754e4710f787d53d10e7b0b505a489fbf8bcfe308defb43f4dff95c3",
+      "youtube_id": "CcRaU1fJJ84",
+      "publish_at": "2027-01-03T13:30:00Z"
+    },
+    {
+      "channel": "@CovalentaGlobal",
+      "time": "19:30",
+      "format": "video",
+      "status": "staged",
+      "title": "Scope Creep: What to Do When a Customer Wants Free Extras",
+      "manifest_slug": "cov-2027-01-03-video",
+      "media_sha256": "ad843070a468b765aa5d1009ede474c7af04cae3f3a8fdb8d735cddacfff92fb"
+    }
+  ],
+  "youtube_ids_recorded": 1
 }
