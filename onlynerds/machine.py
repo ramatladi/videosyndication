@@ -117,7 +117,7 @@ def _scene(R, t, dur, p, how):
         o = part(R, q, move, turn, dim); last = i >= len(c) - 1; gone = 0 if last else ease((t - c[i + 1] - .2) / .6); show = {"apart": g * (1 - gone), "together": 0, "run": 0, "part": 0}[how] if not foc else (ease((t - .5) / .8) if q["name"] in foc else 0)
         if show > .02 and q.get("label_at"): _label_at(R, q, o, show); continue
         if show > .02 and q["shape"]: r = q["size"][0] if q["shape"] != "box" else q["size"][1] / 2; sg = -1 if n_ % 2 or q["shape"] == "box" else 1; h = sg * (max(r, .3) + .45 + .42 * (n_ // 2 % 2)); R.line(o + [0, sg * r, 0], o + [0, h - sg * .12, 0], "white", .012, .7 * show); R.label(o + [0, h, 0], q["name"], "white", .028, show)
-    note = next((q["note"] for q in Q if q["name"] in foc), "") if how == "part" else p.get("note", ""); ny = m.get("note_y"); y0, y1, fb = (ny, ny + .042, ny - .045) if ny else (.835, .882, .79)   # "note_y" (opt-in): move the notes up
+    note = next((q["note"] for q in Q if q["name"] in foc), "") if how == "part" else p.get("note", ""); ny = m.get("note_y"); y0, y1, fb = (ny, ny + .056, ny - .045) if ny else (.835, .882, .79)   # "note_y" (opt-in): move the notes up
     R.screen_text(note, .5, y0, .042, "amber", ease((t - .4) / .8)); R.screen_text(m.get("scale", ""), .5, y1, .028, "grey", 1); R.fit_box = (.05, .11, .95, fb)
 
 

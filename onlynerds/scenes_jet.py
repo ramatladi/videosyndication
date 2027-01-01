@@ -16,7 +16,7 @@ import machine
 
 SCENES = {}
 ease, grow = N.ease, N.grow
-BOX = (0.05, 0.215, 0.95, 0.805)   # clear of the pill at the top (0.16) and the note at the bottom (0.84, inside the safe area)
+BOX = (0.05, 0.215, 0.95, 0.775)   # clear of the pill at the top (0.16) and the note at the bottom (0.84, inside the safe area)
 FAN, CORE, BURN, BYP, AIR = "green", "violet", "orange", "cyan", "white"
 HOT = (0.98, 0.45, 0.09)
 
@@ -264,7 +264,7 @@ def s_jet_hero(R, t, dur, p):
 # ------------------------------------------------------------------ 2. what it does
 def s_jet_flow(R, t, dur, p):
     """The schematic section (illustration, not to scale) with air flowing through: 'a turbofan' label, a big arrow of air pushed
-    backward, then an arrow of the plane pushed forward, the pill 'Newton's third law', and 'push on the air / the air pushes back'.
+    backward, then an arrow of the plane pushed forward, the pill 'Newton's third law', which becomes 'Newton's third law: push on the air, the air pushes back'.
     "at": [turbofan, push air backward, plane forward, third law, air pushes back]."""
     T = _T(p, dur, (0.12, 0.35, 0.5, 0.62, 0.85))
     _cam(R, t, target=(0.1, 0.0, 0))
@@ -277,8 +277,8 @@ def s_jet_flow(R, t, dur, p):
     h = grow(t, T[2], 0.8)
     R.arrow((XI + 0.6, -RN - 0.55, 0), (XI + 0.6 - 1.2 * h, -RN - 0.55, 0), "amber", 0.05, h, 0.25)
     R.label((XI - 0.1, -RN - 0.95, 0), "plane pushed forward", "amber", 0.028, h)
-    _pill(R, "Newton's third law", 0.16, grow(t, T[3], 0.5))
-    R.label((0.0, -RN - 0.95, 0), "push on the air, the air pushes back", "white", 0.026, grow(t, T[4], 0.5))
+    _pill(R, "Newton's third law", 0.16, grow(t, T[3], 0.5) * (1 - grow(t, T[4] - 0.3, 0.3)))
+    _pill(R, "Newton's third law: push on the air, the air pushes back", 0.16, grow(t, T[4], 0.5))
     _note(R)
 
 
@@ -475,7 +475,7 @@ def s_jet_spools(R, t, dur, p):
     _tag(R, (XH[0] + 0.1, 0.55, 0.05), (XH[0] + 1.75, RN + 0.5, 0), "core turbine turns the compressor", CORE, a1, 0.026)
     _tag(R, (0.65, 0.125, 0.05), (-2.4, RN + 0.8, 0), "outer hollow shaft", CORE, a1, 0.026)
     _tag(R, (XL[1] - 0.2, -0.7, 0.05), (XL[1] + 0.6, -RN - 0.8, 0), "fan turbine, further back, turns the fan", FAN, a2, 0.026)
-    _tag(R, (-1.85, 0.0, 0.05), (-2.2, -RN - 0.8, 0), "inner shaft runs through it", FAN, th, 0.026)
+    _tag(R, (-1.85, 0.0, 0.05), (-2.6, -RN - 0.8, 0), "inner shaft runs through it", FAN, th, 0.026)
     _note(R)
 
 
@@ -531,11 +531,11 @@ def s_jet_bypass(R, t, dur, p):
     _pill(R, "bypass ratio = air around the core ÷ air through it", 0.16, grow(t, T[3], 0.5) * (1 - grow(t, T[4] - 0.2, 0.3)), "white", 0.03)
     fu = grow(t, T[4], 0.5)
     if fu > 0.01:   # a small gauge: core fuel with and without the fan, nearly the same
-        gx, gy = XN - 0.6, -RN + 0.05
+        gx, gy = XN - 0.5, -1.1
         for k, (name, v) in enumerate((("fuel, no fan", 0.62), ("fuel, with fan", 0.64))):
-            y = gy - 0.6 * k
+            y = gy - 0.68 * k
             R.poly([(gx, y - 0.08, 0), (gx + 1.2 * v, y - 0.08, 0), (gx + 1.2 * v, y + 0.08, 0), (gx, y + 0.08, 0)], "amber", 0.85 * fu, shade=False)
-            R.label((gx + 1.2 * v + 0.9, y, 0), name, "amber", 0.027, fu)
+            R.label((gx + 1.2 * v + 1.4, y, 0), name, "amber", 0.027, fu)
         _pill(R, "core fuel: nearly the same", 0.16, fu * (1 - grow(t, T[6] - 0.2, 0.3)), "amber", 0.03)
     ma = grow(t, T[5], 0.8)
     R.arrow((XN + 0.3, RN + 0.45, 0), (XN + 0.3 + 1.4 * ma, RN + 0.45, 0), BYP, 0.08, ma, 0.3)
