@@ -40,7 +40,7 @@
     "slug": "aip-2027-01-01-short-cool-macbook",
     "title": "MacBook Running Warm? Start With This #Shorts",
     "status": "rendered; HELD, not approved, queued or published",
-    "consent": "Dedicated grant apple_iphone_macbook_youtube absent on last check; owner consent pending.",
+    "consent": "Owner completed exact-channel consent; dedicated apple_iphone_macbook_youtube grant confirmed present in cloud D1 on 1 January 2027. No credential values were read or exposed.",
     "render_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53130316040",
     "audio_stems": "private R2 apple-iphone-macbook/production/2027-01-01; continuation .dat private",
     "review": "Visual review passed across 44 actual master frames at 1fps using @cf/cloudflare/clef-2, 55 criteria all pass probabilities>=0.8. Full1320-frame decode passed; no >=2s freezes. Direct audio review attempted on exact full AAC and overlapping PCM24 final-soundtrack windows with @cf/cloudflare/clef-omni; several cannot_assess/low-confidence responses. Audio/caption-sync gate NOT passed. Do not fabricate approval or ask owner for routine listening. Canonical PCM16 decoded final-soundtrack windows were also directly evaluated; results remain inconclusive, documented in independent-review3.json. No further model retries are running.",
@@ -58,12 +58,26 @@
       "worker": "apple-channel-stage",
       "status": "read-only receipt server; AI binding removed, no cron",
       "restore": "Only restore authorized audio review in the cloud from qa/reviewer-worker.js with AI and MEDIA bindings when a supported reviewer path is available. Do not rerun fixed launch renders as weekly content."
+    },
+    "silent_preview": {
+      "commit": "c6497d4a6f8f0b7174b7f86868e96f07bf9e5c78",
+      "sha256": "82a01059b4cc495e6851a3213479ee91a834a4f3634e2fab951ceec51e2ed2c1",
+      "status": "preview only; owner silent-format choice required",
+      "url": "https://apple-channel-stage.ramatladi-mphela.workers.dev/preview.mp4",
+      "frames_identical_to_reviewed_master": true,
+      "audio_streams": 0
+    },
+    "alternative_review_request": {
+      "model": "google/gemini-3.8-flash",
+      "status": "Connector rejected request before sending",
+      "reason": "Connector allows only Workers AI @cf models; third-party models are paid from Unified Billing credits and are not sent.",
+      "bypass_attempted": false
     }
   },
   "next_actions": [
     "Keep all work in GitHub/Cloudflare cloud; do not use owner Mac or Higgsfield",
     "Read cloud-evidence/independent-review.json and independent-review2.json and actual R2 receipts; preserve inconclusive audio results",
-    "After actual QA passes, save real exact-hash review evidence; verify dedicated channel grant exists without exposing token values",
+    "After actual QA passes, save real exact-hash review evidence; recheck the already-connected dedicated grant without exposing token values",
     "Only then insert exact immutable approved manifest and queue once. Check existing release row and YouTube inventory first; no duplicate after ambiguous send.",
     "Verify actual public processed YouTube receipt and thumbnail/cover outcome. Initial launch exact slug is additional to regular Saturday pair; other weekly rows stay limited one per format.",
     "Existing Saturday09:00Africa/Johannesburg dutyE remains enabled; no additional task or pause.",

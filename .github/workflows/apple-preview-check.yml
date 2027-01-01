@@ -1,0 +1,18 @@
+name: Apple silent preview delivery check
+on:
+  push:
+    branches: [apple-cloud-setup-20270101]
+    paths: ['.github/workflows/apple-preview-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check exact preview bytes and mobile playback range
+        run: |
+          curl --fail --silent --show-error --max-time 90 https://apple-channel-stage.ramatladi-mphela.workers.dev/preview.mp4 -o /tmp/aip-preview.mp4
+          echo '82a01059b4cc495e6851a3213479ee91a834a4f3634e2fab951ceec51e2ed2c1  /tmp/aip-preview.mp4' | sha256sum -c -
+          curl --fail --silent --show-error --max-time 90 -H 'Range: bytes=0-31' -D /tmp/aip-headers.txt https://apple-channel-stage.ramatladi-mphela.workers.dev/preview.mp4 -o /tmp/aip-range.bin
+          python3 -c "from pathlib import Path; assert Path('/tmp/aip-range.bin').stat().st_size == 32; assert '206' in Path('/tmp/aip-headers.txt').read_text().splitlines()[0]; print('Preview exact hash and range playback passed')"
