@@ -1,0 +1,101 @@
+{
+ "format": "short",
+ "audience": "university",
+ "date": "2027-01-01",
+ "rev": 1,
+ "subjects": [
+  "money",
+  "money"
+ ],
+ "title": "When a measure becomes a target",
+ "seo_title": "Goodhart's Law Explained: When a Measure Becomes a Target | Money Fact and Quiz",
+ "hook": "Did you know that when a measure becomes a target, it stops measuring well?",
+ "summary": "Money facts: Goodhart's law. The British economist Charles Goodhart set out the idea in 1975 while writing about UK monetary policy: a statistical pattern tends to break down once people use it as a control target. The best-known wording came from the anthropologist Marilyn Strathern in 1997. Then try a quick quiz question about Goodhart's law.",
+ "keywords": [
+  "Goodhart's law",
+  "Goodhart's law explained",
+  "when a measure becomes a target",
+  "Charles Goodhart",
+  "Marilyn Strathern",
+  "economics facts",
+  "money facts",
+  "university quiz",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2027-01-01/",
+ "sources": [
+  {
+   "name": "Wikipedia: Goodhart's law",
+   "url": "https://en.wikipedia.org/wiki/Goodhart%27s_law"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "stat",
+   "params": {
+    "value": "1975",
+    "label": "Goodhart's law"
+   },
+   "say": "This idea is called Goodhart's law. It is named after the British economist Charles Goodhart, who set it out in nineteen seventy-five, while writing about U K monetary policy."
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     3,
+     1
+    ],
+    "labels": [
+     "before it is a target",
+     "once it is a target"
+    ],
+    "hide_values": true,
+    "label": "how well it measures"
+   },
+   "say": "The law says that a statistical pattern tends to break down once people use it as a control target. When people chase the number itself, it stops showing what it was meant to show."
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "Goodhart, 1975",
+    "right": "Strathern, 1997",
+    "middle": "then",
+    "left_value": 1,
+    "right_value": 1,
+    "spread": 1.0,
+    "scale": 0.8
+   },
+   "say": "The best-known wording came later, in nineteen ninety-seven, from the anthropologist Marilyn Strathern. When a measure becomes a target, it ceases to be a good measure. Now, a quick question for you!"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Charles Goodhart first described Goodhart's law while writing about what?",
+    "options": [
+     "Football league tables",
+     "UK monetary policy",
+     "Hospital waiting lists",
+     "Crop yields in Kenya"
+    ],
+    "answer": 1
+   },
+   "say": "Charles Goodhart first described Goodhart's law while writing about what? Was it football league tables, U K monetary policy, hospital waiting lists, or crop yields in Kenya? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Charles Goodhart first described Goodhart's law while writing about what?",
+    "options": [
+     "Football league tables",
+     "UK monetary policy",
+     "Hospital waiting lists",
+     "Crop yields in Kenya"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is U K monetary policy. Goodhart set out the idea in a nineteen seventy-five article on monetary policy in the United Kingdom."
+  }
+ ]
+}

@@ -1,0 +1,316 @@
+{
+ "format": "long",
+ "audience": "high-school",
+ "date": "2027-01-01",
+ "rev": 1,
+ "subjects": [
+  "history",
+  "art",
+  "history",
+  "history",
+  "geography",
+  "art",
+  "history",
+  "history"
+ ],
+ "title": "January's two-faced god, Drakensberg rock art and 11 lost days",
+ "seo_title": "Why Is January Called January? Janus, Drakensberg Rock Art and Britain's 11 Lost Days",
+ "hook": "Why is January called January? Who painted thousands of pictures in the Drakensberg mountains? And why did Britain once skip eleven days? Three facts, then a five-question quiz!",
+ "summary": "History and art facts with a general knowledge quiz for New Year's Day: January is named after Janus, the two-faced Roman god of doors and gateways; the Maloti-Drakensberg Park, shared by South Africa and Lesotho, holds probably more than 35,000 rock paintings, made mostly by San people over about 4,000 years; and when Great Britain switched to the Gregorian calendar in 1752, 2 September was followed directly by 14 September. Then try a five-question quiz.",
+ "keywords": [
+  "why is January called January",
+  "Janus Roman god two faces",
+  "Drakensberg rock art",
+  "San rock paintings",
+  "Maloti-Drakensberg World Heritage Site",
+  "Gregorian calendar 1752 11 days",
+  "history facts",
+  "general knowledge quiz",
+  "did you know facts",
+  "New Year facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2027-01-01/",
+ "sources": [
+  {
+   "name": "British Museum",
+   "url": "https://www.britishmuseum.org/blog/whats-name-months-year"
+  },
+  {
+   "name": "UNESCO World Heritage Centre",
+   "url": "https://whc.unesco.org/en/list/985/"
+  },
+  {
+   "name": "MacTutor History of Mathematics, University of St Andrews",
+   "url": "https://mathshistory.st-andrews.ac.uk/Extras/JulianErrors/"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": 41.9,
+      "lon": 12.5,
+      "label": "Rome"
+     }
+    ]
+   },
+   "say": "Happy new year! Have you ever wondered where the names of the months come from? Fact one is about history and words. The first month of the year, January, takes its name from a god of ancient Rome, called Janus.",
+   "chapter": "A Roman name"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "the past",
+    "right": "the future",
+    "middle": "Janus",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "Janus was the Roman god of doors and gateways. The Romans showed him with two faces. One looked back at the past, and the other looked forward to the future.",
+   "chapter": "The god with two faces"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "January",
+    "label": "the doorway to the year"
+   },
+   "say": "That makes him a fitting name for the month that opens a new year. Out with the old, and in with the new! So today, on the first of January, we are all stepping through his doorway!",
+   "chapter": "The month that opens the year"
+  },
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": -29.3,
+      "lon": 29.4,
+      "label": "Maloti-Drakensberg"
+     }
+    ]
+   },
+   "say": "Fact two is about art, right here in southern Africa. The Maloti-Drakensberg Park is shared by South Africa and Lesotho.",
+   "chapter": "The Maloti-Drakensberg"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "mountain scenery",
+    "right": "culture",
+    "middle": "and",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "In the year two thousand, it became a World Heritage Site. It is listed for both its mountain scenery and its culture.",
+   "chapter": "A World Heritage Site"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "35,000+",
+    "label": "rock paintings"
+   },
+   "say": "Its rock shelters hold probably more than thirty-five thousand images. They were painted mostly by San people, over about four thousand years. That makes it Africa's richest gallery of rock art!",
+   "chapter": "Africa's richest rock art"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "a Julian year",
+    "right": "a true year",
+    "middle": "vs",
+    "left_value": 1.08,
+    "right_value": 1
+   },
+   "say": "Fact three is about the calendar. Long ago, Europe used the Julian calendar. But each of its years ran slightly too long.",
+   "chapter": "A calendar too long"
+  },
+  {
+   "type": "corridor",
+   "params": {
+    "items": [
+     [
+      "1582",
+      "Pope Gregory XIII",
+      "drops 10 days"
+     ],
+     [
+      "1752",
+      "Great Britain",
+      "drops 11 days"
+     ]
+    ]
+   },
+   "say": "So in fifteen eighty-two, Pope Gregory the Thirteenth brought in a corrected calendar, and dropped ten days. But Great Britain only switched in seventeen fifty-two. By then, eleven days had to go.",
+   "chapter": "Ten days, then eleven"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "grow",
+    "left": "2 September",
+    "right": "14 September",
+    "middle": "then",
+    "left_value": 1,
+    "right_value": 1
+   },
+   "say": "So in Britain, the second of September was followed directly by the fourteenth of September! Imagine going to bed on the second, and waking up on the fourteenth! Now, let's see how much you remember. Get ready for five questions.",
+   "chapter": "The eleven lost days"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "The month of January is named after which Roman god?",
+    "options": [
+     "Jupiter",
+     "Mars",
+     "Janus",
+     "Neptune"
+    ],
+    "answer": 2
+   },
+   "say": "Question one, about history. The month of January is named after which Roman god? Is it Jupiter, Mars, Janus, or Neptune? Have a think.",
+   "chapter": "Question 1: history"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "The month of January is named after which Roman god?",
+    "options": [
+     "Jupiter",
+     "Mars",
+     "Janus",
+     "Neptune"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is Janus. Janus was the two-faced Roman god of doors, looking to the past and the future. A fitting name for the month that opens a new year.",
+   "chapter": "Question 1: history"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "South Africa shares the Maloti-Drakensberg World Heritage Site with which country?",
+    "options": [
+     "Botswana",
+     "Namibia",
+     "Eswatini",
+     "Lesotho"
+    ],
+    "answer": 3
+   },
+   "say": "Question two, about geography. South Africa shares the Maloti-Drakensberg World Heritage Site with which country? Is it Botswana, Namibia, Eswatini, or Lesotho? Have a think.",
+   "chapter": "Question 2: geography"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "South Africa shares the Maloti-Drakensberg World Heritage Site with which country?",
+    "options": [
+     "Botswana",
+     "Namibia",
+     "Eswatini",
+     "Lesotho"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is Lesotho. The site joins South Africa's uKhahlamba Drakensberg Park and Lesotho's Sehlabathebe National Park.",
+   "chapter": "Question 2: geography"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which people made most of the rock paintings in the Drakensberg?",
+    "options": [
+     "The San",
+     "The Romans",
+     "The Vikings",
+     "The Maya"
+    ],
+    "answer": 0
+   },
+   "say": "Question three, about art. Which people made most of the rock paintings in the Drakensberg? Was it the San, the Romans, the Vikings, or the Maya? Have a think.",
+   "chapter": "Question 3: art"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which people made most of the rock paintings in the Drakensberg?",
+    "options": [
+     "The San",
+     "The Romans",
+     "The Vikings",
+     "The Maya"
+    ],
+    "answer": 0
+   },
+   "say": "The answer is the San. Most of the paintings were made by San people over a period of about four thousand years.",
+   "chapter": "Question 3: art"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "In which year did Pope Gregory XIII introduce the Gregorian calendar?",
+    "options": [
+     "1492",
+     "1582",
+     "1666",
+     "1752"
+    ],
+    "answer": 1
+   },
+   "say": "Question four, about history. In which year did Pope Gregory the Thirteenth introduce the Gregorian calendar? Was it fourteen ninety-two, fifteen eighty-two, sixteen sixty-six, or seventeen fifty-two? Have a think.",
+   "chapter": "Question 4: history"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "In which year did Pope Gregory XIII introduce the Gregorian calendar?",
+    "options": [
+     "1492",
+     "1582",
+     "1666",
+     "1752"
+    ],
+    "answer": 1
+   },
+   "say": "The answer is fifteen eighty-two. The Gregorian reform came in fifteen eighty-two, and removed ten days from that year.",
+   "chapter": "Question 4: history"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "How many days did Great Britain skip when it adopted the Gregorian calendar in 1752?",
+    "options": [
+     "7",
+     "10",
+     "13",
+     "11"
+    ],
+    "answer": 3
+   },
+   "say": "Last question! How many days did Great Britain skip when it adopted the Gregorian calendar in seventeen fifty-two? Was it seven, ten, thirteen, or eleven? Have a think.",
+   "chapter": "Question 5: history"
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "How many days did Great Britain skip when it adopted the Gregorian calendar in 1752?",
+    "options": [
+     "7",
+     "10",
+     "13",
+     "11"
+    ],
+    "answer": 3
+   },
+   "say": "The answer is eleven. By seventeen fifty-two the gap had grown to eleven days, so the fourteenth of September followed the second of September. So, how many did you get right?",
+   "chapter": "Question 5: history"
+  }
+ ]
+}
