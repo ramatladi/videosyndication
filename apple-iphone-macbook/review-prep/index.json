@@ -2,11 +2,11 @@
   "master_sha256": "93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501",
   "master_commit": "09a52a5ac9cf1d6f3e14fe21a9b308c6ee7cffaf",
   "final_audio_sha256": "7386c9ba06e9422eca36d71c76c045761119b2bf400a35998ce972d4caf24a84",
-  "process": "Decoded the actual final AAC into PCM24 WAV windows; soundtrack unchanged, overlapping intervals cover 0-44 seconds. Frames decoded from exact master at every second +0.1.",
+  "process": "Canonical PCM16 WAV decoded from the exact final AAC, overlapping intervals cover0-44s. All44 prior exact-master review frames and their hashes unchanged. No new speech or video render.",
   "files": {
     "audio-0.wav": {
-      "sha256": "615df58c1eaa2a43352b55a93c2f4db00f8a316d220973fc99139f93b2db18f5",
-      "size": 3312102,
+      "sha256": "c8d9dab7babbecf300c158cb7f419b8d80af3d8a75fdab0173a61651fe2644ef",
+      "size": 2208078,
       "interval": [
         0,
         11.5
@@ -145,8 +145,8 @@
       ]
     },
     "audio-1.wav": {
-      "sha256": "e63dc977aa529fb2a93557313d81fb9fa85d1797ce55eefb51051035ed6d6eb4",
-      "size": 3456102,
+      "sha256": "0418f9ef55d28839088439df7798730f080580c4fcda8464e7297e05e6193315",
+      "size": 2304078,
       "interval": [
         10.5,
         22.5
@@ -285,8 +285,8 @@
       ]
     },
     "audio-2.wav": {
-      "sha256": "0ce2a3475fddc553747f89ff5d4b0e35f7fc487ff422d07151b8f0059ae338f6",
-      "size": 3456102,
+      "sha256": "1d83222c4ebf3bda3b5a74f5cee33db1cd50b9b1966ff4ec3d54dfaf17eaa13a",
+      "size": 2304078,
       "interval": [
         21.5,
         33.5
@@ -430,8 +430,8 @@
       ]
     },
     "audio-3.wav": {
-      "sha256": "6639cc5a83558f43a009efb57678b8bed7088e7b54f060f6ac557afd8e59e207",
-      "size": 3312102,
+      "sha256": "a9619b78645bcc7abccdd8c7969759729eded4c30df2bf7386260fe3331e7292",
+      "size": 2208078,
       "interval": [
         32.5,
         44
