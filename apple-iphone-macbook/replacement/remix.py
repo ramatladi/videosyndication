@@ -4,7 +4,11 @@ SLUG='aip-2027-01-01-short-cool-macbook-audio'
 CHANNEL='UCsBPaRwzqx6znY7SmYh9ytw'
 PREFIX='apple-iphone-macbook/2027-01-01/worker/aip-2027-01-01-short-cool-macbook-audio'
 BASE='https://raw.githubusercontent.com/ramatladi/videosyndication/01f742c0369ae53051f6cf5b6e0f22ba3fd107cc/apple-iphone-macbook/2027-01-01/worker/aip-2027-01-01-short-cool-macbook-audio/'
-def run(args):return subprocess.run([str(a) for a in args],check=True,capture_output=True)
+def run(args):
+ r=subprocess.run([str(a) for a in args],capture_output=True)
+ if r.returncode:
+  print(r.stderr.decode(errors='replace'),flush=True);r.check_returncode()
+ return r
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def get(url,p):run(['curl','--fail','--location','--retry','2','--max-time','150','-o',p,url])
 def probe(p):return json.loads(run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',p]).stdout)
@@ -19,7 +23,7 @@ get('https://apple-channel-stage.ramatladi-mphela.workers.dev/audio/narration.wa
 get('https://apple-channel-stage.ramatladi-mphela.workers.dev/audio/music.wav',ROOT/'music.wav')
 run(['ffmpeg','-y','-v','error','-i',ROOT/'narration.wav','-af','loudnorm=I=-16:TP=-1.5:LRA=9','-ar','48000',ROOT/'speech.wav'])
 # Use only the actual non-silent part of the original Sound score, joined with a smooth crossfade.
-run(['ffmpeg','-y','-v','error','-i',ROOT/'music.wav','-filter_complex','[0:a]atrim=0:27,asetpts=PTS-STARTPTS,asplit=2[a][b];[a][b]acrossfade=d=2:c1=tri:c2=tri,atrim=0:44,loudnorm=I=-30:TP=-12:LRA=9,afade=t=in:st=0:d=0.5,afade=t=out:st=41:d=3[m]','-map','[m]','-ar','48000',ROOT/'music-bed.wav'])
+run(['ffmpeg','-y','-v','error','-i',ROOT/'music.wav','-filter_complex','[0:a]atrim=0:27,asetpts=PTS-STARTPTS,asplit=2[a][b];[a][b]acrossfade=d=2:c1=tri:c2=tri,atrim=0:44,loudnorm=I=-30:TP=-6:LRA=9,afade=t=in:st=0:d=0.5,afade=t=out:st=41:d=3[m]','-map','[m]','-ar','48000',ROOT/'music-bed.wav'])
 run(['ffmpeg','-y','-v','error','-i',ROOT/'speech.wav','-i',ROOT/'music-bed.wav','-filter_complex','[0:a][1:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=9[a]','-map','[a]','-t','44','-ar','48000',ROOT/'mix.wav'])
 run(['ffmpeg','-y','-v','error','-i',ROOT/'source.mp4','-i',ROOT/'mix.wav','-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-t','44','-movflags','+faststart',ROOT/'short.mp4'])
 master=ROOT/'short.mp4'
