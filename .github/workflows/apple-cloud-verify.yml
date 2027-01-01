@@ -1,0 +1,30 @@
+name: Apple isolated cloud verification
+on:
+  push:
+    branches: [apple-cloud-setup-20270101]
+    paths: ['apple-iphone-macbook/cloud/**', '.github/workflows/apple-cloud-verify.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated test dependencies
+        working-directory: apple-iphone-macbook/cloud
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          npm audit --json > audit.json || true
+      - name: Run native and functional tests
+        working-directory: apple-iphone-macbook/cloud
+        run: node --test test.mjs > result.txt 2>&1
+      - name: Save cloud-only test evidence
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 apple-iphone-macbook/cloud/save-evidence.py
