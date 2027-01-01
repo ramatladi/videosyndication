@@ -1,0 +1,803 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "id": 272,
+ "slug": "year-recap-grill",
+ "title": "The Year Recap",
+ "trend": "'Recap Your 2026' year-in-review camera-roll montage (New Engen New Year's TikTok and Instagram trends: #2026recap quick-cut camera-roll highlights; que.es Dec 30 2026 citing SocialPilot: recap format active until Jan 6) + 'My 2026 exit song' year-end clips (Fast Company Dec 28 2026) + Google Trends US daily Jan 1 2027 'new year's day' (200K+), told without any song as a real-life family story with an all-new cast, no store, app or brand named - teen Zara must make the family's one-minute year recap from everyone's phones: Dad has nine hundred photos of the grill (it wore a hat on the Fourth) and photos of parking spots (lost the car at the mall, thinks the gray car is blue), Mom has two hundred recipe screenshots and a photo of every receipt, Grandma June has a forty-minute backwards-camera video of her ear at church and a thumb in every picture; twist: Zara is in the background of every grill photo - she stopped letting Dad take her picture at thirteen - the parking spots are every spot she parked without hitting anything while learning to drive, and Grandma's thumb was pointing at the family; button: a real family picture, 'Say grill.'",
+ "scene": "cozy_home",
+ "music": "cinematic",
+ "target_seconds": 180,
+ "length_reason": "Year recap montages are quick one-clip videos well under a minute, so this sits at the bottom of the 175-240 range: 3:00, which also keeps TikTok and Instagram (3-minute limit).",
+ "intro_seconds": 3.2,
+ "intro": [
+  "make the family's year recap:",
+  "dad has four thousand photos.",
+  "all of the grill"
+ ],
+ "youtube_title": "I had to make our family's year recap. Dad's phone had 900 photos of the grill 🔥",
+ "description": "Zara has until lunch to make the family's one-minute year recap from everybody's phones. Dad's is all grill, Mom's is all recipes, and Grandma's is mostly her thumb. Then Grandma tells her to look closer.\n\n#cartoon #animation #funny #family #newyear",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "new year",
+  "dad",
+  "grandma",
+  "year in review"
+ ],
+ "tiktok_caption": "dad's phone: 900 photos of the grill. then i looked closer #cartoon #funny #family #newyear",
+ "cast": [
+  {
+   "id": "zara",
+   "name": "Zara",
+   "kind": "person",
+   "age": "teen",
+   "build": "slim",
+   "skin": "#8d5a3b",
+   "eyes": "#4a2f1a",
+   "lashes": true,
+   "hair": {
+    "style": "braids",
+    "color": "#1f140e"
+   },
+   "earrings": "#e8c547",
+   "outfit": {
+    "top": "#e27d3a",
+    "top_style": "hoodie",
+    "bottom": "#2d3047"
+   },
+   "shoes": "#f4efe6",
+   "label_color": "#ffb37a",
+   "voice": {
+    "id": "af_jessica",
+    "pitch": 1,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "dad",
+   "name": "Dad",
+   "kind": "person",
+   "age": "adult",
+   "build": "broad",
+   "skin": "#6f4430",
+   "eyes": "#3a2616",
+   "hair": {
+    "style": "buzz",
+    "color": "#1a1210"
+   },
+   "facial_hair": "beard",
+   "facial_hair_color": "#1a1210",
+   "hat": "cap",
+   "outfit": {
+    "top": "#3f6e4a",
+    "top_style": "jacket",
+    "pattern": "plaid",
+    "accent": "#2a4a33",
+    "bottom": "#4a3f35"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#9fd8a3",
+   "voice": {
+    "id": "am_eric",
+    "pitch": -1,
+    "tempo": 0.98
+   }
+  },
+  {
+   "id": "mom",
+   "name": "Mom",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#c98e6a",
+   "eyes": "#3f6e4a",
+   "lashes": true,
+   "hair": {
+    "style": "wavy_long",
+    "color": "#3a1f14"
+   },
+   "glasses": "#8a2d4a",
+   "lipstick": "#a8323f",
+   "scarf": "#f2e3c6",
+   "outfit": {
+    "top": "#6a4c93",
+    "top_style": "sweater",
+    "bottom": "#2d3047"
+   },
+   "shoes": "#4a3426",
+   "label_color": "#c9a8ff",
+   "voice": {
+    "id": "af_river",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  },
+  {
+   "id": "june",
+   "name": "Grandma June",
+   "kind": "person",
+   "age": "elder",
+   "build": "slim",
+   "skin": "#e3b294",
+   "eyes": "#4f7cac",
+   "lashes": true,
+   "hair": {
+    "style": "silver_bun",
+    "color": "#e6e1d8"
+   },
+   "glasses": "#c0a040",
+   "earrings": "#f4efe6",
+   "hat": "beanie:#2f9e9a",
+   "outfit": {
+    "top": "#c94c4c",
+    "top_style": "coat",
+    "bottom": "#5b5b6b",
+    "inner": "#f4efe6"
+   },
+   "shoes": "#3a2a22",
+   "label_color": "#ff9a9a",
+   "voice": {
+    "id": "bf_emma",
+    "pitch": -1,
+    "tempo": 0.94
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "zara",
+   "text": "Mom says I have to make the family's year recap by lunch. Give me your phones.",
+   "scene": "cozy_home",
+   "cast": [
+    "zara",
+    "dad",
+    "mom",
+    "june"
+   ],
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "reach",
+   "props": {
+    "zara": {
+     "id": "phone"
+    }
+   },
+   "react": {
+    "dad": "worried",
+    "mom": "happy",
+    "june": "happy"
+   }
+  },
+  {
+   "spk": "mom",
+   "text": "One minute of our best moments. Something we can watch every New Year's Day.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "spk": "dad",
+   "text": "Easy. My phone is full of memories. Four thousand photos.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hold",
+   "props": {
+    "zara": {
+     "id": "phone"
+    },
+    "dad": {
+     "id": "phone"
+    }
+   }
+  },
+  {
+   "spk": "zara",
+   "text": "Dad, this is the grill.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "neutral",
+   "gesture": "point",
+   "react": {
+    "dad": "happy"
+   }
+  },
+  {
+   "spk": "dad",
+   "text": "That's the grill in March. Keep going.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "spk": "zara",
+   "text": "Grill. Grill. Grill with snow on it. Grill with a hat.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug",
+   "after": "ding"
+  },
+  {
+   "spk": "dad",
+   "text": "The hat was for the Fourth of July. He looked festive.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "mom": "laugh"
+   }
+  },
+  {
+   "spk": "zara",
+   "text": "He? The grill is a he now?",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "june",
+   "text": "Don't get him started. He named it in May.",
+   "scene": "cozy_home",
+   "shot": "june",
+   "emotion": "laugh",
+   "gesture": "talk"
+  },
+  {
+   "spk": "zara",
+   "text": "Nine hundred photos of the grill. What's the rest?",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "spk": "dad",
+   "text": "Parking spots. So I remember where I parked.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point",
+   "react": {
+    "zara": "surprised"
+   }
+  },
+  {
+   "spk": "mom",
+   "text": "You lost the car at the mall in March. For two hours.",
+   "scene": "cozy_home",
+   "shot": "mom",
+   "emotion": "laugh",
+   "gesture": "cross"
+  },
+  {
+   "spk": "dad",
+   "text": "I had the photo. I just didn't know which mall.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "shrug",
+   "after": "rimshot"
+  },
+  {
+   "spk": "zara",
+   "text": "Dad, why is there a photo of our own street? You park in the driveway.",
+   "scene": "snowy_street",
+   "cast": [
+    "zara",
+    "dad"
+   ],
+   "shot": "EST",
+   "emotion": "surprised",
+   "gesture": "point",
+   "props": {
+    "zara": {
+     "id": "phone"
+    }
+   },
+   "react": {
+    "dad": "happy"
+   }
+  },
+  {
+   "spk": "dad",
+   "text": "Some days the driveway feels far. I like to be safe.",
+   "scene": "snowy_street",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "spk": "zara",
+   "text": "It's forty feet. I can see the car from here.",
+   "scene": "snowy_street",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "point",
+   "after": "car_horn"
+  },
+  {
+   "spk": "dad",
+   "text": "That was the neighbor. Ours is the blue one. I think.",
+   "scene": "snowy_street",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "spk": "zara",
+   "text": "Dad, ours is gray.",
+   "scene": "snowy_street",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "facepalm",
+   "react": {
+    "dad": "surprised"
+   }
+  },
+  {
+   "spk": "dad",
+   "text": "Put that in the recap. The year I learned our car is gray.",
+   "scene": "snowy_street",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "zara",
+   "text": "Still not one picture of a person. Not one.",
+   "scene": "snowy_street",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "dad",
+   "text": "Check your mother's. She takes the people pictures.",
+   "scene": "snowy_street",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "spk": "zara",
+   "text": "Mom, your phone is two hundred screenshots of recipes.",
+   "scene": "kitchen_home",
+   "cast": [
+    "zara",
+    "mom",
+    "dad"
+   ],
+   "shot": "EST",
+   "emotion": "surprised",
+   "gesture": "hold",
+   "props": {
+    "zara": {
+     "id": "phone"
+    }
+   },
+   "react": {
+    "mom": "happy",
+    "dad": "laugh"
+   }
+  },
+  {
+   "spk": "mom",
+   "text": "Those are my goals. That one is a lemon cake.",
+   "scene": "kitchen_home",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "spk": "zara",
+   "text": "Did you ever make the lemon cake?",
+   "scene": "kitchen_home",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "think"
+  },
+  {
+   "spk": "mom",
+   "text": "I made the screenshot. That's the first step.",
+   "scene": "kitchen_home",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point",
+   "react": {
+    "dad": "laugh"
+   }
+  },
+  {
+   "spk": "dad",
+   "text": "She's been on the first step since two thousand nineteen.",
+   "scene": "kitchen_home",
+   "shot": "dad",
+   "emotion": "laugh",
+   "gesture": "talk"
+  },
+  {
+   "spk": "zara",
+   "text": "And then a picture of every receipt from this whole year.",
+   "scene": "kitchen_home",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "mom",
+   "text": "For returns. I returned nothing. But I could have.",
+   "scene": "kitchen_home",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "hips"
+  },
+  {
+   "spk": "zara",
+   "text": "So the family recap is a grill, a gray car and a lemon cake nobody made.",
+   "scene": "kitchen_home",
+   "shot": "W",
+   "emotion": "sad",
+   "gesture": "facepalm",
+   "react": {
+    "mom": "worried",
+    "dad": "worried"
+   }
+  },
+  {
+   "spk": "mom",
+   "text": "Ask Grandma. She's at the park. She films everything.",
+   "scene": "kitchen_home",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "spk": "june",
+   "text": "I have wonderful videos, sweetheart. Look at this one. Forty minutes.",
+   "scene": "park",
+   "cast": [
+    "zara",
+    "june"
+   ],
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "hold",
+   "props": {
+    "june": {
+     "id": "phone"
+    }
+   },
+   "react": {
+    "zara": "happy"
+   }
+  },
+  {
+   "spk": "zara",
+   "text": "Grandma, this is your ear.",
+   "scene": "park",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "spk": "june",
+   "text": "That was church. The choir was lovely.",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "spk": "zara",
+   "text": "The camera was backwards. It's forty minutes of you nodding.",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "june",
+   "text": "I nod beautifully. What else is there?",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "shrug",
+   "react": {
+    "zara": "laugh"
+   }
+  },
+  {
+   "spk": "zara",
+   "text": "Thumb. Thumb. Thumb at the beach. Thumb at Thanksgiving.",
+   "scene": "park",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "hold",
+   "props": {
+    "zara": {
+     "id": "phone"
+    }
+   }
+  },
+  {
+   "spk": "june",
+   "text": "That thumb has been everywhere this year. It had a better year than me.",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "zara",
+   "text": "We are a family of four and nobody took one picture of a person.",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "shrug",
+   "react": {
+    "june": "worried"
+   }
+  },
+  {
+   "spk": "june",
+   "text": "Go back to your father's grill. Look closer this time. Not at the grill.",
+   "scene": "park",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "point",
+   "pre": 0.8
+  },
+  {
+   "spk": "zara",
+   "text": "What do you mean, not at the grill?",
+   "scene": "park",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think",
+   "after": "whoosh"
+  },
+  {
+   "spk": "zara",
+   "text": "Dad. I'm in the background of every single grill picture.",
+   "scene": "cozy_home",
+   "cast": [
+    "zara",
+    "dad",
+    "mom",
+    "june"
+   ],
+   "shot": "EST",
+   "emotion": "surprised",
+   "gesture": "hold",
+   "props": {
+    "zara": {
+     "id": "phone"
+    }
+   },
+   "react": {
+    "dad": "worried",
+    "mom": "love",
+    "june": "love"
+   },
+   "pre": 0.5
+  },
+  {
+   "spk": "dad",
+   "text": "You haven't let me take your picture since you turned thirteen. So I take a picture of the grill.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "dad",
+   "text": "And you're always standing right next to it. Eating my burgers.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "zara": "cry"
+   }
+  },
+  {
+   "spk": "zara",
+   "text": "Nine hundred pictures?",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "cry",
+   "gesture": "wipe"
+  },
+  {
+   "spk": "dad",
+   "text": "You got your braces off in June. That's the grill with a hat. You're smiling behind it.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "point"
+  },
+  {
+   "spk": "mom",
+   "text": "Honey, what are the parking spot pictures for?",
+   "scene": "cozy_home",
+   "shot": "mom",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "spk": "dad",
+   "text": "Zara learned to drive this year. Every spot she parked without hitting anything. The rest are mine.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "react": {
+    "zara": "laugh"
+   }
+  },
+  {
+   "spk": "zara",
+   "text": "That's only like six pictures.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "dad",
+   "text": "Six very proud pictures.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "love",
+   "gesture": "heart",
+   "after": "chime"
+  },
+  {
+   "spk": "june",
+   "text": "And my thumb is always pointing at somebody. Look past it.",
+   "scene": "cozy_home",
+   "shot": "june",
+   "emotion": "love",
+   "gesture": "point"
+  },
+  {
+   "spk": "zara",
+   "text": "It's me at the beach. It's Mom at Thanksgiving. You were pointing at us.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "wipe",
+   "react": {
+    "june": "love",
+    "mom": "cry"
+   }
+  },
+  {
+   "spk": "june",
+   "text": "I was pointing. I just don't know where the button is.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "mom",
+   "text": "And the recipes?",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "think"
+  },
+  {
+   "spk": "zara",
+   "text": "No, Mom. The recipes are just recipes.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "mom": "laugh",
+    "dad": "laugh"
+   }
+  },
+  {
+   "spk": "mom",
+   "text": "Then this year I'm making the lemon cake. Step two.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "zara",
+   "text": "Okay. The recap is done. One minute. Grill, thumb, grill, thumb, me.",
+   "scene": "cozy_home",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "hold",
+   "react": {
+    "dad": "happy",
+    "mom": "happy",
+    "june": "happy"
+   }
+  },
+  {
+   "spk": "zara",
+   "text": "And one more. Everybody, get over here. A real picture. Of people.",
+   "scene": "cozy_home",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "reach",
+   "jump": true,
+   "react": {
+    "dad": "laugh",
+    "mom": "love",
+    "june": "laugh"
+   }
+  },
+  {
+   "spk": "june",
+   "text": "Let me take it, sweetheart.",
+   "scene": "cozy_home",
+   "shot": "june",
+   "emotion": "happy",
+   "gesture": "reach"
+  },
+  {
+   "spk": [
+    "zara",
+    "dad",
+    "mom"
+   ],
+   "text": "No!",
+   "scene": "cozy_home",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "react": {
+    "june": "surprised"
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "dad",
+   "text": "Hold on. Let me move the grill in.",
+   "scene": "cozy_home",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "spk": "zara",
+   "text": "Dad. The grill is outside.",
+   "scene": "cozy_home",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "dad",
+   "text": "Then we're going outside. Happy New Year. Say grill.",
+   "scene": "cozy_home",
+   "shot": "W",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "react": {
+    "zara": "laugh",
+    "mom": "laugh",
+    "june": "laugh"
+   },
+   "after": "applause"
+  }
+ ]
+}
