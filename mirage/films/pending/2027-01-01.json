@@ -37,11 +37,11 @@
       "disclosed": true,
       "contains_synthetic_media": true,
       "scheduled": "2027-01-01T12:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "video": "IX2Zd23eq48",
       "url": "https://www.youtube.com/watch?v=IX2Zd23eq48",
       "youtube_verified": true,
-      "privacy": "private",
+      "privacy": "public",
       "publish_at": "2027-01-01T10:00:00Z",
       "upload_status": "processed",
       "sha256": "50f2eb889612df687032e5f0b2747cd52d9a969106b8ee4bb813709f832ac091",
@@ -53,27 +53,29 @@
       "copied": true,
       "disclosed": true,
       "scheduled": "2027-01-01T12:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "post": 496087903,
       "uuid": "6867961121833435382",
       "media": "https://static.metricool.com/planner/202612/7321327-file-11403149008971281885.mp4",
-      "provider_status": "PENDING",
-      "provider_id": null,
+      "provider_status": "PUBLISHED",
+      "provider_id": "DhpiyzGCKSi",
       "type": "REEL",
-      "auto_publish": true
+      "auto_publish": true,
+      "url": "https://www.instagram.com/reel/DhpiyzGCKSi/"
     },
     "tiktok": {
       "copied": true,
       "disclosed": true,
       "scheduled": "2027-01-01T12:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "AWAITING_CONFIRMATION",
       "post": 496087903,
       "uuid": "6867961121833435382",
       "media": "https://static.metricool.com/planner/202612/7321327-file-11403149008971281885.mp4",
-      "provider_status": "PENDING",
+      "provider_status": "AWAITING_CONFIRMATION",
       "provider_id": null,
       "auto_add_music": false,
-      "privacy": "PUBLIC_TO_EVERYONE"
+      "privacy": "PUBLIC_TO_EVERYONE",
+      "provider_detail": "Published:7725777648051554356"
     }
   },
   "short": {
@@ -131,8 +133,8 @@
     "status": "success"
   },
   "youtube_inspection": {
-    "commit": "74a60eb3656a79295a85965d34ddd591de833f78",
-    "workflow_run": 52968639591,
+    "commit": "5e38180c0b957dccd7a28e3c336928de3f6d6998",
+    "workflow_run": 53141160130,
     "status": "success",
     "upload_performed": false
   },
@@ -168,6 +170,6 @@
       }
     ]
   },
-  "remaining": "Confirm all six are public after 18:00 on 1 January, then move this record to everything-receipts and retire the transfer. Metricool's hosted copies could not be opened from the workspace to compare bytes.",
-  "last_reconciled_at": "2026-12-31T14:57:37+02:00"
+  "remaining": "The full film is public on YouTube and Instagram; TikTok reads AWAITING_CONFIRMATION. The Short goes out at 18:00 on 1 January. Confirm the remaining public links, then move this record to everything-receipts and retire the transfer.",
+  "last_reconciled_at": "2027-01-01T14:53:47+02:00"
 }

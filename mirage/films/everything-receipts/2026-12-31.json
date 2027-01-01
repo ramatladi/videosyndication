@@ -84,11 +84,11 @@
       "disclosed": true,
       "contains_synthetic_media": true,
       "scheduled": "2026-12-31T18:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "video": "BDnmwyTt-rc",
       "url": "https://www.youtube.com/shorts/BDnmwyTt-rc",
       "youtube_verified": true,
-      "privacy": "private",
+      "privacy": "public",
       "publish_at": "2026-12-31T16:00:00Z",
       "upload_status": "processed",
       "sha256": "41279b13164e01e2be1992fc7a1b72138c61d11f0ac1f49adcf92c180df7953d",
@@ -99,27 +99,29 @@
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-31T18:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "post": 494087191,
       "uuid": "-2710393389748826233",
       "media": "https://static.metricool.com/planner/202612/7321327-file-5239666847971258572.mp4",
-      "provider_status": "PENDING",
-      "provider_id": null,
+      "provider_status": "PUBLISHED",
+      "provider_id": "DhnnHMYhmC5",
       "type": "REEL",
-      "auto_publish": true
+      "auto_publish": true,
+      "url": "https://www.instagram.com/reel/DhnnHMYhmC5/"
     },
     "tiktok": {
       "copied": true,
       "disclosed": true,
       "scheduled": "2026-12-31T18:00:00+02:00",
-      "status": "SCHEDULED",
+      "status": "PUBLISHED",
       "post": 494087191,
       "uuid": "-2710393389748826233",
       "media": "https://static.metricool.com/planner/202612/7321327-file-5239666847971258572.mp4",
-      "provider_status": "PENDING",
-      "provider_id": null,
+      "provider_status": "PUBLISHED",
+      "provider_id": "7725499285269171508",
       "auto_add_music": false,
-      "privacy": "PUBLIC_TO_EVERYONE"
+      "privacy": "PUBLIC_TO_EVERYONE",
+      "url": "https://www.tiktok.com/@everythingyouwant_tv/video/7725499285269171508"
     }
   },
   "youtube_check": {
@@ -133,14 +135,14 @@
     "status": "success"
   },
   "youtube_inspection": {
-    "commit": "74a60eb3656a79295a85965d34ddd591de833f78",
-    "workflow_run": 52968639591,
+    "commit": "5e38180c0b957dccd7a28e3c336928de3f6d6998",
+    "workflow_run": 53141160130,
     "status": "success",
     "upload_performed": false
   },
   "transfer": {
-    "preserved": true,
-    "retired": false,
+    "preserved": false,
+    "retired": true,
     "release": "https://github.com/ramatladi/videosyndication/releases/tag/mirage-mtr068-006a6fe78240580b",
     "assets": [
       {
@@ -170,6 +172,6 @@
       }
     ]
   },
-  "remaining": "The full film is public on all three services. The Short goes out at 18:00 on 31 December. Confirm its three public links, then move this record to everything-receipts and retire the transfer.",
-  "last_reconciled_at": "2026-12-31T14:57:37+02:00"
+  "remaining": "None. All six are public; the transfer is retired with this receipt.",
+  "last_reconciled_at": "2027-01-01T14:53:47+02:00"
 }
