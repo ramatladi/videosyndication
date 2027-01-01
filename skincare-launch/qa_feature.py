@@ -79,7 +79,9 @@ def main():
         say = ' '.join(s['say'] for s in v['scenes'])
         r['product_in_title'] = v['product_name'].lower() in meta['title'].lower()
         r['product_spoken'] = v.get('spoken_name', v['product_name']).lower() in say.lower()
-        blob = meta['title'] + meta['description'] + srt + ' '.join(meta['tags'])
+        # caption cues joined into one text, so an official name split across two cues is still recognised (2 Jan 2027 batch)
+        cue_text = ' '.join(ln for ln in srt.splitlines() if ln.strip() and not re.match(r'^\d+\s*$|^\d\d:\d\d:\d\d,\d+ -->', ln))
+        blob = meta['title'] + ' ' + meta['description'] + ' ' + cue_text + ' ' + ' '.join(meta['tags'])
         blob = re.sub(r'https?://\S+', '', re.sub(r'\s+', ' ', blob))  # store URLs keep the store's spelling
         names = [v['product_name'], v.get('spoken_name', '')]
         # Cape Town companions' official names too (27 Dec 2026: "powerbright moisturiser spf50" as a routine step)

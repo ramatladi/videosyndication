@@ -1,0 +1,475 @@
+{
+ "date": "2027-01-02",
+ "source_run": 53175019926,
+ "reviewed": 14,
+ "notes": [
+  "Unattended run 1 Jan 2027: images reviewed on contact sheets for all 14 SKUs in skincare-inputs run 53175019926 (FOR_DATE 2027-01-02). The first digest per SKU is the exact packshot (index 00, size checked on the label for 110542 500 mL, 411455 10 mL, 110615 50 mL, 111372 10 mL); the rest are usable supporting photos.",
+  "Excluded (skwork skip.json): before/after panels (111356-07, 111465-05, 111474-03), clinical-result, 'after 4 weeks', '3X more brightening', '10+ hours', 'better than competitors' and 2-week claim tiles (111372-04, 111393-03, 111441-02/06/08, 111465-06, 411455-05), review quote (111356-05), founder tile (111356-09), icon tiles (111356-08, 110615-08), supply-estimate tiles (110542-02, 110615-02, 811059-07/08), routine and comparison charts (110542-03/04, 110615-03/04, 111474-04, 811059-03/04), and photos of another size (110615-01/05 250 mL; 111372-01 30 mL; 411455-01/02/08 30 mL, 411455-09 59 mL, 411455-06 unclear bottle; 811059-05 100 mL).",
+  "Replans: write's replan rounds moved three Shorts to products with no bundle images (111122, 111013-01, 301347INT); the Mac was not used (run prompt), so the planner was re-run restricted to bundle products, giving skincare.joburg 111268 (a), skincare.durban 111441 (c), dermatologist.joburg 110542 (a), dermatology.joburg 111432 (d), dermatology.durban 111257 (a).",
+  "Editorial: the built-in angles for 110615, 111465, 111441, 111268, 111257 and on later writes 411455, 110542 and 111432 repeated earlier videos nearly word for word (0.91-1.00); fresh copy below is written only from each item's own dermalogica.co.za listing (description, benefits, how to use, ingredients, FAQ). Reviews, ratings, prices, best-seller badges, the asterisked 2-week clinical claim and user-report FAQ lines are left out of narration.",
+  "After the first render, QA found the pale yellow texture shots of 111372 (06) and 111465 (07) made the Westville and Bedfordview videos too alike (frame distance 28); 111465-07 is excluded. The pair still matched on a plain white frame (the 111372 packshot vs the 111465 annotated packshot, 02), so 111465's second plain packshot (01) is also left out and its photos run 09, 08, 02, 04, 03, keeping 02 off the sampled frames; the video was re-rendered."
+ ],
+ "products": {
+  "111356": [
+   "574cbfe03e72fd97660f78fc002f150a8faec720197267600ea147672aaa89ca",
+   "f6313a1e0ac055b92fba72e403cae651ac1020ef8cbd183da4e3857678e159f3",
+   "aa849454f4be852146db61e83c9aef9c6bc1efb54b7af3087b993c5bcad7a63f",
+   "f2a045c119be1b6099d07d9e6443e693e7818801b5e3cea419309db8e0ee704b",
+   "4689d9d471a50eab65ba058724f7be4e3fb3fd7912107e81dd6e7c020cb4c965",
+   "91e474852eb1af44063543dd8d17286f32c4ba3b3223e9c0cd0811475ef4d50a"
+  ],
+  "111474": [
+   "f3df8ac5cc30039f29372daa89c5a2602fdbcc777a4d77bf43848c3bb3a42730",
+   "604dae784a30f9fc0cf7b0d9d82ead9bf4091d3d32af82a97a54dc4be19255f0",
+   "218ebc52aea12148577670aa8196bd92c063956ab91bf726c55fc806353c91c9"
+  ],
+  "110545": [
+   "3b559b4afadc3bb4ee3b6f15725dad73a56815860244353cf3c02bb381676400",
+   "9f6237e38bd486536e98fe233f1eedc47966918aa5badd776f644f4e04a3e2af",
+   "0463a16e6622de272a5cff7ff641f6d2a90b24b809fc350d1b42b75e3c43d1fd",
+   "7d0de1f3143dd748763fd2ab607f23185b846c08980f2f18e19b147ef52bf060"
+  ],
+  "111441": [
+   "fadb90330894c2552442cbb3a7988dd7fa8bb3858cc4caa43e08189689889aa3",
+   "eda51154c8e2bf20a366a79c1fcfecca6b94a15a3ac41f59db9672a2642eb755",
+   "cc0dbfe629fafd022afd7d98605f509d8ffe42e364425b8dcad1b18bc0c182a5",
+   "539cf2302fe47df9298e9027a76fceb80c7120b352772501b351e3fd20fe0477",
+   "6f951fbdbefad4cd70880563321f15ea32a6bc749493ebe14677e709f118b5f3",
+   "3c626ac5df4a8d7438d8281899c5e09dcade420ddf0a0e3bc076622c51869127"
+  ],
+  "111268": [
+   "86b7d7d1fa073312923814144ff4d0cd295d64ea5c420bcaa40e2c30fd17e9ff",
+   "93b2da34e6bcf6bc0357616c0992a8f31e53874b94d197353ec2587dedbc0b99",
+   "b0e226a500092f32835aa59f578df73909ea5ead750e58e084b0f46777ab23e8",
+   "9ed829b822938068d13a2d38f89072c32835b9c6ca7783b7bd85935cdf58bcd2",
+   "8926d4a16c81db19096540fd72682479c239dd2f07791fce4d4f9f1e7e5f6bc0",
+   "70aa7ed18bf2cc88723ab17305fbf17a140771b85944d83125c44854b4d7989b"
+  ],
+  "110542": [
+   "247fd7591481f20ad74632e9c2d43879d41c96f55191b9cb5ccf02fc28e7f37d",
+   "ab6c0b795f643b3efaab172f9ab4339f93dd9ce63e25123952195f4318ab0818",
+   "022c1f5c7c17a3592ba00fcb239b18df93466f2e7170a00ec8a4affc670cb44d",
+   "1ca1c4705898b68c41d76784aea08441a33a48459336a2a2a52204ea90f226ee",
+   "15d4d418ece8286b5bd5c684e37d89671989dbe81c974639832f7d0cbdd913bf",
+   "724bd7523bca8a874f6a741e0bb25a122f7345b07ca8a7ecbd4be8b3847b1ec4",
+   "2439173cd0e720d2d62edfed9baa563eba75c4bf9aa4d588c55992c7e37cfe1b"
+  ],
+  "111465": [
+   "2cb7d8832ffe518ba86b4ede7f893e0ed9e4f830fb826958dd55e2bd28e0ab63",
+   "c2085f106df6f9080ed7a290a2a6126ddebfcb8d9680983c94618d1bda20227c",
+   "788a7070fc41951b12ebcb55132bd981941d5785dd98b242fd4734c3099c6972",
+   "7006ae4d34cfd2f53ea4734054cc13a4518a2596fe68f1ccc39c38e1ebd59f16",
+   "aecdcbb870d89a7ca4781310e1215f3631f2014f82fa8d41a9b82372f72a6b89",
+   "95126b2e37f7cc84ea1daf4de4d05a8ae75a60f45379bb40db60302cdba6b0eb"
+  ],
+  "111257": [
+   "38956f8fee140ee2f60915fcbe686aab3598660815a84b40112395f55529f6ad",
+   "9ceb7c631767a3337372a549a430430a1b5aff4933e85cef41d223debf5b1a2c",
+   "89925232d1aa50037bcf3aaf12b784db7bec7e9621c2ddfeafc706a62959f436",
+   "d2e526a232555a40e32b40a898c4ca1e9f7fc1913b829bc4d1f24f3c734c0a25",
+   "378aca33420bd424d238a5bc15af402b91256a4138c35eaa2983de9c61e2e68a",
+   "0e6462374709c69023394fa78603e0a5ae99e4d31a47b3f6f3f738e6428e5f95"
+  ],
+  "111393": [
+   "c88ef1eb081af60cbdb17fd81388987c289058b118caf48c5c32637420b8abf4",
+   "41bc72d31e3fe08061a63ceb3827b5028b291a9d74977e92d6f80e0a9c82c215",
+   "32ba2250e619cb032c62d81e5fbd5bc4cce06d2d3b4ec4065b647bc49e1b19e3",
+   "558589ade548d923ba7833f63230aada57673f78995d3b489c7a4ee6a7561453",
+   "dcf625d01ee82843b76f4722fdcd0a4449d48e9f578e38423f142859cf56e129",
+   "bad7358f3d4ccfd750160a6aa6246447479fd0622040ec71d4329958f4409cc0",
+   "3ef8fec3e4724d6e9794229db4b137264c89e49e8f254a4e25f89475a5fbd39f"
+  ],
+  "111372": [
+   "9d4281c7a17f1bd9dad1c941953ff6364671023e31f108700c0d2e9a81efae93",
+   "12f98df8f287e32767c3ed15302ac6b2f4b8110c09668fc8ba1b247cd4e2334c",
+   "5e9ffc9a1c63a7fda3857d0b04a300331bef2f297e65bd48903ba814785f3ae9",
+   "b1348472330a23353144e495869d6e886f6ba4a21e43b2b738042f572365e721",
+   "e272c1fc6fabdf4cda6d8c0eab2ed7624671468e5c53945c94b33afdfa9155c4",
+   "696bb8fc7e6cc8afbeff7581faa64be1fea433ca385907f679670e28672e7900"
+  ],
+  "811059": [
+   "1c5d8b733bf36b6a79880c8044528834d6661a8e3a384e716f633deb7f12ec0f",
+   "dc46fb280a1e223a98e540420fcb4d8e6d7f665d76ff9d117add89095a8bcfb0",
+   "37f209a055a8af75a65aedc42363b0000bb2144c92bb37204995f9f0623937c1",
+   "c26c2b5dabb5b03e89ac243d54297e6b4ed41bd5e32ae75e1abcdf6a60ea5e23"
+  ],
+  "110615": [
+   "772bb83d91a43475313c7c99b81da871fb7c3d1e4ef0fccae145e5ea6c69a7c0",
+   "5090e7cf0547e68832b046e2576ed5f3874eb41e492f37f6378b089f69849a22",
+   "c791714b359a02520f2eecfe47618be6d49e77f5e7b86cd9685e572cd1df9a21",
+   "7a7b46eb1aa26c3c6e188ee853cdf99a2cedce7156e6243a38f1d589c8fb939c"
+  ],
+  "111432": [
+   "885ac8137b3eb26f2a639fb2c269711fb545bf058e6ce2a2d2261f6125ae689d",
+   "b236268082d414b3cb931c0cf0eec6c3ea1c0fbaa4acc5ee0ea46ccb2f43bbb5",
+   "4e159c1e06239e6264752974f027ac0d1ded89d7e65eb8a9ca912714feb8e7b3",
+   "faf5b69aad81c29a854e82be7e0db5ef60e9031dc325134bc33e2d04d5ea8582",
+   "c513d9bdd67690f19fc2124d80bf3ae4c4fd3f35e93ccb5deaa22069f13e417b",
+   "2319dfad812d3a9c7c5c94edc517d06a75078d53659cd38267b4d240833e2129",
+   "e8c4eaf86edda42bbd843071f2318b0ffa83a2e1477c4cda321bfff9897d0a51",
+   "e38005d02225b97904902231cc7e3be69e566ada64a99a2251d521e8a399efcd",
+   "b06aa802474a0d5801175d4d6f182c5cb4684b580861a86c8555ba3bebb3a2e3",
+   "1b47fc9687c4ed81fe224b8635e3dc9f272c602c98329d0ad6add565656e6678"
+  ],
+  "411455": [
+   "c3a4eb5ff1c911c1f859dbccd8aa3bccb81e11a860f941234a55a101089b2bc9",
+   "5630bb48c0b194ff8f94c80dd1a54934eac4bd5eea79baf118ec861c8e1f28f2",
+   "b3c8fcd0e6b8123baf1d0f62aa6f625c156250184926c33eb49a2740191fcf1e",
+   "f598c6fc0a90c817bc5eb2a0e7d06086626fa132517f71022e9e0a693a5cce57"
+  ]
+ },
+ "editorial": {
+  "110615": {
+   "domain": "dermatologist.joburg",
+   "format": "video",
+   "variant_id": 45975454974266,
+   "body_sha256": "0225ab376ffbcdccd233f113d8e6affac4dac70aad2f6d5f662951b22cf474c5",
+   "title": "Dermalogica Multi Active Toner 50 mL: Where the Spritz Fits Between Cleanser and Moisturizer",
+   "cover": "Step two: spritz",
+   "lead": "Where Dermalogica Multi Active Toner, 50 mL, sits in a routine, from its own store listing: after the double cleanse, before serum or moisturizer.",
+   "facts": [
+    "After performing the Dermalogica Double Cleanse, spray directly over the entire face and throat with eyes closed; follow with a recommended Dermalogica serum or moisturizer.",
+    "This ultra-light toner with moisture-binding humectants helps condition and prep skin for proper moisture absorption.",
+    "Benefits: helps even out skin porosity; optimizes moisturizer absorption.",
+    "Soothing Arnica, Balm Mint and Lavender refresh the skin, for hydration after cleansing and throughout the day.",
+    "An ultra-light facial mist that hydrates and refreshes without leaving a heavy residue; recommended for all skin types."
+   ],
+   "segments": [
+    [
+     "Midrand routine desk",
+     "Midrand routine desk. Today we are building one step of a routine around Dermalogica Multi Active Toner, the 50 mL spray bottle, using only what its own store page says."
+    ],
+    [
+     "It is not step one",
+     "This toner is not the first step. The directions start after the Dermalogica Double Cleanse, so the skin is already clean when the mist goes on."
+    ],
+    [
+     "How to spray it",
+     "Close your eyes and spray it directly over the entire face and throat. The FAQ adds the neck, and says to follow right away with a recommended Dermalogica serum or moisturizer."
+    ],
+    [
+     "What the mist does",
+     "It is an ultra-light toner with moisture-binding humectants. The listing says they help condition and prep skin for proper moisture absorption, which is why it sits just before your moisturizer."
+    ],
+    [
+     "The two benefits",
+     "The store names two benefits. It helps even out skin porosity, and it optimizes moisturizer absorption."
+    ],
+    [
+     "The botanicals",
+     "Soothing arnica, balm mint and lavender refresh the skin. That makes it a spritz for hydration after cleansing, and again throughout the day."
+    ],
+    [
+     "Texture and skin types",
+     "The finish is an ultra-light facial mist with no heavy residue. It is recommended for all skin types, and commonly used for dryness, dehydration, dullness and uneven texture. If you are concerned about sensitivity, test a small area first."
+    ],
+    [
+     "Your routine so far",
+     "So the order is cleanse, spritz, then serum or moisturizer. Dermalogica Multi Active Toner, 50 mL. The link is in the description."
+    ]
+   ]
+  },
+  "111465": {
+   "domain": "dermatology.joburg",
+   "format": "video",
+   "variant_id": 46589187129658,
+   "body_sha256": "4f7e511d20ffa18f19eabb88af10fa72bef8ad3267879c132f1ebec3ad07130d",
+   "title": "Dermalogica Dynamic Skin Retinol Serum 30 mL: The Four Retinoids and Squalane on Its Label",
+   "cover": "Four retinoids, one serum",
+   "lead": "A label read of Dermalogica Dynamic Skin Retinol Serum, 30 mL: the retinoid complex, squalane and beta-glucan, and how to use it, from its own store listing.",
+   "facts": [
+    "A high-dose wrinkle serum with a 3.5% Retinoid Complex plus Squalane, gentle enough for nightly use.",
+    "The complex combines fast-acting Granactive Retinoid, Retinol, time-released encapsulated Retinol and a Retinol Booster for a continual release of skin-smoothing actives working at different speeds.",
+    "Concentrated Squalane works with soothing, oat-derived Beta-Glucan to help support recovery for healthier-looking skin.",
+    "Benefits: helps reverse the appearance of wrinkles; retexturizes for smoother skin; reduces the appearance of pores; evens skin tone.",
+    "Lightweight, gel-like serum texture that absorbs quickly and feels non-greasy; one pump or a pea-sized amount is typically sufficient for the face.",
+    "After cleansing, apply a thin layer to the face nightly and avoid the eyes; if dryness or redness occurs, reduce how often you use it; wear an SPF during the day."
+   ],
+   "segments": [
+    [
+     "Bedfordview label desk",
+     "Bedfordview label desk. On the bench today, Dermalogica Dynamic Skin Retinol Serum in the 30 mL bottle, read line by line from its own store listing."
+    ],
+    [
+     "The headline number",
+     "The listing calls it a high-dose wrinkle serum with a 3.5% Retinoid Complex plus squalane, and says it is gentle enough for nightly use."
+    ],
+    [
+     "Four retinoids, four speeds",
+     "That complex combines fast-acting Granactive Retinoid, retinol, time-released encapsulated retinol and a retinol booster, for a continual release of skin-smoothing actives working at different speeds."
+    ],
+    [
+     "Find them in the list",
+     "On the ingredient list, look for hydroxypinacolone retinoate and retinol. Squalane sits second, right after water."
+    ],
+    [
+     "The support team",
+     "Concentrated squalane works with soothing, oat-derived beta-glucan to help support recovery for healthier-looking skin, and the serum is made to maintain the health of the skin barrier."
+    ],
+    [
+     "What it targets",
+     "The store lists four benefits. It helps reverse the appearance of wrinkles, retexturizes for smoother skin, reduces the appearance of pores and evens skin tone."
+    ],
+    [
+     "Texture and amount",
+     "It is a lightweight, gel-like serum that absorbs quickly and feels non-greasy. One pump or a pea-sized amount is typically enough for the face."
+    ],
+    [
+     "How to use it",
+     "After cleansing, apply a thin layer to the face at night and keep it away from the eyes. If dryness or redness occurs, use it less often, such as every other night."
+    ],
+    [
+     "The daytime rule",
+     "During the day, wear a sunscreen with a suitable SPF. It layers well with hydrating serums and moisturizers. The link is in the description."
+    ]
+   ]
+  },
+  "111441": {
+   "domain": "skincare.durban",
+   "format": "short",
+   "variant_id": 46583563682106,
+   "body_sha256": "f61780c3ee8684e8b2e6d43ecf6539acd7225c6baadab78996bc24703caf0f23",
+   "title": "Dermalogica BioLumin-C Gel Moisturiser 50 mL: Taking Vitamin C Down to the Neck #shorts",
+   "cover": "Down to the neck",
+   "lead": "Body care reaches the neck: how Dermalogica BioLumin-C Gel Moisturiser, 50 mL, goes on face and neck, from its own store listing.",
+   "facts": [
+    "After cleansing and toning, apply over face and neck in light, upward strokes; use twice daily, morning and night; allow one minute for the product to absorb.",
+    "A highly-stable Vitamin C complex, Squalane and five different types of Hyaluronic Acid; Verbascum Thapsus Flower Extract provides an instant brightening effect.",
+    "Lightweight gel-lotion that absorbs quickly and delivers weightless hydration without a greasy finish.",
+    "Apply after serums and before sunscreen."
+   ],
+   "segments": [
+    [
+     "Face and neck",
+     "Westville body desk. Body care reaches the neck, and the directions for Dermalogica BioLumin-C Gel Moisturiser, 50 mL, go there too."
+    ],
+    [
+     "Where it goes",
+     "After cleansing and toning, apply it over the face and neck in light, upward strokes, morning and night, and allow one minute for it to absorb."
+    ],
+    [
+     "What is inside",
+     "Inside, a highly stable vitamin C complex, squalane and five different types of hyaluronic acid, with verbascum thapsus flower extract for an instant brightening effect."
+    ],
+    [
+     "The feel",
+     "It is a lightweight gel-lotion that absorbs quickly and delivers weightless hydration without a greasy finish."
+    ],
+    [
+     "Which layer",
+     "Put it on after serums and before sunscreen. The link is in the description."
+    ]
+   ]
+  },
+  "111268": {
+   "domain": "skincare.joburg",
+   "format": "short",
+   "variant_id": 46583617126714,
+   "body_sha256": "450eb473516cfefac6b2c6771dbc932c88554f45b741ccdb46b97d59889bc856",
+   "title": "Dermalogica Calm Water Gel 50 mL: From Gel to Watery Fluid, the Texture Explained #shorts",
+   "cover": "Gel turns to water",
+   "lead": "How the texture of Dermalogica Calm Water Gel, 50 mL, changes from gel to fluid, and how to apply it, from its own store listing.",
+   "facts": [
+    "Squeeze a small amount into palm and rub hands together to activate; pat gently onto face and neck; use twice a day for continuous relief.",
+    "Refreshing gel formula transforms into a skin-quenching fluid upon application.",
+    "Weightless water-gel that transforms to a lightweight, watery finish; absorbs quickly and is non-greasy.",
+    "Dual Hyaluronic Acid technology works in different skin surface layers to increase and lock in moisture; glycerin and aloe add hydration and comfort.",
+    "It layers easily with serums and under makeup."
+   ],
+   "segments": [
+    [
+     "Rosebank texture desk",
+     "Rosebank texture desk. Dermalogica Calm Water Gel, 50 mL, and the way its texture changes on your skin."
+    ],
+    [
+     "Activate it",
+     "Squeeze a small amount into your palm and rub your hands together to activate it. The refreshing gel transforms into a skin-quenching fluid."
+    ],
+    [
+     "Pat, don't rub",
+     "Then pat it gently onto the face and neck. The finish is light and watery, it absorbs quickly, and it is non-greasy."
+    ],
+    [
+     "Why it holds water",
+     "Dual hyaluronic acid works in different skin surface layers to increase and lock in moisture, with glycerin and aloe for comfort."
+    ],
+    [
+     "Under makeup",
+     "It layers easily with serums and under makeup. Use it twice a day for continuous relief. The link is in the description."
+    ]
+   ]
+  },
+  "111257": {
+   "domain": "dermatology.durban",
+   "format": "short",
+   "variant_id": 46591395561786,
+   "body_sha256": "30a8b2cd90c81aa48eb28d84735f048e58e05dfa01027cb022cb20aef62e8173",
+   "title": "Dermalogica Stress Positive Eye Lift 25 mL: Layering It Under Your Eye Cream #shorts",
+   "cover": "Masque, then eye cream",
+   "lead": "How to layer Dermalogica Stress Positive Eye Lift, 25 mL, a cooling eye treatment and masque, under an eye cream, from its own store listing.",
+   "facts": [
+    "A high-performance eye treatment and masque in a cooling cream-gel format.",
+    "Apply generously around the cleansed eye area using the cooling massage applicator; leave on for 3-5 minutes; massage any excess into the skin, or blot off with a tissue.",
+    "You can layer this eye product under an eye cream.",
+    "Fermented Yeast and a unique Hyaluronic Acid blend firm the skin; Sea Water Extract and Arctic Algae counter the look of puffiness.",
+    "Use as needed for a quick boost, or daily to address signs of chronic eye fatigue; with sensitive skin, patch test first."
+   ],
+   "segments": [
+    [
+     "uMhlanga layering desk",
+     "uMhlanga layering desk. Dermalogica Stress Positive Eye Lift, 25 mL, is an eye treatment and masque in a cooling cream-gel."
+    ],
+    [
+     "Layer one",
+     "Apply it generously around the cleansed eye area with the cooling massage applicator, then leave it on for 3 to 5 minutes."
+    ],
+    [
+     "Clear the excess",
+     "Massage any excess into the skin, or blot it off with a tissue."
+    ],
+    [
+     "Layer two",
+     "Then your eye cream goes on top. The store page says this eye product can be layered under an eye cream."
+    ],
+    [
+     "What does the work",
+     "Fermented yeast and a unique hyaluronic acid blend firm the skin, while sea water extract and arctic algae counter the look of puffiness."
+    ],
+    [
+     "How often",
+     "Use it as needed for a quick boost, or daily for signs of chronic eye fatigue. If your skin is sensitive, patch test first. The link is in the description."
+    ]
+   ]
+  },
+  "411455": {
+   "domain": "dermatology.durban",
+   "format": "video",
+   "variant_id": 50044642230586,
+   "body_sha256": "50c201866020dcdea6dc97f3e827f0f58bdb8af7169a20d2bdbbe39f99275b02",
+   "title": "Dermalogica Circular Hydration Serum 10 mL: Four Hydration Layers in One Serum, and Where It Goes",
+   "cover": "Hydration, in layers",
+   "lead": "The layered hydration in Dermalogica Circular Hydration Serum, 10 mL, and its place between toner and moisturizer, from its own store listing.",
+   "facts": [
+    "Long-lasting serum immediately floods skin with hydration, replenishes from within, and helps prevent future hydration evaporation.",
+    "An enhanced form of Hyaluronic Acid penetrates skin's surface for deep hydration and more supple, radiant skin over time.",
+    "An Algae Extract-infused moisturizing matrix delivers quick and long-lasting hydration; Polyglutamic Acid from fermented Soy replenishes skin's hydration reserves from within.",
+    "Plant-derived sugars and a blend of amino acids trap water on skin's surface to help prevent future hydration evaporation; a postbiotic blend of Lactobacillus Ferment and Avena Extract helps to balance skin's microbiome.",
+    "Smooth over cleansed face and neck morning and night after toning and before moisturizing; around 4-6 drops can cover face and neck.",
+    "Lightweight, watery-gel texture that spreads easily and absorbs quickly; can be layered under makeup, other serums or creams."
+   ],
+   "segments": [
+    [
+     "uMhlanga hydration desk",
+     "uMhlanga hydration desk. Dermalogica Circular Hydration Serum, the 10 mL bottle, and the way its store page stacks hydration in layers."
+    ],
+    [
+     "Layer one: right away",
+     "First, it immediately floods skin with hydration. An algae extract-infused moisturizing matrix delivers quick and long-lasting hydration."
+    ],
+    [
+     "Layer two: deeper",
+     "Next, an enhanced form of hyaluronic acid penetrates the skin's surface for deep hydration, and more supple, radiant skin over time."
+    ],
+    [
+     "Layer three: reserves",
+     "Then polyglutamic acid from fermented soy replenishes the skin's hydration reserves from within."
+    ],
+    [
+     "Layer four: keeping it",
+     "Plant-derived sugars and a blend of amino acids trap water on the skin's surface, to help prevent future hydration evaporation. A postbiotic blend of lactobacillus ferment and oat extract helps balance the skin's microbiome."
+    ],
+    [
+     "Where it goes",
+     "Smooth it over a cleansed face and neck, morning and night, after toning and before your moisturizer. Around 4 to 6 drops can cover the face and neck."
+    ],
+    [
+     "Texture",
+     "The texture is a lightweight, watery gel that spreads easily and absorbs quickly, so it can sit under makeup, other serums or creams."
+    ],
+    [
+     "Who it suits",
+     "It suits all skin types, especially dryness, dehydration, dullness, fine lines or loss of firmness. With a known sensitivity, patch test first. The link is in the description."
+    ]
+   ]
+  },
+  "110542": {
+   "domain": "dermatologist.joburg",
+   "format": "short",
+   "variant_id": 45975450485050,
+   "body_sha256": "cd2381076e4f5f6ff80ec43d771f1847ae536614af95ee9783a59cccd19b2ee2",
+   "title": "Dermalogica UltraCalming Cleanser 500 mL: The Three-Step Calming Routine Around It #shorts",
+   "cover": "PreCleanse, cleanse, mist",
+   "lead": "The three-step routine the store page builds around Dermalogica UltraCalming Cleanser, 500 mL: PreCleanse first, UltraCalming Mist and Barrier Repair after.",
+   "facts": [
+    "Following the application of PreCleanse, apply to the face and throat, gently massaging with fingertips in light, upward strokes; rinse with warm water or remove with dry cotton pads; follow with UltraCalming Mist and Barrier Repair.",
+    "A pH-balanced, non-foaming cleanser that helps calm and cool reactive, sensitized or overprocessed skin.",
+    "It removes light makeup and impurities; use PreCleanse for heavier makeup.",
+    "Light, creamy gel/cream texture that is easy to rinse or wipe off; it can be rinsed off with water or wiped away."
+   ],
+   "segments": [
+    [
+     "Midrand routine desk",
+     "Midrand routine desk. Dermalogica UltraCalming Cleanser, the 500 mL pump, and the routine its own directions build around it."
+    ],
+    [
+     "Before it",
+     "It comes after PreCleanse. On its own it removes light makeup and impurities, and for heavier makeup the page points to PreCleanse first."
+    ],
+    [
+     "The cleanse",
+     "Apply it to the face and throat, massaging with your fingertips in light, upward strokes. It is a pH-balanced, non-foaming gel-cream that helps calm and cool reactive skin."
+    ],
+    [
+     "Rinse or wipe",
+     "Rinse thoroughly with warm water, or remove it with dry cotton pads. The page says it works without water too."
+    ],
+    [
+     "After it",
+     "Then the directions name the next two steps, UltraCalming Mist and Barrier Repair. The link is in the description."
+    ]
+   ]
+  },
+  "111432": {
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "variant_id": 46591383765306,
+   "body_sha256": "9fcf07523ede974597e925fba8b302b1c69d2ec573a854b14141cb1a056eca83",
+   "title": "Dermalogica Smart Response Serum 30 mL: Four Smart Actives, Found on the Label #shorts",
+   "cover": "4 actives, 4 jobs",
+   "lead": "The four SmartResponse actives in Dermalogica Smart Response Serum, 30 mL, matched to their names on the ingredient list, from its own store listing.",
+   "facts": [
+    "Oligosaccharides from hydrolyzed Beta Glucan respond to dehydration signals, helping skin to maintain optimal hydration levels.",
+    "Hydrolyzed Wheat Flour, rich in arabinoxylo-oligosaccharides, activates as needed to brighten and help reduce the appearance of dark spots.",
+    "Antioxidant-rich Japanese Cornelia Cherry helps to protect stressed skin against free radicals, helping to soothe and reduce the appearance of redness.",
+    "Plant-based Mannose-6-Phosphate visibly smooths and provides a firming effect, to help improve the look of fine lines and wrinkles.",
+    "Apply each morning and night after cleansing and toning; allow one minute for product absorption."
+   ],
+   "segments": [
+    [
+     "Bedfordview label desk",
+     "Bedfordview label desk. Dermalogica Smart Response Serum, 30 mL, has four smart actives, and each one has its own name on the ingredient list."
+    ],
+    [
+     "Active one: hydration",
+     "Hydrolyzed beta-glucan. Its oligosaccharides respond to dehydration signals, helping skin maintain optimal hydration levels."
+    ],
+    [
+     "Active two: brightening",
+     "Hydrolyzed wheat flour, rich in arabinoxylo-oligosaccharides, activates as needed to brighten and help reduce the appearance of dark spots."
+    ],
+    [
+     "Active three: soothing",
+     "Japanese Cornelia cherry, listed as cornus officinalis fruit extract, is rich in antioxidants and helps soothe and reduce the appearance of redness."
+    ],
+    [
+     "Active four: smoothing",
+     "Plant-based mannose-6-phosphate, listed as sodium mannose phosphate, visibly smooths and provides a firming effect for the look of fine lines and wrinkles."
+    ],
+    [
+     "How to use it",
+     "Apply it morning and night after cleansing and toning, and allow one minute for it to absorb. The link is in the description."
+    ]
+   ]
+  }
+ }
+}
