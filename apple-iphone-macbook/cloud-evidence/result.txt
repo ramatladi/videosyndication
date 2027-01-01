@@ -2,73 +2,73 @@ TAP version 13
 # Subtest: exact manifest and science-technology category
 ok 1 - exact manifest and science-technology category
   ---
-  duration_ms: 2.112357
+  duration_ms: 2.1178
   type: 'test'
   ...
 # Subtest: reject manifest channel_id
 ok 2 - reject manifest channel_id
   ---
-  duration_ms: 0.508332
+  duration_ms: 0.509834
   type: 'test'
   ...
 # Subtest: reject manifest handle
 ok 3 - reject manifest handle
   ---
-  duration_ms: 0.118186
+  duration_ms: 0.159057
   type: 'test'
   ...
 # Subtest: reject manifest format
 ok 4 - reject manifest format
   ---
-  duration_ms: 0.094386
+  duration_ms: 0.129723
   type: 'test'
   ...
 # Subtest: reject manifest made_for_kids
 ok 5 - reject manifest made_for_kids
   ---
-  duration_ms: 0.099015
+  duration_ms: 0.138419
   type: 'test'
   ...
 # Subtest: reject manifest size
 ok 6 - reject manifest size
   ---
-  duration_ms: 0.128123
+  duration_ms: 0.16546
   type: 'test'
   ...
 # Subtest: reject manifest sha256
 ok 7 - reject manifest sha256
   ---
-  duration_ms: 0.110959
+  duration_ms: 0.128811
   type: 'test'
   ...
 # Subtest: exact identity required
 ok 8 - exact identity required
   ---
-  duration_ms: 16.643463
+  duration_ms: 17.475779
   type: 'test'
   ...
 # Subtest: inventory rejects a different description
 ok 9 - inventory rejects a different description
   ---
-  duration_ms: 1.213289
+  duration_ms: 1.259716
   type: 'test'
   ...
 # Subtest: changed media rejected
 ok 10 - changed media rejected
   ---
-  duration_ms: 0.472528
+  duration_ms: 0.565728
   type: 'test'
   ...
 # Subtest: uncertain send returns for same-session reconciliation
 ok 11 - uncertain send returns for same-session reconciliation
   ---
-  duration_ms: 0.534038
+  duration_ms: 0.553204
   type: 'test'
   ...
 # Subtest: native runtime landing route, host, method and prior channel preservation
 not ok 12 - native runtime landing route, host, method and prior channel preservation
   ---
-  duration_ms: 6.596018
+  duration_ms: 7.183512
   type: 'test'
   location: '/home/runner/work/videosyndication/videosyndication/apple-iphone-macbook/cloud/test.mjs:16:1'
   failureType: 'testCodeFailure'
@@ -99,4 +99,4 @@ not ok 12 - native runtime landing route, host, method and prior channel preserv
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 545.897678
+# duration_ms 567.306656
