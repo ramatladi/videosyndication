@@ -2,8 +2,7 @@
   "channel": {
     "id": "UCsBPaRwzqx6znY7SmYh9ytw",
     "handle": "@iPhoneMacBookExplained",
-    "name": "Apple iPhone MacBook",
-    "owner": "ramatladi.mphela@gmail.com"
+    "name": "Apple iPhone MacBook"
   },
   "cloud_only": true,
   "publisher": {
@@ -44,7 +43,7 @@
     "consent": "Dedicated grant apple_iphone_macbook_youtube absent on last check; owner consent pending.",
     "render_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53130316040",
     "audio_stems": "private R2 apple-iphone-macbook/production/2027-01-01; continuation .dat private",
-    "review": "Visual review passed across 44 actual master frames at 1fps using @cf/cloudflare/clef-2, 55 criteria all pass probabilities>=0.8. Full1320-frame decode passed; no >=2s freezes. Direct audio review attempted on exact full AAC and overlapping PCM24 final-soundtrack windows with @cf/cloudflare/clef-omni; several cannot_assess/low-confidence responses. Audio/caption-sync gate NOT passed. Do not fabricate approval or ask owner for routine listening.",
+    "review": "Visual review passed across 44 actual master frames at 1fps using @cf/cloudflare/clef-2, 55 criteria all pass probabilities>=0.8. Full1320-frame decode passed; no >=2s freezes. Direct audio review attempted on exact full AAC and overlapping PCM24 final-soundtrack windows with @cf/cloudflare/clef-omni; several cannot_assess/low-confidence responses. Audio/caption-sync gate NOT passed. Do not fabricate approval or ask owner for routine listening. Canonical PCM16 decoded final-soundtrack windows were also directly evaluated; results remain inconclusive, documented in independent-review3.json. No further model retries are running.",
     "media_commit": "09a52a5ac9cf1d6f3e14fe21a9b308c6ee7cffaf",
     "media_sha256": "93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501",
     "size": 12582413,
@@ -52,16 +51,23 @@
     "width": 1080,
     "height": 1920,
     "review_preparation_commit": "88883d22eec85689536ed15a53881b6f0faabc03",
-    "review_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53132509046"
+    "review_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53132509046",
+    "canonical_audio_review_commit": "1fd68d86ef8a82f77471ff26b83a85d4011da307",
+    "audio_review_workflow": "https://github.com/ramatladi/videosyndication/actions/runs/53133281245",
+    "review_service": {
+      "worker": "apple-channel-stage",
+      "status": "read-only receipt server; AI binding removed, no cron",
+      "restore": "Only restore authorized audio review in the cloud from qa/reviewer-worker.js with AI and MEDIA bindings when a supported reviewer path is available. Do not rerun fixed launch renders as weekly content."
+    }
   },
   "next_actions": [
     "Keep all work in GitHub/Cloudflare cloud; do not use owner Mac or Higgsfield",
     "Read cloud-evidence/independent-review.json and independent-review2.json and actual R2 receipts; preserve inconclusive audio results",
-    "Resolve final audio perceptual review with a verified authorized audio-capable path. Canonical PCM16 lossless-decoded review windows may be tested to rule out PCM24 input compatibility; never lower confidence/approval criteria or substitute ASR for listening.",
     "After actual QA passes, save real exact-hash review evidence; verify dedicated channel grant exists without exposing token values",
     "Only then insert exact immutable approved manifest and queue once. Check existing release row and YouTube inventory first; no duplicate after ambiguous send.",
     "Verify actual public processed YouTube receipt and thumbnail/cover outcome. Initial launch exact slug is additional to regular Saturday pair; other weekly rows stay limited one per format.",
-    "Existing Saturday09:00Africa/Johannesburg dutyE remains enabled; no additional task or pause."
+    "Existing Saturday09:00Africa/Johannesburg dutyE remains enabled; no additional task or pause.",
+    "Direct AAC, PCM24 and canonical PCM16 were all inconclusive in Clef-Omni; do not repeat blindly, lower thresholds or fabricate pass. Use another verified authorized audio-capable reviewer or hold/retry within existing cadence as task standard directs. No routine owner listening request."
   ],
   "updated": "2027-01-01",
   "prohibited_providers": [

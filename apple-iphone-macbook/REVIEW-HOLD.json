@@ -20,7 +20,8 @@
   "visual_evidence": "cloud-evidence/independent-review2.json visual0..visual10; exact-master frames at0.1,1.1,...43.1sec. Clef2 results all55 pass>=.8; no human audio listening claimed.",
   "audio_evidence": [
     "cloud-evidence/independent-review.json",
-    "cloud-evidence/independent-review2.json"
+    "cloud-evidence/independent-review2.json",
+    "cloud-evidence/independent-review3.json"
   ],
   "facts": {
     "source": "https://support.apple.com/102336",
@@ -82,5 +83,7 @@
   },
   "free_licensed_footage_only": true,
   "higgsfield_used_for_media": false,
-  "no_mac_commands_after_cloud_only_instruction": true
+  "no_mac_commands_after_cloud_only_instruction": true,
+  "canonical_audio_review_commit": "1fd68d86ef8a82f77471ff26b83a85d4011da307",
+  "audio_review_findings": "Perceptual review attempted across fullAAC and overlapping decoded PCM24/PCM16 windows covering0-44seconds. Several pronunciation/mix/tail cannot_assess or low-confidence responses; no actual pass declared. ASR matches script but is not a listening substitute."
 }
