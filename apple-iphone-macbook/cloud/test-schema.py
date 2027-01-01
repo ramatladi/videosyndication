@@ -39,4 +39,11 @@ for key,value in [('audio_streams',1),('owner_silent_format_approved',False),('s
 c=setup();m,q=silent_fixture();m['sha256']='f'*64;q['sha256']=m['sha256'];denied(lambda:approve(c,m,q))
 c=setup();m,q=silent_fixture();m['slug']='aip-2027-01-02-short-other';denied(lambda:approve(c,m,q))
 c=setup();m,q=silent_fixture();m['format']='video';denied(lambda:approve(c,m,q))
+# The exact owner-requested audio replacement remains additional to the regular pair.
+c=setup()
+for slug,fmt in [('aip-2027-01-01-short-cool-macbook','short'),('aip-2027-01-01-short-cool-macbook-audio','short'),('aip-2027-01-02-short-weekly','short'),('aip-2027-01-02-video-weekly','video')]:
+ m,q=fixture(slug,fmt);approve(c,m,q);queue(c,m,1798880400000);passed+=1
+m,q=fixture('aip-2027-01-01-short-cool-macbook-audio-extra');approve(c,m,q);denied(lambda:queue(c,m,1798880400000))
+m,q=fixture('aip-2027-01-02-video-extra','video');approve(c,m,q);denied(lambda:queue(c,m,1798880400000))
+m,q=fixture('aip-2027-01-09-short-following');approve(c,m,q);queue(c,m,1799485200000);passed+=1
 print(json.dumps({'passed':passed,'failed':0,'scope':'credentialless isolated SQLite approval, immutability and weekly duplicate gates'}))
