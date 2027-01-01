@@ -1,0 +1,410 @@
+{
+  "master": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 1080,
+        "height": 1920,
+        "coded_width": 1080,
+        "coded_height": 1920,
+        "has_b_frames": 2,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "9:16",
+        "pix_fmt": "yuv420p",
+        "level": 40,
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "refs": 1,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "time_base": "1/15360",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 675840,
+        "duration": "44.000000",
+        "bit_rate": "2077411",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "1320",
+        "extradata_size": 51,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc62.11.100 libx264"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 2112000,
+        "duration": "44.000000",
+        "bit_rate": "196116",
+        "nb_frames": "2064",
+        "extradata_size": 5,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      }
+    ],
+    "format": {
+      "filename": "apple-audio-replacement-work/short.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "44.000000",
+      "size": "12554805",
+      "bit_rate": "2282691",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf62.3.100"
+      }
+    }
+  },
+  "sha256": "fcf43c31c9e7b113c35a40505aba3402afd1770b872e2921bb95116f09b12970",
+  "full_decode": "pass",
+  "asr": "Your MacBook can feel warm without anything being wrong, but where you use it matters. Apple recommends a stable surface with good ventilation. A desk is a better choice than a pillow or bedding. Keep the keyboard uncovered and if your model has ventilation openings, keep them clear. Apple's operating temperature range is 10 to 35 degrees Celsius. That's 50 to 95 degrees Fahrenheit. Don't leave it in a parked car. Warm even during light work, check activity monitor for busy processes. If the problem persists, contact Apple. Give your MacBook room to breathe.",
+  "review_files": {
+    "short.mp4": {
+      "sha256": "fcf43c31c9e7b113c35a40505aba3402afd1770b872e2921bb95116f09b12970",
+      "size": 12554805
+    },
+    "final-audio.m4a": {
+      "sha256": "a636542b35aa5a5d23e1a8d614e7fddb7a0ab79d6225d10ac94d230e7b20adb2",
+      "size": 1088243
+    },
+    "review-0.mp4": {
+      "sha256": "aa6e619e78fec99ec32e6189cdce78bc8b2270d3d97f2938b84ef6a86469e177",
+      "size": 6304702
+    },
+    "review-1.mp4": {
+      "sha256": "38f19ae23bab442ed484519854f69b3c6a6ca5c66cd3c7602618f470d54dd751",
+      "size": 6345388
+    },
+    "review-mix-16k.wav": {
+      "sha256": "84d87c98909b0242fe58fac56721a6377fa3204854a3d9682f2d7a38ffb4f86c",
+      "size": 1408420
+    }
+  },
+  "word_error_rate": 0.0,
+  "critical_terms_present": true,
+  "audio_streams": 1,
+  "audio_levels": {
+    "input_i": "-15.99",
+    "input_tp": "-1.32",
+    "input_lra": "4.80",
+    "input_thresh": "-27.33",
+    "output_i": "-15.83",
+    "output_tp": "-1.50",
+    "output_lra": "4.00",
+    "output_thresh": "-27.08",
+    "normalization_type": "dynamic",
+    "target_offset": "-0.17"
+  },
+  "voice": "Sound catalog fallback",
+  "voice_id": "voice_vc_e73ffe29789c_d76c5c2ecb4f476abd451b2b1fa88fdf",
+  "sound_task": "audiogen_6b37a13a72732968dff553a103b78ed9",
+  "music": "Original Sound music audiogen_6b377f65b7f46850ed1e82b0b67b43f7, quiet mix",
+  "frames": {
+    "qc-00.jpg": {
+      "at": 0.1,
+      "sha256": "5f9b600d5bac34ee13c166b976a0bdd9b2f969e49318bdb555b7a81d377188e7",
+      "size": 36401
+    },
+    "qc-01.jpg": {
+      "at": 1.1,
+      "sha256": "86f224754a74f640becb46782e911ab03858eadd17eaebd9733d88ef0825450c",
+      "size": 35118
+    },
+    "qc-02.jpg": {
+      "at": 2.1,
+      "sha256": "f1c397435173c066c15226a20aa1b6eed4b67ae16a0727f86d487401c0ee9dfc",
+      "size": 34958
+    },
+    "qc-03.jpg": {
+      "at": 3.1,
+      "sha256": "96632653d3236c52fcb7cc6f780f95a541efae79f380c4070b8861b0404f30f0",
+      "size": 37627
+    },
+    "qc-04.jpg": {
+      "at": 4.1,
+      "sha256": "f7db8a5f1eb677d0252388cdfe3a9cc853341781cee03655208445febb9be923",
+      "size": 37920
+    },
+    "qc-05.jpg": {
+      "at": 5.1,
+      "sha256": "5a0e243c7b3a8dc5ff1167f0a28cba417e948ae018662fc60e4f85d0e2cebab0",
+      "size": 52127
+    },
+    "qc-06.jpg": {
+      "at": 6.1,
+      "sha256": "7a24cff09758b9485a13e41156acb598c96590346e78215921295b93fe1a635c",
+      "size": 47895
+    },
+    "qc-07.jpg": {
+      "at": 7.1,
+      "sha256": "6585eb40af9384d9360fc8e87dea9435f90722f04ad274762d5b69ff3581a1d4",
+      "size": 54254
+    },
+    "qc-08.jpg": {
+      "at": 8.1,
+      "sha256": "8d5d0960bb417b0d23609fef053a428fb10f67c283ee6ef2f94d27a6eaff6afe",
+      "size": 54170
+    },
+    "qc-09.jpg": {
+      "at": 9.1,
+      "sha256": "45449231f942306872ae6ebed6d28534f9f820b9bba4e3b4ad1860759e9a98cf",
+      "size": 50881
+    },
+    "qc-10.jpg": {
+      "at": 10.1,
+      "sha256": "6181eeae058143e873aaed38b36d424b9e9792f32c1bef0ae88157bea5aace6f",
+      "size": 51517
+    },
+    "qc-11.jpg": {
+      "at": 11.1,
+      "sha256": "87edb1c1f7d899c7886edb92d39eac95ed1e3c208ae6b0b7b270332442c297a5",
+      "size": 51366
+    },
+    "qc-12.jpg": {
+      "at": 12.1,
+      "sha256": "9776b9f408284a551125a8af015a7c7937725302750a90773aa67ca346100362",
+      "size": 51830
+    },
+    "qc-13.jpg": {
+      "at": 13.1,
+      "sha256": "e36172e31d29b3c58871cd465a9ceee3e6d5485a7a8ed4d7edadca5ff53c23b4",
+      "size": 51485
+    },
+    "qc-14.jpg": {
+      "at": 14.1,
+      "sha256": "f4c51790911cefe75a06c86219b35ae413f2bf20fb69a67e1f84f8043727c4ff",
+      "size": 51491
+    },
+    "qc-15.jpg": {
+      "at": 15.1,
+      "sha256": "a1744f78af387859c01d38e3e42c374f8a89c9113c06ea3bcb6c122acad18b10",
+      "size": 46394
+    },
+    "qc-16.jpg": {
+      "at": 16.1,
+      "sha256": "85094020b874297d963db87410226fe54d845464dc41a9de25aaaba65412bcb7",
+      "size": 46535
+    },
+    "qc-17.jpg": {
+      "at": 17.1,
+      "sha256": "ccab6035d0152953d6e0ffd5a146bca45f4b940e038fa2acc021950248dfb044",
+      "size": 49320
+    },
+    "qc-18.jpg": {
+      "at": 18.1,
+      "sha256": "3b7aee469a6cf2cec8ec619f005c534411243f4918522a000eb1e6f2f4a0da49",
+      "size": 49179
+    },
+    "qc-19.jpg": {
+      "at": 19.1,
+      "sha256": "c0d4aedce06cba2777daee97767df5f4321bc5af5ff14faba1636063cf951d79",
+      "size": 48426
+    },
+    "qc-20.jpg": {
+      "at": 20.1,
+      "sha256": "7c1de5c24c02e9368c3ad1ba455691b97a398b5f63af7c3fd10d7e8e895f609a",
+      "size": 49254
+    },
+    "qc-21.jpg": {
+      "at": 21.1,
+      "sha256": "cde6d2e2904c0893755e6215226396c7338bf04567e08aba12de0027dc5a79b2",
+      "size": 48553
+    },
+    "qc-22.jpg": {
+      "at": 22.1,
+      "sha256": "a45b62acf3fe1d4575b1ec16ec967205865631dfc28ffc492fb3b661444e3dc6",
+      "size": 47155
+    },
+    "qc-23.jpg": {
+      "at": 23.1,
+      "sha256": "a43f72111e8afa984eb2e3bcc6cf901f93087959cdb44d1bdee67263080905cd",
+      "size": 52673
+    },
+    "qc-24.jpg": {
+      "at": 24.1,
+      "sha256": "264426cdb1e29ae9fe9918a51f9b48a03a26444d21863bbff36907389970d00c",
+      "size": 48717
+    },
+    "qc-25.jpg": {
+      "at": 25.1,
+      "sha256": "f6fdc5d3740c55e9157d471e2aeb2cd6aa1ebc148a8c9b16d1b185929cee9dd5",
+      "size": 48670
+    },
+    "qc-26.jpg": {
+      "at": 26.1,
+      "sha256": "c8f6b9a880925bc14fc54153aa51aabc9f9739ad9dc77ed5862f995bd08de3bc",
+      "size": 51363
+    },
+    "qc-27.jpg": {
+      "at": 27.1,
+      "sha256": "e904408f613ffdf288586cf12e98ad634e4f380fa70551de6a46f323f17b6bf1",
+      "size": 51183
+    },
+    "qc-28.jpg": {
+      "at": 28.1,
+      "sha256": "fef6b31bf99ba21976b3ff578cb2a6a7f0b2c2ed95dc3f77a782dccd780fbc51",
+      "size": 51237
+    },
+    "qc-29.jpg": {
+      "at": 29.1,
+      "sha256": "f3ad39081775e7982886a7efdd9b604192ec9ec4ca92691fd6ab054db417af8a",
+      "size": 52365
+    },
+    "qc-30.jpg": {
+      "at": 30.1,
+      "sha256": "42657385bceabca646ad934177d25cb89c7080f09aefc4ab27de98c84a124c0d",
+      "size": 52471
+    },
+    "qc-31.jpg": {
+      "at": 31.1,
+      "sha256": "982a4447b0e56f91aa6fa8361a1e5a4aad4c641fd7a9a8bbd890374cfd066138",
+      "size": 52380
+    },
+    "qc-32.jpg": {
+      "at": 32.1,
+      "sha256": "3617c153ce6f4880746a761fe084563d93673bbd2d5021a6fa2ad3be66059bb1",
+      "size": 51784
+    },
+    "qc-33.jpg": {
+      "at": 33.1,
+      "sha256": "128d711e87c28d9910134c7eb16e800eb4f67b6b344333f847678218deb5f9f2",
+      "size": 52290
+    },
+    "qc-34.jpg": {
+      "at": 34.1,
+      "sha256": "0700e6ada9eae555599cb5edc410b070fb697b157d38c37c55d465b569efd4de",
+      "size": 45513
+    },
+    "qc-35.jpg": {
+      "at": 35.1,
+      "sha256": "bd5d9328566c3ea410de27ea88d30ab4fa7ecfada3675f79e86553a667298021",
+      "size": 45971
+    },
+    "qc-36.jpg": {
+      "at": 36.1,
+      "sha256": "adb29e69dbdeb50baca13bfff31a75589a80f1a34941f700958569d800cf66ca",
+      "size": 46219
+    },
+    "qc-37.jpg": {
+      "at": 37.1,
+      "sha256": "84a49ceef43da77f1bbe8b173b21684ecca0513f18edcb31a57fdba1245f8c8b",
+      "size": 46853
+    },
+    "qc-38.jpg": {
+      "at": 38.1,
+      "sha256": "747b7785b6d8dd836181179a782cdff1d1b0f14d2119df46ad12fc780f6d5b60",
+      "size": 46700
+    },
+    "qc-39.jpg": {
+      "at": 39.1,
+      "sha256": "6f0fa9ffc50fc737e79f7adf3a295603c6dc5a9c543c08b6b66bcad7ff3dc605",
+      "size": 38132
+    },
+    "qc-40.jpg": {
+      "at": 40.1,
+      "sha256": "54bc0c28c71631ac7b2d4a3f70928ccfd7e14981741c1a25afc98d398b81de91",
+      "size": 38123
+    },
+    "qc-41.jpg": {
+      "at": 41.1,
+      "sha256": "16b3399707e54f42bb2f77f61391da516766fd14c1b8e6fbc2a09084255155d8",
+      "size": 37988
+    },
+    "qc-42.jpg": {
+      "at": 42.1,
+      "sha256": "1920999c22a01bd05cc2d10e0e8ee46398ad3ce521581cd27eff9e915198f495",
+      "size": 36657
+    },
+    "qc-43.jpg": {
+      "at": 43.1,
+      "sha256": "4edf4eb56d5a6efc242dc7c818bb92749bfac85a399e41930abb95ee656fdd7b",
+      "size": 31582
+    }
+  },
+  "replaces_video_id": "8YdJrrn9LKg"
+}
