@@ -20,10 +20,10 @@ with (ROOT/'source.mp4').open('wb') as out:
   p=ROOT/part['name'];get(BASE+part['name'],p);assert sha(p)==part['sha256'];out.write(p.read_bytes())
 assert sha(ROOT/'source.mp4')=='fcf43c31c9e7b113c35a40505aba3402afd1770b872e2921bb95116f09b12970'
 get('https://apple-channel-stage.ramatladi-mphela.workers.dev/audio/narration.wav',ROOT/'narration.wav')
-get('https://apple-channel-stage.ramatladi-mphela.workers.dev/audio/music.wav',ROOT/'music.wav')
+get('https://apple-channel-stage.ramatladi-mphela.workers.dev/audio/piano.wav',ROOT/'music.wav')
 run(['ffmpeg','-y','-v','error','-i',ROOT/'narration.wav','-af','loudnorm=I=-16:TP=-1.5:LRA=9','-ar','48000',ROOT/'speech.wav'])
 # Use only the actual non-silent part of the original Sound score, joined with a smooth crossfade.
-run(['ffmpeg','-y','-v','error','-i',ROOT/'music.wav','-filter_complex','[0:a]atrim=0:27,asetpts=PTS-STARTPTS,asplit=2[a][b];[a][b]acrossfade=d=2:c1=tri:c2=tri,atrim=0:44,loudnorm=I=-30:TP=-6:LRA=9,afade=t=in:st=0:d=0.5,afade=t=out:st=41:d=3[m]','-map','[m]','-ar','48000',ROOT/'music-bed.wav'])
+run(['ffmpeg','-y','-v','error','-i',ROOT/'music.wav','-filter_complex','[0:a]atrim=0:27,asetpts=PTS-STARTPTS,asplit=2[a][b];[a][b]acrossfade=d=2:c1=tri:c2=tri,atrim=0:44,loudnorm=I=-29:TP=-6:LRA=9,afade=t=in:st=0:d=0.5,afade=t=out:st=41:d=3[m]','-map','[m]','-ar','48000',ROOT/'music-bed.wav'])
 run(['ffmpeg','-y','-v','error','-i',ROOT/'speech.wav','-i',ROOT/'music-bed.wav','-filter_complex','[0:a][1:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=9[a]','-map','[a]','-t','44','-ar','48000',ROOT/'mix.wav'])
 run(['ffmpeg','-y','-v','error','-i',ROOT/'source.mp4','-i',ROOT/'mix.wav','-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-t','44','-movflags','+faststart',ROOT/'short.mp4'])
 master=ROOT/'short.mp4'
@@ -78,7 +78,7 @@ metadata=json.loads((ROOT/'metadata.json').read_text());metadata.update(sha256=s
 qcframes=oldtech['frames']
 for name,info in qcframes.items():
  get(BASE+name,ROOT/name);assert sha(ROOT/name)==info['sha256']
-tech=dict(oldtech);tech.update(master=probe(master),sha256=sha(master),full_decode='pass',asr=transcript,word_error_rate=wer,audio_levels=loudness,music='Original Sound music, actual non-silent segment crossfaded to44s, normalized -30LUFS before final mix',music_bed_rms_dbfs_by_second=bed_levels,visual_source_master_sha256='fcf43c31c9e7b113c35a40505aba3402afd1770b872e2921bb95116f09b12970',all_1320_decoded_video_frames_identical=True,freeze_intervals_2s=[],review_files={f:dict(sha256=sha(ROOT/f),size=(ROOT/f).stat().st_size) for f in ['short.mp4','final-audio.m4a','review-0.mp4','review-1.mp4','review-mix-16k.wav']})
+tech=dict(oldtech);tech.update(master=probe(master),sha256=sha(master),full_decode='pass',asr=transcript,word_error_rate=wer,audio_levels=loudness,music='Original Sound gentle piano task audiogen_6b37a9fa5acb60177951b558d0fcf25c, crossfaded continuous bed at -29LUFS before final mix',music_source_sha256=sha(ROOT/'music.wav'),music_bed_rms_dbfs_by_second=bed_levels,visual_source_master_sha256='fcf43c31c9e7b113c35a40505aba3402afd1770b872e2921bb95116f09b12970',all_1320_decoded_video_frames_identical=True,freeze_intervals_2s=[],review_files={f:dict(sha256=sha(ROOT/f),size=(ROOT/f).stat().st_size) for f in ['short.mp4','final-audio.m4a','review-0.mp4','review-1.mp4','review-mix-16k.wav']})
 (ROOT/'technical.json').write_text(json.dumps(tech,indent=2))
 token=os.environ['GH_TOKEN'];repo=os.environ['GITHUB_REPOSITORY'];branch=os.environ['GITHUB_REF_NAME']
 headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'}
