@@ -1,20 +1,258 @@
 {
-  "results": {},
-  "errors": {
+  "results": {
     "audio": {
-      "returncode": 22,
-      "body": "{\"error\":\"Provided readable stream must have a known length (request/response body or readable half of FixedLengthStream)\",\"stack\":\"TypeError: Provided readable stream must have a known length (request/response body or readable half of FixedLengthStream)\\n    at asset (file:///bundle/worker.js:6:187)\\n    at async Object.fetch (file:///bundle/worker.js:12:19)\\n    at async Object.fetch (file:///bundle/worker.js:20:47)\",\"time\":\"2027-01-01T11:19:42.111Z\"}",
-      "error": "curl: (22) The requested URL returned error: 502\n"
+      "model": "@cf/cloudflare/clef-omni",
+      "media_commit": "09a52a5ac9cf1d6f3e14fe21a9b308c6ee7cffaf",
+      "master_sha256": "93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501",
+      "file": "final-audio.m4a",
+      "sha256": "7386c9ba06e9422eca36d71c76c045761119b2bf400a35998ce972d4caf24a84",
+      "source_interval": [
+        0,
+        44
+      ],
+      "created": "2027-01-01T11:20:37.674Z",
+      "assessment": {
+        "model": "clef-omni",
+        "answers": {
+          "spoken_content": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.5496,
+              "fail": 0.0699,
+              "cannot_assess": 0.3805
+            },
+            "confidence": 0.1777
+          },
+          "pronunciation": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.8404,
+              "fail": 0.0293,
+              "cannot_assess": 0.1303
+            },
+            "confidence": 0.5862
+          },
+          "naturalness": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.6967,
+              "fail": 0.0583,
+              "cannot_assess": 0.245
+            },
+            "confidence": 0.3233
+          },
+          "mix": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.5803,
+              "fail": 0.0528,
+              "cannot_assess": 0.3669
+            },
+            "confidence": 0.2113
+          },
+          "tail": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.5921,
+              "fail": 0.0968,
+              "cannot_assess": 0.3111
+            },
+            "confidence": 0.1851
+          }
+        },
+        "usage": {
+          "input_tokens": 1939,
+          "output_tokens": 0
+        }
+      }
     },
     "video0": {
-      "returncode": 22,
-      "body": "{\"error\":\"Provided readable stream must have a known length (request/response body or readable half of FixedLengthStream)\",\"stack\":\"TypeError: Provided readable stream must have a known length (request/response body or readable half of FixedLengthStream)\\n    at asset (file:///bundle/worker.js:6:187)\\n    at async Object.fetch (file:///bundle/worker.js:12:19)\\n    at async Object.fetch (file:///bundle/worker.js:20:47)\",\"time\":\"2027-01-01T11:19:42.899Z\"}",
-      "error": "curl: (22) The requested URL returned error: 502\n"
+      "model": "@cf/cloudflare/clef-omni",
+      "media_commit": "09a52a5ac9cf1d6f3e14fe21a9b308c6ee7cffaf",
+      "master_sha256": "93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501",
+      "file": "review-0.mp4",
+      "sha256": "3b394d26a6b96e144f388dd42e25ed1a19b2960e9ee7e72bf47384409a9b764a",
+      "source_interval": [
+        0,
+        22
+      ],
+      "created": "2027-01-01T11:20:44.818Z",
+      "assessment": {
+        "model": "clef-omni",
+        "answers": {
+          "visual_motion": {
+            "type": "choice",
+            "choice": "cannot_assess",
+            "probabilities": {
+              "pass": 0.3743,
+              "fail": 0.2011,
+              "cannot_assess": 0.4246
+            },
+            "confidence": 0.0412
+          },
+          "readability": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.6965,
+              "fail": 0.0706,
+              "cannot_assess": 0.2329
+            },
+            "confidence": 0.3166
+          },
+          "safe_area": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.5939,
+              "fail": 0.1166,
+              "cannot_assess": 0.2895
+            },
+            "confidence": 0.1752
+          },
+          "caption_sync": {
+            "type": "choice",
+            "choice": "cannot_assess",
+            "probabilities": {
+              "pass": 0.4334,
+              "fail": 0.0953,
+              "cannot_assess": 0.4713
+            },
+            "confidence": 0.1286
+          },
+          "brand": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.9202,
+              "fail": 0.0174,
+              "cannot_assess": 0.0624
+            },
+            "confidence": 0.7764
+          },
+          "meaning": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.5974,
+              "fail": 0.0726,
+              "cannot_assess": 0.33
+            },
+            "confidence": 0.2066
+          },
+          "pacing": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.7388,
+              "fail": 0.0613,
+              "cannot_assess": 0.1999
+            },
+            "confidence": 0.3844
+          }
+        },
+        "usage": {
+          "input_tokens": 7767,
+          "output_tokens": 0
+        }
+      }
     },
     "video1": {
-      "returncode": 22,
-      "body": "{\"error\":\"Provided readable stream must have a known length (request/response body or readable half of FixedLengthStream)\",\"stack\":\"TypeError: Provided readable stream must have a known length (request/response body or readable half of FixedLengthStream)\\n    at asset (file:///bundle/worker.js:6:187)\\n    at async Object.fetch (file:///bundle/worker.js:12:19)\\n    at async Object.fetch (file:///bundle/worker.js:20:47)\",\"time\":\"2027-01-01T11:19:43.524Z\"}",
-      "error": "curl: (22) The requested URL returned error: 502\n"
+      "model": "@cf/cloudflare/clef-omni",
+      "media_commit": "09a52a5ac9cf1d6f3e14fe21a9b308c6ee7cffaf",
+      "master_sha256": "93ae43f6eed0b4d6141166b061e77296f9b5e1ceaaf723b384207a862a90d501",
+      "file": "review-1.mp4",
+      "sha256": "8196c5908d1a4aeb06a78a8859dc1b74f81c5e87394b605b8f00dbef90ab0c91",
+      "source_interval": [
+        22,
+        44
+      ],
+      "created": "2027-01-01T11:20:51.567Z",
+      "assessment": {
+        "model": "clef-omni",
+        "answers": {
+          "visual_motion": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.4635,
+              "fail": 0.172,
+              "cannot_assess": 0.3645
+            },
+            "confidence": 0.0659
+          },
+          "readability": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.8032,
+              "fail": 0.0616,
+              "cannot_assess": 0.1352
+            },
+            "confidence": 0.5008
+          },
+          "safe_area": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.6042,
+              "fail": 0.1239,
+              "cannot_assess": 0.2719
+            },
+            "confidence": 0.1815
+          },
+          "caption_sync": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.4856,
+              "fail": 0.1069,
+              "cannot_assess": 0.4075
+            },
+            "confidence": 0.1199
+          },
+          "brand": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.9395,
+              "fail": 0.0142,
+              "cannot_assess": 0.0463
+            },
+            "confidence": 0.8276
+          },
+          "meaning": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.6235,
+              "fail": 0.06,
+              "cannot_assess": 0.3165
+            },
+            "confidence": 0.2388
+          },
+          "pacing": {
+            "type": "choice",
+            "choice": "pass",
+            "probabilities": {
+              "pass": 0.738,
+              "fail": 0.0725,
+              "cannot_assess": 0.1895
+            },
+            "confidence": 0.3787
+          }
+        },
+        "usage": {
+          "input_tokens": 7767,
+          "output_tokens": 0
+        }
+      }
     }
-  }
+  },
+  "errors": {}
 }
