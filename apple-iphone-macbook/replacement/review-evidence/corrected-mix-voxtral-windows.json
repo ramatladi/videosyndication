@@ -1,0 +1,54 @@
+{
+  "model": "ggml-org/Voxtral-Mini-3B-2507-GGUF",
+  "model_revision": "20616573013f28229fff61de74359d3eeff61f6a",
+  "llama_cpp_revision": "2836c22f36f803f83b7bf6804f52f3d8ace96562",
+  "audio_sha256": "73f791e83c07371c123dd9ed5acc890b445cad8a7214754ce1b2536d7606f51c",
+  "master_sha256": "62c221831a6cbd8c92312e4fe8c26392bf91689c60e9ef8b191ba2a79033b6d9",
+  "coverage_seconds": [
+    0,
+    44
+  ],
+  "windows": [
+    {
+      "interval": [
+        0,
+        14.4
+      ],
+      "clip_sha256": "510918ee52d1644c420e56e09c5908ed56864f565446c38678da264c15e0de02",
+      "exit_code": 0,
+      "raw_response": "\n- Your MacBook can feel warm without anything being wrong, but where you use it matters.\n- Apple recommends a stable surface with good ventilation.\n- A desk is a better choice than a pillow or bedding.\n\nPronunciation: 95\nNaturalness: 95\nIntelligibility: 95\nMusic Balance: 100\n\n\n",
+      "runtime_log": "0.02.768.290 I cmn          init: llama threadpool init, n_threads = 4\n0.03.313.107 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.03.315.664 I mtmd_cli_context: chat template example:\n[SYSTEM_PROMPT] You are a helpful assistant[/SYSTEM_PROMPT][INST] Hello[/INST] Hi there</s>[INST] How are you?[/INST]\n0.03.315.672 I main: loading model: audio-review-work/Voxtral-Mini-3B-2507-Q4_K_M.gguf\n0.03.315.948 W WARN: This is an experimental CLI for testing multimodal capability.\n0.03.315.954 W       For normal use cases, please use the standard llama-cli\n0.03.496.602 I encoding mtmd batch, n_chunks = 1 (done = 1, total = 3)\n0.21.820.808 I mtmd batch encoding done in 18324 ms\n"
+    },
+    {
+      "interval": [
+        14,
+        23
+      ],
+      "clip_sha256": "1286020fe971307d8eb0305d31475621a9f212f99a37bebddaf491cb42f93663",
+      "exit_code": 0,
+      "raw_response": "\n**Transcription:** Keep the keyboard uncovered and if your model has ventilation openings, keep them clear.\n\n**Background Sounds:** None\n\n**Voice Characteristics:** Clear, natural, and conversational.\n\n**Music Balance:** None\n\n**Pronunciation Quality:** 95/100\n- Excellent pronunciation with minimal errors.\n\n**Naturalness Quality:** 90/100\n- The voice is natural and conversational, but there is a slight hint of artificiality.\n\n**Intelligibility Quality:** 95/100\n- The speech is very clear and easy to understand.\n\n**Music Balance Quality:** 100/100\n- No music is present, so this score is not applicable.\n\n\n",
+      "runtime_log": "0.02.769.052 I cmn          init: llama threadpool init, n_threads = 4\n0.03.322.287 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.03.324.411 I mtmd_cli_context: chat template example:\n[SYSTEM_PROMPT] You are a helpful assistant[/SYSTEM_PROMPT][INST] Hello[/INST] Hi there</s>[INST] How are you?[/INST]\n0.03.324.419 I main: loading model: audio-review-work/Voxtral-Mini-3B-2507-Q4_K_M.gguf\n0.03.324.692 W WARN: This is an experimental CLI for testing multimodal capability.\n0.03.324.698 W       For normal use cases, please use the standard llama-cli\n0.03.503.505 I encoding mtmd batch, n_chunks = 1 (done = 1, total = 3)\n0.21.678.558 I mtmd batch encoding done in 18175 ms\n"
+    },
+    {
+      "interval": [
+        22,
+        33.5
+      ],
+      "clip_sha256": "24a02e316f41278238291fea576df22e13ef95f1800501d879017af8c128e5b6",
+      "exit_code": 0,
+      "raw_response": "\n- Apples operating temperature range is 10 to 35 degrees Celsius. That's 50 to 95 degrees Fahrenheit. Don't leave it in a parked car.\n\n\n",
+      "runtime_log": "0.02.753.828 I cmn          init: llama threadpool init, n_threads = 4\n0.03.297.096 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.03.299.151 I mtmd_cli_context: chat template example:\n[SYSTEM_PROMPT] You are a helpful assistant[/SYSTEM_PROMPT][INST] Hello[/INST] Hi there</s>[INST] How are you?[/INST]\n0.03.299.159 I main: loading model: audio-review-work/Voxtral-Mini-3B-2507-Q4_K_M.gguf\n0.03.299.438 W WARN: This is an experimental CLI for testing multimodal capability.\n0.03.299.443 W       For normal use cases, please use the standard llama-cli\n0.03.478.966 I encoding mtmd batch, n_chunks = 1 (done = 1, total = 3)\n0.21.884.269 I mtmd batch encoding done in 18405 ms\n"
+    },
+    {
+      "interval": [
+        33,
+        44
+      ],
+      "clip_sha256": "12a4eed05722396722abe10ce1e4fe844722416c0f7faf376981a18ae84fa92e",
+      "exit_code": 0,
+      "raw_response": "\n**Transcription:** Warm even during light work, check activity monitor for busy processes. If the problem persists, contact Apple. Give your MacBook room to breathe.\n\n**Background noise:** None\n\n**Music:** None\n\n**Voice:** Natural and clear\n\n**Pronunciation:** 100\n\n**Naturalness:** 100\n\n**Intelligibility:** 100\n\n**Music Balance:** 100\n\n\n",
+      "runtime_log": "0.02.794.394 I cmn          init: llama threadpool init, n_threads = 4\n0.03.347.762 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.03.349.829 I mtmd_cli_context: chat template example:\n[SYSTEM_PROMPT] You are a helpful assistant[/SYSTEM_PROMPT][INST] Hello[/INST] Hi there</s>[INST] How are you?[/INST]\n0.03.349.837 I main: loading model: audio-review-work/Voxtral-Mini-3B-2507-Q4_K_M.gguf\n0.03.350.088 W WARN: This is an experimental CLI for testing multimodal capability.\n0.03.350.093 W       For normal use cases, please use the standard llama-cli\n0.03.530.000 I encoding mtmd batch, n_chunks = 1 (done = 1, total = 3)\n0.21.750.685 I mtmd batch encoding done in 18221 ms\n"
+    }
+  ],
+  "publication_attempted": false
+}
