@@ -1,4 +1,4 @@
-import os,json,pathlib,subprocess,hashlib,base64,urllib.request
+import os,json,pathlib,subprocess,hashlib,base64,urllib.request,urllib.error
 M='09a52a5ac9cf1d6f3e14fe21a9b308c6ee7cffaf';P='apple-iphone-macbook/2027-01-01/worker/aip-2027-01-01-short-cool-macbook'
 src=pathlib.Path(P);out=pathlib.Path('apple-review-prep');out.mkdir(exist_ok=True)
 def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
@@ -28,5 +28,11 @@ def api(path,body=None,method='POST'):
 ref=api('/git/ref/heads/'+branch)['object']['sha'];treebase=api('/git/commits/'+ref)['tree']['sha'];entries=[]
 for name in list(files)+['index.json','freeze-log.txt']:
  p=out/name;blob=api('/git/blobs',dict(content=base64.b64encode(p.read_bytes()).decode(),encoding='base64'))['sha'];entries.append(dict(path='apple-iphone-macbook/review-prep/'+name,mode='100644',type='blob',sha=blob))
-tree=api('/git/trees',dict(base_tree=treebase,tree=entries))['sha'];commit=api('/git/commits',dict(message='Save lossless final soundtrack windows and full-time visual review frames [skip ci]',tree=tree,parents=[ref]))['sha']
-api('/git/refs/heads/'+branch,dict(sha=commit,force=False),method='PATCH');print(json.dumps(dict(review_commit=commit,master_sha256=meta['sha256'],files=len(files),coverage=[0,44])))
+for attempt in range(3):
+ ref=api('/git/ref/heads/'+branch)['object']['sha'];treebase=api('/git/commits/'+ref)['tree']['sha']
+ tree=api('/git/trees',dict(base_tree=treebase,tree=entries))['sha'];commit=api('/git/commits',dict(message='Save lossless final soundtrack windows and full-time visual review frames [skip ci]',tree=tree,parents=[ref]))['sha']
+ print(json.dumps(dict(review_commit=commit,master_sha256=meta['sha256'],files=len(files),coverage=[0,44])),flush=True)
+ try:
+  api('/git/refs/heads/'+branch,dict(sha=commit,force=False),method='PATCH');break
+ except urllib.error.HTTPError as e:
+  if e.code!=422 or attempt==2:raise
