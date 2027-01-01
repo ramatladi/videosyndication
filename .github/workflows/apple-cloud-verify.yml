@@ -19,6 +19,8 @@ jobs:
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
           npm audit --json > audit.json || true
+          node -e "const fs=require('fs'); const p='node_modules/miniflare/dist/src/index.d.ts'; const s=fs.readFileSync(p,'utf8'); fs.writeFileSync('api-types.txt',s);"
+          curl --fail --retry 2 -X POST https://apple-channel-stage.ramatladi-mphela.workers.dev/stage -o stage.json
       - name: Run native and functional tests
         working-directory: apple-iphone-macbook/cloud
         run: node --test test.mjs > result.txt 2>&1
