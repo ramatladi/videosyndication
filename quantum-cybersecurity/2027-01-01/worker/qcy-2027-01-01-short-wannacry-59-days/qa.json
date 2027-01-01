@@ -1,0 +1,27 @@
+{
+  "artifact": "qcy-2027-01-01-short-wannacry-59-days",
+  "media_sha256": "a5b3a58a1c881f7c0e45bdd5ef4f697bae02d979b521c535e454088799a32fc4",
+  "thumbnail_sha256": "9fb0ff7ee48283ec0ee1f30f054cdb1b2b57a8fcc1f5f093ce6759473f004ce1",
+  "reference": {
+    "youtube_id": "K8dVKiluFVY",
+    "sha256": "e1ae32e77ef526975001690c67a117e9e13b5fe7f902647baba9f7c3c51ccdeb",
+    "commit": "93bbb8960388aaf097600e0e19e0968c86144263"
+  },
+  "reviewed_on": "2027-01-01",
+  "technical": {
+    "width": 2160,
+    "height": 3840,
+    "fps": 30,
+    "duration_seconds": 67.977,
+    "full_decode": "pass",
+    "lufs": -14.57,
+    "true_peak_dbtp": -2.18
+  },
+  "review": {
+    "independent_visual": "PASS: exact reference verified; launch cyan-white emblem and original animated current-brand outro restored; bespoke 3D evidence and simulations retained; no old branding in sampled frames; thumbnail verified",
+    "independent_technical_factual": "PASS: 24 sampled frames spanning master, 18s & 63s detail; sources NAO 2017 and NHS CIO 2018 corrected, Microsoft 2017; each scene accurate >=4/5, clear >=4/5, helpful >=5/5; no mandatory fixes",
+    "audio_continuity": "PASS objective comparison: first 60s correlation >=0.99990 with prior approved WannaCry master, 61-61.6 silence; CTA correlation >=0.99950 against first approved Equifax master; -14.57 LUFS and -2.18 dBTP. Fresh perceptual audition unavailable; inherited source approvals and objective source continuity, not new direct audition.",
+    "decision": "approved for exact encoded file and thumbnail; no claim of fresh audio audition"
+  },
+  "stage": "Cloud-only connector equivalent to quantum-stage-verified.yml, exact 8 MiB parts, sorted compact index, independently verified Git object hashes and worker validation; same direct staging precedent 21e5f4b8c4cdfec54ae2d59893d118a579cf8dbb; not a workflow_dispatch run."
+}
