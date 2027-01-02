@@ -1,0 +1,252 @@
+{
+ "date": "2027-01-03",
+ "source_run": 53333731372,
+ "reviewed": 12,
+ "notes": [
+  "Unattended run 2 Jan 2027: images reviewed on contact sheets for all 12 SKUs in skincare-inputs run 53333731372 (FOR_DATE 2027-01-03). Packshot is listing image 00 for every SKU, size checked on the label where printed (110663 30 mL, 410716 15 mL, W101717 500 mL, 111455 30 mL, 111519 50 mL).",
+  "Excluded (skwork skip.json, 34 files): clinical-percentage and clinical-proof tiles (111293-02/04, 111519-02, 111455-05 '10+ hours', 111362-04 '3X more brightening'), before/after panels (111519-03/04), review-quote tiles (111122-04/05, 111430-04), 'from the first use' claim tile (111430-02), founder tiles (111122-08, 111293-09), icon grids (111122-06/07, 111293-07/08), 'fade dark spots fast' group shot with other products (111012-01-02, 111013-01-02), routine and supply charts (110663-04, 111519-07/08, 410716-04), photos of other sizes (110663-01/02/03 150 mL and other sizes, 111362-07 10 mL, 111455-09 59 mL, W101717-01 bottle and 06 carton) and older blue-cap packaging of 111455 (02/04/06/08).",
+  "Replans: write's first round moved three slots to products with no bundle images (111452, 111505INT, 111507); the Mac was not used (run prompt), so the planner was re-run restricted to bundle products (dermatology.capetown 12:00 -> 111362, dermatologist.joburg 18:00 -> 111013-01). dermatology.durban 12:00 had no bundle product left except 111122, whose built-in angles repeat; it gets fresh editorial copy below, as do 111455 (0.96) and 111362 (0.92).",
+  "Editorial: written only from each item's own dermalogica.co.za listing (description, benefits, how to use, ingredients, FAQ). Reviews, ratings, prices, best-seller badges and user-report FAQ lines are left out of narration.",
+  "After the first render, QA found five near-identical frame pairs (plain packshot cover frames of three very short Shorts, and the same annotated packshot repeated scene after scene in the Midrand and Westville videos and on the Bedfordview video's sampled frames). The three Shorts (110545, 111430, 111293) get fresh listing-based copy above so each shows four different store images, and the three videos' scene images were reordered so no picture repeats in consecutive scenes; those six were re-rendered."
+ ],
+ "products": {},
+ "editorial": {
+  "111122": {
+   "domain": "dermatology.durban",
+   "format": "short",
+   "variant_id": 46591381209402,
+   "body_sha256": "af13fe81ff8858513a8172ac7d41fceca80f35c578dadaf38dc5fbf8e7a235cc",
+   "title": "Dermalogica Skin Soothing Hydrating Lotion 60 mL: Hydration Alongside Acne Treatments #shorts",
+   "cover": "Calm the dry spots",
+   "lead": "How Dermalogica Skin Soothing Hydrating Lotion, 60 mL, layers in when acne treatments leave skin feeling dry, from its own store listing.",
+   "facts": [
+    "Also helps relieve the dryness often associated with some acne treatments.",
+    "Sheer, easy-to-apply formula helps soothe discomfort and hydrate areas that feel dry.",
+    "Plant-based Squalane softens and nourishes; Hyaluronic Acid provides instant relief from skin dehydration; Ginger, Orange and Grapefruit soothe the skin.",
+    "Apply over entire face and neck, day and night; smooth a small amount over dry or irritated areas as needed and reapply where extra hydration is required.",
+    "Recommended for all skin types, including acne-prone, dry/dehydrated, and sensitive or redness-prone skin."
+   ],
+   "segments": [
+    [
+     "When treatments dry you out",
+     "uMhlanga hydration desk. Some acne treatments leave skin feeling dry. Dermalogica Skin Soothing Hydrating Lotion, 60 mL, is made to help relieve that dryness."
+    ],
+    [
+     "A sheer layer",
+     "It is a sheer, lightweight lotion with a creamy gel feel. It absorbs quickly and leaves a non-greasy finish, so it layers easily."
+    ],
+    [
+     "What hydrates",
+     "Plant-based squalane softens and nourishes, hyaluronic acid gives instant relief from dehydration, and ginger, orange and grapefruit soothe the skin."
+    ],
+    [
+     "Where it goes",
+     "Apply it to clean skin over the entire face and neck, day and night. Then smooth a little extra over dry or irritated spots, and reapply wherever you need more hydration."
+    ],
+    [
+     "Who it suits",
+     "It is recommended for all skin types, including acne-prone, dehydrated and sensitive or redness-prone skin. The link is in the description."
+    ]
+   ]
+  },
+  "111455": {
+   "domain": "dermatology.joburg",
+   "format": "video",
+   "variant_id": 46583632625978,
+   "body_sha256": "50c201866020dcdea6dc97f3e827f0f58bdb8af7169a20d2bdbbe39f99275b02",
+   "title": "Dermalogica Circular Hydration Serum 30 mL: The Hydration Cycle, Read From the Ingredient List",
+   "cover": "The hydration cycle",
+   "lead": "Reading the label of Dermalogica Circular Hydration Serum, 30 mL: which ingredients flood, replenish and hold on to hydration, from its own store listing.",
+   "facts": [
+    "Long-lasting serum immediately floods skin with hydration, replenishes from within, and helps prevent future hydration evaporation.",
+    "An enhanced form of Hyaluronic Acid penetrates skin's surface for deep hydration and more supple, radiant skin over time.",
+    "An Algae Extract-infused moisturizing matrix delivers quick and long-lasting hydration; Polyglutamic Acid from fermented Soy replenishes skin's hydration reserves from within.",
+    "Plant-derived sugars and amino acids similar to those naturally present in the skin trap water on skin's surface; a postbiotic blend of Lactobacillus Ferment and Avena Extract helps balance skin's microbiome.",
+    "Smooth 4-6 drops over cleansed face and neck morning and night, after toning and before moisturizing; lightweight, watery-gel texture that can be layered under makeup."
+   ],
+   "segments": [
+    [
+     "Bedfordview label desk",
+     "Bedfordview label desk. Dermalogica Circular Hydration Serum, the 30 mL bottle, describes a hydration cycle. Let's find each part of that cycle on its ingredient list."
+    ],
+    [
+     "Step one: flood",
+     "First, the serum floods skin with hydration. The listing credits an enhanced form of hyaluronic acid, which penetrates the skin's surface for deep hydration and more supple, radiant skin over time. On the label you'll find both hyaluronic acid and sodium hyaluronate."
+    ],
+    [
+     "The algae matrix",
+     "Next is an algae extract-infused moisturizing matrix for quick and long-lasting hydration. Look further down the list and you'll see several sea plants, including kelp and Laminaria digitata extract."
+    ],
+    [
+     "Step two: replenish",
+     "Then comes polyglutamic acid, made from fermented soy. The store says it replenishes the skin's hydration reserves from within."
+    ],
+    [
+     "Step three: hold on",
+     "To help prevent hydration from evaporating, plant-derived sugars and a blend of amino acids similar to those already in skin trap water on the surface. On the label, that's xylitol and glucose, then serine, alanine, glycine and arginine."
+    ],
+    [
+     "The postbiotic blend",
+     "A postbiotic blend of lactobacillus ferment and avena, or oat, extract helps balance the skin's microbiome."
+    ],
+    [
+     "How much to use",
+     "Use about four to six drops over cleansed face and neck, morning and night, after toning and before your moisturizer. The texture is a lightweight, watery gel that absorbs quickly, so makeup can go over it."
+    ],
+    [
+     "Before you try it",
+     "It suits all skin types, especially dry, dehydrated or dull skin. If you have a known sensitivity to one ingredient, patch test first. Dermalogica Circular Hydration Serum, 30 mL. The link is in the description."
+    ]
+   ]
+  },
+  "111362": {
+   "domain": "dermatology.capetown",
+   "format": "short",
+   "variant_id": 45975459987770,
+   "body_sha256": "82d66a60f097fe5a374266ed3198932857f6fb5f5cb3149d6539d001c8a592b9",
+   "title": "Dermalogica BioLumin-C Serum 59 mL: Vitamin C Against Oxidative Stress, Morning and Night #shorts",
+   "cover": "Vitamin C, twice a day",
+   "lead": "Cape Town daily defense: what Dermalogica BioLumin-C Serum, 59 mL, says about oxidative stress and free radical damage, from its own store listing.",
+   "facts": [
+    "Enhances skin's natural defense system; an ultra-stable Vitamin C complex and advanced bio-technology enhance bioavailability of Vitamin C to fight oxidative stress and the appearance of skin aging before it starts.",
+    "Benefits: prevents and corrects free radical damage; exfoliates and reduces unbalanced pigmentation; reduces the appearance of fine lines and wrinkles.",
+    "Key actives: Ascorbyl Methylsilanol Pectinate, Aminopropyl Ascorbyl Phosphate, Palmitoyl Tripeptide-5, Lactic Acid (AHA) and Chia Seed Oil.",
+    "Dispense a full dropper and smooth over cleansed face and neck morning and night, after toning and before moisturizing.",
+    "The 59 mL size lasts approximately 5 weeks, based on twice-daily use."
+   ],
+   "segments": [
+    [
+     "Daily defense",
+     "Cape Town daily defense. Dermalogica BioLumin-C Serum, the 59 mL bottle, is built to enhance skin's natural defense system."
+    ],
+    [
+     "Oxidative stress",
+     "Its ultra-stable vitamin C complex is there to fight oxidative stress, and the listing says it prevents and corrects free radical damage."
+    ],
+    [
+     "The actives",
+     "The key actives are two forms of vitamin C, a peptide, lactic acid, which is an AHA, and chia seed oil."
+    ],
+    [
+     "Twice a day",
+     "Dispense a full dropper over cleansed face and neck, morning and night, after toning and before moisturizing. At that rate, this size lasts about five weeks."
+    ],
+    [
+     "End",
+     "That's Dermalogica BioLumin-C Serum."
+    ]
+   ]
+  },
+  "110545": {
+   "domain": "skincare.durban",
+   "format": "short",
+   "variant_id": 46592473956666,
+   "body_sha256": "e824750bec6dbf71623730724267f24158d64834862a95b4896a4b07e4ea2837",
+   "title": "Dermalogica UltraCalming Mist 177 mL: Face, Neck and Chest, Then Press It In #shorts",
+   "cover": "Neck and chest too",
+   "lead": "Body care reaches the neck and chest: how Dermalogica UltraCalming Mist, 177 mL, goes on after cleansing, from its own store listing.",
+   "facts": [
+    "After cleansing, spray over face, neck and chest with eyes closed; for added benefits, press into skin.",
+    "May also be sprayed onto fingertips or a dampened cotton pad and applied with light, upward strokes; follow with UltraCalming Serum Concentrate.",
+    "UltraCalming Complex contains Oat and botanicals to help soothe and strengthen skin; soothing Aloe helps calm while supporting a natural moisture balance.",
+    "Lightweight mist quickly absorbs and leaves a hydrating, non-sticky finish; can be used after waxing or exfoliation for soothing benefits."
+   ],
+   "segments": [
+    [
+     "Below the jawline",
+     "Westville body desk. Body care doesn't stop at the jawline, and neither do the directions for Dermalogica ultracalming mist, the 177 mL bottle."
+    ],
+    [
+     "Where to spray",
+     "After cleansing, close your eyes and spray it over the face, neck and chest. For added benefits, press it into the skin."
+    ],
+    [
+     "Another way on",
+     "You can also spray it onto your fingertips or a damp cotton pad and apply it with light, upward strokes, then follow with UltraCalming Serum Concentrate."
+    ],
+    [
+     "What calms",
+     "Its UltraCalming complex pairs oat and botanicals to help soothe and strengthen skin, and aloe helps calm while supporting the skin's natural moisture balance."
+    ],
+    [
+     "After waxing",
+     "It's a lightweight mist with a non-sticky finish, and the listing says it can be used after waxing or exfoliation for soothing benefits. The link is in the description."
+    ]
+   ]
+  },
+  "111430": {
+   "domain": "skincare.joburg",
+   "format": "short",
+   "variant_id": 46589510025530,
+   "body_sha256": "8bfb0400e5a5c1bf1be79406c7982418eb3695f25e6190569c17ac97d6226010",
+   "title": "Dermalogica Micro-Pore Mist 118ml: Niacinamide, Rose Hips and Cucumber in One Spritz #shorts",
+   "cover": "Three in one spritz",
+   "lead": "The three ingredient groups behind Dermalogica Micro-Pore Mist 118ml and when to spritz it, from its own store listing.",
+   "facts": [
+    "A mist to minimize visible pores, reduce excess oil, and help diminish the appearance of post-breakout marks.",
+    "Niacinamide (vitamin B3) helps diminish the appearance of pores and post-breakout marks, brighten skin and even tone.",
+    "A wild rose hips flavonoid complex helps reduce oily shine and minimize pores; cucumber extract refreshes the senses for a cool pick-me-up.",
+    "Spritz on after cleansing morning and night or throughout the day as needed."
+   ],
+   "segments": [
+    [
+     "Rosebank texture desk",
+     "Rosebank texture desk. Dermalogica Micro-Pore Mist 118 milliliters is a mist that aims to minimize visible pores, reduce excess oil and help fade the look of post-breakout marks."
+    ],
+    [
+     "Niacinamide",
+     "The first ingredient to know is niacinamide, or vitamin B3. The listing says it helps diminish the appearance of pores and post-breakout marks, brighten skin and even tone."
+    ],
+    [
+     "Wild rose hips",
+     "Next, a wild rose hips flavonoid complex, which helps reduce oily shine and minimize pores."
+    ],
+    [
+     "Cucumber",
+     "Then cucumber extract, there to refresh the senses as a cool pick-me-up."
+    ],
+    [
+     "When to spritz",
+     "Spritz it on after cleansing, morning and night, or throughout the day whenever you need it. The link is in the description."
+    ]
+   ]
+  },
+  "111293": {
+   "domain": "dermatology.joburg",
+   "format": "short",
+   "variant_id": 46583575609658,
+   "body_sha256": "c930075bc23c8ad92d300a5374088cf4727eff9f3651a3be9b7667d454917486",
+   "title": "Dermalogica Blackhead Clearing Fizz Mask 50 mL: Who It Suits, and Who Should Patch Test #shorts",
+   "cover": "Who it's for",
+   "lead": "Who Dermalogica Blackhead Clearing Fizz Mask, 50 mL, is recommended for, and how to use it, from its own store listing.",
+   "facts": [
+    "Recommended for all skin types, especially combination and oily skin or skin with congested pores to target blackheads.",
+    "Active fizzing formula activates upon application, helping to open pores, decongest skin and facilitate blackhead clearing; sulfur helps keep skin clear; kaolin clay absorbs excess oil and purifies the skin.",
+    "Apply to areas of congestion, allow 3-5 minutes to fully activate, rinse thoroughly and follow with your recommended Clear Start product.",
+    "Sensitive skin can use it but may want to patch test first if there is a known sensitivity to a specific ingredient; avoid use with a known allergy to sulfur."
+   ],
+   "segments": [
+    [
+     "Bedfordview label desk",
+     "Bedfordview label desk. Today, who Dermalogica blackhead clearing fizz mask, the 50 mL bottle, is meant for, according to its own listing."
+    ],
+    [
+     "Who it suits",
+     "It's recommended for all skin types, and especially for combination and oily skin, or skin with congested pores where you want to target blackheads."
+    ],
+    [
+     "Why it fizzes",
+     "The fizzing formula activates as you apply it, helping to open pores and decongest skin. Sulfur helps keep skin clear, and kaolin clay absorbs excess oil."
+    ],
+    [
+     "Three to five minutes",
+     "Apply it only to areas of congestion, give it three to five minutes to fully activate, then rinse thoroughly and follow with your recommended Clear Start product."
+    ],
+    [
+     "Patch test first",
+     "Sensitive skin can use it, but patch test first if you know you react to a specific ingredient, and avoid it if you have a known allergy to sulfur. The link is in the description."
+    ]
+   ]
+  }
+ }
+}
