@@ -161,14 +161,16 @@ def sha(p):
 
 def fetch(_=None):
     """Download every pool photo that isn't here yet (photos are not kept in git)."""
-    os.makedirs(f'{HERE}/photos/pexels', exist_ok=True)
+    os.makedirs(f'{HERE}/photos/pexels', exist_ok=True); missing = []
     for pid in pool():
         f = photo_path(pid)
         if not os.path.exists(f):
             p = pool()[pid]
             url = p.get('img') or f'https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=1600'
-            subprocess.run(['curl', '-sS', '-f', '-m', '240' if p.get('clip') else '60', '-o', f, url], check=True)
-    print('photos ready:', len(pool()))
+            if subprocess.run(['curl', '-sS', '-f', '-m', '240' if p.get('clip') else '60', '-o', f, url]).returncode:
+                if os.path.exists(f): os.remove(f)
+                missing.append(pid)  # e.g. an expired pixabay.com/get link: that photo just isn't usable this run
+    print('photos ready:', len(pool()) - len(missing), 'missing:', ' '.join(missing) or 'none')
 
 
 def stage(plan_path):
