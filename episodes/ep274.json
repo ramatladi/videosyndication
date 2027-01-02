@@ -1,0 +1,699 @@
+{
+ "engine": "cast",
+ "style": "cinema",
+ "id": 274,
+ "slug": "seven-is-lucky",
+ "title": "Seven Is Lucky",
+ "trend": "Virlo TikTok/Instagram '2027 Juro Que Va a Ser Mi Año' this-is-my-year format ('seven is a lucky number', set to a trending original sound; Fresh, updated Jan 2 2027: 326 videos, 266 creators in the last 7 days up from none, 72.2M views, US) + the first weekend of the new year, told without the song as a real-life family story with an all-new cast, no app, song, store or brand named",
+ "scene": "kitchen_home",
+ "music": "cinematic",
+ "target_seconds": 180,
+ "length_reason": "The this-is-my-year clips are quick one-clip montages well under a minute, so this sits at the bottom of the 175-240 range: 3:00, which also keeps TikTok and Instagram (3-minute limit).",
+ "intro_seconds": 3.2,
+ "intro": [
+  "my sister said",
+  "2027 is her year.",
+  "it's january second"
+ ],
+ "youtube_title": "My sister said 2027 is her year because seven is lucky. It's January second 🍀",
+ "description": "Renee announces that this is her year, because seven is a lucky number. By ten in the morning her toast is on fire, her car won't start and the lucky train leaves without her. Then Grandpa tells her what happened on January second, fifty years ago.\n\n#cartoon #animation #funny #family #newyear",
+ "tags": [
+  "cartoon",
+  "animation",
+  "funny",
+  "comedy",
+  "cartoons",
+  "family",
+  "new year",
+  "grandpa",
+  "siblings",
+  "winter"
+ ],
+ "tiktok_caption": "my sister said 2027 is her year. it's january second #cartoon #funny #family #newyear",
+ "cast": [
+  {
+   "id": "renee",
+   "name": "Renee",
+   "kind": "person",
+   "age": "adult",
+   "build": "slim",
+   "skin": "#a86b47",
+   "eyes": "#4a2e1a",
+   "lashes": true,
+   "hair": {
+    "style": "braids",
+    "color": "#1f140e"
+   },
+   "earrings": "#e8c547",
+   "scarf": "#f4efe6",
+   "outfit": {
+    "top": "#2e9e6a",
+    "top_style": "coat",
+    "bottom": "#2d3047",
+    "inner": "#f2c14e"
+   },
+   "shoes": "#f4f4f4",
+   "label_color": "#7fe0a8",
+   "voice": {
+    "id": "af_river",
+    "pitch": 0,
+    "tempo": 1.04
+   }
+  },
+  {
+   "id": "eli",
+   "name": "Eli",
+   "kind": "person",
+   "age": "teen",
+   "build": "slim",
+   "skin": "#a86b47",
+   "eyes": "#3a2414",
+   "hair": {
+    "style": "buzz",
+    "color": "#1f140e"
+   },
+   "hat": "beanie:#f28c28",
+   "outfit": {
+    "top": "#3a4a6b",
+    "top_style": "hoodie",
+    "bottom": "#4a4a4a",
+    "bottom_style": "pants"
+   },
+   "shoes": "#c0392b",
+   "label_color": "#ffb866",
+   "voice": {
+    "id": "am_echo",
+    "pitch": 1,
+    "tempo": 1.05
+   }
+  },
+  {
+   "id": "gus",
+   "name": "Grandpa Gus",
+   "kind": "person",
+   "age": "elder",
+   "build": "broad",
+   "skin": "#8a5636",
+   "eyes": "#3a2414",
+   "jaw": "square",
+   "hair": {
+    "style": "bald_fringe",
+    "color": "#d9d4cc"
+   },
+   "facial_hair": "moustache",
+   "facial_hair_color": "#e6e1d8",
+   "glasses": "#6b4a2b",
+   "hat": "cap",
+   "outfit": {
+    "top": "#7a2f2f",
+    "top_style": "coat",
+    "accent": "#3a2a22",
+    "bottom": "#5a4a3a"
+   },
+   "shoes": "#3a2a1e",
+   "label_color": "#ff9a8a",
+   "voice": {
+    "id": "am_onyx",
+    "pitch": -1,
+    "tempo": 0.92
+   }
+  },
+  {
+   "id": "nate",
+   "name": "Nate",
+   "kind": "person",
+   "age": "adult",
+   "build": "average",
+   "skin": "#e3b294",
+   "eyes": "#4f7cac",
+   "freckles": true,
+   "hair": {
+    "style": "wavy_long",
+    "color": "#8a5a2a"
+   },
+   "facial_hair": "beard",
+   "facial_hair_color": "#7a4a22",
+   "outfit": {
+    "top": "#c9a227",
+    "top_style": "jacket",
+    "bottom": "#3d5a80",
+    "inner": "#f4efe6"
+   },
+   "shoes": "#5a3a22",
+   "label_color": "#f5d76e",
+   "voice": {
+    "id": "am_liam",
+    "pitch": 0,
+    "tempo": 1.0
+   }
+  }
+ ],
+ "lines": [
+  {
+   "spk": "renee",
+   "text": "Okay, announcement. Twenty twenty-seven is my year.",
+   "scene": "kitchen_home",
+   "cast": [
+    "renee",
+    "eli",
+    "gus"
+   ],
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "jump": true,
+   "react": {
+    "eli": "surprised",
+    "gus": "neutral"
+   },
+   "props": {
+    "eli": {
+     "id": "phone"
+    },
+    "gus": {
+     "id": "cup"
+    }
+   },
+   "after": "chime"
+  },
+  {
+   "spk": "eli",
+   "text": "It's January second. You said that about last year. On January second.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "renee",
+   "text": "Last year had a six in it. Six is not a lucky number.",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "spk": "gus",
+   "text": "Seven is a lucky number. That part is true.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "think"
+  },
+  {
+   "spk": "renee",
+   "text": "Thank you, Grandpa. Eli, are you filming? Film this.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "gus": "happy"
+   }
+  },
+  {
+   "spk": "eli",
+   "text": "I'm filming. Go.",
+   "emotion": "neutral",
+   "gesture": "hold"
+  },
+  {
+   "spk": "renee",
+   "text": "Goal one. I am never late again. Not one minute.",
+   "emotion": "happy",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "eli",
+   "text": "You were late to your own birthday party.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "renee": "angry"
+   }
+  },
+  {
+   "spk": "renee",
+   "text": "The cake was early. That's different.",
+   "shot": "TWO",
+   "emotion": "angry",
+   "gesture": "hips"
+  },
+  {
+   "spk": "gus",
+   "text": "The cake was on time. We sang to an empty chair.",
+   "shot": "gus",
+   "emotion": "laugh",
+   "gesture": "shrug",
+   "after": "rimshot"
+  },
+  {
+   "spk": "renee",
+   "text": "Goal two. A new car. Goal three. My own place. Goal four. The promotion.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "spk": "eli",
+   "text": "Goal five. Stop eating my cereal.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "point"
+  },
+  {
+   "spk": "renee",
+   "text": "The cereal was a sign. Last bowl of the box. Last bowl of the old year.",
+   "shot": "TWO",
+   "emotion": "happy",
+   "gesture": "heart"
+  },
+  {
+   "spk": "gus",
+   "text": "Something is burning.",
+   "shot": "gus",
+   "emotion": "worried",
+   "gesture": "think",
+   "react": {
+    "renee": "surprised"
+   }
+  },
+  {
+   "spk": "renee",
+   "text": "That's my toast. That's the old me, burning away.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "heart",
+   "react": {
+    "gus": "laugh"
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "eli",
+   "text": "That's the old you setting off the smoke alarm again.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "renee",
+   "text": "Coats on. We're going to the open house on Seventh Street.",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "spk": "gus",
+   "text": "Seventh Street. Of course it is.",
+   "shot": "gus",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "eli",
+   "text": "You can't buy a house. You borrowed gas money from me on Tuesday.",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "arms_up"
+  },
+  {
+   "spk": "renee",
+   "text": "I'm not buying it. I'm just standing in it. Shoes on. Let's go.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "wave",
+   "props": {
+    "eli": {
+     "id": "phone"
+    },
+    "gus": {}
+   }
+  },
+  {
+   "spk": "renee",
+   "text": "Okay. The car. She has been so loyal. Let's do this.",
+   "scene": "snowy_street",
+   "cast": [
+    "renee",
+    "eli",
+    "gus"
+   ],
+   "shot": "EST",
+   "emotion": "happy",
+   "gesture": "reach"
+  },
+  {
+   "spk": "eli",
+   "text": "She's under a foot of snow.",
+   "shot": "TWO",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "spk": "renee",
+   "text": "That's her blanket. She's cozy.",
+   "emotion": "happy",
+   "gesture": "heart"
+  },
+  {
+   "spk": "gus",
+   "text": "Turn the key, sweetheart. I'll say a little prayer.",
+   "shot": "gus",
+   "emotion": "worried",
+   "gesture": "heart"
+  },
+  {
+   "spk": "renee",
+   "text": "Nothing. She's just clicking at me.",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "shrug",
+   "after": "car_horn"
+  },
+  {
+   "spk": "eli",
+   "text": "The car heard your whole plan and said no.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "renee": "angry"
+   }
+  },
+  {
+   "spk": "renee",
+   "text": "No. She's letting me go. New year, new car. She knows.",
+   "emotion": "sad",
+   "gesture": "heart"
+  },
+  {
+   "spk": "gus",
+   "text": "She's letting a smell go, too.",
+   "shot": "gus",
+   "emotion": "laugh",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "renee",
+   "text": "Fine. We take the train. It's a seven minute walk. Seven!",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "jump": true
+  },
+  {
+   "spk": "eli",
+   "text": "Watch the sidewalk. It's pure ice right there.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "point"
+  },
+  {
+   "spk": "renee",
+   "text": "I'm not scared of ice. This is my year. I walk wherever I want.",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "after": "boing"
+  },
+  {
+   "spk": "eli",
+   "text": "You just slid the whole length of Mrs. Kowalski's driveway.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "renee": "surprised"
+   }
+  },
+  {
+   "spk": "renee",
+   "text": "I'm fine. I'm grounded now. Grounded people succeed.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "arms_up",
+   "react": {
+    "eli": "laugh"
+   }
+  },
+  {
+   "spk": "gus",
+   "text": "You're also soaking wet.",
+   "shot": "gus",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "spk": "renee",
+   "text": "Wet is a fresh start. Keep walking.",
+   "shot": "CU",
+   "emotion": "happy",
+   "gesture": "wave"
+  },
+  {
+   "spk": "renee",
+   "text": "There it is! The ten oh seven! Run!",
+   "scene": "train_station",
+   "cast": [
+    "renee",
+    "eli",
+    "gus"
+   ],
+   "shot": "EST",
+   "emotion": "surprised",
+   "gesture": "arms_up",
+   "after": "train_horn"
+  },
+  {
+   "spk": "eli",
+   "text": "It's leaving. Renee, it's already leaving.",
+   "shot": "TWO",
+   "emotion": "worried",
+   "gesture": "point"
+  },
+  {
+   "spk": "renee",
+   "text": "Hold the door! Please! It's my year!",
+   "shot": "CU",
+   "emotion": "surprised",
+   "gesture": "reach"
+  },
+  {
+   "spk": "gus",
+   "text": "It did not hold the door.",
+   "shot": "gus",
+   "emotion": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "renee",
+   "text": "It left. The lucky train left without me.",
+   "shot": "CU",
+   "emotion": "sad",
+   "gesture": "wipe"
+  },
+  {
+   "spk": "eli",
+   "text": "The ten oh seven. And we got here at ten oh eight.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "hold"
+  },
+  {
+   "spk": "renee",
+   "text": "Eight. Eight is not a lucky number. I knew it.",
+   "emotion": "sad",
+   "gesture": "facepalm",
+   "after": "sting"
+  },
+  {
+   "spk": "gus",
+   "text": "The next one is in forty minutes. Sit down, both of you.",
+   "shot": "W",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "spk": "renee",
+   "text": "Day two, Grandpa. No car. No train. Wet pants. What kind of year is this?",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "eli",
+   "text": "The kind where I got every second of it on camera.",
+   "shot": "TWO",
+   "emotion": "laugh",
+   "gesture": "hold"
+  },
+  {
+   "spk": "renee",
+   "text": "Delete it. Right now.",
+   "shot": "CU",
+   "emotion": "angry",
+   "gesture": "point",
+   "react": {
+    "eli": "laugh"
+   }
+  },
+  {
+   "spk": "gus",
+   "text": "Let me tell you something. January second. Nineteen seventy-seven.",
+   "shot": "gus",
+   "emotion": "neutral",
+   "gesture": "think",
+   "pre": 0.6
+  },
+  {
+   "spk": "eli",
+   "text": "Here we go.",
+   "shot": "eli",
+   "emotion": "neutral",
+   "gesture": "facepalm"
+  },
+  {
+   "spk": "gus",
+   "text": "I told my whole family, seventy-seven is my year. Seven is a lucky number.",
+   "shot": "gus",
+   "emotion": "happy",
+   "gesture": "arms_up",
+   "react": {
+    "renee": "surprised"
+   }
+  },
+  {
+   "spk": "renee",
+   "text": "You said the same thing? The exact same thing?",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "spk": "gus",
+   "text": "Same thing. My car died that morning. I slipped on the ice. Twice.",
+   "shot": "gus",
+   "emotion": "laugh",
+   "gesture": "shrug"
+  },
+  {
+   "spk": "eli",
+   "text": "So falling runs in the family. Good to know.",
+   "shot": "eli",
+   "emotion": "laugh",
+   "gesture": "point"
+  },
+  {
+   "spk": "gus",
+   "text": "And I missed my train. Right here. This same platform.",
+   "shot": "gus",
+   "emotion": "neutral",
+   "gesture": "point"
+  },
+  {
+   "spk": "renee",
+   "text": "What happened?",
+   "shot": "CU",
+   "emotion": "worried",
+   "gesture": "heart"
+  },
+  {
+   "spk": "gus",
+   "text": "A young woman ran up and missed it too. Red coat. Furious. We waited forty minutes together.",
+   "shot": "gus",
+   "emotion": "love",
+   "gesture": "heart"
+  },
+  {
+   "spk": "renee",
+   "text": "Grandma.",
+   "shot": "CU",
+   "emotion": "cry",
+   "gesture": "heart",
+   "pre": 0.5
+  },
+  {
+   "spk": "gus",
+   "text": "Fifty years this spring. My best year started with a train I missed.",
+   "shot": "gus",
+   "emotion": "love",
+   "gesture": "heart",
+   "react": {
+    "renee": "cry",
+    "eli": "love"
+   },
+   "after": "chime"
+  },
+  {
+   "spk": "eli",
+   "text": "I'm not crying. It's the wind. It's very windy.",
+   "shot": "eli",
+   "emotion": "cry",
+   "gesture": "wipe"
+  },
+  {
+   "spk": "nate",
+   "text": "Excuse me. Did the ten oh seven just leave?",
+   "cast": [
+    "renee",
+    "eli",
+    "gus",
+    "nate"
+   ],
+   "shot": "nate",
+   "emotion": "worried",
+   "gesture": "point",
+   "react": {
+    "renee": "surprised"
+   }
+  },
+  {
+   "spk": "renee",
+   "text": "About a minute ago. I chased it.",
+   "shot": "TWO",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "spk": "nate",
+   "text": "Me too. I slipped on the stairs. Twice.",
+   "shot": "CU",
+   "emotion": "laugh",
+   "gesture": "shrug",
+   "react": {
+    "renee": "laugh"
+   }
+  },
+  {
+   "spk": "gus",
+   "text": "Seven is a lucky number.",
+   "shot": "gus",
+   "emotion": "laugh",
+   "gesture": "point",
+   "react": {
+    "renee": "surprised",
+    "eli": "laugh"
+   }
+  },
+  {
+   "spk": "renee",
+   "text": "Hi. I'm Renee. I think this is my year.",
+   "shot": "TWO",
+   "emotion": "love",
+   "gesture": "wave",
+   "react": {
+    "nate": "happy"
+   }
+  },
+  {
+   "spk": "eli",
+   "text": "Grandpa, I'm still filming.",
+   "shot": "eli",
+   "emotion": "laugh",
+   "gesture": "hold"
+  },
+  {
+   "spk": "gus",
+   "text": "Keep filming, kid. You'll want this one.",
+   "shot": "W",
+   "emotion": "happy",
+   "gesture": "heart",
+   "after": "applause"
+  }
+ ]
+}
