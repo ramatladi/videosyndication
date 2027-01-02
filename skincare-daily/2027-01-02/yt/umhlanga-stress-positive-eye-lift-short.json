@@ -10,18 +10,19 @@
   "overdue": false,
   "upload_started": "2027-01-01T19:43:12Z",
   "error": null,
-  "updated": "2027-01-01T19:43:51Z",
+  "updated": "2027-01-02T10:38:02Z",
   "video_id": "ZiNAsnp94BU",
   "published_now": null,
   "url": "https://youtube.com/shorts/ZiNAsnp94BU",
   "last_state": {
     "channelId": "UCBHecSaBW2iEir_PIp7sJbQ",
     "uploadStatus": "processed",
-    "privacyStatus": "private",
-    "publishAt": "2027-01-02T10:00:00Z",
+    "privacyStatus": "public",
+    "publishAt": null,
     "rejectionReason": null,
     "failureReason": null
   },
   "thumbnail": "failed: POST /upload/youtube/v3/thumbnails/set -> HTTP 403 forbidden",
-  "thumbnail_hint": "YouTube reports phone verification as available but not done"
+  "thumbnail_hint": "YouTube reports phone verification as available but not done",
+  "live_at": "2027-01-02T10:38:02Z"
 }
