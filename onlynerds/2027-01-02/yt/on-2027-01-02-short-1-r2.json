@@ -10,18 +10,19 @@
   "overdue": false,
   "upload_started": "2027-01-02T03:26:07Z",
   "error": null,
-  "updated": "2027-01-02T03:27:16Z",
+  "updated": "2027-01-02T13:47:58Z",
   "video_id": "X0qrhaEbjvI",
   "published_now": null,
   "url": "https://youtube.com/shorts/X0qrhaEbjvI",
   "last_state": {
     "channelId": "UCQL4cFoCoEdEt1Rp_UpmDfA",
     "uploadStatus": "processed",
-    "privacyStatus": "private",
-    "publishAt": "2027-01-02T13:00:00Z",
+    "privacyStatus": "public",
+    "publishAt": null,
     "rejectionReason": null,
     "failureReason": null
   },
   "thumbnail": "failed: POST /upload/youtube/v3/thumbnails/set -> HTTP 403 forbidden",
-  "thumbnail_hint": "YouTube reports phone verification as available but not done"
+  "thumbnail_hint": "YouTube reports phone verification as available but not done",
+  "live_at": "2027-01-02T13:47:58Z"
 }
