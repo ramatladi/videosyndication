@@ -10,7 +10,7 @@
   "overdue": false,
   "upload_started": "2027-01-02T07:24:30Z",
   "error": null,
-  "updated": "2027-01-02T07:25:23Z",
+  "updated": "2027-01-02T07:25:25Z",
   "video_id": "QfdIxHQbup0",
   "published_now": null,
   "url": "https://www.youtube.com/watch?v=QfdIxHQbup0",
@@ -21,5 +21,6 @@
     "publishAt": "2027-01-02T16:45:00Z",
     "rejectionReason": null,
     "failureReason": null
-  }
+  },
+  "thumbnail": "failed: POST /upload/youtube/v3/thumbnails/set -> HTTP 403 forbidden"
 }
