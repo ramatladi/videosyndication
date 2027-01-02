@@ -322,6 +322,10 @@ for t0, kind in sfx:
         x = tt(0.5); add(t0, np.sign(np.sin(2 * np.pi * 420 * x)) * np.sign(np.sin(2 * np.pi * 530 * x)) * 0.4 * np.clip((0.5 - x) / 0.1, 0, 1), 0.06, 0.4, 0.2)
     elif kind == 'chime':
         for k, m in enumerate((84, 88, 91, 96)): add(t0 + k * 0.12, mbox(mf(m), 1.8), 0.08, 0, 0.6)
+    elif kind == 'crash':   # 2 Jan 2027: a stack of plates hitting the floor (noise burst plus bright clinks)
+        x = tt(1.2); add(t0, bp(rg.standard_normal(len(x)), 1500, 9000) * np.exp(-x * 5), 0.35, 0, 0.5)
+        for k in range(7):
+            xx = tt(0.5); add(t0 + 0.05 + k * 0.09, np.sin(2 * np.pi * (2400 + 530 * k) * xx) * np.exp(-xx * 14), 0.12, 0, 0.5)
     elif kind == 'heartbeat':
         for k in range(3): add(t0 + k * 0.8, kick(), 0.25); add(t0 + k * 0.8 + 0.22, kick(), 0.18)
 for tb, dog in barks:   # a real dog's bark: a short pitched yelp with breath noise, twice

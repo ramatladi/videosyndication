@@ -35,6 +35,8 @@ from sets31 import NEW31, FRONT31, draw31, draw_front31   # added 31 Dec 2026
 NEW += NEW31
 from sets0101 import NEW0101, FRONT0101, draw0101, draw_front0101   # added 1 Jan 2027
 NEW += NEW0101
+from sets0102 import NEW0102, FRONT0102, draw0102, draw_front0102   # added 2 Jan 2027
+NEW += NEW0102
 FRONT = ['wash_drive_rain', 'wash_street', 'boat_evening'] + FRONT25 + FRONT0101   # sets with something in front of the cast (draw_front below)
 
 
@@ -298,6 +300,7 @@ def draw(ctx, name, t):
     if name in NEW30: return draw30(ctx, name, t)
     if name in NEW31: return draw31(ctx, name, t)
     if name in NEW0101: return draw0101(ctx, name, t)
+    if name in NEW0102: return draw0102(ctx, name, t)
     rng = random.Random(name)
     if name == 'food_truck':   # sunny lunch street: a bright food truck with an awning, a fry icon, picnic tables
         vgrad(ctx, Y0, FLOOR_Y, '#7ec8f2', '#d9f1ff')

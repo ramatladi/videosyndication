@@ -1,0 +1,454 @@
+{
+ "engine": "cast",
+ "brand": "bem",
+ "desk": false,
+ "min_seconds": 45,
+ "music": "file",
+ "music_bed": 0.2,
+ "fps": 25,
+ "id": 9057,
+ "slug": "bem024",
+ "format": "video",
+ "title": "The Tasting Menu",
+ "scene": "tasting_room",
+ "target_seconds": 118,
+ "intro_seconds": 1.0,
+ "outro_seconds": 2.8,
+ "ident_seconds": 1.1,
+ "outro_card_seconds": 2.0,
+ "music_file": "out/mtr012.master.wav",
+ "music_offset": 30,
+ "music_bpm": 122,
+ "dilemma": "experiences are worth every penny (pay for the memory) vs always get your money's worth (a dinner should fill you up)",
+ "youtube_title": "My girlfriend booked a $300 anniversary dinner. Course one was a single pea 🍽️",
+ "description": "Annika books a $300 tasting menu for their anniversary: experiences are worth every penny. Florian believes in getting his money's worth. Then the dishwasher walks out mid-dinner.\nMoral: the best experiences and the best value are sometimes found in the same place, usually by the sink.\nMusic: \"Lantern Coast\" by Saltglass Society (Mirage Tropical Records)\n\n#memes #comedy #cartoon #couples #anniversary",
+ "tags": [
+  "memes",
+  "funny cartoon",
+  "couples",
+  "anniversary",
+  "date night",
+  "restaurant",
+  "comedy"
+ ],
+ "cast": [
+  {
+   "id": "nar",
+   "name": "Narrator",
+   "kind": "narrator",
+   "voice": {
+    "id": "am_michael",
+    "pitch": 0,
+    "tempo": 1.06
+   }
+  },
+  {
+   "kind": "human",
+   "id": "florian",
+   "name": "Florian",
+   "color": "#f1c27d",
+   "hair": {
+    "style": "short",
+    "color": "#212121"
+   },
+   "top": {
+    "color": "#1565c0",
+    "pattern": "stripes",
+    "pattern_color": "#90caf9"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "tie:#c62828"
+   ]
+  },
+  {
+   "kind": "human",
+   "id": "annika",
+   "name": "Annika",
+   "color": "#8d5524",
+   "hair": {
+    "style": "ponytail",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "color": "#ffb74d",
+    "pattern": "dots",
+    "pattern_color": "#6d4c41"
+   },
+   "bottom": "#4e342e",
+   "accessories": [
+    "bow:#00897b"
+   ]
+  },
+  {
+   "kind": "human",
+   "id": "magnolia",
+   "name": "Chef Magnolia",
+   "color": "#ffdbac",
+   "hair": {
+    "style": "bun",
+    "color": "#ff7043"
+   },
+   "top": {
+    "color": "#ffffff",
+    "pattern": "apron",
+    "pattern_color": "#5e35b1"
+   },
+   "bottom": "#263238",
+   "accessories": [
+    "chef_hat",
+    "glasses:#263238"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "spk": "nar",
+   "text": "Course one of Annika's three-hundred-dollar anniversary dinner arrived on a very large plate. It was a single pea.",
+   "scene": "tasting_room",
+   "cast": [
+    "florian",
+    "annika"
+   ],
+   "shot": "W",
+   "at": {
+    "florian": -60,
+    "annika": 1140
+   },
+   "acts": {
+    "florian": "point"
+   },
+   "face": {
+    "florian": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "annika": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "boing"
+  },
+  {
+   "spk": "nar",
+   "text": "Annika believes experiences are worth every penny. She had been saving up for this pea since March.",
+   "shot": "annika",
+   "at": {
+    "florian": -60,
+    "annika": 1140
+   },
+   "acts": {
+    "annika": "arms_up"
+   },
+   "face": {
+    "annika": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Florian believes you should always get your money's worth. By his math, that pea cost thirty-three dollars.",
+   "shot": "florian",
+   "at": {
+    "florian": -60,
+    "annika": 1140
+   },
+   "acts": {
+    "florian": "think"
+   },
+   "face": {
+    "florian": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Florian called it tiny. Annika called it art.",
+   "shot": "TWO",
+   "who": [
+    "florian",
+    "annika"
+   ],
+   "at": {
+    "florian": -60,
+    "annika": 1140
+   },
+   "acts": {
+    "florian": "shrug",
+    "annika": "hips"
+   },
+   "face": {
+    "florian": {
+     "mouth": "flat"
+    },
+    "annika": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Then, from behind the kitchen door, came an enormous crash. The dishwasher had quit in the middle of dinner and walked out the back.",
+   "shot": "W",
+   "at": {
+    "florian": -60,
+    "annika": 1140
+   },
+   "jump": [
+    "florian",
+    "annika"
+   ],
+   "face": {
+    "florian": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "annika": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   },
+   "after": "crash"
+  },
+  {
+   "spk": "nar",
+   "text": "In the kitchen, Chef Magnolia stood in front of a mountain of dirty plates, with every table still waiting for its pea.",
+   "scene": "back_kitchen",
+   "cast": [
+    "florian",
+    "magnolia",
+    "annika"
+   ],
+   "shot": "W",
+   "at": {
+    "florian": -60,
+    "magnolia": 540,
+    "annika": 1140
+   },
+   "acts": {
+    "magnolia": "facepalm"
+   },
+   "face": {
+    "magnolia": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "florian": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    },
+    "annika": {
+     "eye": "big",
+     "brows": "raised",
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Florian looked at the plates the way other people look at a sunset. Finally, something he could get his money's worth out of.",
+   "shot": "florian",
+   "at": {
+    "florian": -60,
+    "magnolia": 540,
+    "annika": 1140
+   },
+   "props": {
+    "florian": "sponge"
+   },
+   "face": {
+    "florian": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Annika looked at her good dress, looked at the plates, and decided that this was, technically, an experience.",
+   "shot": "annika",
+   "at": {
+    "florian": -60,
+    "magnolia": 540,
+    "annika": 1140
+   },
+   "props": {
+    "annika": "mug"
+   },
+   "face": {
+    "annika": {
+     "mouth": "flat"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "He washed, she dried, the chef stacked, and the whole kitchen found a rhythm.",
+   "shot": "W",
+   "at": {
+    "florian": -60,
+    "magnolia": 540,
+    "annika": 1140
+   },
+   "props": {
+    "florian": "sponge",
+    "annika": "mug"
+   },
+   "face": {
+    "florian": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "annika": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "magnolia": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "dance": 15
+  },
+  {
+   "spk": "nar",
+   "text": "By ten o'clock, every plate in the building was gleaming, and the cooks cheered like it was a wedding.",
+   "scene": "back_kitchen_clean",
+   "shot": "W",
+   "at": {
+    "florian": -200,
+    "annika": 240,
+    "magnolia": 1140
+   },
+   "acts": {
+    "magnolia": "arms_up"
+   },
+   "face": {
+    "florian": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "magnolia": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "annika": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   },
+   "after": "applause"
+  },
+  {
+   "spk": "nar",
+   "text": "Then the chef sat them down on upturned buckets for the staff dinner. One giant pot of her own pasta.",
+   "shot": "W",
+   "at": {
+    "florian": -200,
+    "annika": 240,
+    "magnolia": 1140
+   },
+   "acts": {
+    "magnolia": "point"
+   },
+   "face": {
+    "florian": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "annika": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "magnolia": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Florian had three bowls. It was the first course all night he could actually see.",
+   "shot": "florian",
+   "at": {
+    "florian": -200,
+    "annika": 240,
+    "magnolia": 1140
+   },
+   "jump": [
+    "florian"
+   ],
+   "face": {
+    "florian": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "Back home, Annika called it the best experience of her life. Florian called it excellent value.",
+   "scene": "anniv_flat",
+   "cast": [
+    "florian",
+    "annika"
+   ],
+   "shot": "W",
+   "acts": {
+    "annika": "arms_up",
+    "florian": "wave"
+   },
+   "face": {
+    "florian": {
+     "eye": "happy",
+     "mouth": "smile"
+    },
+    "annika": {
+     "eye": "happy",
+     "mouth": "smile"
+    }
+   }
+  },
+  {
+   "spk": "nar",
+   "text": "So for next year, Annika has already booked the same restaurant. Two aprons, Saturday night, back door.",
+   "shot": "TWO",
+   "who": [
+    "florian",
+    "annika"
+   ],
+   "props": {
+    "annika": "phone"
+   },
+   "face": {
+    "florian": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    },
+    "annika": {
+     "eye": "happy",
+     "brows": "raised",
+     "mouth": "smile"
+    }
+   },
+   "after": "rimshot"
+  }
+ ]
+}

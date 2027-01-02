@@ -96,3 +96,25 @@ class BemNarrationAndCredit(unittest.TestCase):   # added 30 Dec 2026
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class BemSetsAndSfx(unittest.TestCase):   # added 2 Jan 2027: every set a spec names exists; unknown sets are refused
+    def setUp(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'engine'))
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bem'))
+        import sets0102; self.s = sets0102
+
+    def test_new_sets_draw(self):
+        import cairo
+        for name in self.s.NEW0102:
+            surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 64, 64); ctx = cairo.Context(surf); ctx.scale(0.03, 0.03); ctx.translate(500, 300)
+            self.s.draw0102(ctx, name, 1.0)
+
+    def test_unknown_set_is_refused(self):   # negative case
+        import cairo
+        ctx = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8))
+        with self.assertRaises(ValueError): self.s.draw0102(ctx, 'no_such_set', 0.0)
+
+    def test_crash_sfx_is_defined(self):
+        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'engine', 'audio.py')).read()
+        self.assertIn("kind == 'crash'", src)
