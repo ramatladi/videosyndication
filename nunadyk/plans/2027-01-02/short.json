@@ -1,0 +1,117 @@
+{
+ "format": "short",
+ "audience": "high-school",
+ "date": "2027-01-02",
+ "rev": 1,
+ "subjects": [
+  "history",
+  "history"
+ ],
+ "title": "Sudan has twice as many pyramids as Egypt",
+ "seo_title": "Sudan Has More Pyramids Than Egypt! The Kingdom of Kush | History Fact and Quiz",
+ "hook": "Did you know that Sudan has about twice as many pyramids as Egypt?",
+ "summary": "History facts: Sudan has more than 200 pyramids, while Egypt has about 100. They were built by the Kingdom of Kush, which lasted from about 780 BC to about AD 350, at sites such as El-Kurru, Nuri and Meroe. Kushite pyramids are smaller and narrower than the famous pyramids of Giza. Then try a quick quiz question about the pyramids of Meroe.",
+ "keywords": [
+  "Sudan pyramids",
+  "Sudan has more pyramids than Egypt",
+  "Kingdom of Kush",
+  "pyramids of Meroe",
+  "Nubian pyramids",
+  "Kushite pyramids",
+  "African history facts",
+  "history facts",
+  "general knowledge quiz",
+  "did you know facts"
+ ],
+ "page_url": "https://nunagaming.com/did-you-know/2027-01-02/",
+ "sources": [
+  {
+   "name": "History UK",
+   "url": "https://www.history.co.uk/articles/sudan-so-many-pyramids"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "globe",
+   "params": {
+    "sites": [
+     {
+      "lat": 29.98,
+      "lon": 31.13,
+      "label": "Giza, Egypt"
+     },
+     {
+      "lat": 16.94,
+      "lon": 33.75,
+      "label": "Meroe, Sudan"
+     }
+    ]
+   },
+   "say": "Here is a fact about history. When you think of pyramids, you probably think of Egypt. But Sudan, its neighbour to the south, has far more of them!"
+  },
+  {
+   "type": "bars",
+   "params": {
+    "values": [
+     100,
+     200
+    ],
+    "labels": [
+     "Egypt",
+     "Sudan"
+    ],
+    "hide_values": true,
+    "label": "number of pyramids"
+   },
+   "say": "Egypt has about one hundred pyramids. Sudan has more than two hundred. That is about twice as many!"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "Kush",
+    "label": "about 780 BC to AD 350"
+   },
+   "say": "They were built by the Kingdom of Kush, which lasted from about seven hundred and eighty BC, to about AD three hundred and fifty. That is more than a thousand years!"
+  },
+  {
+   "type": "versus",
+   "params": {
+    "mode": "size",
+    "left": "Giza",
+    "right": "Meroe",
+    "middle": "vs",
+    "left_value": 2,
+    "right_value": 1
+   },
+   "say": "The Kushite pyramids, at sites such as El-Kurru, Nuri and Meroe, are smaller and narrower than the famous ones at Giza. Now, a quick question for you!"
+  },
+  {
+   "type": "quiz",
+   "params": {
+    "question": "Which ancient African kingdom built the pyramids of Meroe?",
+    "options": [
+     "The Kingdom of Aksum",
+     "The Mali Empire",
+     "The Kingdom of Kush",
+     "The Kingdom of Mapungubwe"
+    ],
+    "answer": 2
+   },
+   "say": "Which ancient African kingdom built the pyramids of Meroe? Was it the Kingdom of Aksum, the Mali Empire, the Kingdom of Kush, or the Kingdom of Mapungubwe? Have a think."
+  },
+  {
+   "type": "reveal",
+   "params": {
+    "question": "Which ancient African kingdom built the pyramids of Meroe?",
+    "options": [
+     "The Kingdom of Aksum",
+     "The Mali Empire",
+     "The Kingdom of Kush",
+     "The Kingdom of Mapungubwe"
+    ],
+    "answer": 2
+   },
+   "say": "The answer is The Kingdom of Kush. The Kingdom of Kush, in what is now Sudan, built more than two hundred pyramids."
+  }
+ ]
+}
