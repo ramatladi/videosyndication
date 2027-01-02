@@ -1,0 +1,441 @@
+{
+ "format": "deep",
+ "field": "Astrochemistry",
+ "rev": 2,
+ "url": "https://globalnewsflix.com/f/4850be5cb9c5a7e3/ultraviolet-light-turns-ice-into-nitrogen-rich-organic-material-like-amino-acids",
+ "title": "Can starlight make life's ingredients?",
+ "seo_title": "What UV light makes from space ice",
+ "thumb": {
+  "scene": 1,
+  "text": "ICE TO AMINO ACIDS?",
+  "at": 0.85,
+  "zoom": 1.1
+ },
+ "hook": "Where did the first ingredients of life come from?",
+ "summary": "Amino acids from space ice explained: how ultraviolet light on a methanol and ammonia ice, in a lab vacuum chamber, left nitrogen-rich organic residues with seventeen formulas consistent with amino acids, eleven of them also reported in asteroid Bennu samples, and why telling isomers apart is the open question.",
+ "keywords": [
+  "amino acids from space",
+  "origin of life ingredients",
+  "interstellar ice chemistry",
+  "ultraviolet light ice experiment",
+  "asteroid Bennu amino acids",
+  "prebiotic chemistry",
+  "mass spectrometry explained",
+  "astrochemistry",
+  "meteorite organic molecules"
+ ],
+ "opening": {
+  "pictures": [
+   {
+    "type": "ice_grain",
+    "params": {
+     "mode": "hero",
+     "labels": false,
+     "at": [
+      0.0,
+      0.9,
+      0.95,
+      0.98
+     ]
+    },
+    "dur": 14,
+    "at": [
+     0.35,
+     0.75
+    ],
+    "zoom": 0.55,
+    "dy": 0.05
+   }
+  ]
+ },
+ "cues": "at shares measured on the Kokoro audio of each line (make.tts, same voice): sentence and clause ends snapped to the pauses measured in the line's audio, words in between placed by syllable count; share = (0.55 s pad + time) / scene length, scene length = line audio + 2 x 0.55 s pad. Scene 23 (ice_overlap): first ball on 'Eleven', all seventeen down by 'Bennu samples'; scene 25's last sentence replaced by the coordinator's wording 'One caution: ...' and its cues re-measured. No script splits or merges: 28 scenes as checked; the first sentence of scene 1 is the hook, spoken once on the title card, so scene 1 starts at its second sentence.",
+ "scenes": [
+  {
+   "type": "ice_grain",
+   "params": {
+    "mode": "hero",
+    "at": [
+     0.378,
+     0.451,
+     0.742,
+     0.873
+    ]
+   },
+   "say": "One idea is that some of them were cooked in ice, in the dark between the stars, by ultraviolet light. A lab experiment tested a piece of that idea. The result is striking, and it comes with one big catch, which we'll get to.",
+   "chapter": "The puzzle"
+  },
+  {
+   "type": "ice_amino",
+   "params": {
+    "at": [
+     0.251,
+     0.474,
+     0.63,
+     0.705,
+     0.809,
+     0.897
+    ]
+   },
+   "say": "First, what's at stake. Proteins, the tiny machines that do most of the work in your cells, are chains of smaller pieces called amino acids. Living things build their proteins mainly from twenty standard ones. Each amino acid has the same kind of backbone: a carbon atom holding an amine group, with nitrogen in it, and an acid group, with oxygen. A side part makes each one different."
+  },
+  {
+   "type": "ice_rock",
+   "params": {
+    "at": [
+     0.135,
+     0.277,
+     0.361,
+     0.564,
+     0.847
+    ]
+   },
+   "say": "And amino acids aren't only made by life. Meteorites, the rocks that fall to Earth from space, carry many organic molecules. The Murchison meteorite, which fell in Australia in 1969, turned out to hold dozens of amino acids. Some molecules like these may have helped prepare the chemistry that led to life on early Earth. So where did all that chemical variety come from in the first place?"
+  },
+  {
+   "type": "ice_miller",
+   "params": {
+    "at": [
+     0.149,
+     0.299,
+     0.387,
+     0.522,
+     0.587,
+     0.727,
+     0.939
+    ]
+   },
+   "say": "People have asked versions of this for a long time. In the 1950s, Stanley Miller sent electric sparks, like tiny lightning, through a flask of methane, ammonia, hydrogen and water vapor, and got amino acids. That showed simple gases plus energy can make them. It didn't show where the real ones came from. Since then, scientists have looked further out, at space itself."
+  },
+  {
+   "type": "ice_grain",
+   "params": {
+    "mode": "space",
+    "at": [
+     0.268,
+     0.402,
+     0.467,
+     0.79,
+     0.901
+    ]
+   },
+   "say": "One possible source is ice. In the space between stars, and around young stars, tiny grains of dust carry thin coats of frozen gases. It's extremely cold there, far too cold for most chemistry to happen on its own. But those icy grains are hit by ultraviolet light from stars, and that light brings energy the cold can't.",
+   "chapter": "Ice in the dark"
+  },
+  {
+   "type": "ice_radical",
+   "params": {
+    "at": [
+     0.076,
+     0.168,
+     0.342,
+     0.463,
+     0.674,
+     0.708,
+     0.895
+    ]
+   },
+   "say": "Ultraviolet light can break molecules in the ice apart. Knock a hydrogen atom off a molecule, and what's left has a bond hanging open. These pieces are called radicals: highly reactive fragments of molecules. In very cold ice they're mostly stuck in place. When they meet a neighbor, they join up. That drives a rich chemistry that builds bigger organic molecules.",
+   "basis": "Radicals are highly reactive fragments of molecules, and they drive a rich chemistry that builds organic molecules"
+  },
+  {
+   "type": "ice_disk",
+   "params": {
+    "at": [
+     0.237,
+     0.321,
+     0.444,
+     0.614,
+     0.642,
+     0.856
+    ]
+   },
+   "say": "Many of these molecules may survive the formation of a planetary disk. That's the flat, spinning cloud of gas and dust around a young star, where planets are born. Near the star it's hot, but farther out it stays cold enough for ice to last, and the dust grains there clump into larger and larger bodies."
+  },
+  {
+   "type": "ice_deliver",
+   "params": {
+    "at": [
+     0.245,
+     0.402,
+     0.725,
+     0.783
+    ]
+   },
+   "say": "Some organic molecules from space appear to have been carried into comets and asteroids in the early Solar System. Planetesimals, the small building blocks of planets, may have been seeded with these molecules. Their impacts may then have delivered compounds such as amino acids to Earth.",
+   "basis": "Planetesimals seeded with these molecules may have delivered compounds such as amino acids to Earth through impacts"
+  },
+  {
+   "type": "ice_chain",
+   "params": {
+    "at": [
+     0.127,
+     0.194,
+     0.262,
+     0.299,
+     0.36,
+     0.486,
+     0.551,
+     0.789
+    ]
+   },
+   "say": "So the idea is a chain: ice in space, ultraviolet light, radicals, new molecules, comets and asteroids, and then Earth. Each link is a possibility, not a proven path. This experiment tests the early links: what ultraviolet light can make from a simple ice.",
+   "basis": "Some organic molecules from space appear to have been carried into comets and asteroids in the early Solar System"
+  },
+  {
+   "type": "ice_chamber",
+   "params": {
+    "at": [
+     0.307,
+     0.406,
+     0.752,
+     0.821,
+     0.891
+    ]
+   },
+   "say": "To test it, the researchers built a laboratory system called SPACEMOUSE. Its job is to copy the conditions these ices meet in space, as closely as a lab can: almost no air, deep cold, and ultraviolet light.",
+   "chapter": "Space in a box"
+  },
+  {
+   "type": "ice_pump",
+   "params": {
+    "at": [
+     0.094,
+     0.226,
+     0.676,
+     0.842
+    ]
+   },
+   "say": "It works under ultra-high vacuum. The chamber is pumped so empty that almost no stray gas is left to land on the ice or react with it. That matters, because a molecule that sneaks in from the air could end up in the results and be mistaken for something the light made."
+  },
+  {
+   "type": "ice_mix",
+   "params": {
+    "at": [
+     0.171,
+     0.448,
+     0.691
+    ]
+   },
+   "say": "The ice is a mix of two simple molecules. Methanol is the simplest alcohol, one carbon atom with oxygen and hydrogen. Ammonia is one nitrogen atom with three hydrogens. Together they bring the four elements found in every amino acid: carbon, hydrogen, oxygen and nitrogen."
+  },
+  {
+   "type": "ice_steps",
+   "params": {
+    "at": [
+     0.154,
+     0.368,
+     0.567,
+     0.632,
+     0.874
+    ]
+   },
+   "say": "Then the steps run in order. First the ice is formed on a cold surface. Next it's irradiated with ultraviolet light. Finally it's warmed up. The more volatile ice turns back into gas, and what's left behind is a solid organic residue.",
+   "basis": "the ice is formed, irradiated, and warmed to produce solid organic residues"
+  },
+  {
+   "type": "ice_massspec",
+   "params": {
+    "at": [
+     0.132,
+     0.289,
+     0.327,
+     0.364,
+     0.437,
+     0.668,
+     0.801
+    ]
+   },
+   "say": "The residues were analyzed with high-resolution Orbitrap mass spectrometry. A mass spectrometer gives molecules an electric charge and measures their mass. High resolution matters. A carbon monoxide molecule and a nitrogen molecule both weigh about twenty-eight units, but they differ by about one hundredth of a unit. Measured that precisely, a mass usually narrows things down to one molecular formula: which atoms, and how many of each.",
+   "chapter": "Weighing molecules"
+  },
+  {
+   "type": "ice_orbitrap",
+   "params": {
+    "at": [
+     0.18,
+     0.307,
+     0.467,
+     0.572,
+     0.751
+    ]
+   },
+   "say": "In an Orbitrap, the charged molecules circle around a central electrode and swing back and forth along it. For the same charge, lighter ones swing faster, heavier ones slower. Measuring those swings, for many molecules at once, gives their masses very precisely."
+  },
+  {
+   "type": "ice_isotope",
+   "params": {
+    "at": [
+     0.109,
+     0.263,
+     0.397,
+     0.497,
+     0.684,
+     0.732,
+     0.854
+    ]
+   },
+   "say": "To be sure of the atoms, the team used isotopically labeled mixtures. That means ice made with heavier forms of the atoms. The usual choices are carbon thirteen instead of carbon twelve, and nitrogen fifteen instead of nitrogen fourteen. A product made from that ice comes out heavier, and the shift tells you how many of those atoms it holds. That confirmed which atoms were carbon and which were nitrogen."
+  },
+  {
+   "type": "ice_hmt",
+   "params": {
+    "at": [
+     0.289,
+     0.439,
+     0.542,
+     0.632,
+     0.824
+    ]
+   },
+   "say": "The residues held many organic products. One of them was hexamethylenetetramine. It's a cage-shaped molecule: six carbon atoms and four nitrogen atoms linked into a cage, with twelve hydrogen atoms on the outside.",
+   "chapter": "What came out"
+  },
+  {
+   "type": "ice_arrows",
+   "params": {
+    "at": [
+     0.127,
+     0.208,
+     0.435,
+     0.634,
+     0.933
+    ]
+   },
+   "say": "Overall, the residues were richer in nitrogen and poorer in oxygen than the starting ice. So what stayed behind is not just leftover starting ice. Nitrogen ended up concentrated in the solid, and nitrogen is the element every amino acid carries in its amine group.",
+   "basis": "They were richer in nitrogen and poorer in oxygen than the starting ice"
+  },
+  {
+   "type": "stat",
+   "params": {
+    "value": "17",
+    "label": "molecular formulas consistent with amino acids"
+   },
+   "say": "Then the headline. The team found seventeen molecular formulas consistent with amino acids.",
+   "basis": "The team found seventeen molecular formulas consistent with amino acids"
+  },
+  {
+   "type": "ice_tiles",
+   "params": {
+    "at": [
+     0.101,
+     0.132,
+     0.195,
+     0.562,
+     0.859
+    ]
+   },
+   "say": "Those formulas matched fifteen of the twenty amino acids that living things use to build proteins. That's a formula match for three out of every four. Remember, each molecule in the starting ice held at most one carbon atom.",
+   "basis": "These formulas included fifteen of the twenty amino acids used by proteins"
+  },
+  {
+   "type": "ice_formulas",
+   "params": {
+    "at": [
+     0.232,
+     0.311,
+     0.649
+    ]
+   },
+   "say": "Among them were formulas that fit arginine and asparagine, and also one that fits an amino acid with seven carbon atoms, called a C7 amino acid.",
+   "basis": "Arginine, asparagine, and a C7 amino acid were also among them"
+  },
+  {
+   "type": "ice_bennu",
+   "params": {
+    "at": [
+     0.133,
+     0.249,
+     0.375,
+     0.55,
+     0.678,
+     0.847
+    ]
+   },
+   "say": "Now a comparison with a real sample. Asteroid Bennu is a small rocky body left over from the early Solar System. NASA's OSIRIS-REx spacecraft collected material from its surface and brought it back to Earth in 2023, handled with care to keep out contamination from Earth. Scientists have since reported the organic molecules in those samples.",
+   "chapter": "The Bennu link"
+  },
+  {
+   "type": "ice_overlap",
+   "params": {
+    "at": [
+     0.025,
+     0.2,
+     0.233,
+     0.524
+    ]
+   },
+   "say": "Eleven of the seventeen formulas overlap with those reported in the Bennu samples. That's nearly two in every three. It fits the idea that ice chemistry like this could have fed asteroids. But matching formulas don't prove where Bennu's molecules came from. Other processes, such as chemistry in liquid water inside an asteroid, can make the same simple formulas.",
+   "basis": "Eleven of the seventeen formulas overlap with those reported in samples from asteroid Bennu"
+  },
+  {
+   "type": "ice_isomers",
+   "params": {
+    "at": [
+     0.241,
+     0.358,
+     0.617,
+     0.826,
+     0.951
+    ]
+   },
+   "say": "Here's the catch, and the authors point it out themselves. This analysis cannot tell structural isomers apart. Isomers are molecules with the same atoms in a different arrangement. Same formula, different shape, and often different chemistry. A mass spectrometer weighs a molecule. It doesn't see how its atoms are joined.",
+   "chapter": "The big catch"
+  },
+  {
+   "type": "ice_alasar",
+   "params": {
+    "at": [
+     0.059,
+     0.175,
+     0.372,
+     0.496,
+     0.612,
+     0.757
+    ]
+   },
+   "say": "For example, alanine, a protein amino acid, has three carbons, seven hydrogens, one nitrogen and two oxygens. Sarcosine has exactly the same formula, but it's not one of the twenty. So the results show possible amino acids, not confirmed ones. One caution: a mix this rich holds many formulas, so some matches could be chance.",
+   "basis": "The authors note that structural isomers cannot be told apart with this analysis"
+  },
+  {
+   "type": "ice_check",
+   "params": {
+    "at": [
+     0.268,
+     0.492,
+     0.562,
+     0.734,
+     0.912
+    ]
+   },
+   "say": "So how sure can we be? That this lab ice makes nitrogen-rich organic residues with these formulas was measured. That the same chemistry happened in space, and that its products reached Earth, is still a possibility. And this was one kind of ice, in one lab system. Real space ices are mostly water ice, with other molecules mixed in, and no lab can copy millions of years of drifting."
+  },
+  {
+   "type": "ice_split",
+   "params": {
+    "at": [
+     0.058,
+     0.162,
+     0.452,
+     0.587,
+     0.795
+    ]
+   },
+   "say": "What would settle more of it? A method that can tell the isomers apart, to show which of these formulas really are amino acids, and which are look-alikes. For now, the work points toward ice photochemistry, chemistry driven by light in ice, as one possible source of material relevant to the start of life.",
+   "chapter": "What comes next"
+  },
+  {
+   "type": "ice_grain",
+   "params": {
+    "mode": "finale",
+    "at": [
+     0.122,
+     0.24,
+     0.292,
+     0.485,
+     0.917
+    ]
+   },
+   "say": "So the dark between the stars isn't empty. It's dusted with cold, icy grains, and ultraviolet light may be slowly doing chemistry on them. In a lab, at least, that kind of chemistry makes molecules whose formulas match life's building blocks. Whether it really helped seed a young Earth is still an open question."
+  }
+ ]
+}

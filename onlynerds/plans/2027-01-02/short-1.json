@@ -1,0 +1,145 @@
+{
+ "format": "short",
+ "cold_open": true,
+ "field": "Materials",
+ "rev": 2,
+ "url": "https://globalnewsflix.com/f/c5da492f01398b58/how-carbon-networks-change-when-they-bend-or-roll",
+ "title": "What rolling does to a carbon sheet",
+ "seo_title": "What rolling does to carbon sheets",
+ "thumb": {
+  "scene": 1,
+  "text": "ROLL UP GRAPHENE",
+  "at": 0.55
+ },
+ "hook": "Roll up a sheet of carbon one atom thick.",
+ "summary": "Graphene and carbon nanotubes explained: how a honeycomb carbon sheet's connections and shape, rolled into a tube, cut into a ribbon or scrolled, can change its properties, from a review of topology and curvature in carbon lattices.",
+ "keywords": [
+  "graphene explained",
+  "carbon nanotubes explained",
+  "graphene honeycomb lattice",
+  "Dirac cone graphene",
+  "carbon allotropes",
+  "graphdiyne",
+  "2D materials",
+  "nanoribbons"
+ ],
+ "scenes": [
+  {
+   "type": "carbon_roll",
+   "params": {
+    "at": [
+     0.194,
+     0.414,
+     0.585,
+     0.729,
+     0.83
+    ]
+   },
+   "say": "Roll up a sheet of carbon one atom thick, and you limit which electron states can occur in it. A review sets out a framework linking how carbon atoms connect, and the shape they're bent into, to how the material behaves.",
+   "basis": "Rolling a sheet imposes a repeating boundary around a nanotube and limits which electronic states can occur."
+  },
+  {
+   "type": "carbon_dirac",
+   "params": {
+    "at": [
+     0.149,
+     0.273,
+     0.405,
+     0.479,
+     0.641,
+     0.827,
+     0.893
+    ]
+   },
+   "say": "Start with graphene, the reference: carbon atoms in a honeycomb, each bonded to three neighbors. A simple model, with one p-z orbital per atom, explains why two energy bands meet, at points called K and K prime.",
+   "basis": "A simple model with one p z orbital per atom explains why two energy bands meet at the K and K ′ points."
+  },
+  {
+   "type": "carbon_variants",
+   "params": {
+    "at": [
+     0.272,
+     0.365,
+     0.496,
+     0.631,
+     0.734,
+     0.828
+    ]
+   },
+   "say": "Other carbon sheets break that pattern. Some have acetylenic linkers, short straight carbon chains, and pores. Others hold unusual rings, fullerene units, or disordered networks.",
+   "basis": "Some contain acetylenic linkers and pores, while others include unusual rings, fullerene units or disordered networks."
+  },
+  {
+   "type": "carbon_reported",
+   "params": {
+    "at": [
+     0.107,
+     0.162,
+     0.273,
+     0.331,
+     0.446,
+     0.671,
+     0.712
+    ]
+   },
+   "say": "Experiments have reported graphdiyne films, a metallic biphenylene network, graphenylene, an amorphous carbon monolayer, and a covalently bonded fullerene monolayer network. But the evidence, and how precisely each structure is known, varies across these materials.",
+   "basis": "Experiments have reported graphdiyne films, a metallic biphenylene network, graphenylene, an amorphous carbon monolayer and a covalently bonded fullerene monolayer network. The evidence and structural precision vary across these materials."
+  },
+  {
+   "type": "carbon_terms",
+   "params": {
+    "at": [
+     0.118,
+     0.179,
+     0.226,
+     0.318,
+     0.404,
+     0.478,
+     0.545,
+     0.586,
+     0.609,
+     0.644,
+     0.679
+    ]
+   },
+   "say": "The review uses two words carefully. Topology is which atoms connect, which rings share bonds, and whether the network has pores or separate sublattices. Geometry is bond lengths, angles, strain and curvature. And it treats this structural topology as a separate idea from the topology of electronic bands.",
+   "basis": "Topology means which atoms connect, which rings share bonds and whether the network contains pores or separate sublattices. Geometry means the bond lengths, angles, strain and curvature of the network."
+  },
+  {
+   "type": "carbon_shapes",
+   "params": {
+    "at": [
+     0.1,
+     0.197,
+     0.317,
+     0.485,
+     0.608,
+     0.707,
+     0.793,
+     0.83
+    ]
+   },
+   "say": "Shape can change behavior too. Rolling a sheet into a nanotube imposes a repeating boundary around it, and that limits which electron states can occur. Curvature also changes how orbitals line up and how atoms bond locally. Cutting a sheet creates edges, as in a ribbon, and scrolling removes the tube's closed boundary.",
+   "basis": "Rolling a sheet imposes a repeating boundary around a nanotube and limits which electronic states can occur. Curvature also changes orbital alignment and local bonding, while cutting a sheet creates edges and scrolling removes the nanotube’s closed boundary."
+  },
+  {
+   "type": "carbon_caution",
+   "params": {
+    "at": [
+     0.084,
+     0.203,
+     0.387,
+     0.515,
+     0.592,
+     0.638,
+     0.678,
+     0.71,
+     0.819
+    ]
+   },
+   "say": "One warning from the review: a structure that is stable in a calculation is not, on its own, proof it can be made. The authors call for plausible ways these materials could form, and experimental fingerprints, backed by theory, synthesis, spectroscopy and atomically resolved measurements. This is a review, so it offers a framework, not new measurements.",
+   "basis": "A calculated structure’s stability alone does not establish that it can be made. The review calls for plausible formation pathways and experimental fingerprints, supported by theory, synthesis, spectroscopy and atomically resolved characterisation."
+  }
+ ],
+ "cues": "at shares measured on the Kokoro audio of each line (make.tts, same voice): trimmed length of the audio of the words before each cue word (prefix synthesis), snapped to the next voice onset in the full line (energy envelope, so the pause after punctuation is included), plus the 0.55 s lead pad; scene length = line audio + 2 x 0.55 s. The science-checked block 3 (30 s) is split into carbon_variants and carbon_reported at 'Experiments have reported', words unchanged. The tube in carbon_roll closes 0.9 s after 'limit' (the roll takes 3.5 s from 'Roll'); every other change lands on its word."
+}

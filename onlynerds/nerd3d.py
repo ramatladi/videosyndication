@@ -2566,3 +2566,7 @@ import scenes_jet, scenes_amoc  # noqa: E402  turbofan jet engine and AMOC resil
 for _m in (scenes_jet, scenes_amoc):
     SCENES.update(_m.SCENES)
     SCENE_GUIDE.update({k: (f.__doc__ or "").strip().replace("\n", " ") for k, f in _m.SCENES.items()})
+import scenes_ice, scenes_carbon  # noqa: E402  UV space-ice chemistry and carbon lattices (2 Jan 2027)
+for _m in (scenes_ice, scenes_carbon):
+    SCENES.update(_m.SCENES)
+    SCENE_GUIDE.update({k: (f.__doc__ or "").strip().replace("\n", " ") for k, f in _m.SCENES.items()})
